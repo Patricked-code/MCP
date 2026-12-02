@@ -30,3 +30,34 @@ test('CAT action links resolve by exact ID without claiming invocation or permis
   assert.equal(a?.invocationAttested, false);
   assert.equal(a?.executionAuthorized, false);
 });
+
+import { createHash } from 'node:crypto';
+import { buildObservationBatch } from '../src/capabilityProduction/observationBatch.js';
+
+test('canonical repository bytes and declared actions compose through the observation batch', () => {
+  // Real repository definitions, synthetic observation only. This test never attests a deployed revision.
+  const sources = {
+    index: readFileSync(new URL('../docs/governance/mcp-capability-requirements-index-20261202.json', import.meta.url)),
+    cartography: readFileSync(new URL('../.mcp/function-cartography.json', import.meta.url)),
+    definition: readFileSync(new URL('../src/capabilityProduction/definition.json', import.meta.url))
+  };
+  const gitBlob = (bytes: Buffer) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+  const revision = 'a'.repeat(40), definitionRevision = 'b'.repeat(40), catalogueDigest = 'c'.repeat(64);
+  const observedAt = '2026-12-02T06:47:59.507Z', asOf = '2026-12-02T06:48:00.000Z';
+  const tools = cartography.tools;
+  const expectation = { capabilityId: 'MCP-CAP-0154', profile: 'HTTP', revision, definitionRevision, indexBlob: gitBlob(sources.index), cartographyBlob: gitBlob(sources.cartography), definitionBlob: gitBlob(sources.definition) };
+  const fixture = {
+    schemaVersion: 1, generatedAt: observedAt, contradictions: [],
+    catalogue: { catalogueDigest, registeredToolCount: tools.length, tools },
+    liveState: { stateVersion: 1, freshness: 'CURRENT', maxAgeSeconds: 60, lastReconciledAt: '2026-12-02T06:47:43.385Z', github: { status: 'CURRENT', head: revision }, s1: { status: 'CURRENT', head: revision, originMain: revision, workingTreeClean: true }, runtime: { status: 'CURRENT', revision, health: 'healthy', containerStatus: 'running' }, alignment: { global: 'FULLY_ALIGNED' }, contradictions: [], capabilities: { status: 'CURRENT', catalogueDigest, registeredToolCount: tools.length, contradictions: [] } }
+  };
+  const r = buildObservationBatch(sources, expectation, fixture, asOf);
+  assert.equal(r.status, 'OBSERVED_MATCH', r.reasons.join(','));
+  assert.equal(r.capabilityId, 'MCP-CAP-0154');
+  assert.equal(r.outputVersions.length, 9);
+  assert.equal(r.criteria.length, 6);
+  assert.equal(r.outputVersions.find(x => x.fieldId === '00.17')?.actionLinks[0]?.role, 'OBSERVATION_ONLY');
+  assert.ok(r.criteria.every(x => x.verdict === 'NOT_EVALUATED'));
+  assert.equal(r.executionAuthorized, false); assert.equal(r.sourceAuthorityAttested, false);
+  assert.equal(r.persisted, false); assert.equal(r.transitionReceipt, null);
+});
