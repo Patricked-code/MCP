@@ -1,5 +1,11 @@
 # SUIVI.md
 
+## 2026-12-02 — Extension du catalogue natif MCP (#504)
+
+- Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.
+- CI de la branche du commit `233866fe85b1595dfe0f1cc0e70d6413bb703152` : [run 46801722792](https://github.com/Patricked-code/MCP/actions/runs/46801722792), 1738 tests réussis, zéro échec ; cartographie conforme au générateur. Ces preuves portent sur le candidat précédent, pas sur le nouveau HEAD documentaire ni sur un déploiement.
+- **NEXT_ACTION** : vérifier la CI du HEAD de la PR #504 et résoudre les remarques réelles, fusion protégée si admise, Governed Deploy puis attestation serveur/client des trois outils. Pas de DONE anticipé.
+
 ## 2026-11-21 — Mission de résolution des registres : ancrage global et reprise sans perte (#430)
 
 - **Projet** : `WT-PROJECT-MCP-001` ; **mission** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` ; **enfant** : `WT-MCP-AUTONOMY-24X7-20261121-01`, sans second moteur de mémoire, GitRegistry ou Governed Task Queue.
