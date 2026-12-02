@@ -4,6 +4,19 @@ const MAX_LISTED_TOOLS = 50;
 
 export type ClientToolSurfaceStatus = 'ATTESTED' | 'EXPIRED' | 'UNKNOWN';
 
+type ToolSurfaceCoverageGroup = {
+  count: number;
+  tools: string[];
+  truncated: boolean;
+};
+
+export type ToolSurfaceCoverage = {
+  callableCount: number;
+  notCallable: ToolSurfaceCoverageGroup;
+  explicitUnknown: ToolSurfaceCoverageGroup;
+  unattested: ToolSurfaceCoverageGroup;
+};
+
 /**
  * G3 residual: compares the server-exposed surface (Current State tool catalog,
  * the only server authority) with the client-observed surface (a bounded,
@@ -34,6 +47,8 @@ export type ToolSurfaceProjection = {
     notCallableServerTools: string[];
     attestedOutsideServerCatalogueCount: number;
   } | null;
+  /** Additive diagnostic; omitted without current, comparable evidence. */
+  coverage?: ToolSurfaceCoverage;
   clientAttestationAuthorizes: false;
   serverCatalogueProvesClientSurface: false;
 };
@@ -66,6 +81,47 @@ export function attestedCallability(
   return clientToolSurfaceStatus(attestation, now) === 'ATTESTED'
     ? { status: capability.callability, stale: false }
     : { status: 'UNKNOWN', stale: true };
+}
+
+function coverageGroup(names: string[]): ToolSurfaceCoverageGroup {
+  return {
+    count: names.length,
+    tools: names.sort().slice(0, MAX_LISTED_TOOLS),
+    truncated: names.length > MAX_LISTED_TOOLS
+  };
+}
+
+/** A missing observation is not a negative observation or an authorization. */
+function deriveCoverage(
+  serverNames: ReadonlySet<string>,
+  attestation: ClientToolSurfaceAttestation
+): ToolSurfaceCoverage {
+  const observations = new Map<string, 'CALLABLE' | 'NOT_CALLABLE' | 'UNKNOWN'>();
+  for (const entry of attestation.capabilities) {
+    if (!serverNames.has(entry.name)) continue;
+    const previous = observations.get(entry.name);
+    observations.set(entry.name, previous !== undefined && previous !== entry.callability
+      ? 'UNKNOWN'
+      : entry.callability);
+  }
+  let callableCount = 0;
+  const notCallable: string[] = [];
+  const explicitUnknown: string[] = [];
+  const unattested: string[] = [];
+  for (const name of serverNames) {
+    switch (observations.get(name)) {
+      case 'CALLABLE': callableCount++; break;
+      case 'NOT_CALLABLE': notCallable.push(name); break;
+      case 'UNKNOWN': explicitUnknown.push(name); break;
+      default: unattested.push(name);
+    }
+  }
+  return {
+    callableCount,
+    notCallable: coverageGroup(notCallable),
+    explicitUnknown: coverageGroup(explicitUnknown),
+    unattested: coverageGroup(unattested)
+  };
 }
 
 export function deriveToolSurfaceProjection(input: {
@@ -115,6 +171,9 @@ export function deriveToolSurfaceProjection(input: {
           : 'CLIENT_TOOL_SURFACE_UNATTESTED']
     },
     comparison,
+    ...(status === 'ATTESTED' && attestation && input.catalogueDigest && serverNames.size > 0
+      ? { coverage: deriveCoverage(serverNames, attestation) }
+      : {}),
     clientAttestationAuthorizes: false,
     serverCatalogueProvesClientSurface: false
   };
