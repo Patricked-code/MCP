@@ -1,5 +1,9 @@
 # SUIVI.md
 
+## 2026-12-02 — Lot CAT groupe (#235)
+
+Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.
+
 ## 2026-12-02 — Extension du catalogue natif MCP (#504)
 
 - Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.

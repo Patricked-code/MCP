@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-02 — Mutualiser les projections CAT
+
+Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.
+
 ## 2026-12-02 — Réutiliser le registre de capacités natif (#504)
 
 **Décision** : exposer les trois outils `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` comme projections bornées de `getCurrentToolCatalog`, sans nouveau registre, sans privilège accordé et sans attestation implicite de callabilité cliente. Un nom absent retourne `CAPABILITY_NOT_REGISTERED`. Conserver les contrats historiques, le parcours GitHub-first externe, les contrôles de fusion, Governed Deploy et l'attestation réelle ; ne pas assimiler CI verte à disponibilité runtime.
