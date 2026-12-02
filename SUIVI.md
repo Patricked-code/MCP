@@ -1,5 +1,9 @@
 # SUIVI.md
 
+## 2026-12-02 — CAT tranche 02 : raccordement candidat (#513)
+
+Continuité #235, V1723 FULLY_ALIGNED, base f6129da2fce517efef9817ee080ff378010f2185. CI du candidat non raccordé ff58501cd333415abb9602c41171f4c2303b40a0 : run 46819351781 SUCCESS, 1755 tests PASS, dont les onze nouveaux. Nouveau raccordement du service et des quatre handlers au registre natif ; test du transport manquant. Cartographie candidate standalone 175, HTTP attendu 176. CI exacte et rapprochement avec #510 requis avant fusion ; aucun déploiement attesté pour ce lot.
+
 ## 2026-12-02 — Lot CAT groupe (#235)
 
 Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.

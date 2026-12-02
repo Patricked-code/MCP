@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "61aaa3cc6bb91594c5af5599213cf9b8c2a35a7b3c65e145829741052f3574a8",
-  "registeredToolCount": 171,
-  "readOnlyToolCount": 114,
+  "catalogueDigest": "95ffc15c896abc8d5e65a4ca1fba9caefe04b6a3c90141a2e0d464406a5f69e8",
+  "registeredToolCount": 175,
+  "readOnlyToolCount": 118,
   "writeToolCount": 57,
   "resourceCount": 2,
   "tools": [
@@ -3133,6 +3133,33 @@
       "contractDigest": "2d443639439b36402499cc86adc0f871dcb9e19eebd698e578e0e83d77fd1655"
     },
     {
+      "name": "mcp_check_capability_readiness",
+      "title": "Check Capability Readiness",
+      "description": "Compose les preuves natives de registration, callabilite, revision et autorisation sans admettre une execution.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c0d9e3c31a6b28bd9ab3efd221d173429ae3f235b3d3d031841ed7fb83f7f1c2"
+    },
+    {
       "name": "mcp_claim_next_governed_task",
       "title": null,
       "description": "Réclame atomiquement la première tâche exécutable selon priorité puis séquence. targetTask optionnel : claim exact dans une session OAuth liée au transport et au Task ID, sans repli vers une autre tâche.",
@@ -3675,6 +3702,60 @@
         "additionalProperties": false
       },
       "contractDigest": "f72479363403f04a27d4942398143b23d4e3ce839ad444a66eced091f3f90934"
+    },
+    {
+      "name": "mcp_get_capability_health",
+      "title": "Get Capability Health",
+      "description": "Observe la sante runtime et la callabilite attestee; ne pretend pas tester le fournisseur cible.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e8d8a63fb68f8b3f594749bf3749ae7e6b57d4ab5502783f01de6db8cd312081"
+    },
+    {
+      "name": "mcp_get_capability_permissions",
+      "title": "Get Capability Permissions",
+      "description": "Retourne la preuve native d autorisation du contexte courant sans inferer les droits fournisseur.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7a845ea183b6b73ca12d5f37a520900b3c5c28107c4592561150d7cc10ac7538"
     },
     {
       "name": "mcp_get_capability_version",
@@ -4475,6 +4556,48 @@
         "additionalProperties": false
       },
       "contractDigest": "f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944"
+    },
+    {
+      "name": "mcp_resolve_capabilities_for_task",
+      "title": "Resolve Capabilities for Task",
+      "description": "Resout l action exacte de la tache liee et les noms proposes; ne pretend pas connaitre toutes les exigences.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^TASK-[0-9]{8}-[0-9]{3,}$"
+          },
+          "expectedTaskRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "proposedNames": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+            }
+          }
+        },
+        "required": [
+          "taskId",
+          "expectedTaskRevision"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d7d779af188442d7816c6b67a1c5e37e2ef63687ad27d183f34cfef696d6840c"
     },
     {
       "name": "mcp_resume_governed_session",
