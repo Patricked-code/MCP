@@ -85,3 +85,44 @@ test('invalid JSON cannot produce a resolved source reference', () => {
   const s = sources(); s.index = Buffer.from('{'); const r = resolveBindingReference(s, expectation(s));
   assert.equal(r.status, 'UNVERIFIED'); assert.equal(r.reference, null); assert.equal(r.executionAuthorized, false);
 });
+
+import { buildObservationBatch } from '../src/capabilityProduction/observationBatch.ts';
+const batchSources = () => {
+  const s = sources(); const d = JSON.parse(s.definition.toString('utf8'));
+  d.stages = [{ id: '00' }, { id: '01' }, { id: '02' }];
+  d.producers = [{ id: 'MCP-CAP-0721', name: 'mcp_get_current_state_inventory' }];
+  d.actions = [
+    { id: 'ACT-00-Z01', stage: '00', criterion: 'Z01', fields: ['00.09','00.21','00.32','00.36','00.08'], direct: ['MCP-CAP-0721'], support: [], next: ['01','02'] },
+    { id: 'ACT-00-Z02', stage: '00', criterion: 'Z02', fields: ['00.01','00.02','00.22','00.23'], direct: ['MCP-CAP-0721'], support: [], next: ['01','02'] },
+    { id: 'ACT-00-Z04', stage: '00', criterion: 'Z04', fields: ['00.17'], direct: [], support: [], next: ['02'] }
+  ];
+  d.fields.push({ id: '00.08' }); s.definition = json(d); return s;
+};
+test('creates deterministic output versions and explicit candidate action links without closing a stage', () => {
+  const s = batchSources(); const e = expectation(s); const r = buildObservationBatch(s, e, make(), now);
+  assert.equal(r.status, 'OBSERVED_MATCH'); assert.equal(r.outputVersions.length, 9);
+  assert.equal(new Set(r.outputVersions.map(x => x.outputId)).size, 9);
+  assert.ok(r.outputVersions.every(x => x.evidenceId === r.evidence?.evidenceId && /^[a-f0-9]{64}$/.test(x.valueDigest)));
+  assert.equal(r.outputVersions.find(x => x.fieldId === '00.17')?.actionLinks[0]?.role, 'OBSERVATION_ONLY');
+  assert.equal(r.outputVersions.find(x => x.fieldId === '00.01')?.actionLinks[0]?.role, 'DIRECT');
+  assert.deepEqual(r.criteria.find(x => x.criterionId === 'Z01')?.missingFields, ['00.08']);
+  assert.ok(r.criteria.every(x => x.verdict === 'NOT_EVALUATED'));
+  assert.equal(r.closureReceipt, null); assert.equal(r.transitionReceipt, null); assert.equal(r.persisted, false); assert.equal(r.executionAuthorized, false);
+  assert.deepEqual(buildObservationBatch(s, e, make(), now), r);
+});
+test('refuses unmapped observed fields and invalid action destinations', () => {
+  const s = batchSources(); const d = JSON.parse(s.definition.toString('utf8')); d.actions[2].fields = []; s.definition = json(d);
+  const r = buildObservationBatch(s, expectation(s), make(), now); assert.equal(r.status, 'UNVERIFIED'); assert.ok(r.reasons.includes('OBSERVED_FIELD_UNMAPPED')); assert.equal(r.outputVersions.length, 0);
+  const b = batchSources(); const f = JSON.parse(b.definition.toString('utf8')); f.actions[0].next = ['99']; b.definition = json(f);
+  assert.ok(buildObservationBatch(b, expectation(b), make(), now).reasons.includes('ACTION_MAPPING_INVALID'));
+});
+test('propagates stale observations and never creates records for failed bindings', () => {
+  const s = batchSources(); const r = buildObservationBatch(s, expectation(s), make(), '2026-12-02T06:50:00.000Z');
+  assert.ok(r.reasons.includes('OBSERVATION_STALE')); assert.equal(r.outputVersions.length, 0); assert.equal(r.evidence, null);
+});
+test('different observed versions retain distinct output identities', () => {
+  const s = batchSources(); const e = expectation(s); const first = buildObservationBatch(s, e, make(), now);
+  const i = make(); i.generatedAt = '2026-12-02T06:48:00.000Z'; const second = buildObservationBatch(s, e, i, now);
+  assert.notEqual(first.evidence?.evidenceId, second.evidence?.evidenceId);
+  assert.notEqual(first.outputVersions[0]?.outputId, second.outputVersions[0]?.outputId);
+});
