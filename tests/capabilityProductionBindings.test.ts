@@ -53,3 +53,35 @@ test('refuses mismatched profile and invalid source references', () => {
 test('malformed input is non-authorizing and returns no output', () => {
   const r = bindCapabilityObservation(null, reference, now); assert.equal(r.status, 'UNVERIFIED'); assert.equal(r.outputs.length, 0); assert.equal(r.executionAuthorized, false);
 });
+
+import { createHash } from 'node:crypto';
+import { resolveBindingReference } from '../src/capabilityProduction/references.ts';
+const gitBlob = (bytes: Buffer) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+const json = (value: unknown) => Buffer.from(JSON.stringify(value));
+const sources = () => ({ index: json({ schemaVersion: 1, entries: [{ id: 'MCP-CAP-0154', name: contract.name }] }), cartography: json({ schemaVersion: 2, generatedFrom: 'runtime-registration', registeredToolCount: 1, tools: [contract] }), definition: json({ schemaVersion: 1, sourceRevision: revision, sourceIndexPath: 'docs/governance/mcp-capability-requirements-index-20261202.json', expectedCounts: { native: 0, candidates: 1 }, fields: ['00.01','00.02','00.09','00.17','00.21','00.22','00.23','00.32','00.36'].map(id => ({ id })) }) });
+const expectation = (s: ReturnType<typeof sources>) => ({ revision, definitionRevision: '2'.repeat(40), capabilityId: 'MCP-CAP-0154', profile: 'HTTP' as const, indexBlob: gitBlob(s.index), cartographyBlob: gitBlob(s.cartography), definitionBlob: gitBlob(s.definition) });
+test('resolves exact source bytes and composes the existing observation binding', () => {
+  const s = sources(); const e = expectation(s); const r = resolveBindingReference(s, e);
+  assert.equal(r.status, 'REFERENCE_MATCH'); assert.equal(r.executionAuthorized, false);
+  assert.equal(r.reference?.definitionRevision, e.definitionRevision);
+  assert.equal(bindCapabilityObservation(make(), r.reference, now).status, 'OBSERVED_MATCH');
+});
+test('rejects altered bytes even if parsed JSON is unchanged', () => {
+  const s = sources(); const e = expectation(s); s.index = Buffer.concat([s.index, Buffer.from('\n')]);
+  assert.ok(resolveBindingReference(s, e).reasons.includes('SOURCE_BLOB_MISMATCH'));
+});
+test('rejects foreign identities and absent mapping fields', () => {
+  const s = sources(); s.index = json({ schemaVersion: 1, entries: [{ id: 'MCP-CAP-9999', name: contract.name }] });
+  assert.ok(resolveBindingReference(s, expectation(s)).reasons.includes('IDENTITY_UNVERIFIED'));
+  const d = sources(); d.definition = json({ schemaVersion: 1, sourceRevision: revision, sourceIndexPath: 'docs/governance/mcp-capability-requirements-index-20261202.json', expectedCounts: { native: 0, candidates: 1 }, fields: [] });
+  assert.ok(resolveBindingReference(d, expectation(d)).reasons.includes('DEFINITION_UNVERIFIED'));
+});
+test('refuses incomplete cartography and unknown profile without claiming absence', () => {
+  const s = sources(); s.cartography = json({ schemaVersion: 2, generatedFrom: 'runtime-registration', registeredToolCount: 2, tools: [contract] });
+  assert.ok(resolveBindingReference(s, expectation(s)).reasons.includes('CARTOGRAPHY_UNVERIFIED'));
+  assert.ok(resolveBindingReference(s, { ...expectation(s), profile: 'UNKNOWN' }).reasons.includes('EXPECTATION_INVALID'));
+});
+test('invalid JSON cannot produce a resolved source reference', () => {
+  const s = sources(); s.index = Buffer.from('{'); const r = resolveBindingReference(s, expectation(s));
+  assert.equal(r.status, 'UNVERIFIED'); assert.equal(r.reference, null); assert.equal(r.executionAuthorized, false);
+});
