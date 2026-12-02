@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deriveToolSurfaceProjection } from '../src/governance/toolSurfaceAttestation.js';
+import { attestedCallability, deriveToolSurfaceProjection } from '../src/governance/toolSurfaceAttestation.js';
 import type { ClientToolSurfaceAttestation } from '../src/operationalMemory/types.js';
 
 const OBSERVED = '2026-10-01T20:00:00.000Z';
@@ -95,4 +95,30 @@ test('coverage counts unique server names and treats conflicting duplicate evide
     explicitUnknown: group(1, ['mcp_a']),
     unattested: group(1, ['mcp_b'])
   });
+});
+
+test('individual callability agrees with coverage for conflicting duplicate observations in either order', () => {
+  for (const entries of [
+    [['mcp_a', 'CALLABLE'], ['mcp_a', 'NOT_CALLABLE']],
+    [['mcp_a', 'NOT_CALLABLE'], ['mcp_a', 'CALLABLE']],
+    [['mcp_a', 'CALLABLE'], ['mcp_a', 'UNKNOWN'], ['mcp_a', 'CALLABLE']]
+  ] as Array<Array<[string, 'CALLABLE' | 'NOT_CALLABLE' | 'UNKNOWN']>>) {
+    const evidence = attestation(entries);
+    assert.deepEqual(attestedCallability(evidence, 'mcp_a', NOW), { status: 'UNKNOWN', stale: false });
+    const projection = deriveToolSurfaceProjection({
+      catalogueTools: catalogue('mcp_a'), catalogueDigest: DIGEST, attestation: evidence, now: NOW
+    });
+    assert.equal(projection.coverage?.callableCount, 0);
+    assert.deepEqual(projection.coverage?.explicitUnknown, group(1, ['mcp_a']));
+  }
+});
+
+test('individual callability preserves consistent observations, absence and expiry', () => {
+  for (const status of ['CALLABLE', 'NOT_CALLABLE', 'UNKNOWN'] as const) {
+    const evidence = attestation([['mcp_a', status], ['mcp_a', status], ['mcp_b', 'CALLABLE']]);
+    assert.deepEqual(attestedCallability(evidence, 'mcp_a', NOW), { status, stale: false });
+    assert.deepEqual(attestedCallability(evidence, 'mcp_a', EXPIRES), { status: 'UNKNOWN', stale: true });
+    assert.equal(attestedCallability(evidence, 'missing', NOW), null);
+  }
+  assert.equal(attestedCallability(null, 'mcp_a', NOW), null);
 });
