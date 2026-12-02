@@ -4,6 +4,11 @@
 
 - Ajoute `mcp_get_capability_catalogue` (pagination), `mcp_get_capability_contract` (contrat exact) et `mcp_get_tool_schema` (schéma d'entrée et empreinte), en lecture seule, sans inférence d'autorisation. Cartographie standalone candidate : 163 outils, contre 160 sur la base ; tests et documentation mis à jour. Pas de déploiement attesté pour ce lot.
 
+
+## 2026-12-02 — Index commun des exigences de capacités (programme #235)
+
+- Ajoute [l'index des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json) issu de la consolidation `MCP-EXT-CATALOGUE-20261202-02` : 967 candidats, 120 noms natifs supplémentaires, 61 groupes. Aucun changement de code, de fonction enregistrée, d'autorité ou de permissions.
+
 ## 2026-11-21 — Registres fédérés, continuité et reprise G1/E2 (#430)
 
 - Mission existante `WT-MCP-REGISTRY-RESOLUTION-20261121-01` et sous-chantier `WT-MCP-AUTONOMY-24X7-20261121-01` : [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md), [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md). Pas de nouvel identifiant Task runtime, pas de nouveau moteur.

@@ -6,6 +6,13 @@
 - CI de la branche du commit `233866fe85b1595dfe0f1cc0e70d6413bb703152` : [run 46801722792](https://github.com/Patricked-code/MCP/actions/runs/46801722792), 1738 tests réussis, zéro échec ; cartographie conforme au générateur. Ces preuves portent sur le candidat précédent, pas sur le nouveau HEAD documentaire ni sur un déploiement.
 - **NEXT_ACTION** : vérifier la CI du HEAD de la PR #504 et résoudre les remarques réelles, fusion protégée si admise, Governed Deploy puis attestation serveur/client des trois outils. Pas de DONE anticipé.
 
+
+## 2026-12-02 — Rapprochement des bibliothèques de capacités (programme #235)
+
+- Source de besoins commune `MCP-EXT-CATALOGUE-20261202-02` : [index versionné des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json). Comparaison informatique : les 967 noms candidats de la matrice initiale sont exactement ceux de la consolidation ; 120 autres noms natifs à préserver, 61 groupes et 974 occurrences sources. Les identifiants MCP-CAP/MCP-NATIVE existants sont conservés.
+- Les cinq fichiers sources, dont les deux originaux, sont conservés et relus octet pour octet dans le dossier documentaire WealthtechDrive du projet WT-PROJECT-MCP-001. L'index public ne contient que les identifiants, familles et empreintes de provenance ; aucun secret, état d'autorité, Task, claim, lock ou permission n'est créé. Live State V1700 observé FULLY_ALIGNED, 164 outils enregistrés ; les preuves précédentes #502/#504 sont conservées.
+- **NEXT_ACTION** : rapprocher chaque lot des implémentations et des chantiers propriétaires avec les autorités Program Backlog V2, PR et checkpoints #235 ; réutiliser avant de créer, déclarer le périmètre indépendant avant écriture, certifier les effets et l'exposition client. Ne pas traiter les 1087 noms comme 1087 nouveaux endpoints ni présumer d'un ACK d'une autre conversation.
+
 ## 2026-11-21 — Mission de résolution des registres : ancrage global et reprise sans perte (#430)
 
 - **Projet** : `WT-PROJECT-MCP-001` ; **mission** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` ; **enfant** : `WT-MCP-AUTONOMY-24X7-20261121-01`, sans second moteur de mémoire, GitRegistry ou Governed Task Queue.
