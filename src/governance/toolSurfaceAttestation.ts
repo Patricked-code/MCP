@@ -67,6 +67,16 @@ export function clientToolSurfaceStatus(
   return observedMs <= nowMs && nowMs < expiresMs ? 'ATTESTED' : 'EXPIRED';
 }
 
+type ObservedCallability = 'CALLABLE' | 'NOT_CALLABLE' | 'UNKNOWN';
+
+/** Conflicting observations are never resolved by choosing their order. */
+function mergeObservedCallability(
+  previous: ObservedCallability | undefined,
+  current: ObservedCallability
+): ObservedCallability {
+  return previous !== undefined && previous !== current ? 'UNKNOWN' : current;
+}
+
 /**
  * Client-attested callability for one tool, or null when the attestation does
  * not mention it. A non-current attestation only ever yields UNKNOWN.
@@ -76,10 +86,13 @@ export function attestedCallability(
   toolName: string,
   now: string
 ): { status: 'CALLABLE' | 'NOT_CALLABLE' | 'UNKNOWN'; stale: boolean } | null {
-  const capability = attestation?.capabilities.find((entry) => entry.name === toolName);
-  if (!capability) return null;
+  let status: ObservedCallability | undefined;
+  for (const entry of attestation?.capabilities ?? []) {
+    if (entry.name === toolName) status = mergeObservedCallability(status, entry.callability);
+  }
+  if (status === undefined) return null;
   return clientToolSurfaceStatus(attestation, now) === 'ATTESTED'
-    ? { status: capability.callability, stale: false }
+    ? { status, stale: false }
     : { status: 'UNKNOWN', stale: true };
 }
 
@@ -100,9 +113,7 @@ function deriveCoverage(
   for (const entry of attestation.capabilities) {
     if (!serverNames.has(entry.name)) continue;
     const previous = observations.get(entry.name);
-    observations.set(entry.name, previous !== undefined && previous !== entry.callability
-      ? 'UNKNOWN'
-      : entry.callability);
+    observations.set(entry.name, mergeObservedCallability(previous, entry.callability));
   }
   let callableCount = 0;
   const notCallable: string[] = [];
