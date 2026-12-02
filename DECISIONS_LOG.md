@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-02 — Réutiliser la file gouvernée pour les dépendances (#235)
+
+**Décision** : six projections read-only d'un snapshot unique de la Task Queue (révision incluse), sans moteur de claim parallèle. Cycles par composantes fortement connexes itératives, chaîne la plus longue sans durée estimée ; refuser le calcul critique si cycle ou dépendance absente. La lecture ne prouve ni disponibilité client ni autorisation de mutation. Respect du profil externe GitHub-first et des périmètres concurrents.
+
 ## 2026-12-02 — Réutiliser le registre de capacités natif (#504)
 
 **Décision** : exposer les trois outils `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` comme projections bornées de `getCurrentToolCatalog`, sans nouveau registre, sans privilège accordé et sans attestation implicite de callabilité cliente. Un nom absent retourne `CAPABILITY_NOT_REGISTERED`. Conserver les contrats historiques, le parcours GitHub-first externe, les contrôles de fusion, Governed Deploy et l'attestation réelle ; ne pas assimiler CI verte à disponibilité runtime.

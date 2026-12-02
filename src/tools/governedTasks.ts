@@ -16,6 +16,7 @@ import {
   TaskStoreDocumentSchema,
   createEmptyTaskStoreDocument
 } from '../operationalMemory/types.js';
+import { projectTaskDependencies, type TaskDependencyRequest } from '../operationalMemory/taskDependencyProjection.js';
 import type { GovernedSessionService } from '../operationalMemory/sessionService.js';
 import {
   RepositoryTargetSchema,
@@ -161,6 +162,43 @@ function registerGovernedTaskReadToolsWithDependencies(
     description: 'Retourne une tâche gouvernée visible par son Task ID.',
     inputSchema: { taskId: TaskIdSchema }, annotations: readAnnotations
   }, async ({ taskId }) => handled(() => active.queue.getVisibleTask(taskId)));
+
+  const dependencyPageShape = {
+    offset: z.number().int().min(0).optional(),
+    limit: z.number().int().min(1).max(100).optional()
+  };
+  const project = (input: TaskDependencyRequest) => handled(async () =>
+    projectTaskDependencies(await active.queue.listVisibleTasks(), input));
+
+  server.registerTool('mcp_get_task_dependency_graph', {
+    description: 'Retourne le graphe pagine des dependances des taches visibles, y compris les references absentes.',
+    inputSchema: dependencyPageShape, annotations: readAnnotations
+  }, async (input) => project({ kind: 'graph', ...input }));
+
+  server.registerTool('mcp_analyze_task_dependencies', {
+    description: 'Analyse les dependances, cycles, references absentes et blocages de la file visible.',
+    inputSchema: {}, annotations: readAnnotations
+  }, async () => project({ kind: 'analysis' }));
+
+  server.registerTool('mcp_detect_dependency_cycles', {
+    description: 'Identifie les taches appartenant reellement a un cycle dans la file visible.',
+    inputSchema: dependencyPageShape, annotations: readAnnotations
+  }, async (input) => project({ kind: 'cycles', ...input }));
+
+  server.registerTool('mcp_get_critical_path', {
+    description: 'Retourne la plus longue chaine structurelle de dependances, sans estimation de duree.',
+    inputSchema: dependencyPageShape, annotations: readAnnotations
+  }, async (input) => project({ kind: 'criticalPath', ...input }));
+
+  server.registerTool('mcp_get_task_dependencies', {
+    description: 'Retourne les dependances directes et leurs statuts pour une tache visible.',
+    inputSchema: { taskId: TaskIdSchema }, annotations: readAnnotations
+  }, async ({ taskId }) => project({ kind: 'dependencies', taskId }));
+
+  server.registerTool('mcp_get_blocked_work', {
+    description: 'Retourne les travaux non terminaux bloques par leur statut ou leurs dependances.',
+    inputSchema: dependencyPageShape, annotations: readAnnotations
+  }, async (input) => project({ kind: 'blocked', ...input }));
 }
 
 function registerGovernedTaskMutationToolsWithDependencies(

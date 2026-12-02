@@ -207,3 +207,14 @@ L'opération refuse tout Live State STALE, même avec un ancien alignement. Le v
 - `mcp_get_tool_schema` : schema d'entree et empreinte du contrat, recherche par `name`.
 
 Ces trois outils read-only reutilisent le registre de fonctions existant. Ils ne conferent aucune permission et ne prouvent pas la disponibilite cote client. Une fonction absente renvoie `CAPABILITY_NOT_REGISTERED`.
+
+## Analyse des dépendances de la file gouvernée
+
+- `mcp_get_task_dependency_graph` : Retourne le graphe pagine des dependances des taches visibles, y compris les references absentes.
+- `mcp_analyze_task_dependencies` : Analyse les dependances, cycles, references absentes et blocages de la file visible.
+- `mcp_detect_dependency_cycles` : Identifie les taches appartenant reellement a un cycle dans la file visible.
+- `mcp_get_critical_path` : Retourne la plus longue chaine structurelle de dependances, sans estimation de duree.
+- `mcp_get_task_dependencies` : Retourne les dependances directes et leurs statuts pour une tache visible.
+- `mcp_get_blocked_work` : Retourne les travaux non terminaux bloques par leur statut ou leurs dependances.
+
+Les six lectures utilisent un instantané de la file visible et sa révision. Pagination (offset, limite 1 à 100, défaut 20) pour graphe, cycles, chemin et travaux bloqués ; chemin critique structurel uniquement, indisponible sur graphe cyclique ou références manquantes. Aucune admission, aucun claim, aucune mutation.

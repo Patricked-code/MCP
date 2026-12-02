@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-02 — Candidat : six outils d'analyse des dépendances (#235)
+
+- Ajoute les lectures `mcp_get_task_dependency_graph`, `mcp_analyze_task_dependencies`, `mcp_detect_dependency_cycles`, `mcp_get_critical_path`, `mcp_get_task_dependencies`, `mcp_get_blocked_work` via la Task Queue existante. Cartographie standalone candidate 169 outils, runtime HTTP attendu 170. Aucun changement de comportement des mutations existantes.
+
 ## 2026-12-02 — Candidat : trois outils de découverte du catalogue (#504)
 
 - Ajoute `mcp_get_capability_catalogue` (pagination), `mcp_get_capability_contract` (contrat exact) et `mcp_get_tool_schema` (schéma d'entrée et empreinte), en lecture seule, sans inférence d'autorisation. Cartographie standalone candidate : 163 outils, contre 160 sur la base ; tests et documentation mis à jour. Pas de déploiement attesté pour ce lot.

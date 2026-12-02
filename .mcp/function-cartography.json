@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "f675ca3e15ba13e60445b9cebb989558544f566c855e3654052f34bb33f0cd3d",
-  "registeredToolCount": 163,
-  "readOnlyToolCount": 106,
+  "catalogueDigest": "0b7c2a889964e6692f5280477370184d28afd8ae25b39c4c2fecf5c9ddbb30ff",
+  "registeredToolCount": 169,
+  "readOnlyToolCount": 112,
   "writeToolCount": 57,
   "resourceCount": 2,
   "tools": [
@@ -2989,6 +2989,23 @@
       "contractDigest": "4e930712edcdb441f75d5bd6e9cece9131adc8463590ef80e7ce5a2681ee5eab"
     },
     {
+      "name": "mcp_analyze_task_dependencies",
+      "title": null,
+      "description": "Analyse les dependances, cycles, references absentes et blocages de la file visible.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "726c0483f56fabe4a2d5918da9877096e98645d389f41e73a7a220457bb8e182"
+    },
+    {
       "name": "mcp_attest_client_tool_surface",
       "title": null,
       "description": "Enregistre une attestation bornée (≤ 5 min, horodatée par le serveur) de la surface d’outils observée par le client. Elle informe la callabilité, ne vaut jamais autorisation.",
@@ -3364,6 +3381,34 @@
       "contractDigest": "2ca1f2adf4b1373cec2da0a78a816daab2f4de5484718dec1176c136c71eed18"
     },
     {
+      "name": "mcp_detect_dependency_cycles",
+      "title": null,
+      "description": "Identifie les taches appartenant reellement a un cycle dans la file visible.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "dd5ff3a1e847163ba67fa2302d46160130f4a5054ffbb7b1d671a24fdabd9aa7"
+    },
+    {
       "name": "mcp_e2_activate",
       "title": null,
       "description": "E2 EXTERNAL_GOVERNED_RECOVERY : automatiquement observer S1/GitHub; si divergence, demarrer mcp_reconcile_s1_to_main dans les limites de la gouvernance; si tout est aligne, poursuivre E2. Aucun effet E1.",
@@ -3550,6 +3595,34 @@
       "contractDigest": "7d00fde37459086327ae7d7673dcf8af71955dae9fd7f5998b674100048290a8"
     },
     {
+      "name": "mcp_get_blocked_work",
+      "title": null,
+      "description": "Retourne les travaux non terminaux bloques par leur statut ou leurs dependances.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "5146787545334cb490dbc22db3298023e37154a055ab86aee285568ab01899ef"
+    },
+    {
       "name": "mcp_get_capability_catalogue",
       "title": "Get Capability Catalogue",
       "description": "Liste paginee des outils MCP enregistres et de leurs empreintes de contrat.",
@@ -3603,6 +3676,34 @@
         "additionalProperties": false
       },
       "contractDigest": "612874093b99e94756c15211e882c54cec10ea153206fe17c281bd200de1fdba"
+    },
+    {
+      "name": "mcp_get_critical_path",
+      "title": null,
+      "description": "Retourne la plus longue chaine structurelle de dependances, sans estimation de duree.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "48505892269a7a614c01ff88e8667d76274da9e696ca923e685baa7df920d3ad"
     },
     {
       "name": "mcp_get_current_state_inventory",
@@ -3705,6 +3806,59 @@
         "additionalProperties": false
       },
       "contractDigest": "a6dd9a64fdeb27a57824961717d8267a09f34b1dba70d5170e13bc8665c36edc"
+    },
+    {
+      "name": "mcp_get_task_dependencies",
+      "title": null,
+      "description": "Retourne les dependances directes et leurs statuts pour une tache visible.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]{8}-[0-9]{3,}$"
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "8c93c0496f65a883002b343ec1070bd270a14eb9741243e73f4caeb5fc81b22d"
+    },
+    {
+      "name": "mcp_get_task_dependency_graph",
+      "title": null,
+      "description": "Retourne le graphe pagine des dependances des taches visibles, y compris les references absentes.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "b5318182ec0a9617ee1cb9b9e1b18c651bc2dc5ff5dafac49ba6a607c5d9ccb3"
     },
     {
       "name": "mcp_get_tool_schema",
