@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-02 — Candidat CAT : huit projections de lecture
+
+Recherche, decouverte GD-U, version, comparaison de contrat/schema, couverture, diagnostic et correspondance release. Aucun nouveau moteur ni changement des droits. Candidat non encore deploye.
+
 ## 2026-12-02 — Candidat : trois outils de découverte du catalogue (#504)
 
 - Ajoute `mcp_get_capability_catalogue` (pagination), `mcp_get_capability_contract` (contrat exact) et `mcp_get_tool_schema` (schéma d'entrée et empreinte), en lecture seule, sans inférence d'autorisation. Cartographie standalone candidate : 163 outils, contre 160 sur la base ; tests et documentation mis à jour. Pas de déploiement attesté pour ce lot.
