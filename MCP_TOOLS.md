@@ -199,3 +199,11 @@ Les cinq constats ont motivé des corrections candidates : détection des erreur
 ### S2 quarantine — deuxième revue : maintien de lease et état frais (10/11/2026)
 
 L'opération refuse tout Live State STALE, même avec un ancien alignement. Le verrou doit conserver au moins 140 secondes à chaque admission avant SSH ; la session, le Bootstrap Receipt et la tâche sont réobservés après le préflight ; S2 vérifie l'heure et la date limite du lock avant tout déplacement. L'absence d'un domaine dans Plesk n'est acceptée qu'avec code retour grep=1 via here-string sans SIGPIPE. Tout échec de ces contrôles bloque. Aucune suppression exécutée.
+
+## Lecture directe du catalogue natif MCP
+
+- `mcp_get_capability_catalogue` : pagination des noms, titres, surfaces et empreintes des outils enregistres (offset optionnel, limite 1 a 100, defaut 50).
+- `mcp_get_capability_contract` : contrat enregistre exact, recherche par `name`.
+- `mcp_get_tool_schema` : schema d'entree et empreinte du contrat, recherche par `name`.
+
+Ces trois outils read-only reutilisent le registre de fonctions existant. Ils ne conferent aucune permission et ne prouvent pas la disponibilite cote client. Une fonction absente renvoie `CAPABILITY_NOT_REGISTERED`.
