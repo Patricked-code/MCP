@@ -1,5 +1,11 @@
 # SUIVI.md
 
+## 2026-12-02 — Lot candidat de six capacités de dépendances (#235)
+
+- MCP-CAP-0015/0016/0017/0020/0209/0210 : six lectures natives de la Governed Task Queue existante via `projectTaskDependencies`, sans nouveau stockage ni autorité. Graphe, analyse, cycles exacts, chaîne critique structurelle, dépendances directes et travaux bloqués ; résultats paginés et révision de source. Aucun claim ou droit déduit.
+- Preuve locale Node 22 : RED 8/8 (module absent), GREEN 8/8, typecheck strict du module réussi, blobs Git vérifiés. CI complète, fusion et certification serveur/client restent à obtenir au SHA exact. Préflight V1715 FULLY_ALIGNED ; 43 PR ouvertes examinées, aucun chevauchement sur quatre fichiers de code/tests ; documents et cartographie partagés à réconcilier.
+- **NEXT_ACTION** : contrôler CI, fusion protégée et Governed Deploy puis poursuivre les lots indépendants du catalogue commun.
+
 ## 2026-12-02 — Extension du catalogue natif MCP (#504)
 
 - Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.
