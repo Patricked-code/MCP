@@ -61,3 +61,43 @@ test('canonical repository bytes and declared actions compose through the observ
   assert.equal(r.executionAuthorized, false); assert.equal(r.sourceAuthorityAttested, false);
   assert.equal(r.persisted, false); assert.equal(r.transitionReceipt, null);
 });
+
+import { projectObservationConsumption } from '../src/capabilityProduction/consumption.js';
+test('native inventory batch composes with versioned consumer mappings against the canonical definition', () => {
+  const sources = {
+    index: readFileSync(new URL('../docs/governance/mcp-capability-requirements-index-20261202.json', import.meta.url)),
+    cartography: readFileSync(new URL('../.mcp/function-cartography.json', import.meta.url)),
+    definition: readFileSync(new URL('../src/capabilityProduction/definition.json', import.meta.url))
+  };
+  const gitBlob = (bytes: Buffer) => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+  const revision = 'a'.repeat(40), definitionRevision = 'b'.repeat(40), catalogueDigest = 'c'.repeat(64), inventoryDigest = 'd'.repeat(64);
+  const generatedAt = '2026-12-03T16:36:11.000Z', asOf = '2026-12-03T16:36:12.000Z';
+  const tools = cartography.tools;
+  const expectation = { capabilityId: 'MCP-CAP-0154', profile: 'HTTP', revision, definitionRevision, indexBlob: gitBlob(sources.index), cartographyBlob: gitBlob(sources.cartography), definitionBlob: gitBlob(sources.definition) };
+  // Actual repository bytes; simulated native envelope, not a live attestation.
+  const repository = 'fixture';
+  const fixture = {
+    schemaVersion: 1, repository, generatedAt, contradictions: [],
+    source: { liveStateVersion: 1, githubHead: revision, runtimeRevision: revision, inventoryDigest, catalogueDigest, taskStoreRevision: 250 },
+    workQueue: { storeRevision: 250 },
+    catalogue: { catalogueDigest, catalogDigest: catalogueDigest, registeredToolCount: tools.length, tools },
+    liveState: { repository, stateVersion: 1, freshness: 'CURRENT', maxAgeSeconds: 60, lastReconciledAt: generatedAt, inventory: { status: 'CURRENT', evidenceHead: revision, sourceDigest: inventoryDigest }, github: { status: 'CURRENT', head: revision }, s1: { status: 'CURRENT', head: revision, originMain: revision, workingTreeClean: true }, runtime: { status: 'CURRENT', revision, health: 'healthy', containerStatus: 'running' }, alignment: { global: 'FULLY_ALIGNED' }, contradictions: [], capabilities: { status: 'CURRENT', catalogueDigest, registeredToolCount: tools.length, contradictions: [] } }
+  };
+  const batch = buildObservationBatch(sources, expectation, fixture, asOf);
+  assert.equal(batch.status, 'OBSERVED_MATCH', batch.reasons.join(','));
+  assert.equal(batch.evidence?.bindingVersion, 2);
+  const projected = projectObservationConsumption(batch, asOf);
+  assert.equal(projected.status, 'PROJECTED', projected.reasons.join(','));
+  assert.equal(projected.actions.length, 4);
+  assert.equal(projected.actions.flatMap(a => a.bindings).length, 12);
+  for (const a of projected.actions) {
+    assert.ok(d.actions.some(x => x.id === a.actionId));
+    assert.equal(a.admission, 'NOT_EVALUATED');
+    for (const input of a.bindings) {
+      assert.ok(d.fields.some(f => f.id === input.fieldId));
+      assert.ok(batch.outputVersions.some(o => o.outputId === input.sourceOutputId));
+    }
+  }
+  assert.equal(projected.transitionReceipt, null);
+  assert.equal(projected.persisted, false);
+});
