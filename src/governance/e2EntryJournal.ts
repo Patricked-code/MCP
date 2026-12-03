@@ -42,7 +42,7 @@ export type E2JournalPort=Readonly<{
   Promise<{ok:boolean;status:number|null;json:unknown}>;
 }>;
 export const defaultE2JournalPort:E2JournalPort={
- request:createE2JournalRequest({legacy:githubJsonRequestWithServerCredential,request:githubJsonRequest})
+ request:createE2JournalRequest({journalRoot:ROOT,legacy:githubJsonRequestWithServerCredential,request:githubJsonRequest})
 };
 const digest=(v:string)=>createHash('sha256').update(v,'utf8').digest('hex');
 const shaOrNull=(v:string|null)=>v===null||/^[0-9a-f]{40}$/.test(v);
