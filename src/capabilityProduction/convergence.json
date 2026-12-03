@@ -1,0 +1,194 @@
+{
+  "moduleName": "Mcpwork",
+  "internalModulePath": "src/capabilityProduction",
+  "kind": "NON_AUTHORITATIVE_CONVERGENCE_PLAN",
+  "version": 1,
+  "sourceComment": 7337138363,
+  "consolidatedCheckpoint": 7336832683,
+  "baselineCommit": "9de4aa6ae6a1f2b4f180241c54ec6be5ce2b30bb",
+  "baselineDefinitionBlob": "e8aecea198197cbc651cd7fcda15c1569c9d188f",
+  "improvements": [
+    {
+      "id": "AM-01",
+      "title": "Compatibilité des contrats historiques",
+      "tranche": "A/F",
+      "disposition": "COVERED",
+      "reason": "Historique 172 et index préservés; comparaison comportementale et compatibilité runtime restantes",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-02",
+      "title": "Versionnement définitions et mappings",
+      "tranche": "A/B",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "schemaVersion existante; version de mapping et empreinte de définition à ajouter",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-03",
+      "title": "Provenance et empreintes",
+      "tranche": "A/B/C",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Sources référencées; empreintes et lineage des sorties à construire",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-04",
+      "title": "Bindings typés observés",
+      "tranche": "B",
+      "disposition": "COVERED",
+      "reason": "Plan B prévoit bindings; aucune liaison exécutée par le module",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-05",
+      "title": "Reprise après interruption",
+      "tranche": "C/D",
+      "disposition": "COVERED",
+      "reason": "Reprise planifiée; adaptateur et test interruption manquants",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-06",
+      "title": "Idempotence",
+      "tranche": "C/D",
+      "disposition": "COVERED",
+      "reason": "Idempotence planifiée; preuve de rejeu manquante",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-07",
+      "title": "Isolation des lots",
+      "tranche": "D/E",
+      "disposition": "COVERED",
+      "reason": "37 routes conditionnelles; isolation opérationnelle à prouver",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-08",
+      "title": "Invalidation ciblée",
+      "tranche": "C/D",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Invalidation sélective par dépendance/version sans effacement à préciser",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-09",
+      "title": "Transitions selon consommateur",
+      "tranche": "D",
+      "disposition": "COVERED",
+      "reason": "Transitions selon critères et entrées; code restant",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-10",
+      "title": "Résultats partiels",
+      "tranche": "B/D",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Sorties partielles utilisables par consommateur avec inconnues explicites",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-11",
+      "title": "Concurrence existante",
+      "tranche": "C/E",
+      "disposition": "EXISTING",
+      "reason": "Task Queue et gouvernance existantes; adaptateur non réalisé",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-12",
+      "title": "Réconciliation des autorités",
+      "tranche": "B/C/D",
+      "disposition": "COVERED",
+      "reason": "Current State et journal prévus; réconciliation des projections à tester",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-13",
+      "title": "Réutilisation des producteurs",
+      "tranche": "A/B/E",
+      "disposition": "EXISTING",
+      "reason": "50 producteurs et 89 cibles qualifiées nominalement; invocation non prouvée",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-14",
+      "title": "Autorisation au moment de l'action",
+      "tranche": "E/F",
+      "disposition": "EXISTING",
+      "reason": "Autorités existantes conservées; contrôle au moment de l'action obligatoire",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-15",
+      "title": "Activation progressive",
+      "tranche": "F",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Activation par incréments testés, pas de bascule globale",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-16",
+      "title": "Réversibilité non destructive",
+      "tranche": "F",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Désactivation additive et tests de restauration si stockage modifié",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-17",
+      "title": "Observabilité blocages",
+      "tranche": "C/D",
+      "disposition": "COVERED",
+      "reason": "Blocages et raisons prévus; projection observable à construire",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-18",
+      "title": "Certification distincte",
+      "tranche": "F",
+      "disposition": "COVERED",
+      "reason": "CI, runtime, client distincts; aucune certification déduite",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-19",
+      "title": "Productivité mesurée",
+      "tranche": "C/F",
+      "disposition": "DELTA_REQUIRED",
+      "reason": "Compteurs distincts actions/tests/commits/transitions/certifications à partir de preuves",
+      "operationalImplementationAttested": false
+    },
+    {
+      "id": "AM-20",
+      "title": "Coopération multiconversation",
+      "tranche": "A/C",
+      "disposition": "EXISTING",
+      "reason": "Issue #235 et sources persistantes; intégration de cette contribution",
+      "operationalImplementationAttested": false
+    }
+  ],
+  "nextPilot": {
+    "capabilityId": "MCP-CAP-0154",
+    "producer": "mcp_get_current_state_inventory",
+    "requireExactRevision": true,
+    "requireFreshness": true,
+    "distinguishProfiles": true,
+    "requireIndependentRequirements": true,
+    "executionAuthorized": false
+  },
+  "existingAuthorities": [
+    "CAT",
+    "QUEUE",
+    "CUG",
+    "GRT",
+    "UAES",
+    "Live State",
+    "operational journal",
+    "GitHub-first",
+    "Governed Deploy"
+  ],
+  "newAuthority": false,
+  "executionAuthorized": false
+}
