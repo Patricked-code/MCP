@@ -99,7 +99,7 @@ export function evaluateDockerMaintenance(o: Observation): Decision {
   }
 
   const hour = new Date(o.nowMs).getUTCHours();
-  if ([22, 23, 0, 1].includes(hour)) {
+  if ([1, 2, 3, 4].includes(hour)) {
     return result('WAIT', 'PROTECTED_BACKUP_WINDOW');
   }
   if (![o.producers, o.deployment, o.conflicts].every(
