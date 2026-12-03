@@ -26,6 +26,7 @@ function setup(registry: unknown = fixture(), secret: string | null = 'fixture-o
   assert.ok(module, 'E2 dedicated credential routing is absent');
   const calls: string[] = [];
   const request = module.createE2JournalRequest({
+    journalRoot: ROOT,
     readRegistry: async () => registry,
     readDedicated: async path => { calls.push('file:' + path); return secret; },
     sharedTokenFile: sharedPath,
