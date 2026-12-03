@@ -6,7 +6,6 @@ import { constants } from 'node:fs';
 import { open, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const ROOT = '/repos/Patricked-code/MCP/issues/359/comments';
 const DEDICATED = '/app/secrets/github_token_e2_journal';
 const SHARED = '/app/secrets/github_token';
 const OWNER = 'Patricked-code';
@@ -16,6 +15,7 @@ type Options = { method?: 'GET' | 'POST'; jsonBody?: unknown };
 type Reply = { ok: boolean; status: number | null; json: unknown };
 type Request = (endpoint: string, options?: Options) => Promise<Reply>;
 type Dependencies = {
+  journalRoot: string; // Canonical internal constant from e2EntryJournal.ts.
   legacy: Request;
   request: (credential: string, endpoint: string, options?: Options) => Promise<Reply>;
   readRegistry?: () => Promise<unknown>;
@@ -26,10 +26,11 @@ const record = (value: unknown): Record<string, unknown> | null =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
     ? value as Record<string, unknown> : null;
 
-function journalEndpoint(endpoint: string, method: 'GET' | 'POST'): boolean {
-  if (method === 'POST') return endpoint === ROOT;
-  return endpoint === ROOT || /^\/repos\/Patricked-code\/MCP\/issues\/359\/comments\?per_page=100&page=[1-9][0-9]*$/.test(endpoint)
-    || /^\/repos\/Patricked-code\/MCP\/issues\/comments\/[1-9][0-9]*$/.test(endpoint);
+function journalEndpoint(endpoint: string, method: 'GET' | 'POST', root: string, readbackRoot: string): boolean {
+  if (method === 'POST') return endpoint === root;
+  return endpoint === root
+    || (endpoint.startsWith(root + '?') && /^per_page=100&page=[1-9][0-9]*$/.test(endpoint.slice(root.length + 1)))
+    || (endpoint.startsWith(readbackRoot) && /^[1-9][0-9]*$/.test(endpoint.slice(readbackRoot.length)));
 }
 
 // A valid legacy registry without the opt-in remains compatible. Once the
@@ -63,11 +64,18 @@ export async function readProtectedE2Credential(file: string): Promise<string | 
 }
 
 export function createE2JournalRequest(deps: Dependencies): Request {
+  // The E2 journal owns this fixed repository boundary; never derive it from a
+  // selected TargetScope, tool argument or credential configuration.
+  const root = deps.journalRoot;
+  if (!/^\/repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/359\/comments$/.test(root)) {
+    throw new Error('E2_JOURNAL_ROUTE_INVALID');
+  }
+  const readbackRoot = root.slice(0, -'359/comments'.length) + 'comments/';
   const readRegistry = deps.readRegistry ?? (async () => JSON.parse(await readFile(
     process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json', 'utf8')) as unknown);
   const readDedicated = deps.readDedicated ?? readProtectedE2Credential;
   return async (endpoint, options) => {
-    if (!journalEndpoint(endpoint, options?.method ?? 'GET')) return deps.legacy(endpoint, options);
+    if (!journalEndpoint(endpoint, options?.method ?? 'GET', root, readbackRoot)) return deps.legacy(endpoint, options);
     try {
       const selection = select(await readRegistry(), deps.sharedTokenFile ?? (process.env.GITHUB_TOKEN_FILE || SHARED));
       if (selection === 'LEGACY') return deps.legacy(endpoint, options);
