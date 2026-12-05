@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectGithubCredentialAccess } from '../src/github/credentialAccessProjection.js';
-import { collectDurableGithubCredentialAccessProjection } from '../src/tools/durableAccounts.js';
 import type { DurableGithubIdentityObservation } from '../src/github/identityResolution.js';
+
+// Match the existing githubConnectionObservation test bootstrap. The collector
+// uses injected dependencies; no real server, key or provider token is needed.
+process.env.MCP_AUTH_TOKEN ??= 'mcp-unit-test-value-20260805-abcdef';
+process.env.S1_HOST ??= '127.0.0.1';
+process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
+process.env.S2_HOST ??= '127.0.0.1';
+process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
+
+const { collectDurableGithubCredentialAccessProjection } = await import('../src/tools/durableAccounts.js');
 
 const NOW = '2026-12-05T22:00:00.000Z';
 const primary = {owner:'alice',type:'user',tokenFile:'/app/secrets/fixture_primary',
