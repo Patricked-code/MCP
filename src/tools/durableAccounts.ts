@@ -17,6 +17,7 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
+import { projectGithubCredentialAccess } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
 const SECRET_PREFIX = '/app/secrets/';
@@ -26,6 +27,9 @@ export type DurableGithubAccountConfig = {
   type?: string;
   role?: string;
   tokenFile?: string;
+  credentialRef?: string;
+  e2JournalTokenFile?: string;
+  e2JournalCredentialRef?: string;
   status?: string;
 };
 type AccountsFile = { defaultTargetOwner?: string; accounts?: DurableGithubAccountConfig[] };
@@ -355,6 +359,35 @@ export async function loadDurableGithubIdentityObservations(
     Array.isArray(cfg.accounts) ? cfg.accounts : [],
     dependencies
   );
+}
+
+/** Internal read-only projection; no new transport or permission. */
+export async function loadDurableGithubCredentialAccessProjection(
+  dependencies: DurableGithubIdentityObservationDependencies = {}
+) {
+  const cfg = await readJson();
+  const accounts = Array.isArray(cfg?.accounts) ? cfg.accounts : [];
+  return collectDurableGithubCredentialAccessProjection(accounts, dependencies);
+}
+
+export async function collectDurableGithubCredentialAccessProjection(
+  accounts: DurableGithubAccountConfig[],
+  dependencies: DurableGithubIdentityObservationDependencies = {}
+) {
+  const now = dependencies.now ?? (() => new Date());
+  const declared = projectGithubCredentialAccess(accounts, [], now().toISOString());
+  if (declared.status === 'CONFLICT') return declared;
+  // Reuse the established observer, not the dedicated E2 secret or a new store.
+  const observed = await collectDurableGithubIdentityObservations(
+    accounts.filter(account => typeof account?.credentialRef === 'string'
+      && typeof account?.tokenFile === 'string'
+      && declared.bindings.some(binding => binding.purpose === 'account'
+        && binding.credentialRef === account.credentialRef
+        && binding.owner.toLowerCase() === String(account.owner).toLowerCase()
+        && binding.accountType === account.type)),
+    dependencies
+  );
+  return projectGithubCredentialAccess(accounts, observed, now().toISOString());
 }
 
 export async function loadDurableGithubObservationBatch(
