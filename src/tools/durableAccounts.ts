@@ -17,7 +17,8 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
-import { projectGithubCredentialAccess } from '../github/credentialAccessProjection.js';
+import { projectGithubCredentialAccess, projectGithubCredentialResources, MAX_CREDENTIAL_REPOSITORY_TARGETS,
+  type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
 const SECRET_PREFIX = '/app/secrets/';
@@ -388,6 +389,50 @@ export async function collectDurableGithubCredentialAccessProjection(
     dependencies
   );
   return projectGithubCredentialAccess(accounts, observed, now().toISOString());
+}
+
+/** Internal IAM-06 adapter. Targets are explicit; no broad scan, no E2 read,
+ * no fallback to another credential on refusal. Reuses one observer batch.
+ */
+export async function collectDurableGithubCredentialResourceInventory(
+  accounts: DurableGithubAccountConfig[],
+  targets: readonly CredentialRepositoryTarget[],
+  dependencies: DurableGithubIdentityObservationDependencies = {}
+) {
+  const now = dependencies.now ?? (()=>new Date());
+  const declared = projectGithubCredentialAccess(accounts,[],now().toISOString());
+  const bounded = Array.isArray(targets) && targets.length<=MAX_CREDENTIAL_REPOSITORY_TARGETS;
+  const placeholders: CredentialRepositoryEvidence[] = bounded
+    ? targets.map(target=>({target,principalGithubUserId:null,observation:null}))
+    : [];
+  const preflight = projectGithubCredentialResources(declared,
+    bounded ? placeholders : Array.from({length:MAX_CREDENTIAL_REPOSITORY_TARGETS+1},()=>null!) ,now().toISOString());
+  if (preflight.status==='CONFLICT' || !targets.length) return {access:declared,inventory:preflight};
+  const requestedAccounts = accounts.filter(account=>targets.some(t=>
+    t.accountOwner.toLowerCase()===String(account.owner).toLowerCase()
+    && t.accountType===account.type && t.credentialRef===account.credentialRef));
+  const batch = await collectDurableGithubObservationBatch(requestedAccounts,dependencies);
+  const access = projectGithubCredentialAccess(accounts,batch.identityObservations,now().toISOString());
+  if (access.status==='CONFLICT')
+    return {access,inventory:projectGithubCredentialResources(access,placeholders,now().toISOString())};
+  const repositoryReads = new Map<string,ReturnType<DurableGithubObservationBatch['observeRepository']>>();
+  const evidence = await Promise.all(targets.map(async (target):Promise<CredentialRepositoryEvidence>=>{
+    const binding = access.bindings.find(b=>b.purpose==='account' && b.credentialRef===target.credentialRef
+      && b.owner.toLowerCase()===target.accountOwner.toLowerCase() && b.accountType===target.accountType);
+    const identity = batch.identityObservations.find(o=>o.owner.toLowerCase()===target.accountOwner.toLowerCase()
+      && o.type===target.accountType);
+    if (binding?.status!=='VERIFIED' || !binding.principal || !identity?.authenticationContextId)
+      return {target,principalGithubUserId:null,observation:null};
+    const [owner,name] = target.repositoryFullName.split('/') as [string,string];
+    const requestKey = identity.authenticationContextId+'|'+target.repositoryFullName.toLowerCase();
+    let pending = repositoryReads.get(requestKey);
+    if (!pending) {
+      pending=batch.observeRepository(identity.authenticationContextId,{owner,name});
+      repositoryReads.set(requestKey,pending);
+    }
+    return {target,principalGithubUserId:binding.principal.githubUserId,observation:await pending};
+  }));
+  return {access,inventory:projectGithubCredentialResources(access,evidence,now().toISOString())};
 }
 
 export async function loadDurableGithubObservationBatch(

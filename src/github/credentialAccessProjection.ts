@@ -6,6 +6,7 @@
  * No I/O, secret values, new persistence, transport selection or grants.
  */
 import type { DurableGithubIdentityObservation } from './identityResolution.js';
+import type { DurableGithubRepositoryObservation } from './repositoryResolution.js';
 
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
@@ -132,5 +133,134 @@ export function projectGithubCredentialAccess(
     bindings: bindings.sort((a,b)=>key(a.owner,a.accountType).localeCompare(key(b.owner,b.accountType))
       || a.purpose.localeCompare(b.purpose)),
     reasons: [...reasons].sort(), grantsPermission:false, writesPerformed:false
+  };
+}
+
+
+/** IAM-06: explicit, bounded resource observations. Never a permission grant.
+ * Stable GitHub numeric IDs supplement (do not replace) GitRegistry mappings.
+ * Only an internal producer may associate observations with an authenticated
+ * slot; untrusted callers must not supply evidence to an authorization gate.
+ */
+export type CredentialRepositoryTarget = {
+  credentialRef: string; accountOwner: string; accountType: AccountType;
+  repositoryFullName: string;
+};
+export type CredentialRepositoryEvidence = {
+  target: CredentialRepositoryTarget;
+  principalGithubUserId: number | null;
+  observation: DurableGithubRepositoryObservation | null;
+};
+export type GithubCredentialResourceInventory = {
+  status: 'OBSERVED' | 'PARTIAL' | 'CONFLICT';
+  observedAt: string | null;
+  coverage: 'EXPLICIT_TARGETS_ONLY';
+  resources: Array<{ githubRepositoryId: number; fullName: string }>;
+  observations: Array<{
+    credentialRef: string; accountOwner: string; accountType: AccountType;
+    requestedFullName: string; githubRepositoryId: number | null;
+    status: 'VISIBLE' | 'DENIED' | 'UNVERIFIED'; observedAt: string | null;
+    effectivePermissions: 'UNVERIFIED';
+  }>;
+  reasons: string[];
+  grantsPermission: false;
+  writesPerformed: false;
+};
+export const MAX_CREDENTIAL_REPOSITORY_TARGETS = 100;
+const repoNameValid = (v: unknown): v is string =>
+  typeof v === 'string' && /^[A-Za-z0-9_.-]{1,100}$/.test(v) && v !== '.' && v !== '..';
+const repoFullNameValid = (v: unknown): v is string => {
+  if (typeof v !== 'string') return false;
+  const [owner, name, ...rest] = v.split('/');
+  return rest.length === 0 && loginValid(owner) && repoNameValid(name);
+};
+const positiveId = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isSafeInteger(v) && v > 0;
+const freshAt = (v: unknown, at: string): v is string =>
+  dateValid(v) && Date.parse(v) <= Date.parse(at) && Date.parse(at) - Date.parse(v) <= MAX_AGE_MS;
+const targetKey = (t: CredentialRepositoryTarget) =>
+  [t.credentialRef,key(t.accountOwner,t.accountType),t.repositoryFullName.toLowerCase()].join('|');
+
+function targetBinding(access: GithubCredentialAccessProjection, t: CredentialRepositoryTarget) {
+  return access.bindings.find(b => b.purpose === 'account' && b.credentialRef === t.credentialRef
+    && b.accountType === t.accountType && b.owner.toLowerCase() === t.accountOwner.toLowerCase());
+}
+
+export function projectGithubCredentialResources(
+  access: GithubCredentialAccessProjection,
+  evidence: readonly CredentialRepositoryEvidence[],
+  observedAt: string
+): GithubCredentialResourceInventory {
+  const at = dateValid(observedAt) ? observedAt : null;
+  const empty = { observedAt: at, coverage: 'EXPLICIT_TARGETS_ONLY' as const,
+    resources: [], observations: [], grantsPermission: false as const, writesPerformed: false as const };
+  const conflict = (reason: string): GithubCredentialResourceInventory =>
+    ({ ...empty, status:'CONFLICT', reasons:[reason] });
+  if (!at || !Array.isArray(evidence) || evidence.length > MAX_CREDENTIAL_REPOSITORY_TARGETS)
+    return conflict('RESOURCE_INPUT_INVALID_OR_LIMIT');
+  if (access.status === 'CONFLICT') return conflict('CREDENTIAL_PROJECTION_CONFLICT');
+  const seen = new Set<string>();
+  const byId = new Map<number,string>();
+  const byName = new Map<string,number>();
+  const reasons = new Set<string>();
+  const observations: GithubCredentialResourceInventory['observations'] = [];
+  for (const e of evidence) {
+    const t = e?.target;
+    if (!t || !refValid(t.credentialRef) || !loginValid(t.accountOwner)
+        || !typeValid(t.accountType) || !repoFullNameValid(t.repositoryFullName))
+      return conflict('RESOURCE_TARGET_INVALID');
+    const k = targetKey(t);
+    if (seen.has(k)) return conflict('RESOURCE_TARGET_DUPLICATE');
+    seen.add(k);
+    const binding = targetBinding(access,t);
+    if (!binding) return conflict('RESOURCE_TARGET_NOT_BOUND');
+    const o = e.observation;
+    const targetName = t.repositoryFullName.toLowerCase();
+    const row: GithubCredentialResourceInventory['observations'][number] = {
+      credentialRef:t.credentialRef, accountOwner:binding.owner, accountType:t.accountType,
+      requestedFullName:targetName, githubRepositoryId:null, status:'UNVERIFIED',
+      observedAt:null, effectivePermissions:'UNVERIFIED'
+    };
+    if (e.principalGithubUserId !== null && (!positiveId(e.principalGithubUserId)
+        || e.principalGithubUserId !== binding.principal?.githubUserId))
+      return conflict('RESOURCE_PRINCIPAL_MISMATCH');
+    if (binding.status !== 'VERIFIED' || !binding.principal || e.principalGithubUserId === null
+        || !freshAt(access.observedAt,at) || !freshAt(binding.observedAt,at) || !o) {
+      reasons.add('RESOURCE_EVIDENCE_UNVERIFIED');
+    } else if (!freshAt(o.observedAt,at) || Date.parse(o.observedAt) < Date.parse(binding.observedAt!)) {
+      reasons.add('RESOURCE_EVIDENCE_STALE_OR_UNORDERED');
+    } else if (!repoFullNameValid(o.requestedFullName) || o.requestedFullName.toLowerCase() !== targetName) {
+      return conflict('RESOURCE_REQUEST_MISMATCH');
+    } else if (o.status === 'PERMISSION_DENIED' || o.status === 'AUTH_INVALID') {
+      row.status='DENIED'; row.observedAt=o.observedAt; reasons.add('RESOURCE_ACCESS_DENIED');
+    } else if (o.status !== 'VERIFIED' || o.freshness !== 'CURRENT' || !o.repository) {
+      reasons.add('RESOURCE_EVIDENCE_UNVERIFIED');
+    } else {
+      const r = o.repository;
+      if (!positiveId(r.githubRepositoryId) || !loginValid(r.owner) || !repoNameValid(r.name)
+          || !typeValid(r.ownerType) || !repoFullNameValid(r.fullName)
+          || r.fullName.toLowerCase() !== targetName
+          || r.fullName.toLowerCase() !== (r.owner+'/'+r.name).toLowerCase()
+          || (r.owner.toLowerCase() === t.accountOwner.toLowerCase() && r.ownerType !== t.accountType))
+        return conflict('RESOURCE_PROVIDER_IDENTITY_MISMATCH');
+      const id = r.githubRepositoryId;
+      if ((byId.has(id) && byId.get(id)!==targetName)
+          || (byName.has(targetName) && byName.get(targetName)!==id))
+        return conflict('RESOURCE_ID_NAME_CONFLICT');
+      byId.set(id,targetName); byName.set(targetName,id);
+      row.githubRepositoryId=id; row.status='VISIBLE'; row.observedAt=o.observedAt;
+    }
+    observations.push(row);
+  }
+  if (!evidence.length) reasons.add('NO_RESOURCE_TARGETS');
+  return {
+    ...empty, status:reasons.size ? 'PARTIAL' : 'OBSERVED',
+    resources:[...byId].map(([githubRepositoryId,fullName])=>({githubRepositoryId,fullName}))
+      .sort((a,b)=>a.githubRepositoryId-b.githubRepositoryId),
+    observations:observations.sort((a,b)=>targetKey({credentialRef:a.credentialRef,accountOwner:a.accountOwner,
+      accountType:a.accountType,repositoryFullName:a.requestedFullName}).localeCompare(targetKey({
+      credentialRef:b.credentialRef,accountOwner:b.accountOwner,accountType:b.accountType,
+      repositoryFullName:b.requestedFullName}))),
+    reasons:[...reasons].sort()
   };
 }
