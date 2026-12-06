@@ -15,7 +15,7 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { collectDurableGithubCredentialAccessProjection, collectDurableGithubCredentialResourceInventory, collectDurableGithubCredentialRegistryProjection } = await import('../src/tools/durableAccounts.js');
+const { collectDurableGithubCredentialAccessProjection, collectDurableGithubCredentialResourceInventory, collectDurableGithubCredentialRegistryProjection, durableRepositoryListIdentity, summarizeDurableRepositoryListIdentities } = await import('../src/tools/durableAccounts.js');
 
 const NOW = '2026-12-05T22:00:00.000Z';
 const primary = {owner:'alice',type:'user',tokenFile:'/app/secrets/fixture_primary',
@@ -420,4 +420,23 @@ test('IAM-17 missing or inconsistent policy link cannot expose a candidate',()=>
   const x=candidateFixture();
   assert.equal(assessGithubCredentialCandidate({...x,consumers:{...x.consumers,links:[]}}).status,'UNVERIFIED');
   assert.equal(assessGithubCredentialCandidate({...x,consumers:{...x.consumers,policyDigest:'b'.repeat(64)}}).status,'UNVERIFIED');
+});
+
+const listRow={id:100,full_name:'Example-Org/Repo',name:'Repo',owner:{login:'example-org'}};
+test('IAM-06 existing list exposes stable ID only from matching HTTP 200 metadata',()=>{
+  assert.deepEqual(durableRepositoryListIdentity(listRow,200),{githubRepositoryId:100,fullName:'example-org/repo'});
+  assert.equal(durableRepositoryListIdentity(listRow,403),null);
+  assert.equal(durableRepositoryListIdentity({...listRow,id:'100'},200),null);
+  assert.equal(durableRepositoryListIdentity({...listRow,id:Number.MAX_SAFE_INTEGER+1},200),null);
+  assert.equal(durableRepositoryListIdentity({...listRow,owner:{login:'other'}},200),null);
+  assert.equal(durableRepositoryListIdentity({...listRow,name:'other'},200),null);
+  assert.equal(durableRepositoryListIdentity({...listRow,full_name:'Example-Org/Repo\\nforged'},200),null);
+});
+test('IAM-06 list deduplication retains ID/name conflicts and never asserts completeness',()=>{
+  const x={githubRepositoryId:100,fullName:'example-org/repo'};
+  const y={githubRepositoryId:101,fullName:'example-org/repo'};
+  const z={githubRepositoryId:100,fullName:'example-org/renamed'};
+  const w={githubRepositoryId:102,fullName:'example-org/other'};
+  assert.deepEqual(summarizeDurableRepositoryListIdentities([x,x,y,z,w]),{observations:5,distinctIds:3,distinctNames:3,conflictingIds:1,conflictingNames:1,consistentDistinctIds:1});
+  assert.deepEqual(summarizeDurableRepositoryListIdentities([]),{observations:0,distinctIds:0,distinctNames:0,conflictingIds:0,conflictingNames:0,consistentDistinctIds:0});
 });

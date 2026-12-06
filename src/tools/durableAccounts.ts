@@ -504,11 +504,54 @@ export async function loadDurableGithubObservationBatch(
   );
 }
 
+/** Metadata from the existing repository-list response only.
+ * Never a GET-repository permission proof or a credential-identity proof.
+ * Reject missing, malformed, unsafe or inconsistent identity metadata.
+ */
+export function durableRepositoryListIdentity(item:unknown, httpStatus:number|null):{githubRepositoryId:number;fullName:string}|null {
+  if(httpStatus!==200 || !item || typeof item!=='object' || Array.isArray(item)) return null;
+  const r=item as Record<string,unknown>;
+  if(typeof r.id!=='number' || !Number.isSafeInteger(r.id) || r.id<=0
+    || typeof r.full_name!=='string' || r.full_name.length>201
+    || !/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(r.full_name)) return null;
+  const [owner,name]=r.full_name.split('/') as [string,string];
+  if(name==='.' || name==='..') return null;
+  const o=r.owner && typeof r.owner==='object' && !Array.isArray(r.owner)
+    ? r.owner as Record<string,unknown> : null;
+  if(!o || typeof o.login!=='string' || o.login.toLowerCase()!==owner.toLowerCase()
+    || typeof r.name!=='string' || r.name.toLowerCase()!==name.toLowerCase()) return null;
+  return {githubRepositoryId:r.id,fullName:r.full_name.toLowerCase()};
+}
+
+/** Deduplication of visible repository metadata, not of credentials or access.
+ * Conflicting ID/name associations remain unresolved, not silently merged.
+ */
+export function summarizeDurableRepositoryListIdentities(
+  rows:readonly {githubRepositoryId:number;fullName:string}[]
+):{observations:number;distinctIds:number;distinctNames:number;conflictingIds:number;conflictingNames:number;consistentDistinctIds:number} {
+  const namesById=new Map<number,Set<string>>();
+  const idsByName=new Map<string,Set<number>>();
+  for(const row of rows) {
+    const names=namesById.get(row.githubRepositoryId)??new Set<string>();
+    const ids=idsByName.get(row.fullName)??new Set<number>();
+    names.add(row.fullName);ids.add(row.githubRepositoryId);
+    namesById.set(row.githubRepositoryId,names);idsByName.set(row.fullName,ids);
+  }
+  let consistentDistinctIds=0;
+  for(const names of namesById.values()) {
+    if(names.size===1 && idsByName.get([...names][0]!)?.size===1) consistentDistinctIds++;
+  }
+  return {observations:rows.length,distinctIds:namesById.size,distinctNames:idsByName.size,
+    conflictingIds:[...namesById.values()].filter(x=>x.size>1).length,
+    conflictingNames:[...idsByName.values()].filter(x=>x.size>1).length,consistentDistinctIds};
+}
+
 async function accountLines(
   account: DurableGithubAccountConfig,
   includeRepos: boolean,
   maxRepos: number,
-  principalEvidence: GitHubAuthenticatedPrincipalEvidence | null
+  principalEvidence: GitHubAuthenticatedPrincipalEvidence | null,
+  listIdentities: {githubRepositoryId:number;fullName:string}[]
 ): Promise<string[]> {
   const owner = clean(account.owner);
   const type = String(account.type ?? 'unknown');
@@ -564,12 +607,18 @@ async function accountLines(
     const repos = await githubJsonRequest(token, endpoint);
     const arr = Array.isArray(repos.json) ? repos.json : [];
     lines.push(`  reposHttp=${repos.status} | reposReturned=${arr.length}`);
+    // Existing bounded list only: no extra provider calls or pagination claims.
+    let listIdsVerified=0;
     for (const item of arr.slice(0, maxRepos)) {
       if (!item || typeof item !== 'object') continue;
       const repo = item as Record<string, unknown>;
       const full = typeof repo.full_name === 'string' ? repo.full_name : 'repo_inconnu';
+      const identity=durableRepositoryListIdentity(repo,repos.ok?repos.status:null);
+      if(identity) { listIdentities.push(identity); listIdsVerified++; }
       lines.push(`    repo=${full} | private=${Boolean(repo.private)} | archived=${Boolean(repo.archived)} | fork=${Boolean(repo.fork)} | branch=${String(repo.default_branch ?? 'main')}`);
+      if(identity) lines.push(`      githubRepositoryId=${identity.githubRepositoryId} | evidence=REPOSITORY_LIST_METADATA_ONLY`);
     }
+    lines.push(`  repoListIdsObserved=${listIdsVerified} | coverage=BOUNDED_LIST_ONLY`);
   }
 
   return lines;
@@ -587,6 +636,7 @@ async function render(includeRepos: boolean, maxRepos: number): Promise<string> 
   lines.push('security=aucun token affiché; chemins secrets limités à /app/secrets/*; lecture seule; aucun clone; aucune suppression; aucune écriture GitHub');
   lines.push('');
   const principalByTokenFile = new Map<string, Promise<GitHubAuthenticatedPrincipalEvidence | null>>();
+  const listIdentities: {githubRepositoryId:number;fullName:string}[]=[];
   for (const account of accounts) {
     const file = tokenPath(account.tokenFile);
     let principal = principalByTokenFile.get(file);
@@ -600,10 +650,15 @@ async function render(includeRepos: boolean, maxRepos: number): Promise<string> 
       account,
       includeRepos,
       maxRepos,
-      principal ? await principal : null
+      principal ? await principal : null,
+      listIdentities
     ));
   }
   if (accounts.length === 0) lines.push('Aucun compte configuré.');
+  if(includeRepos) {
+    lines.push(`repositoryListIdentitySummary=${JSON.stringify(summarizeDurableRepositoryListIdentities(listIdentities))}`);
+    lines.push('repositoryListIdentityCoverage=BOUNDED_LIST_ONLY | effectivePermissions=UNVERIFIED | grantsPermission=false');
+  }
   return lines.join('\n');
 }
 
