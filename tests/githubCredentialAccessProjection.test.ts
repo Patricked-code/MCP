@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubCredentialAccess, projectGithubCredentialResources, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import type { DurableGithubRepositoryObservation } from '../src/github/repositoryResolution.js';
 import type { DurableGithubIdentityObservation } from '../src/github/identityResolution.js';
 
@@ -216,4 +217,92 @@ test('IAM-06 denial never triggers fallback to a different declared slot',async(
   });
   assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests,1);
   assert.equal(r.inventory.observations[0]?.status,'DENIED');assert.equal(r.inventory.resources.length,0);
+});
+
+
+// IAM-11: scope of a successful GET is not a permission grant.
+test('IAM-11 only the exact metadata GET is observed, all other operations remain unverified',()=>{
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[resourceEvidence()],NOW);
+  assert.equal(r.status,'PARTIAL');assert.equal(r.rows.length,1);
+  const row=r.rows[0]!;
+  assert.equal(row.principalGithubUserId,10);assert.equal(row.githubRepositoryId,99);
+  assert.equal(row.declaredPermissions,'UNVERIFIED');
+  assert.deepEqual(row.operations.filter(x=>x.status!=='UNVERIFIED'),[
+    {operation:'repository_metadata_read',status:'OBSERVED_SUCCESS',source:'github_api:get_repository',observedAt:NOW}]);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/fixture_primary|batch-context|\/app\/secrets/);
+});
+test('IAM-11 refuses one slot without borrowing another slot resource ID or proof',()=>{
+  const denied:DurableGithubRepositoryObservation={...repoObservation(),status:'PERMISSION_DENIED',
+    freshness:'UNKNOWN',repository:null,reasonCode:'GITHUB_REPOSITORY_PERMISSION_DENIED'};
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    resourceEvidence(),resourceEvidence(resourceTarget('bob','user',secondary.credentialRef),denied,11)],NOW);
+  const bob=r.rows.find(x=>x.accountOwner==='bob')!;
+  assert.equal(bob.githubRepositoryId,null);assert.equal(bob.principalGithubUserId,11);
+  assert.equal(bob.operations.find(x=>x.operation==='repository_metadata_read')?.status,'OBSERVED_REFUSAL');
+  assert.ok(bob.operations.filter(x=>x.operation!=='repository_metadata_read').every(x=>x.status==='UNVERIFIED'));
+});
+test('IAM-11 stale, unknown and mismatched evidence cannot verify operations',()=>{
+  const stale={...repoObservation(),observedAt:'2026-12-05T21:50:00.000Z'};
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[resourceEvidence(resourceTarget(),stale)],NOW);
+  assert.ok(r.rows[0]?.operations.every(x=>x.status==='UNVERIFIED'&&x.source===null));
+  assert.equal(r.rows[0]?.principalGithubUserId,null);
+  const conflict=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    resourceEvidence(resourceTarget(),repoObservation(),11)],NOW);
+  assert.equal(conflict.status,'CONFLICT');assert.equal(conflict.rows.length,0);
+});
+test('IAM-11 hidden or missing repository is not proof of denied permission',()=>{
+  const missing:DurableGithubRepositoryObservation={...repoObservation(),status:'NOT_FOUND_OR_INVISIBLE',
+    freshness:'UNKNOWN',repository:null,reasonCode:'GITHUB_REPOSITORY_NOT_FOUND_OR_INVISIBLE'};
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    resourceEvidence(resourceTarget(),missing)],NOW);
+  assert.ok(r.rows[0]?.operations.every(x=>x.status==='UNVERIFIED'));
+});
+test('IAM-11 same integrated observer returns the matrix without extra requests',async()=>{
+  let reads=0,requests=0;
+  const r=await collectDurableGithubCredentialResourceInventory([primary,secondary],[resourceTarget()],{
+    now:()=>new Date(NOW),readToken:async()=>{reads++;return 'fixture-a';},
+    observePrincipal:async()=>observation().principal,verifyAccountContext:async()=>true,
+    requestJson:async()=>{requests++;return {ok:true,status:200,
+      json:{id:99,owner:{login:'example-org',type:'Organization'},name:'repo',full_name:'example-org/repo',
+        default_branch:'main',visibility:'private',archived:false,fork:false},oauthScopes:['repo'],tokenExpiresAt:null};}
+  });
+  assert.equal(reads,1);assert.equal(requests,1);
+  assert.equal(r.permissionEvidence.rows[0]?.operations[0]?.status,'OBSERVED_SUCCESS');
+  assert.ok(r.permissionEvidence.rows[0]?.operations.slice(1).every(x=>x.status==='UNVERIFIED'));
+});
+const policyBinding = {bindingId:'fixture-binding',oauthPrincipalId:'oauth:fixture-private',
+  provider:'github',connectionSelector:{owner:'alice',type:'user'},expectedAuthenticatedLogin:'alice',
+  context:{repository:'example-org/repo'},effect:'IDENTITY_ONLY',enabled:true};
+const policyFixture=(bindings:unknown[]=[policyBinding])=>({
+  parse:parseGithubIdentityPolicy({schemaVersion:2,updatedAt:NOW,goal:'fixture',currentSignals:['fixture'],
+    limits:[],requiredSuiviFields:['fixture'],s1GithubDeploymentIdentity:{id:'fixture-deploy',type:'deploy-key',
+      repository:'example-org/repo',fetchAlias:'fixture-alias',contentsRead:true,contentsWrite:false,
+      pushUrl:'disabled://fixture',privateKeyReadableByMcp:false},githubPrincipalBindings:bindings}),
+  digest:'a'.repeat(64)
+});
+test('IAM-12 links existing identity policy selector without pretending consumer invocation',()=>{
+  const r=projectGithubCredentialConsumers(resourceAccess(),policyFixture(),NOW);
+  assert.equal(r.status,'PARTIAL');assert.equal(r.coverage,'IDENTITY_POLICY_DECLARATIONS_ONLY');
+  assert.equal(r.links[0]?.status,'DECLARED_SELECTOR_MATCH');assert.equal(r.links[0]?.credentialRef,primary.credentialRef);
+  assert.equal(r.links[0]?.principalGithubUserId,10);assert.equal(r.links[0]?.effect,'IDENTITY_ONLY');
+  assert.deepEqual(r.deploymentIdentity,{identityId:'fixture-deploy',repositoryFullName:'example-org/repo',
+    contentsReadDeclared:true,contentsWriteDeclared:false,effectivePermissions:'UNVERIFIED'});
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/oauth:fixture-private|fixture-alias|disabled:\/\/fixture|\/app\/secrets/);
+});
+test('IAM-12 disabled, stale and mismatched login cannot link credentials',()=>{
+  const disabled=projectGithubCredentialConsumers(resourceAccess(),policyFixture([{...policyBinding,enabled:false}]),NOW);
+  assert.equal(disabled.links[0]?.status,'DISABLED');assert.equal(disabled.links[0]?.credentialRef,null);
+  const mismatch=projectGithubCredentialConsumers(resourceAccess(),policyFixture([{...policyBinding,
+    expectedAuthenticatedLogin:'bob'}]),NOW);
+  assert.equal(mismatch.links[0]?.status,'DECLARED_UNVERIFIED');assert.equal(mismatch.links[0]?.credentialRef,null);
+  const stale=projectGithubCredentialConsumers(resourceAccess(),policyFixture(),'2026-12-05T22:06:00.000Z');
+  assert.equal(stale.links[0]?.status,'DECLARED_UNVERIFIED');
+});
+test('IAM-12 invalid or duplicate policy cannot produce credential links',()=>{
+  const duplicated=projectGithubCredentialConsumers(resourceAccess(),policyFixture([policyBinding,policyBinding]),NOW);
+  assert.equal(duplicated.status,'CONFLICT');assert.equal(duplicated.links.length,0);
+  const bad=projectGithubCredentialConsumers(resourceAccess(),{...policyFixture(),digest:null},NOW);
+  assert.equal(bad.status,'PARTIAL');assert.equal(bad.links.length,0);assert.equal(bad.deploymentIdentity,null);
 });

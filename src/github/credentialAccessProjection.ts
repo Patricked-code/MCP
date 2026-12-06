@@ -7,6 +7,7 @@
  */
 import type { DurableGithubIdentityObservation } from './identityResolution.js';
 import type { DurableGithubRepositoryObservation } from './repositoryResolution.js';
+import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
 
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
@@ -263,4 +264,147 @@ export function projectGithubCredentialResources(
       repositoryFullName:b.requestedFullName}))),
     reasons:[...reasons].sort()
   };
+}
+
+/** IAM-11: evidence of the exact repository GET, not a credential's granted
+ * scopes. Public repository visibility, OAuth scopes and endpoint requirements
+ * cannot authorize other operations. Internal diagnostic projection only.
+ */
+const permissionOperations = [
+  'repository_metadata_read', 'contents_read', 'contents_write',
+  'pull_requests_read', 'pull_requests_write', 'administration_write'
+] as const;
+export type CredentialPermissionOperation = typeof permissionOperations[number];
+export type GithubCredentialPermissionEvidence = {
+  status: 'PARTIAL' | 'CONFLICT';
+  observedAt: string | null;
+  coverage: 'EXPLICIT_REPOSITORY_GET_ONLY';
+  rows: Array<{
+    credentialRef: string; accountOwner: string; accountType: AccountType;
+    principalGithubUserId: number | null; requestedFullName: string;
+    githubRepositoryId: number | null;
+    declaredPermissions: 'UNVERIFIED';
+    operations: Array<{
+      operation: CredentialPermissionOperation;
+      status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL' | 'UNVERIFIED';
+      source: 'github_api:get_repository' | null;
+      observedAt: string | null;
+    }>;
+  }>;
+  reasons: string[];
+  grantsPermission: false;
+  writesPerformed: false;
+};
+export function projectGithubCredentialPermissionEvidence(
+  access: GithubCredentialAccessProjection,
+  evidence: readonly CredentialRepositoryEvidence[],
+  observedAt: string
+): GithubCredentialPermissionEvidence {
+  // Reuse the same account/resource checks, including stable provider identity,
+  // explicit targets, freshness and conflict rejection. No separate probes.
+  const inventory = projectGithubCredentialResources(access, evidence, observedAt);
+  const empty = { observedAt:inventory.observedAt, coverage:'EXPLICIT_REPOSITORY_GET_ONLY' as const,
+    rows:[], grantsPermission:false as const, writesPerformed:false as const };
+  if (inventory.status === 'CONFLICT')
+    return { ...empty,status:'CONFLICT',reasons:inventory.reasons };
+  const rows: GithubCredentialPermissionEvidence['rows'] = inventory.observations.map(row => {
+    const binding = targetBinding(access,{credentialRef:row.credentialRef,accountOwner:row.accountOwner,
+      accountType:row.accountType,repositoryFullName:row.requestedFullName});
+    const observed = row.status === 'VISIBLE' || row.status === 'DENIED';
+    return {
+      credentialRef:row.credentialRef,accountOwner:row.accountOwner,accountType:row.accountType,
+      principalGithubUserId:observed ? binding?.principal?.githubUserId ?? null : null,
+      requestedFullName:row.requestedFullName,githubRepositoryId:row.githubRepositoryId,
+      declaredPermissions:'UNVERIFIED',
+      operations:permissionOperations.map(operation => {
+        const exactProbe = operation === 'repository_metadata_read' && observed;
+        return { operation,
+          status:exactProbe ? (row.status === 'VISIBLE' ? 'OBSERVED_SUCCESS' : 'OBSERVED_REFUSAL') : 'UNVERIFIED',
+          source:exactProbe ? 'github_api:get_repository' : null,
+          observedAt:exactProbe ? row.observedAt : null };
+      })
+    };
+  });
+  return { ...empty,status:'PARTIAL',rows,
+    reasons:[...new Set([...inventory.reasons,'OTHER_OPERATIONS_UNPROBED','DECLARED_PERMISSIONS_UNVERIFIED'])].sort() };
+}
+
+/** IAM-12: declarations from the existing parsed identity policy, never a
+ * consumer session, invocation or admission. A selector match is a possible
+ * dependency, not evidence that the OAuth principal used this credential.
+ * Do not export the OAuth identifier, secret paths or deploy transport aliases.
+ */
+export type GithubCredentialConsumerProjection = {
+  status: 'PARTIAL' | 'CONFLICT';
+  observedAt: string | null;
+  coverage: 'IDENTITY_POLICY_DECLARATIONS_ONLY';
+  policyDigest: string | null;
+  links: Array<{
+    bindingId: string; accountOwner: string; accountType: AccountType;
+    repositoryFullName: string | null; credentialRef: string | null;
+    principalGithubUserId: number | null;
+    status: 'DECLARED_SELECTOR_MATCH' | 'DECLARED_UNVERIFIED' | 'DISABLED';
+    effect: 'IDENTITY_ONLY';
+  }>;
+  deploymentIdentity: { identityId: string; repositoryFullName: string;
+    contentsReadDeclared: boolean; contentsWriteDeclared: boolean;
+    effectivePermissions: 'UNVERIFIED' } | null;
+  reasons: string[];
+  grantsPermission: false;
+  writesPerformed: false;
+};
+export function projectGithubCredentialConsumers(
+  access: GithubCredentialAccessProjection,
+  loadedPolicy: LoadedGithubIdentityPolicy,
+  observedAt: string
+): GithubCredentialConsumerProjection {
+  const at = dateValid(observedAt) ? observedAt : null;
+  const empty = { observedAt:at,coverage:'IDENTITY_POLICY_DECLARATIONS_ONLY' as const,
+    policyDigest:null,links:[],deploymentIdentity:null,
+    grantsPermission:false as const,writesPerformed:false as const };
+  const conflict = (reason:string):GithubCredentialConsumerProjection =>
+    ({...empty,status:'CONFLICT',reasons:[reason]});
+  if (!at || access.status === 'CONFLICT') return conflict('CONSUMER_ACCESS_CONFLICT');
+  if (!loadedPolicy?.parse?.ok || typeof loadedPolicy.digest !== 'string'
+      || !/^[a-f0-9]{64}$/.test(loadedPolicy.digest))
+    return {...empty,status:'PARTIAL',reasons:['IDENTITY_POLICY_UNVERIFIED']};
+  const parsed = parseGithubIdentityPolicy(loadedPolicy.parse.policy);
+  if (!parsed.ok) return conflict('IDENTITY_POLICY_INVALID');
+  const policy = parsed.policy;
+  const deployment = policy.s1GithubDeploymentIdentity;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(deployment.id)
+      || !repoFullNameValid(deployment.repository))
+    return conflict('DEPLOYMENT_IDENTITY_INVALID');
+  const links: GithubCredentialConsumerProjection['links'] = [];
+  const seen = new Set<string>();
+  const reasons = new Set<string>(['CONSUMER_USAGE_UNOBSERVED','DEPLOYMENT_EFFECTIVE_PERMISSIONS_UNVERIFIED']);
+  const declarations = policy.schemaVersion === 2 ? policy.githubPrincipalBindings : [];
+  for (const b of declarations) {
+    if (seen.has(b.bindingId)) return conflict('CONSUMER_BINDING_DUPLICATE');
+    seen.add(b.bindingId);
+    if (b.context?.repository !== undefined && !repoFullNameValid(b.context.repository))
+      return conflict('CONSUMER_RESOURCE_INVALID');
+    const selector = b.connectionSelector;
+    const matches = access.bindings.filter(x => x.purpose === 'account'
+      && x.accountType === selector.type && x.owner.toLowerCase() === selector.owner.toLowerCase());
+    if (matches.length > 1) return conflict('CONSUMER_SELECTOR_AMBIGUOUS');
+    const match = matches[0];
+    const linked = b.enabled && match?.status === 'VERIFIED' && !!match.principal
+      && positiveId(match.principal.githubUserId)
+      && match.principal.login.toLowerCase() === b.expectedAuthenticatedLogin.toLowerCase()
+      && freshAt(access.observedAt,at) && freshAt(match.observedAt,at);
+    if (b.enabled && !linked) reasons.add('CONSUMER_SELECTOR_UNVERIFIED');
+    links.push({bindingId:b.bindingId,accountOwner:selector.owner,accountType:selector.type,
+      repositoryFullName:b.context?.repository?.toLowerCase() ?? null,
+      credentialRef:linked ? match!.credentialRef : null,
+      principalGithubUserId:linked ? match!.principal!.githubUserId : null,
+      status:!b.enabled ? 'DISABLED' : linked ? 'DECLARED_SELECTOR_MATCH' : 'DECLARED_UNVERIFIED',
+      effect:'IDENTITY_ONLY'});
+  }
+  if (!declarations.length) reasons.add('NO_CONSUMER_BINDINGS_DECLARED');
+  return {...empty,status:'PARTIAL',policyDigest:loadedPolicy.digest,
+    links:links.sort((a,b)=>a.bindingId.localeCompare(b.bindingId)),
+    deploymentIdentity:{identityId:deployment.id,repositoryFullName:deployment.repository.toLowerCase(),
+      contentsReadDeclared:deployment.contentsRead,contentsWriteDeclared:deployment.contentsWrite,
+      effectivePermissions:'UNVERIFIED'},reasons:[...reasons].sort()};
 }

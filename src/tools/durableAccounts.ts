@@ -17,7 +17,7 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
-import { projectGithubCredentialAccess, projectGithubCredentialResources, MAX_CREDENTIAL_REPOSITORY_TARGETS,
+import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
@@ -405,16 +405,22 @@ export async function collectDurableGithubCredentialResourceInventory(
   const placeholders: CredentialRepositoryEvidence[] = bounded
     ? targets.map(target=>({target,principalGithubUserId:null,observation:null}))
     : [];
-  const preflight = projectGithubCredentialResources(declared,
-    bounded ? placeholders : Array.from({length:MAX_CREDENTIAL_REPOSITORY_TARGETS+1},()=>null!) ,now().toISOString());
-  if (preflight.status==='CONFLICT' || !targets.length) return {access:declared,inventory:preflight};
+  const initialEvidence = bounded ? placeholders
+    : Array.from({length:MAX_CREDENTIAL_REPOSITORY_TARGETS+1},()=>null!);
+  const preflightAt = now().toISOString();
+  const preflight = projectGithubCredentialResources(declared,initialEvidence,preflightAt);
+  if (preflight.status==='CONFLICT' || !targets.length) return {access:declared,inventory:preflight,
+    permissionEvidence:projectGithubCredentialPermissionEvidence(declared,initialEvidence,preflightAt)};
   const requestedAccounts = accounts.filter(account=>targets.some(t=>
     t.accountOwner.toLowerCase()===String(account.owner).toLowerCase()
     && t.accountType===account.type && t.credentialRef===account.credentialRef));
   const batch = await collectDurableGithubObservationBatch(requestedAccounts,dependencies);
   const access = projectGithubCredentialAccess(accounts,batch.identityObservations,now().toISOString());
-  if (access.status==='CONFLICT')
-    return {access,inventory:projectGithubCredentialResources(access,placeholders,now().toISOString())};
+  if (access.status==='CONFLICT') {
+    const at = now().toISOString();
+    return {access,inventory:projectGithubCredentialResources(access,placeholders,at),
+      permissionEvidence:projectGithubCredentialPermissionEvidence(access,placeholders,at)};
+  }
   const repositoryReads = new Map<string,ReturnType<DurableGithubObservationBatch['observeRepository']>>();
   const evidence = await Promise.all(targets.map(async (target):Promise<CredentialRepositoryEvidence>=>{
     const binding = access.bindings.find(b=>b.purpose==='account' && b.credentialRef===target.credentialRef
@@ -432,7 +438,9 @@ export async function collectDurableGithubCredentialResourceInventory(
     }
     return {target,principalGithubUserId:binding.principal.githubUserId,observation:await pending};
   }));
-  return {access,inventory:projectGithubCredentialResources(access,evidence,now().toISOString())};
+  const at = now().toISOString();
+  return {access,inventory:projectGithubCredentialResources(access,evidence,at),
+    permissionEvidence:projectGithubCredentialPermissionEvidence(access,evidence,at)};
 }
 
 export async function loadDurableGithubObservationBatch(
