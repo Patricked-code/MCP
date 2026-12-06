@@ -3,7 +3,6 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   githubJsonRequest,
-  observeGithubAuthenticatedPrincipal,
   observeGithubAuthenticatedPrincipalEvidence,
   type GitHubAuthenticatedPrincipalEvidence,
   type GitHubJsonResponse
@@ -17,7 +16,10 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
+import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
+  projectGithubCredentialLifecycle, projectGithubCredentialConsumers,
+  type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
@@ -91,6 +93,7 @@ function unavailablePrincipal(
 export type DurableGithubIdentityObservationDependencies = {
   readToken?: (path: string) => Promise<string | null>;
   observePrincipal?: (token: string) => Promise<GithubAuthenticatedPrincipalObservation>;
+  observePrincipalEvidence?: (token: string) => Promise<GitHubAuthenticatedPrincipalEvidence>;
   verifyAccountContext?: (
     token: string,
     owner: string,
@@ -103,6 +106,7 @@ export type DurableGithubIdentityObservationDependencies = {
 
 export type DurableGithubObservationBatch = {
   identityObservations: DurableGithubIdentityObservation[];
+  getPrincipalEvidence?(authenticationContextId: string): GitHubAuthenticatedPrincipalEvidence | null;
   observeRepository(
     authenticationContextId: string,
     repository: { owner: string; name: string }
@@ -220,8 +224,12 @@ export async function collectDurableGithubObservationBatch(
 ): Promise<DurableGithubObservationBatch> {
   const now = dependencies.now ?? (() => new Date());
   const tokenReader = dependencies.readToken ?? readToken;
-  const principalObserver = dependencies.observePrincipal
-    ?? ((token: string) => observeGithubAuthenticatedPrincipal(token, { now }));
+  const principalObserver = dependencies.observePrincipalEvidence
+    ?? (dependencies.observePrincipal ? async (token: string):Promise<GitHubAuthenticatedPrincipalEvidence> => ({
+      principal:await dependencies.observePrincipal!(token),httpStatus:null,tokenExpiresAt:null,oauthScopes:[]
+    }) : ((token:string)=>observeGithubAuthenticatedPrincipalEvidence(token,{now})));
+  const unavailableEvidence = (at:string):GitHubAuthenticatedPrincipalEvidence =>
+    ({principal:unavailablePrincipal(at),httpStatus:null,tokenExpiresAt:null,oauthScopes:[]});
   const contextVerifier = dependencies.verifyAccountContext ?? (async (
     token,
     owner,
@@ -248,7 +256,7 @@ export async function collectDurableGithubObservationBatch(
   const byTokenFile = new Map<string, Promise<{
     authenticationContextId: string;
     token: string | null;
-    principal: GithubAuthenticatedPrincipalObservation;
+    principalEvidence: GitHubAuthenticatedPrincipalEvidence;
   }>>();
   let nextAuthenticationContext = 0;
 
@@ -274,17 +282,18 @@ export async function collectDurableGithubObservationBatch(
       shared = tokenReader(file).then(async (token) => ({
         authenticationContextId,
         token,
-        principal: token
+        principalEvidence: token
           ? await principalObserver(token)
-          : unavailablePrincipal(observedAt)
+          : unavailableEvidence(observedAt)
       })).catch(() => ({
         authenticationContextId,
         token: null,
-        principal: unavailablePrincipal(observedAt)
+        principalEvidence: unavailableEvidence(observedAt)
       }));
       byTokenFile.set(file, shared);
     }
-    const { authenticationContextId, token, principal } = await shared;
+    const { authenticationContextId, token, principalEvidence } = await shared;
+    const principal=principalEvidence.principal;
     const accountVerified = Boolean(
       token
       && principal.status === 'VERIFIED'
@@ -300,14 +309,17 @@ export async function collectDurableGithubObservationBatch(
     };
   }));
   const tokenByAuthenticationContext = new Map<string, string>();
+  const evidenceByAuthenticationContext = new Map<string,GitHubAuthenticatedPrincipalEvidence>();
   for (const shared of byTokenFile.values()) {
-    const { authenticationContextId, token } = await shared;
+    const { authenticationContextId, token, principalEvidence } = await shared;
     if (token) tokenByAuthenticationContext.set(authenticationContextId, token);
+    evidenceByAuthenticationContext.set(authenticationContextId,principalEvidence);
   }
   const requestJson = dependencies.requestJson
     ?? ((token: string, endpoint: string) => githubJsonRequest(token, endpoint));
   return {
     identityObservations: observations,
+    getPrincipalEvidence: id=>evidenceByAuthenticationContext.get(id)??null,
     observeRepository: async (authenticationContextId, repository) => {
       const observedAt = now().toISOString();
       const owner = clean(repository.owner);
@@ -371,24 +383,56 @@ export async function loadDurableGithubCredentialAccessProjection(
   return collectDurableGithubCredentialAccessProjection(accounts, dependencies);
 }
 
-export async function collectDurableGithubCredentialAccessProjection(
-  accounts: DurableGithubAccountConfig[],
-  dependencies: DurableGithubIdentityObservationDependencies = {}
+function lifecycleEvidenceFromBatch(access:GithubCredentialAccessProjection,
+  batch:DurableGithubObservationBatch):CredentialLifecycleEvidence[] {
+  return access.bindings.filter(b=>b.purpose==='account').map(b=>{
+    const identity=batch.identityObservations.find(o=>o.owner.toLowerCase()===b.owner.toLowerCase()
+      && o.type===b.accountType);
+    return {credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,
+      providerEvidence:identity?.authenticationContextId
+        ? batch.getPrincipalEvidence?.(identity.authenticationContextId)??null:null};
+  });
+}
+
+/** Internal aggregate from the existing accounts and identity-policy sources.
+ * The consumer view is declarative; no new public tool or permission gate.
+ */
+export async function collectDurableGithubCredentialRegistryProjection(
+  accounts:DurableGithubAccountConfig[], policy:LoadedGithubIdentityPolicy|null,
+  dependencies:DurableGithubIdentityObservationDependencies={}
 ) {
-  const now = dependencies.now ?? (() => new Date());
-  const declared = projectGithubCredentialAccess(accounts, [], now().toISOString());
-  if (declared.status === 'CONFLICT') return declared;
-  // Reuse the established observer, not the dedicated E2 secret or a new store.
-  const observed = await collectDurableGithubIdentityObservations(
+  const now=dependencies.now??(()=>new Date());
+  const initialAt=now().toISOString();
+  const declared=projectGithubCredentialAccess(accounts,[],initialAt);
+  if (declared.status==='CONFLICT') return {access:declared,
+    lifecycle:projectGithubCredentialLifecycle(declared,[],initialAt),
+    consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
+  const batch=await collectDurableGithubObservationBatch(
     accounts.filter(account => typeof account?.credentialRef === 'string'
       && typeof account?.tokenFile === 'string'
       && declared.bindings.some(binding => binding.purpose === 'account'
         && binding.credentialRef === account.credentialRef
         && binding.owner.toLowerCase() === String(account.owner).toLowerCase()
-        && binding.accountType === account.type)),
-    dependencies
-  );
-  return projectGithubCredentialAccess(accounts, observed, now().toISOString());
+        && binding.accountType === account.type)),dependencies);
+  const at=now().toISOString();
+  const access=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
+  return {access,lifecycle:projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at),
+    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
+}
+
+export async function loadDurableGithubCredentialRegistryProjection(
+  dependencies:DurableGithubIdentityObservationDependencies={}
+) {
+  const cfg=await readJson();
+  const policy=await loadGithubIdentityPolicy();
+  return collectDurableGithubCredentialRegistryProjection(Array.isArray(cfg.accounts)?cfg.accounts:[],policy,dependencies);
+}
+
+export async function collectDurableGithubCredentialAccessProjection(
+  accounts: DurableGithubAccountConfig[],
+  dependencies: DurableGithubIdentityObservationDependencies = {}
+) {
+  return (await collectDurableGithubCredentialRegistryProjection(accounts,null,dependencies)).access;
 }
 
 /** Internal IAM-06 adapter. Targets are explicit; no broad scan, no E2 read,
@@ -397,7 +441,8 @@ export async function collectDurableGithubCredentialAccessProjection(
 export async function collectDurableGithubCredentialResourceInventory(
   accounts: DurableGithubAccountConfig[],
   targets: readonly CredentialRepositoryTarget[],
-  dependencies: DurableGithubIdentityObservationDependencies = {}
+  dependencies: DurableGithubIdentityObservationDependencies = {},
+  policy:LoadedGithubIdentityPolicy|null=null
 ) {
   const now = dependencies.now ?? (()=>new Date());
   const declared = projectGithubCredentialAccess(accounts,[],now().toISOString());
@@ -410,7 +455,9 @@ export async function collectDurableGithubCredentialResourceInventory(
   const preflightAt = now().toISOString();
   const preflight = projectGithubCredentialResources(declared,initialEvidence,preflightAt);
   if (preflight.status==='CONFLICT' || !targets.length) return {access:declared,inventory:preflight,
-    permissionEvidence:projectGithubCredentialPermissionEvidence(declared,initialEvidence,preflightAt)};
+    permissionEvidence:projectGithubCredentialPermissionEvidence(declared,initialEvidence,preflightAt),
+    lifecycle:projectGithubCredentialLifecycle(declared,[],preflightAt),
+    consumers:policy?projectGithubCredentialConsumers(declared,policy,preflightAt):null};
   const requestedAccounts = accounts.filter(account=>targets.some(t=>
     t.accountOwner.toLowerCase()===String(account.owner).toLowerCase()
     && t.accountType===account.type && t.credentialRef===account.credentialRef));
@@ -419,7 +466,9 @@ export async function collectDurableGithubCredentialResourceInventory(
   if (access.status==='CONFLICT') {
     const at = now().toISOString();
     return {access,inventory:projectGithubCredentialResources(access,placeholders,at),
-      permissionEvidence:projectGithubCredentialPermissionEvidence(access,placeholders,at)};
+      permissionEvidence:projectGithubCredentialPermissionEvidence(access,placeholders,at),
+      lifecycle:projectGithubCredentialLifecycle(access,[],at),
+      consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
   }
   const repositoryReads = new Map<string,ReturnType<DurableGithubObservationBatch['observeRepository']>>();
   const evidence = await Promise.all(targets.map(async (target):Promise<CredentialRepositoryEvidence>=>{
@@ -440,7 +489,9 @@ export async function collectDurableGithubCredentialResourceInventory(
   }));
   const at = now().toISOString();
   return {access,inventory:projectGithubCredentialResources(access,evidence,at),
-    permissionEvidence:projectGithubCredentialPermissionEvidence(access,evidence,at)};
+    permissionEvidence:projectGithubCredentialPermissionEvidence(access,evidence,at),
+    lifecycle:projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at),
+    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
 
 export async function loadDurableGithubObservationBatch(

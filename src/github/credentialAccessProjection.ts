@@ -5,9 +5,10 @@
  * provider PAT ID, proof of effective permissions, or a usable secret.
  * No I/O, secret values, new persistence, transport selection or grants.
  */
-import type { DurableGithubIdentityObservation } from './identityResolution.js';
-import type { DurableGithubRepositoryObservation } from './repositoryResolution.js';
+import type { DurableGithubIdentityObservation, GithubIdentityResolution } from './identityResolution.js';
+import type { DurableGithubRepositoryObservation, GithubRepositoryResolution } from './repositoryResolution.js';
 import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
+import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
 
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
@@ -407,4 +408,209 @@ export function projectGithubCredentialConsumers(
     deploymentIdentity:{identityId:deployment.id,repositoryFullName:deployment.repository.toLowerCase(),
       contentsReadDeclared:deployment.contentsRead,contentsWriteDeclared:deployment.contentsWrite,
       effectivePermissions:'UNVERIFIED'},reasons:[...reasons].sort()};
+}
+
+/** IAM-16: provider authentication and reported expiry are observations of
+ * a configured slot, not proof of PAT identity, current authorization,
+ * revocation state or permission to rotate. Evidence is produced internally
+ * from the same observation batch; no secret or raw header is projected.
+ */
+export type CredentialLifecycleEvidence = {
+  credentialRef: string; accountOwner: string; accountType: AccountType;
+  providerEvidence: GitHubAuthenticatedPrincipalEvidence | null;
+};
+export type GithubCredentialLifecycleProjection = {
+  status: 'PARTIAL' | 'CONFLICT';
+  observedAt: string | null;
+  coverage: 'EXPLICIT_SLOT_OBSERVATIONS_ONLY';
+  bindings: Array<{
+    credentialRef: string; accountOwner: string; accountType: AccountType; purpose: Purpose;
+    status: 'VERIFIED_AT_OBSERVATION' | 'AUTHENTICATION_REFUSED' | 'DECLARED_ONLY' | 'UNVERIFIED';
+    principalGithubUserId: number | null; evidenceAt: string | null;
+    expiryState: 'REPORTED_FUTURE' | 'REPORTED_PASSED' | 'NOT_REPORTED' | 'UNVERIFIED';
+    expiresAt: string | null;
+    scopeDisclosure: 'REPORTED_ALLOWLISTED' | 'REPORTED_PARTIAL' | 'NOT_REPORTED' | 'UNVERIFIED';
+    reportedOauthScopes: string[];
+    revocationState: 'UNVERIFIED'; rotationState: 'UNVERIFIED';
+  }>;
+  reasons: string[];
+  grantsPermission: false;
+  writesPerformed: false;
+};
+// Only known scope labels can leave the projection. Unrecognized provider
+// header values are not copied, and an empty header is not a scope grant.
+const reportedScopeLabels = new Set([
+  'repo','repo:status','repo_deployment','public_repo','repo:invite','security_events',
+  'workflow','write:packages','read:packages','delete:packages','admin:org','write:org','read:org',
+  'admin:public_key','write:public_key','read:public_key','admin:repo_hook','write:repo_hook',
+  'read:repo_hook','admin:org_hook','gist','notifications','user','read:user','user:email','user:follow',
+  'delete_repo','write:discussion','read:discussion','admin:enterprise','read:enterprise',
+  'manage_runners:enterprise','manage_billing:enterprise','audit_log','read:audit_log','codespace',
+  'codespace:secrets','project','read:project','admin:gpg_key','write:gpg_key','read:gpg_key',
+  'admin:ssh_signing_key','write:ssh_signing_key','read:ssh_signing_key'
+]);
+function normalizeReportedExpiry(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC$/.test(v)
+    ? v.replace(' ','T').replace(' UTC','.000Z') : v;
+  if (!dateValid(normalized)) return null;
+  const canonical = new Date(normalized).toISOString();
+  return canonical === (normalized.includes('.') ? normalized : normalized.replace('Z','.000Z'))
+    ? canonical : null;
+}
+export function projectGithubCredentialLifecycle(
+  access: GithubCredentialAccessProjection,
+  evidence: readonly CredentialLifecycleEvidence[],
+  observedAt: string
+): GithubCredentialLifecycleProjection {
+  const at = dateValid(observedAt) ? observedAt : null;
+  const empty = { observedAt:at,coverage:'EXPLICIT_SLOT_OBSERVATIONS_ONLY' as const,
+    bindings:[],grantsPermission:false as const,writesPerformed:false as const };
+  const conflict = (reason:string):GithubCredentialLifecycleProjection =>
+    ({...empty,status:'CONFLICT',reasons:[reason]});
+  if (!at || access.status === 'CONFLICT' || !Array.isArray(evidence) || evidence.length>100)
+    return conflict('LIFECYCLE_INPUT_CONFLICT');
+  const boundEvidence = new Map<string,GitHubAuthenticatedPrincipalEvidence|null>();
+  const bySlot = new Map<string,string>();
+  for (const e of evidence) {
+    if (!e || !refValid(e.credentialRef) || !loginValid(e.accountOwner) || !typeValid(e.accountType))
+      return conflict('LIFECYCLE_TARGET_INVALID');
+    const k = [e.credentialRef,key(e.accountOwner,e.accountType)].join('|');
+    if (boundEvidence.has(k)) return conflict('LIFECYCLE_TARGET_DUPLICATE');
+    if (!access.bindings.some(b=>b.purpose==='account' && b.credentialRef===e.credentialRef
+        && key(b.owner,b.accountType)===key(e.accountOwner,e.accountType)))
+      return conflict('LIFECYCLE_TARGET_NOT_BOUND');
+    const p=e.providerEvidence;
+    if (p) {
+      // Shared slot observations must describe one consistent provider check.
+      const sig=JSON.stringify([p.principal?.status,p.principal?.observedAt,p.principal?.githubUserId,
+        p.principal?.login,p.httpStatus,p.tokenExpiresAt,p.oauthScopes]);
+      if (bySlot.has(e.credentialRef) && bySlot.get(e.credentialRef)!==sig)
+        return conflict('LIFECYCLE_SLOT_EVIDENCE_CONFLICT');
+      bySlot.set(e.credentialRef,sig);
+    }
+    boundEvidence.set(k,p);
+  }
+  const reasons=new Set<string>(['REVOCATION_ROTATION_UNVERIFIED']);
+  const bindings:GithubCredentialLifecycleProjection['bindings']=[];
+  for (const b of access.bindings) {
+    const row:GithubCredentialLifecycleProjection['bindings'][number]={
+      credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,
+      status:b.purpose==='e2_journal'?'DECLARED_ONLY':'UNVERIFIED',
+      principalGithubUserId:null,evidenceAt:null,expiryState:'UNVERIFIED',expiresAt:null,
+      scopeDisclosure:'UNVERIFIED',reportedOauthScopes:[],revocationState:'UNVERIFIED',rotationState:'UNVERIFIED'
+    };
+    const p=boundEvidence.get([b.credentialRef,key(b.owner,b.accountType)].join('|'));
+    const o=p?.principal;
+    if (b.purpose==='e2_journal') reasons.add('DEDICATED_EVIDENCE_REQUIRED');
+    else if (!p || !o || !freshAt(access.observedAt,at) || !freshAt(o.observedAt,at)
+        || Date.parse(o.observedAt)>Date.parse(access.observedAt!)) {
+      reasons.add('LIFECYCLE_EVIDENCE_UNVERIFIED');
+    } else if (p.httpStatus===401 && o.status==='INVALID') {
+      if (b.status==='VERIFIED') return conflict('LIFECYCLE_AUTHENTICATION_CONFLICT');
+      row.status='AUTHENTICATION_REFUSED';row.evidenceAt=o.observedAt;
+      reasons.add('AUTHENTICATION_REFUSED_CAUSE_UNVERIFIED');
+    } else if (p.httpStatus===200 && o.status==='VERIFIED' && o.freshness==='CURRENT'
+        && b.status==='VERIFIED' && b.principal && o.githubUserId===b.principal.githubUserId
+        && loginValid(o.login) && o.login.toLowerCase()===b.principal.login.toLowerCase()
+        && o.observedAt===b.observedAt) {
+      row.status='VERIFIED_AT_OBSERVATION';row.principalGithubUserId=b.principal.githubUserId;
+      row.evidenceAt=o.observedAt;
+      if (p.tokenExpiresAt===null) row.expiryState='NOT_REPORTED';
+      else {
+        const expiry=normalizeReportedExpiry(p.tokenExpiresAt);
+        if (!expiry) reasons.add('EXPIRATION_FORMAT_UNVERIFIED');
+        else {
+          if (Date.parse(expiry)<=Date.parse(o.observedAt)) return conflict('LIFECYCLE_EXPIRATION_CONFLICT');
+          row.expiresAt=expiry;
+          row.expiryState=Date.parse(expiry)>Date.parse(at)?'REPORTED_FUTURE':'REPORTED_PASSED';
+        }
+      }
+      if (Array.isArray(p.oauthScopes) && p.oauthScopes.length<=100) {
+        row.reportedOauthScopes=[...new Set(p.oauthScopes.filter(s=>reportedScopeLabels.has(s)))].sort();
+        row.scopeDisclosure=p.oauthScopes.length===0?'NOT_REPORTED'
+          :p.oauthScopes.some(s=>!reportedScopeLabels.has(s))?'REPORTED_PARTIAL':'REPORTED_ALLOWLISTED';
+      }
+      if (row.expiryState==='NOT_REPORTED') reasons.add('EXPIRATION_NOT_REPORTED');
+      if (row.scopeDisclosure!=='REPORTED_ALLOWLISTED') reasons.add('OAUTH_SCOPE_DISCLOSURE_INCOMPLETE');
+    } else reasons.add('LIFECYCLE_EVIDENCE_UNVERIFIED');
+    bindings.push(row);
+  }
+  return {...empty,status:'PARTIAL',bindings,reasons:[...reasons].sort()};
+}
+
+/** IAM-15/17: non-authoritative candidate assessment. The identity policy
+ * resolves the consumer, repository resolver resolves exact target; a
+ * successful operation probe is evidence only. No transport is selected,
+ * no credential is returned for use, and existing admission is mandatory.
+ */
+export type GithubCredentialCandidateAssessment = {
+  status: 'CANDIDATE_ONLY' | 'DENIED' | 'AMBIGUOUS' | 'UNVERIFIED';
+  reason: string;
+  candidateCredentialRef: string | null;
+  selectedCredentialRef: null;
+  requiresExistingAdmission: true;
+  grantsPermission: false;
+  writesPerformed: false;
+};
+export function assessGithubCredentialCandidate(input: {
+  identity: GithubIdentityResolution; repository: GithubRepositoryResolution;
+  permissionEvidence: GithubCredentialPermissionEvidence;
+  lifecycle: GithubCredentialLifecycleProjection;
+  consumers: GithubCredentialConsumerProjection;
+  operation: CredentialPermissionOperation; observedAt: string;
+}): GithubCredentialCandidateAssessment {
+  const result=(status:GithubCredentialCandidateAssessment['status'],reason:string,
+    candidateCredentialRef:string|null=null):GithubCredentialCandidateAssessment =>
+    ({status,reason,candidateCredentialRef,selectedCredentialRef:null,requiresExistingAdmission:true,
+      grantsPermission:false,writesPerformed:false});
+  const {identity,repository,permissionEvidence,lifecycle,consumers,operation,observedAt:at}=input;
+  if (!dateValid(at) || !permissionOperations.includes(operation)
+      || permissionEvidence.status==='CONFLICT' || lifecycle.status==='CONFLICT' || consumers.status==='CONFLICT')
+    return result('UNVERIFIED','CANDIDATE_EVIDENCE_CONFLICT');
+  const principal=identity.authenticatedPrincipal;
+  const account=identity.selectedAccountContext;
+  const resource=repository.selectedRepository;
+  const repoAccount=repository.selectedAccountContext;
+  if (identity.status!=='RESOLVED' || identity.freshness!=='CURRENT' || !identity.bindingId
+      || !principal || !positiveId(principal.githubUserId) || !loginValid(principal.login) || !account
+      || repository.status!=='RESOLVED' || repository.freshness!=='CURRENT' || !resource || !repoAccount
+      || !positiveId(resource.githubRepositoryId) || !repoFullNameValid(resource.fullName)
+      || key(account.owner,account.type)!==key(repoAccount.owner,repoAccount.type)
+      || repository.requestedRepositoryContext?.toLowerCase()!==resource.fullName.toLowerCase()
+      || (identity.repositoryContext!==null && identity.repositoryContext.toLowerCase()!==resource.fullName.toLowerCase())
+      || !identity.policyDigest || identity.policyDigest!==consumers.policyDigest
+      || !freshAt(identity.observedAt,at) || !freshAt(repository.observedAt,at)
+      || !freshAt(permissionEvidence.observedAt,at) || permissionEvidence.observedAt!==lifecycle.observedAt
+      || permissionEvidence.observedAt!==consumers.observedAt)
+    return result('UNVERIFIED','CANDIDATE_CONTEXT_UNVERIFIED');
+  const rows=permissionEvidence.rows.filter(r=>key(r.accountOwner,r.accountType)===key(account.owner,account.type)
+    && r.requestedFullName.toLowerCase()===resource.fullName.toLowerCase());
+  // A refusal is retained even when another slot is visible. No fallback.
+  if (rows.some(r=>r.operations.some(p=>p.operation===operation&&p.status==='OBSERVED_REFUSAL')))
+    return result('DENIED','EXACT_OPERATION_REFUSED');
+  if (rows.length!==1) return result(rows.length>1?'AMBIGUOUS':'UNVERIFIED','CREDENTIAL_CANDIDATE_NOT_UNIQUE');
+  const row=rows[0]!;
+  const proof=row.operations.find(p=>p.operation===operation);
+  if (!proof || proof.status!=='OBSERVED_SUCCESS' || proof.source!=='github_api:get_repository'
+      || operation!=='repository_metadata_read' || !freshAt(proof.observedAt,at)
+      || row.githubRepositoryId!==resource.githubRepositoryId || row.principalGithubUserId!==principal.githubUserId)
+    return result('UNVERIFIED','EXACT_OPERATION_UNPROVEN');
+  const life=lifecycle.bindings.filter(b=>b.purpose==='account'&&b.credentialRef===row.credentialRef
+    && key(b.accountOwner,b.accountType)===key(account.owner,account.type));
+  const l=life[0];
+  if (life.length!==1 || !l || l.status!=='VERIFIED_AT_OBSERVATION'
+      || l.principalGithubUserId!==principal.githubUserId || !freshAt(l.evidenceAt,at)
+      || Date.parse(l.evidenceAt)>Date.parse(proof.observedAt)
+      || l.expiryState!=='REPORTED_FUTURE' || !l.expiresAt || Date.parse(l.expiresAt)<=Date.parse(at))
+    return result('UNVERIFIED','CANDIDATE_LIFECYCLE_UNVERIFIED');
+  const links=consumers.links.filter(b=>b.bindingId===identity.bindingId);
+  const link=links[0];
+  if (links.length!==1 || !link || link.status!=='DECLARED_SELECTOR_MATCH'
+      || link.effect!=='IDENTITY_ONLY' || link.credentialRef!==row.credentialRef
+      || link.principalGithubUserId!==principal.githubUserId
+      || key(link.accountOwner,link.accountType)!==key(account.owner,account.type)
+      || (link.repositoryFullName!==null && link.repositoryFullName!==resource.fullName.toLowerCase()))
+    return result('UNVERIFIED','CANDIDATE_CONSUMER_UNVERIFIED');
+  return result('CANDIDATE_ONLY','EXISTING_ADMISSION_REQUIRED',row.credentialRef);
 }
