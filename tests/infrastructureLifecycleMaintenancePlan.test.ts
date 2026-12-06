@@ -4,7 +4,7 @@ import { evaluateDockerMaintenance, minimumDockerRestoreFreeBytes,
   DockerBackupBounds, type Observation, type Evidence, type Stage
 } from '../src/infrastructureLifecycle/maintenancePlan.js';
 
-const now = Date.parse('2026-01-15T04:00:00Z');
+const now = Date.parse('2026-01-15T05:00:00Z');
 const plan = 'a'.repeat(64);
 const GIB = 1024 ** 3;
 const fresh = <T>(value: T): Evidence<T> => ({ observedAtMs: now, value });
@@ -53,7 +53,7 @@ test('unexpected receipt on empty stage cannot start a second export', () => {
   assert.equal(evaluateDockerMaintenance({...base(), receiptPlanDigest: plan})
     .nextStep, 'RECONCILE');
 });
-for (const hour of [22,23,0,1]) {
+for (const hour of [1,2,3,4]) {
   test('protected UTC hour ' + hour, () => {
     const t = Date.UTC(2026,0,15,hour);
     const o = base();
@@ -106,4 +106,41 @@ test('retention cannot follow a missing offsite reread, restore or reference evi
 test('invalid plan or unrecognized stage never becomes a candidate', () => {
   assert.equal(evaluateDockerMaintenance({...base(),planDigest:'not-a-digest'}).nextStep,'WAIT');
   assert.equal(evaluateDockerMaintenance({...base(),stage:fresh('UNKNOWN' as Stage)}).nextStep,'WAIT');
+});
+
+function at(t: number): Observation {
+  const o = base();
+  const stamp = <T>(e: Evidence<T>): Evidence<T> => ({ ...e, observedAtMs: t });
+  return { ...o, nowMs: t, stage: stamp(o.stage), producers: stamp(o.producers),
+    deployment: stamp(o.deployment), conflicts: stamp(o.conflicts),
+    sourceHealthy: stamp(o.sourceHealthy), destinationHealthy: stamp(o.destinationHealthy),
+    relayFreeBytes: stamp(o.relayFreeBytes), destinationFreeBytes: stamp(o.destinationFreeBytes),
+    rawArchiveBytes: o.rawArchiveBytes === null ? null : stamp(o.rawArchiveBytes),
+    offsiteVerified: stamp(o.offsiteVerified), restoredExactReferences: stamp(o.restoredExactReferences),
+    protectedReferencesClear: stamp(o.protectedReferencesClear), policyAdmitted: stamp(o.policyAdmitted) };
+}
+test('01:00 to 05:00 UTC: all 1440 minutes and no effect authority', () => {
+  let protectedMinutes = 0;
+  for (let minute = 0; minute < 1440; minute++) {
+    const t = Date.UTC(2026, 11, 2) + minute * 60_000;
+    const d = evaluateDockerMaintenance(at(t));
+    const protectedTime = minute >= 60 && minute < 300;
+    assert.equal(d.nextStep, protectedTime ? 'WAIT' : 'BACKUP_CANDIDATE');
+    assert.equal(d.reasons.includes('PROTECTED_BACKUP_WINDOW'), protectedTime);
+    assert.equal(d.effectAuthorized, false);
+    assert.equal(d.writesPerformed, false);
+    if (protectedTime) protectedMinutes++;
+  }
+  assert.equal(protectedMinutes, 240);
+});
+test('active or unknown producers still stop at 00:00 and 05:00 UTC', () => {
+  for (const hour of [0, 5]) {
+    const t = Date.UTC(2026, 11, 2, hour);
+    for (const value of ['BUSY', 'UNKNOWN'] as const) {
+      const d = evaluateDockerMaintenance({ ...at(t), producers: { observedAtMs: t, value } });
+      assert.equal(d.nextStep, 'WAIT');
+      assert.deepEqual(d.reasons, ['PRODUCER_DEPLOYMENT_OR_CONFLICT_UNVERIFIED']);
+      assert.equal(d.effectAuthorized, false);
+    }
+  }
 });
