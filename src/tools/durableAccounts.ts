@@ -420,6 +420,12 @@ export async function collectDurableGithubCredentialRegistryProjection(
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
 
+/** Declarations only: no token read, provider call or authorization. */
+export async function loadDurableGithubCredentialDeclarationsProjection() {
+  const cfg=await readJson();
+  return projectGithubCredentialAccess(Array.isArray(cfg.accounts)?cfg.accounts:[],[],new Date().toISOString());
+}
+
 export async function loadDurableGithubCredentialRegistryProjection(
   dependencies:DurableGithubIdentityObservationDependencies={}
 ) {

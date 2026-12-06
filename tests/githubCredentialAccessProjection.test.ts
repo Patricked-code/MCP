@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -439,4 +439,31 @@ test('IAM-06 list deduplication retains ID/name conflicts and never asserts comp
   const w={githubRepositoryId:102,fullName:'example-org/other'};
   assert.deepEqual(summarizeDurableRepositoryListIdentities([x,x,y,z,w]),{observations:5,distinctIds:3,distinctNames:3,conflictingIds:1,conflictingNames:1,consistentDistinctIds:1});
   assert.deepEqual(summarizeDurableRepositoryListIdentities([]),{observations:0,distinctIds:0,distinctNames:0,conflictingIds:0,conflictingNames:0,consistentDistinctIds:0});
+});
+
+const registryConnection={connectionId:'github:alice',provider:'github' as const,accountLogin:'alice',accountType:'user' as const,credentialRef:null};
+test('IAM-13 legacy missing registry reference yields declared slot candidate without granting access',()=>{
+  const r=projectGithubRegistryCredentialReconciliation([registryConnection],project([dedicated,org]));
+  assert.equal(r.status,'PARTIAL');assert.equal(r.rows[0]?.state,'REFERENCE_MISSING');
+  assert.equal(r.rows[0]?.candidateCredentialRef,primary.credentialRef);
+  assert.equal(r.rows[0]?.effectivePermissions,'UNVERIFIED');assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/fixture_primary|fixture_e2/);
+});
+test('IAM-13 explicit registry reference matches declaration only, not a credential or permission proof',()=>{
+  const r=projectGithubRegistryCredentialReconciliation([{...registryConnection,credentialRef:primary.credentialRef}],project([primary]));
+  assert.equal(r.status,'DECLARATIONS_MATCH');assert.equal(r.rows[0]?.state,'DECLARED_REFERENCE_MATCH');
+  assert.equal(r.rows[0]?.effectivePermissions,'UNVERIFIED');assert.equal(r.grantsPermission,false);
+});
+test('IAM-13 registry reference conflict never falls back to another slot or E2',()=>{
+  for(const credentialRef of [dedicated.e2JournalCredentialRef,secondary.credentialRef,'unrecognized-reference']){
+    const r=projectGithubRegistryCredentialReconciliation([{...registryConnection,credentialRef}],project([dedicated,secondary]));
+    assert.equal(r.status,'CONFLICT');assert.equal(r.rows[0]?.candidateCredentialRef,null);
+    assert.doesNotMatch(JSON.stringify(r),/unrecognized-reference/);
+  }
+});
+test('IAM-13 unknown account type and duplicate connection identities are not resolved',()=>{
+  const r=projectGithubRegistryCredentialReconciliation([{...registryConnection,accountType:'unknown'}],project([primary]));
+  assert.equal(r.rows[0]?.state,'ACCOUNT_UNVERIFIED');assert.equal(r.rows[0]?.candidateCredentialRef,null);
+  const conflict=projectGithubRegistryCredentialReconciliation([registryConnection,registryConnection],project([primary]));
+  assert.equal(conflict.status,'CONFLICT');assert.deepEqual(conflict.rows,[]);
 });

@@ -9,6 +9,7 @@ import type { DurableGithubIdentityObservation, GithubIdentityResolution } from 
 import type { DurableGithubRepositoryObservation, GithubRepositoryResolution } from './repositoryResolution.js';
 import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
 import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
+import type { GitRegistryV2 } from './registryV2.js';
 
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
@@ -613,4 +614,59 @@ export function assessGithubCredentialCandidate(input: {
       || (link.repositoryFullName!==null && link.repositoryFullName!==resource.fullName.toLowerCase()))
     return result('UNVERIFIED','CANDIDATE_CONSUMER_UNVERIFIED');
   return result('CANDIDATE_ONLY','EXISTING_ADMISSION_REQUIRED',row.credentialRef);
+}
+
+/** IAM-13: reconcile only declarations from the existing validated V2 candidate.
+ * V1 migration may leave credentialRef null. An account-name/type match is an
+ * advisory slot association, not proof of provider credential identity,
+ * effective access, or a request to modify the registry.
+ */
+type RegistryConnectionDeclaration = Pick<GitRegistryV2['connections'][number],
+  'connectionId'|'provider'|'accountLogin'|'accountType'|'credentialRef'>;
+type RegistryCredentialReconciliationRow = {
+  connectionId:string; accountOwner:string; accountType:'user'|'organization'|'unknown';
+  state:'DECLARED_REFERENCE_MATCH'|'REFERENCE_MISSING'|'REFERENCE_CONFLICT'|'ACCOUNT_UNVERIFIED'|'AMBIGUOUS';
+  candidateCredentialRef:string|null;
+  effectivePermissions:'UNVERIFIED';
+};
+export function projectGithubRegistryCredentialReconciliation(
+  connections:readonly RegistryConnectionDeclaration[],
+  access:GithubCredentialAccessProjection
+):{
+  status:'DECLARATIONS_MATCH'|'PARTIAL'|'CONFLICT';
+  observedAt:string|null; coverage:'REGISTRY_CONNECTION_DECLARATIONS_ONLY';
+  rows:RegistryCredentialReconciliationRow[]; reasons:string[];
+  grantsPermission:false; writesPerformed:false;
+} {
+  const empty={observedAt:access.observedAt,coverage:'REGISTRY_CONNECTION_DECLARATIONS_ONLY' as const,
+    rows:[] as RegistryCredentialReconciliationRow[],grantsPermission:false as const,writesPerformed:false as const};
+  const conflict=(reason:string)=>({...empty,status:'CONFLICT' as const,reasons:[reason]});
+  if(access.status==='CONFLICT'||!Array.isArray(connections)||connections.length>100)
+    return conflict('DECLARATION_INPUT_CONFLICT_OR_LIMIT');
+  const seen=new Set<string>();
+  const rows:RegistryCredentialReconciliationRow[]=[];
+  const reasons=new Set<string>();
+  for(const x of connections) {
+    if(!x||typeof x.connectionId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9:_-]{0,199}$/.test(x.connectionId)
+      ||seen.has(x.connectionId)||x.provider!=='github'||!loginValid(x.accountLogin)
+      ||(!typeValid(x.accountType)&&x.accountType!=='unknown')) return conflict('REGISTRY_CONNECTION_INVALID_OR_DUPLICATE');
+    seen.add(x.connectionId);
+    const matches=typeValid(x.accountType)?access.bindings.filter(b=>b.purpose==='account'
+      && b.accountType===x.accountType&&b.owner.toLowerCase()===x.accountLogin.toLowerCase()):[];
+    let state:RegistryCredentialReconciliationRow['state']='ACCOUNT_UNVERIFIED';
+    let candidateCredentialRef:string|null=null;
+    if(x.credentialRef!==null) {
+      const explicit=matches.filter(b=>b.credentialRef===x.credentialRef);
+      if(!refValid(x.credentialRef)||explicit.length===0) state='REFERENCE_CONFLICT';
+      else if(explicit.length!==1) state='AMBIGUOUS';
+      else {state='DECLARED_REFERENCE_MATCH';candidateCredentialRef=explicit[0]!.credentialRef;}
+    } else if(matches.length>1) state='AMBIGUOUS';
+    else if(matches.length===1) {state='REFERENCE_MISSING';candidateCredentialRef=matches[0]!.credentialRef;}
+    if(state!=='DECLARED_REFERENCE_MATCH') reasons.add(state);
+    rows.push({connectionId:x.connectionId,accountOwner:x.accountLogin,accountType:x.accountType,state,
+      candidateCredentialRef,effectivePermissions:'UNVERIFIED'});
+  }
+  if(connections.length===0) reasons.add('NO_REGISTRY_CONNECTIONS');
+  return {...empty,status:reasons.has('REFERENCE_CONFLICT')?'CONFLICT':reasons.size?'PARTIAL':'DECLARATIONS_MATCH',
+    rows:rows.sort((a,b)=>a.connectionId.localeCompare(b.connectionId)),reasons:[...reasons].sort()};
 }
