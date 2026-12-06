@@ -16,6 +16,7 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
+import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
   projectGithubCredentialLifecycle, projectGithubCredentialConsumers,
@@ -104,6 +105,8 @@ export type DurableGithubIdentityObservationDependencies = {
   now?: () => Date;
 };
 
+type DurableRepositoryEvidenceBundle={observation:DurableGithubRepositoryObservation;
+  reportedRepositoryPermissions:GithubRepositoryPermissionEvidence|null};
 export type DurableGithubObservationBatch = {
   identityObservations: DurableGithubIdentityObservation[];
   getPrincipalEvidence?(authenticationContextId: string): GitHubAuthenticatedPrincipalEvidence | null;
@@ -111,6 +114,9 @@ export type DurableGithubObservationBatch = {
     authenticationContextId: string,
     repository: { owner: string; name: string }
   ): Promise<DurableGithubRepositoryObservation>;
+  observeRepositoryWithPermissions?(
+    authenticationContextId:string, repository:{owner:string;name:string}
+  ):Promise<DurableRepositoryEvidenceBundle>;
 };
 
 function repositoryFailure(
@@ -317,30 +323,20 @@ export async function collectDurableGithubObservationBatch(
   }
   const requestJson = dependencies.requestJson
     ?? ((token: string, endpoint: string) => githubJsonRequest(token, endpoint));
-  return {
-    identityObservations: observations,
-    getPrincipalEvidence: id=>evidenceByAuthenticationContext.get(id)??null,
-    observeRepository: async (authenticationContextId, repository) => {
+  const observeRepositoryWithPermissions=async(authenticationContextId:string,
+    repository:{owner:string;name:string}):Promise<DurableRepositoryEvidenceBundle>=> {
       const observedAt = now().toISOString();
       const owner = clean(repository.owner);
       const name = clean(repository.name);
       const requestedFullName = owner && name ? `${owner}/${name}` : 'invalid/invalid';
       const token = tokenByAuthenticationContext.get(authenticationContextId);
       if (!token) {
-        return repositoryFailure(
-          observedAt,
-          requestedFullName,
-          'UNAVAILABLE',
-          'GITHUB_REPOSITORY_AUTH_MISSING'
-        );
+        return {observation:repositoryFailure(observedAt,requestedFullName,'UNAVAILABLE',
+          'GITHUB_REPOSITORY_AUTH_MISSING'),reportedRepositoryPermissions:null};
       }
       if (!owner || !name || owner !== repository.owner || name !== repository.name) {
-        return repositoryFailure(
-          observedAt,
-          requestedFullName,
-          'MALFORMED',
-          'GITHUB_REPOSITORY_RESPONSE_INVALID'
-        );
+        return {observation:repositoryFailure(observedAt,requestedFullName,'MALFORMED',
+          'GITHUB_REPOSITORY_RESPONSE_INVALID'),reportedRepositoryPermissions:null};
       }
       const response = await requestJson(
         token,
@@ -352,9 +348,21 @@ export async function collectDurableGithubObservationBatch(
         tokenExpiresAt: null,
         oauthScopes: []
       }));
-      return parseRepositoryObservation(response, observedAt, requestedFullName);
-    }
+      const observation=parseRepositoryObservation(response,observedAt,requestedFullName);
+      let reportedRepositoryPermissions:GithubRepositoryPermissionEvidence|null=null;
+      if(observation.status==='VERIFIED' && observation.repository?.fullName.toLowerCase()===requestedFullName.toLowerCase()){
+        // Reuse the existing permission parser through a response-only port.
+        // No second request, no token passed to this parser.
+        reportedRepositoryPermissions=await probeDelegatedGithubRepositoryPermissions(requestedFullName,async endpoint=>
+          endpoint===`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`
+            ? response : {ok:false,status:null,json:null}).catch(()=>null);
+      }
+      return {observation,reportedRepositoryPermissions};
   };
+  return {identityObservations:observations,
+    getPrincipalEvidence:id=>evidenceByAuthenticationContext.get(id)??null,
+    observeRepository:async(id,repository)=>(await observeRepositoryWithPermissions(id,repository)).observation,
+    observeRepositoryWithPermissions};
 }
 
 export async function collectDurableGithubIdentityObservations(
@@ -476,7 +484,7 @@ export async function collectDurableGithubCredentialResourceInventory(
       lifecycle:projectGithubCredentialLifecycle(access,[],at),
       consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
   }
-  const repositoryReads = new Map<string,ReturnType<DurableGithubObservationBatch['observeRepository']>>();
+  const repositoryReads = new Map<string,Promise<DurableRepositoryEvidenceBundle>>();
   const evidence = await Promise.all(targets.map(async (target):Promise<CredentialRepositoryEvidence>=>{
     const binding = access.bindings.find(b=>b.purpose==='account' && b.credentialRef===target.credentialRef
       && b.owner.toLowerCase()===target.accountOwner.toLowerCase() && b.accountType===target.accountType);
@@ -488,10 +496,13 @@ export async function collectDurableGithubCredentialResourceInventory(
     const requestKey = identity.authenticationContextId+'|'+target.repositoryFullName.toLowerCase();
     let pending = repositoryReads.get(requestKey);
     if (!pending) {
-      pending=batch.observeRepository(identity.authenticationContextId,{owner,name});
+      pending=batch.observeRepositoryWithPermissions
+        ? batch.observeRepositoryWithPermissions(identity.authenticationContextId,{owner,name})
+        : batch.observeRepository(identity.authenticationContextId,{owner,name}).then(observation=>({observation,reportedRepositoryPermissions:null}));
       repositoryReads.set(requestKey,pending);
     }
-    return {target,principalGithubUserId:binding.principal.githubUserId,observation:await pending};
+    const bundle=await pending;
+    return {target,principalGithubUserId:binding.principal.githubUserId,...bundle};
   }));
   const at = now().toISOString();
   return {access,inventory:projectGithubCredentialResources(access,evidence,at),

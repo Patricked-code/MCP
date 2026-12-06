@@ -467,3 +467,31 @@ test('IAM-13 unknown account type and duplicate connection identities are not re
   const conflict=projectGithubRegistryCredentialReconciliation([registryConnection,registryConnection],project([primary]));
   assert.equal(conflict.status,'CONFLICT');assert.deepEqual(conflict.rows,[]);
 });
+
+test('IAM-11 provider capability flags are separate from operation success and admission',async()=>{
+  let requests=0;
+  const r=await collectDurableGithubCredentialResourceInventory([primary],[resourceTarget()],{
+    now:()=>new Date(NOW),readToken:async()=> 'fixture-a',
+    observePrincipal:async()=>observation().principal,verifyAccountContext:async()=>true,
+    requestJson:async()=>{requests++;return {ok:true,status:200,
+      json:{id:99,owner:{login:'example-org',type:'Organization'},name:'repo',full_name:'example-org/repo',
+        default_branch:'main',visibility:'private',archived:false,fork:false,permissions:{pull:true,push:true,admin:false}},
+      oauthScopes:[],tokenExpiresAt:null};}
+  });
+  assert.equal(requests,1);
+  assert.deepEqual(r.permissionEvidence.rows[0]?.reportedRepositoryCapabilities,{read:true,write:true,admin:false,source:'GITHUB_REPOSITORY_API',observedAt:NOW});
+  assert.equal(r.permissionEvidence.rows[0]?.operations.find(o=>o.operation==='contents_write')?.status,'UNVERIFIED');
+  assert.equal(r.permissionEvidence.grantsPermission,false);assert.equal(r.permissionEvidence.writesPerformed,false);
+});
+test('IAM-11 malformed or mismatched provider capability flags cannot be projected',()=>{
+  const base={repository:'example-org/repo',status:'VERIFIED_REPOSITORY_PERMISSIONS' as const,httpStatus:200,
+    readObserved:true,writeObserved:true,adminObserved:false,source:'GITHUB_REPOSITORY_API' as const,
+    tokenExposed:false as const,runtimeWriteAuthorized:false as const};
+  for(const flags of [{...base,repository:'other/repo'},{...base,httpStatus:403},{...base,readObserved:false}]){
+    const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[{...resourceEvidence(),reportedRepositoryPermissions:flags}],NOW);
+    assert.equal(r.rows[0]?.reportedRepositoryCapabilities,null);
+  }
+  const stale={...repoObservation(),observedAt:'2026-12-05T21:50:00.000Z'};
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[{...resourceEvidence(resourceTarget(),stale),reportedRepositoryPermissions:base}],NOW);
+  assert.equal(r.rows[0]?.reportedRepositoryCapabilities,null);
+});

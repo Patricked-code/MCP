@@ -10,6 +10,7 @@ import type { DurableGithubRepositoryObservation, GithubRepositoryResolution } f
 import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
 import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
 import type { GitRegistryV2 } from './registryV2.js';
+import type { GithubRepositoryPermissionEvidence } from './delegatedRepositoryPermissions.js';
 
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
@@ -153,6 +154,8 @@ export type CredentialRepositoryEvidence = {
   target: CredentialRepositoryTarget;
   principalGithubUserId: number | null;
   observation: DurableGithubRepositoryObservation | null;
+  /** Same internally collected GET response, never caller supplied to an admission gate. */
+  reportedRepositoryPermissions?: GithubRepositoryPermissionEvidence | null;
 };
 export type GithubCredentialResourceInventory = {
   status: 'OBSERVED' | 'PARTIAL' | 'CONFLICT';
@@ -286,6 +289,8 @@ export type GithubCredentialPermissionEvidence = {
     principalGithubUserId: number | null; requestedFullName: string;
     githubRepositoryId: number | null;
     declaredPermissions: 'UNVERIFIED';
+    reportedRepositoryCapabilities: {read:boolean;write:boolean;admin:boolean;
+      source:'GITHUB_REPOSITORY_API';observedAt:string} | null;
     operations: Array<{
       operation: CredentialPermissionOperation;
       status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL' | 'UNVERIFIED';
@@ -309,15 +314,27 @@ export function projectGithubCredentialPermissionEvidence(
     rows:[], grantsPermission:false as const, writesPerformed:false as const };
   if (inventory.status === 'CONFLICT')
     return { ...empty,status:'CONFLICT',reasons:inventory.reasons };
+  const evidenceByTarget=new Map(evidence.map(e=>[targetKey(e.target),e]));
   const rows: GithubCredentialPermissionEvidence['rows'] = inventory.observations.map(row => {
     const binding = targetBinding(access,{credentialRef:row.credentialRef,accountOwner:row.accountOwner,
       accountType:row.accountType,repositoryFullName:row.requestedFullName});
     const observed = row.status === 'VISIBLE' || row.status === 'DENIED';
+    const e=evidenceByTarget.get(targetKey({credentialRef:row.credentialRef,accountOwner:row.accountOwner,
+      accountType:row.accountType,repositoryFullName:row.requestedFullName}));
+    const p=e?.reportedRepositoryPermissions;
+    const flags=row.status==='VISIBLE' && row.observedAt && p?.status==='VERIFIED_REPOSITORY_PERMISSIONS'
+      && p.httpStatus===200 && p.source==='GITHUB_REPOSITORY_API' && p.tokenExposed===false
+      && p.runtimeWriteAuthorized===false && repoFullNameValid(p.repository)
+      && p.repository.toLowerCase()===row.requestedFullName.toLowerCase()
+      && typeof p.readObserved==='boolean' && typeof p.writeObserved==='boolean' && typeof p.adminObserved==='boolean'
+      && (!p.adminObserved || (p.writeObserved && p.readObserved)) && (!p.writeObserved || p.readObserved)
+      ? {read:p.readObserved,write:p.writeObserved,admin:p.adminObserved,source:p.source,observedAt:row.observedAt}
+      : null;
     return {
       credentialRef:row.credentialRef,accountOwner:row.accountOwner,accountType:row.accountType,
       principalGithubUserId:observed ? binding?.principal?.githubUserId ?? null : null,
       requestedFullName:row.requestedFullName,githubRepositoryId:row.githubRepositoryId,
-      declaredPermissions:'UNVERIFIED',
+      declaredPermissions:'UNVERIFIED',reportedRepositoryCapabilities:flags,
       operations:permissionOperations.map(operation => {
         const exactProbe = operation === 'repository_metadata_read' && observed;
         return { operation,
