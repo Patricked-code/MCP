@@ -687,3 +687,68 @@ export function projectGithubRegistryCredentialReconciliation(
   return {...empty,status:reasons.has('REFERENCE_CONFLICT')?'CONFLICT':reasons.size?'PARTIAL':'DECLARATIONS_MATCH',
     rows:rows.sort((a,b)=>a.connectionId.localeCompare(b.connectionId)),reasons:[...reasons].sort()};
 }
+
+/** IAM-04/05/10: import existing, bounded CUG installation evidence.
+ * The expected target must come from the existing authorized CUG authority.
+ * This pure projection does not acquire a token, re-probe GitHub, certify
+ * evidence authenticity by itself, or promote installation visibility to
+ * credential selection or an operation permission.
+ */
+export type GithubCugInstallationEvidence = {
+  status:'OBSERVED'|'UNVERIFIED'|'CONFLICT';
+  reason:'EXACT_CUG_INSTALLATION_OBSERVATION'|'TARGET_INVALID'|'SOURCE_MISSING_OR_UNVERIFIED'
+    |'STALE_OR_INVALID_OBSERVATION'|'INSTALLATION_EVIDENCE_AMBIGUOUS'|'EXACT_TARGET_MISMATCH';
+  coverage:'PARTIAL';
+  row:{
+    source:'GITHUB_API_CUG_INSTALLATION';
+    appId:number; installationId:number; githubOwnerId:number; ownerLogin:string;
+    githubRepositoryId:number; repositoryFullName:string; observedAt:string;
+  }|null;
+  effectivePermissions:'UNVERIFIED';
+  consumerUsage:'UNVERIFIED';
+  selectedCredentialRef:null;
+  grantsPermission:false;
+  writesPerformed:false;
+};
+type CugInstallationEvidenceTarget = import('../cug/pilotInventory.js').CugInventoryTarget & {appId:number};
+
+export function projectGithubCugInstallationEvidence(
+  target:CugInstallationEvidenceTarget,
+  inventory:import('../cug/pilotInventory.js').CugPilotInventory|null,
+  observedAt:string
+):GithubCugInstallationEvidence {
+  const result=(status:GithubCugInstallationEvidence['status'],reason:GithubCugInstallationEvidence['reason'],
+    row:GithubCugInstallationEvidence['row']=null):GithubCugInstallationEvidence =>
+    ({status,reason,coverage:'PARTIAL',row,effectivePermissions:'UNVERIFIED',
+      consumerUsage:'UNVERIFIED',selectedCredentialRef:null,grantsPermission:false,writesPerformed:false});
+  if(!target||!positiveId(target.appId)||!positiveId(target.installationId)
+    ||!positiveId(target.githubOwnerId)||!positiveId(target.githubRepositoryId)
+    ||!loginValid(target.ownerLogin)||typeof target.name!=='string'
+    ||!repoFullNameValid(target.ownerLogin+'/'+target.name)||!dateValid(observedAt))
+    return result('UNVERIFIED','TARGET_INVALID');
+  if(!inventory||inventory.schemaVersion!==1||inventory.source!=='GITHUB_API_CUG_INSTALLATION')
+    return result('UNVERIFIED','SOURCE_MISSING_OR_UNVERIFIED');
+  if(!freshAt(inventory.observedAt,observedAt))
+    return result('UNVERIFIED','STALE_OR_INVALID_OBSERVATION');
+  const appEvidence=inventory.apps;
+  if(!appEvidence||appEvidence.coverage!=='PARTIAL'||appEvidence.otherApps!=='UNVERIFIED'
+    ||!Array.isArray(appEvidence.confirmed)||appEvidence.confirmed.length!==1)
+    return result('UNVERIFIED','INSTALLATION_EVIDENCE_AMBIGUOUS');
+  const app=appEvidence.confirmed[0];
+  const repo=inventory.repository;
+  if(!app||app.name!=='CUG'||!positiveId(app.appId)||!positiveId(app.installationId)
+    ||!repo||!positiveId(repo.githubOwnerId)||!positiveId(repo.githubRepositoryId)
+    ||!loginValid(repo.ownerLogin)||typeof repo.name!=='string'
+    ||!repoFullNameValid(repo.ownerLogin+'/'+repo.name))
+    return result('UNVERIFIED','SOURCE_MISSING_OR_UNVERIFIED');
+  if(app.appId!==target.appId||app.installationId!==target.installationId
+    ||repo.githubOwnerId!==target.githubOwnerId||repo.githubRepositoryId!==target.githubRepositoryId
+    ||repo.ownerLogin!==target.ownerLogin||repo.name!==target.name)
+    return result('CONFLICT','EXACT_TARGET_MISMATCH');
+  return result('OBSERVED','EXACT_CUG_INSTALLATION_OBSERVATION',{
+    source:'GITHUB_API_CUG_INSTALLATION',appId:app.appId,installationId:app.installationId,
+    githubOwnerId:repo.githubOwnerId,ownerLogin:repo.ownerLogin,
+    githubRepositoryId:repo.githubRepositoryId,repositoryFullName:repo.ownerLogin+'/'+repo.name,
+    observedAt:inventory.observedAt
+  });
+}

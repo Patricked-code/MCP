@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -494,4 +494,59 @@ test('IAM-11 malformed or mismatched provider capability flags cannot be project
   const stale={...repoObservation(),observedAt:'2026-12-05T21:50:00.000Z'};
   const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[{...resourceEvidence(resourceTarget(),stale),reportedRepositoryPermissions:base}],NOW);
   assert.equal(r.rows[0]?.reportedRepositoryCapabilities,null);
+});
+
+type CugEvidenceFixture=import('../src/cug/pilotInventory.js').CugPilotInventory;
+const cugTarget={appId:101,installationId:102,githubOwnerId:103,githubRepositoryId:104,ownerLogin:'example-org',name:'repo'};
+const cugInventory=():CugEvidenceFixture=>({
+  schemaVersion:1,source:'GITHUB_API_CUG_INSTALLATION',observedAt:NOW,
+  repository:{githubRepositoryId:104,githubOwnerId:103,ownerLogin:'example-org',name:'repo',
+    htmlUrl:'https://github.com/example-org/repo',defaultBranch:'main',visibility:'private',archived:false,fork:false},
+  apps:{coverage:'PARTIAL',confirmed:[{name:'CUG',appId:101,installationId:102}],otherApps:'UNVERIFIED'},
+  registryCandidate:{status:'NO_NAME_MATCH',observedRegistryDigest:null,matchCount:0,
+    serverBinding:'NOT_VERIFIED',provisioningAuthorized:false}
+});
+test('IAM-04/05 exact CUG observation projects only bounded installation metadata',()=>{
+  const r=projectGithubCugInstallationEvidence(cugTarget,cugInventory(),NOW);
+  assert.equal(r.status,'OBSERVED');assert.equal(r.coverage,'PARTIAL');
+  assert.deepEqual(r.row,{source:'GITHUB_API_CUG_INSTALLATION',appId:101,installationId:102,
+    githubOwnerId:103,ownerLogin:'example-org',githubRepositoryId:104,
+    repositoryFullName:'example-org/repo',observedAt:NOW});
+  assert.equal(r.effectivePermissions,'UNVERIFIED');assert.equal(r.consumerUsage,'UNVERIFIED');
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+});
+test('IAM-04/05 absence or unrecognized source never confirms installation',()=>{
+  const missing=projectGithubCugInstallationEvidence(cugTarget,null,NOW);
+  assert.equal(missing.status,'UNVERIFIED');assert.equal(missing.row,null);
+  const unknown={...cugInventory(),source:'UNVERIFIED'} as unknown as CugEvidenceFixture;
+  assert.equal(projectGithubCugInstallationEvidence(cugTarget,unknown,NOW).row,null);
+});
+test('IAM-04/05 expired, future or invalid observation cannot confirm installation',()=>{
+  for(const observedAt of ['2026-12-05T21:50:00.000Z','2026-12-05T22:00:01.000Z','invalid']){
+    const r=projectGithubCugInstallationEvidence(cugTarget,{...cugInventory(),observedAt},NOW);
+    assert.equal(r.reason,'STALE_OR_INVALID_OBSERVATION');assert.equal(r.row,null);
+  }
+});
+test('IAM-04/05 exact IDs and names are required, not inferred from another installation',()=>{
+  for(const target of [{...cugTarget,appId:201},{...cugTarget,installationId:202},
+    {...cugTarget,githubOwnerId:203},{...cugTarget,githubRepositoryId:204},
+    {...cugTarget,ownerLogin:'other-org'},{...cugTarget,name:'another-repo'}]){
+    const r=projectGithubCugInstallationEvidence(target,cugInventory(),NOW);
+    assert.equal(r.status,'CONFLICT');assert.equal(r.row,null);assert.equal(r.selectedCredentialRef,null);
+  }
+});
+test('IAM-04/05 duplicate, absent or malformed app evidence is never promoted',()=>{
+  const inv=cugInventory();const app=inv.apps.confirmed[0]!;
+  for(const confirmed of [[],[app,app],[{...app,installationId:0}]]){
+    const r=projectGithubCugInstallationEvidence(cugTarget,{...inv,apps:{...inv.apps,confirmed}},NOW);
+    assert.equal(r.status,'UNVERIFIED');assert.equal(r.row,null);
+  }
+});
+test('IAM-04/05 invalid target and unexpected fields fail safely without exposing data',()=>{
+  const bad={...cugTarget,name:'../secret'};
+  assert.equal(projectGithubCugInstallationEvidence(bad,cugInventory(),NOW).reason,'TARGET_INVALID');
+  const inv={...cugInventory(),arbitraryPrivateField:'fixture-private-value'};
+  const r=projectGithubCugInstallationEvidence(cugTarget,inv,NOW);
+  assert.doesNotMatch(JSON.stringify(r),/fixture-private-value/);
+  assert.equal(r.grantsPermission,false);
 });
