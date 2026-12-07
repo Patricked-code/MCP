@@ -12,6 +12,12 @@ import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
 import type { GitRegistryV2 } from './registryV2.js';
 import type { GithubRepositoryPermissionEvidence } from './delegatedRepositoryPermissions.js';
 
+import {
+  GITHUB_OIDC_POLICY, GITHUB_READONLY_EVIDENCE_OIDC_POLICY,
+  GITHUB_STABLECOIN_FAST_FORWARD_OIDC_POLICY, GITHUB_REPOSITORY_SSH_CA_BOOTSTRAP_OIDC_POLICY,
+  type GithubOidcPolicy
+} from '../deploy/githubOidc.js';
+
 type Purpose = 'account' | 'e2_journal';
 type AccountType = 'user' | 'organization';
 type State = 'VERIFIED' | 'UNVERIFIED' | 'DECLARED_ONLY';
@@ -853,4 +859,76 @@ export function projectGithubCredentialHostReferences(
   if(!bindings.length) reasons.add('NO_DECLARED_CREDENTIAL_BINDINGS');
   return {...empty,status:'PARTIAL',bindings:bindings.sort((a,b)=>rowKey(a.credentialRef,a.accountOwner,a.accountType,a.purpose)
     .localeCompare(rowKey(b.credentialRef,b.accountOwner,b.accountType,b.purpose))),reasons:[...reasons].sort()};
+}
+
+/** IAM-10: project the existing static workload trust declarations only.
+ * The OIDC verifier and its policies remain authoritative. No JWT, JWKS,
+ * provider call, signature, audience value, session or permission is produced.
+ * A policy declaration is neither evidence of a workload invocation nor an
+ * admissible credential. Dynamic repository targets require their own context.
+ */
+const oidcStaticPolicySources = [
+  ['GITHUB_OIDC_POLICY', GITHUB_OIDC_POLICY],
+  ['GITHUB_READONLY_EVIDENCE_OIDC_POLICY', GITHUB_READONLY_EVIDENCE_OIDC_POLICY],
+  ['GITHUB_STABLECOIN_FAST_FORWARD_OIDC_POLICY', GITHUB_STABLECOIN_FAST_FORWARD_OIDC_POLICY],
+  ['GITHUB_REPOSITORY_SSH_CA_BOOTSTRAP_OIDC_POLICY', GITHUB_REPOSITORY_SSH_CA_BOOTSTRAP_OIDC_POLICY]
+] as const satisfies readonly (readonly [string,GithubOidcPolicy])[];
+type OidcStaticPolicySource = typeof oidcStaticPolicySources[number][0];
+
+export type GithubOidcTechnicalIdentityProjection = {
+  status:'PARTIAL'|'CONFLICT';
+  observedAt:string|null;
+  coverage:'STATIC_TRUST_POLICY_DECLARATIONS_ONLY';
+  source:'src/deploy/githubOidc.ts';
+  dynamicRepositoryPolicy:'FACTORY_DECLARED_TARGET_NOT_RESOLVED';
+  rows:Array<{
+    policySource:OidcStaticPolicySource;
+    repositoryFullName:string; repositoryId:string;
+    ownerLogin:string; ownerId:string;
+    ref:string; workflowRef:string; allowedEvents:string[];
+    trustPolicy:'DECLARED';
+    workloadAuthentication:'UNVERIFIED';
+    effectivePermissions:'UNVERIFIED'; consumerUsage:'UNVERIFIED';
+  }>;
+  reasons:string[];
+  selectedCredentialRef:null; grantsPermission:false; writesPerformed:false;
+};
+
+export function projectGithubOidcTechnicalIdentities(observedAt:string):GithubOidcTechnicalIdentityProjection {
+  const at=dateValid(observedAt)?observedAt:null;
+  const empty={
+    observedAt:at,coverage:'STATIC_TRUST_POLICY_DECLARATIONS_ONLY' as const,
+    source:'src/deploy/githubOidc.ts' as const,
+    dynamicRepositoryPolicy:'FACTORY_DECLARED_TARGET_NOT_RESOLVED' as const,
+    rows:[],selectedCredentialRef:null,grantsPermission:false as const,writesPerformed:false as const
+  };
+  const conflict=(reason:string):GithubOidcTechnicalIdentityProjection=>
+    ({...empty,status:'CONFLICT',reasons:[reason]});
+  if(!at)return conflict('OIDC_DECLARATION_TIME_INVALID');
+  const rows:GithubOidcTechnicalIdentityProjection['rows']=[];
+  const seen=new Set<string>();
+  const validId=(v:unknown):v is string=>typeof v==='string'&&/^[1-9][0-9]{0,29}$/.test(v);
+  for(const [policySource,p] of oidcStaticPolicySources){
+    if(!repoFullNameValid(p.repository)||!loginValid(p.owner)||p.repository.split('/')[0]!==p.owner
+      ||!validId(p.repositoryId)||!validId(p.ownerId)||p.ref!=='refs/heads/main'
+      ||typeof p.workflowRef!=='string'||p.workflowRef.length>500
+      ||!Array.isArray(p.allowedEvents)||!p.allowedEvents.length||p.allowedEvents.length>20
+      ||!p.allowedEvents.every(e=>typeof e==='string'&&/^[a-z][a-z0-9_]{0,63}$/.test(e))
+      ||new Set(p.allowedEvents).size!==p.allowedEvents.length)
+      return conflict('OIDC_POLICY_DECLARATION_INVALID');
+    const prefix=p.repository+'/.github/workflows/';
+    const suffix='@'+p.ref;
+    if(!p.workflowRef.startsWith(prefix)||!p.workflowRef.endsWith(suffix)
+      ||!/^[-A-Za-z0-9_.]+\.ya?ml$/.test(p.workflowRef.slice(prefix.length,-suffix.length)))
+      return conflict('OIDC_WORKFLOW_DECLARATION_INVALID');
+    if(seen.has(p.workflowRef))return conflict('OIDC_WORKFLOW_DECLARATION_DUPLICATE');
+    seen.add(p.workflowRef);
+    rows.push({policySource,repositoryFullName:p.repository,repositoryId:p.repositoryId,
+      ownerLogin:p.owner,ownerId:p.ownerId,ref:p.ref,workflowRef:p.workflowRef,
+      allowedEvents:[...p.allowedEvents].sort(),trustPolicy:'DECLARED',
+      workloadAuthentication:'UNVERIFIED',effectivePermissions:'UNVERIFIED',consumerUsage:'UNVERIFIED'});
+  }
+  return {...empty,status:'PARTIAL',rows,reasons:[
+    'DYNAMIC_REPOSITORY_TARGET_NOT_RESOLVED','EFFECTIVE_PERMISSIONS_UNVERIFIED',
+    'WORKLOAD_AUTHENTICATION_UNVERIFIED','WORKLOAD_USAGE_UNOBSERVED']};
 }

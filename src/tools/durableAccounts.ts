@@ -19,7 +19,7 @@ import { asText } from './format.js';
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
-  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialHostReferences,
+  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
@@ -416,6 +416,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
     const lifecycle=projectGithubCredentialLifecycle(declared,[],initialAt);
     return {access:declared,lifecycle,
       hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
+      oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
       consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
   }
   const batch=await collectDurableGithubObservationBatch(
@@ -429,6 +430,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const access=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
   const lifecycle=projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at);
   return {access,lifecycle,hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
+    oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
 

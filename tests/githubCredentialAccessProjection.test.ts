@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -616,4 +616,62 @@ test('IAM-09 mismatched reference, duplicated lifecycle or principal fail closed
     const r=projectGithubCredentialHostReferences(a,access,l,NOW);
     assert.equal(r.status,'CONFLICT');assert.deepEqual(r.bindings,[]);assert.equal(r.grantsPermission,false);
   }
+});
+
+test('IAM-10 OIDC static declarations reuse the four existing trust policy authorities',async()=>{
+  const existing=await import('../src/deploy/githubOidc.js');
+  const r=projectGithubOidcTechnicalIdentities(NOW);
+  assert.equal(r.status,'PARTIAL');assert.equal(r.rows.length,4);
+  assert.equal(r.source,'src/deploy/githubOidc.ts');
+  assert.deepEqual(r.rows.map(x=>x.policySource),['GITHUB_OIDC_POLICY','GITHUB_READONLY_EVIDENCE_OIDC_POLICY',
+    'GITHUB_STABLECOIN_FAST_FORWARD_OIDC_POLICY','GITHUB_REPOSITORY_SSH_CA_BOOTSTRAP_OIDC_POLICY']);
+  for(const row of r.rows){
+    const p=existing[row.policySource];
+    assert.equal(row.repositoryFullName,p.repository);assert.equal(row.repositoryId,p.repositoryId);
+    assert.equal(row.ownerLogin,p.owner);assert.equal(row.ownerId,p.ownerId);
+    assert.equal(row.ref,p.ref);assert.equal(row.workflowRef,p.workflowRef);
+    assert.deepEqual(row.allowedEvents,[...p.allowedEvents].sort());
+  }
+  assert.equal(new Set(r.rows.map(x=>x.workflowRef)).size,4);
+});
+test('IAM-10 OIDC declarations never attest authentication, effective rights or workload use',()=>{
+  const r=projectGithubOidcTechnicalIdentities(NOW);
+  assert.equal(r.coverage,'STATIC_TRUST_POLICY_DECLARATIONS_ONLY');
+  for(const row of r.rows){
+    assert.equal(row.trustPolicy,'DECLARED');assert.equal(row.workloadAuthentication,'UNVERIFIED');
+    assert.equal(row.effectivePermissions,'UNVERIFIED');assert.equal(row.consumerUsage,'UNVERIFIED');
+  }
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+});
+test('IAM-10 dynamic repository policy remains unresolved, never invents target evidence',()=>{
+  const r=projectGithubOidcTechnicalIdentities(NOW);
+  assert.equal(r.dynamicRepositoryPolicy,'FACTORY_DECLARED_TARGET_NOT_RESOLVED');
+  assert.ok(r.reasons.includes('DYNAMIC_REPOSITORY_TARGET_NOT_RESOLVED'));
+  assert.ok(r.rows.every(x=>!x.workflowRef.includes('governed-local-entry')));
+});
+test('IAM-10 OIDC projection excludes raw audience, token claims and invocation identifiers',()=>{
+  const r=projectGithubOidcTechnicalIdentities(NOW);
+  for(const row of r.rows){
+    assert.deepEqual(Object.keys(row).sort(),['allowedEvents','consumerUsage','effectivePermissions','ownerId',
+      'ownerLogin','policySource','ref','repositoryFullName','repositoryId','trustPolicy',
+      'workflowRef','workloadAuthentication'].sort());
+  }
+  assert.doesNotMatch(JSON.stringify(r),/"(?:audience|token|claims|jti|sub|runId|runAttempt|secret|jwt)":/i);
+});
+test('IAM-10 OIDC invalid observation time fails closed without policy rows',()=>{
+  const r=projectGithubOidcTechnicalIdentities('invalid');
+  assert.equal(r.status,'CONFLICT');assert.deepEqual(r.rows,[]);
+  assert.equal(r.observedAt,null);assert.equal(r.selectedCredentialRef,null);assert.equal(r.grantsPermission,false);
+});
+test('IAM-10 OIDC declarations integrate with the existing aggregate without extra credential probes',async()=>{
+  let reads=0,probes=0;
+  const deps={now:()=>new Date(NOW),readToken:async()=>{reads++;return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture();},verifyAccountContext:async()=>true};
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps);
+  assert.equal(reads,1);assert.equal(probes,1);
+  assert.deepEqual(r.oidcTechnicalIdentities,projectGithubOidcTechnicalIdentities(NOW));
+  const c=await collectDurableGithubCredentialRegistryProjection([primary,primary],null,deps);
+  assert.equal(c.access.status,'CONFLICT');assert.equal(reads,1);assert.equal(probes,1);
+  assert.deepEqual(c.oidcTechnicalIdentities,r.oidcTechnicalIdentities);
+  assert.equal(c.oidcTechnicalIdentities.grantsPermission,false);
 });
