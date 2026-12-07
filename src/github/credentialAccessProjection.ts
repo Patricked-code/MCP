@@ -752,3 +752,105 @@ export function projectGithubCugInstallationEvidence(
     observedAt:inventory.observedAt
   });
 }
+
+/** IAM-09: declared replication intent is not evidence of installation on S2.
+ * Reuses the existing account declarations and the SAME runtime observation
+ * batch's lifecycle result. Host location is not inferred from authentication;
+ * a successful provider call never proves replication or a second usable slot.
+ * No token path, secret, authentication context ID or arbitrary status string
+ * leaves this projection. No I/O, sync, new credential or admission.
+ */
+export type GithubCredentialHostReferenceProjection = {
+  status:'PARTIAL'|'CONFLICT';
+  observedAt:string|null;
+  coverage:'DECLARATIONS_AND_CURRENT_RUNTIME_ONLY';
+  bindings:Array<{
+    credentialRef:string;accountOwner:string;accountType:AccountType;purpose:Purpose;
+    configuredState:'ACTIVE_DECLARED'|'S2_SYNC_PENDING_DECLARED'|'UNVERIFIED'|'DEDICATED_ONLY';
+    runtimeAuthentication:'OBSERVED_SUCCESS'|'OBSERVED_REFUSAL'|'UNVERIFIED'|'DEDICATED_ONLY';
+    runtimeAuthenticationAt:string|null;
+    principalGithubUserId:number|null;
+    s2Installation:'UNVERIFIED';
+    s2Authentication:'UNVERIFIED';
+    crossHostCredentialEquality:'UNVERIFIED';
+  }>;
+  reasons:string[];
+  grantsPermission:false;
+  writesPerformed:false;
+};
+export function projectGithubCredentialHostReferences(
+  accounts:readonly (Declaration & {status?:unknown})[],
+  access:GithubCredentialAccessProjection,
+  lifecycle:GithubCredentialLifecycleProjection,
+  observedAt:string
+):GithubCredentialHostReferenceProjection {
+  const at=dateValid(observedAt)?observedAt:null;
+  const empty={observedAt:at,coverage:'DECLARATIONS_AND_CURRENT_RUNTIME_ONLY' as const,
+    bindings:[],grantsPermission:false as const,writesPerformed:false as const};
+  const conflict=(reason:string):GithubCredentialHostReferenceProjection =>
+    ({...empty,status:'CONFLICT',reasons:[reason]});
+  if(!at||access?.status==='CONFLICT'||lifecycle?.status==='CONFLICT'
+    ||!Array.isArray(accounts)||accounts.length>100||!Array.isArray(access?.bindings)
+    ||access.bindings.length>200||!Array.isArray(lifecycle?.bindings)||lifecycle.bindings.length>200)
+    return conflict('HOST_REFERENCE_INPUT_CONFLICT');
+  const declarations=new Map<string,(Declaration & {status?:unknown})>();
+  for(const a of accounts){
+    if(!a||!loginValid(a.owner)||!typeValid(a.type)) return conflict('HOST_REFERENCE_DECLARATION_INVALID');
+    const k=key(a.owner,a.type);
+    if(declarations.has(k)) return conflict('HOST_REFERENCE_DECLARATION_DUPLICATE');
+    declarations.set(k,a);
+  }
+  const lifeRows=new Map<string,GithubCredentialLifecycleProjection['bindings'][number]>();
+  const rowKey=(ref:string,owner:string,type:AccountType,purpose:Purpose)=>[ref,key(owner,type),purpose].join('|');
+  for(const l of lifecycle.bindings){
+    if(!l||!refValid(l.credentialRef)||!loginValid(l.accountOwner)||!typeValid(l.accountType)
+      ||(l.purpose!=='account'&&l.purpose!=='e2_journal')) return conflict('HOST_REFERENCE_LIFECYCLE_INVALID');
+    const k=rowKey(l.credentialRef,l.accountOwner,l.accountType,l.purpose);
+    if(lifeRows.has(k)) return conflict('HOST_REFERENCE_LIFECYCLE_DUPLICATE');
+    lifeRows.set(k,l);
+  }
+  const bindings:GithubCredentialHostReferenceProjection['bindings']=[];
+  const seen=new Set<string>();
+  const reasons=new Set<string>(['S2_INDEPENDENT_EVIDENCE_REQUIRED','RUNTIME_HOST_LOCATION_NOT_ATTESTED','CROSS_HOST_EQUALITY_UNVERIFIED']);
+  for(const b of access.bindings){
+    if(!b||!refValid(b.credentialRef)||!loginValid(b.owner)||!typeValid(b.accountType)
+      ||(b.purpose!=='account'&&b.purpose!=='e2_journal')) return conflict('HOST_REFERENCE_BINDING_INVALID');
+    const k=rowKey(b.credentialRef,b.owner,b.accountType,b.purpose);
+    if(seen.has(k)) return conflict('HOST_REFERENCE_BINDING_DUPLICATE');
+    seen.add(k);
+    const a=declarations.get(key(b.owner,b.accountType));
+    const expectedRef=b.purpose==='account'?a?.credentialRef:a?.e2JournalCredentialRef;
+    const l=lifeRows.get(k);
+    if(!a||expectedRef!==b.credentialRef||!l) return conflict('HOST_REFERENCE_BINDING_MISMATCH');
+    const row:GithubCredentialHostReferenceProjection['bindings'][number]={
+      credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,
+      configuredState:b.purpose==='e2_journal'?'DEDICATED_ONLY':
+        a.status==='active'?'ACTIVE_DECLARED':a.status==='pending_s2_token_sync'?'S2_SYNC_PENDING_DECLARED':'UNVERIFIED',
+      runtimeAuthentication:b.purpose==='e2_journal'?'DEDICATED_ONLY':'UNVERIFIED',
+      runtimeAuthenticationAt:null,principalGithubUserId:null,s2Installation:'UNVERIFIED',
+      s2Authentication:'UNVERIFIED',crossHostCredentialEquality:'UNVERIFIED'
+    };
+    if(b.purpose==='e2_journal'){
+      if(l.status!=='DECLARED_ONLY') return conflict('HOST_REFERENCE_DEDICATED_CONFLICT');
+    }else if(freshAt(access.observedAt,at)&&access.observedAt===lifecycle.observedAt&&freshAt(l.evidenceAt,at)
+      &&Date.parse(l.evidenceAt)<=Date.parse(access.observedAt)){
+      if(l.status==='VERIFIED_AT_OBSERVATION'){
+        if(b.status!=='VERIFIED'||!b.principal||!positiveId(l.principalGithubUserId)
+          ||l.principalGithubUserId!==b.principal.githubUserId||l.evidenceAt!==b.observedAt)
+          return conflict('HOST_REFERENCE_PRINCIPAL_MISMATCH');
+        row.runtimeAuthentication='OBSERVED_SUCCESS';row.runtimeAuthenticationAt=l.evidenceAt;
+        row.principalGithubUserId=l.principalGithubUserId;
+      }else if(l.status==='AUTHENTICATION_REFUSED'){
+        if(b.status==='VERIFIED') return conflict('HOST_REFERENCE_AUTHENTICATION_CONFLICT');
+        row.runtimeAuthentication='OBSERVED_REFUSAL';row.runtimeAuthenticationAt=l.evidenceAt;
+      }
+    }
+    if(row.configuredState==='S2_SYNC_PENDING_DECLARED') reasons.add('S2_SYNC_PENDING_DECLARED');
+    if(row.runtimeAuthentication==='UNVERIFIED') reasons.add('RUNTIME_AUTHENTICATION_UNVERIFIED');
+    bindings.push(row);
+  }
+  if(seen.size!==lifeRows.size) return conflict('HOST_REFERENCE_UNBOUND_LIFECYCLE');
+  if(!bindings.length) reasons.add('NO_DECLARED_CREDENTIAL_BINDINGS');
+  return {...empty,status:'PARTIAL',bindings:bindings.sort((a,b)=>rowKey(a.credentialRef,a.accountOwner,a.accountType,a.purpose)
+    .localeCompare(rowKey(b.credentialRef,b.accountOwner,b.accountType,b.purpose))),reasons:[...reasons].sort()};
+}

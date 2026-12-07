@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -549,4 +549,71 @@ test('IAM-04/05 invalid target and unexpected fields fail safely without exposin
   const r=projectGithubCugInstallationEvidence(cugTarget,inv,NOW);
   assert.doesNotMatch(JSON.stringify(r),/fixture-private-value/);
   assert.equal(r.grantsPermission,false);
+});
+
+test('IAM-09 pending S2 declaration survives a successful current runtime observation',async()=>{
+  let reads=0,probes=0;
+  const account={...primary,status:'pending_s2_token_sync'};
+  const r=await collectDurableGithubCredentialRegistryProjection([account],null,{
+    now:()=>new Date(NOW),readToken:async()=>{reads++;return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture();},verifyAccountContext:async()=>true
+  });
+  assert.equal(reads,1);assert.equal(probes,1);
+  assert.equal(r.hostReferences.status,'PARTIAL');
+  assert.deepEqual(r.hostReferences.bindings[0],{credentialRef:primary.credentialRef,accountOwner:'alice',
+    accountType:'user',purpose:'account',configuredState:'S2_SYNC_PENDING_DECLARED',
+    runtimeAuthentication:'OBSERVED_SUCCESS',runtimeAuthenticationAt:NOW,principalGithubUserId:10,
+    s2Installation:'UNVERIFIED',s2Authentication:'UNVERIFIED',crossHostCredentialEquality:'UNVERIFIED'});
+  assert.equal(r.hostReferences.grantsPermission,false);assert.equal(r.hostReferences.writesPerformed,false);
+});
+test('IAM-09 active declaration never attests S2 or location of the current runtime',()=>{
+  const accounts=[{...primary,status:'active'}];
+  const access=project(accounts,[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  const r=projectGithubCredentialHostReferences(accounts,access,lifecycle,NOW);
+  assert.equal(r.bindings[0]?.configuredState,'ACTIVE_DECLARED');
+  assert.equal(r.bindings[0]?.runtimeAuthentication,'OBSERVED_SUCCESS');
+  assert.equal(r.bindings[0]?.s2Installation,'UNVERIFIED');
+  assert.ok(r.reasons.includes('RUNTIME_HOST_LOCATION_NOT_ATTESTED'));
+});
+test('IAM-09 legacy observer without HTTP evidence cannot attest runtime authentication',async()=>{
+  const r=await collectDurableGithubCredentialRegistryProjection([{...primary,status:'active'}],null,{
+    now:()=>new Date(NOW),readToken:async()=> 'fixture-a',
+    observePrincipal:async()=>observation().principal,verifyAccountContext:async()=>true});
+  assert.equal(r.access.bindings[0]?.status,'VERIFIED');
+  assert.equal(r.hostReferences.bindings[0]?.runtimeAuthentication,'UNVERIFIED');
+  assert.equal(r.hostReferences.bindings[0]?.principalGithubUserId,null);
+});
+test('IAM-09 dedicated E2 never inherits account status or authentication evidence',async()=>{
+  const reads:string[]=[];
+  const r=await collectDurableGithubCredentialRegistryProjection([{...dedicated,status:'active'},org],null,{
+    now:()=>new Date(NOW),readToken:async path=>{reads.push(path);return 'fixture-a';},
+    observePrincipalEvidence:async()=>principalEvidenceFixture(),verifyAccountContext:async()=>true});
+  assert.deepEqual(reads,[primary.tokenFile]);
+  const e=r.hostReferences.bindings.find(b=>b.purpose==='e2_journal');
+  assert.equal(e?.configuredState,'DEDICATED_ONLY');assert.equal(e?.runtimeAuthentication,'DEDICATED_ONLY');
+  assert.equal(e?.principalGithubUserId,null);
+  assert.doesNotMatch(JSON.stringify(r.hostReferences),/fixture_primary|fixture_e2|batch-context/);
+});
+test('IAM-09 stale observations and unknown status strings are not promoted or leaked',()=>{
+  const accounts=[{...primary,status:'fixture-unrecognized-status'}];
+  const access=project(accounts,[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  const r=projectGithubCredentialHostReferences(accounts,access,lifecycle,'2026-12-05T22:10:00.000Z');
+  assert.equal(r.bindings[0]?.configuredState,'UNVERIFIED');
+  assert.equal(r.bindings[0]?.runtimeAuthentication,'UNVERIFIED');
+  assert.doesNotMatch(JSON.stringify(r),/fixture-unrecognized-status/);
+});
+test('IAM-09 mismatched reference, duplicated lifecycle or principal fail closed',()=>{
+  const accounts=[{...primary,status:'active'}];
+  const access=project(accounts,[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  for(const [a,l] of [
+    [[{...primary,credentialRef:secondary.credentialRef}],lifecycle],
+    [accounts,{...lifecycle,bindings:[...lifecycle.bindings,...lifecycle.bindings]}],
+    [accounts,{...lifecycle,bindings:lifecycle.bindings.map(b=>({...b,principalGithubUserId:999}))}]
+  ] as const){
+    const r=projectGithubCredentialHostReferences(a,access,l,NOW);
+    assert.equal(r.status,'CONFLICT');assert.deepEqual(r.bindings,[]);assert.equal(r.grantsPermission,false);
+  }
 });

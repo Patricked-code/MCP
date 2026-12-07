@@ -19,7 +19,7 @@ import { asText } from './format.js';
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
-  projectGithubCredentialLifecycle, projectGithubCredentialConsumers,
+  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialHostReferences,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
@@ -412,9 +412,12 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const now=dependencies.now??(()=>new Date());
   const initialAt=now().toISOString();
   const declared=projectGithubCredentialAccess(accounts,[],initialAt);
-  if (declared.status==='CONFLICT') return {access:declared,
-    lifecycle:projectGithubCredentialLifecycle(declared,[],initialAt),
-    consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
+  if (declared.status==='CONFLICT') {
+    const lifecycle=projectGithubCredentialLifecycle(declared,[],initialAt);
+    return {access:declared,lifecycle,
+      hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
+      consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
+  }
   const batch=await collectDurableGithubObservationBatch(
     accounts.filter(account => typeof account?.credentialRef === 'string'
       && typeof account?.tokenFile === 'string'
@@ -424,7 +427,8 @@ export async function collectDurableGithubCredentialRegistryProjection(
         && binding.accountType === account.type)),dependencies);
   const at=now().toISOString();
   const access=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
-  return {access,lifecycle:projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at),
+  const lifecycle=projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at);
+  return {access,lifecycle,hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
 
