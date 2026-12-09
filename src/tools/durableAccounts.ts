@@ -23,7 +23,7 @@ import { CUG_PILOT_RECEIPT_DIRECTORIES, readCugPilotReceiptInventory } from '../
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
-  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
+  projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   resolveDeclaredGithubAccountCredentialSlot, type CredentialIdentityObservation,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
@@ -523,6 +523,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
     const conflict=scoped.access.status==='CONFLICT'||scoped.inventory.status==='CONFLICT'
       ||scoped.permissionEvidence.status==='CONFLICT';
     return {access:scoped.access,lifecycle:scoped.lifecycle,
+      provisioningReadiness:projectGithubCredentialProvisioningReadiness(scoped.access,scoped.lifecycle,at??''),
       hostReferences:projectGithubCredentialHostReferences(accounts,scoped.access,scoped.lifecycle,at??''),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at??''),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(conflict&&cugReceipt!==undefined?null:cugReceipt,at??''),
@@ -535,6 +536,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
   if (declared.status==='CONFLICT') {
     const lifecycle=projectGithubCredentialLifecycle(declared,[],initialAt);
     return {access:declared,lifecycle,
+      provisioningReadiness:projectGithubCredentialProvisioningReadiness(declared,lifecycle,initialAt),
       hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt===undefined?undefined:null,initialAt),
@@ -551,7 +553,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const at=now().toISOString();
   const access=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
   const lifecycle=projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at);
-  return {access,lifecycle,hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
+  return {access,lifecycle,provisioningReadiness:projectGithubCredentialProvisioningReadiness(access,lifecycle,at),hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
     oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
     cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt,at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1038,4 +1038,55 @@ test('IAM-11 invalid PR list target flag and cross-target metadata conflict stop
       oauthScopes:[],tokenExpiresAt:null};}
   },undefined,[pullListTarget,{...resourceTarget('bob','user',secondary.credentialRef),observePullRequests:true}]);
   assert.equal(conflict.resourceInventory?.status,'CONFLICT');assert.equal(requests.filter(x=>x.includes('/pulls?')).length,0);
+});
+
+test('IAM-16 provisioning readiness prefers existing exact verified slots without any grant or request',()=>{
+  const access=project([dedicated,org,secondary],[observation(),observation('example-org','organization')]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  const r=projectGithubCredentialProvisioningReadiness(access,lifecycle,NOW);
+  assert.equal(r.status,'PARTIAL');
+  assert.equal(r.bindings.find(b=>b.accountOwner==='alice'&&b.purpose==='account')?.recommendation,'REUSE_CANDIDATE');
+  assert.equal(r.bindings.find(b=>b.accountOwner==='example-org')?.recommendation,'OBSERVATION_REQUIRED');
+  assert.equal(r.bindings.find(b=>b.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
+  assert.equal(r.requestsNewCredential,false);assert.equal(r.requiresExistingAdmission,true);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/fixture_primary|unexpected-header-value/);
+});
+test('IAM-16 provisioning readiness treats unknown expiry as review and stale evidence as unverified',()=>{
+  const access=project([primary],[observation()]);
+  for(const expires of [null,'invalid']){
+    const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence(principalEvidenceFixture(expires))],NOW);
+    assert.equal(projectGithubCredentialProvisioningReadiness(access,lifecycle,NOW).bindings[0]?.recommendation,'LIFECYCLE_REVIEW_REQUIRED');
+    assert.equal(projectGithubCredentialProvisioningReadiness(access,lifecycle,'2026-12-05T22:10:00.000Z').bindings[0]?.recommendation,'OBSERVATION_REQUIRED');
+  }
+});
+test('IAM-16 provisioning readiness sends exact refusal and elapsed expiry to owner review without new token request',()=>{
+  const principal={...observation().principal,status:'INVALID' as const,freshness:'UNKNOWN' as const,
+    login:null,githubUserId:undefined,reasonCode:'GITHUB_IDENTITY_AUTH_INVALID' as const};
+  const refused=project([primary],[{...observation(),principal,accountVerified:false}]);
+  const life=projectGithubCredentialLifecycle(refused,[lifeEvidence({...principalEvidenceFixture(),principal,httpStatus:401})],NOW);
+  assert.equal(projectGithubCredentialProvisioningReadiness(refused,life,NOW).bindings[0]?.recommendation,'OWNER_REVIEW_REQUIRED');
+  const access=project([primary],[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence(principalEvidenceFixture('2026-12-05 22:01:00 UTC'))],NOW);
+  const r=projectGithubCredentialProvisioningReadiness(access,lifecycle,'2026-12-05T22:02:00.000Z');
+  assert.equal(r.bindings[0]?.recommendation,'OWNER_REVIEW_REQUIRED');assert.equal(r.requestsNewCredential,false);
+});
+test('IAM-16 provisioning readiness rejects duplicate unbound principal and invalid expiry evidence',()=>{
+  const access=project([primary],[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  for(const bindings of [[...lifecycle.bindings,...lifecycle.bindings],[],
+    lifecycle.bindings.map(b=>({...b,principalGithubUserId:999})),
+    lifecycle.bindings.map(b=>({...b,expiresAt:'invalid'}))]){
+    const r=projectGithubCredentialProvisioningReadiness(access,{...lifecycle,bindings},NOW);
+    assert.equal(r.status,'CONFLICT');assert.deepEqual(r.bindings,[]);assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-16 provisioning readiness aggregate adds no probe and never reads E2',async()=>{
+  let probes=0;const reads:string[]=[];
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,org],null,{
+    now:()=>new Date(NOW),readToken:async path=>{reads.push(path);return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture();},verifyAccountContext:async()=>true});
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(probes,1);
+  assert.equal(r.provisioningReadiness.bindings.filter(b=>b.recommendation==='REUSE_CANDIDATE').length,2);
+  assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
 });

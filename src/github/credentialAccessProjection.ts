@@ -706,6 +706,80 @@ export function projectGithubCredentialLifecycle(
   return {...empty,status:'PARTIAL',bindings,reasons:[...reasons].sort()};
 }
 
+
+/** IAM-16: advice for existing declared slots only, never a provisioning command.
+ * Exact lifecycle evidence is reused; no I/O, secret request, rotation or grant.
+ */
+export type GithubCredentialProvisioningReadiness = {
+  status:'PARTIAL'|'CONFLICT'; observedAt:string|null;
+  bindings:Array<{credentialRef:string;accountOwner:string;accountType:AccountType;purpose:Purpose;
+    recommendation:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED'|'DEDICATED_EXCLUDED'}>;
+  reasons:string[]; requiresExistingAdmission:true; requestsNewCredential:false;
+  grantsPermission:false; writesPerformed:false;
+};
+export function projectGithubCredentialProvisioningReadiness(
+  access:GithubCredentialAccessProjection,lifecycle:GithubCredentialLifecycleProjection,observedAt:string
+):GithubCredentialProvisioningReadiness {
+  const at=dateValid(observedAt)?observedAt:null;
+  const empty={observedAt:at,bindings:[],requiresExistingAdmission:true as const,
+    requestsNewCredential:false as const,grantsPermission:false as const,writesPerformed:false as const};
+  const conflict=(reason:string):GithubCredentialProvisioningReadiness=>
+    ({...empty,status:'CONFLICT',reasons:[reason]});
+  if(!at||access?.status==='CONFLICT'||lifecycle?.status==='CONFLICT'
+    ||!Array.isArray(access?.bindings)||!Array.isArray(lifecycle?.bindings)
+    ||access.bindings.length>200||lifecycle.bindings.length>200)
+    return conflict('PROVISIONING_INPUT_CONFLICT');
+  const valid=(r:string,o:string,t:AccountType,p:Purpose)=>refValid(r)&&loginValid(o)&&typeValid(t)
+    &&(p==='account'||p==='e2_journal');
+  const k=(r:string,o:string,t:AccountType,p:Purpose)=>[r,key(o,t),p].join('|');
+  const life=new Map<string,GithubCredentialLifecycleProjection['bindings'][number]>();
+  for(const l of lifecycle.bindings){
+    if(!l||!valid(l.credentialRef,l.accountOwner,l.accountType,l.purpose))
+      return conflict('PROVISIONING_LIFECYCLE_INVALID');
+    const id=k(l.credentialRef,l.accountOwner,l.accountType,l.purpose);
+    if(life.has(id))return conflict('PROVISIONING_LIFECYCLE_DUPLICATE');
+    life.set(id,l);
+  }
+  const seen=new Set<string>();
+  const bindings:GithubCredentialProvisioningReadiness['bindings']=[];
+  const reasons=new Set<string>(['OPERATION_SPECIFIC_PERMISSION_AND_ADMISSION_REQUIRED','NO_PROVISIONING_EFFECT']);
+  const batchFresh=freshAt(access.observedAt,at)&&access.observedAt===lifecycle.observedAt;
+  for(const b of access.bindings){
+    if(!b||!valid(b.credentialRef,b.owner,b.accountType,b.purpose))
+      return conflict('PROVISIONING_BINDING_INVALID');
+    const id=k(b.credentialRef,b.owner,b.accountType,b.purpose);
+    const l=life.get(id);
+    if(seen.has(id)||!l)return conflict('PROVISIONING_BINDING_MISMATCH');
+    seen.add(id);
+    let recommendation:GithubCredentialProvisioningReadiness['bindings'][number]['recommendation']='OBSERVATION_REQUIRED';
+    if(b.purpose==='e2_journal'){
+      if(l.status!=='DECLARED_ONLY')return conflict('PROVISIONING_DEDICATED_CONFLICT');
+      recommendation='DEDICATED_EXCLUDED';
+    }else if(batchFresh&&freshAt(l.evidenceAt,at)&&Date.parse(l.evidenceAt)<=Date.parse(access.observedAt!)){
+      if(l.status==='AUTHENTICATION_REFUSED'){
+        if(b.status==='VERIFIED')return conflict('PROVISIONING_AUTHENTICATION_CONFLICT');
+        recommendation='OWNER_REVIEW_REQUIRED';
+      }else if(l.status==='VERIFIED_AT_OBSERVATION'){
+        if(b.status!=='VERIFIED'||!b.principal||!positiveId(l.principalGithubUserId)
+          ||l.principalGithubUserId!==b.principal.githubUserId||l.evidenceAt!==b.observedAt)
+          return conflict('PROVISIONING_PRINCIPAL_MISMATCH');
+        const expiry=normalizeReportedExpiry(l.expiresAt);
+        if(l.expiryState==='REPORTED_FUTURE'||l.expiryState==='REPORTED_PASSED'){
+          if(!expiry||Date.parse(expiry)<=Date.parse(l.evidenceAt))
+            return conflict('PROVISIONING_EXPIRY_CONFLICT');
+          recommendation=Date.parse(expiry)>Date.parse(at)&&l.expiryState==='REPORTED_FUTURE'
+            ?'REUSE_CANDIDATE':'OWNER_REVIEW_REQUIRED';
+        }else recommendation='LIFECYCLE_REVIEW_REQUIRED';
+      }
+    }
+    reasons.add(recommendation);
+    bindings.push({credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,recommendation});
+  }
+  if(seen.size!==life.size)return conflict('PROVISIONING_UNBOUND_LIFECYCLE');
+  return {...empty,status:'PARTIAL',bindings:bindings.sort((a,b)=>k(a.credentialRef,a.accountOwner,a.accountType,a.purpose)
+    .localeCompare(k(b.credentialRef,b.accountOwner,b.accountType,b.purpose))),reasons:[...reasons].sort()};
+}
+
 /** IAM-15/17: non-authoritative candidate assessment. The identity policy
  * resolves the consumer, repository resolver resolves exact target; a
  * successful operation probe is evidence only. No transport is selected,
