@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-02 — Raccorder l'évaluation CAT au Current-State existant
+
+Réutiliser le registre, l'attestation, Capability Reality et Live State. Ne pas déduire une liste exhaustive de capacités de tâche ni une autorisation d'exécution. Conserver le périmètre QUEUE et réconcilier la cartographie partagée avant fusion.
+
 ## 2026-12-02 — Mutualiser les projections CAT
 
 Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.

@@ -224,3 +224,14 @@ Les huit outils suivants reutilisent le catalogue runtime, la decouverte GD-U et
 | `mcp_verify_capability_release` | name, expectedDigest, expectedRevision | Correspondance contrat/runtime/Live State courant, pas de preuve CI ou d'invocation |
 
 Droits : lecture MCP authentifiee ; pour couverture/diagnostic/release, resolution du contexte de transport et de la session par le service existant. Les resultats ne permettent aucune ecriture. `mcp_get_tool_schema` ajoute schemaDigest sans modifier son schema d'entree. Les alias de comparaison restent des exigences a rapprocher de la couverture, sans creation d'un deuxieme comparateur.
+
+## Bloc CAT — tranche 02 : évaluation des capacités (#513)
+
+| Outil | Arguments | Sortie et limites |
+| --- | --- | --- |
+| `mcp_check_capability_readiness` | name | BLOCKED, UNVERIFIED ou EVIDENCE_MATCH ; aucun droit d'exécution |
+| `mcp_get_capability_health` | name | Santé runtime et preuve de callabilité ; santé du fournisseur inconnue sans test |
+| `mcp_get_capability_permissions` | name | Projection native du contexte courant ; droits de la cible non attestés |
+| `mcp_resolve_capabilities_for_task` | taskId, expectedTaskRevision, proposedNames? (max 50) | Action exacte et noms proposés de la tâche liée ; liste exhaustive non attestée |
+
+Lecture via le chargeur Current-State et le contexte de transport natifs. Aucune invocation cible, mutation, permission ou claim. Les quatre outils partagent capabilityAssessment. Le raccordement au registre est candidat, soumis à la CI au HEAD exact, à la réconciliation QUEUE et au Governed Deploy.
