@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -746,4 +746,56 @@ test('IAM-13 account conflict cannot expose scoped resources or permissions',asy
   const r=await collectDurableGithubCredentialRegistryProjection([primary,primary],null,deps,undefined,[resourceTarget()]);
   assert.equal(r.access.status,'CONFLICT');assert.equal(r.resourceInventory?.status,'CONFLICT');
   assert.deepEqual(r.permissionEvidence?.rows,[]);assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+});
+
+test('IAM-12 exact selector and repository observation correlate without proving consumer use',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],policyFixture(),deps,undefined,[resourceTarget()]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,1);
+  const links=r.consumerPermissionLinks;
+  assert.equal(links?.status,'PARTIAL');assert.equal(links?.rows.length,1);
+  assert.deepEqual(links?.rows[0],{bindingId:'fixture-binding',credentialRef:primary.credentialRef,
+    accountOwner:'alice',accountType:'user',principalGithubUserId:10,repositoryFullName:'example-org/repo',
+    githubRepositoryId:99,metadataReadStatus:'OBSERVED_SUCCESS',evidenceAt:NOW,consumerUsage:'UNVERIFIED'});
+  assert.equal(links?.grantsPermission,false);assert.equal(links?.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(links),/fixture_primary|fixture_e2|oauth:fixture-private/);
+});
+test('IAM-12 unscoped or disabled selectors do not imply repository consumption',async()=>{
+  const {deps}=scopedRegistryDependencies();
+  for(const policy of [policyFixture([{...policyBinding,enabled:false}]),
+    policyFixture([{...policyBinding,context:{repository:'example-org/other'}}])]){
+    const r=await collectDurableGithubCredentialRegistryProjection([primary],policy,deps,undefined,[resourceTarget()]);
+    assert.deepEqual(r.consumerPermissionLinks?.rows,[]);
+  }
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],policyFixture(),deps);
+  assert.equal(r.consumerPermissionLinks,null);
+});
+test('IAM-12 exact metadata refusal remains a refusal and never selects another credential',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],policyFixture(),{
+    ...deps,requestJson:async(_token:string,endpoint:string)=>{requests.push(endpoint);
+      return {ok:false,status:403,json:null,oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[resourceTarget()]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,1);
+  assert.equal(r.consumerPermissionLinks?.rows[0]?.metadataReadStatus,'OBSERVED_REFUSAL');
+  assert.equal(r.consumerPermissionLinks?.rows[0]?.githubRepositoryId,null);
+  assert.equal(r.consumerPermissionLinks?.rows[0]?.consumerUsage,'UNVERIFIED');
+});
+test('IAM-12 correlation excludes a different principal and stale observations',()=>{
+  const access=resourceAccess();
+  const c=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const p=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  const wrong={...p,rows:p.rows.map(row=>({...row,principalGithubUserId:999}))};
+  assert.deepEqual(projectGithubCredentialConsumerPermissionLinks(c,wrong,NOW).rows,[]);
+  assert.deepEqual(projectGithubCredentialConsumerPermissionLinks(c,p,'2026-12-05T22:06:00.000Z').rows,[]);
+});
+test('IAM-12 correlation fails closed on duplicate target or conflicting aggregate',()=>{
+  const access=resourceAccess();
+  const c=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const p=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  const dup={...p,rows:[...p.rows,...p.rows]};
+  const r=projectGithubCredentialConsumerPermissionLinks(c,dup,NOW);
+  assert.equal(r.status,'CONFLICT');assert.deepEqual(r.rows,[]);
+  const conflict=projectGithubCredentialConsumerPermissionLinks({...c,status:'CONFLICT'},p,NOW);
+  assert.equal(conflict.status,'CONFLICT');assert.deepEqual(conflict.rows,[]);
 });

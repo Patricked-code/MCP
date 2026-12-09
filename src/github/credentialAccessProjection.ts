@@ -435,6 +435,62 @@ export function projectGithubCredentialConsumers(
       effectivePermissions:'UNVERIFIED'},reasons:[...reasons].sort()};
 }
 
+/** IAM-11/12/13: join an explicit policy selector to its own scoped
+ * repository observation. This is correlation, not a consumer invocation,
+ * access decision, or permission grant. No additional provider probe.
+ */
+export function projectGithubCredentialConsumerPermissionLinks(
+  consumers: GithubCredentialConsumerProjection,
+  permissions: GithubCredentialPermissionEvidence,
+  observedAt: string
+) {
+  type Row = {
+    bindingId: string; credentialRef: string; accountOwner: string; accountType: AccountType;
+    principalGithubUserId: number; repositoryFullName: string; githubRepositoryId: number | null;
+    metadataReadStatus: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL';
+    evidenceAt: string; consumerUsage: 'UNVERIFIED';
+  };
+  const rows: Row[] = [];
+  const base = { observedAt: dateValid(observedAt) ? observedAt : null,
+    coverage: 'EXPLICIT_SELECTOR_AND_REPOSITORY_GET_CORRELATION_ONLY' as const,
+    grantsPermission: false as const, writesPerformed: false as const };
+  const conflict = (reason: string) => ({...base,status:'CONFLICT' as const,rows:[] as Row[],reasons:[reason]});
+  if (!base.observedAt || consumers.status === 'CONFLICT' || permissions.status === 'CONFLICT')
+    return conflict('CONSUMER_PERMISSION_INPUT_CONFLICT');
+  if (!freshAt(consumers.observedAt,observedAt) || !freshAt(permissions.observedAt,observedAt))
+    return {...base,status:'PARTIAL' as const,rows,reasons:['CONSUMER_PERMISSION_EVIDENCE_STALE']};
+  const seen = new Set<string>();
+  for (const link of consumers.links) {
+    if (seen.has(link.bindingId)) return conflict('CONSUMER_BINDING_DUPLICATE');
+    seen.add(link.bindingId);
+    if (link.status !== 'DECLARED_SELECTOR_MATCH' || !link.credentialRef
+      || !positiveId(link.principalGithubUserId) || !repoFullNameValid(link.repositoryFullName)) continue;
+    const matches = permissions.rows.filter(row => row.credentialRef === link.credentialRef
+      && row.accountOwner.toLowerCase() === link.accountOwner.toLowerCase()
+      && row.accountType === link.accountType
+      && row.requestedFullName.toLowerCase() === link.repositoryFullName!.toLowerCase());
+    if (matches.length > 1) return conflict('CONSUMER_PERMISSION_TARGET_AMBIGUOUS');
+    const row = matches[0];
+    if (!row) continue;
+    if (row.principalGithubUserId !== link.principalGithubUserId) continue;
+    const metadata = row.operations.filter(op => op.operation === 'repository_metadata_read');
+    if (metadata.length !== 1) return conflict('CONSUMER_PERMISSION_OPERATION_AMBIGUOUS');
+    const op = metadata[0]!;
+    if (op.status === 'UNVERIFIED' || op.source !== 'github_api:get_repository'
+      || !op.observedAt || !freshAt(op.observedAt,observedAt)) continue;
+    if (op.status === 'OBSERVED_SUCCESS' && !positiveId(row.githubRepositoryId)) continue;
+    if (op.status === 'OBSERVED_REFUSAL' && row.githubRepositoryId !== null) continue;
+    rows.push({bindingId:link.bindingId,credentialRef:link.credentialRef,
+      accountOwner:link.accountOwner,accountType:link.accountType,
+      principalGithubUserId:link.principalGithubUserId!,repositoryFullName:row.requestedFullName,
+      githubRepositoryId:row.githubRepositoryId,metadataReadStatus:op.status,
+      evidenceAt:op.observedAt,consumerUsage:'UNVERIFIED'});
+  }
+  return {...base,status:'PARTIAL' as const,rows:rows.sort((a,b)=>a.bindingId.localeCompare(b.bindingId)),
+    reasons:['CONSUMER_USAGE_UNOBSERVED','OTHER_OPERATIONS_UNPROBED',
+      ...(rows.length ? [] : ['NO_EXACT_CONSUMER_PERMISSION_MATCH'])]};
+}
+
 /** IAM-16: provider authentication and reported expiry are observations of
  * a configured slot, not proof of PAT identity, current authorization,
  * revocation state or permission to rotate. Evidence is produced internally

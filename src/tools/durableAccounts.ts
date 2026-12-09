@@ -23,7 +23,7 @@ import { CUG_PILOT_RECEIPT_DIRECTORIES, readCugPilotReceiptInventory } from '../
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
-  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
+  projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
@@ -466,7 +466,8 @@ export async function collectDurableGithubCredentialRegistryProjection(
       hostReferences:projectGithubCredentialHostReferences(accounts,scoped.access,scoped.lifecycle,at??''),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at??''),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(conflict&&cugReceipt!==undefined?null:cugReceipt,at??''),
-      consumers:scoped.consumers,resourceInventory:scoped.inventory,permissionEvidence:scoped.permissionEvidence};
+      consumers:scoped.consumers,resourceInventory:scoped.inventory,permissionEvidence:scoped.permissionEvidence,
+      consumerPermissionLinks:scoped.consumers ? projectGithubCredentialConsumerPermissionLinks(scoped.consumers,scoped.permissionEvidence,at??'') : null};
   }
   const now=dependencies.now??(()=>new Date());
   const initialAt=now().toISOString();
@@ -478,7 +479,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt===undefined?undefined:null,initialAt),
       consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null,
-      resourceInventory:null,permissionEvidence:null};
+      resourceInventory:null,permissionEvidence:null,consumerPermissionLinks:null};
   }
   const batch=await collectDurableGithubObservationBatch(
     accounts.filter(account => typeof account?.credentialRef === 'string'
@@ -494,7 +495,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
     oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
     cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt,at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null,
-    resourceInventory:null,permissionEvidence:null};
+    resourceInventory:null,permissionEvidence:null,consumerPermissionLinks:null};
 }
 
 /** Declarations only: no token read, provider call or authorization. */
