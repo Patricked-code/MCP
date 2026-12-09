@@ -25,7 +25,11 @@ type State = 'VERIFIED' | 'UNVERIFIED' | 'DECLARED_ONLY';
 type Declaration = {
   owner?: unknown; type?: unknown; tokenFile?: unknown; credentialRef?: unknown;
   e2JournalTokenFile?: unknown; e2JournalCredentialRef?: unknown;
+  additionalAccountCredentials?: unknown;
 };
+// Only the internal observer may associate evidence with an exact slot.
+// Untagged historical observations continue to describe the primary slot.
+export type CredentialIdentityObservation = DurableGithubIdentityObservation & {credentialRef?: string};
 export type CredentialAccessBinding = {
   owner: string; accountType: AccountType; credentialRef: string; purpose: Purpose;
   status: State; principal: { githubUserId: number; login: string } | null;
@@ -53,10 +57,44 @@ const dateValid = (v: unknown): v is string =>
     && Number.isFinite(Date.parse(v));
 const key = (owner: string, type: AccountType) => type + ':' + owner.toLowerCase();
 const MAX_AGE_MS = 5 * 60 * 1000;
+const MAX_ADDITIONAL_ACCOUNT_CREDENTIALS = 8;
+const MAX_NORMAL_BINDINGS = 100;
+
+type DeclaredSlot = {ref:unknown;file:unknown;purpose:Purpose;primary:boolean};
+function declaredSlots(a:Declaration):DeclaredSlot[]|null {
+  const slots:DeclaredSlot[]=[{ref:a.credentialRef,file:a.tokenFile,purpose:'account',primary:true}];
+  if(a.additionalAccountCredentials!==undefined){
+    const additional=a.additionalAccountCredentials;
+    if(!Array.isArray(additional)||additional.length>MAX_ADDITIONAL_ACCOUNT_CREDENTIALS
+      ||(additional.length>0&&(!refValid(a.credentialRef)||!pathValid(a.tokenFile)))) return null;
+    for(const entry of additional){
+      if(!entry||typeof entry!=='object'||Array.isArray(entry)) return null;
+      const v=entry as Record<string,unknown>;
+      if(Object.keys(v).some(k=>k!=='credentialRef'&&k!=='tokenFile')
+        ||!refValid(v.credentialRef)||!pathValid(v.tokenFile)) return null;
+      slots.push({ref:v.credentialRef,file:v.tokenFile,purpose:'account',primary:false});
+    }
+  }
+  if(a.e2JournalTokenFile!==undefined||a.e2JournalCredentialRef!==undefined)
+    slots.push({ref:a.e2JournalCredentialRef,file:a.e2JournalTokenFile,purpose:'e2_journal',primary:false});
+  return slots;
+}
+
+/** Internal exact-reference lookup in the existing account declaration.
+ * Call only after projection preflight. Never use as an admission or expose
+ * the returned file reference through an MCP response.
+ */
+export function resolveDeclaredGithubAccountCredentialSlot(a:Declaration,credentialRef:string):{credentialRef:string;tokenFile:string}|null {
+  const slots=declaredSlots(a);
+  const matches=slots?.filter(s=>s.purpose==='account'&&s.ref===credentialRef)??[];
+  const s=matches[0];
+  return matches.length===1&&s&&refValid(s.ref)&&pathValid(s.file)
+    ? {credentialRef:s.ref,tokenFile:s.file}:null;
+}
 
 export function projectGithubCredentialAccess(
   accounts: readonly Declaration[],
-  observations: readonly DurableGithubIdentityObservation[],
+  observations: readonly CredentialIdentityObservation[],
   observedAt: string
 ): GithubCredentialAccessProjection {
   const at = dateValid(observedAt) ? observedAt : null;
@@ -70,14 +108,24 @@ export function projectGithubCredentialAccess(
   const slots = new Map<string, { file: string; purpose: Purpose }>();
   const fileRefs = new Map<string, string>();
   const seenAccounts = new Set<string>();
-  const evidence = new Map<string, DurableGithubIdentityObservation>();
+  const evidence = new Map<string, CredentialIdentityObservation>();
+  const exactEvidence = new Map<string, CredentialIdentityObservation>();
+  const consumedExactEvidence = new Set<string>();
+  let normalBindingCount=0;
   for (const o of observations) {
     if (!o || !loginValid(o.owner) || !typeValid(o.type)) {
       reasons.add('OBSERVATION_UNVERIFIED'); continue;
     }
     const k = key(o.owner, o.type);
-    if (evidence.has(k)) return conflict('ACCOUNT_EVIDENCE_CONFLICT');
-    evidence.set(k, o);
+    if(o.credentialRef!==undefined){
+      if(!refValid(o.credentialRef)) return conflict('ACCOUNT_EVIDENCE_REFERENCE_INVALID');
+      const exactKey=k+'|'+o.credentialRef;
+      if(exactEvidence.has(exactKey)) return conflict('ACCOUNT_EVIDENCE_CONFLICT');
+      exactEvidence.set(exactKey,o);
+    }else{
+      if (evidence.has(k)) return conflict('ACCOUNT_EVIDENCE_CONFLICT');
+      evidence.set(k, o);
+    }
   }
   const bindings: CredentialAccessBinding[] = [];
   const principalByRef = new Map<string, number>();
@@ -88,15 +136,16 @@ export function projectGithubCredentialAccess(
     const k = key(a.owner, a.type);
     if (seenAccounts.has(k)) return conflict('ACCOUNT_DECLARATION_CONFLICT');
     seenAccounts.add(k);
-    const declared: Array<{ref: unknown; file: unknown; purpose: Purpose}> = [
-      {ref:a.credentialRef, file:a.tokenFile, purpose:'account'}
-    ];
-    if (a.e2JournalTokenFile !== undefined || a.e2JournalCredentialRef !== undefined)
-      declared.push({ref:a.e2JournalCredentialRef,file:a.e2JournalTokenFile,purpose:'e2_journal'});
+    const declared=declaredSlots(a);
+    if(!declared) return conflict('ADDITIONAL_ACCOUNT_CREDENTIAL_DECLARATION_INVALID');
+    const accountRefs=new Set<string>();
     for (const s of declared) {
       // Unannotated legacy slots remain compatible but cannot become evidence.
       if (s.ref === undefined) { reasons.add('REFERENCE_NOT_DECLARED'); continue; }
       if (!refValid(s.ref) || !pathValid(s.file)) return conflict('REFERENCE_DECLARATION_INVALID');
+      if(accountRefs.has(s.ref)) return conflict('ACCOUNT_CREDENTIAL_REFERENCE_DUPLICATE');
+      accountRefs.add(s.ref);
+      if(s.purpose==='account'&&++normalBindingCount>MAX_NORMAL_BINDINGS) return conflict('ACCOUNT_CREDENTIAL_BINDING_LIMIT');
       const existing = slots.get(s.ref);
       if (existing && (existing.file !== s.file || existing.purpose !== s.purpose))
         return conflict('REFERENCE_CONFLICT');
@@ -106,7 +155,12 @@ export function projectGithubCredentialAccess(
       let status: State = s.purpose === 'e2_journal' ? 'DECLARED_ONLY' : 'UNVERIFIED';
       let principal: CredentialAccessBinding['principal'] = null;
       let proofAt: string | null = null;
-      const o = evidence.get(k);
+      const exactKey=k+'|'+s.ref;
+      const tagged=s.purpose==='account'?exactEvidence.get(exactKey):undefined;
+      const legacy=s.primary?evidence.get(k):undefined;
+      if(tagged&&legacy) return conflict('ACCOUNT_EVIDENCE_CONFLICT');
+      if(tagged) consumedExactEvidence.add(exactKey);
+      const o=tagged??legacy;
       const p = o?.principal;
       // The shared observer cannot attest a different, dedicated credential.
       if (s.purpose === 'account' && o?.accountVerified === true
@@ -136,13 +190,14 @@ export function projectGithubCredentialAccess(
     }
   }
   for (const k of evidence.keys()) if (!seenAccounts.has(k)) return conflict('UNBOUND_ACCOUNT_EVIDENCE');
+  if(consumedExactEvidence.size!==exactEvidence.size) return conflict('UNBOUND_ACCOUNT_CREDENTIAL_EVIDENCE');
   if (accounts.length === 0) reasons.add('NO_DECLARED_ACCOUNTS');
   return {
     status: reasons.size ? 'PARTIAL' : 'OBSERVED', observedAt: at,
     credentials: [...slots].map(([credentialRef,s])=>({credentialRef,purpose:s.purpose}))
       .sort((a,b)=>a.credentialRef.localeCompare(b.credentialRef)),
     bindings: bindings.sort((a,b)=>key(a.owner,a.accountType).localeCompare(key(b.owner,b.accountType))
-      || a.purpose.localeCompare(b.purpose)),
+      || a.purpose.localeCompare(b.purpose) || a.credentialRef.localeCompare(b.credentialRef)),
     reasons: [...reasons].sort(), grantsPermission:false, writesPerformed:false
   };
 }
@@ -901,12 +956,14 @@ export function projectGithubCredentialHostReferences(
     if(seen.has(k)) return conflict('HOST_REFERENCE_BINDING_DUPLICATE');
     seen.add(k);
     const a=declarations.get(key(b.owner,b.accountType));
-    const expectedRef=b.purpose==='account'?a?.credentialRef:a?.e2JournalCredentialRef;
+    const declaredMatch=a&&(b.purpose==='account'
+      ? resolveDeclaredGithubAccountCredentialSlot(a,b.credentialRef)!==null
+      : a.e2JournalCredentialRef===b.credentialRef);
     const l=lifeRows.get(k);
-    if(!a||expectedRef!==b.credentialRef||!l) return conflict('HOST_REFERENCE_BINDING_MISMATCH');
+    if(!a||!declaredMatch||!l) return conflict('HOST_REFERENCE_BINDING_MISMATCH');
     const row:GithubCredentialHostReferenceProjection['bindings'][number]={
       credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,
-      configuredState:b.purpose==='e2_journal'?'DEDICATED_ONLY':
+      configuredState:b.purpose==='e2_journal'?'DEDICATED_ONLY':b.credentialRef!==a.credentialRef?'UNVERIFIED':
         a.status==='active'?'ACTIVE_DECLARED':a.status==='pending_s2_token_sync'?'S2_SYNC_PENDING_DECLARED':'UNVERIFIED',
       runtimeAuthentication:b.purpose==='e2_journal'?'DEDICATED_ONLY':'UNVERIFIED',
       runtimeAuthenticationAt:null,principalGithubUserId:null,s2Installation:'UNVERIFIED',

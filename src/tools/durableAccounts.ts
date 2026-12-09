@@ -25,6 +25,7 @@ import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../gi
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
   projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
+  resolveDeclaredGithubAccountCredentialSlot, type CredentialIdentityObservation,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
@@ -37,6 +38,7 @@ export type DurableGithubAccountConfig = {
   role?: string;
   tokenFile?: string;
   credentialRef?: string;
+  additionalAccountCredentials?: Array<{credentialRef:string;tokenFile:string}>;
   e2JournalTokenFile?: string;
   e2JournalCredentialRef?: string;
   status?: string;
@@ -396,11 +398,24 @@ export async function loadDurableGithubCredentialAccessProjection(
   return collectDurableGithubCredentialAccessProjection(accounts, dependencies);
 }
 
+type CredentialObservationBatch = Omit<DurableGithubObservationBatch,'identityObservations'> & {
+  identityObservations:CredentialIdentityObservation[];
+};
+/** The existing observer preserves input order (Promise.all). Tag only the
+ * internal slot-scoped result; historical identity/transport APIs are unchanged.
+ */
+async function collectCredentialObservationBatch(accounts:DurableGithubAccountConfig[],
+  dependencies:DurableGithubIdentityObservationDependencies):Promise<CredentialObservationBatch> {
+  const batch=await collectDurableGithubObservationBatch(accounts,dependencies);
+  return {...batch,identityObservations:batch.identityObservations.map((observation,i)=>
+    ({...observation,credentialRef:accounts[i]?.credentialRef}))};
+}
+
 function lifecycleEvidenceFromBatch(access:GithubCredentialAccessProjection,
-  batch:DurableGithubObservationBatch):CredentialLifecycleEvidence[] {
+  batch:CredentialObservationBatch):CredentialLifecycleEvidence[] {
   return access.bindings.filter(b=>b.purpose==='account').map(b=>{
     const identity=batch.identityObservations.find(o=>o.owner.toLowerCase()===b.owner.toLowerCase()
-      && o.type===b.accountType);
+      && o.type===b.accountType&&o.credentialRef===b.credentialRef);
     return {credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,
       providerEvidence:identity?.authenticationContextId
         ? batch.getPrincipalEvidence?.(identity.authenticationContextId)??null:null};
@@ -481,7 +496,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
       consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null,
       resourceInventory:null,permissionEvidence:null,consumerPermissionLinks:null};
   }
-  const batch=await collectDurableGithubObservationBatch(
+  const batch=await collectCredentialObservationBatch(
     accounts.filter(account => typeof account?.credentialRef === 'string'
       && typeof account?.tokenFile === 'string'
       && declared.bindings.some(binding => binding.purpose === 'account'
@@ -551,10 +566,15 @@ export async function collectDurableGithubCredentialResourceInventory(
     permissionEvidence:projectGithubCredentialPermissionEvidence(declared,initialEvidence,preflightAt),
     lifecycle:projectGithubCredentialLifecycle(declared,[],preflightAt),
     consumers:policy?projectGithubCredentialConsumers(declared,policy,preflightAt):null};
-  const requestedAccounts = accounts.filter(account=>targets.some(t=>
-    t.accountOwner.toLowerCase()===String(account.owner).toLowerCase()
-    && t.accountType===account.type && t.credentialRef===account.credentialRef));
-  const batch = await collectDurableGithubObservationBatch(requestedAccounts,dependencies);
+  const requestedAccounts=accounts.flatMap(account=>{
+    const refs=[...new Set(targets.filter(t=>t.accountOwner.toLowerCase()===String(account.owner).toLowerCase()
+      &&t.accountType===account.type).map(t=>t.credentialRef))];
+    return refs.flatMap(ref=>{
+      const slot=resolveDeclaredGithubAccountCredentialSlot(account,ref);
+      return slot?[{...account,credentialRef:slot.credentialRef,tokenFile:slot.tokenFile}]:[];
+    });
+  });
+  const batch = await collectCredentialObservationBatch(requestedAccounts,dependencies);
   const access = projectGithubCredentialAccess(accounts,batch.identityObservations,now().toISOString());
   if (access.status==='CONFLICT') {
     const at = now().toISOString();
@@ -568,7 +588,7 @@ export async function collectDurableGithubCredentialResourceInventory(
     const binding = access.bindings.find(b=>b.purpose==='account' && b.credentialRef===target.credentialRef
       && b.owner.toLowerCase()===target.accountOwner.toLowerCase() && b.accountType===target.accountType);
     const identity = batch.identityObservations.find(o=>o.owner.toLowerCase()===target.accountOwner.toLowerCase()
-      && o.type===target.accountType);
+      && o.type===target.accountType&&o.credentialRef===target.credentialRef);
     if (binding?.status!=='VERIFIED' || !binding.principal || !identity?.authenticationContextId)
       return {target,principalGithubUserId:null,observation:null};
     const [owner,name] = target.repositoryFullName.split('/') as [string,string];

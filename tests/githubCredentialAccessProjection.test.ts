@@ -833,3 +833,77 @@ test('IAM-15 exact refusal retains priority over duplicate success evidence',()=
   const r=assessGithubCredentialCandidate({...x,permissionEvidence});
   assert.equal(r.status,'DENIED');assert.equal(r.candidateCredentialRef,null);
 });
+
+const alternateSlot={credentialRef:'WT-CRED-FIXTURE-ALTERNATE',tokenFile:'/app/secrets/fixture_alternate'};
+const multiAccount={...dedicated,additionalAccountCredentials:[alternateSlot]};
+test('IAM-14 multiple declared normal slots retain primary legacy evidence without attesting the alternate or E2',()=>{
+  const r=project([multiAccount],[observation()]);
+  assert.equal(r.bindings.length,3);
+  assert.equal(r.bindings.find(b=>b.credentialRef===primary.credentialRef)?.status,'VERIFIED');
+  assert.equal(r.bindings.find(b=>b.credentialRef===alternateSlot.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(r.bindings.find(b=>b.purpose==='e2_journal')?.status,'DECLARED_ONLY');
+  assert.doesNotMatch(JSON.stringify(r),/fixture_alternate|fixture_e2|\/app\/secrets/);
+});
+test('IAM-14 explicit evidence is bound to the exact normal slot and cannot reuse another context',()=>{
+  const exact={...observation(),credentialRef:alternateSlot.credentialRef,authenticationContextId:'alternate-context'};
+  const r=projectGithubCredentialAccess([multiAccount],[exact],NOW);
+  assert.equal(r.bindings.find(b=>b.credentialRef===alternateSlot.credentialRef)?.status,'VERIFIED');
+  assert.equal(r.bindings.find(b=>b.credentialRef===primary.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(projectGithubCredentialAccess([multiAccount],[observation(),{...exact,authenticationContextId:'batch-context-10'}],NOW).status,'CONFLICT');
+  assert.equal(projectGithubCredentialAccess([multiAccount],[{...exact,credentialRef:dedicated.e2JournalCredentialRef}],NOW).status,'CONFLICT');
+});
+test('IAM-14 conflicting additional slots stop before credential reads',async()=>{
+  let reads=0;
+  for(const additionalAccountCredentials of [[alternateSlot,alternateSlot],
+    [{...alternateSlot,tokenFile:primary.tokenFile}],
+    [{credentialRef:dedicated.e2JournalCredentialRef,tokenFile:dedicated.e2JournalTokenFile}],
+    [{...alternateSlot,tokenFile:'/app/secrets/../outside'}]]){
+    const r=await collectDurableGithubCredentialRegistryProjection([{...dedicated,additionalAccountCredentials}],null,
+      {now:()=>new Date(NOW),readToken:async()=>{reads++;return null;}});
+    assert.equal(r.access.status,'CONFLICT');
+  }
+  assert.equal(reads,0);
+});
+test('IAM-14 historical aggregate observes only the primary slot and leaves alternative lifecycle unverified',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([multiAccount],policyFixture(),deps);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.deepEqual(requests,[]);
+  assert.equal(r.access.bindings.find(b=>b.credentialRef===alternateSlot.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(r.lifecycle.bindings.find(b=>b.credentialRef===alternateSlot.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(r.hostReferences.status,'PARTIAL');
+  assert.equal(r.consumers?.status,'CONFLICT');
+});
+test('IAM-14 scoped alternate target uses only its own slot without probing the primary or E2',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([multiAccount],policyFixture(),{
+    ...deps,observePrincipal:undefined,observePrincipalEvidence:async()=>principalEvidenceFixture()
+  },undefined,[resourceTarget('alice','user',alternateSlot.credentialRef)]);
+  assert.deepEqual(reads,[alternateSlot.tokenFile]);assert.equal(requests.length,1);
+  assert.equal(r.access.bindings.find(b=>b.credentialRef===primary.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(r.permissionEvidence?.rows[0]?.credentialRef,alternateSlot.credentialRef);
+  assert.equal(r.permissionEvidence?.rows[0]?.operations[0]?.status,'OBSERVED_SUCCESS');
+  assert.equal(r.lifecycle.bindings.find(b=>b.credentialRef===alternateSlot.credentialRef)?.status,'VERIFIED_AT_OBSERVATION');
+  assert.equal(r.lifecycle.bindings.find(b=>b.credentialRef===primary.credentialRef)?.status,'UNVERIFIED');
+  assert.equal(r.hostReferences.status,'PARTIAL');
+  assert.equal(r.consumers?.status,'CONFLICT');
+  assert.equal(r.consumerPermissionLinks?.status,'CONFLICT');
+  assert.doesNotMatch(JSON.stringify(r),/fixture_alternate|fixture_primary|fixture_e2|durable-authentication-context/);
+});
+test('IAM-14 explicit multiple slots remain independent and a refusal never falls back',async()=>{
+  const reads:string[]=[];const requests:string[]=[];
+  const r=await collectDurableGithubCredentialRegistryProjection([multiAccount],null,{
+    now:()=>new Date(NOW),
+    readToken:async path=>{reads.push(path);return path===alternateSlot.tokenFile?'fixture-alt':'fixture-primary';},
+    observePrincipal:async()=>observation().principal,verifyAccountContext:async()=>true,
+    requestJson:async(token:string,endpoint:string)=>{requests.push(token);return token==='fixture-alt'
+      ? {ok:false,status:403,json:null,oauthScopes:[],tokenExpiresAt:null}
+      : {ok:true,status:200,json:{id:99,owner:{login:'example-org',type:'Organization'},name:'repo',
+        full_name:'example-org/repo',default_branch:'main',visibility:'private',archived:false,fork:false},
+        oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[resourceTarget(),resourceTarget('alice','user',alternateSlot.credentialRef)]);
+  assert.deepEqual(reads.sort(),[primary.tokenFile,alternateSlot.tokenFile].sort());
+  assert.deepEqual(requests.sort(),['fixture-alt','fixture-primary']);
+  assert.equal(r.permissionEvidence?.rows.find(x=>x.credentialRef===primary.credentialRef)?.operations[0]?.status,'OBSERVED_SUCCESS');
+  assert.equal(r.permissionEvidence?.rows.find(x=>x.credentialRef===alternateSlot.credentialRef)?.operations[0]?.status,'OBSERVED_REFUSAL');
+  assert.equal(r.permissionEvidence?.grantsPermission,false);
+});
