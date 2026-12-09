@@ -672,7 +672,9 @@ export function assessGithubCredentialCandidate(input: {
     return result('DENIED','EXACT_OPERATION_REFUSED');
   if (rows.length!==1) return result(rows.length>1?'AMBIGUOUS':'UNVERIFIED','CREDENTIAL_CANDIDATE_NOT_UNIQUE');
   const row=rows[0]!;
-  const proof=row.operations.find(p=>p.operation===operation);
+  const operationProofs=row.operations.filter(p=>p.operation===operation);
+  if (operationProofs.length>1) return result('AMBIGUOUS','EXACT_OPERATION_EVIDENCE_AMBIGUOUS');
+  const proof=operationProofs[0];
   if (!proof || proof.status!=='OBSERVED_SUCCESS' || proof.source!=='github_api:get_repository'
       || operation!=='repository_metadata_read' || !freshAt(proof.observedAt,at)
       || row.githubRepositoryId!==resource.githubRepositoryId || row.principalGithubUserId!==principal.githubUserId)
@@ -683,7 +685,7 @@ export function assessGithubCredentialCandidate(input: {
   if (life.length!==1 || !l || l.status!=='VERIFIED_AT_OBSERVATION'
       || l.principalGithubUserId!==principal.githubUserId || !freshAt(l.evidenceAt,at)
       || Date.parse(l.evidenceAt)>Date.parse(proof.observedAt)
-      || l.expiryState!=='REPORTED_FUTURE' || !l.expiresAt || Date.parse(l.expiresAt)<=Date.parse(at))
+      || l.expiryState!=='REPORTED_FUTURE' || !dateValid(l.expiresAt) || Date.parse(l.expiresAt)<=Date.parse(at))
     return result('UNVERIFIED','CANDIDATE_LIFECYCLE_UNVERIFIED');
   const links=consumers.links.filter(b=>b.bindingId===identity.bindingId);
   const link=links[0];
@@ -693,6 +695,22 @@ export function assessGithubCredentialCandidate(input: {
       || key(link.accountOwner,link.accountType)!==key(account.owner,account.type)
       || (link.repositoryFullName!==null && link.repositoryFullName!==resource.fullName.toLowerCase()))
     return result('UNVERIFIED','CANDIDATE_CONSUMER_UNVERIFIED');
+  // Explicit repository policy bindings must also satisfy the existing
+  // scoped correlation. The projection is recomputed from the same internal
+  // evidence, not supplied by an external caller. Unscoped legacy policy
+  // retains its existing contract; no additional transport or probe.
+  if (link.repositoryFullName!==null) {
+    const correlation=projectGithubCredentialConsumerPermissionLinks(consumers,permissionEvidence,at);
+    const exact=correlation.rows.filter(c=>c.bindingId===identity.bindingId);
+    const joined=exact[0];
+    if (correlation.status==='CONFLICT' || exact.length!==1 || !joined
+      || joined.credentialRef!==row.credentialRef
+      || joined.githubRepositoryId!==resource.githubRepositoryId
+      || joined.principalGithubUserId!==principal.githubUserId
+      || joined.metadataReadStatus!=='OBSERVED_SUCCESS'
+      || joined.evidenceAt!==proof.observedAt)
+      return result('UNVERIFIED','CANDIDATE_CONSUMER_PERMISSION_UNVERIFIED');
+  }
   return result('CANDIDATE_ONLY','EXISTING_ADMISSION_REQUIRED',row.credentialRef);
 }
 

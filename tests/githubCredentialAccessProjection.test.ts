@@ -799,3 +799,37 @@ test('IAM-12 correlation fails closed on duplicate target or conflicting aggrega
   const conflict=projectGithubCredentialConsumerPermissionLinks({...c,status:'CONFLICT'},p,NOW);
   assert.equal(conflict.status,'CONFLICT');assert.deepEqual(conflict.rows,[]);
 });
+
+test('IAM-15 duplicate exact operation evidence cannot produce an advisory candidate',()=>{
+  const x=candidateFixture();
+  const row=x.permissionEvidence.rows[0]!;
+  const proof=row.operations.find(p=>p.operation==='repository_metadata_read')!;
+  const permissionEvidence={...x.permissionEvidence,rows:[{...row,operations:[...row.operations,proof]}]};
+  const r=assessGithubCredentialCandidate({...x,permissionEvidence});
+  assert.equal(r.status,'AMBIGUOUS');assert.equal(r.reason,'EXACT_OPERATION_EVIDENCE_AMBIGUOUS');
+  assert.equal(r.candidateCredentialRef,null);assert.equal(r.selectedCredentialRef,null);
+  assert.equal(r.grantsPermission,false);
+});
+test('IAM-15 invalid reported expiry cannot bypass lifecycle validation',()=>{
+  const x=candidateFixture();
+  const lifecycle={...x.lifecycle,bindings:x.lifecycle.bindings.map(b=>({...b,expiresAt:'invalid'}))};
+  const r=assessGithubCredentialCandidate({...x,lifecycle});
+  assert.equal(r.status,'UNVERIFIED');assert.equal(r.reason,'CANDIDATE_LIFECYCLE_UNVERIFIED');
+  assert.equal(r.candidateCredentialRef,null);
+});
+test('IAM-15 explicit consumer scope uses the existing exact correlation and rejects contradictory declarations',()=>{
+  const x=candidateFixture();
+  const other={...x.consumers.links[0]!,bindingId:'fixture-other',repositoryFullName:'alice/repo'};
+  const consumers={...x.consumers,links:[...x.consumers.links,other,other]};
+  const r=assessGithubCredentialCandidate({...x,consumers});
+  assert.equal(r.status,'UNVERIFIED');assert.equal(r.reason,'CANDIDATE_CONSUMER_PERMISSION_UNVERIFIED');
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.grantsPermission,false);
+});
+test('IAM-15 exact refusal retains priority over duplicate success evidence',()=>{
+  const x=candidateFixture();
+  const row=x.permissionEvidence.rows[0]!;
+  const proof=row.operations.find(p=>p.operation==='repository_metadata_read')!;
+  const permissionEvidence={...x.permissionEvidence,rows:[{...row,operations:[...row.operations,{...proof,status:'OBSERVED_REFUSAL' as const}]}]};
+  const r=assessGithubCredentialCandidate({...x,permissionEvidence});
+  assert.equal(r.status,'DENIED');assert.equal(r.candidateCredentialRef,null);
+});
