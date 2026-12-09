@@ -467,7 +467,8 @@ export function projectGithubCredentialConsumers(
       return conflict('CONSUMER_RESOURCE_INVALID');
     const selector = b.connectionSelector;
     const matches = access.bindings.filter(x => x.purpose === 'account'
-      && x.accountType === selector.type && x.owner.toLowerCase() === selector.owner.toLowerCase());
+      && x.accountType === selector.type && x.owner.toLowerCase() === selector.owner.toLowerCase()
+      && (selector.credentialRef===undefined||x.credentialRef===selector.credentialRef));
     if (matches.length > 1) return conflict('CONSUMER_SELECTOR_AMBIGUOUS');
     const match = matches[0];
     const linked = b.enabled && match?.status === 'VERIFIED' && !!match.principal
@@ -720,8 +721,12 @@ export function assessGithubCredentialCandidate(input: {
       || !freshAt(permissionEvidence.observedAt,at) || permissionEvidence.observedAt!==lifecycle.observedAt
       || permissionEvidence.observedAt!==consumers.observedAt)
     return result('UNVERIFIED','CANDIDATE_CONTEXT_UNVERIFIED');
+  const exactRef=account.credentialRef;
+  if(exactRef!==undefined&&(!refValid(exactRef)||identity.repositoryContext===null))
+    return result('UNVERIFIED','CANDIDATE_CONTEXT_UNVERIFIED');
   const rows=permissionEvidence.rows.filter(r=>key(r.accountOwner,r.accountType)===key(account.owner,account.type)
-    && r.requestedFullName.toLowerCase()===resource.fullName.toLowerCase());
+    && r.requestedFullName.toLowerCase()===resource.fullName.toLowerCase()
+    && (exactRef===undefined||r.credentialRef===exactRef));
   // A refusal is retained even when another slot is visible. No fallback.
   if (rows.some(r=>r.operations.some(p=>p.operation===operation&&p.status==='OBSERVED_REFUSAL')))
     return result('DENIED','EXACT_OPERATION_REFUSED');

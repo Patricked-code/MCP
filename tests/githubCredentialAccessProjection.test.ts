@@ -15,7 +15,7 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { collectDurableGithubCredentialAccessProjection, collectDurableGithubCredentialResourceInventory, collectDurableGithubCredentialRegistryProjection, durableRepositoryListIdentity, summarizeDurableRepositoryListIdentities } = await import('../src/tools/durableAccounts.js');
+const { collectDurableGithubCredentialAccessProjection, collectDurableGithubCredentialResourceInventory, collectDurableGithubCredentialRegistryProjection, collectDurableGithubCredentialObservationBatchForSelector, durableRepositoryListIdentity, summarizeDurableRepositoryListIdentities } = await import('../src/tools/durableAccounts.js');
 
 const NOW = '2026-12-05T22:00:00.000Z';
 const primary = {owner:'alice',type:'user',tokenFile:'/app/secrets/fixture_primary',
@@ -906,4 +906,69 @@ test('IAM-14 explicit multiple slots remain independent and a refusal never fall
   assert.equal(r.permissionEvidence?.rows.find(x=>x.credentialRef===primary.credentialRef)?.operations[0]?.status,'OBSERVED_SUCCESS');
   assert.equal(r.permissionEvidence?.rows.find(x=>x.credentialRef===alternateSlot.credentialRef)?.operations[0]?.status,'OBSERVED_REFUSAL');
   assert.equal(r.permissionEvidence?.grantsPermission,false);
+});
+
+const exactPolicyBinding={...policyBinding,connectionSelector:{...policyBinding.connectionSelector,
+  credentialRef:alternateSlot.credentialRef},context:{repository:'alice/repo'}};
+test('IAM-14 exact credential selector requires an explicit repository policy context',()=>{
+  assert.equal(policyFixture([exactPolicyBinding]).parse.ok,true);
+  assert.equal(policyFixture([{...exactPolicyBinding,context:undefined}]).parse.ok,false);
+  assert.equal(policyFixture([{...exactPolicyBinding,connectionSelector:{...exactPolicyBinding.connectionSelector,credentialRef:'invalid'}}]).parse.ok,false);
+});
+test('IAM-15 exact identity selector cannot fall back to a legacy or different slot',()=>{
+  const policy=policyFixture([exactPolicyBinding]);
+  if(!policy.parse.ok)throw new Error('fixture policy');
+  const input={oauthPrincipalId:'oauth:fixture-private',repositoryContext:'alice/repo',policy:policy.parse.policy,
+    policyDigest:policy.digest,policyValid:true,observedAt:NOW};
+  assert.equal(resolveGithubIdentity({...input,connections:[observation()]}).status,'UNVERIFIED');
+  const alternate={...observation(),credentialRef:alternateSlot.credentialRef,authenticationContextId:'alternate-context'};
+  const r=resolveGithubIdentity({...input,connections:[observation(),alternate]});
+  assert.equal(r.status,'RESOLVED');assert.equal(r.selectedAccountContext?.credentialRef,alternateSlot.credentialRef);
+  assert.equal(resolveGithubIdentity({...input,connections:[alternate,{...observation(),authenticationContextId:'alternate-context'}]}).status,'AMBIGUOUS');
+});
+test('IAM-14 policy-bound observer reads only exact normal slot and refuses E2 or unknown reference',async()=>{
+  const {reads,deps}=scopedRegistryDependencies();
+  const selector={owner:'alice',type:'user' as const,credentialRef:alternateSlot.credentialRef};
+  const r=await collectDurableGithubCredentialObservationBatchForSelector([multiAccount],selector,deps);
+  assert.deepEqual(reads,[alternateSlot.tokenFile]);
+  assert.equal(r.identityObservations[0]?.credentialRef,alternateSlot.credentialRef);
+  for(const credentialRef of [dedicated.e2JournalCredentialRef,'WT-CRED-UNKNOWN']){
+    const x=await collectDurableGithubCredentialObservationBatchForSelector([multiAccount],{...selector,credentialRef},deps);
+    assert.deepEqual(x.identityObservations,[]);
+  }
+  assert.deepEqual(reads,[alternateSlot.tokenFile]);
+});
+test('IAM-15 explicit consumer selector correlates only its own slot while legacy remains ambiguous',()=>{
+  const access=projectGithubCredentialAccess([multiAccount],[{...observation(),credentialRef:alternateSlot.credentialRef}],NOW);
+  const exact=projectGithubCredentialConsumers(access,policyFixture([exactPolicyBinding]),NOW);
+  assert.equal(exact.status,'PARTIAL');assert.equal(exact.links[0]?.credentialRef,alternateSlot.credentialRef);
+  assert.equal(projectGithubCredentialConsumers(access,policyFixture(),NOW).status,'CONFLICT');
+  const e2=projectGithubCredentialConsumers(access,policyFixture([{...exactPolicyBinding,
+    connectionSelector:{...exactPolicyBinding.connectionSelector,credentialRef:dedicated.e2JournalCredentialRef}}]),NOW);
+  assert.equal(e2.links[0]?.status,'DECLARED_UNVERIFIED');assert.equal(e2.links[0]?.credentialRef,null);
+});
+test('IAM-15 exact policy candidate never substitutes a different normal credential',()=>{
+  const policy=policyFixture([exactPolicyBinding]);if(!policy.parse.ok)throw new Error('fixture policy');
+  const observations=[{...observation(),credentialRef:primary.credentialRef},
+    {...observation(),credentialRef:alternateSlot.credentialRef,authenticationContextId:'alternate-context'}];
+  const identity=resolveGithubIdentity({oauthPrincipalId:'oauth:fixture-private',repositoryContext:'alice/repo',
+    policy:policy.parse.policy,policyDigest:policy.digest,policyValid:true,connections:observations,observedAt:NOW});
+  const repository=resolveGithubRepository({identity,identityAuthenticationContextId:'alternate-context',
+    requestedRepositoryContext:'alice/repo',registry:{available:true,schemaVersion:1,mappings:[],digest:null},
+    repositoryObservation:repoObservation('alice/repo'),observedAt:NOW});
+  const access=projectGithubCredentialAccess([multiAccount],observations,NOW);
+  const permissionEvidence=projectGithubCredentialPermissionEvidence(access,[
+    resourceEvidence(resourceTarget('alice','user',primary.credentialRef,'alice/repo'),repoObservation('alice/repo')),
+    resourceEvidence(resourceTarget('alice','user',alternateSlot.credentialRef,'alice/repo'),repoObservation('alice/repo'))],NOW);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence(),{...lifeEvidence(),credentialRef:alternateSlot.credentialRef}],NOW);
+  const consumers=projectGithubCredentialConsumers(access,policy,NOW);
+  const input={identity,repository,permissionEvidence,lifecycle,consumers,operation:'repository_metadata_read' as const,observedAt:NOW};
+  const r=assessGithubCredentialCandidate(input);
+  assert.equal(r.status,'CANDIDATE_ONLY');assert.equal(r.candidateCredentialRef,alternateSlot.credentialRef);
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.grantsPermission,false);
+  const missing={...permissionEvidence,rows:permissionEvidence.rows.filter(row=>row.credentialRef!==alternateSlot.credentialRef)};
+  assert.equal(assessGithubCredentialCandidate({...input,permissionEvidence:missing}).candidateCredentialRef,null);
+  const denied={...permissionEvidence,rows:permissionEvidence.rows.map(row=>row.credentialRef===alternateSlot.credentialRef
+    ? {...row,operations:row.operations.map(o=>o.operation==='repository_metadata_read'?{...o,status:'OBSERVED_REFUSAL' as const}:o)}:row)};
+  assert.equal(assessGithubCredentialCandidate({...input,permissionEvidence:denied}).status,'DENIED');
 });

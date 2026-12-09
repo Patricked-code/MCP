@@ -620,6 +620,32 @@ export async function loadDurableGithubObservationBatch(
   );
 }
 
+/** Internal policy-bound observer. The caller must resolve the existing
+ * authenticated identity policy first. A selector is not a permission grant.
+ * Invalid, ambiguous or dedicated targets perform no credential read.
+ */
+export async function collectDurableGithubCredentialObservationBatchForSelector(
+  accounts:DurableGithubAccountConfig[],
+  selector:{owner:string;type:'user'|'organization';credentialRef:string},
+  dependencies:DurableGithubIdentityObservationDependencies={}
+):Promise<DurableGithubObservationBatch> {
+  const at=(dependencies.now??(()=>new Date()))().toISOString();
+  const declared=projectGithubCredentialAccess(accounts,[],at);
+  if(declared.status==='CONFLICT') return collectCredentialObservationBatch([],dependencies);
+  const matches=accounts.filter(a=>typeof a.owner==='string'&&a.owner.toLowerCase()===selector.owner.toLowerCase()
+    &&a.type===selector.type);
+  const account=matches[0];
+  const slot=account&&matches.length===1?resolveDeclaredGithubAccountCredentialSlot(account,selector.credentialRef):null;
+  return collectCredentialObservationBatch(account&&slot?[{...account,credentialRef:slot.credentialRef,tokenFile:slot.tokenFile}]:[],dependencies);
+}
+export async function loadDurableGithubCredentialObservationBatchForSelector(
+  selector:{owner:string;type:'user'|'organization';credentialRef:string},
+  dependencies:DurableGithubIdentityObservationDependencies={}
+):Promise<DurableGithubObservationBatch> {
+  const cfg=await readJson();
+  return collectDurableGithubCredentialObservationBatchForSelector(Array.isArray(cfg.accounts)?cfg.accounts:[],selector,dependencies);
+}
+
 /** Metadata from the existing repository-list response only.
  * Never a GET-repository permission proof or a credential-identity proof.
  * Reject missing, malformed, unsafe or inconsistent identity metadata.
