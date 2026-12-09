@@ -451,8 +451,23 @@ async function collectDurableCugReceiptEvidence(
 export async function collectDurableGithubCredentialRegistryProjection(
   accounts:DurableGithubAccountConfig[], policy:LoadedGithubIdentityPolicy|null,
   dependencies:DurableGithubIdentityObservationDependencies={},
-  cugReceipt?:DurableCugReceiptLookup|null
+  cugReceipt?:DurableCugReceiptLookup|null,
+  repositoryTargets?:readonly CredentialRepositoryTarget[]
 ) {
+  // A scoped caller reuses the established target-bound observer and its
+  // single batch. Do not separately collect the unscoped account projection.
+  // Omitted targets retain the historical behavior; [] requests no probes.
+  if(repositoryTargets!==undefined){
+    const scoped=await collectDurableGithubCredentialResourceInventory(accounts,repositoryTargets,dependencies,policy);
+    const at=scoped.inventory.observedAt;
+    const conflict=scoped.access.status==='CONFLICT'||scoped.inventory.status==='CONFLICT'
+      ||scoped.permissionEvidence.status==='CONFLICT';
+    return {access:scoped.access,lifecycle:scoped.lifecycle,
+      hostReferences:projectGithubCredentialHostReferences(accounts,scoped.access,scoped.lifecycle,at??''),
+      oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at??''),
+      cugReceiptEvidence:await collectDurableCugReceiptEvidence(conflict&&cugReceipt!==undefined?null:cugReceipt,at??''),
+      consumers:scoped.consumers,resourceInventory:scoped.inventory,permissionEvidence:scoped.permissionEvidence};
+  }
   const now=dependencies.now??(()=>new Date());
   const initialAt=now().toISOString();
   const declared=projectGithubCredentialAccess(accounts,[],initialAt);
@@ -462,7 +477,8 @@ export async function collectDurableGithubCredentialRegistryProjection(
       hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt===undefined?undefined:null,initialAt),
-      consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
+      consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null,
+      resourceInventory:null,permissionEvidence:null};
   }
   const batch=await collectDurableGithubObservationBatch(
     accounts.filter(account => typeof account?.credentialRef === 'string'
@@ -477,7 +493,8 @@ export async function collectDurableGithubCredentialRegistryProjection(
   return {access,lifecycle,hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
     oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
     cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt,at),
-    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
+    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null,
+    resourceInventory:null,permissionEvidence:null};
 }
 
 /** Declarations only: no token read, provider call or authorization. */
@@ -488,7 +505,8 @@ export async function loadDurableGithubCredentialDeclarationsProjection() {
 
 export async function loadDurableGithubCredentialRegistryProjection(
   dependencies:DurableGithubIdentityObservationDependencies={},
-  cugRequest?:DurableCugReceiptRequest
+  cugRequest?:DurableCugReceiptRequest,
+  repositoryTargets?:readonly CredentialRepositoryTarget[]
 ) {
   const cfg=await readJson();
   const policy=await loadGithubIdentityPolicy();
@@ -499,7 +517,7 @@ export async function loadDurableGithubCredentialRegistryProjection(
     &&/^[1-9][0-9]*$/.test(env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID)
     &&Number(env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID)===cugRequest.target?.installationId
     ? {...cugRequest,...CUG_PILOT_RECEIPT_DIRECTORIES}:null;
-  return collectDurableGithubCredentialRegistryProjection(Array.isArray(cfg.accounts)?cfg.accounts:[],policy,dependencies,cugLookup);
+  return collectDurableGithubCredentialRegistryProjection(Array.isArray(cfg.accounts)?cfg.accounts:[],policy,dependencies,cugLookup,repositoryTargets);
 }
 
 export async function collectDurableGithubCredentialAccessProjection(

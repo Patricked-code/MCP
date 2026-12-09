@@ -675,3 +675,75 @@ test('IAM-10 OIDC declarations integrate with the existing aggregate without ext
   assert.deepEqual(c.oidcTechnicalIdentities,r.oidcTechnicalIdentities);
   assert.equal(c.oidcTechnicalIdentities.grantsPermission,false);
 });
+
+// IAM-11/12/13: unify the existing scoped observer and registry aggregate.
+// No admission or operation beyond the explicitly requested repository GET.
+function scopedRegistryDependencies(){
+  const reads:string[]=[];const requests:string[]=[];
+  const deps={
+    now:()=>new Date(NOW),
+    readToken:async(path:string)=>{reads.push(path);return 'fixture-a';},
+    observePrincipal:async()=>observation().principal,
+    verifyAccountContext:async()=>true,
+    requestJson:async(_token:string,endpoint:string)=>{requests.push(endpoint);return {ok:true,status:200,
+      json:{id:99,owner:{login:'example-org',type:'Organization'},name:'repo',full_name:'example-org/repo',
+        default_branch:'main',visibility:'private',archived:false,fork:false,
+        permissions:{pull:true,push:true,admin:false}},oauthScopes:['repo'],tokenExpiresAt:null};}
+  };
+  return {reads,requests,deps};
+}
+test('IAM-13 scoped aggregate joins existing resource permission and consumer projections in one batch',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],policyFixture(),deps,undefined,[resourceTarget()]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,1);
+  assert.equal(r.resourceInventory?.resources[0]?.githubRepositoryId,99);
+  assert.equal(r.permissionEvidence?.rows[0]?.operations[0]?.status,'OBSERVED_SUCCESS');
+  assert.equal(r.permissionEvidence?.rows[0]?.reportedRepositoryCapabilities?.write,true);
+  assert.ok(r.permissionEvidence?.rows[0]?.operations.slice(1).every(x=>x.status==='UNVERIFIED'));
+  assert.equal(r.consumers?.links[0]?.status,'DECLARED_SELECTOR_MATCH');
+  assert.equal(r.consumers?.coverage,'IDENTITY_POLICY_DECLARATIONS_ONLY');
+  assert.equal(r.access.grantsPermission,false);assert.equal(r.permissionEvidence?.grantsPermission,false);
+  assert.equal(r.cugReceiptEvidence.receiptStatus,'NOT_REQUESTED');
+  assert.equal(r.oidcTechnicalIdentities.rows.length,4);
+  assert.doesNotMatch(JSON.stringify(r),/fixture_primary|fixture_secondary|fixture_e2|batch-context|oauth:fixture-private/);
+});
+test('IAM-13 omitted targets preserve the historical aggregate without repository probing',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps);
+  assert.equal(reads.length,1);assert.deepEqual(requests,[]);
+  assert.equal(r.resourceInventory,null);assert.equal(r.permissionEvidence,null);
+});
+test('IAM-13 explicitly empty scope performs no account or repository probe',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],policyFixture(),deps,undefined,[]);
+  assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+  assert.equal(r.resourceInventory?.status,'PARTIAL');assert.deepEqual(r.resourceInventory?.resources,[]);
+  assert.deepEqual(r.permissionEvidence?.rows,[]);
+  assert.equal(r.consumers?.links[0]?.status,'DECLARED_UNVERIFIED');
+});
+test('IAM-13 duplicate or unbound repository targets fail before any observation',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  for(const targets of [[resourceTarget(),resourceTarget()],[resourceTarget('bob','user',secondary.credentialRef)]]){
+    const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,targets);
+    assert.equal(r.resourceInventory?.status,'CONFLICT');assert.equal(r.permissionEvidence?.status,'CONFLICT');
+    assert.deepEqual(r.permissionEvidence?.rows,[]);
+  }
+  assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+});
+test('IAM-13 targeted refusal remains attached to its own credential without a fallback',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],policyFixture(),{
+    ...deps,requestJson:async(_token:string,endpoint:string)=>{requests.push(endpoint);return {ok:false,status:403,json:null,oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[resourceTarget()]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,1);
+  assert.equal(r.resourceInventory?.observations[0]?.status,'DENIED');
+  assert.equal(r.permissionEvidence?.rows[0]?.operations[0]?.status,'OBSERVED_REFUSAL');
+  assert.ok(r.permissionEvidence?.rows[0]?.operations.slice(1).every(x=>x.status==='UNVERIFIED'));
+  assert.equal(r.permissionEvidence?.rows[0]?.githubRepositoryId,null);
+});
+test('IAM-13 account conflict cannot expose scoped resources or permissions',async()=>{
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([primary,primary],null,deps,undefined,[resourceTarget()]);
+  assert.equal(r.access.status,'CONFLICT');assert.equal(r.resourceInventory?.status,'CONFLICT');
+  assert.deepEqual(r.permissionEvidence?.rows,[]);assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+});
