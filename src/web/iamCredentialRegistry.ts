@@ -78,17 +78,25 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
   if(rows.length>1)return null;
   const row=rows[0];
   if(row&&row.githubRepositoryId!==null&&row.githubRepositoryId!==scope.githubRepositoryId)return null;
+  // Dependent PR-list proof must retain the successful, ordered metadata
+  // receipt that the existing scoped observer requires before its probe.
+  const proofFor=(operation:'repository_metadata_read'|'pull_requests_read')=>{
+    const matches=row?.operations?.filter(o=>o.operation===operation)??[];
+    const p=matches[0];
+    const source=operation==='repository_metadata_read'?'github_api:get_repository':'github_api:list_pull_requests';
+    return matches.length===1&&p&&p.source===source&&fresh(p.observedAt,at)
+      &&Date.parse(p.observedAt)>=Date.parse(b.observedAt!)&&Date.parse(p.observedAt)<=Date.parse(input.access.observedAt!)
+      &&(p.status==='OBSERVED_SUCCESS'||p.status==='OBSERVED_REFUSAL')?p:null;
+  };
   const operations=operationNames.map(operation=>{
     let status:OperationState='UNVERIFIED';
     if(row&&verified&&row.principalGithubUserId===b.principal?.githubUserId
       &&(operation==='repository_metadata_read'||operation==='pull_requests_read')&&Array.isArray(row.operations)){
-      const matches=row.operations.filter(o=>o.operation===operation);
-      const proof=matches[0];
-      const source=operation==='repository_metadata_read'?'github_api:get_repository':'github_api:list_pull_requests';
-      if(matches.length===1&&proof&&proof.source===source&&fresh(proof.observedAt,at)
-        &&Date.parse(proof.observedAt)>=Date.parse(b.observedAt!)&&Date.parse(proof.observedAt)<=Date.parse(input.access.observedAt!)
-        &&row.githubRepositoryId===scope.githubRepositoryId
-        &&(proof.status==='OBSERVED_SUCCESS'||proof.status==='OBSERVED_REFUSAL'))status=proof.status;
+      const proof=proofFor(operation);
+      const metadata=proofFor('repository_metadata_read');
+      if(proof&&row.githubRepositoryId===scope.githubRepositoryId
+        &&(operation==='repository_metadata_read'||(metadata?.status==='OBSERVED_SUCCESS'
+          &&Date.parse(proof.observedAt!)>=Date.parse(metadata.observedAt!))))status=proof.status;
     }
     return {operation,status};
   });

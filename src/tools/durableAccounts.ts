@@ -650,7 +650,8 @@ export async function collectDurableGithubCredentialResourceInventory(
     const bundle=await pending;
     return {target,principalGithubUserId:binding.principal.githubUserId,...bundle};
   }));
-  const metadataInventory=projectGithubCredentialResources(access,evidence,now().toISOString());
+  const metadataAt=now().toISOString();
+  const metadataInventory=projectGithubCredentialResources(access,evidence,metadataAt);
   const listReads=new Map<string,Promise<CredentialPullRequestListEvidence>>();
   const enrichedEvidence=metadataInventory.status==='CONFLICT'?evidence:await Promise.all(evidence.map(async e=>{
     const target=e.target;
@@ -673,15 +674,24 @@ export async function collectDurableGithubCredentialResourceInventory(
   // Never downgrade an already detected cross-target conflict to a partial result.
   const at = now().toISOString();
   const finalAccess=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
-  const finalEvidence=metadataInventory.status==='CONFLICT'||finalAccess.status==='CONFLICT'?enrichedEvidence:
+  const finalEvidence=finalAccess.status==='CONFLICT'?enrichedEvidence:
     enrichedEvidence.map(e=>{
       const b=finalAccess.bindings.find(b=>b.purpose==='account'&&b.credentialRef===e.target.credentialRef
         &&b.accountType===e.target.accountType&&b.owner.toLowerCase()===e.target.accountOwner.toLowerCase());
       return b?.status!=='VERIFIED'&&e.principalGithubUserId!==null
         ?{target:e.target,principalGithubUserId:null,observation:null}:e;
     });
-  return {access:finalAccess,inventory:projectGithubCredentialResources(finalAccess,finalEvidence,at),
-    permissionEvidence:projectGithubCredentialPermissionEvidence(finalAccess,finalEvidence,at),
+  // A conflict already observed in this batch is terminal for the resource
+  // and permission projections, even if a later clock or freshness change
+  // would hide its original cause. Carry only the empty conflict verdict.
+  const finalInventory=metadataInventory.status==='CONFLICT'
+    ? {...metadataInventory,observedAt:at}
+    : projectGithubCredentialResources(finalAccess,finalEvidence,at);
+  const finalPermissions=metadataInventory.status==='CONFLICT'
+    ? {...projectGithubCredentialPermissionEvidence(access,evidence,metadataAt),observedAt:at}
+    : projectGithubCredentialPermissionEvidence(finalAccess,finalEvidence,at);
+  return {access:finalAccess,inventory:finalInventory,
+    permissionEvidence:finalPermissions,
     lifecycle:projectGithubCredentialLifecycle(finalAccess,lifecycleEvidenceFromBatch(finalAccess,batch),at),
     consumers:policy?projectGithubCredentialConsumers(finalAccess,policy,at):null};
 }

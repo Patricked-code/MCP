@@ -84,3 +84,25 @@ test('IAM-17 independent route requires login and exact scope, rejects parameter
     assert.match(html,/Aucune permission accordée/);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });
+
+test('IAM-17 dependent pull request proof requires its exact successful metadata receipt',()=>{
+  const f=fixture(),p=f.permissionEvidence;
+  for(const status of ['UNVERIFIED','OBSERVED_REFUSAL'] as const){
+    const altered={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation==='repository_metadata_read'
+      ? {...o,status}:o)}))};
+    const view=projectIamRegistryView(scope,{...f,permissionEvidence:altered},new Date(at));
+    assert.equal(view?.operations.find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+  }
+  const duplicate={...p,rows:p.rows.map(r=>({...r,operations:[...r.operations,...r.operations.filter(o=>o.operation==='repository_metadata_read')]}))};
+  assert.equal(projectIamRegistryView(scope,{...f,permissionEvidence:duplicate},new Date(at))?.operations
+    .find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+});
+test('IAM-17 dependent proof cannot precede metadata receipt even within fresh batch',()=>{
+  const f=fixture(),later='2026-12-09T22:00:02.000Z';
+  const altered={...f.permissionEvidence,observedAt:later,rows:f.permissionEvidence.rows.map(r=>({...r,
+    operations:r.operations.map(o=>o.operation==='repository_metadata_read'?{...o,observedAt:later}:o)}))};
+  const view=projectIamRegistryView(scope,{...f,access:{...f.access,observedAt:later},
+    lifecycle:{...f.lifecycle,observedAt:later},permissionEvidence:altered},new Date(later));
+  assert.equal(view?.operations.find(o=>o.operation==='repository_metadata_read')?.status,'OBSERVED_SUCCESS');
+  assert.equal(view?.operations.find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+});

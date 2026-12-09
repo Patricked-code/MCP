@@ -1142,3 +1142,41 @@ test('IAM-13 empty scoped target preflight uses one evaluation time and performs
   assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='account')?.recommendation,'OBSERVATION_REQUIRED');
   assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
 });
+
+test('IAM-13 detected resource identity conflict retains exact cause through final freshness expiry',async()=>{
+  let postReads=0;const {requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([primary,secondary],policyFixture(),{
+    ...deps,now:()=>new Date(Date.parse(NOW)+(requests.length===2&&++postReads>1?6*60*1000:0)),
+    observePrincipal:async token=>token==='fixture-b'?observation('bob','user','bob',11).principal:observation().principal,
+    readToken:async path=>path===secondary.tokenFile?'fixture-b':'fixture-a',
+    requestJson:async(token,endpoint)=>{requests.push(endpoint);return {ok:true,status:200,json:{
+      id:token==='fixture-b'?100:99,owner:{login:'example-org',type:'Organization'},name:'repo',
+      full_name:'example-org/repo',default_branch:'main',visibility:'private',archived:false,fork:false},
+      oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[pullListTarget,{...resourceTarget('bob','user',secondary.credentialRef),observePullRequests:true}]);
+  assert.equal(r.access.bindings.find(b=>b.owner==='alice')?.status,'UNVERIFIED');
+  assert.equal(r.resourceInventory?.status,'CONFLICT');
+  assert.deepEqual(r.resourceInventory?.reasons,['RESOURCE_ID_NAME_CONFLICT']);
+  assert.deepEqual(r.permissionEvidence?.reasons,['RESOURCE_ID_NAME_CONFLICT']);
+  assert.equal(r.resourceInventory?.observedAt,r.access.observedAt);
+  assert.deepEqual(r.resourceInventory?.resources,[]);assert.deepEqual(r.permissionEvidence?.rows,[]);
+  assert.equal(r.consumerPermissionLinks?.status,'CONFLICT');
+  assert.equal(requests.length,2);
+});
+test('IAM-13 detected resource identity conflict cannot disappear when clock moves backwards',async()=>{
+  let postReads=0;const {requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([primary,secondary],null,{
+    ...deps,now:()=>new Date(Date.parse(NOW)+(requests.length===2&&++postReads>1?0:1000)),
+    observePrincipal:async token=>token==='fixture-b'?observation('bob','user','bob',11).principal:observation().principal,
+    readToken:async path=>path===secondary.tokenFile?'fixture-b':'fixture-a',
+    requestJson:async(token,endpoint)=>{requests.push(endpoint);return {ok:true,status:200,json:{
+      id:token==='fixture-b'?100:99,owner:{login:'example-org',type:'Organization'},name:'repo',
+      full_name:'example-org/repo',default_branch:'main',visibility:'private',archived:false,fork:false},
+      oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[resourceTarget(),resourceTarget('bob','user',secondary.credentialRef)]);
+  assert.equal(r.resourceInventory?.status,'CONFLICT');
+  assert.deepEqual(r.resourceInventory?.reasons,['RESOURCE_ID_NAME_CONFLICT']);
+  assert.equal(r.permissionEvidence?.status,'CONFLICT');
+  assert.deepEqual(r.permissionEvidence?.rows,[]);
+  assert.equal(requests.length,2);
+});
