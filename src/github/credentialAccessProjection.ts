@@ -211,6 +211,16 @@ export function projectGithubCredentialAccess(
 export type CredentialRepositoryTarget = {
   credentialRef: string; accountOwner: string; accountType: AccountType;
   repositoryFullName: string;
+  /** Explicit internal opt-in; omitted or false never triggers a list request. */
+  observePullRequests?: boolean;
+};
+export type CredentialPullRequestListEvidence = {
+  source:'github_api:list_pull_requests';
+  requestedFullName:string;
+  githubRepositoryId:number;
+  observedAt:string;
+  httpStatus:number|null;
+  status:'OBSERVED_SUCCESS'|'OBSERVED_REFUSAL'|'UNVERIFIED';
 };
 export type CredentialRepositoryEvidence = {
   target: CredentialRepositoryTarget;
@@ -218,6 +228,7 @@ export type CredentialRepositoryEvidence = {
   observation: DurableGithubRepositoryObservation | null;
   /** Same internally collected GET response, never caller supplied to an admission gate. */
   reportedRepositoryPermissions?: GithubRepositoryPermissionEvidence | null;
+  pullRequestListEvidence?: CredentialPullRequestListEvidence | null;
 };
 export type GithubCredentialResourceInventory = {
   status: 'OBSERVED' | 'PARTIAL' | 'CONFLICT';
@@ -275,7 +286,8 @@ export function projectGithubCredentialResources(
   for (const e of evidence) {
     const t = e?.target;
     if (!t || !refValid(t.credentialRef) || !loginValid(t.accountOwner)
-        || !typeValid(t.accountType) || !repoFullNameValid(t.repositoryFullName))
+        || !typeValid(t.accountType) || !repoFullNameValid(t.repositoryFullName)
+        || (t.observePullRequests!==undefined&&typeof t.observePullRequests!=='boolean'))
       return conflict('RESOURCE_TARGET_INVALID');
     const k = targetKey(t);
     if (seen.has(k)) return conflict('RESOURCE_TARGET_DUPLICATE');
@@ -345,7 +357,7 @@ export type CredentialPermissionOperation = typeof permissionOperations[number];
 export type GithubCredentialPermissionEvidence = {
   status: 'PARTIAL' | 'CONFLICT';
   observedAt: string | null;
-  coverage: 'EXPLICIT_REPOSITORY_GET_ONLY';
+  coverage: 'EXPLICIT_REPOSITORY_GET_ONLY' | 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET';
   rows: Array<{
     credentialRef: string; accountOwner: string; accountType: AccountType;
     principalGithubUserId: number | null; requestedFullName: string;
@@ -356,7 +368,7 @@ export type GithubCredentialPermissionEvidence = {
     operations: Array<{
       operation: CredentialPermissionOperation;
       status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL' | 'UNVERIFIED';
-      source: 'github_api:get_repository' | null;
+      source: 'github_api:get_repository' | 'github_api:list_pull_requests' | null;
       observedAt: string | null;
     }>;
   }>;
@@ -372,7 +384,10 @@ export function projectGithubCredentialPermissionEvidence(
   // Reuse the same account/resource checks, including stable provider identity,
   // explicit targets, freshness and conflict rejection. No separate probes.
   const inventory = projectGithubCredentialResources(access, evidence, observedAt);
-  const empty = { observedAt:inventory.observedAt, coverage:'EXPLICIT_REPOSITORY_GET_ONLY' as const,
+  const coverage:GithubCredentialPermissionEvidence['coverage']=Array.isArray(evidence)
+    &&evidence.some(e=>e?.target?.observePullRequests===true)
+    ? 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET':'EXPLICIT_REPOSITORY_GET_ONLY';
+  const empty = { observedAt:inventory.observedAt, coverage,
     rows:[], grantsPermission:false as const, writesPerformed:false as const };
   if (inventory.status === 'CONFLICT')
     return { ...empty,status:'CONFLICT',reasons:inventory.reasons };
@@ -392,12 +407,22 @@ export function projectGithubCredentialPermissionEvidence(
       && (!p.adminObserved || (p.writeObserved && p.readObserved)) && (!p.writeObserved || p.readObserved)
       ? {read:p.readObserved,write:p.writeObserved,admin:p.adminObserved,source:p.source,observedAt:row.observedAt}
       : null;
+    const list=e?.pullRequestListEvidence;
+    const listProof=e?.target.observePullRequests===true&&row.status==='VISIBLE'&&row.observedAt
+      &&positiveId(row.githubRepositoryId)&&list?.source==='github_api:list_pull_requests'
+      &&list.githubRepositoryId===row.githubRepositoryId&&repoFullNameValid(list.requestedFullName)
+      &&list.requestedFullName.toLowerCase()===row.requestedFullName.toLowerCase()
+      &&freshAt(list.observedAt,observedAt)&&Date.parse(list.observedAt)>=Date.parse(row.observedAt)
+      &&((list.status==='OBSERVED_SUCCESS'&&list.httpStatus===200)
+        ||(list.status==='OBSERVED_REFUSAL'&&(list.httpStatus===401||list.httpStatus===403)))?list:null;
     return {
       credentialRef:row.credentialRef,accountOwner:row.accountOwner,accountType:row.accountType,
       principalGithubUserId:observed ? binding?.principal?.githubUserId ?? null : null,
       requestedFullName:row.requestedFullName,githubRepositoryId:row.githubRepositoryId,
       declaredPermissions:'UNVERIFIED',reportedRepositoryCapabilities:flags,
       operations:permissionOperations.map(operation => {
+        if(operation==='pull_requests_read'&&listProof) return {operation,status:listProof.status,
+          source:listProof.source,observedAt:listProof.observedAt};
         const exactProbe = operation === 'repository_metadata_read' && observed;
         return { operation,
           status:exactProbe ? (row.status === 'VISIBLE' ? 'OBSERVED_SUCCESS' : 'OBSERVED_REFUSAL') : 'UNVERIFIED',
@@ -407,7 +432,12 @@ export function projectGithubCredentialPermissionEvidence(
     };
   });
   return { ...empty,status:'PARTIAL',rows,
-    reasons:[...new Set([...inventory.reasons,'OTHER_OPERATIONS_UNPROBED','DECLARED_PERMISSIONS_UNVERIFIED'])].sort() };
+    reasons:[...new Set([...inventory.reasons,'OTHER_OPERATIONS_UNPROBED','DECLARED_PERMISSIONS_UNVERIFIED',
+      ...(coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'&&rows.some(r=>
+        evidenceByTarget.get(targetKey({credentialRef:r.credentialRef,accountOwner:r.accountOwner,
+          accountType:r.accountType,repositoryFullName:r.requestedFullName}))?.target.observePullRequests===true
+        &&r.operations.find(o=>o.operation==='pull_requests_read')?.status==='UNVERIFIED')
+        ?['PULL_REQUEST_LIST_EVIDENCE_UNVERIFIED']:[])])].sort() };
 }
 
 /** IAM-12: declarations from the existing parsed identity policy, never a

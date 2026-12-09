@@ -972,3 +972,70 @@ test('IAM-15 exact policy candidate never substitutes a different normal credent
     ? {...row,operations:row.operations.map(o=>o.operation==='repository_metadata_read'?{...o,status:'OBSERVED_REFUSAL' as const}:o)}:row)};
   assert.equal(assessGithubCredentialCandidate({...input,permissionEvidence:denied}).status,'DENIED');
 });
+
+const pullListTarget={...resourceTarget(),observePullRequests:true};
+function pullListDeps(listResponse:{ok:boolean;status:number|null;json:unknown},metadataDenied=false){
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const original=deps.requestJson;
+  return {reads,requests,deps:{...deps,requestJson:async(token:string,endpoint:string)=>{
+    if(endpoint.includes('/pulls?')){requests.push(endpoint);return {...listResponse,oauthScopes:[],tokenExpiresAt:null};}
+    if(metadataDenied){requests.push(endpoint);return {ok:false,status:403,json:null,oauthScopes:[],tokenExpiresAt:null};}
+    return original(token,endpoint);
+  }}};
+}
+test('IAM-11 explicitly requested PR list GET proves only that operation and discards content',async()=>{
+  const {reads,requests,deps}=pullListDeps({ok:true,status:200,json:[{number:7,base:{repo:{id:99,full_name:'example-org/repo'}},body:'fixture-sensitive-pr-body'}]});
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],null,deps,undefined,[pullListTarget]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.deepEqual(requests,['/repos/example-org/repo','/repos/example-org/repo/pulls?state=all&per_page=1']);
+  assert.equal(r.permissionEvidence?.coverage,'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET');
+  assert.deepEqual(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='pull_requests_read'),
+    {operation:'pull_requests_read',status:'OBSERVED_SUCCESS',source:'github_api:list_pull_requests',observedAt:NOW});
+  assert.ok(r.permissionEvidence?.rows[0]?.operations.filter(o=>o.operation.endsWith('_write')).every(o=>o.status==='UNVERIFIED'));
+  assert.equal(r.permissionEvidence?.grantsPermission,false);assert.doesNotMatch(JSON.stringify(r),/fixture-sensitive-pr-body/);
+});
+test('IAM-11 PR list evidence is absent unless the exact target opts in',async()=>{
+  const {reads,requests,deps}=pullListDeps({ok:true,status:200,json:[]});
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,[resourceTarget()]);
+  assert.equal(reads.length,1);assert.equal(requests.length,1);
+  assert.equal(r.permissionEvidence?.coverage,'EXPLICIT_REPOSITORY_GET_ONLY');
+  assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+});
+test('IAM-11 PR list denial stays exact and metadata denial prevents the second probe',async()=>{
+  for(const metadataDenied of [false,true]){
+    const {reads,requests,deps}=pullListDeps({ok:false,status:403,json:null},metadataDenied);
+    const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],null,deps,undefined,[pullListTarget]);
+    assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,metadataDenied?1:2);
+    assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='pull_requests_read')?.status,
+      metadataDenied?'UNVERIFIED':'OBSERVED_REFUSAL');
+  }
+});
+test('IAM-11 PR list malformed, wrong repository and invisible responses remain unverified',async()=>{
+  for(const response of [{ok:true,status:200,json:[{number:7,base:{repo:{id:100,full_name:'example-org/repo'}}}]},
+    {ok:true,status:200,json:{}},{ok:false,status:404,json:null}]){
+    const {deps}=pullListDeps(response);
+    const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,[pullListTarget]);
+    assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+  }
+});
+test('IAM-11 shared authenticated slot reuses one requested PR list observation for exact targets',async()=>{
+  const {reads,requests,deps}=pullListDeps({ok:true,status:200,json:[]});
+  const r=await collectDurableGithubCredentialRegistryProjection([primary,org],null,deps,undefined,[
+    pullListTarget,{...resourceTarget('example-org','organization'),observePullRequests:true}]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,2);
+  assert.equal(r.permissionEvidence?.rows.filter(row=>row.operations.find(o=>o.operation==='pull_requests_read')?.status==='OBSERVED_SUCCESS').length,2);
+});
+test('IAM-11 invalid PR list target flag and cross-target metadata conflict stop extra probes',async()=>{
+  const {reads,requests,deps}=pullListDeps({ok:true,status:200,json:[]});
+  const invalid={...resourceTarget(),observePullRequests:'yes'} as unknown as CredentialRepositoryTarget;
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,[invalid]);
+  assert.equal(r.resourceInventory?.status,'CONFLICT');assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+  const conflict=await collectDurableGithubCredentialRegistryProjection([primary,secondary],null,{
+    ...deps,observePrincipal:async token=>token==='fixture-b'?observation('bob','user','bob',11).principal:observation().principal,
+    readToken:async path=>path===secondary.tokenFile?'fixture-b':'fixture-a',
+    requestJson:async(token,endpoint)=>{requests.push(endpoint);return {ok:true,status:200,json:{
+      id:token==='fixture-b'?100:99,owner:{login:'example-org',type:'Organization'},name:'repo',
+      full_name:'example-org/repo',default_branch:'main',visibility:'private',archived:false,fork:false},
+      oauthScopes:[],tokenExpiresAt:null};}
+  },undefined,[pullListTarget,{...resourceTarget('bob','user',secondary.credentialRef),observePullRequests:true}]);
+  assert.equal(conflict.resourceInventory?.status,'CONFLICT');assert.equal(requests.filter(x=>x.includes('/pulls?')).length,0);
+});

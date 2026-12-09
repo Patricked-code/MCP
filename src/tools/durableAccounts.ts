@@ -27,7 +27,7 @@ import { projectGithubCredentialAccess, projectGithubCredentialResources, projec
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   resolveDeclaredGithubAccountCredentialSlot, type CredentialIdentityObservation,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
-  type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
+  type CredentialRepositoryTarget, type CredentialRepositoryEvidence, type CredentialPullRequestListEvidence } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
 const SECRET_PREFIX = '/app/secrets/';
@@ -124,6 +124,8 @@ export type DurableGithubObservationBatch = {
   observeRepositoryWithPermissions?(
     authenticationContextId:string, repository:{owner:string;name:string}
   ):Promise<DurableRepositoryEvidenceBundle>;
+  observeRepositoryPullRequests?(authenticationContextId:string,
+    repository:{owner:string;name:string;githubRepositoryId:number}):Promise<CredentialPullRequestListEvidence>;
 };
 
 function repositoryFailure(
@@ -330,6 +332,9 @@ export async function collectDurableGithubObservationBatch(
   }
   const requestJson = dependencies.requestJson
     ?? ((token: string, endpoint: string) => githubJsonRequest(token, endpoint));
+  // Bounded metadata receipts from this exact batch and authentication context.
+  const verifiedRepositoryReads=new Map<string,{id:number;at:string}|null>();
+  const repositoryReadKey=(context:string,fullName:string)=>context+'|'+fullName.toLowerCase();
   const observeRepositoryWithPermissions=async(authenticationContextId:string,
     repository:{owner:string;name:string}):Promise<DurableRepositoryEvidenceBundle>=> {
       const observedAt = now().toISOString();
@@ -356,6 +361,15 @@ export async function collectDurableGithubObservationBatch(
         oauthScopes: []
       }));
       const observation=parseRepositoryObservation(response,observedAt,requestedFullName);
+      const metadataKey=repositoryReadKey(authenticationContextId,requestedFullName);
+      if(verifiedRepositoryReads.has(metadataKey)||verifiedRepositoryReads.size<MAX_CREDENTIAL_REPOSITORY_TARGETS){
+        const previous=verifiedRepositoryReads.get(metadataKey);
+        const id=observation.repository?.githubRepositoryId;
+        const valid=response.status===200&&observation.status==='VERIFIED'&&typeof id==='number'
+          &&observation.repository?.fullName.toLowerCase()===requestedFullName.toLowerCase();
+        verifiedRepositoryReads.set(metadataKey,valid&&previous!==null&&(!previous||previous.id===id)
+          ?{id:id!,at:observedAt}:null);
+      }
       let reportedRepositoryPermissions:GithubRepositoryPermissionEvidence|null=null;
       if(observation.status==='VERIFIED' && observation.repository?.fullName.toLowerCase()===requestedFullName.toLowerCase()){
         // Reuse the existing permission parser through a response-only port.
@@ -366,10 +380,41 @@ export async function collectDurableGithubObservationBatch(
       }
       return {observation,reportedRepositoryPermissions};
   };
+  const observeRepositoryPullRequests=async(authenticationContextId:string,
+    repository:{owner:string;name:string;githubRepositoryId:number}):Promise<CredentialPullRequestListEvidence>=>{
+    const {owner,name,githubRepositoryId}=repository;
+    const requestedFullName=owner+'/'+name;
+    const result=(status:CredentialPullRequestListEvidence['status'],httpStatus:number|null):CredentialPullRequestListEvidence=>
+      ({source:'github_api:list_pull_requests',requestedFullName,githubRepositoryId,observedAt:now().toISOString(),httpStatus,status});
+    const token=tokenByAuthenticationContext.get(authenticationContextId);
+    const metadata=verifiedRepositoryReads.get(repositoryReadKey(authenticationContextId,requestedFullName));
+    const age=metadata?now().getTime()-Date.parse(metadata.at):NaN;
+    if(!token||!metadata||metadata.id!==githubRepositoryId||!Number.isFinite(age)||age<0||age>5*60*1000
+      ||!Number.isSafeInteger(githubRepositoryId)||githubRepositoryId<=0
+      ||!(/^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/).test(owner)||!(/^[A-Za-z0-9_.-]{1,100}$/).test(name)
+      ||name==='.'||name==='..') return result('UNVERIFIED',null);
+    const response=await requestJson(token,
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/pulls?state=all&per_page=1`).catch(()=>null);
+    if(!response)return result('UNVERIFIED',null);
+    if(!response.ok&&(response.status===401||response.status===403))
+      return result('OBSERVED_REFUSAL',response.status);
+    if(!response.ok||response.status!==200||!Array.isArray(response.json)||response.json.length>1)
+      return result('UNVERIFIED',response.status);
+    if(response.json.length===1){
+      const record=(value:unknown):Record<string,unknown>|null=>value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:null;
+      const item=record(response.json[0]);const base=record(item?.base);const baseRepo=record(base?.repo);
+      if(!item||typeof item.number!=='number'||!Number.isSafeInteger(item.number)||item.number<=0
+        ||baseRepo?.id!==githubRepositoryId||typeof baseRepo.full_name!=='string'
+        ||baseRepo.full_name.toLowerCase()!==requestedFullName.toLowerCase()) return result('UNVERIFIED',response.status);
+    }
+    // Discard all response content. This attests only this bounded GET,
+    // never arbitrary PR operations, a consumer invocation or a scope grant.
+    return result('OBSERVED_SUCCESS',response.status);
+  };
   return {identityObservations:observations,
     getPrincipalEvidence:id=>evidenceByAuthenticationContext.get(id)??null,
     observeRepository:async(id,repository)=>(await observeRepositoryWithPermissions(id,repository)).observation,
-    observeRepositoryWithPermissions};
+    observeRepositoryWithPermissions,observeRepositoryPullRequests};
 }
 
 export async function collectDurableGithubIdentityObservations(
@@ -603,9 +648,26 @@ export async function collectDurableGithubCredentialResourceInventory(
     const bundle=await pending;
     return {target,principalGithubUserId:binding.principal.githubUserId,...bundle};
   }));
+  const metadataInventory=projectGithubCredentialResources(access,evidence,now().toISOString());
+  const listReads=new Map<string,Promise<CredentialPullRequestListEvidence>>();
+  const enrichedEvidence=metadataInventory.status==='CONFLICT'?evidence:await Promise.all(evidence.map(async e=>{
+    const target=e.target;
+    if(target.observePullRequests!==true||!batch.observeRepositoryPullRequests)return e;
+    const row=metadataInventory.observations.find(r=>r.credentialRef===target.credentialRef
+      &&r.accountType===target.accountType&&r.accountOwner.toLowerCase()===target.accountOwner.toLowerCase()
+      &&r.requestedFullName===target.repositoryFullName.toLowerCase());
+    const identity=batch.identityObservations.find(o=>o.credentialRef===target.credentialRef
+      &&o.type===target.accountType&&o.owner.toLowerCase()===target.accountOwner.toLowerCase());
+    if(row?.status!=='VISIBLE'||row.githubRepositoryId===null||!identity?.authenticationContextId)return e;
+    const [owner,name]=target.repositoryFullName.split('/') as [string,string];
+    const key=identity.authenticationContextId+'|'+row.requestedFullName+'|'+row.githubRepositoryId;
+    let pending=listReads.get(key);
+    if(!pending){pending=batch.observeRepositoryPullRequests(identity.authenticationContextId,{owner,name,githubRepositoryId:row.githubRepositoryId});listReads.set(key,pending);}
+    return {...e,pullRequestListEvidence:await pending};
+  }));
   const at = now().toISOString();
-  return {access,inventory:projectGithubCredentialResources(access,evidence,at),
-    permissionEvidence:projectGithubCredentialPermissionEvidence(access,evidence,at),
+  return {access,inventory:projectGithubCredentialResources(access,enrichedEvidence,at),
+    permissionEvidence:projectGithubCredentialPermissionEvidence(access,enrichedEvidence,at),
     lifecycle:projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
