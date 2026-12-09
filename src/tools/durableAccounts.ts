@@ -600,14 +600,14 @@ export async function collectDurableGithubCredentialResourceInventory(
   policy:LoadedGithubIdentityPolicy|null=null
 ) {
   const now = dependencies.now ?? (()=>new Date());
-  const declared = projectGithubCredentialAccess(accounts,[],now().toISOString());
+  const preflightAt=now().toISOString();
+  const declared = projectGithubCredentialAccess(accounts,[],preflightAt);
   const bounded = Array.isArray(targets) && targets.length<=MAX_CREDENTIAL_REPOSITORY_TARGETS;
   const placeholders: CredentialRepositoryEvidence[] = bounded
     ? targets.map(target=>({target,principalGithubUserId:null,observation:null}))
     : [];
   const initialEvidence = bounded ? placeholders
     : Array.from({length:MAX_CREDENTIAL_REPOSITORY_TARGETS+1},()=>null!);
-  const preflightAt = now().toISOString();
   const preflight = projectGithubCredentialResources(declared,initialEvidence,preflightAt);
   if (preflight.status==='CONFLICT' || !targets.length) return {access:declared,inventory:preflight,
     permissionEvidence:projectGithubCredentialPermissionEvidence(declared,initialEvidence,preflightAt),
@@ -624,7 +624,7 @@ export async function collectDurableGithubCredentialResourceInventory(
   const batch = await collectCredentialObservationBatch(requestedAccounts,dependencies);
   const access = projectGithubCredentialAccess(accounts,batch.identityObservations,now().toISOString());
   if (access.status==='CONFLICT') {
-    const at = now().toISOString();
+    const at = access.observedAt??now().toISOString();
     return {access,inventory:projectGithubCredentialResources(access,placeholders,at),
       permissionEvidence:projectGithubCredentialPermissionEvidence(access,placeholders,at),
       lifecycle:projectGithubCredentialLifecycle(access,[],at),
@@ -667,11 +667,23 @@ export async function collectDurableGithubCredentialResourceInventory(
     if(!pending){pending=batch.observeRepositoryPullRequests(identity.authenticationContextId,{owner,name,githubRepositoryId:row.githubRepositoryId});listReads.set(key,pending);}
     return {...e,pullRequestListEvidence:await pending};
   }));
+  // Evaluate the same batch at one final projection time. Reuse original
+  // principal/repository timestamps; do not renew evidence or repeat I/O.
+  // Expired identity evidence is no longer evidence for a repository probe.
+  // Never downgrade an already detected cross-target conflict to a partial result.
   const at = now().toISOString();
-  return {access,inventory:projectGithubCredentialResources(access,enrichedEvidence,at),
-    permissionEvidence:projectGithubCredentialPermissionEvidence(access,enrichedEvidence,at),
-    lifecycle:projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at),
-    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
+  const finalAccess=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
+  const finalEvidence=metadataInventory.status==='CONFLICT'||finalAccess.status==='CONFLICT'?enrichedEvidence:
+    enrichedEvidence.map(e=>{
+      const b=finalAccess.bindings.find(b=>b.purpose==='account'&&b.credentialRef===e.target.credentialRef
+        &&b.accountType===e.target.accountType&&b.owner.toLowerCase()===e.target.accountOwner.toLowerCase());
+      return b?.status!=='VERIFIED'&&e.principalGithubUserId!==null
+        ?{target:e.target,principalGithubUserId:null,observation:null}:e;
+    });
+  return {access:finalAccess,inventory:projectGithubCredentialResources(finalAccess,finalEvidence,at),
+    permissionEvidence:projectGithubCredentialPermissionEvidence(finalAccess,finalEvidence,at),
+    lifecycle:projectGithubCredentialLifecycle(finalAccess,lifecycleEvidenceFromBatch(finalAccess,batch),at),
+    consumers:policy?projectGithubCredentialConsumers(finalAccess,policy,at):null};
 }
 
 export async function loadDurableGithubObservationBatch(

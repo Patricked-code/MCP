@@ -1090,3 +1090,55 @@ test('IAM-16 provisioning readiness aggregate adds no probe and never reads E2',
   assert.equal(r.provisioningReadiness.bindings.filter(b=>b.recommendation==='REUSE_CANDIDATE').length,2);
   assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
 });
+
+test('IAM-13 scoped projection uses one final evaluation time without renewing underlying evidence',async()=>{
+  let clock=Date.parse(NOW);
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],null,{
+    ...deps,now:()=>new Date(clock),observePrincipalEvidence:async()=>principalEvidenceFixture(),
+    requestJson:async(token,endpoint)=>{
+      clock+=1000;
+      if(endpoint.includes('/pulls?')){requests.push(endpoint);return {ok:true,status:200,json:[],oauthScopes:[],tokenExpiresAt:null};}
+      return deps.requestJson(token,endpoint);
+    }
+  },undefined,[{...resourceTarget(),observePullRequests:true}]);
+  const finalAt=new Date(Date.parse(NOW)+2000).toISOString();
+  assert.equal(r.access.observedAt,finalAt);assert.equal(r.lifecycle.observedAt,finalAt);
+  assert.equal(r.permissionEvidence?.observedAt,finalAt);assert.equal(r.resourceInventory?.observedAt,finalAt);
+  assert.equal(r.access.bindings.find(b=>b.purpose==='account'&&b.owner==='alice')?.observedAt,NOW);
+  assert.equal(r.lifecycle.bindings.find(b=>b.purpose==='account'&&b.accountOwner==='alice')?.evidenceAt,NOW);
+  assert.equal(r.hostReferences.bindings.find(b=>b.accountOwner==='alice'&&b.purpose==='account')?.runtimeAuthentication,'OBSERVED_SUCCESS');
+  assert.equal(r.provisioningReadiness.bindings.find(b=>b.accountOwner==='alice'&&b.purpose==='account')?.recommendation,'REUSE_CANDIDATE');
+  assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='repository_metadata_read')?.observedAt,NOW);
+  assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='pull_requests_read')?.observedAt,finalAt);
+  const {projectIamRegistryView}=await import('../src/web/iamCredentialRegistry.js');
+  const view=projectIamRegistryView({accountOwner:'alice',accountType:'user',credentialRef:primary.credentialRef,
+    repositoryFullName:'example-org/repo',githubRepositoryId:99},r,new Date(clock));
+  assert.equal(view?.authentication,'VERIFIED');
+  assert.equal(view?.operations.find(o=>o.operation==='pull_requests_read')?.status,'OBSERVED_SUCCESS');
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,2);
+});
+test('IAM-13 elapsed scoped batch never refreshes old identity or promotes old resource evidence',async()=>{
+  let clock=Date.parse(NOW);
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated],null,{
+    ...deps,now:()=>new Date(clock),observePrincipalEvidence:async()=>principalEvidenceFixture(),
+    requestJson:async(token,endpoint)=>{clock+=6*60*1000;return deps.requestJson(token,endpoint);}
+  },undefined,[{...resourceTarget(),observePullRequests:true}]);
+  assert.equal(r.access.observedAt,new Date(clock).toISOString());
+  assert.equal(r.access.bindings.find(b=>b.purpose==='account')?.status,'UNVERIFIED');
+  assert.equal(r.resourceInventory?.status,'PARTIAL');
+  assert.ok(r.permissionEvidence?.rows[0]?.operations.every(o=>o.status==='UNVERIFIED'));
+  assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='account')?.recommendation,'OBSERVATION_REQUIRED');
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,1);
+});
+test('IAM-13 empty scoped target preflight uses one evaluation time and performs no observation',async()=>{
+  let clock=Date.parse(NOW);const {reads,requests,deps}=scopedRegistryDependencies();
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated],null,{
+    ...deps,now:()=>new Date(clock+=1000)},undefined,[]);
+  assert.equal(r.access.observedAt,r.lifecycle.observedAt);
+  assert.equal(r.access.observedAt,r.permissionEvidence?.observedAt);
+  assert.equal(r.access.observedAt,r.resourceInventory?.observedAt);
+  assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='account')?.recommendation,'OBSERVATION_REQUIRED');
+  assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+});
