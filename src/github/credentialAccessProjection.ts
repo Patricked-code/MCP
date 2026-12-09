@@ -10,6 +10,7 @@ import type { DurableGithubRepositoryObservation, GithubRepositoryResolution } f
 import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
 import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
 import type { GitRegistryV2 } from './registryV2.js';
+import { asRecord } from '../cug/discoveryRegister.js';
 import type { GithubRepositoryPermissionEvidence } from './delegatedRepositoryPermissions.js';
 
 import {
@@ -716,11 +717,11 @@ export type GithubCugInstallationEvidence = {
   grantsPermission:false;
   writesPerformed:false;
 };
-type CugInstallationEvidenceTarget = import('../cug/pilotInventory.js').CugInventoryTarget & {appId:number};
+export type CugInstallationEvidenceTarget = import('../cug/pilotInventory.js').CugInventoryTarget & {appId:number};
 
 export function projectGithubCugInstallationEvidence(
   target:CugInstallationEvidenceTarget,
-  inventory:import('../cug/pilotInventory.js').CugPilotInventory|null,
+  inventory:unknown,
   observedAt:string
 ):GithubCugInstallationEvidence {
   const result=(status:GithubCugInstallationEvidence['status'],reason:GithubCugInstallationEvidence['reason'],
@@ -732,16 +733,17 @@ export function projectGithubCugInstallationEvidence(
     ||!loginValid(target.ownerLogin)||typeof target.name!=='string'
     ||!repoFullNameValid(target.ownerLogin+'/'+target.name)||!dateValid(observedAt))
     return result('UNVERIFIED','TARGET_INVALID');
-  if(!inventory||inventory.schemaVersion!==1||inventory.source!=='GITHUB_API_CUG_INSTALLATION')
+  const input=asRecord(inventory);
+  if(!input||input.schemaVersion!==1||input.source!=='GITHUB_API_CUG_INSTALLATION')
     return result('UNVERIFIED','SOURCE_MISSING_OR_UNVERIFIED');
-  if(!freshAt(inventory.observedAt,observedAt))
+  if(!freshAt(input.observedAt,observedAt))
     return result('UNVERIFIED','STALE_OR_INVALID_OBSERVATION');
-  const appEvidence=inventory.apps;
+  const appEvidence=asRecord(input.apps);
   if(!appEvidence||appEvidence.coverage!=='PARTIAL'||appEvidence.otherApps!=='UNVERIFIED'
     ||!Array.isArray(appEvidence.confirmed)||appEvidence.confirmed.length!==1)
     return result('UNVERIFIED','INSTALLATION_EVIDENCE_AMBIGUOUS');
-  const app=appEvidence.confirmed[0];
-  const repo=inventory.repository;
+  const app=asRecord(appEvidence.confirmed[0]);
+  const repo=asRecord(input.repository);
   if(!app||app.name!=='CUG'||!positiveId(app.appId)||!positiveId(app.installationId)
     ||!repo||!positiveId(repo.githubOwnerId)||!positiveId(repo.githubRepositoryId)
     ||!loginValid(repo.ownerLogin)||typeof repo.name!=='string'
@@ -755,7 +757,7 @@ export function projectGithubCugInstallationEvidence(
     source:'GITHUB_API_CUG_INSTALLATION',appId:app.appId,installationId:app.installationId,
     githubOwnerId:repo.githubOwnerId,ownerLogin:repo.ownerLogin,
     githubRepositoryId:repo.githubRepositoryId,repositoryFullName:repo.ownerLogin+'/'+repo.name,
-    observedAt:inventory.observedAt
+    observedAt:input.observedAt
   });
 }
 

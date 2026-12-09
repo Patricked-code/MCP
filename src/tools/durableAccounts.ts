@@ -16,10 +16,15 @@ import type {
   GithubRepositoryReasonCode
 } from '../github/repositoryResolution.js';
 import { asText } from './format.js';
+import { env } from '../config/env.js';
+import { CUG_APP_ID } from '../cug/admission.js';
+import { CUG_PILOT_REPOSITORY_ID } from '../cug/discoveryRegister.js';
+import { CUG_PILOT_RECEIPT_DIRECTORIES, readCugPilotReceiptInventory } from '../cug/receiptConsumer.js';
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
   projectGithubCredentialLifecycle, projectGithubCredentialConsumers, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
+  projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
   type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../github/credentialAccessProjection.js';
 
@@ -402,12 +407,51 @@ function lifecycleEvidenceFromBatch(access:GithubCredentialAccessProjection,
   });
 }
 
-/** Internal aggregate from the existing accounts and identity-policy sources.
- * The consumer view is declarative; no new public tool or permission gate.
+/** Explicit internal CUG lookup. No directory supplied by an external client,
+ * no default scan and no authority inferred from a receipt or a target.
+ */
+type DurableCugReceiptLookup = Readonly<{
+  target:CugInstallationEvidenceTarget; deliveryId:string;
+  receiptDirectory:string; inventoryDirectory:string;
+}>;
+type DurableCugReceiptRequest = Pick<DurableCugReceiptLookup,'target'|'deliveryId'>;
+export type DurableCugReceiptEvidence = Readonly<{
+  receiptStatus:'NOT_REQUESTED'|'UNVERIFIED'|'VERIFIED_RECEIPT';
+  reason:'NO_EXPLICIT_LOOKUP'|'SCOPE_UNAVAILABLE'|'RECEIPT_OR_OUTCOME_MISSING'
+    |'RECEIPT_UNAVAILABLE_OR_CONFLICT'|'EXISTING_RECEIPT_VALIDATED';
+  evidenceRef:{deliveryId:string;inventoryDigest:string}|null;
+  installation:GithubCugInstallationEvidence|null;
+  grantsPermission:false; writesPerformed:false;
+}>;
+async function collectDurableCugReceiptEvidence(
+  lookup:DurableCugReceiptLookup|null|undefined,at:string
+):Promise<DurableCugReceiptEvidence> {
+  const absent=(receiptStatus:'NOT_REQUESTED'|'UNVERIFIED',reason:DurableCugReceiptEvidence['reason']):DurableCugReceiptEvidence=>
+    ({receiptStatus,reason,evidenceRef:null,installation:null,grantsPermission:false,writesPerformed:false});
+  if(lookup===undefined)return absent('NOT_REQUESTED','NO_EXPLICIT_LOOKUP');
+  if(!lookup||!lookup.target||lookup.target.appId!==Number(CUG_APP_ID)
+    ||lookup.target.githubRepositoryId!==CUG_PILOT_REPOSITORY_ID
+    ||projectGithubCugInstallationEvidence(lookup.target,null,at).reason==='TARGET_INVALID')
+    return absent('UNVERIFIED','SCOPE_UNAVAILABLE');
+  try{
+    const evidence=await readCugPilotReceiptInventory({
+      receiptDirectory:lookup.receiptDirectory,inventoryDirectory:lookup.inventoryDirectory,
+      installationId:lookup.target.installationId,deliveryId:lookup.deliveryId});
+    if(!evidence)return absent('UNVERIFIED','RECEIPT_OR_OUTCOME_MISSING');
+    return {receiptStatus:'VERIFIED_RECEIPT',reason:'EXISTING_RECEIPT_VALIDATED',
+      evidenceRef:{deliveryId:evidence.deliveryId,inventoryDigest:evidence.inventoryDigest},
+      installation:projectGithubCugInstallationEvidence(lookup.target,evidence.inventory,at),
+      grantsPermission:false,writesPerformed:false};
+  }catch{return absent('UNVERIFIED','RECEIPT_UNAVAILABLE_OR_CONFLICT');}
+}
+
+/** Internal aggregate from the existing accounts, identity-policy and explicitly
+ * scoped CUG receipt sources. No new public tool or permission gate.
  */
 export async function collectDurableGithubCredentialRegistryProjection(
   accounts:DurableGithubAccountConfig[], policy:LoadedGithubIdentityPolicy|null,
-  dependencies:DurableGithubIdentityObservationDependencies={}
+  dependencies:DurableGithubIdentityObservationDependencies={},
+  cugReceipt?:DurableCugReceiptLookup|null
 ) {
   const now=dependencies.now??(()=>new Date());
   const initialAt=now().toISOString();
@@ -417,6 +461,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
     return {access:declared,lifecycle,
       hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
+      cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt===undefined?undefined:null,initialAt),
       consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null};
   }
   const batch=await collectDurableGithubObservationBatch(
@@ -431,6 +476,7 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const lifecycle=projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at);
   return {access,lifecycle,hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
     oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
+    cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt,at),
     consumers:policy?projectGithubCredentialConsumers(access,policy,at):null};
 }
 
@@ -441,11 +487,19 @@ export async function loadDurableGithubCredentialDeclarationsProjection() {
 }
 
 export async function loadDurableGithubCredentialRegistryProjection(
-  dependencies:DurableGithubIdentityObservationDependencies={}
+  dependencies:DurableGithubIdentityObservationDependencies={},
+  cugRequest?:DurableCugReceiptRequest
 ) {
   const cfg=await readJson();
   const policy=await loadGithubIdentityPolicy();
-  return collectDurableGithubCredentialRegistryProjection(Array.isArray(cfg.accounts)?cfg.accounts:[],policy,dependencies);
+  // Only an explicitly admitted internal caller may request a receipt.
+  // Configured scope must agree; this does not enable the producer or polling.
+  const cugLookup:DurableCugReceiptLookup|null|undefined=cugRequest===undefined?undefined:
+    env.MCP_CUG_RECEIPT_CONSUMER_ENABLED&&env.MCP_CUG_WEBHOOK_ENABLED
+    &&/^[1-9][0-9]*$/.test(env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID)
+    &&Number(env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID)===cugRequest.target?.installationId
+    ? {...cugRequest,...CUG_PILOT_RECEIPT_DIRECTORIES}:null;
+  return collectDurableGithubCredentialRegistryProjection(Array.isArray(cfg.accounts)?cfg.accounts:[],policy,dependencies,cugLookup);
 }
 
 export async function collectDurableGithubCredentialAccessProjection(
