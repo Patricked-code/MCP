@@ -241,3 +241,22 @@ test('la policy réellement versionnée reste V1 complète, contextuelle et pack
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /COPY \.mcp\/identity-policy\.json \.\/\.mcp\/identity-policy\.json/);
 });
+
+test('an exact selected slot with stale evidence never borrows a fresh equivalent principal', () => {
+  const selectedRef = 'WT-CRED-FIXTURE-SELECTED';
+  const binding = { ...BINDING, connectionSelector: { ...BINDING.connectionSelector, credentialRef: selectedRef } };
+  const exact = connection({ credentialRef: selectedRef });
+  const alternate = connection({ credentialRef: 'WT-CRED-FIXTURE-OTHER', authenticationContextId: 'authentication-context-other' });
+  const stale = { ...exact, principal: { ...exact.principal, freshness: 'STALE' as const } };
+  const options = { policy: { ...V2, githubPrincipalBindings: [binding] } };
+  for (const connections of [[alternate, stale], [stale, alternate]]) {
+    const result = resolveGithubIdentity(input({ ...options, connections }));
+    assert.equal(result.status, 'UNVERIFIED');
+    assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_EVIDENCE_STALE']);
+    assert.equal(result.selectedAccountContext, null);
+    assert.equal(result.authenticatedPrincipal, null);
+  }
+  const recovered = resolveGithubIdentity(input({ ...options, connections: [alternate, exact] }));
+  assert.equal(recovered.status, 'RESOLVED');
+  assert.equal(recovered.selectedAccountContext?.credentialRef, selectedRef);
+});
