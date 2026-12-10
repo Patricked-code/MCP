@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1092,6 +1092,70 @@ test('IAM-16 provisioning readiness aggregate adds no probe and never reads E2',
   assert.equal(r.provisioningReadiness.bindings.filter(b=>b.recommendation==='REUSE_CANDIDATE').length,2);
   assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
 });
+
+const impactJoined = project([dedicated,org],[observation(),observation('example-org','organization')]);
+const impactSlot=primary.credentialRef;
+const impactPolicies=[policyBinding,{...policyBinding,bindingId:'fixture-org',oauthPrincipalId:'oauth:fixture-org',connectionSelector:{owner:'example-org',type:'organization'}}];
+const impactConsumers=projectGithubCredentialConsumers(impactJoined,policyFixture(impactPolicies),NOW);
+const impactReview=(a=impactJoined,c=impactConsumers,r=impactSlot,t=NOW)=>assessGithubCredentialRotationImpact(a,c,r,t);
+test('IAM16 real producers: two declared consumers and current permission/lifecycle/preflight are not usage evidence',()=>{
+ const permission=projectGithubCredentialPermissionEvidence(impactJoined,[resourceEvidence()],NOW);
+ const lifecycle=projectGithubCredentialLifecycle(impactJoined,[lifeEvidence()],NOW);
+ const prep=projectGithubCredentialProvisioningReadiness(impactJoined,lifecycle,NOW);
+ assert.equal(permission.rows[0]?.operations[0]?.status,'OBSERVED_SUCCESS');
+ assert.equal(lifecycle.bindings.find(x=>x.accountOwner==='alice'&&x.credentialRef===impactSlot)?.status,'VERIFIED_AT_OBSERVATION');
+ assert.equal(prep.bindings.find(x=>x.accountOwner==='alice'&&x.credentialRef===impactSlot)?.recommendation,'REUSE_CANDIDATE');
+ assert.equal(prep.bindings.find(x=>x.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
+ assert.equal(prep.requestsNewCredential,false);
+ assert.deepEqual(impactReview(),{impact:'UNKNOWN',ownerReviewRequired:true,reason:'USAGE_COVERAGE_INCOMPLETE',declaredConsumerIds:['fixture-binding','fixture-org'],grantsPermission:false,writesPerformed:false,startsRotation:false});
+});
+test('stale future mismatch E2 and missing provenance fail closed',()=>{
+ const stale='2026-12-05T22:10:00.000Z', future='2026-12-05T21:59:59.000Z';
+ for(const x of [impactReview(impactJoined,impactConsumers,impactSlot,stale),impactReview(impactJoined,impactConsumers,impactSlot,future),impactReview(impactJoined,{...impactConsumers,observedAt:stale}),impactReview(impactJoined,impactConsumers,dedicated.e2JournalCredentialRef),impactReview(impactJoined,projectGithubCredentialConsumers(impactJoined,{...policyFixture(),digest:'invalid'},NOW))]){
+  assert.equal(x.reason,'SCOPE_UNVERIFIED');assert.deepEqual(x.declaredConsumerIds,[]);
+ }
+});
+test('duplicate incompatible policy cannot report impact; unknown consumers never mean no impact',()=>{
+ const dupe=projectGithubCredentialConsumers(impactJoined,policyFixture([policyBinding,{...policyBinding,oauthPrincipalId:'oauth:fixture-different'}]),NOW);
+ assert.equal(dupe.status,'CONFLICT');
+ assert.deepEqual(impactReview(impactJoined,dupe).declaredConsumerIds,[]);
+ const unknown=projectGithubCredentialConsumers(impactJoined,policyFixture([{...policyBinding,expectedAuthenticatedLogin:'unknown'}]),NOW);
+ assert.equal(unknown.links[0]?.status,'DECLARED_UNVERIFIED');
+ assert.equal(impactReview(impactJoined,unknown).impact,'UNKNOWN');
+});
+test('ambiguous selector produced natively and duplicate passed projection fail closed',()=>{
+ const multi=project([{...dedicated,additionalAccountCredentials:[{credentialRef:'WT-CRED-FIXTURE-ALTERNATE',tokenFile:'/app/secrets/fixture_alternate'}]}],[observation()]);
+ assert.equal(projectGithubCredentialConsumers(multi,policyFixture(),NOW).status,'CONFLICT');
+ assert.equal(impactReview(impactJoined,{...impactConsumers,links:[...impactConsumers.links,...impactConsumers.links]}).reason,'SCOPE_UNVERIFIED');
+});
+
+const impactDateCandidate = (evaluate:string, aggregate:string, account:string) =>
+  impactReview({...impactJoined,observedAt:aggregate,
+    bindings:impactJoined.bindings.map(b=>b.purpose==='account'?{...b,observedAt:account}:b)},
+  {...impactConsumers,observedAt:aggregate},impactSlot,evaluate);
+const impactInvalidDay='2026-02-30T12:00:00.000Z';
+const impactNormalizedDay='2026-03-02T12:00:00.000Z';
+const impactLeapSecond='2024-02-29T12:00:00Z';
+const impactLeapMillis='2024-02-29T12:00:00.000Z';
+const impactCases = [
+  ['impossible evaluation day',impactInvalidDay,impactNormalizedDay,impactNormalizedDay,false],
+  ['impossible concordant aggregate day',impactNormalizedDay,impactInvalidDay,impactNormalizedDay,false],
+  ['impossible observed account day',impactNormalizedDay,impactNormalizedDay,impactInvalidDay,false],
+  ['impossible concordant day without milliseconds','2026-03-02T12:00:00Z','2026-02-30T12:00:00Z','2026-03-02T12:00:00Z',false],
+  ['leap day with milliseconds',impactLeapMillis,impactLeapMillis,impactLeapMillis,true],
+  ['leap day without milliseconds',impactLeapSecond,impactLeapSecond,impactLeapSecond,true],
+  ['leap day mixed timestamp formats',impactLeapSecond,impactLeapMillis,impactLeapSecond,true],
+  ['real nonzero milliseconds','2024-02-29T12:00:00.123Z','2024-02-29T12:00:00.123Z','2024-02-29T12:00:00.123Z',true],
+] as const;
+for(const [label,evaluate,aggregate,account,valid] of impactCases){
+  test('IAM-16 calendar: '+label,()=>{
+    const result=impactDateCandidate(evaluate,aggregate,account);
+    assert.deepEqual(result,{impact:'UNKNOWN',ownerReviewRequired:true,
+      reason:valid?'USAGE_COVERAGE_INCOMPLETE':'SCOPE_UNVERIFIED',
+      declaredConsumerIds:valid?['fixture-binding','fixture-org']:[],
+      grantsPermission:false,writesPerformed:false,startsRotation:false});
+  });
+}
 
 test('IAM-13 scoped projection uses one final evaluation time without renewing underlying evidence',async()=>{
   let clock=Date.parse(NOW);
