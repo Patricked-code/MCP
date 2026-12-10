@@ -23,7 +23,7 @@ import { CUG_PILOT_RECEIPT_DIRECTORIES, readCugPilotReceiptInventory } from '../
 import { probeDelegatedGithubRepositoryPermissions, type GithubRepositoryPermissionEvidence } from '../github/delegatedRepositoryPermissions.js';
 import { loadGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from '../github/identityPolicy.js';
 import { projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, MAX_CREDENTIAL_REPOSITORY_TARGETS,
-  projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
+  projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialHostReferences, projectGithubOidcTechnicalIdentities,
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   resolveDeclaredGithubAccountCredentialSlot, type CredentialIdentityObservation,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
@@ -566,7 +566,8 @@ export async function collectDurableGithubCredentialRegistryProjection(
       hostReferences:projectGithubCredentialHostReferences(accounts,scoped.access,scoped.lifecycle,at??''),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at??''),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(conflict&&cugReceipt!==undefined?null:cugReceipt,at??''),
-      consumers:scoped.consumers,resourceInventory:scoped.inventory,permissionEvidence:scoped.permissionEvidence,
+      consumers:scoped.consumers,changeImpact:projectGithubCredentialChangeImpact(scoped.access,scoped.consumers,at??''),
+      resourceInventory:scoped.inventory,permissionEvidence:scoped.permissionEvidence,
       consumerPermissionLinks:scoped.consumers ? projectGithubCredentialConsumerPermissionLinks(scoped.consumers,scoped.permissionEvidence,at??'') : null};
   }
   const now=dependencies.now??(()=>new Date());
@@ -574,12 +575,13 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const declared=projectGithubCredentialAccess(accounts,[],initialAt);
   if (declared.status==='CONFLICT') {
     const lifecycle=projectGithubCredentialLifecycle(declared,[],initialAt);
+    const consumers=policy?projectGithubCredentialConsumers(declared,policy,initialAt):null;
     return {access:declared,lifecycle,
       provisioningReadiness:projectGithubCredentialProvisioningReadiness(declared,lifecycle,initialAt),
       hostReferences:projectGithubCredentialHostReferences(accounts,declared,lifecycle,initialAt),
       oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(initialAt),
       cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt===undefined?undefined:null,initialAt),
-      consumers:policy?projectGithubCredentialConsumers(declared,policy,initialAt):null,
+      consumers,changeImpact:projectGithubCredentialChangeImpact(declared,consumers,initialAt),
       resourceInventory:null,permissionEvidence:null,consumerPermissionLinks:null};
   }
   const batch=await collectCredentialObservationBatch(
@@ -592,10 +594,11 @@ export async function collectDurableGithubCredentialRegistryProjection(
   const at=now().toISOString();
   const access=projectGithubCredentialAccess(accounts,batch.identityObservations,at);
   const lifecycle=projectGithubCredentialLifecycle(access,lifecycleEvidenceFromBatch(access,batch),at);
+  const consumers=policy?projectGithubCredentialConsumers(access,policy,at):null;
   return {access,lifecycle,provisioningReadiness:projectGithubCredentialProvisioningReadiness(access,lifecycle,at),hostReferences:projectGithubCredentialHostReferences(accounts,access,lifecycle,at),
     oidcTechnicalIdentities:projectGithubOidcTechnicalIdentities(at),
     cugReceiptEvidence:await collectDurableCugReceiptEvidence(cugReceipt,at),
-    consumers:policy?projectGithubCredentialConsumers(access,policy,at):null,
+    consumers,changeImpact:projectGithubCredentialChangeImpact(access,consumers,at),
     resourceInventory:null,permissionEvidence:null,consumerPermissionLinks:null};
 }
 

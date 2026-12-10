@@ -903,6 +903,83 @@ export function assessGithubCredentialRotationImpact(access:GithubCredentialAcce
   names.add(binding.bindingId);} return unknown('USAGE_COVERAGE_INCOMPLETE',[...names].sort());
   }
 
+/** CAP55/56: review of declared dependency impact before either rotation or
+ * revocation. Reuse the existing rotation assessment; H23 usage is not
+ * inferred from declarations, even when the dependency list is empty. */
+export type GithubCredentialChangeImpactProjection = {
+  status:'PARTIAL'|'CONFLICT'; observedAt:string|null;
+  coverage:'IDENTITY_POLICY_DECLARATIONS_ONLY';
+  rows:Array<{
+    credentialRef:string; purpose:Purpose;
+    review:'OWNER_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED'|'DEDICATED_EXCLUDED';
+    impact:'UNKNOWN';
+    declaredDependencies:Array<{
+      bindingId:string; accountOwner:string; accountType:AccountType;
+      repositoryFullName:string|null; principalGithubUserId:number;
+      consumerUsage:'UNVERIFIED';
+    }>;
+  }>;
+  requiresExistingAdmission:true; startsRotation:false; startsRevocation:false;
+  grantsPermission:false; writesPerformed:false;
+};
+export function projectGithubCredentialChangeImpact(
+  access:GithubCredentialAccessProjection,consumers:GithubCredentialConsumerProjection|null,observedAt:string
+):GithubCredentialChangeImpactProjection {
+  const at=dateValid(observedAt)?observedAt:null;
+  const empty={observedAt:at,coverage:'IDENTITY_POLICY_DECLARATIONS_ONLY' as const,rows:[],
+    requiresExistingAdmission:true as const,startsRotation:false as const,startsRevocation:false as const,
+    grantsPermission:false as const,writesPerformed:false as const};
+  const conflict=():GithubCredentialChangeImpactProjection=>({...empty,status:'CONFLICT'});
+  if(!at||access?.status==='CONFLICT'||consumers?.status==='CONFLICT'
+    ||!Array.isArray(access?.credentials)||!Array.isArray(access?.bindings)
+    ||access.credentials.length>200||access.bindings.length>200
+    ||(consumers!==null&&(!Array.isArray(consumers?.links)||consumers.links.length>200)))
+    return conflict();
+  const slots=new Map<string,Purpose>();
+  for(const slot of access.credentials){
+    if(!slot||!refValid(slot.credentialRef)||(slot.purpose!=='account'&&slot.purpose!=='e2_journal')
+      ||slots.has(slot.credentialRef))return conflict();
+    slots.set(slot.credentialRef,slot.purpose);
+  }
+  const bound=new Set<string>();
+  for(const binding of access.bindings){
+    if(!binding||!slots.has(binding.credentialRef)||slots.get(binding.credentialRef)!==binding.purpose)
+      return conflict();
+    bound.add(binding.credentialRef);
+  }
+  if(bound.size!==slots.size)return conflict();
+  const links=new Map<string,GithubCredentialConsumerProjection['links'][number]>();
+  for(const link of consumers?.links??[]){
+    if(!link||typeof link.bindingId!=='string'||!/^[A-Za-z0-9._-]{3,200}$/.test(link.bindingId)
+      ||links.has(link.bindingId))return conflict();
+    links.set(link.bindingId,link);
+  }
+  const rows:GithubCredentialChangeImpactProjection['rows']=[];
+  for(const [credentialRef,purpose] of slots){
+    const row:GithubCredentialChangeImpactProjection['rows'][number]={
+      credentialRef,purpose,review:purpose==='e2_journal'?'DEDICATED_EXCLUDED':'OBSERVATION_REQUIRED',
+      impact:'UNKNOWN',declaredDependencies:[]
+    };
+    if(purpose==='account'&&consumers){
+      const assessment=assessGithubCredentialRotationImpact(access,consumers,credentialRef,at);
+      if(assessment.reason==='USAGE_COVERAGE_INCOMPLETE'){
+        row.review='OWNER_REVIEW_REQUIRED';
+        for(const id of assessment.declaredConsumerIds){
+          const link=links.get(id);
+          if(!link||link.credentialRef!==credentialRef||!loginValid(link.accountOwner)||!typeValid(link.accountType)
+            ||!positiveId(link.principalGithubUserId)
+            ||(link.repositoryFullName!==null&&!repoFullNameValid(link.repositoryFullName)))return conflict();
+          row.declaredDependencies.push({bindingId:id,accountOwner:link.accountOwner,accountType:link.accountType,
+            repositoryFullName:link.repositoryFullName,principalGithubUserId:link.principalGithubUserId,
+            consumerUsage:'UNVERIFIED'});
+        }
+      }
+    }
+    rows.push(row);
+  }
+  return {...empty,status:'PARTIAL',rows:rows.sort((a,b)=>a.credentialRef.localeCompare(b.credentialRef))};
+}
+
 /** IAM-15/17: non-authoritative candidate assessment. The identity policy
  * resolves the consumer, repository resolver resolves exact target; a
  * successful operation probe is evidence only. No transport is selected,

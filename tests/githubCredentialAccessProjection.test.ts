@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1709,4 +1709,58 @@ test('IAM-16 CAP51/53 collector exposes same-batch deadlines without another rea
   assert.ok(normal.every(b=>b.expiryReview.status==='REPORTED_FUTURE'&&b.expiryReview.remainingMilliseconds===60000));
   assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.expiryReview.status,'DEDICATED_EXCLUDED');
   assert.equal(r.provisioningReadiness.requestsNewCredential,false);
+});
+
+test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
+  const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);
+  const normal=r.rows.find(x=>x.credentialRef===impactSlot)!;
+  assert.equal(r.status,'PARTIAL');assert.equal(normal.review,'OWNER_REVIEW_REQUIRED');
+  assert.equal(normal.impact,'UNKNOWN');
+  assert.deepEqual(normal.declaredDependencies.map(x=>x.bindingId),['fixture-binding','fixture-org']);
+  assert.ok(normal.declaredDependencies.every(x=>x.consumerUsage==='UNVERIFIED'&&x.principalGithubUserId===10));
+  assert.equal(r.rows.find(x=>x.purpose==='e2_journal')?.review,'DEDICATED_EXCLUDED');
+  assert.equal(r.requiresExistingAdmission,true);assert.equal(r.startsRotation,false);
+  assert.equal(r.startsRevocation,false);assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/fixture_primary|fixture_e2|batch-context/);
+});
+test('IAM-12/16 CAP55/56 no declared dependency never proves no impact',()=>{
+  const unlinked=projectGithubCredentialConsumers(impactJoined,policyFixture([{...policyBinding,expectedAuthenticatedLogin:'unknown'}]),NOW);
+  const r=projectGithubCredentialChangeImpact(impactJoined,unlinked,NOW);
+  assert.equal(r.rows.find(x=>x.credentialRef===impactSlot)?.review,'OWNER_REVIEW_REQUIRED');
+  assert.equal(r.rows.find(x=>x.credentialRef===impactSlot)?.impact,'UNKNOWN');
+  assert.deepEqual(r.rows.find(x=>x.credentialRef===impactSlot)?.declaredDependencies,[]);
+  for(const result of [projectGithubCredentialChangeImpact(impactJoined,null,NOW),
+    projectGithubCredentialChangeImpact(impactJoined,impactConsumers,'2026-12-05T22:06:00.000Z')]){
+    assert.equal(result.rows.find(x=>x.credentialRef===impactSlot)?.review,'OBSERVATION_REQUIRED');
+    assert.equal(result.rows.find(x=>x.credentialRef===impactSlot)?.impact,'UNKNOWN');
+    assert.deepEqual(result.rows.find(x=>x.credentialRef===impactSlot)?.declaredDependencies,[]);
+  }
+});
+test('IAM-12/16 CAP55/56 refuses duplicate or malformed dependency references and conflicting slot declarations',()=>{
+  for(const result of [
+    projectGithubCredentialChangeImpact(impactJoined,{...impactConsumers,links:[...impactConsumers.links,...impactConsumers.links]},NOW),
+    projectGithubCredentialChangeImpact(impactJoined,{...impactConsumers,links:impactConsumers.links.map(x=>({...x,repositoryFullName:'../outside'}))},NOW),
+    projectGithubCredentialChangeImpact({...impactJoined,credentials:[...impactJoined.credentials,...impactJoined.credentials]},impactConsumers,NOW)
+  ]){
+    assert.equal(result.status,'CONFLICT');assert.deepEqual(result.rows,[]);assert.equal(result.startsRevocation,false);
+  }
+});
+test('IAM-12/16 CAP55/56 exact slot never borrows consumer declarations from another credential',()=>{
+  const access=project([dedicated,org,secondary],[observation(),observation('example-org','organization'),observation('bob','user','bob',11)]);
+  const consumers=projectGithubCredentialConsumers(access,policyFixture(impactPolicies),NOW);
+  const r=projectGithubCredentialChangeImpact(access,consumers,NOW);
+  assert.equal(r.rows.find(x=>x.credentialRef===secondary.credentialRef)?.review,'OWNER_REVIEW_REQUIRED');
+  assert.deepEqual(r.rows.find(x=>x.credentialRef===secondary.credentialRef)?.declaredDependencies,[]);
+  assert.equal(r.rows.find(x=>x.credentialRef===secondary.credentialRef)?.impact,'UNKNOWN');
+});
+test('IAM-12/16 CAP55/56 aggregate reuses one existing observation and excludes dedicated E2',async()=>{
+  const reads:string[]=[];let probes=0;
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,org],policyFixture(impactPolicies),{
+    now:()=>new Date(NOW),readToken:async path=>{reads.push(path);return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture();},verifyAccountContext:async()=>true
+  });
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(probes,1);
+  assert.deepEqual(r.changeImpact.rows.find(x=>x.credentialRef===impactSlot)?.declaredDependencies.map(x=>x.bindingId),['fixture-binding','fixture-org']);
+  assert.equal(r.changeImpact.rows.find(x=>x.purpose==='e2_journal')?.review,'DEDICATED_EXCLUDED');
+  assert.equal(r.changeImpact.startsRevocation,false);assert.equal(r.changeImpact.grantsPermission,false);
 });
