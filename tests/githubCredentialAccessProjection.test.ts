@@ -756,7 +756,9 @@ test('IAM-12 exact selector and repository observation correlate without proving
   assert.equal(links?.status,'PARTIAL');assert.equal(links?.rows.length,1);
   assert.deepEqual(links?.rows[0],{bindingId:'fixture-binding',credentialRef:primary.credentialRef,
     accountOwner:'alice',accountType:'user',principalGithubUserId:10,repositoryFullName:'example-org/repo',
-    githubRepositoryId:99,metadataReadStatus:'OBSERVED_SUCCESS',evidenceAt:NOW,consumerUsage:'UNVERIFIED'});
+    githubRepositoryId:99,metadataReadStatus:'OBSERVED_SUCCESS',evidenceAt:NOW,consumerUsage:'UNVERIFIED',
+    diagnosticObservations:[{operation:'repository_metadata_read',status:'OBSERVED_SUCCESS',
+      source:'github_api:get_repository',observedAt:NOW,provenance:'DIAGNOSTIC_PROBE_ONLY'}]});
   assert.equal(links?.grantsPermission,false);assert.equal(links?.writesPerformed,false);
   assert.doesNotMatch(JSON.stringify(links),/fixture_primary|fixture_e2|oauth:fixture-private/);
 });
@@ -1179,4 +1181,73 @@ test('IAM-13 detected resource identity conflict cannot disappear when clock mov
   assert.equal(r.permissionEvidence?.status,'CONFLICT');
   assert.deepEqual(r.permissionEvidence?.rows,[]);
   assert.equal(requests.length,2);
+});
+
+
+// H23/IAM-11/12/13: scoped diagnostic observations are not usage history.
+test('IAM-12 links exact PR diagnostic success and refusal without proving consumer usage',async()=>{
+  for(const [response,status] of [
+    [{ok:true,status:200,json:[{number:7,base:{repo:{id:99,full_name:'example-org/repo'}},body:'fixture-sensitive-pr-body'}]},'OBSERVED_SUCCESS'],
+    [{ok:false,status:403,json:null},'OBSERVED_REFUSAL']
+  ] as const){
+    const {reads,requests,deps}=pullListDeps(response);
+    const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],policyFixture(),deps,undefined,[pullListTarget]);
+    const links=r.consumerPermissionLinks;
+    assert.equal(links?.status,'PARTIAL');assert.equal(links?.rows.length,1);
+    assert.deepEqual(links?.rows[0]?.diagnosticObservations,[
+      {operation:'repository_metadata_read',status:'OBSERVED_SUCCESS',source:'github_api:get_repository',observedAt:NOW,provenance:'DIAGNOSTIC_PROBE_ONLY'},
+      {operation:'pull_requests_read',status,source:'github_api:list_pull_requests',observedAt:NOW,provenance:'DIAGNOSTIC_PROBE_ONLY'}
+    ]);
+    assert.equal(links?.rows[0]?.consumerUsage,'UNVERIFIED');
+    assert.equal(links?.grantsPermission,false);assert.equal(links?.writesPerformed,false);
+    assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,2);
+    assert.doesNotMatch(JSON.stringify(links),/fixture-sensitive-pr-body|fixture_primary|fixture_e2|oauth:fixture-private/);
+  }
+});
+test('IAM-12 metadata denial never produces a dependent PR diagnostic observation',async()=>{
+  const {reads,requests,deps}=pullListDeps({ok:true,status:200,json:[]},true);
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],policyFixture(),deps,undefined,[pullListTarget]);
+  assert.equal(requests.length,1);assert.deepEqual(reads,[primary.tokenFile]);
+  assert.deepEqual(r.consumerPermissionLinks?.rows[0]?.diagnosticObservations,[
+    {operation:'repository_metadata_read',status:'OBSERVED_REFUSAL',source:'github_api:get_repository',observedAt:NOW,provenance:'DIAGNOSTIC_PROBE_ONLY'}
+  ]);
+  assert.equal(r.consumerPermissionLinks?.rows[0]?.consumerUsage,'UNVERIFIED');
+});
+test('IAM-12 dependent PR diagnostic correlation rejects missing coverage, stale, future and unordered proof',()=>{
+  const access=resourceAccess();
+  const c=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const p=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  for(const [coverage,source,observedAt] of [
+    ['EXPLICIT_REPOSITORY_GET_ONLY','github_api:list_pull_requests',NOW],
+    ['EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET','github_api:get_repository',NOW],
+    ['EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET','github_api:list_pull_requests','2026-12-05T21:59:59.000Z'],
+    ['EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET','github_api:list_pull_requests','2026-12-05T21:50:00.000Z'],
+    ['EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET','github_api:list_pull_requests','2026-12-05T22:00:01.000Z']
+  ] as const){
+    const changed={...p,coverage,rows:p.rows.map(row=>({...row,operations:row.operations.map(o=>
+      o.operation==='pull_requests_read'?{...o,status:'OBSERVED_SUCCESS' as const,source,observedAt}:o)}))};
+    const links=projectGithubCredentialConsumerPermissionLinks(c,changed,NOW);
+    assert.equal(links.rows[0]?.diagnosticObservations.length,1);
+    assert.equal(links.rows[0]?.consumerUsage,'UNVERIFIED');
+  }
+});
+test('IAM-12 duplicate dependent PR evidence fails closed without a diagnostic history row',()=>{
+  const access=resourceAccess();
+  const c=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const p=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  const duplicate={...p,rows:p.rows.map(row=>({...row,operations:[...row.operations,
+    row.operations.find(o=>o.operation==='pull_requests_read')!]}))};
+  const links=projectGithubCredentialConsumerPermissionLinks(c,duplicate,NOW);
+  assert.equal(links.status,'CONFLICT');assert.deepEqual(links.rows,[]);
+  assert.equal(links.grantsPermission,false);assert.equal(links.writesPerformed,false);
+});
+test('IAM-12 diagnostic evidence newer than the projection cannot be linked even if evaluation is later',()=>{
+  const access=resourceAccess();
+  const c=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const p=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  const later='2026-12-05T22:00:02.000Z';
+  const changed={...p,rows:p.rows.map(row=>({...row,operations:row.operations.map(o=>
+    o.operation==='repository_metadata_read'?{...o,observedAt:later}:o)}))};
+  const links=projectGithubCredentialConsumerPermissionLinks(c,changed,later);
+  assert.deepEqual(links.rows,[]);
 });

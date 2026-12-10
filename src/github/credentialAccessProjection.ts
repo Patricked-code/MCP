@@ -521,9 +521,11 @@ export function projectGithubCredentialConsumers(
       effectivePermissions:'UNVERIFIED'},reasons:[...reasons].sort()};
 }
 
-/** IAM-11/12/13: join an explicit policy selector to its own scoped
- * repository observation. This is correlation, not a consumer invocation,
- * access decision, or permission grant. No additional provider probe.
+/** IAM-11/12/13 and H23: join an explicit policy selector to its own scoped
+ * repository observations. Diagnostic observations are not historical
+ * consumer invocations, access decisions or permission grants. Do not invent
+ * an operation receipt or turn this projection into a separate journal.
+ * No additional provider probe.
  */
 export function projectGithubCredentialConsumerPermissionLinks(
   consumers: GithubCredentialConsumerProjection,
@@ -535,6 +537,13 @@ export function projectGithubCredentialConsumerPermissionLinks(
     principalGithubUserId: number; repositoryFullName: string; githubRepositoryId: number | null;
     metadataReadStatus: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL';
     evidenceAt: string; consumerUsage: 'UNVERIFIED';
+    diagnosticObservations: Array<{
+      operation: 'repository_metadata_read' | 'pull_requests_read';
+      status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL';
+      source: 'github_api:get_repository' | 'github_api:list_pull_requests';
+      observedAt: string;
+      provenance: 'DIAGNOSTIC_PROBE_ONLY';
+    }>;
   };
   const rows: Row[] = [];
   const base = { observedAt: dateValid(observedAt) ? observedAt : null,
@@ -562,15 +571,36 @@ export function projectGithubCredentialConsumerPermissionLinks(
     const metadata = row.operations.filter(op => op.operation === 'repository_metadata_read');
     if (metadata.length !== 1) return conflict('CONSUMER_PERMISSION_OPERATION_AMBIGUOUS');
     const op = metadata[0]!;
-    if (op.status === 'UNVERIFIED' || op.source !== 'github_api:get_repository'
-      || !op.observedAt || !freshAt(op.observedAt,observedAt)) continue;
+    if ((op.status !== 'OBSERVED_SUCCESS' && op.status !== 'OBSERVED_REFUSAL')
+      || op.source !== 'github_api:get_repository'
+      || !op.observedAt || !freshAt(op.observedAt,observedAt)
+      || Date.parse(op.observedAt)>Date.parse(permissions.observedAt!)) continue;
     if (op.status === 'OBSERVED_SUCCESS' && !positiveId(row.githubRepositoryId)) continue;
     if (op.status === 'OBSERVED_REFUSAL' && row.githubRepositoryId !== null) continue;
+    const diagnosticObservations:Row['diagnosticObservations']=[{
+      operation:'repository_metadata_read',status:op.status,source:op.source,
+      observedAt:op.observedAt,provenance:'DIAGNOSTIC_PROBE_ONLY'
+    }];
+    const pulls=row.operations.filter(p=>p.operation==='pull_requests_read');
+    if(pulls.length>1)return conflict('CONSUMER_PERMISSION_OPERATION_AMBIGUOUS');
+    const pull=pulls[0];
+    // Same exact projected slot/principal/resource; never promote an isolated,
+    // stale, unordered or out-of-coverage dependent operation observation.
+    if(permissions.coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+      &&op.status==='OBSERVED_SUCCESS'&&positiveId(row.githubRepositoryId)
+      &&pull?.source==='github_api:list_pull_requests'
+      &&(pull.status==='OBSERVED_SUCCESS'||pull.status==='OBSERVED_REFUSAL')
+      &&freshAt(pull.observedAt,observedAt)
+      &&Date.parse(pull.observedAt)>=Date.parse(op.observedAt)
+      &&Date.parse(pull.observedAt)<=Date.parse(permissions.observedAt!)){
+      diagnosticObservations.push({operation:'pull_requests_read',status:pull.status,
+        source:pull.source,observedAt:pull.observedAt,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+    }
     rows.push({bindingId:link.bindingId,credentialRef:link.credentialRef,
       accountOwner:link.accountOwner,accountType:link.accountType,
       principalGithubUserId:link.principalGithubUserId!,repositoryFullName:row.requestedFullName,
       githubRepositoryId:row.githubRepositoryId,metadataReadStatus:op.status,
-      evidenceAt:op.observedAt,consumerUsage:'UNVERIFIED'});
+      evidenceAt:op.observedAt,consumerUsage:'UNVERIFIED',diagnosticObservations});
   }
   return {...base,status:'PARTIAL' as const,rows:rows.sort((a,b)=>a.bindingId.localeCompare(b.bindingId)),
     reasons:['CONSUMER_USAGE_UNOBSERVED','OTHER_OPERATIONS_UNPROBED',
