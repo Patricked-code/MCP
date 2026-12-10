@@ -82,6 +82,10 @@ test('IAM-17 independent route requires login and exact scope, rejects parameter
     const html=await r.text();assert.match(html,/WT-CRED-FIXTURE-ALICE/);
     assert.doesNotMatch(html,/fixture_alice|FIXTURE-E2|FIXTURE-BOB|fixture-private-header|fixture-context/);
     assert.match(html,/Aucune permission accordée/);
+    assert.match(html,/github_api:list_pull_requests/);
+    assert.match(html,/2026-12-09T22:00:00.000Z/);
+    assert.match(html,/DIAGNOSTIC_PROBE_ONLY/);
+    assert.match(html,/historique des usages effectifs reste non vérifié/);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });
 
@@ -105,4 +109,55 @@ test('IAM-17 dependent proof cannot precede metadata receipt even within fresh b
     lifecycle:{...f.lifecycle,observedAt:later},permissionEvidence:altered},new Date(later));
   assert.equal(view?.operations.find(o=>o.operation==='repository_metadata_read')?.status,'OBSERVED_SUCCESS');
   assert.equal(view?.operations.find(o=>o.operation==='pull_requests_read')?.status,'UNVERIFIED');
+});
+
+
+test('IAM-17 display retains only exact scoped diagnostic sources and original proof times',()=>{
+  const r=projectIamRegistryView(scope,fixture(),new Date(at));
+  assert.deepEqual(r?.operations.find(o=>o.operation==='repository_metadata_read'),{
+    operation:'repository_metadata_read',status:'OBSERVED_SUCCESS',source:'github_api:get_repository',
+    observedAt:at,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+  assert.deepEqual(r?.operations.find(o=>o.operation==='pull_requests_read'),{
+    operation:'pull_requests_read',status:'OBSERVED_SUCCESS',source:'github_api:list_pull_requests',
+    observedAt:at,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+  assert.ok(r?.operations.filter(o=>o.status==='UNVERIFIED').every(o=>o.source===null&&o.observedAt===null&&o.provenance===null));
+  assert.equal(r?.usageHistory,'UNVERIFIED');assert.equal(r?.grantsPermission,false);
+});
+test('IAM-17 metadata-only coverage excludes an otherwise positive PR diagnostic proof',()=>{
+  const f=fixture();
+  const view=projectIamRegistryView(scope,{...f,permissionEvidence:{...f.permissionEvidence,
+    coverage:'EXPLICIT_REPOSITORY_GET_ONLY'}},new Date(at));
+  assert.deepEqual(view?.operations.find(o=>o.operation==='pull_requests_read'),{
+    operation:'pull_requests_read',status:'UNVERIFIED',source:null,observedAt:null,provenance:null});
+  assert.equal(view?.operations.find(o=>o.operation==='repository_metadata_read')?.status,'OBSERVED_SUCCESS');
+  assert.equal(view?.usageHistory,'UNVERIFIED');
+});
+test('IAM-17 exact PR refusal retains source and timestamp but never proves actual consumer use',()=>{
+  const f=fixture(),p=f.permissionEvidence;
+  const altered={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation==='pull_requests_read'
+    ? {...o,status:'OBSERVED_REFUSAL' as const}:o)}))};
+  const view=projectIamRegistryView(scope,{...f,permissionEvidence:altered},new Date(at));
+  assert.deepEqual(view?.operations.find(o=>o.operation==='pull_requests_read'),{
+    operation:'pull_requests_read',status:'OBSERVED_REFUSAL',source:'github_api:list_pull_requests',
+    observedAt:at,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+  assert.equal(view?.usageHistory,'UNVERIFIED');assert.equal(view?.writesPerformed,false);
+});
+test('IAM-17 invalid, duplicate, stale and unsupported proofs expose no source or timestamp',()=>{
+  const f=fixture(),p=f.permissionEvidence;
+  for(const [operation,source,observedAt] of [
+    ['pull_requests_read','github_api:get_repository',at],
+    ['pull_requests_read','github_api:list_pull_requests','2026-12-09T21:59:59.000Z'],
+    ['pull_requests_read','github_api:list_pull_requests','2026-12-09T22:00:01.000Z'],
+    ['contents_write','github_api:get_repository',at]
+  ] as const){
+    const altered={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation===operation
+      ? {...o,source,observedAt,status:'OBSERVED_SUCCESS' as const}:o)}))};
+    const view=projectIamRegistryView(scope,{...f,permissionEvidence:altered},new Date(at));
+    assert.deepEqual(view?.operations.find(o=>o.operation===operation),{operation,status:'UNVERIFIED',
+      source:null,observedAt:null,provenance:null});
+  }
+  const duplicate={...p,rows:p.rows.map(r=>({...r,operations:[...r.operations,...r.operations.filter(o=>o.operation==='pull_requests_read')]}))};
+  assert.deepEqual(projectIamRegistryView(scope,{...f,permissionEvidence:duplicate},new Date(at))?.operations
+    .find(o=>o.operation==='pull_requests_read'),{operation:'pull_requests_read',status:'UNVERIFIED',
+      source:null,observedAt:null,provenance:null});
 });

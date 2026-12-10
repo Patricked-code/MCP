@@ -43,11 +43,15 @@ type IamRegistryView={
   repositoryFullName:string;githubRepositoryId:number;observedAt:string;
   authentication:'VERIFIED'|'UNVERIFIED';
   provisioning:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED';
-  operations:Array<{operation:typeof operationNames[number];status:OperationState}>;
+  operations:Array<{operation:typeof operationNames[number];status:OperationState;
+    source:'github_api:get_repository'|'github_api:list_pull_requests'|null;
+    observedAt:string|null;provenance:'DIAGNOSTIC_PROBE_ONLY'|null}>;
+  usageHistory:'UNVERIFIED';
   grantsPermission:false;writesPerformed:false;
 };
 /** Narrow display adapter over the existing aggregate; never return it raw.
- * Only two existing read probes are displayable; reported scopes/flags and
+ * Only two existing read probes are displayable with exact source and time;
+ * historical consumer use remains unverified. Reported scopes/flags and
  * arbitrary provider payloads are deliberately excluded.
  */
 export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegistryReadProjection,now:Date):IamRegistryView|null{
@@ -90,19 +94,27 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
   };
   const operations=operationNames.map(operation=>{
     let status:OperationState='UNVERIFIED';
+    let source:IamRegistryView['operations'][number]['source']=null;
+    let observedAt:string|null=null;
+    let provenance:IamRegistryView['operations'][number]['provenance']=null;
     if(row&&verified&&row.principalGithubUserId===b.principal?.githubUserId
       &&(operation==='repository_metadata_read'||operation==='pull_requests_read')&&Array.isArray(row.operations)){
       const proof=proofFor(operation);
       const metadata=proofFor('repository_metadata_read');
       if(proof&&row.githubRepositoryId===scope.githubRepositoryId
-        &&(operation==='repository_metadata_read'||(metadata?.status==='OBSERVED_SUCCESS'
-          &&Date.parse(proof.observedAt!)>=Date.parse(metadata.observedAt!))))status=proof.status;
+        &&(operation==='repository_metadata_read'||(evidence?.coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+          &&metadata?.status==='OBSERVED_SUCCESS'
+          &&Date.parse(proof.observedAt!)>=Date.parse(metadata.observedAt!)))){
+        status=proof.status;source=proof.source;observedAt=proof.observedAt;
+        provenance='DIAGNOSTIC_PROBE_ONLY';
+      }
     }
-    return {operation,status};
+    return {operation,status,source,observedAt,provenance};
   });
   return {accountOwner:scope.accountOwner,accountType:scope.accountType,credentialRef:scope.credentialRef,
     repositoryFullName:scope.repositoryFullName,githubRepositoryId:scope.githubRepositoryId,observedAt:input.access.observedAt,
-    authentication:verified?'VERIFIED':'UNVERIFIED',provisioning:recommendation,operations,grantsPermission:false,writesPerformed:false};
+    authentication:verified?'VERIFIED':'UNVERIFIED',provisioning:recommendation,operations,
+    usageHistory:'UNVERIFIED',grantsPermission:false,writesPerformed:false};
 }
 function escapeHtml(value:string):string{
   return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
@@ -127,11 +139,11 @@ export function createIamCredentialRegistryRouter(
       const view=projectIamRegistryView(scope,await readProjection(scope),now());
       if(!view){res.status(503).type('text').send('Preuve IAM indisponible ou contradictoire.');return;}
       const e=escapeHtml;
-      const rows=view.operations.map(o=>`<tr><td>${e(o.operation)}</td><td>${e(o.status)}</td></tr>`).join('');
+      const rows=view.operations.map(o=>`<tr><td>${e(o.operation)}</td><td>${e(o.status)}</td><td>${e(o.source??'Non vérifiée')}</td><td>${e(o.observedAt??'Non vérifié')}</td><td>${e(o.provenance??'Non vérifiée')}</td></tr>`).join('');
       res.type('html').send(consoleDocument('Registre IAM · WealthTech MCP',
         `<h1>Registre des identités et des accès</h1><p class="wt-copy">Périmètre de lecture explicitement autorisé. Une observation ne confère aucun droit.</p>
         <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd></dl></section>
-        <section class="wt-card"><h2>Preuves d'opérations</h2><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+        <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
         <section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve IAM indisponible.');}
   });
