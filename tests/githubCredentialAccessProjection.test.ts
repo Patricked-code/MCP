@@ -1584,3 +1584,20 @@ test('IAM-15 combined diagnostic observations never become executable admission 
   assert.equal(joined.grantsPermission,false);
   assert.equal(joined.writesPerformed,false);
 });
+
+test('IAM evidence rejects impossible calendar timestamps across the shared projection',()=>{
+  const o=observation();
+  const actual='2026-03-02T12:00:00.000Z';
+  for(const impossible of ['2026-02-30T12:00:00Z','2026-02-30T12:00:00.000Z']){
+    const r=projectGithubCredentialAccess([primary],[{...o,principal:{...o.principal,observedAt:impossible}}],actual);
+    assert.equal(r.bindings[0]?.status,'UNVERIFIED');
+    assert.equal(r.bindings[0]?.principal,null);
+    assert.equal(r.grantsPermission,false);
+    assert.equal(projectGithubCredentialAccess([primary],[o],impossible).status,'CONFLICT');
+  }
+  for(const observedAt of ['2024-02-29T12:00:00Z','2024-02-29T12:00:00.000Z','2026-03-02T12:00:00.123Z']){
+    const r=projectGithubCredentialAccess([primary],[{...o,principal:{...o.principal,observedAt}}],observedAt);
+    assert.equal(r.bindings[0]?.status,'VERIFIED');
+    assert.equal(r.grantsPermission,false);
+  }
+});

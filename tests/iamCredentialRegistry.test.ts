@@ -8,7 +8,8 @@ import type { DurableGithubIdentityObservation } from '../src/github/identityRes
 import type { CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 const at='2026-12-09T22:00:00.000Z';
 const scope:IamRegistryReadScope={accountOwner:'alice',accountType:'user',credentialRef:'WT-CRED-FIXTURE-ALICE',repositoryFullName:'alice/repo',githubRepositoryId:99};
-function fixture(){
+function fixture(evaluationAt=at){
+  const at=evaluationAt;
   const accounts=[{owner:'alice',type:'user',credentialRef:scope.credentialRef,tokenFile:'/app/secrets/fixture_alice',
     e2JournalCredentialRef:'WT-CRED-FIXTURE-E2',e2JournalTokenFile:'/app/secrets/fixture_e2'},
     {owner:'bob',type:'user',credentialRef:'WT-CRED-FIXTURE-BOB',tokenFile:'/app/secrets/fixture_bob'}];
@@ -188,5 +189,20 @@ test('IAM-17 root diagnostic needs explicit coverage and prior exact metadata su
     const r=projectIamRegistryView(scope,{...f,permissionEvidence},new Date(at));
     assert.deepEqual(r?.operations.find(o=>o.operation==='contents_read'),{
       operation:'contents_read',status:'UNVERIFIED',source:null,observedAt:null,provenance:null});
+  }
+});
+
+test('IAM-17 never displays a diagnostic proof with an impossible calendar timestamp',()=>{
+  const actual='2026-03-02T12:00:00.000Z';
+  const f=fixture(actual),p=f.permissionEvidence;
+  for(const observedAt of ['2026-02-30T12:00:00Z','2026-02-30T12:00:00.000Z']){
+    const permissionEvidence={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation==='pull_requests_read'
+      ? {...o,observedAt}:o)}))};
+    const view=projectIamRegistryView(scope,{...f,permissionEvidence},new Date(actual));
+    assert.equal(view?.operations.find(o=>o.operation==='repository_metadata_read')?.status,'OBSERVED_SUCCESS');
+    assert.deepEqual(view?.operations.find(o=>o.operation==='pull_requests_read'),{
+      operation:'pull_requests_read',status:'UNVERIFIED',source:null,observedAt:null,provenance:null});
+    assert.equal(view?.grantsPermission,false);
+    assert.equal(view?.writesPerformed,false);
   }
 });

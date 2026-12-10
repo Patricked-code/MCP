@@ -1,7 +1,7 @@
 import { Router, type Request, type RequestHandler } from 'express';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
-  projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage,
+  projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
   type GithubCredentialPermissionEvidence
@@ -23,7 +23,6 @@ export type IamRegistryReadProjection = Readonly<{
 const login=/^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/;
 const ref=/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/;
 const repo=/^[A-Za-z0-9_.-]{1,100}$/;
-const iso=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 function validScope(s:IamRegistryReadScope|null):s is IamRegistryReadScope {
   if(!s||typeof s.accountOwner!=='string'||!login.test(s.accountOwner)
     ||(s.accountType!=='user'&&s.accountType!=='organization')
@@ -33,8 +32,7 @@ function validScope(s:IamRegistryReadScope|null):s is IamRegistryReadScope {
   return !!owner&&!!name&&rest.length===0&&login.test(owner)&&repo.test(name)&&name!=='.'&&name!=='..';
 }
 function fresh(v:unknown,at:number):v is string{
-  return typeof v==='string'&&iso.test(v)&&Number.isFinite(Date.parse(v))
-    &&Date.parse(v)<=at&&at-Date.parse(v)<=5*60*1000;
+  return isGithubCredentialEvidenceTimestamp(v)&&Date.parse(v)<=at&&at-Date.parse(v)<=5*60*1000;
 }
 const operationNames=['repository_metadata_read','pull_requests_read','contents_read','contents_write','pull_requests_write','administration_write'] as const;
 type OperationState='OBSERVED_SUCCESS'|'OBSERVED_REFUSAL'|'UNVERIFIED';

@@ -52,9 +52,12 @@ const pathValid = (v: unknown): v is string =>
 const loginValid = (v: unknown): v is string =>
   typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/.test(v);
 const typeValid = (v: unknown): v is AccountType => v === 'user' || v === 'organization';
-const dateValid = (v: unknown): v is string =>
+/** Reject calendar-normalized UTC dates rather than treating them as fresh evidence. */
+export const isGithubCredentialEvidenceTimestamp = (v: unknown): v is string =>
   typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(v)
-    && Number.isFinite(Date.parse(v));
+    && Number.isFinite(Date.parse(v))
+    && new Date(v).toISOString() === (v.length === 20 ? v.slice(0, -1) + '.000Z' : v);
+const dateValid = isGithubCredentialEvidenceTimestamp;
 const key = (owner: string, type: AccountType) => type + ':' + owner.toLowerCase();
 const MAX_AGE_MS = 5 * 60 * 1000;
 const MAX_ADDITIONAL_ACCOUNT_CREDENTIALS = 8;
@@ -849,11 +852,10 @@ export function projectGithubCredentialProvisioningReadiness(
 }
 
 export function assessGithubCredentialRotationImpact(access:GithubCredentialAccessProjection, consumers:GithubCredentialConsumerProjection, credentialRef:string, observedAt:string){
-  const calendarDateValid=(value:unknown):value is string=>dateValid(value)&&new Date(value).toISOString()===(value.length===20?value.slice(0,-1)+'.000Z':value);
  const effects={grantsPermission:false as const,writesPerformed:false as const,startsRotation:false as const};
   const unknown=(reason:'SCOPE_UNVERIFIED'|'USAGE_COVERAGE_INCOMPLETE',declaredConsumerIds:string[]=[])=>({...effects,impact:'UNKNOWN' as const,ownerReviewRequired:true as const,reason,declaredConsumerIds});
   const scopes=access.bindings.filter(b=>b.purpose==='account'&&b.status==='VERIFIED'&&b.credentialRef===credentialRef);
-  if(!refValid(credentialRef)||access.status==='CONFLICT'||consumers.status==='CONFLICT'||consumers.coverage!=='IDENTITY_POLICY_DECLARATIONS_ONLY'||!calendarDateValid(observedAt)||!calendarDateValid(access.observedAt)||!/^[a-f0-9]{64}$/.test(consumers.policyDigest ?? '')||!freshAt(access.observedAt,observedAt)||consumers.observedAt!==access.observedAt||scopes.length===0)return unknown('SCOPE_UNVERIFIED');
+  if(!refValid(credentialRef)||access.status==='CONFLICT'||consumers.status==='CONFLICT'||consumers.coverage!=='IDENTITY_POLICY_DECLARATIONS_ONLY'||!dateValid(observedAt)||!dateValid(access.observedAt)||!/^[a-f0-9]{64}$/.test(consumers.policyDigest ?? '')||!freshAt(access.observedAt,observedAt)||consumers.observedAt!==access.observedAt||scopes.length===0)return unknown('SCOPE_UNVERIFIED');
   const scopeByAccount=new Map(scopes.map(b=>[key(b.owner,b.accountType),b]));
   if(scopeByAccount.size!==scopes.length)return unknown('SCOPE_UNVERIFIED');
   const seen=new Set<string>();
@@ -861,7 +863,7 @@ export function assessGithubCredentialRotationImpact(access:GithubCredentialAcce
   for(const binding of consumers.links){
     if(seen.has(binding.bindingId))return unknown('SCOPE_UNVERIFIED');seen.add(binding.bindingId);if(binding.credentialRef!==credentialRef||binding.status!=='DECLARED_SELECTOR_MATCH'||binding.effect!=='IDENTITY_ONLY')continue;
   const ownerScope=scopeByAccount.get(key(binding.accountOwner,binding.accountType));
-  if(!ownerScope?.principal||!calendarDateValid(ownerScope.observedAt)||!freshAt(ownerScope.observedAt,observedAt)||!positiveId(binding.principalGithubUserId)||ownerScope.principal.githubUserId!==binding.principalGithubUserId)return unknown('SCOPE_UNVERIFIED');
+  if(!ownerScope?.principal||!dateValid(ownerScope.observedAt)||!freshAt(ownerScope.observedAt,observedAt)||!positiveId(binding.principalGithubUserId)||ownerScope.principal.githubUserId!==binding.principalGithubUserId)return unknown('SCOPE_UNVERIFIED');
   names.add(binding.bindingId);} return unknown('USAGE_COVERAGE_INCOMPLETE',[...names].sort());
   }
 
