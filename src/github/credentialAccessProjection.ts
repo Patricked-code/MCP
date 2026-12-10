@@ -800,10 +800,17 @@ export function projectGithubCredentialLifecycle(
 /** IAM-16: advice for existing declared slots only, never a provisioning command.
  * Exact lifecycle evidence is reused; no I/O, secret request, rotation or grant.
  */
+/** CAP51/53: reported deadline at evaluation time, not a renewal policy or
+ * proof that the credential will remain usable until the reported expiry. */
+export type GithubCredentialExpiryReview = {
+  status:'REPORTED_FUTURE'|'REPORTED_PASSED'|'NOT_REPORTED'|'UNVERIFIED'|'DEDICATED_EXCLUDED';
+  expiresAt:string|null; evidenceAt:string|null; remainingMilliseconds:number|null;
+};
 export type GithubCredentialProvisioningReadiness = {
   status:'PARTIAL'|'CONFLICT'; observedAt:string|null;
   bindings:Array<{credentialRef:string;accountOwner:string;accountType:AccountType;purpose:Purpose;
-    recommendation:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED'|'DEDICATED_EXCLUDED'}>;
+    recommendation:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED'|'DEDICATED_EXCLUDED';
+    expiryReview:GithubCredentialExpiryReview}>;
   reasons:string[]; requiresExistingAdmission:true; requestsNewCredential:false;
   grantsPermission:false; writesPerformed:false;
 };
@@ -842,9 +849,11 @@ export function projectGithubCredentialProvisioningReadiness(
     if(seen.has(id)||!l)return conflict('PROVISIONING_BINDING_MISMATCH');
     seen.add(id);
     let recommendation:GithubCredentialProvisioningReadiness['bindings'][number]['recommendation']='OBSERVATION_REQUIRED';
+    let expiryReview:GithubCredentialExpiryReview={status:'UNVERIFIED',expiresAt:null,evidenceAt:null,remainingMilliseconds:null};
     if(b.purpose==='e2_journal'){
       if(l.status!=='DECLARED_ONLY')return conflict('PROVISIONING_DEDICATED_CONFLICT');
       recommendation='DEDICATED_EXCLUDED';
+      expiryReview={...expiryReview,status:'DEDICATED_EXCLUDED'};
     }else if(batchFresh&&freshAt(l.evidenceAt,at)&&Date.parse(l.evidenceAt)<=Date.parse(access.observedAt!)){
       if(l.status==='AUTHENTICATION_REFUSED'){
         if(b.status==='VERIFIED')return conflict('PROVISIONING_AUTHENTICATION_CONFLICT');
@@ -855,15 +864,23 @@ export function projectGithubCredentialProvisioningReadiness(
           return conflict('PROVISIONING_PRINCIPAL_MISMATCH');
         const expiry=normalizeReportedExpiry(l.expiresAt);
         if(l.expiryState==='REPORTED_FUTURE'||l.expiryState==='REPORTED_PASSED'){
-          if(!expiry||Date.parse(expiry)<=Date.parse(l.evidenceAt))
+          if(!expiry||Date.parse(expiry)<=Date.parse(l.evidenceAt)
+            ||(Date.parse(expiry)>Date.parse(access.observedAt!))!==(l.expiryState==='REPORTED_FUTURE'))
             return conflict('PROVISIONING_EXPIRY_CONFLICT');
-          recommendation=Date.parse(expiry)>Date.parse(at)&&l.expiryState==='REPORTED_FUTURE'
-            ?'REUSE_CANDIDATE':'OWNER_REVIEW_REQUIRED';
-        }else recommendation='LIFECYCLE_REVIEW_REQUIRED';
+          const remaining=Date.parse(expiry)-Date.parse(at);
+          expiryReview={status:remaining>0?'REPORTED_FUTURE':'REPORTED_PASSED',
+            expiresAt:expiry,evidenceAt:l.evidenceAt,remainingMilliseconds:Math.max(0,remaining)};
+          recommendation=remaining>0?'REUSE_CANDIDATE':'OWNER_REVIEW_REQUIRED';
+        }else {
+          if(l.expiresAt!==null)return conflict('PROVISIONING_EXPIRY_CONFLICT');
+          if(l.expiryState==='NOT_REPORTED')
+            expiryReview={...expiryReview,status:'NOT_REPORTED',evidenceAt:l.evidenceAt};
+          recommendation='LIFECYCLE_REVIEW_REQUIRED';
+        }
       }
     }
     reasons.add(recommendation);
-    bindings.push({credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,recommendation});
+    bindings.push({credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,recommendation,expiryReview});
   }
   if(seen.size!==life.size)return conflict('PROVISIONING_UNBOUND_LIFECYCLE');
   return {...empty,status:'PARTIAL',bindings:bindings.sort((a,b)=>k(a.credentialRef,a.accountOwner,a.accountType,a.purpose)

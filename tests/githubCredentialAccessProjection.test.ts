@@ -1653,3 +1653,60 @@ test('IAM-11 CAP38 reuses one existing shared-slot observation without probing E
   assert.equal(r.lifecycle.bindings.find(b=>b.purpose==='e2_journal')?.reportedScopeRisk.status,'DEDICATED_EXCLUDED');
   assert.equal(r.lifecycle.grantsPermission,false);assert.equal(r.lifecycle.writesPerformed,false);
 });
+
+test('IAM-16 CAP51/53 reports exact remaining time and expiration boundary without authorizing renewal',()=>{
+  const access=project([primary],[observation()]);
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence(principalEvidenceFixture('2026-12-05 22:01:00 UTC'))],NOW);
+  for(const [at,status,remaining,recommendation] of [
+    [NOW,'REPORTED_FUTURE',60000,'REUSE_CANDIDATE'],
+    ['2026-12-05T22:00:59.999Z','REPORTED_FUTURE',1,'REUSE_CANDIDATE'],
+    ['2026-12-05T22:01:00.000Z','REPORTED_PASSED',0,'OWNER_REVIEW_REQUIRED'],
+    ['2026-12-05T22:02:00.000Z','REPORTED_PASSED',0,'OWNER_REVIEW_REQUIRED']
+  ] as const){
+    const r=projectGithubCredentialProvisioningReadiness(access,lifecycle,at);
+    assert.equal(r.bindings[0]?.recommendation,recommendation);
+    assert.deepEqual(r.bindings[0]?.expiryReview,{status,expiresAt:'2026-12-05T22:01:00.000Z',evidenceAt:NOW,remainingMilliseconds:remaining});
+    assert.equal(r.requiresExistingAdmission,true);assert.equal(r.requestsNewCredential,false);
+    assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-16 CAP51/53 never treats unknown or malformed expiry as an unlimited deadline',()=>{
+  const access=project([primary],[observation()]);
+  for(const [expires,status] of [[null,'NOT_REPORTED'],['2027-02-30 22:00:00 UTC','UNVERIFIED']] as const){
+    const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence(principalEvidenceFixture(expires))],NOW);
+    const r=projectGithubCredentialProvisioningReadiness(access,lifecycle,NOW);
+    assert.equal(r.bindings[0]?.recommendation,'LIFECYCLE_REVIEW_REQUIRED');
+    assert.deepEqual(r.bindings[0]?.expiryReview,{status,expiresAt:null,evidenceAt:status==='NOT_REPORTED'?NOW:null,remainingMilliseconds:null});
+  }
+});
+test('IAM-16 CAP51/53 refuses contradictory expiry state and a hidden deadline',()=>{
+  const access=project([primary],[observation()]);
+  const life=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  for(const expiryState of ['REPORTED_PASSED','NOT_REPORTED','UNVERIFIED'] as const){
+    const r=projectGithubCredentialProvisioningReadiness(access,{...life,bindings:life.bindings.map(b=>({...b,expiryState}))},NOW);
+    assert.equal(r.status,'CONFLICT');assert.deepEqual(r.bindings,[]);assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-16 CAP51/53 stale or unobserved evidence and dedicated E2 never yield deadlines',()=>{
+  const access=project([dedicated],[observation()]);
+  for(const r of [
+    projectGithubCredentialProvisioningReadiness(access,projectGithubCredentialLifecycle(access,[],NOW),NOW),
+    projectGithubCredentialProvisioningReadiness(access,projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW),'2026-12-05T22:06:00.000Z')
+  ]){
+    assert.deepEqual(r.bindings.find(b=>b.purpose==='account')?.expiryReview,{status:'UNVERIFIED',expiresAt:null,evidenceAt:null,remainingMilliseconds:null});
+    assert.deepEqual(r.bindings.find(b=>b.purpose==='e2_journal')?.expiryReview,{status:'DEDICATED_EXCLUDED',expiresAt:null,evidenceAt:null,remainingMilliseconds:null});
+  }
+});
+test('IAM-16 CAP51/53 collector exposes same-batch deadlines without another read or probe',async()=>{
+  const reads:string[]=[];let probes=0;
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,org],policyFixture(),{
+    now:()=>new Date(NOW),readToken:async path=>{reads.push(path);return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture('2026-12-05 22:01:00 UTC');},verifyAccountContext:async()=>true
+  });
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(probes,1);
+  const normal=r.provisioningReadiness.bindings.filter(b=>b.purpose==='account');
+  assert.equal(normal.length,2);
+  assert.ok(normal.every(b=>b.expiryReview.status==='REPORTED_FUTURE'&&b.expiryReview.remainingMilliseconds===60000));
+  assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.expiryReview.status,'DEDICATED_EXCLUDED');
+  assert.equal(r.provisioningReadiness.requestsNewCredential,false);
+});
