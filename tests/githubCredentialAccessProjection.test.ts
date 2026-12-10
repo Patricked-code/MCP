@@ -1093,6 +1093,31 @@ test('IAM-16 provisioning readiness aggregate adds no probe and never reads E2',
   assert.equal(r.provisioningReadiness.bindings.find(b=>b.purpose==='e2_journal')?.recommendation,'DEDICATED_EXCLUDED');
 });
 
+test('IAM-16 dry-run does not combine distinct fresh observation batches', () => {
+  const later = '2026-12-05T22:00:30.000Z';
+  const o = observation();
+  const newer = { ...o, principal: { ...o.principal, observedAt: later } };
+  const oldAccess = project([dedicated], [o]);
+  const newAccess = projectGithubCredentialAccess([dedicated], [newer], later);
+  const oldLife = projectGithubCredentialLifecycle(oldAccess, [lifeEvidence()], NOW);
+  const newLife = projectGithubCredentialLifecycle(newAccess, [
+    lifeEvidence({ ...principalEvidenceFixture(), principal: newer.principal })
+  ], later);
+  const normal = (r: ReturnType<typeof projectGithubCredentialProvisioningReadiness>) =>
+    r.bindings.find(b => b.purpose === 'account')?.recommendation;
+  assert.equal(normal(projectGithubCredentialProvisioningReadiness(newAccess, newLife, later)), 'REUSE_CANDIDATE');
+  for (const [access, life] of [[oldAccess, newLife], [newAccess, oldLife]] as const) {
+    const plan = projectGithubCredentialProvisioningReadiness(access, life, later);
+    assert.equal(plan.status, 'PARTIAL');
+    assert.equal(normal(plan), 'OBSERVATION_REQUIRED');
+    assert.equal(plan.bindings.find(b => b.purpose === 'e2_journal')?.recommendation, 'DEDICATED_EXCLUDED');
+    assert.equal(plan.requiresExistingAdmission, true);
+    assert.equal(plan.requestsNewCredential, false);
+    assert.equal(plan.grantsPermission, false);
+    assert.equal(plan.writesPerformed, false);
+  }
+});
+
 const impactJoined = project([dedicated,org],[observation(),observation('example-org','organization')]);
 const impactSlot=primary.credentialRef;
 const impactPolicies=[policyBinding,{...policyBinding,bindingId:'fixture-org',oauthPrincipalId:'oauth:fixture-org',connectionSelector:{owner:'example-org',type:'organization'}}];
