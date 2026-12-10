@@ -1539,3 +1539,18 @@ test('IAM-11 keeps mixed diagnostic opt-ins isolated for two slots on the same r
   assert.equal(batch.grantsPermission,false);
   assert.equal(batch.writesPerformed,false);
 });
+
+test('IAM-04/05 ignores registry admission and host hints when only an installation was observed',()=>{
+  const base=cugInventory();
+  const baseline=projectGithubCugInstallationEvidence(cugTarget,base,NOW);
+  const expanded={...base,registryCandidate:{...base.registryCandidate,serverBinding:'VERIFIED',provisioningAuthorized:true},
+    runtime:{environment:'S2',authentication:'OBSERVED_SUCCESS',credentialRef:'WT-CRED-FIXTURE-RUNTIME'}};
+  const result=projectGithubCugInstallationEvidence(cugTarget,expanded,NOW);
+  assert.equal(result.status,'OBSERVED');
+  assert.deepEqual(result,baseline);
+  assert.equal(result.effectivePermissions,'UNVERIFIED');
+  assert.equal(result.consumerUsage,'UNVERIFIED');
+  assert.equal(result.selectedCredentialRef,null);
+  assert.equal(result.grantsPermission,false);
+  assert.equal(result.writesPerformed,false);
+});
