@@ -869,9 +869,22 @@ export function assessGithubCredentialCandidate(input: {
   const operationProofs=row.operations.filter(p=>p.operation===operation);
   if (operationProofs.length>1) return result('AMBIGUOUS','EXACT_OPERATION_EVIDENCE_AMBIGUOUS');
   const proof=operationProofs[0];
-  if (!proof || proof.status!=='OBSERVED_SUCCESS' || proof.source!=='github_api:get_repository'
-      || operation!=='repository_metadata_read' || !freshAt(proof.observedAt,at)
+  const dependentRead=operation==='pull_requests_read';
+  const expectedSource=operation==='repository_metadata_read'?'github_api:get_repository'
+    :dependentRead?'github_api:list_pull_requests':null;
+  if (!expectedSource || !proof || proof.status!=='OBSERVED_SUCCESS' || proof.source!==expectedSource
+      || !freshAt(proof.observedAt,at) || Date.parse(proof.observedAt)>Date.parse(permissionEvidence.observedAt!)
       || row.githubRepositoryId!==resource.githubRepositoryId || row.principalGithubUserId!==principal.githubUserId)
+    return result('UNVERIFIED','EXACT_OPERATION_UNPROVEN');
+  // The PR-list GET is a bounded diagnostic, not general PR read authority.
+  // It requires the same credential/principal/repository's ordered metadata
+  // proof, explicit coverage and exact consumer scope. No additional probe.
+  const metadataProofs=row.operations.filter(p=>p.operation==='repository_metadata_read');
+  const metadata=metadataProofs[0];
+  if(dependentRead&&(permissionEvidence.coverage!=='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+      ||identity.repositoryContext===null||metadataProofs.length!==1||!metadata
+      ||metadata.status!=='OBSERVED_SUCCESS'||metadata.source!=='github_api:get_repository'
+      ||!freshAt(metadata.observedAt,at)||Date.parse(metadata.observedAt)>Date.parse(proof.observedAt)))
     return result('UNVERIFIED','EXACT_OPERATION_UNPROVEN');
   const life=lifecycle.bindings.filter(b=>b.purpose==='account'&&b.credentialRef===row.credentialRef
     && key(b.accountOwner,b.accountType)===key(account.owner,account.type));
@@ -879,6 +892,7 @@ export function assessGithubCredentialCandidate(input: {
   if (life.length!==1 || !l || l.status!=='VERIFIED_AT_OBSERVATION'
       || l.principalGithubUserId!==principal.githubUserId || !freshAt(l.evidenceAt,at)
       || Date.parse(l.evidenceAt)>Date.parse(proof.observedAt)
+      || (dependentRead&&Date.parse(l.evidenceAt)>Date.parse(metadata!.observedAt!))
       || l.expiryState!=='REPORTED_FUTURE' || !dateValid(l.expiresAt) || Date.parse(l.expiresAt)<=Date.parse(at))
     return result('UNVERIFIED','CANDIDATE_LIFECYCLE_UNVERIFIED');
   const links=consumers.links.filter(b=>b.bindingId===identity.bindingId);
@@ -887,7 +901,8 @@ export function assessGithubCredentialCandidate(input: {
       || link.effect!=='IDENTITY_ONLY' || link.credentialRef!==row.credentialRef
       || link.principalGithubUserId!==principal.githubUserId
       || key(link.accountOwner,link.accountType)!==key(account.owner,account.type)
-      || (link.repositoryFullName!==null && link.repositoryFullName!==resource.fullName.toLowerCase()))
+      || (link.repositoryFullName!==null && link.repositoryFullName!==resource.fullName.toLowerCase())
+      || (dependentRead&&link.repositoryFullName===null))
     return result('UNVERIFIED','CANDIDATE_CONSUMER_UNVERIFIED');
   // Explicit repository policy bindings must also satisfy the existing
   // scoped correlation. The projection is recomputed from the same internal
@@ -902,7 +917,10 @@ export function assessGithubCredentialCandidate(input: {
       || joined.githubRepositoryId!==resource.githubRepositoryId
       || joined.principalGithubUserId!==principal.githubUserId
       || joined.metadataReadStatus!=='OBSERVED_SUCCESS'
-      || joined.evidenceAt!==proof.observedAt)
+      || joined.evidenceAt!==(dependentRead?metadata!.observedAt:proof.observedAt)
+      || (dependentRead&&!joined.diagnosticObservations.some(o=>o.operation==='pull_requests_read'
+        &&o.status==='OBSERVED_SUCCESS'&&o.source==='github_api:list_pull_requests'
+        &&o.observedAt===proof.observedAt&&o.provenance==='DIAGNOSTIC_PROBE_ONLY')))
       return result('UNVERIFIED','CANDIDATE_CONSUMER_PERMISSION_UNVERIFIED');
   }
   return result('CANDIDATE_ONLY','EXISTING_ADMISSION_REQUIRED',row.credentialRef);

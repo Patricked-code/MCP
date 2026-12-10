@@ -1251,3 +1251,71 @@ test('IAM-12 diagnostic evidence newer than the projection cannot be linked even
   const links=projectGithubCredentialConsumerPermissionLinks(c,changed,later);
   assert.deepEqual(links.rows,[]);
 });
+
+
+function prCandidateFixture(){
+  const x=candidateFixture();
+  const target={...resourceTarget('alice','user',primary.credentialRef,'alice/repo'),observePullRequests:true};
+  const permissionEvidence=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    {...resourceEvidence(target,repoObservation('alice/repo')),
+      pullRequestListEvidence:{source:'github_api:list_pull_requests',requestedFullName:'alice/repo',
+        githubRepositoryId:99,observedAt:NOW,httpStatus:200,status:'OBSERVED_SUCCESS'}}
+  ],NOW);
+  return {...x,permissionEvidence,operation:'pull_requests_read' as const};
+}
+test('IAM-15 bounded PR list proof yields only an advisory exact candidate requiring admission',()=>{
+  const x=prCandidateFixture();
+  const r=assessGithubCredentialCandidate(x);
+  assert.equal(r.status,'CANDIDATE_ONLY');assert.equal(r.candidateCredentialRef,primary.credentialRef);
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.requiresExistingAdmission,true);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  for(const operation of ['contents_read','contents_write','pull_requests_write','administration_write'] as const)
+    assert.equal(assessGithubCredentialCandidate({...x,operation}).status,'UNVERIFIED');
+});
+test('IAM-15 PR list candidate requires exact ordered metadata and explicit diagnostic coverage',()=>{
+  const x=prCandidateFixture(),p=x.permissionEvidence;
+  for(const [operation,status,source,observedAt] of [
+    ['repository_metadata_read','UNVERIFIED',null,null],
+    ['repository_metadata_read','OBSERVED_REFUSAL','github_api:get_repository',NOW],
+    ['pull_requests_read','OBSERVED_SUCCESS','github_api:get_repository',NOW],
+    ['pull_requests_read','OBSERVED_SUCCESS','github_api:list_pull_requests','2026-12-05T21:59:59.000Z'],
+    ['pull_requests_read','OBSERVED_SUCCESS','github_api:list_pull_requests','2026-12-05T22:00:01.000Z']
+  ] as const){
+    const altered={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation===operation
+      ?{...o,status,source,observedAt}:o)}))};
+    const result=assessGithubCredentialCandidate({...x,permissionEvidence:altered});
+    assert.equal(result.status,'UNVERIFIED');assert.equal(result.candidateCredentialRef,null);
+  }
+  assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence:{...p,
+    coverage:'EXPLICIT_REPOSITORY_GET_ONLY'}}).status,'UNVERIFIED');
+});
+test('IAM-15 PR list candidate rejects unscoped consumer and different provider identities',()=>{
+  const x=prCandidateFixture(),p=x.permissionEvidence;
+  const consumers={...x.consumers,links:x.consumers.links.map(b=>({...b,repositoryFullName:null}))};
+  assert.equal(assessGithubCredentialCandidate({...x,consumers}).status,'UNVERIFIED');
+  for(const change of [{principalGithubUserId:999},{githubRepositoryId:999}]){
+    const permissionEvidence={...p,rows:p.rows.map(r=>({...r,...change}))};
+    assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence}).status,'UNVERIFIED');
+  }
+});
+test('IAM-15 PR list refusal and duplicate evidence never fall back to another slot',()=>{
+  const x=prCandidateFixture(),p=x.permissionEvidence,row=p.rows[0]!;
+  const proof=row.operations.find(o=>o.operation==='pull_requests_read')!;
+  const denied={...row,operations:[...row.operations,{...proof,status:'OBSERVED_REFUSAL' as const}]};
+  const other={...row,credentialRef:secondary.credentialRef};
+  for(const rows of [[denied],[denied,other]]){
+    const r=assessGithubCredentialCandidate({...x,permissionEvidence:{...p,rows}});
+    assert.equal(r.status,'DENIED');assert.equal(r.candidateCredentialRef,null);assert.equal(r.selectedCredentialRef,null);
+  }
+  const r=assessGithubCredentialCandidate({...x,permissionEvidence:{...p,
+    rows:[{...row,operations:[...row.operations,proof]}]}});
+  assert.equal(r.status,'AMBIGUOUS');assert.equal(r.candidateCredentialRef,null);
+});
+test('IAM-15 candidate evidence cannot postdate its own projection even during a fresh later evaluation',()=>{
+  const x=prCandidateFixture(),p=x.permissionEvidence,later='2026-12-05T22:00:02.000Z';
+  for(const operation of ['repository_metadata_read','pull_requests_read'] as const){
+    const permissionEvidence={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation===operation
+      ?{...o,observedAt:later}:o)}))};
+    assert.equal(assessGithubCredentialCandidate({...x,operation,permissionEvidence,observedAt:later}).status,'UNVERIFIED');
+  }
+});
