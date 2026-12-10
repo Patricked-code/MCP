@@ -1554,3 +1554,33 @@ test('IAM-04/05 ignores registry admission and host hints when only an installat
   assert.equal(result.grantsPermission,false);
   assert.equal(result.writesPerformed,false);
 });
+
+test('IAM-15 combined diagnostic observations never become executable admission or consumer usage',()=>{
+  const x=candidateFixture();
+  const target={...resourceTarget('alice','user',primary.credentialRef,'alice/repo'),
+    observePullRequests:true,observeRootContents:true};
+  const common={requestedFullName:'alice/repo',githubRepositoryId:99,observedAt:NOW,
+    httpStatus:200,status:'OBSERVED_SUCCESS' as const};
+  const permissionEvidence=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    {...resourceEvidence(target,repoObservation('alice/repo')),
+      pullRequestListEvidence:{...common,source:'github_api:list_pull_requests' as const},
+      rootContentsEvidence:{...common,source:'github_api:list_root_contents' as const}}
+  ],NOW);
+  const proofPairs=[['repository_metadata_read','github_api:get_repository'],
+    ['pull_requests_read','github_api:list_pull_requests'],
+    ['contents_read','github_api:list_root_contents']] as const;
+  const annotated={...x,permissionEvidence,admissionHint:{status:'APPROVED',reference:'fixture-annotation-only'},
+    governedReceiptHint:{status:'VERIFIED'}};
+  for(const [operation] of proofPairs){
+    assert.deepEqual(assessGithubCredentialCandidate({...annotated,operation}),{
+      status:'CANDIDATE_ONLY',reason:'EXISTING_ADMISSION_REQUIRED',candidateCredentialRef:primary.credentialRef,
+      selectedCredentialRef:null,requiresExistingAdmission:true,grantsPermission:false,writesPerformed:false});
+  }
+  const joined=projectGithubCredentialConsumerPermissionLinks(x.consumers,permissionEvidence,NOW);
+  assert.equal(joined.rows.length,1);
+  assert.deepEqual(joined.rows[0]?.diagnosticObservations.map(o=>[o.operation,o.source,o.provenance]),
+    proofPairs.map(([operation,source])=>[operation,source,'DIAGNOSTIC_PROBE_ONLY']));
+  assert.equal(joined.rows[0]?.consumerUsage,'UNVERIFIED');
+  assert.equal(joined.grantsPermission,false);
+  assert.equal(joined.writesPerformed,false);
+});
