@@ -260,3 +260,50 @@ test('an exact selected slot with stale evidence never borrows a fresh equivalen
   assert.equal(recovered.status, 'RESOLVED');
   assert.equal(recovered.selectedAccountContext?.credentialRef, selectedRef);
 });
+
+// IAM-01/03/15: the exact slot must not turn a malformed calendar value
+// into a verified identity merely because its observer reported CURRENT.
+const CALENDAR_INVALID = ['2024-02-30T12:00:00Z', '2025-02-29T12:00:00.000Z',
+  '2024-04-31T12:00:00.000Z', 'not-a-date', '2024-02-29T12:00:00+00:00'];
+const CALENDAR_VALID = ['2024-02-29T12:00:00Z', '2024-02-29T12:00:00.125Z',
+  '2024-03-01T00:00:00.000Z'];
+const CALENDAR_REF = 'WT-CRED-FIXTURE-SELECTED';
+const calendarBinding = { ...BINDING, connectionSelector: { ...BINDING.connectionSelector, credentialRef: CALENDAR_REF } };
+const calendarPolicy = { ...V2, githubPrincipalBindings: [calendarBinding] };
+const calendarExact = connection({ credentialRef: CALENDAR_REF });
+const calendarOther = connection({ credentialRef: 'WT-CRED-FIXTURE-OTHER', authenticationContextId: 'calendar-other-context' });
+for (const timestamp of CALENDAR_INVALID) {
+  test(`IAM exact slot rejects invalid observation timestamp ${timestamp}`, () => {
+    const invalid = { ...calendarExact, principal: { ...calendarExact.principal, observedAt: timestamp } };
+    for (const connections of [[invalid, calendarOther], [calendarOther, invalid]]) {
+      const result = resolveGithubIdentity(input({ policy: calendarPolicy, connections }));
+      assert.equal(result.status, 'UNVERIFIED');
+      assert.equal(result.selectedAccountContext, null);
+      assert.equal(result.authenticatedPrincipal, null);
+      assert.equal(result.freshness, 'UNKNOWN');
+      assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_EVIDENCE_STALE']);
+    }
+  });
+  test(`IAM exact slot rejects invalid aggregate timestamp ${timestamp}`, () => {
+    const result = resolveGithubIdentity(input({ policy: calendarPolicy, connections: [calendarExact, calendarOther], observedAt: timestamp }));
+    assert.equal(result.status, 'UNVERIFIED');
+    assert.equal(result.selectedAccountContext, null);
+    assert.equal(result.authenticatedPrincipal, null);
+  });
+}
+for (const timestamp of CALENDAR_VALID) {
+  test(`IAM exact slot preserves valid calendar timestamp ${timestamp}`, () => {
+    const result = resolveGithubIdentity(input({ policy: calendarPolicy, observedAt: timestamp,
+      connections: [{ ...calendarExact, principal: { ...calendarExact.principal, observedAt: timestamp } }, calendarOther] }));
+    assert.equal(result.status, 'RESOLVED');
+    assert.equal(result.selectedAccountContext?.credentialRef, CALENDAR_REF);
+  });
+}
+test('IAM calendar validation preserves the legacy selector contract', () => {
+  assert.equal(resolveGithubIdentity(input()).status, 'RESOLVED');
+});
+test('IAM calendar validation preserves the collector start time contract', () => {
+  const result = resolveGithubIdentity(input({ policy: calendarPolicy, observedAt: '2024-02-29T12:00:00.000Z',
+    connections: [{ ...calendarExact, principal: { ...calendarExact.principal, observedAt: '2024-02-29T12:00:01.000Z' } }] }));
+  assert.equal(result.status, 'RESOLVED');
+});

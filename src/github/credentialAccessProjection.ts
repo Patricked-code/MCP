@@ -5,7 +5,7 @@
  * provider PAT ID, proof of effective permissions, or a usable secret.
  * No I/O, secret values, new persistence, transport selection or grants.
  */
-import type { DurableGithubIdentityObservation, GithubIdentityResolution } from './identityResolution.js';
+import { isGithubCredentialEvidenceTimestamp, type DurableGithubIdentityObservation, type GithubIdentityResolution } from './identityResolution.js';
 import type { DurableGithubRepositoryObservation, GithubRepositoryResolution } from './repositoryResolution.js';
 import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './identityPolicy.js';
 import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
@@ -52,11 +52,7 @@ const pathValid = (v: unknown): v is string =>
 const loginValid = (v: unknown): v is string =>
   typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/.test(v);
 const typeValid = (v: unknown): v is AccountType => v === 'user' || v === 'organization';
-/** Reject calendar-normalized UTC dates rather than treating them as fresh evidence. */
-export const isGithubCredentialEvidenceTimestamp = (v: unknown): v is string =>
-  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(v)
-    && Number.isFinite(Date.parse(v))
-    && new Date(v).toISOString() === (v.length === 20 ? v.slice(0, -1) + '.000Z' : v);
+export { isGithubCredentialEvidenceTimestamp };
 const dateValid = isGithubCredentialEvidenceTimestamp;
 const key = (owner: string, type: AccountType) => type + ':' + owner.toLowerCase();
 const MAX_AGE_MS = 5 * 60 * 1000;

@@ -79,6 +79,12 @@ export type GithubIdentityResolution = {
   policyDigest: string | null;
 };
 
+/** Reject calendar-normalized UTC dates rather than treating them as fresh evidence. */
+export const isGithubCredentialEvidenceTimestamp = (v: unknown): v is string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(v)
+    && Number.isFinite(Date.parse(v))
+    && new Date(v).toISOString() === (v.length === 20 ? v.slice(0, -1) + '.000Z' : v);
+
 function same(left: string, right: string): boolean {
   return left.localeCompare(right, undefined, { sensitivity: 'accent' }) === 0;
 }
@@ -179,6 +185,13 @@ export function resolveGithubIdentity(
     &&c.credentialRef!==exactRef))
     return unresolved(input,'AMBIGUOUS','GITHUB_IDENTITY_CONNECTION_AMBIGUOUS',binding.bindingId);
   const principal = connection.principal;
+  // The explicitly selected IAM slot must carry valid UTC evidence. The
+  // historical collector records its start time before provider observations;
+  // do not impose a new ordering or alter the legacy selector contract here.
+  if (exactRef !== undefined && (!isGithubCredentialEvidenceTimestamp(input.observedAt)
+    || !isGithubCredentialEvidenceTimestamp(principal.observedAt))) {
+    return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_EVIDENCE_STALE', binding.bindingId, 'UNKNOWN');
+  }
   if (principal.freshness !== 'CURRENT') {
     return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_EVIDENCE_STALE', binding.bindingId, principal.freshness);
   }
