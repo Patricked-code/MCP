@@ -1517,3 +1517,25 @@ test('IAM-15 root diagnostic refuses mismatched source, metadata denial, duplica
   const denied={...p,rows:[{...row,operations:[...row.operations,{...proof,status:'OBSERVED_REFUSAL' as const}]}]};
   assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence:denied}).status,'DENIED');
 });
+
+test('IAM-11 keeps mixed diagnostic opt-ins isolated for two slots on the same repository',()=>{
+  const common={requestedFullName:'example-org/repo',githubRepositoryId:99,observedAt:NOW,httpStatus:200,status:'OBSERVED_SUCCESS' as const};
+  const proofs={
+    pullRequestListEvidence:{...common,source:'github_api:list_pull_requests' as const},
+    rootContentsEvidence:{...common,source:'github_api:list_root_contents' as const}
+  };
+  const batch=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    {...resourceEvidence({...resourceTarget(),observePullRequests:true}),...proofs},
+    {...resourceEvidence({...resourceTarget('bob','user',secondary.credentialRef),observeRootContents:true},repoObservation(),11),...proofs}
+  ],NOW);
+  assert.equal(batch.status,'PARTIAL');
+  assert.equal(batch.coverage,'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET');
+  assert.equal(batch.rows.length,2);
+  const status=(owner:string,op:string)=>batch.rows.find(x=>x.accountOwner===owner)?.operations.find(x=>x.operation===op)?.status;
+  assert.equal(status('alice','pull_requests_read'),'OBSERVED_SUCCESS');
+  assert.equal(status('alice','contents_read'),'UNVERIFIED');
+  assert.equal(status('bob','pull_requests_read'),'UNVERIFIED');
+  assert.equal(status('bob','contents_read'),'OBSERVED_SUCCESS');
+  assert.equal(batch.grantsPermission,false);
+  assert.equal(batch.writesPerformed,false);
+});
