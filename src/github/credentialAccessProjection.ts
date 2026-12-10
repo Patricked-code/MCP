@@ -213,6 +213,8 @@ export type CredentialRepositoryTarget = {
   repositoryFullName: string;
   /** Explicit internal opt-in; omitted or false never triggers a list request. */
   observePullRequests?: boolean;
+  /** Root listing only; no arbitrary path, file download or write. */
+  observeRootContents?: boolean;
 };
 export type CredentialPullRequestListEvidence = {
   source:'github_api:list_pull_requests';
@@ -222,6 +224,9 @@ export type CredentialPullRequestListEvidence = {
   httpStatus:number|null;
   status:'OBSERVED_SUCCESS'|'OBSERVED_REFUSAL'|'UNVERIFIED';
 };
+export type CredentialRootContentsEvidence = Omit<CredentialPullRequestListEvidence,'source'> & {
+  source:'github_api:list_root_contents';
+};
 export type CredentialRepositoryEvidence = {
   target: CredentialRepositoryTarget;
   principalGithubUserId: number | null;
@@ -229,6 +234,7 @@ export type CredentialRepositoryEvidence = {
   /** Same internally collected GET response, never caller supplied to an admission gate. */
   reportedRepositoryPermissions?: GithubRepositoryPermissionEvidence | null;
   pullRequestListEvidence?: CredentialPullRequestListEvidence | null;
+  rootContentsEvidence?: CredentialRootContentsEvidence | null;
 };
 export type GithubCredentialResourceInventory = {
   status: 'OBSERVED' | 'PARTIAL' | 'CONFLICT';
@@ -287,7 +293,8 @@ export function projectGithubCredentialResources(
     const t = e?.target;
     if (!t || !refValid(t.credentialRef) || !loginValid(t.accountOwner)
         || !typeValid(t.accountType) || !repoFullNameValid(t.repositoryFullName)
-        || (t.observePullRequests!==undefined&&typeof t.observePullRequests!=='boolean'))
+        || (t.observePullRequests!==undefined&&typeof t.observePullRequests!=='boolean')
+        || (t.observeRootContents!==undefined&&typeof t.observeRootContents!=='boolean'))
       return conflict('RESOURCE_TARGET_INVALID');
     const k = targetKey(t);
     if (seen.has(k)) return conflict('RESOURCE_TARGET_DUPLICATE');
@@ -357,7 +364,8 @@ export type CredentialPermissionOperation = typeof permissionOperations[number];
 export type GithubCredentialPermissionEvidence = {
   status: 'PARTIAL' | 'CONFLICT';
   observedAt: string | null;
-  coverage: 'EXPLICIT_REPOSITORY_GET_ONLY' | 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET';
+  coverage: 'EXPLICIT_REPOSITORY_GET_ONLY' | 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+    | 'EXPLICIT_REPOSITORY_AND_ROOT_CONTENTS_GET' | 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET';
   rows: Array<{
     credentialRef: string; accountOwner: string; accountType: AccountType;
     principalGithubUserId: number | null; requestedFullName: string;
@@ -368,7 +376,7 @@ export type GithubCredentialPermissionEvidence = {
     operations: Array<{
       operation: CredentialPermissionOperation;
       status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL' | 'UNVERIFIED';
-      source: 'github_api:get_repository' | 'github_api:list_pull_requests' | null;
+      source: 'github_api:get_repository' | 'github_api:list_pull_requests' | 'github_api:list_root_contents' | null;
       observedAt: string | null;
     }>;
   }>;
@@ -376,6 +384,14 @@ export type GithubCredentialPermissionEvidence = {
   grantsPermission: false;
   writesPerformed: false;
 };
+/** The coverage flag is diagnostic only; it is not an entitlement. */
+export function hasGithubCredentialDiagnosticCoverage(
+  coverage:GithubCredentialPermissionEvidence['coverage'],operation:'pull_requests_read'|'contents_read'
+):boolean {
+  return coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET'
+    ||(operation==='pull_requests_read'&&coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET')
+    ||(operation==='contents_read'&&coverage==='EXPLICIT_REPOSITORY_AND_ROOT_CONTENTS_GET');
+}
 export function projectGithubCredentialPermissionEvidence(
   access: GithubCredentialAccessProjection,
   evidence: readonly CredentialRepositoryEvidence[],
@@ -384,9 +400,11 @@ export function projectGithubCredentialPermissionEvidence(
   // Reuse the same account/resource checks, including stable provider identity,
   // explicit targets, freshness and conflict rejection. No separate probes.
   const inventory = projectGithubCredentialResources(access, evidence, observedAt);
-  const coverage:GithubCredentialPermissionEvidence['coverage']=Array.isArray(evidence)
-    &&evidence.some(e=>e?.target?.observePullRequests===true)
-    ? 'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET':'EXPLICIT_REPOSITORY_GET_ONLY';
+  const pullsRequested=Array.isArray(evidence)&&evidence.some(e=>e?.target?.observePullRequests===true);
+  const contentsRequested=Array.isArray(evidence)&&evidence.some(e=>e?.target?.observeRootContents===true);
+  const coverage:GithubCredentialPermissionEvidence['coverage']=pullsRequested
+    ? contentsRequested?'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET':'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+    : contentsRequested?'EXPLICIT_REPOSITORY_AND_ROOT_CONTENTS_GET':'EXPLICIT_REPOSITORY_GET_ONLY';
   const empty = { observedAt:inventory.observedAt, coverage,
     rows:[], grantsPermission:false as const, writesPerformed:false as const };
   if (inventory.status === 'CONFLICT')
@@ -415,6 +433,14 @@ export function projectGithubCredentialPermissionEvidence(
       &&freshAt(list.observedAt,observedAt)&&Date.parse(list.observedAt)>=Date.parse(row.observedAt)
       &&((list.status==='OBSERVED_SUCCESS'&&list.httpStatus===200)
         ||(list.status==='OBSERVED_REFUSAL'&&(list.httpStatus===401||list.httpStatus===403)))?list:null;
+    const contents=e?.rootContentsEvidence;
+    const contentsProof=e?.target.observeRootContents===true&&row.status==='VISIBLE'&&row.observedAt
+      &&positiveId(row.githubRepositoryId)&&contents?.source==='github_api:list_root_contents'
+      &&contents.githubRepositoryId===row.githubRepositoryId&&repoFullNameValid(contents.requestedFullName)
+      &&contents.requestedFullName.toLowerCase()===row.requestedFullName.toLowerCase()
+      &&freshAt(contents.observedAt,observedAt)&&Date.parse(contents.observedAt)>=Date.parse(row.observedAt)
+      &&((contents.status==='OBSERVED_SUCCESS'&&contents.httpStatus===200)
+        ||(contents.status==='OBSERVED_REFUSAL'&&(contents.httpStatus===401||contents.httpStatus===403)))?contents:null;
     return {
       credentialRef:row.credentialRef,accountOwner:row.accountOwner,accountType:row.accountType,
       principalGithubUserId:observed ? binding?.principal?.githubUserId ?? null : null,
@@ -423,6 +449,8 @@ export function projectGithubCredentialPermissionEvidence(
       operations:permissionOperations.map(operation => {
         if(operation==='pull_requests_read'&&listProof) return {operation,status:listProof.status,
           source:listProof.source,observedAt:listProof.observedAt};
+        if(operation==='contents_read'&&contentsProof)return {operation,status:contentsProof.status,
+          source:contentsProof.source,observedAt:contentsProof.observedAt};
         const exactProbe = operation === 'repository_metadata_read' && observed;
         return { operation,
           status:exactProbe ? (row.status === 'VISIBLE' ? 'OBSERVED_SUCCESS' : 'OBSERVED_REFUSAL') : 'UNVERIFIED',
@@ -433,11 +461,16 @@ export function projectGithubCredentialPermissionEvidence(
   });
   return { ...empty,status:'PARTIAL',rows,
     reasons:[...new Set([...inventory.reasons,'OTHER_OPERATIONS_UNPROBED','DECLARED_PERMISSIONS_UNVERIFIED',
-      ...(coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'&&rows.some(r=>
+      ...(pullsRequested&&rows.some(r=>
         evidenceByTarget.get(targetKey({credentialRef:r.credentialRef,accountOwner:r.accountOwner,
           accountType:r.accountType,repositoryFullName:r.requestedFullName}))?.target.observePullRequests===true
         &&r.operations.find(o=>o.operation==='pull_requests_read')?.status==='UNVERIFIED')
-        ?['PULL_REQUEST_LIST_EVIDENCE_UNVERIFIED']:[])])].sort() };
+        ?['PULL_REQUEST_LIST_EVIDENCE_UNVERIFIED']:[]),
+      ...(contentsRequested&&rows.some(r=>
+        evidenceByTarget.get(targetKey({credentialRef:r.credentialRef,accountOwner:r.accountOwner,
+          accountType:r.accountType,repositoryFullName:r.requestedFullName}))?.target.observeRootContents===true
+        &&r.operations.find(o=>o.operation==='contents_read')?.status==='UNVERIFIED')
+        ?['ROOT_CONTENTS_EVIDENCE_UNVERIFIED']:[])])].sort() };
 }
 
 /** IAM-12: declarations from the existing parsed identity policy, never a
@@ -538,9 +571,9 @@ export function projectGithubCredentialConsumerPermissionLinks(
     metadataReadStatus: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL';
     evidenceAt: string; consumerUsage: 'UNVERIFIED';
     diagnosticObservations: Array<{
-      operation: 'repository_metadata_read' | 'pull_requests_read';
+      operation: 'repository_metadata_read' | 'pull_requests_read' | 'contents_read';
       status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL';
-      source: 'github_api:get_repository' | 'github_api:list_pull_requests';
+      source: 'github_api:get_repository' | 'github_api:list_pull_requests' | 'github_api:list_root_contents';
       observedAt: string;
       provenance: 'DIAGNOSTIC_PROBE_ONLY';
     }>;
@@ -581,20 +614,25 @@ export function projectGithubCredentialConsumerPermissionLinks(
       operation:'repository_metadata_read',status:op.status,source:op.source,
       observedAt:op.observedAt,provenance:'DIAGNOSTIC_PROBE_ONLY'
     }];
-    const pulls=row.operations.filter(p=>p.operation==='pull_requests_read');
-    if(pulls.length>1)return conflict('CONSUMER_PERMISSION_OPERATION_AMBIGUOUS');
-    const pull=pulls[0];
     // Same exact projected slot/principal/resource; never promote an isolated,
     // stale, unordered or out-of-coverage dependent operation observation.
-    if(permissions.coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
-      &&op.status==='OBSERVED_SUCCESS'&&positiveId(row.githubRepositoryId)
-      &&pull?.source==='github_api:list_pull_requests'
-      &&(pull.status==='OBSERVED_SUCCESS'||pull.status==='OBSERVED_REFUSAL')
-      &&freshAt(pull.observedAt,observedAt)
-      &&Date.parse(pull.observedAt)>=Date.parse(op.observedAt)
-      &&Date.parse(pull.observedAt)<=Date.parse(permissions.observedAt!)){
-      diagnosticObservations.push({operation:'pull_requests_read',status:pull.status,
-        source:pull.source,observedAt:pull.observedAt,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+    for(const [operation,source] of [
+      ['pull_requests_read','github_api:list_pull_requests'],
+      ['contents_read','github_api:list_root_contents']
+    ] as const){
+      const matches=row.operations.filter(p=>p.operation===operation);
+      if(matches.length>1)return conflict('CONSUMER_PERMISSION_OPERATION_AMBIGUOUS');
+      const proof=matches[0];
+      if(hasGithubCredentialDiagnosticCoverage(permissions.coverage,operation)
+        &&op.status==='OBSERVED_SUCCESS'&&positiveId(row.githubRepositoryId)
+        &&proof?.source===source
+        &&(proof.status==='OBSERVED_SUCCESS'||proof.status==='OBSERVED_REFUSAL')
+        &&freshAt(proof.observedAt,observedAt)
+        &&Date.parse(proof.observedAt)>=Date.parse(op.observedAt)
+        &&Date.parse(proof.observedAt)<=Date.parse(permissions.observedAt!)){
+        diagnosticObservations.push({operation,status:proof.status,
+          source,observedAt:proof.observedAt,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+      }
     }
     rows.push({bindingId:link.bindingId,credentialRef:link.credentialRef,
       accountOwner:link.accountOwner,accountType:link.accountType,
@@ -869,19 +907,20 @@ export function assessGithubCredentialCandidate(input: {
   const operationProofs=row.operations.filter(p=>p.operation===operation);
   if (operationProofs.length>1) return result('AMBIGUOUS','EXACT_OPERATION_EVIDENCE_AMBIGUOUS');
   const proof=operationProofs[0];
-  const dependentRead=operation==='pull_requests_read';
+  const dependentRead=operation==='pull_requests_read'||operation==='contents_read';
   const expectedSource=operation==='repository_metadata_read'?'github_api:get_repository'
-    :dependentRead?'github_api:list_pull_requests':null;
+    :operation==='pull_requests_read'?'github_api:list_pull_requests'
+    :operation==='contents_read'?'github_api:list_root_contents':null;
   if (!expectedSource || !proof || proof.status!=='OBSERVED_SUCCESS' || proof.source!==expectedSource
       || !freshAt(proof.observedAt,at) || Date.parse(proof.observedAt)>Date.parse(permissionEvidence.observedAt!)
       || row.githubRepositoryId!==resource.githubRepositoryId || row.principalGithubUserId!==principal.githubUserId)
     return result('UNVERIFIED','EXACT_OPERATION_UNPROVEN');
-  // The PR-list GET is a bounded diagnostic, not general PR read authority.
+  // PR-list and root-contents GETs are bounded diagnostics, not general read authority.
   // It requires the same credential/principal/repository's ordered metadata
   // proof, explicit coverage and exact consumer scope. No additional probe.
   const metadataProofs=row.operations.filter(p=>p.operation==='repository_metadata_read');
   const metadata=metadataProofs[0];
-  if(dependentRead&&(permissionEvidence.coverage!=='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+  if(dependentRead&&(!hasGithubCredentialDiagnosticCoverage(permissionEvidence.coverage,operation)
       ||identity.repositoryContext===null||metadataProofs.length!==1||!metadata
       ||metadata.status!=='OBSERVED_SUCCESS'||metadata.source!=='github_api:get_repository'
       ||!freshAt(metadata.observedAt,at)||Date.parse(metadata.observedAt)>Date.parse(proof.observedAt)))
@@ -918,8 +957,8 @@ export function assessGithubCredentialCandidate(input: {
       || joined.principalGithubUserId!==principal.githubUserId
       || joined.metadataReadStatus!=='OBSERVED_SUCCESS'
       || joined.evidenceAt!==(dependentRead?metadata!.observedAt:proof.observedAt)
-      || (dependentRead&&!joined.diagnosticObservations.some(o=>o.operation==='pull_requests_read'
-        &&o.status==='OBSERVED_SUCCESS'&&o.source==='github_api:list_pull_requests'
+      || (dependentRead&&!joined.diagnosticObservations.some(o=>o.operation===operation
+        &&o.status==='OBSERVED_SUCCESS'&&o.source===expectedSource
         &&o.observedAt===proof.observedAt&&o.provenance==='DIAGNOSTIC_PROBE_ONLY')))
       return result('UNVERIFIED','CANDIDATE_CONSUMER_PERMISSION_UNVERIFIED');
   }

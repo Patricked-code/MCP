@@ -1319,3 +1319,112 @@ test('IAM-15 candidate evidence cannot postdate its own projection even during a
     assert.equal(assessGithubCredentialCandidate({...x,operation,permissionEvidence,observedAt:later}).status,'UNVERIFIED');
   }
 });
+
+
+const rootContentsTarget={...resourceTarget(),observeRootContents:true};
+function rootContentsDeps(response:{ok:boolean;status:number|null;json:unknown},metadataDenied=false){
+  const {reads,requests,deps}=scopedRegistryDependencies();
+  const original=deps.requestJson;
+  return {reads,requests,deps:{...deps,requestJson:async(token:string,endpoint:string)=>{
+    if(endpoint.endsWith('/contents')){requests.push(endpoint);return {...response,oauthScopes:[],tokenExpiresAt:null};}
+    if(endpoint.includes('/pulls?')){requests.push(endpoint);return {ok:true,status:200,json:[],oauthScopes:[],tokenExpiresAt:null};}
+    if(metadataDenied){requests.push(endpoint);return {ok:false,status:403,json:null,oauthScopes:[],tokenExpiresAt:null};}
+    return original(token,endpoint);
+  }}};
+}
+const rootEntry={name:'fixture-private-name',path:'fixture-private-name',type:'file',sha:'a'.repeat(40),
+  download_url:'https://example.invalid/fixture-private-url'};
+test('IAM-11 root contents diagnostic is opt-in and discards entry names and payload',async()=>{
+  for(const optIn of [false,true]){
+    const {reads,requests,deps}=rootContentsDeps({ok:true,status:200,json:[rootEntry]});
+    const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],null,deps,undefined,
+      [optIn?rootContentsTarget:resourceTarget()]);
+    assert.deepEqual(reads,[primary.tokenFile]);
+    assert.deepEqual(requests,optIn?['/repos/example-org/repo','/repos/example-org/repo/contents']:['/repos/example-org/repo']);
+    assert.equal(r.permissionEvidence?.coverage,optIn?'EXPLICIT_REPOSITORY_AND_ROOT_CONTENTS_GET':'EXPLICIT_REPOSITORY_GET_ONLY');
+    assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='contents_read')?.status,
+      optIn?'OBSERVED_SUCCESS':'UNVERIFIED');
+    assert.ok(r.permissionEvidence?.rows[0]?.operations.filter(o=>o.operation.endsWith('_write')).every(o=>o.status==='UNVERIFIED'));
+    assert.equal(r.permissionEvidence?.grantsPermission,false);
+    assert.doesNotMatch(JSON.stringify(r),/fixture-private-name|fixture-private-url/);
+  }
+});
+test('IAM-11 root contents refusal is retained and metadata refusal prevents the extra probe',async()=>{
+  for(const metadataDenied of [false,true]){
+    const {reads,requests,deps}=rootContentsDeps({ok:false,status:403,json:null},metadataDenied);
+    const r=await collectDurableGithubCredentialRegistryProjection([dedicated,secondary],null,deps,undefined,[rootContentsTarget]);
+    assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,metadataDenied?1:2);
+    assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='contents_read')?.status,
+      metadataDenied?'UNVERIFIED':'OBSERVED_REFUSAL');
+  }
+});
+test('IAM-11 malformed root contents, nested paths and oversized lists stay unverified',async()=>{
+  for(const json of [{...rootEntry},[{...rootEntry,path:'nested/file'}],[rootEntry,rootEntry],
+    [{...rootEntry,sha:'invalid'}],Array.from({length:1001},()=>rootEntry)]){
+    const {deps}=rootContentsDeps({ok:true,status:200,json});
+    const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,[rootContentsTarget]);
+    assert.equal(r.permissionEvidence?.rows[0]?.operations.find(o=>o.operation==='contents_read')?.status,'UNVERIFIED');
+  }
+});
+test('IAM-11 combined exact PR and root diagnostic probes deduplicate shared slots',async()=>{
+  const {reads,requests,deps}=rootContentsDeps({ok:true,status:200,json:[]});
+  const r=await collectDurableGithubCredentialRegistryProjection([primary,org],null,deps,undefined,[
+    {...rootContentsTarget,observePullRequests:true},
+    {...resourceTarget('example-org','organization'),observePullRequests:true,observeRootContents:true}]);
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(requests.length,3);
+  assert.equal(requests.filter(x=>x.endsWith('/contents')).length,1);
+  assert.equal(r.permissionEvidence?.coverage,'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET');
+  assert.equal(r.permissionEvidence?.rows.length,2);
+  assert.ok(r.permissionEvidence?.rows.every(row=>['pull_requests_read','contents_read'].every(op=>
+    row.operations.find(o=>o.operation===op)?.status==='OBSERVED_SUCCESS')));
+});
+test('IAM-11 invalid root contents opt-in stops all provider access',async()=>{
+  const {reads,requests,deps}=rootContentsDeps({ok:true,status:200,json:[]});
+  const target={...resourceTarget(),observeRootContents:'yes'} as unknown as CredentialRepositoryTarget;
+  const r=await collectDurableGithubCredentialRegistryProjection([primary],null,deps,undefined,[target]);
+  assert.equal(r.resourceInventory?.status,'CONFLICT');assert.deepEqual(reads,[]);assert.deepEqual(requests,[]);
+});
+function contentsCandidateFixture(){
+  const x=candidateFixture();
+  const target={...resourceTarget('alice','user',primary.credentialRef,'alice/repo'),observeRootContents:true};
+  const permissionEvidence=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    {...resourceEvidence(target,repoObservation('alice/repo')),
+      rootContentsEvidence:{source:'github_api:list_root_contents',requestedFullName:'alice/repo',
+        githubRepositoryId:99,observedAt:NOW,httpStatus:200,status:'OBSERVED_SUCCESS'}}
+  ],NOW);
+  return {...x,permissionEvidence,operation:'contents_read' as const};
+}
+test('IAM-12 root diagnostic correlation retains exact provenance without consumer use',()=>{
+  const x=contentsCandidateFixture();
+  const r=projectGithubCredentialConsumerPermissionLinks(x.consumers,x.permissionEvidence,NOW);
+  assert.deepEqual(r.rows[0]?.diagnosticObservations.find(o=>o.operation==='contents_read'),{
+    operation:'contents_read',status:'OBSERVED_SUCCESS',source:'github_api:list_root_contents',
+    observedAt:NOW,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+  assert.equal(r.rows[0]?.consumerUsage,'UNVERIFIED');assert.equal(r.grantsPermission,false);
+});
+test('IAM-15 root diagnostic qualifies only advisory candidate under exact scope and lifecycle',()=>{
+  const x=contentsCandidateFixture();const r=assessGithubCredentialCandidate(x);
+  assert.equal(r.status,'CANDIDATE_ONLY');assert.equal(r.candidateCredentialRef,primary.credentialRef);
+  assert.equal(r.selectedCredentialRef,null);assert.equal(r.requiresExistingAdmission,true);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.equal(assessGithubCredentialCandidate({...x,operation:'contents_write'}).status,'UNVERIFIED');
+  assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence:{...x.permissionEvidence,
+    coverage:'EXPLICIT_REPOSITORY_GET_ONLY'}}).status,'UNVERIFIED');
+});
+test('IAM-15 root diagnostic refuses mismatched source, metadata denial, duplicates and later proof',()=>{
+  const x=contentsCandidateFixture(),p=x.permissionEvidence,row=p.rows[0]!;
+  for(const [operation,status,source,observedAt] of [
+    ['contents_read','OBSERVED_SUCCESS','github_api:list_pull_requests',NOW],
+    ['contents_read','OBSERVED_SUCCESS','github_api:list_root_contents','2026-12-05T22:00:01.000Z'],
+    ['repository_metadata_read','OBSERVED_REFUSAL','github_api:get_repository',NOW]
+  ] as const){
+    const permissionEvidence={...p,rows:[{...row,operations:row.operations.map(o=>o.operation===operation?
+      {...o,status,source,observedAt}:o)}]};
+    assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence}).candidateCredentialRef,null);
+  }
+  const proof=row.operations.find(o=>o.operation==='contents_read')!;
+  const duplicate={...p,rows:[{...row,operations:[...row.operations,proof]}]};
+  assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence:duplicate}).status,'AMBIGUOUS');
+  const denied={...p,rows:[{...row,operations:[...row.operations,{...proof,status:'OBSERVED_REFUSAL' as const}]}]};
+  assert.equal(assessGithubCredentialCandidate({...x,permissionEvidence:denied}).status,'DENIED');
+});

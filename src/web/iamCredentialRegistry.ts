@@ -1,7 +1,7 @@
 import { Router, type Request, type RequestHandler } from 'express';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
-  projectGithubCredentialProvisioningReadiness,
+  projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
   type GithubCredentialPermissionEvidence
@@ -44,13 +44,13 @@ type IamRegistryView={
   authentication:'VERIFIED'|'UNVERIFIED';
   provisioning:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED';
   operations:Array<{operation:typeof operationNames[number];status:OperationState;
-    source:'github_api:get_repository'|'github_api:list_pull_requests'|null;
+    source:'github_api:get_repository'|'github_api:list_pull_requests'|'github_api:list_root_contents'|null;
     observedAt:string|null;provenance:'DIAGNOSTIC_PROBE_ONLY'|null}>;
   usageHistory:'UNVERIFIED';
   grantsPermission:false;writesPerformed:false;
 };
 /** Narrow display adapter over the existing aggregate; never return it raw.
- * Only two existing read probes are displayable with exact source and time;
+ * Only bounded read probes are displayable with exact source and time;
  * historical consumer use remains unverified. Reported scopes/flags and
  * arbitrary provider payloads are deliberately excluded.
  */
@@ -84,10 +84,11 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
   if(row&&row.githubRepositoryId!==null&&row.githubRepositoryId!==scope.githubRepositoryId)return null;
   // Dependent PR-list proof must retain the successful, ordered metadata
   // receipt that the existing scoped observer requires before its probe.
-  const proofFor=(operation:'repository_metadata_read'|'pull_requests_read')=>{
+  const proofFor=(operation:'repository_metadata_read'|'pull_requests_read'|'contents_read')=>{
     const matches=row?.operations?.filter(o=>o.operation===operation)??[];
     const p=matches[0];
-    const source=operation==='repository_metadata_read'?'github_api:get_repository':'github_api:list_pull_requests';
+    const source=operation==='repository_metadata_read'?'github_api:get_repository'
+      :operation==='pull_requests_read'?'github_api:list_pull_requests':'github_api:list_root_contents';
     return matches.length===1&&p&&p.source===source&&fresh(p.observedAt,at)
       &&Date.parse(p.observedAt)>=Date.parse(b.observedAt!)&&Date.parse(p.observedAt)<=Date.parse(input.access.observedAt!)
       &&(p.status==='OBSERVED_SUCCESS'||p.status==='OBSERVED_REFUSAL')?p:null;
@@ -98,11 +99,11 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
     let observedAt:string|null=null;
     let provenance:IamRegistryView['operations'][number]['provenance']=null;
     if(row&&verified&&row.principalGithubUserId===b.principal?.githubUserId
-      &&(operation==='repository_metadata_read'||operation==='pull_requests_read')&&Array.isArray(row.operations)){
+      &&(operation==='repository_metadata_read'||operation==='pull_requests_read'||operation==='contents_read')&&Array.isArray(row.operations)){
       const proof=proofFor(operation);
       const metadata=proofFor('repository_metadata_read');
       if(proof&&row.githubRepositoryId===scope.githubRepositoryId
-        &&(operation==='repository_metadata_read'||(evidence?.coverage==='EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET'
+        &&(operation==='repository_metadata_read'||(evidence&&hasGithubCredentialDiagnosticCoverage(evidence.coverage,operation)
           &&metadata?.status==='OBSERVED_SUCCESS'
           &&Date.parse(proof.observedAt!)>=Date.parse(metadata.observedAt!)))){
         status=proof.status;source=proof.source;observedAt=proof.observedAt;
@@ -143,7 +144,7 @@ export function createIamCredentialRegistryRouter(
       res.type('html').send(consoleDocument('Registre IAM · WealthTech MCP',
         `<h1>Registre des identités et des accès</h1><p class="wt-copy">Périmètre de lecture explicitement autorisé. Une observation ne confère aucun droit.</p>
         <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd></dl></section>
-        <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+        <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. La lecture du contenu correspond uniquement à la liste racine du dépôt. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
         <section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve IAM indisponible.');}
   });

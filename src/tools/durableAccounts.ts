@@ -27,7 +27,7 @@ import { projectGithubCredentialAccess, projectGithubCredentialResources, projec
   projectGithubCugInstallationEvidence, type CugInstallationEvidenceTarget, type GithubCugInstallationEvidence,
   resolveDeclaredGithubAccountCredentialSlot, type CredentialIdentityObservation,
   type GithubCredentialAccessProjection, type CredentialLifecycleEvidence,
-  type CredentialRepositoryTarget, type CredentialRepositoryEvidence, type CredentialPullRequestListEvidence } from '../github/credentialAccessProjection.js';
+  type CredentialRepositoryTarget, type CredentialRepositoryEvidence, type CredentialPullRequestListEvidence, type CredentialRootContentsEvidence } from '../github/credentialAccessProjection.js';
 
 const ACCOUNTS_FILE = process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json';
 const SECRET_PREFIX = '/app/secrets/';
@@ -126,6 +126,8 @@ export type DurableGithubObservationBatch = {
   ):Promise<DurableRepositoryEvidenceBundle>;
   observeRepositoryPullRequests?(authenticationContextId:string,
     repository:{owner:string;name:string;githubRepositoryId:number}):Promise<CredentialPullRequestListEvidence>;
+  observeRepositoryRootContents?(authenticationContextId:string,
+    repository:{owner:string;name:string;githubRepositoryId:number}):Promise<CredentialRootContentsEvidence>;
 };
 
 function repositoryFailure(
@@ -411,10 +413,47 @@ export async function collectDurableGithubObservationBatch(
     // never arbitrary PR operations, a consumer invocation or a scope grant.
     return result('OBSERVED_SUCCESS',response.status);
   };
+  const observeRepositoryRootContents=async(authenticationContextId:string,
+    repository:{owner:string;name:string;githubRepositoryId:number}):Promise<CredentialRootContentsEvidence>=>{
+    const {owner,name,githubRepositoryId}=repository;
+    const requestedFullName=owner+'/'+name;
+    const result=(status:CredentialRootContentsEvidence['status'],httpStatus:number|null):CredentialRootContentsEvidence=>
+      ({source:'github_api:list_root_contents',requestedFullName,githubRepositoryId,observedAt:now().toISOString(),httpStatus,status});
+    const token=tokenByAuthenticationContext.get(authenticationContextId);
+    const metadata=verifiedRepositoryReads.get(repositoryReadKey(authenticationContextId,requestedFullName));
+    const age=metadata?now().getTime()-Date.parse(metadata.at):NaN;
+    if(!token||!metadata||metadata.id!==githubRepositoryId||!Number.isFinite(age)||age<0||age>5*60*1000
+      ||!Number.isSafeInteger(githubRepositoryId)||githubRepositoryId<=0
+      ||!(/^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/).test(owner)||!(/^[A-Za-z0-9_.-]{1,100}$/).test(name)
+      ||name==='.'||name==='..')return result('UNVERIFIED',null);
+    // Exact root directory only; the existing transport bounds response bytes.
+    // No arbitrary path, ref, file body or download is requested.
+    const response=await requestJson(token,
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/contents`).catch(()=>null);
+    if(!response)return result('UNVERIFIED',null);
+    if(!response.ok&&(response.status===401||response.status===403))
+      return result('OBSERVED_REFUSAL',response.status);
+    if(!response.ok||response.status!==200||!Array.isArray(response.json)||response.json.length>1000)
+      return result('UNVERIFIED',response.status);
+    const names=new Set<string>();
+    for(const raw of response.json){
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))return result('UNVERIFIED',response.status);
+      const item=raw as Record<string,unknown>;
+      if(typeof item.name!=='string'||!item.name||item.name.length>255||item.name.includes('/')
+        ||item.name==='.'||item.name==='..'||item.path!==item.name||names.has(item.name)
+        ||typeof item.sha!=='string'||!/^[a-f0-9]{40}$/i.test(item.sha)
+        ||typeof item.type!=='string'||!['file','dir','symlink','submodule'].includes(item.type))
+        return result('UNVERIFIED',response.status);
+      names.add(item.name);
+    }
+    // Discard all entry names, SHAs, URLs and contents. Only the exact
+    // diagnostic root-list GET outcome is projected, not arbitrary file access.
+    return result('OBSERVED_SUCCESS',response.status);
+  };
   return {identityObservations:observations,
     getPrincipalEvidence:id=>evidenceByAuthenticationContext.get(id)??null,
     observeRepository:async(id,repository)=>(await observeRepositoryWithPermissions(id,repository)).observation,
-    observeRepositoryWithPermissions,observeRepositoryPullRequests};
+    observeRepositoryWithPermissions,observeRepositoryPullRequests,observeRepositoryRootContents};
 }
 
 export async function collectDurableGithubIdentityObservations(
@@ -653,9 +692,10 @@ export async function collectDurableGithubCredentialResourceInventory(
   const metadataAt=now().toISOString();
   const metadataInventory=projectGithubCredentialResources(access,evidence,metadataAt);
   const listReads=new Map<string,Promise<CredentialPullRequestListEvidence>>();
+  const contentsReads=new Map<string,Promise<CredentialRootContentsEvidence>>();
   const enrichedEvidence=metadataInventory.status==='CONFLICT'?evidence:await Promise.all(evidence.map(async e=>{
     const target=e.target;
-    if(target.observePullRequests!==true||!batch.observeRepositoryPullRequests)return e;
+    if(target.observePullRequests!==true&&target.observeRootContents!==true)return e;
     const row=metadataInventory.observations.find(r=>r.credentialRef===target.credentialRef
       &&r.accountType===target.accountType&&r.accountOwner.toLowerCase()===target.accountOwner.toLowerCase()
       &&r.requestedFullName===target.repositoryFullName.toLowerCase());
@@ -664,9 +704,20 @@ export async function collectDurableGithubCredentialResourceInventory(
     if(row?.status!=='VISIBLE'||row.githubRepositoryId===null||!identity?.authenticationContextId)return e;
     const [owner,name]=target.repositoryFullName.split('/') as [string,string];
     const key=identity.authenticationContextId+'|'+row.requestedFullName+'|'+row.githubRepositoryId;
-    let pending=listReads.get(key);
-    if(!pending){pending=batch.observeRepositoryPullRequests(identity.authenticationContextId,{owner,name,githubRepositoryId:row.githubRepositoryId});listReads.set(key,pending);}
-    return {...e,pullRequestListEvidence:await pending};
+    const exact={owner,name,githubRepositoryId:row.githubRepositoryId};
+    let pulls:Promise<CredentialPullRequestListEvidence>|undefined;
+    let contents:Promise<CredentialRootContentsEvidence>|undefined;
+    if(target.observePullRequests===true&&batch.observeRepositoryPullRequests){
+      pulls=listReads.get(key);
+      if(!pulls){pulls=batch.observeRepositoryPullRequests(identity.authenticationContextId,exact);listReads.set(key,pulls);}
+    }
+    if(target.observeRootContents===true&&batch.observeRepositoryRootContents){
+      contents=contentsReads.get(key);
+      if(!contents){contents=batch.observeRepositoryRootContents(identity.authenticationContextId,exact);contentsReads.set(key,contents);}
+    }
+    const [pullRequestListEvidence,rootContentsEvidence]=await Promise.all([pulls,contents]);
+    return {...e,...(pullRequestListEvidence?{pullRequestListEvidence}:{}),
+      ...(rootContentsEvidence?{rootContentsEvidence}:{})};
   }));
   // Evaluate the same batch at one final projection time. Reuse original
   // principal/repository timestamps; do not renew evidence or repeat I/O.

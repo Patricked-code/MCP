@@ -161,3 +161,32 @@ test('IAM-17 invalid, duplicate, stale and unsupported proofs expose no source o
     .find(o=>o.operation==='pull_requests_read'),{operation:'pull_requests_read',status:'UNVERIFIED',
       source:null,observedAt:null,provenance:null});
 });
+
+
+function rootViewFixture(){
+  const f=fixture();
+  return {...f,permissionEvidence:{...f.permissionEvidence,
+    coverage:'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_AND_ROOT_CONTENTS_GET' as const,
+    rows:f.permissionEvidence.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation==='contents_read'
+      ?{...o,status:'OBSERVED_SUCCESS' as const,source:'github_api:list_root_contents' as const,observedAt:at}:o)}))}};
+}
+test('IAM-17 root listing diagnostic displays exact source without write or history claim',()=>{
+  const r=projectIamRegistryView(scope,rootViewFixture(),new Date(at));
+  assert.deepEqual(r?.operations.find(o=>o.operation==='contents_read'),{
+    operation:'contents_read',status:'OBSERVED_SUCCESS',source:'github_api:list_root_contents',
+    observedAt:at,provenance:'DIAGNOSTIC_PROBE_ONLY'});
+  assert.equal(r?.operations.find(o=>o.operation==='pull_requests_read')?.status,'OBSERVED_SUCCESS');
+  assert.equal(r?.operations.find(o=>o.operation==='contents_write')?.status,'UNVERIFIED');
+  assert.equal(r?.usageHistory,'UNVERIFIED');assert.equal(r?.grantsPermission,false);
+});
+test('IAM-17 root diagnostic needs explicit coverage and prior exact metadata success',()=>{
+  const f=rootViewFixture(),p=f.permissionEvidence;
+  const missing={...p,coverage:'EXPLICIT_REPOSITORY_AND_PULL_REQUEST_LIST_GET' as const};
+  const denied={...p,rows:p.rows.map(r=>({...r,operations:r.operations.map(o=>o.operation==='repository_metadata_read'
+    ?{...o,status:'OBSERVED_REFUSAL' as const}:o)}))};
+  for(const permissionEvidence of [missing,denied]){
+    const r=projectIamRegistryView(scope,{...f,permissionEvidence},new Date(at));
+    assert.deepEqual(r?.operations.find(o=>o.operation==='contents_read'),{
+      operation:'contents_read',status:'UNVERIFIED',source:null,observedAt:null,provenance:null});
+  }
+});
