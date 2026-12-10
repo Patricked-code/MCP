@@ -1601,3 +1601,55 @@ test('IAM evidence rejects impossible calendar timestamps across the shared proj
     assert.equal(r.grantsPermission,false);
   }
 });
+
+test('IAM-11 CAP38 flags only allowlisted extended reported scopes, never permissions',()=>{
+  const provider={...principalEvidenceFixture(),oauthScopes:['repo','repo','workflow','admin:org','delete_repo',
+    'read:user','unexpected-header-value','admin:unknown']};
+  const r=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence(provider)],NOW);
+  const row=r.bindings.find(b=>b.accountOwner==='alice')!;
+  assert.equal(row.scopeDisclosure,'REPORTED_PARTIAL');
+  assert.deepEqual(row.reportedScopeRisk,{status:'REVIEW_REQUIRED',flaggedReportedScopes:['admin:org','delete_repo','repo','workflow']});
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.doesNotMatch(JSON.stringify(r),/unexpected-header-value|admin:unknown/);
+});
+test('IAM-11 CAP38 distinguishes no flagged reported scope from incomplete or absent disclosure',()=>{
+  for(const [oauthScopes,expected] of [
+    [['read:user','read:org'],'NO_FLAGGED_REPORTED_SCOPE'],
+    [['read:user','unexpected-header-value'],'UNVERIFIED'],
+    [[],'UNVERIFIED']] as const){
+    const r=projectGithubCredentialLifecycle(resourceAccess(),[
+      lifeEvidence({...principalEvidenceFixture(),oauthScopes:[...oauthScopes]})],NOW);
+    const row=r.bindings.find(b=>b.accountOwner==='alice')!;
+    assert.deepEqual(row.reportedScopeRisk,{status:expected,flaggedReportedScopes:[]});
+    assert.equal(r.grantsPermission,false);
+  }
+});
+test('IAM-11 CAP38 recognizes administrative, write, delete and manage labels from the existing allowlist',()=>{
+  const r=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence({...principalEvidenceFixture(),
+    oauthScopes:['manage_runners:enterprise','write:packages','delete:packages','admin:enterprise','public_repo']})],NOW);
+  assert.deepEqual(r.bindings.find(b=>b.accountOwner==='alice')?.reportedScopeRisk,{
+    status:'REVIEW_REQUIRED',flaggedReportedScopes:['admin:enterprise','delete:packages','manage_runners:enterprise','public_repo','write:packages']});
+  assert.equal(r.grantsPermission,false);
+});
+test('IAM-11 CAP38 never promotes stale or unobserved evidence or dedicated E2',()=>{
+  const access=project([dedicated],[observation()]);
+  for(const r of [projectGithubCredentialLifecycle(access,[],NOW),
+    projectGithubCredentialLifecycle(access,[lifeEvidence()], '2026-12-05T22:06:00.000Z')]){
+    assert.deepEqual(r.bindings.find(b=>b.purpose==='account')?.reportedScopeRisk,{status:'UNVERIFIED',flaggedReportedScopes:[]});
+    assert.deepEqual(r.bindings.find(b=>b.purpose==='e2_journal')?.reportedScopeRisk,{status:'DEDICATED_EXCLUDED',flaggedReportedScopes:[]});
+    assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-11 CAP38 reuses one existing shared-slot observation without probing E2 or granting rights',async()=>{
+  const reads:string[]=[];let probes=0;
+  const r=await collectDurableGithubCredentialRegistryProjection([dedicated,org],policyFixture(),{
+    now:()=>new Date(NOW),readToken:async path=>{reads.push(path);return 'fixture-a';},
+    observePrincipalEvidence:async()=>{probes++;return principalEvidenceFixture();},verifyAccountContext:async()=>true
+  });
+  assert.deepEqual(reads,[primary.tokenFile]);assert.equal(probes,1);
+  assert.equal(r.lifecycle.bindings.filter(b=>b.reportedScopeRisk.status==='REVIEW_REQUIRED').length,2);
+  assert.ok(r.lifecycle.bindings.filter(b=>b.purpose==='account').every(b=>
+    b.reportedScopeRisk.flaggedReportedScopes.length===1&&b.reportedScopeRisk.flaggedReportedScopes[0]==='repo'));
+  assert.equal(r.lifecycle.bindings.find(b=>b.purpose==='e2_journal')?.reportedScopeRisk.status,'DEDICATED_EXCLUDED');
+  assert.equal(r.lifecycle.grantsPermission,false);assert.equal(r.lifecycle.writesPerformed,false);
+});

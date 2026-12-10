@@ -653,6 +653,10 @@ export type CredentialLifecycleEvidence = {
   credentialRef: string; accountOwner: string; accountType: AccountType;
   providerEvidence: GitHubAuthenticatedPrincipalEvidence | null;
 };
+export type GithubReportedScopeRisk = {
+  status:'REVIEW_REQUIRED'|'NO_FLAGGED_REPORTED_SCOPE'|'UNVERIFIED'|'DEDICATED_EXCLUDED';
+  flaggedReportedScopes:string[];
+};
 export type GithubCredentialLifecycleProjection = {
   status: 'PARTIAL' | 'CONFLICT';
   observedAt: string | null;
@@ -665,6 +669,7 @@ export type GithubCredentialLifecycleProjection = {
     expiresAt: string | null;
     scopeDisclosure: 'REPORTED_ALLOWLISTED' | 'REPORTED_PARTIAL' | 'NOT_REPORTED' | 'UNVERIFIED';
     reportedOauthScopes: string[];
+    reportedScopeRisk: GithubReportedScopeRisk;
     revocationState: 'UNVERIFIED'; rotationState: 'UNVERIFIED';
   }>;
   reasons: string[];
@@ -683,6 +688,21 @@ const reportedScopeLabels = new Set([
   'codespace:secrets','project','read:project','admin:gpg_key','write:gpg_key','read:gpg_key',
   'admin:ssh_signing_key','write:ssh_signing_key','read:ssh_signing_key'
 ]);
+// CAP38: a review signal over known reported labels, not a permission model.
+// A missing signal never proves least privilege or an effective restriction.
+const extendedReportedScopeSignals = new Set([
+  'repo','public_repo','repo:status','repo_deployment','repo:invite','security_events',
+  'workflow','delete_repo','gist','user','user:follow','project','codespace','codespace:secrets','audit_log','read:audit_log'
+]);
+function assessReportedScopeRisk(disclosure:string,scopes:readonly string[]):GithubReportedScopeRisk {
+  if(disclosure!=='REPORTED_ALLOWLISTED'&&disclosure!=='REPORTED_PARTIAL')
+    return {status:'UNVERIFIED',flaggedReportedScopes:[]};
+  const flaggedReportedScopes=[...new Set(scopes.filter(s=>reportedScopeLabels.has(s)
+    &&(extendedReportedScopeSignals.has(s)||/^(admin:|write:|delete:|manage_)/.test(s))))].sort();
+  return {status:flaggedReportedScopes.length?'REVIEW_REQUIRED':
+    disclosure==='REPORTED_ALLOWLISTED'&&scopes.length>0&&scopes.every(s=>reportedScopeLabels.has(s))
+      ?'NO_FLAGGED_REPORTED_SCOPE':'UNVERIFIED',flaggedReportedScopes};
+}
 function normalizeReportedExpiry(v: unknown): string | null {
   if (typeof v !== 'string') return null;
   const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC$/.test(v)
@@ -732,7 +752,9 @@ export function projectGithubCredentialLifecycle(
       credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,
       status:b.purpose==='e2_journal'?'DECLARED_ONLY':'UNVERIFIED',
       principalGithubUserId:null,evidenceAt:null,expiryState:'UNVERIFIED',expiresAt:null,
-      scopeDisclosure:'UNVERIFIED',reportedOauthScopes:[],revocationState:'UNVERIFIED',rotationState:'UNVERIFIED'
+      scopeDisclosure:'UNVERIFIED',reportedOauthScopes:[],
+      reportedScopeRisk:{status:b.purpose==='e2_journal'?'DEDICATED_EXCLUDED':'UNVERIFIED',flaggedReportedScopes:[]},
+      revocationState:'UNVERIFIED',rotationState:'UNVERIFIED'
     };
     const p=boundEvidence.get([b.credentialRef,key(b.owner,b.accountType)].join('|'));
     const o=p?.principal;
@@ -765,6 +787,7 @@ export function projectGithubCredentialLifecycle(
         row.scopeDisclosure=p.oauthScopes.length===0?'NOT_REPORTED'
           :p.oauthScopes.some(s=>!reportedScopeLabels.has(s))?'REPORTED_PARTIAL':'REPORTED_ALLOWLISTED';
       }
+      row.reportedScopeRisk=assessReportedScopeRisk(row.scopeDisclosure,row.reportedOauthScopes);
       if (row.expiryState==='NOT_REPORTED') reasons.add('EXPIRATION_NOT_REPORTED');
       if (row.scopeDisclosure!=='REPORTED_ALLOWLISTED') reasons.add('OAUTH_SCOPE_DISCLOSURE_INCOMPLETE');
     } else reasons.add('LIFECYCLE_EVIDENCE_UNVERIFIED');
