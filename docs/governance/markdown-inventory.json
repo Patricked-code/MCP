@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 296,
+  "trackedCount": 297,
   "categories": {
+    "root-documentation": 50,
     "canonical": 7,
-    "documentation": 145,
+    "migration-history": 7,
+    "documentation": 146,
+    "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
-    "history": 1,
     "memory": 61,
-    "migration-history": 7,
-    "root-documentation": 50,
     "runtime-mirror-tracked": 7
   },
   "entries": [
@@ -836,6 +836,10 @@
     },
     {
       "path": "docs/runbooks/GITHUB_PR_AUTHORIZATION_DIAGNOSTIC.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/runbooks/MCP_OAUTH_C26_ADMISSION.md",
       "category": "documentation"
     },
     {
