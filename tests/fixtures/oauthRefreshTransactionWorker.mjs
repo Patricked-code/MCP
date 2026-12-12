@@ -28,6 +28,7 @@ process.on('message', async (message) => {
     storePath: message.storePath,
     idleTtlSeconds: 3600,
     absoluteTtlSeconds: 86400,
+    integrityKey: Buffer.from(Array.from({length:32},(_,i)=>i+1)),
     lockTimeoutMs: 3000
   });
   try {

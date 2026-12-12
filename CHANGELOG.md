@@ -1,4 +1,107 @@
 # CHANGELOG.md
+
+## 2026-12-02 — Candidat CAT : huit projections de lecture
+
+Recherche, decouverte GD-U, version, comparaison de contrat/schema, couverture, diagnostic et correspondance release. Aucun nouveau moteur ni changement des droits. Candidat non encore deploye.
+
+## 2026-12-02 — Candidat : trois outils de découverte du catalogue (#504)
+
+- Ajoute `mcp_get_capability_catalogue` (pagination), `mcp_get_capability_contract` (contrat exact) et `mcp_get_tool_schema` (schéma d'entrée et empreinte), en lecture seule, sans inférence d'autorisation. Cartographie standalone candidate : 163 outils, contre 160 sur la base ; tests et documentation mis à jour. Pas de déploiement attesté pour ce lot.
+
+
+## 2026-12-02 — Index commun des exigences de capacités (programme #235)
+
+- Ajoute [l'index des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json) issu de la consolidation `MCP-EXT-CATALOGUE-20261202-02` : 967 candidats, 120 noms natifs supplémentaires, 61 groupes. Aucun changement de code, de fonction enregistrée, d'autorité ou de permissions.
+
+## 2026-11-21 — Registres fédérés, continuité et reprise G1/E2 (#430)
+
+- Mission existante `WT-MCP-REGISTRY-RESOLUTION-20261121-01` et sous-chantier `WT-MCP-AUTONOMY-24X7-20261121-01` : [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md), [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md). Pas de nouvel identifiant Task runtime, pas de nouveau moteur.
+- Développement additif sur la même branche de mission : workflow Governed Deploy G1 après attestation OIDC, fenêtre 180 s conservée avec 16 tentatives au lieu de 6 ; `UNVERIFIED` reste bloquant. Tests workflow synchronisés avec le socle fusionné de #439 ; déploiement non présumé avant preuve SHA.
+- Rapprochement non forcé de la branche avec `main`, préservation des fichiers de #434/#439 et des documents historiques. La revue et la CI du nouveau HEAD restent les gates de promotion.
+- Revue de l'issue E2 #359 et du journal opérationnel existant : migration non activée tant que provenance, intégrité, readback et historique ne sont pas prouvés. Toute suite figure dans [décisions locales](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__DECISIONS.md).
+
+
+## 2026-11-20 — Vérification CUG opérateur d'un dépôt borné (B2)
+
+- Réutilise la vérification de l'installation et le stockage privé du collecteur UAES pour une cible d'opérateur explicitement désignée. Le webhook et le consommateur restent sur UAES. Aucun changement des permissions ni écriture dans GitRegistry.
+
+
+## 2026-11-20 — Cockpit CUG de preuves GRT et GRGS (#423)
+
+- Ajoute un GET borné à l’admission CUG et un écran de preuves en lecture seule, sans modifier les endpoints de soumission ni le pilote historique. Le lecteur de la capsule est réutilisé. Le contrôle sur dossier OAuth réel reste distinct des fixtures et du déploiement.
+
+## 2026-11-20 — Catalogue des parcours d’admission (#425)
+
+- Raccorde le guide et la console à un catalogue commun. Ajoute les fiches ChatGPT, Claude et Bearer sans modifier les flux OAuth, les routes opérationnelles ni leurs droits.
+
+## 2026-11-16 — Préparation automatique d'une correction G1 documentaire (#406)
+
+- Raccorde l'attestation de déploiement et le Live State à GW‑60/GW‑61 pour proposer une correction bornée de `PRODUCTION_STATE.json` sur GitHub. Le job dédié n'écrit ni dans `main` directement ni sur S1 et ne change pas les permissions du job de déploiement. La mise en service reste à attester. [PR #406](https://github.com/Patricked-code/MCP/pull/406)
+
+## 2026-11-14 — Collecteur pilote d'inventaire CUG (#404)
+
+- Ajoute la commande opérateur `node dist/src/cug/runPilotInventory.js` et le stockage privé d'instantanés dans `/app/data/cug-pilot-inventory`. Identité UAES et couverture CUG vérifiées via GitHub lors de l'exécution, autres apps indiquées non vérifiées. Rapprochement GitRegistry sans écriture ni lancement automatique. Le pilote en production n'est pas encore attesté. [Runbook](docs/governance/cug-webhook-receiver.md).
+
+## 2026-11-14 — Réception webhook CUG (pilote UAES)
+
+- Ajoute une route HTTPS désactivée par défaut, validation HMAC du corps brut et reçus locaux dédupliqués. Aucun appel GitHub, effet GRT, écriture GitRegistry ou lancement de workflow. [Runbook de mise en service](docs/governance/cug-webhook-receiver.md).
+
+## 2026-11-14 — CUG/GRT : questionnaire CASE 1 et reprise (#401)
+
+- Relie le choix du compte, le formulaire et le dossier central GRT. Ajoute une soumission opt-in sur une cible exacte et une lecture de reprise, sans session de code, fusion ni déploiement implicites.
+
+## 2026-11-14 — Admission CUG raccordée au serveur (#401, non déployée)
+
+- Ajoute l’appel MCP et la page dédiée, liés au jeton OAuth exact. La vérification GitHub d’une installation reste en lecture seule. Activation explicite et profil opérateur séparé. [Contrat CUG/GRT](docs/governance/cug-grt-capsule.md).
+
+## 2026-11-14 — Capsule CUG/GRT isolée (#401, non déployée)
+
+- Ajout d’une projection de reprise GRT en lecture seule et de ses tests de non-régression. Autorisation avant lecture, rapprochement du dépôt, du SHA, du handoff et du reçu.
+- CI dédiée classée `NOT_PROVISIONING`. Pas de nouvelle route, d’outil MCP enregistré ni de déclenchement de création. [Contrat et limites](docs/governance/cug-grt-capsule.md).
+
+## 2026-11-10 — PR #396 : deuxième durcissement de l'exécuteur S2
+
+- Refus d'un Live State périmé même si l'ancien verdict était `FULLY_ALIGNED`.
+- Réservation d'une fenêtre de lease supérieure au timeout de la commande SSH, double réobservation de l'admission et refus sur S2 si le verrou expire avant le déplacement ; garde contre une horloge S2 désynchronisée.
+- Contrôle Plesk via entrée fixe et code de sortie capturé, sans risque SIGPIPE `pipefail`.
+- Tests de refus et présence des contrôles. Aucun déploiement ou déplacement effectué.
+
+
+## 2026-11-10 — PR #396 : durcissement du candidat de quarantaine S2
+
+- L'inspection Apache/nginx échoue fermement sur toute erreur de scan, et non seulement en présence d'un match.
+- L'opérateur doit être propriétaire OAuth de la session dédiée, disposer d'un Bootstrap Receipt courant et d'une tâche `IN_PROGRESS` réclamée avec le scope exact et des dépendances terminées.
+- L'empreinte de cible associe SHA-256 de métadonnées et contenus ; la quarantaine doit être privée (mode `0700`, propriétaire root, non-symlink).
+- Ajout des tests de refus correspondants. Mise à jour documentaire append-only des registres `SUIVI.md`, `CHANGELOG.md`, `DECISIONS_LOG.md`.
+- Aucun effacement, redémarrage, changement de secret, fusion ou déploiement n'est induit par ce commit.
+
+
+## 2026-11-10 — Préflight en lecture seule du cache de build historique Funds S2 (candidat)
+
+- Ajout additif de `cleanup_cache_preflight_funds_s2`, enregistré sur la surface `readOnly` du MCP. Cible **fixe**, sans argument utilisateur, accès SSH de lecture seule, taille et métadonnées uniquement, contrôle des symlinks et du `realpath`.
+- Tests `tests/cleanupCacheFunds.test.ts` : cache présent/absent, fail-closed en cas d'observation corrompue, traversée/symlink, et interdiction de suppression. Catalogue `.mcp/function-cartography.json` actualisé.
+- La commande ne prouve ni le rattachement Plesk/runtime ni l'absence d'utilisateurs ; elle ne déplace, ne supprime et ne relance aucun service. Toute décision destructive reste hors périmètre, soumise à l'issue #3 et à une autorisation par cible exacte.
+- Référence de continuité : `SUIVI.md` et `DECISIONS_LOG.md` (10 novembre 2026). PR candidate, non fusionnée/déployée lors de cette inscription.
+
+
+
+## 2026-11-10 — Réconciliation documentaire candidate après PR #391
+
+- Suite à la fusion [PR #391](https://github.com/Patricked-code/MCP/pull/391) au merge `9a14b1cf1e15f7f86a6da6e84c740539793820ce` et à l'observation S1/runtime `running/healthy`, alignement des déclarations SHA et du snapshot d'image dans `PRODUCTION_STATE.json`.
+- Remédiation ciblée au `DOCUMENTATION_DRIFT` de Live State v1260 ; mise à jour documentaire uniquement (JSON canonique autorisé + Markdown), sans changement des outils `cleanup_plan_s1` et `cleanup_plan_s2`, sans déploiement et sans nettoyage.
+- Sources de preuve : `SUIVI.md` (checkpoint 2026-11-10), `DECISIONS_LOG.md`, `PRODUCTION_STATE.json`. Cette nouvelle PR doit réussir la CI et les contrôles indépendants avant fusion.
+
+
+
+## 2026-11-10 — PR #391 : commandes MCP d'inventaire préalable au nettoyage S1/S2
+
+- Ajout **strictement additif et non destructif** des commandes `cleanup_plan_s1` et `cleanup_plan_s2` dans `src/tools/cleanupPlan.ts`, exposées par l'enregistrement existant `src/tools/readOnly.ts`.
+- Les commandes réalisent un inventaire borné en lecture seule de noms de répertoires vhosts et de l'utilisation disque. Les listes historiques de cibles S2 et de sauvegardes servent **uniquement à la revue**, sans conclure qu'un chemin existe ou est supprimable.
+- Protections : domaines issus de `src/config/servers.ts`, originaux Stablecoin S2 intouchables, aucune commande shell libre ni chemin utilisateur, échec fermé en cas d'erreur SSH/inventaire tronqué, sorties `deletionAllowed=false`, `quarantineAllowed=false`, `writesPerformed=false`.
+- Tests de sécurité et non-régression `tests/cleanupPlan.test.ts`, documentation `MCP_TOOLS.md` et cartographie `.mcp/function-cartography.json` synchronisée sur le catalogue généré du code CI.
+- La PR #391 est **candidate uniquement**, non fusionnée et non déployée à cette étape ; CI sur HEAD `3fd053d329bd462ee09b603357757096639ba3dc` réussie ([run 42772896287](https://github.com/Patricked-code/MCP/actions/runs/42772896287)), puis correction documentaire P1 en cours. Revue indépendante et revalidation de l'ultime HEAD exigées avant fusion.
+- Références et preuves : [PR #391](https://github.com/Patricked-code/MCP/pull/391), `SUIVI.md` (checkpoint 2026-11-10), `DECISIONS_LOG.md` (décision d'interdiction des suppressions), `Migration/02_PLAN_MIGRATION_ET_SECURITE.md`.
+
 ## 2026-10-23 — PR #350 : pilote GRT /gouvern et Plesk S1/S2 (non déployés)
 
 - Ajouts sans migration : prévisualisation Plesk, portail GRT authentifié, archive privée épinglée et fournisseur GitHub App optionnel.

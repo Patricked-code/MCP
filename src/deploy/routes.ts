@@ -1,6 +1,8 @@
 import express from 'express';
 import type { Router } from 'express';
 
+import type { G1Evidence } from './g1Documentation.js';
+import type { RuntimeAuthorityEvidence } from './documentaryRuntimeEvidence.js';
 import type { GithubOidcClaims } from './githubOidc.js';
 import {
   buildS1DeployJobId,
@@ -24,6 +26,8 @@ export interface GithubDeployRouteDependencies {
   writeEnabled: () => boolean;
   runWrite: (command: string) => Promise<CommandResultLike>;
   runRead: (command: string) => Promise<CommandResultLike>;
+  readG1Evidence?: (sha: string) => Promise<G1Evidence>;
+  readDocumentaryRuntimeEvidence?: (input:{sha:string;jobId:string;stateVersion:number})=>Promise<RuntimeAuthorityEvidence>;
 }
 
 function bearerToken(value: string | undefined): string | null {
@@ -171,12 +175,18 @@ export function createGithubDeployRouter(dependencies: GithubDeployRouteDependen
     const sha = requestedSha(request.query.sha);
     if (!sha) return jsonError(response, 400, 'invalid_request');
 
+    let claims: GithubOidcClaims | null;
     try {
-      await authenticate(dependencies, request.header('authorization'), sha);
+      claims = await authenticate(dependencies, request.header('authorization'), sha);
     } catch {
       return jsonError(response, 403, 'github_oidc_invalid');
     }
 
+    const g1 = request.query.g1 === '1' && dependencies.readG1Evidence;
+    if (g1 && (typeof claims?.run_id !== 'string' || !/^[0-9]{1,30}$/.test(claims.run_id)
+      || buildS1DeployJobId(claims.run_id, sha) !== request.params.jobId)) {
+      return jsonError(response, 403, 'g1_run_mismatch');
+    }
     let command: string;
     try {
       command = buildS1DeployStatusCommand(request.params.jobId, sha);
@@ -196,6 +206,33 @@ export function createGithubDeployRouter(dependencies: GithubDeployRouteDependen
 
     try {
       const status = parseS1DeployStatus(result.stdout, request.params.jobId, sha);
+      if (g1 && status.status === 'succeeded' && status.phase === 'attested'
+        && status.runtimeRevision === sha && status.rollbackStatus === 'not_needed'
+        && status.healthOk === true && status.oauthOk === true && status.mcpAuthOk === true) {
+        const evidence = await g1(sha).catch((): G1Evidence => ({ status: 'UNVERIFIED', reasonCodes: ['G1_EVIDENCE_READ_FAILED'] }));
+        // This observer is reachable only after the exact-run OIDC check
+        // and successful technical attestation above. Legacy G1 stays intact.
+        if (evidence.status!=='UNVERIFIED'&&evidence.authorityEvidence?.sha===sha) {
+          const binding=evidence.authorityEvidence;
+          try {
+            const read=dependencies.readDocumentaryRuntimeEvidence??
+              (await import('./documentaryRuntimeEvidence.js')).observeDocumentaryRuntimeAuthorities;
+            const runtimeEvidence=await read({sha,jobId:status.jobId,stateVersion:binding.stateVersion});
+            const refreshed=await g1(sha);
+            if(refreshed.status!=='UNVERIFIED'&&refreshed.status===evidence.status&&
+              refreshed.authorityEvidence?.sha===sha&&refreshed.authorityEvidence.stateVersion===binding.stateVersion&&
+              refreshed.authorityEvidence.inventoryDigest===binding.inventoryDigest&&
+              runtimeEvidence.sha===sha&&runtimeEvidence.jobId===status.jobId&&runtimeEvidence.stateVersion===binding.stateVersion) {
+              return response.status(200).json({...status,g1:{...refreshed,runtimeEvidence}});
+            }
+            return response.status(200).json({...status,g1:refreshed});
+          } catch {
+            // A missing auxiliary authority must never be called verified or
+            // invalidate an otherwise legitimate technical deployment.
+          }
+        }
+        return response.status(200).json({ ...status, g1: evidence });
+      }
       return response.status(200).json(status);
     } catch {
       return jsonError(response, 502, 's1_deploy_status_invalid');

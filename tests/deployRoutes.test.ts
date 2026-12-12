@@ -340,3 +340,52 @@ test('GWC-15 self-review: push admission requires bounded same-SHA CI evidence w
     assert.equal(manual.status, 202);
   });
 });
+
+test('G1 projection requires the same OIDC run attested and does not alter legacy status', async () => {
+  let calls = 0;
+  await withServer(dependencies({
+    readG1Evidence: async () => {
+      calls += 1;
+      return { status: 'ALIGNED' };
+    }
+  }), async baseUrl => {
+    const opts = { headers: { authorization: 'Bearer valid-oidc' } };
+    const statusUrl = `${baseUrl}/deploy/github/s1/status/${JOB_ID}?sha=${SHA}`;
+    const ordinary = await fetch(statusUrl, opts);
+    assert.equal(ordinary.status, 200);
+    assert.equal((await ordinary.json()).g1, undefined);
+    const another = await fetch(statusUrl.replace(RUN_ID, '100') + '&g1=1', opts);
+    assert.equal(another.status, 403);
+    assert.equal(calls, 0);
+    const bounded = await fetch(statusUrl + '&g1=1', opts);
+    assert.equal(bounded.status, 200);
+    assert.deepEqual((await bounded.json()).g1, { status: 'ALIGNED' });
+    assert.equal(calls, 1);
+  });
+});
+
+test('documentary runtime observation is bound to the same attested OIDC run and stable Live State',async()=>{
+  const {observeDocumentaryRuntimeAuthorities}=await import('../src/deploy/documentaryRuntimeEvidence.js');
+  const {createEmptyTaskStoreDocument,createEmptySessionStoreDocument,createEmptyLockStoreDocument}=await import('../src/operationalMemory/types.js');
+  const d='d'.repeat(64),at=new Date().toISOString();
+  let calls=0,reads=0;
+  const authority={schemaVersion:1 as const,sha:SHA,observedAt:at,stateVersion:9,inventoryDigest:d,
+    documentationDigest:d,governanceDigest:d,testSuiteDigest:d,catalogueDigest:d,toolCount:160};
+  await withServer(dependencies({
+    readG1Evidence:async()=>{calls++;return {status:'ALIGNED',authorityEvidence:authority};},
+    readDocumentaryRuntimeEvidence:async(input)=>{reads++;return observeDocumentaryRuntimeAuthorities({...input,readers:{
+      registry:async()=>({available:true,sourceSchemaVersion:1,digest:d,candidateDigest:d,mappings:[],projects:[],activationReadiness:[]}),
+      tasks:async()=>createEmptyTaskStoreDocument(),sessions:async()=>createEmptySessionStoreDocument(),locks:async()=>createEmptyLockStoreDocument()
+    }});}
+  }),async baseUrl=>{
+    const opts={headers:{authorization:'Bearer valid-oidc'}};
+    const url=baseUrl+'/deploy/github/s1/status/'+JOB_ID+'?sha='+SHA+'&g1=1';
+    assert.equal((await fetch(url.replace(RUN_ID,'100'),opts)).status,403);
+    assert.equal(reads,0);
+    const response=await fetch(url,opts);
+    const body=await response.json();
+    assert.equal(body.g1.runtimeEvidence.jobId,JOB_ID);
+    assert.equal(body.g1.runtimeEvidence.semanticCoverageComplete,false);
+    assert.equal(reads,1);assert.equal(calls,2);
+  });
+});

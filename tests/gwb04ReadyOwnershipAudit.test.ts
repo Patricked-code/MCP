@@ -6,22 +6,19 @@ const json = async (path: string): Promise<any> => JSON.parse(await readFile(pat
 test('GWB04 18 READY remains program-ordered planning evidence, not a Task Queue or claim', async () => {
   const backlog = await json('docs/governance/program-backlog-convergence.json');
   const audit = await json('docs/governance/gwb04-ready-ownership-20261015.json');
-  const original = backlog.taskBlueprints.map((v: any, i: number) => ({ ...v, ordinal: i })).filter((v: any) => v.readiness?.state === 'READY');
+  // The dated 15 October ownership report is a historical receipt, not live readiness.
+  const map = await json('docs/governance/mcp-priority-convergence-map-20261015.json');
+  const historical = map.planningSnapshot.allBlueprintsInExistingProgramOrder;
+  assert.equal(historical.length, 94);
+  assert.deepEqual(backlog.taskBlueprints.slice(0, historical.length).map((v: any) => v.id),
+    historical.map((v: any) => v.id));
+  const original = historical.filter((v: any) => v.planningStateAsObserved === 'READY')
+    .map((v: any) => ({ ...v, ordinal: v.programOrdinal }));
   assert.equal(audit.kind, 'GWB04_18_READY_BLUEPRINTS_WORK_OWNERSHIP_RECONCILIATION_NON_AUTHORITATIVE');
   assert.equal(original.length, 18);
   assert.equal(audit.readyInExistingProgramOrder.length, original.length);
   assert.deepEqual(audit.readyInExistingProgramOrder.map((z: any) => z.id), original.map((z: any) => z.id));
-  // This GWB04 snapshot predates the additive A3.3 OAuth blueprint. Its 18
-  // READY items and historical ordinals must remain unchanged; the newer
-  // BLOCKED candidate contributes no READY/claim or runtime permission.
-  const a33Ordinal = backlog.taskBlueprints.findIndex((item: any) => item.id === 'TB-W3-A3-03');
-  assert.equal(a33Ordinal, 14);
-  assert.equal(backlog.taskBlueprints[a33Ordinal].readiness?.state, 'BLOCKED');
-  assert.equal(backlog.taskBlueprints.length, 95);
-  assert.deepEqual(
-    audit.readyInExistingProgramOrder.map((z: any) => z.programOrdinal),
-    original.map((z: any) => z.ordinal - (z.ordinal > a33Ordinal ? 1 : 0))
-  );
+  assert.deepEqual(audit.readyInExistingProgramOrder.map((z: any) => z.programOrdinal), original.map((z: any) => z.ordinal));
   assert.equal(audit.readyInExistingProgramOrder.every((z: any) => z.readinessClaim === 'PLANNING_READY_NOT_PERMISSION'), true);
   assert.equal(audit.readyInExistingProgramOrder.every((z: any) => z.backendRuntimeCertified === false && z.currentCodeAndAssertionsVerified === false), true);
   assert.equal(audit.scope.ownershipClaimedByThisReport, 0);

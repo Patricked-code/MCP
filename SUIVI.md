@@ -1,4 +1,158 @@
 # SUIVI.md
+
+## 2026-12-02 — Lot CAT groupe (#235)
+
+Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.
+
+## 2026-12-02 — Extension du catalogue natif MCP (#504)
+
+- Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.
+- CI de la branche du commit `233866fe85b1595dfe0f1cc0e70d6413bb703152` : [run 46801722792](https://github.com/Patricked-code/MCP/actions/runs/46801722792), 1738 tests réussis, zéro échec ; cartographie conforme au générateur. Ces preuves portent sur le candidat précédent, pas sur le nouveau HEAD documentaire ni sur un déploiement.
+- **NEXT_ACTION** : vérifier la CI du HEAD de la PR #504 et résoudre les remarques réelles, fusion protégée si admise, Governed Deploy puis attestation serveur/client des trois outils. Pas de DONE anticipé.
+
+
+## 2026-12-02 — Rapprochement des bibliothèques de capacités (programme #235)
+
+- Source de besoins commune `MCP-EXT-CATALOGUE-20261202-02` : [index versionné des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json). Comparaison informatique : les 967 noms candidats de la matrice initiale sont exactement ceux de la consolidation ; 120 autres noms natifs à préserver, 61 groupes et 974 occurrences sources. Les identifiants MCP-CAP/MCP-NATIVE existants sont conservés.
+- Les cinq fichiers sources, dont les deux originaux, sont conservés et relus octet pour octet dans le dossier documentaire WealthtechDrive du projet WT-PROJECT-MCP-001. L'index public ne contient que les identifiants, familles et empreintes de provenance ; aucun secret, état d'autorité, Task, claim, lock ou permission n'est créé. Live State V1700 observé FULLY_ALIGNED, 164 outils enregistrés ; les preuves précédentes #502/#504 sont conservées.
+- **NEXT_ACTION** : rapprocher chaque lot des implémentations et des chantiers propriétaires avec les autorités Program Backlog V2, PR et checkpoints #235 ; réutiliser avant de créer, déclarer le périmètre indépendant avant écriture, certifier les effets et l'exposition client. Ne pas traiter les 1087 noms comme 1087 nouveaux endpoints ni présumer d'un ACK d'une autre conversation.
+
+## 2026-11-21 — Mission de résolution des registres : ancrage global et reprise sans perte (#430)
+
+- **Projet** : `WT-PROJECT-MCP-001` ; **mission** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` ; **enfant** : `WT-MCP-AUTONOMY-24X7-20261121-01`, sans second moteur de mémoire, GitRegistry ou Governed Task Queue.
+- **Chemin de reprise obligatoire** : [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md) (section **ANCRAGE NON RÉÉCRIVABLE — avant la parenthèse G1/E2**), [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md), [audit de couverture](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__COVERAGE_AUDIT.md). Rattacher toute nouvelle intention aux 56 opérations existantes avant de créer une autre tâche.
+- **Périmètre parent conservé** : rapprochement des projets/dépôts, GitRegistry, observations CUG, GRT, P2, dépendances, cockpit multi-projets et GitHub Insights. Le worker UAES est un sous-chantier futur, non attesté opérationnel.
+- **Parenthèse G1/E2 distincte** : #434 et #439 fusionnées (SHA `58e9a897…` puis `41a9239a…`) ; la branche #430 propose la reprise G1 après déploiement sur 16 tentatives dans 180 s, sans promotion de `UNVERIFIED`. CI/révision, revue et déploiement final doivent être réobservés ; ne pas annoncer `FULLY_ALIGNED` sur un état ancien.
+- **E2 issue #359** : journal historique append-only d'admissions/reprises, POST serveur refusé HTTP 403. La récupération canonique `MCP-PILOT-E2-01-CONT-20261030-ROOT-01` est possible en lecture seule mais `PARTIAL` (`LEGACY_CHECKPOINT_REQUIRES_MANIFEST`). Aucun reçu d'admission nouveau n'est attesté. Une éventuelle migration vers le journal opérationnel existant exige équivalence et readback vérifiés.
+- **NEXT_ACTION** : fermer la correction G1 via CI/revue/merge/Deploy/Live State réels, traiter le journal E2 selon son autorité puis **reprendre la mission à l'ancrage pré-parenthèse**, sans mélanger les autres PR. [décisions locales](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__DECISIONS.md)
+
+
+## 2026-11-20 — CUG, B1 attesté et vérification opérateur B2
+
+- **B1 en service sur S1** : [déploiement MCP #206](https://github.com/Patricked-code/MCP/actions/runs/44663633992) sur `ea4d043592df22b9530d0850535815d6091b8dec`. La [preuve opérateur dans #407](https://github.com/Patricked-code/MCP/pull/407) confirme la projection privée du reçu UAES réel et l'arbre Git propre.
+- **B2, tranche opérateur** : un dépôt explicitement borné par installation, propriétaire et ID stable. Réutilise le collecteur et le stockage de A sans changer le webhook ni le consommateur B1. La collecte automatique hors UAES reste à traiter et aucun rapprochement n'est un rattachement.
+- **NEXT_ACTION** : CI, revue et déploiement sur le SHA exact, puis vérifier un deuxième dépôt CUG par la commande du runbook. Ne pas extrapoler ce résultat à l'ensemble de l'organisation, à S1/S2 ou à la création via GRT.
+
+## 2026-11-20 — CUG, recette du cockpit de preuves GRT/GRGS (#423)
+
+- **Continuité** : `WT-MCP-CUG-GRT-20261114-01`. Le [cockpit finement raccordé](docs/governance/cug-grt-capsule.md#recette-du-cockpit-cuggrtgrgs) lit la capsule depuis une admission CUG prouvée. Le dossier central, l’existence du dépôt, le checkpoint local, le reçu et la classification sont des preuves séparées.
+- **Preuves de ce lot** : RED avant ajout du cockpit, puis GREEN sur des comptes et sources GitHub simulés, avec refus d’une autre admission et sans création. La CI, la fusion et Governed Deploy restent des preuves distinctes de la recette réelle.
+- **NEXT_ACTION** : vérifier le SHA chargé et lire un dossier déjà autorisé depuis le client OAuth CUG prévu, sans soumission. Une entrée CUG qui répond 404 n’atteste ni admission ni preuve GRGS en production.
+
+## 2026-11-20 — Catalogue d’admission et connexions clientes (#425)
+
+- Le [catalogue CUG/GRT](https://mcp.wealthtechinnovations.com/guide/cug-grt) et la console utilisent une projection commune. Le parcours historique ChatGPT OAuth/PKCE est retrouvé, ainsi que le Bearer, les autres clients et les admissions de travail. Les URL existantes de #426 sont conservées.
+- RED/GREEN couvre la visibilité des fiches et leurs barrières. Aucun résultat de fixture ne constitue une admission S1 réelle.
+- NEXT_ACTION : après CI et déploiement autorisés, vérifier une connexion ChatGPT depuis un client réel, puis une admission CUG sur un dossier autorisé séparé.
+
+## 2026-11-20 — CUG, clôture A et candidat B1 (WT-MCP-CUG-GRT-20261114-01)
+
+- **A validé sur UAES** — collecteur #404 exécuté sur S1, webhook #403 signé, livraison réelle `202`, rejeu `204` avec reçu unique confirmé. Les preuves et la séparation avec la création GRT sont dans le [runbook CUG](docs/governance/cug-webhook-receiver.md#reprise-wt-mcp-cug-grt-20261114-01--b1-consommateur-automatique-uaes).
+- **B1 candidat** — raccord automatique opt-in sur l’installation pilote. Journal existant en lecture seule, publication locale privée reprise par identifiant, aucun effet GitRegistry, Plesk ni GRT. Pas d’activation ni de déploiement dans ce changement.
+- **NEXT_ACTION** — CI et revue sur le SHA exact du candidat, puis mise en service gouvernée du consommateur UAES et vérification d’une projection unique. L’élargissement B2, le rapprochement C et le pilote GRT D restent distincts.
+
+## 2026-11-16 — Réconciliation documentaire G1 après déploiement (#406)
+
+- **Raccord** : [PR #406](https://github.com/Patricked-code/MCP/pull/406), basée sur `540a8f0a3b5b15483abb17438e3e74cdb35bcf45`. Après attestation du Governed Deploy, l'observation Live State du même run alimente GW‑60/GW‑61. En cas de dérive documentaire seule et de preuve fraîche, le job peut préparer un commit limité à `PRODUCTION_STATE.json` et ouvrir une PR brouillon, sans fusion. Le suivi de déploiement et le résultat documentaire sont distincts.
+- **À distinguer** : [#405](https://github.com/Patricked-code/MCP/pull/405) corrige le snapshot après #404. Elle n'active pas le raccord G1 et ne doit pas être dupliquée. Pas de preuve d'exécution réelle de #406 ni de configuration de son identité d'écriture à ce stade.
+- **NEXT_ACTION** : CI et revue du HEAD exact, puis intégration autorisée et vérification sur un déploiement attesté avec l'identité GitHub App bornée. L'acceptation exige une seule PR documentaire ou une reprise explicite d'une PR existante, aucun effet si les preuves divergent, puis une observation sans drift après intégration du correctif.
+
+## 2026-11-14 — Collecteur d'inventaire CUG, pilote UAES (#404)
+
+- **Périmètre** : la [PR #404](https://github.com/Patricked-code/MCP/pull/404) ajoute une commande opérateur indépendante du webhook. Elle vérifie l'appartenance du dépôt UAES à l'installation CUG, conserve un instantané local privé et propose un rapprochement en lecture avec le GitRegistry existant. Les autres GitHub Apps restent non vérifiées.
+- **Preuves** : collecteur testé avec des réponses GitHub simulées et [CI de la base de revue](https://github.com/Patricked-code/MCP/actions/runs/43575805313) verte sur `6dfa572b0542ab7837680ba72245a8adb322774f`. Le [déploiement attesté de #403](https://github.com/Patricked-code/MCP/actions/runs/43575654205) concerne le récepteur, pas le collecteur. Ni exécution réelle du collecteur, ni livraison GitHub pilote attestées.
+- **NEXT_ACTION** : vérifier la CI et les fils de revue du HEAD exact de #404. Une fois le collecteur déployé, exécuter le [pilote opérateur](docs/governance/cug-webhook-receiver.md#collecteur-pilote-opérateur--aucune-activation-automatique) avec l'installation et la clé CUG attestées. Aucun rattachement S1/S2 ni droit de provisioning n'est déduit du rapprochement.
+
+## 2026-11-14 — Webhook CUG, registre d'entrée extensible (#403)
+
+- **Suite du mandat** : réutilise [la même PR #403](https://github.com/Patricked-code/MCP/pull/403) après CI du premier lot. Reçus v1 compatibles, observations v2 typées et suggestion d'inventaire sans effet. Les métadonnées du pilote sont signalées non vérifiées par API.
+- **NEXT_ACTION** : valider la CI du nouvel exact HEAD et la revue, puis attester la réception sur S1 avant de raccorder le collecteur et son candidat GitRegistry. Aucune décision de provisioning ne dérive du webhook seul.
+
+## 2026-11-14 — Webhook CUG, premier lot de réception
+
+- **Origine** : mandat propriétaire pour la collecte GitHub, distinct de l'admission CUG/GRT [#401](https://github.com/Patricked-code/MCP/pull/401). Préflight MCP lecture seule à 08:40 Paris : GitHub, S1 et runtime alignés sur `9e6223f51d320c7bf80a15a7229174db8c655011`. Ce constat est historique et ne vaut pas attestation de ce lot.
+- **Périmètre** : route et journal local opt-in, ciblés sur l'identifiant UAES et une installation CUG à vérifier. Pas de collecteur, de claim runtime, de changement S1 ou de réglage de l'app. [Runbook et preuves attendues](docs/governance/cug-webhook-receiver.md).
+- **NEXT_ACTION** : vérifier la CI et la revue sur le HEAD exact, puis faire attester un Governed Deploy autorisé avant de configurer une livraison GitHub réelle.
+
+## 2026-11-14 — CUG/GRT : questionnaire et reprise centrale (#401)
+
+- **Continuité** `WT-MCP-CUG-GRT-20261114-01`. Le compte vérifié ouvre le questionnaire CASE 1. Les consentements de publication et de création sont distincts. La soumission et la reprise centrale sont bornées à une cible configurée, sans toucher à `/gouvern`.
+- **NEXT_ACTION** : CI/revue exact-HEAD de MCP #401 et admission du contrat GRT #343, puis test séparé sur cible autorisée. Ni activation S1 ni lancement du premier pilote ne sont attestés.
+
+## 2026-11-14 — Raccordement réel de l’admission CUG à MCP (#401)
+
+- **Continuité** `WT-MCP-CUG-GRT-20261114-01`. Le serveur intègre le nouveau point d’entrée MCP et la page App ID + Bearer. Fonction désactivée par défaut. Pas de session gouvernée, de création GRT ou de mutation de `/gouvern`.
+- **NEXT_ACTION** : valider la CI et la revue exactes, puis déployer par le circuit existant après admission et vérifier séparément le profil protégé CUG et son test réel. [Contrat et retrait](docs/governance/cug-grt-capsule.md).
+
+## 2026-11-14 — Capsule CUG/GRT, reprise isolée (#401)
+
+- **Continuité** `WT-MCP-CUG-GRT-20261114-01`. Branche `mcp/cug-grt-capsule-20261114`. [Contrat et point de reprise](docs/governance/cug-grt-capsule.md).
+- Capsule de lecture testée en isolation. Aucun montage MCP, appel réel CUG, dépôt d’essai ou changement du pilote `/gouvern`. La PR reste distincte de la réconciliation #400.
+- **NEXT_ACTION** : valider la CI et la revue du nouveau HEAD, puis tester le raccordement au contrat GRT sans créer de dépôt avant disponibilité et validation du workflow CUG/GRT #343.
+
+## 2026-11-10 — PR #396 : deuxième passe P1/P2 d'admission S2
+
+- Après le correctif des cinq premiers constats, une nouvelle revue du SHA `1828ac3bbe584c1ddfb89db0e9bfdd0ce056066e` a soulevé trois risques : Live State `STALE` malgré un ancien alignement, expiration du verrou pendant les préflights SSH et faux négatif Plesk par `grep -q` + `pipefail`.
+- Correctifs candidats : exigence `freshness=CURRENT` à chaque admission ; contrôle de lease > 140 s à l'entrée ET après l'inspection ; délai absolu vérifié sur S2 juste avant `mv` ; contrôle de dérive horloge ; `grep` Plesk via here-string sans pipeline et statut `1` exclusivement pour « absent ».
+- Aucune mutation S2, aucun changement de secrets, aucun détachement Regulatory ; pas de fusion ni déploiement revendiqué.
+- **NEXT_ACTION** : valider CI sur le nouveau SHA exact, documenter les threads corrigés et obtenir la revue indépendante post-correctif, puis seulement évaluer merge/deploy et admission opérationnelle.
+
+
+## 2026-11-10 — PR #396 : correction des cinq constats de revue avant fusion du nettoyeur gouverné S2
+
+- **Référence** : [PR #396](https://github.com/Patricked-code/MCP/pull/396), branche `mcp/s2-governed-quarantine-executor-20261110`. Le propriétaire a fait approuver le commit `9973a46803101da74b80479f4fe87420e196b149` par `Wealthtechinnovations`; les commentaires de revue automatique ont identifié cinq défauts. L'approbation de l'ancien commit **ne certifie pas** les corrections ultérieures.
+- **Correction P1 / configurations** : distinguer le retour grep `1` (absence vérifiée) de `0` (mapping) et `2+` (échec d'inspection) ; toute erreur de lecture bloque.
+- **Correction P1 / admission** : exige un Bootstrap Receipt valide, non expiré, lié à la session/projet/version courante, et une tâche gouvernée `IN_PROGRESS`, possédée par cette session, avec scope exact `resource:s2-cleanup/<key>` et dépendances `DONE`. Le WRITE shadow n'est pas une autorisation.
+- **Correction P2 / fingerprint** : ajouter les empreintes SHA-256 du contenu de tous les fichiers réguliers à la preuve des métadonnées ; réobserver sous `flock` juste avant le déplacement.
+- **Correction P1 / confidentialité** : `umask 077`, création et vérification de la racine de quarantaine `0700`, propriétaire root et absence de liens symboliques avant le déplacement.
+- **Contrat** : cinq chemins enfants S2 seulement, jamais la racine de l'abonnement `wealthtechinnovations.ci` ni les domaines protégés ; ni mots de passe, ni modification de Regulatory, ni purge définitive. Le déplacement sur le même volume n'économise pas d'espace disque.
+- **Statut de ce checkpoint** : corrections candidates sur branche, ni merge ni déploiement ni exécution S2 attestés ; pas de nouveau claim runtime revendiqué. **NEXT_ACTION** : confirmer tests CI exact SHA, résoudre les cinq constats, obtenir une revue indépendante sur le dernier commit, puis fusion/déploiement gouvernés autorisés ; préflight live et approbation d'empreinte par cible avant toute action.
+
+
+## 2026-11-10 — Caches historiques Funds S2 : préflight borné en lecture seule
+
+- **Continuité propriétaire** : `WT-PROJECT-MCP-001`, nettoyage de caches historiques autorisé **comme catégorie de diagnostic** et non comme suppression de chemins présumés inutilisés. Issue d'autorité existante : [#3](https://github.com/Patricked-code/MCP/issues/3), checkpoint antérieur `#issuecomment-6762376212`.
+- **Observation S2** : racine disque 96 % ; domaine `funds.chainsolutions.fr` encore servi par Plesk au sein de l'abonnement partagé `chainsolutions.fr` ; certificat HTTPS Funds non conforme, API Funds répond 502 ; erreurs historiques `Primary script unknown`. Cela n'atteste pas l'inactivité du cache ni de l'application.
+- **Code candidat** : `cleanup_cache_preflight_funds_s2` est une extension additive du point d'entrée read-only existant, sans shell libre ni chemin paramétrable. Elle mesure uniquement les métadonnées et la taille du cache fixe de l'ancien sous-répertoire Funds, vérifie `realpath` et symlinks, et renvoie toujours `deletionAllowed=false`, `quarantineAllowed=false`.
+- **Aucune écriture serveur** : ni cache vidé, ni archive Plesk touchée, ni redémarrage, ni nouvelle session gouvernée, ni interaction avec Regulatory.
+- **Règle anti-collision** : PR #392 documente la réconciliation des SHA de production sur une branche distincte ; la présente PR ne peut fusionner sans vérification de base/HEAD, résolution des éventuels conflits documentaires et revue indépendante.
+- **NEXT_ACTION** : CI exacte sur ce lot, revue indépendante, merge/deploy gouvernés si admis ; exécuter ensuite le préflight read-only, obtenir le mapping Plesk/runtime et les preuves privées de sauvegarde/rollback avant de proposer le moindre déplacement ou effacement.
+
+
+
+## 2026-11-10 — Suite PR #391 : alignement documentaire post-fusion, branche docs-only
+
+- **Entrée :** suite du mandat `WT-PROJECT-MCP-001` ; PR #391 fusionnée à `main` le 2026-11-10 07:52:23Z, merge exact `9a14b1cf1e15f7f86a6da6e84c740539793820ce`.
+- **État direct MCP / S1** : `mcp_reconcile_governed_context` à 07:55:02Z, Live State v1260 : GitHub main = S1 main/origin = Docker runtime = SHA `9a14b1cf1e15f7f86a6da6e84c740539793820ce`; conteneur `wealthtech_mcp_ssh_bridge` `running/healthy`, arbre S1 propre, aucune écriture SSH. Le catalogue runtime contient `cleanup_plan_s1` et `cleanup_plan_s2` (plans en lecture seule).
+- **Limite de la preuve** : les identifiants du job GitHub Actions CI `main` et du job Governed Deploy OIDC n'ont **pas** encore été récupérés ; l'alignement runtime exact-SHA ne vaut pas reçu de workflow de déploiement. Aucune exécution directe des deux commandes nouvellement exposées n'a été attestée depuis ce client.
+- **Écart observé** : Live State = `RECONCILIATION_REQUIRED`, seule contradiction `DOCUMENTATION_DRIFT` ; `PRODUCTION_STATE.json` déclarait encore le SHA historique `82b7b574fe855b71e44bcf1e3f1b0f18aa7cd4d6` (PR #387). Aucun drift fonctionnel GitHub/S1/runtime.
+- **Correction candidate** : dans la branche documentaire distincte, actualiser exclusivement les déclarations d'observation vérifiées de `PRODUCTION_STATE.json` vers le merge #391. Les autres champs historiques de provenance restent intacts. Ce commit et ces lignes Markdown sont des descendants `docs_only` au sens de `src/liveState/collect.ts`, sans modification code ni runtime.
+- **Gouvernance** : aucune nouvelle session, task, claim, lock, fusion, déploiement, suppression, restauration ou opération sur Regulatory. Les archives Plesk S2 restent protégées.
+- **NEXT_ACTION** : valider CI de la PR docs-only, obtenir revue indépendante, fusionner par voie gouvernée, confirmer Governed Deploy exact SHA et Live State `FULLY_ALIGNED`; enfin vérifier l'invocation de `cleanup_plan_s1/s2` sur un client qui découvre leur catalogue actualisé, sans écriture.
+
+
+
+## 2026-11-10 — PR #391 : reprise, constat P1 et correction documentaire additive
+
+- **Observation GitHub vérifiée** : PR #391 prête pour revue (`draft=false`), non fusionnée, base `main@b2cdeaa116b22546ca15c2fb9fd6dcc7e215efb7`, HEAD initialement validé `3fd053d329bd462ee09b603357757096639ba3dc` par CI `42772896287` SUCCESS. Cette ancienne CI ne valide pas les nouveaux commits documentaires.
+- **Finding P1 de revue** : les deux nouvelles commandes étaient absentes de `CHANGELOG.md` et `DECISIONS_LOG.md`, malgré la règle `AGENTS.md`. Le constat est repris sans déléguer d'exécution à l'auteur du commentaire.
+- **Correction** : documentation ajoutée à `CHANGELOG.md` et `DECISIONS_LOG.md` dans la même branche/PR, sans modifier le comportement de `cleanup_plan_s1/s2`, la Task Queue, les sessions, les locks ou le runtime.
+- **Réconciliation S1/GitHub** : `main`/S1/runtime `FULLY_ALIGNED` sur `b2cdeaa116b22546ca15c2fb9fd6dcc7e215efb7`. Le contexte MCP retournait encore une session Regulatory et un `bootstrap_expired`; aucune prise de possession ni écriture MCP S1.
+- **Audit infrastructure read-only** : S2 : 155 Go, 142 Go utilisés, 7,1 Go disponibles (96 %) ; S1 : 77 Go, 56 Go utilisés, 18 Go disponibles (77 %). Deux archives Plesk S2 `chainsolutions.fr` de ~7,43 Go et ~7,41 Go repérées. **Ni leur redondance, ni leur restauration, ni leur admissibilité à la suppression ne sont vérifiées**.
+- **Décision** : `NO_DELETE`, `NO_MIGRATION`, `NO_RESTART` ; conserver toutes les sauvegardes et dépendances actuelles. Aucune commande de purge ajoutée.
+- **NEXT_ACTION** : vérifier la CI sur le HEAD issu des corrections P1, obtenir une validation indépendante, puis fusion gouvernée avec HEAD attendu et constater le SHA de merge ; seulement ensuite Governed Deploy MCP et attestation S1/runtime avant utilisation des commandes en lecture seule. L'étude de suppression/quarantaine relève d'un lot gouverné séparé, après preuve Plesk/backup/rollback et consentement ciblé.
+
+
+## 2026-11-10 — PR #391 : plan de nettoyage S1/S2 non destructif, non fusionné
+
+- **Mandat propriétaire** : ajouter des commandes de nettoyage au MCP. Première tranche additive en lecture seule, sans activation de purge et sans modification des serveurs.
+- **Périmètre** : branche `mcp/cleanup-readonly-s1-s2-20261110`, PR #391 DRAFT, base GitHub/S1/runtime `b2cdeaa116b22546ca15c2fb9fd6dcc7e215efb7` observée `FULLY_ALIGNED` avant intervention GitHub.
+- **Code** : `src/tools/cleanupPlan.ts` expose `cleanup_plan_s1` et `cleanup_plan_s2`; enregistrement additif via `src/tools/readOnly.ts`; tests `tests/cleanupPlan.test.ts`.
+- **Documents** : `MCP_TOOLS.md` précise les états, limites et prérequis ; catalogue `.mcp/function-cartography.json` actualisé pour les deux nouveaux outils (147 enregistrements selon CI). Une entrée additionnelle observée dans le catalogue du runtime, `mcp_issue_plesk_web_pairing_proof`, n'est pas présente dans la génération du code CI et reste hors périmètre de la PR.
+- **Protection** : cibles S2 historiques uniquement comme `REVIEW_ONLY_NOT_AUTHORIZED`; domaines protégés S1/S2 et originaux Stablecoin S2 conservés ; aucun effacement, vidage, migration, redémarrage, secret, nouvelle session ni attribution runtime.
+- **Statut** : code et tests proposés dans PR ; CI/revue exact-head et déploiement non attestés ; `deletionAllowed=false`.
+- **NEXT_ACTION** : contrôler CI et tests de sécurité sur HEAD de PR #391, corriger les écarts, obtenir revue indépendante. Ne pas fusionner sans accord propriétaire ; aucun Governed Deploy sans admission. Définir ultérieurement les exécuteurs destructifs avec inventaire exact, mapping Plesk, sauvegarde/restauration, rollback/quarantaine, autorisation ciblée, session/claim/locks et preuve post-action.
+
 ## 2026-10-23 — PR #350 : pilote GRT /gouvern et provisioning S1/S2, non fusionnés
 
 - Mandat : étendre sans migration le MCP existant, point d'ancrage issue #349 et PR #350. Baseline main/S1 `a3df3b0`, GRT `eb74f16b6c8bbe63658666095f6c97fb32aaa303`. Aucun déploiement S1 effectué.
@@ -2239,3 +2393,61 @@ Date : 2026-08-29
 - Les chemins existants non remplaçables comme blob échouent fermé via `GITHUB_EXISTING_PATH_NOT_REPLACEABLE_BLOB`.
 - Gouvernance : `TASK-20260920-001` reste bloquée jusqu’au HEAD documentaire final vert et à la résolution explicite des deux review threads. Aucun merge `main`, aucune mutation S1/runtime et aucun déploiement n’ont été effectués.
 - NEXT_ACTION : valider le HEAD final après traçabilité documentaire, répondre/résoudre les deux threads P1/P2, réobserver `main` + ruleset + check `validate`, puis seulement réouvrir l’admission de merge.
+
+## POINT DE REPRISE HISTORIQUE — 2026-11-24T07:27:17.502Z
+
+**Navigation active du dépôt MCP — 24 novembre 2026.** Cette section est le point de reprise documentaire explicite ; les entrées datées précédentes restent des preuves historiques. Rechercher cette section par son titre, et non le premier SHA ou le premier NEXT_ACTION trouvé dans le journal. Elle ne se substitue ni aux continuités locales, ni à l'autorité Live State, ni à la file de tâches gouvernées.
+
+- **Projet** : `WT-PROJECT-MCP-001`.
+- **Mission en cours de cette intervention** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01`, sous-chantier `WT-MCP-GLOBAL-RECONCILIATION-20261121-01` ; [issue #441 et checkpoints](https://github.com/Patricked-code/MCP/issues/441). Ce point ne remplace pas les autres chantiers actifs.
+- **Dernière preuve de stabilité avant le lot #464** : Live State v1514 à 2026-11-24T04:12:47.670Z, GitHub/S1/runtime au SHA `5702694f1ebee3162fc5898772301f2104d8bc1f`, healthy, FULLY_ALIGNED. Preuve historique, à réobserver.
+- **Évolution intégrée** : [PR #464](https://github.com/Patricked-code/MCP/pull/464), CI exacte [45323994952](https://github.com/Patricked-code/MCP/actions/runs/45323994952) SUCCESS, fusion `3f4bbd7acd841f0f59816de621b12d6f1e726806`. À 2026-11-24T04:15:30.677Z, GitHub avait avancé, S1/runtime étaient encore sur l'ancien SHA ; [Governed Deploy #45324905246](https://github.com/Patricked-code/MCP/actions/runs/45324905246) en cours à cette observation. Ne pas déclarer ce déploiement réussi sans nouvelle preuve.
+- **Dernière observation opérationnelle attestée** : Live State v1522, 2026-11-24T07:27:17.502Z, GitHub main/S1/origin/runtime `b3f11c0ba4bb3ba01a927413b12f1c361741abe0`, healthy, FULLY_ALIGNED, aucune contradiction. [PR #466](https://github.com/Patricked-code/MCP/pull/466) fusionnée ; la [comparaison](https://github.com/Patricked-code/MCP/compare/3f4bbd7acd841f0f59816de621b12d6f1e726806...b3f11c0ba4bb3ba01a927413b12f1c361741abe0) confirme que seul PRODUCTION_STATE.json a changé. Ceci ne certifie pas la couverture documentaire exhaustive.
+- **Candidat SUIVI / Loopback** : [PR #465](https://github.com/Patricked-code/MCP/pull/465), tests additionnels et correction du lecteur de checkpoints Markdown (commits `1a028f02ab88ea7f8fa13d8b01b7bd17f38e9d98` et `66f2aa302240c81b8d2a28bc34d01f488ce769ed`). CI du nouvel ensemble et intégration non encore attestées à ce checkpoint.
+- **Travaux ouverts** : réconciliation #462 et validation native G1 ; équivalences documentaires et raccordement des admissions ; propagation effective, autorités Operational Memory/CUG/GWC/UAC/Program Backlog et garde terminale. Certification exhaustive non acquise.
+- **NEXT_ACTION** : réobserver GitHub/S1/runtime, vérifier CI et revue du HEAD exact de #465, absence de collision, puis promotion gouvernée et rapport documentaire post-deploy ; réconcilier #462 ensuite, résoudre les obligations résiduelles par niveau et raccorder l'écriture Loopback aux événements autorisés. Ne pas répéter les travaux attestés ni confondre lecture structurelle et certification sémantique.
+- **Relecture** : [Loop Engineering](LOOP_ENGINEERING.md), [source fondatrice](memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md), [Loopback historique](memory/LOOPBACK_WEALTHTECH_CURRENT.md), [suivi mémoire](memory/SUIVI_MEMORY.md), [continuité de la mission](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md) et [plan de réalisation](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md).
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T07:27:17.502Z",
+  "observedMainSha": "b3f11c0ba4bb3ba01a927413b12f1c361741abe0",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+La projection structurée ci-dessus sert à localiser le prochain point de lecture. Elle ne constitue pas une preuve de fraîcheur, une admission, une attribution de tâche, une autorisation d'exécution ou une attestation de clôture. Les mises à jour ultérieures doivent préserver les checkpoints antérieurs en les reliant à la continuité propriétaire et ne remplacer que le point courant après vérification des preuves et des collisions.
+
+## POINT DE REPRISE COURANT
+
+**Navigation automatique proposée — observation de déploiement exacte.**
+Le checkpoint précédent et son contenu sont conservés comme historique. Cette observation ne remplace ni les autorités opérationnelles ni les continuités locales.
+
+- Continuité de navigation conservée : WT-MCP-GLOBAL-RECONCILIATION-20261121-01.
+- Issue de preuve existante : #441.
+- SHA observé : 27b4e9575b2ba2c8002ac82ab7a9681d404b71f8 ; Live State v1557 ; observation 2026-11-24T10:26:27.230Z.
+- Governed Deploy : run 45373939000 ; job mcp-s1-45373939000-27b4e9575b2b ; six comparaisons d’autorités concordantes ; G1 ALIGNED.
+- Empreinte de l’observation runtime : e2e903caa2edbeb892fb8d1da17ff539367e862cd11dd2ac115bf1180823f1f7.
+- Verdict documentaire au moment de l’observation : DOCUMENTARY_CLOSURE_PENDING. **La certification exhaustive n’est pas acquise.**
+- Obligations ouvertes : SEMANTIC_AND_RUNTIME_REGISTRY_COVERAGE_UNVERIFIED.
+- NEXT_ACTION : REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY ; lire les preuves de l’issue existante et le plan commun, ne pas inférer de mandat ou de Task runtime.
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T10:26:27.230Z",
+  "observedMainSha": "27b4e9575b2ba2c8002ac82ab7a9681d404b71f8",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+Le prochain agent revalide les preuves et les propriétaires avant toute intervention. Cette section ne déclare aucun travail DONE.

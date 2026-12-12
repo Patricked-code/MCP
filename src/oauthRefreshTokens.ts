@@ -1,4 +1,5 @@
-import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { closeSync, constants, fstatSync, openSync, readSync } from 'node:fs';
 
 import { z } from 'zod';
 
@@ -6,6 +7,8 @@ import { env } from './config/env.js';
 import { createAtomicJsonStore } from './operationalMemory/atomicStore.js';
 
 export const DEFAULT_OAUTH_REFRESH_GRANT_STORE_PATH = '/app/data/mcp-oauth-refresh-grants.json';
+export const DEFAULT_OAUTH_REFRESH_INTEGRITY_KEY_PATH = '/app/secrets/mcp-oauth-refresh-integrity-key';
+const INTEGRITY_KEY_BYTES = 32;
 const MAX_OAUTH_REFRESH_GRANTS = 2_000;
 const RefreshTokenHashSchema = z.string().regex(/^[0-9a-f]{64}$/);
 const OAuthAttemptRefSchema = z.string().regex(/^oa_[A-Za-z0-9_-]{22,64}$/);
@@ -100,6 +103,8 @@ type OAuthRefreshGrantServiceOptions = {
   now?: () => Date;
   randomUUID?: () => string;
   randomBytes?: (size: number) => Buffer;
+  /** Server-owned integrity key; injection is for isolated tests/adapters only. */
+  integrityKey?: Uint8Array;
   /** Bounded per-file transaction-lock wait (test override only). */
   lockTimeoutMs?: number;
 };
@@ -118,25 +123,75 @@ function uniqueScopes(scopes: string[]): string[] {
   return [...new Set(scopes)].sort();
 }
 
+function independentIntegrityKey(value: Uint8Array): Buffer {
+  const key=Buffer.from(value);
+  // Do not use the existing shared MCP bearer as a server-only integrity key.
+  if(key.length!==INTEGRITY_KEY_BYTES
+    || key.every(byte=>byte===key[0])
+    || [key.toString('utf8'),key.toString('hex'),key.toString('base64'),key.toString('base64url')]
+      .includes(env.MCP_AUTH_TOKEN)){
+    throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+  }
+  return key;
+}
+
+/** Bounded local secret read; no raw token or secret is placed in the grant store. */
+export function loadOAuthRefreshIntegrityKey(
+  filePath=DEFAULT_OAUTH_REFRESH_INTEGRITY_KEY_PATH
+):Buffer{
+  let fd:number|undefined;
+  try{
+    fd=openSync(filePath,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+    const info=fstatSync(fd);
+    if(!info.isFile()||info.size!==INTEGRITY_KEY_BYTES
+      || ![0o400,0o600].includes(info.mode&0o777))
+      throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+    const key=Buffer.alloc(INTEGRITY_KEY_BYTES);
+    let offset=0;
+    while(offset<key.length){
+      const count=readSync(fd,key,offset,key.length-offset,offset);
+      if(count===0)throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+      offset+=count;
+    }
+    if(readSync(fd,Buffer.alloc(1),0,1,INTEGRITY_KEY_BYTES)!==0)
+      throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+    return independentIntegrityKey(key);
+  }catch{
+    throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+  }finally{
+    if(fd!==undefined)closeSync(fd);
+  }
+}
+
+function integrityTag(payload:string,key:Buffer):string{
+  return createHmac('sha256',key).update('wealthtech-mcp-refresh-integrity:v2\n')
+    .update(payload).digest('base64url');
+}
+
 function makeRefreshToken(
   familyId: string,
   generation: number,
-  bytes: (size: number) => Buffer
+  bytes: (size: number) => Buffer,
+  key:Buffer
 ): string {
-  return `mcp_rt1.${familyId}.${generation}.${bytes(32).toString('base64url')}`;
+  const payload=`mcp_rt2.${familyId}.${generation}.${bytes(32).toString('base64url')}`;
+  return payload+'.'+integrityTag(payload,key);
 }
 
-function parseRefreshToken(token: string): {
+function parseRefreshToken(token: string,key:Buffer): {
   familyId: string;
   generation: number;
 } {
-  const match = /^mcp_rt1\.([0-9a-f-]{36})\.([0-9]+)\.([A-Za-z0-9_-]{32,})$/.exec(token);
-  if (!match) throw new Error('OAUTH_REFRESH_TOKEN_INVALID');
-  const generation = Number(match[2]);
-  if (!Number.isSafeInteger(generation) || generation < 0) {
+  const match=/^(mcp_rt2\.([0-9a-f-]{36})\.(0|[1-9][0-9]{0,15})\.[A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{43})$/.exec(token);
+  if(!match)throw new Error('OAUTH_REFRESH_TOKEN_INVALID');
+  const actual=Buffer.from(match[4]!,'ascii');
+  const expected=Buffer.from(integrityTag(match[1]!,key),'ascii');
+  if(actual.length!==expected.length||!timingSafeEqual(actual,expected))
     throw new Error('OAUTH_REFRESH_TOKEN_INVALID');
-  }
-  return { familyId: match[1]!, generation };
+  const generation=Number(match[3]);
+  if(!Number.isSafeInteger(generation)||generation<0)
+    throw new Error('OAUTH_REFRESH_TOKEN_INVALID');
+  return {familyId:match[2]!,generation};
 }
 
 function boundedIdleExpiry(at: Date, idleTtlSeconds: number, absoluteExpiresAt: string): string {
@@ -161,6 +216,8 @@ export function createOAuthRefreshGrantService(
   const now = options.now ?? (() => new Date());
   const uuid = options.randomUUID ?? randomUUID;
   const bytes = options.randomBytes ?? randomBytes;
+  const key=options.integrityKey === undefined
+    ?loadOAuthRefreshIntegrityKey():independentIntegrityKey(options.integrityKey);
   const store = createAtomicJsonStore({
     filePath: options.storePath,
     schema: OAuthRefreshGrantStoreDocumentSchema,
@@ -179,7 +236,7 @@ export function createOAuthRefreshGrantService(
       const absoluteExpiresAt = new Date(
         at.getTime() + options.absoluteTtlSeconds * 1_000
       ).toISOString();
-      const refreshToken = makeRefreshToken(familyId, 0, bytes);
+      const refreshToken = makeRefreshToken(familyId, 0, bytes,key);
       const record = OAuthRefreshGrantRecordSchema.parse({
         schemaVersion: 1,
         grantId,
@@ -223,7 +280,8 @@ export function createOAuthRefreshGrantService(
     },
 
     async rotate(input) {
-      const parsed = parseRefreshToken(input.refreshToken);
+      // Authenticate the entire token before ever consulting or mutating its family.
+      const parsed = parseRefreshToken(input.refreshToken,key);
       const at = now();
       let rotated: Awaited<ReturnType<OAuthRefreshGrantService['rotate']>> | null = null;
       let deferredError: Error | null = null;
@@ -283,7 +341,7 @@ export function createOAuthRefreshGrantService(
         }
 
         const generation = current.currentGeneration + 1;
-        const refreshToken = makeRefreshToken(current.familyId, generation, bytes);
+        const refreshToken = makeRefreshToken(current.familyId, generation, bytes,key);
         const next: OAuthRefreshGrantRecord = {
           ...current,
           currentGeneration: generation,

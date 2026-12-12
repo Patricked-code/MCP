@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { fork } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -14,7 +14,11 @@ process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 process.env.MCP_WEB_BASE_URL ??= 'https://mcp.wealthtechinnovations.com';
 
 const { inspectOauthAccessToken } = await import('../src/oauth.js');
-const { createOAuthRefreshGrantService } = await import('../src/oauthRefreshTokens.js');
+const { createOAuthRefreshGrantService: createRefreshService, loadOAuthRefreshIntegrityKey } = await import('../src/oauthRefreshTokens.js');
+// Deterministic TEST-ONLY key shared by the isolated OS process fixture.
+const TEST_INTEGRITY_KEY=Buffer.from(Array.from({length:32},(_,i)=>i+1));
+const createOAuthRefreshGrantService=(options:Parameters<typeof createRefreshService>[0])=>
+  createRefreshService({...options,integrityKey:TEST_INTEGRITY_KEY});
 const { createOAuthAuthorizationCodeService } = await import('../src/oauthAuthorizationCodes.js');
 
 function base64Url(value: string): string {
@@ -79,7 +83,7 @@ test('refresh token durable: rotation, hash-only persistence et replay revocatio
       oauthAttemptRef: 'oa_abcdefghijklmnopqrstuv'
     });
 
-    assert.match(issued.refreshToken, /^mcp_rt1\.[0-9a-f-]{36}\.0\.[A-Za-z0-9_-]{32,}$/);
+    assert.match(issued.refreshToken, /^mcp_rt2\.[0-9a-f-]{36}\.0\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}$/);
     assert.match(issued.grantId, /^[0-9a-f-]{36}$/);
 
     const persistedAfterIssue = await readFile(storePath, 'utf8');
@@ -97,7 +101,7 @@ test('refresh token durable: rotation, hash-only persistence et replay revocatio
     assert.equal(rotated.oauthAttemptRef, 'oa_abcdefghijklmnopqrstuv');
     assert.deepEqual(rotated.scopes, ['mcp:read', 'offline_access']);
     assert.notEqual(rotated.refreshToken, issued.refreshToken);
-    assert.match(rotated.refreshToken, /^mcp_rt1\.[0-9a-f-]{36}\.1\.[A-Za-z0-9_-]{32,}$/);
+    assert.match(rotated.refreshToken, /^mcp_rt2\.[0-9a-f-]{36}\.1\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}$/);
 
     await assert.rejects(
       service.rotate({
@@ -441,25 +445,172 @@ test('le serveur OAuth annonce refresh_token et offline_access de façon additiv
 });
 
 
-test('A3.3 est un complément bloqué derrière A3.2 et ne crée aucune autorité runtime', async () => {
-  const program = JSON.parse(
-    await readFile(new URL('../docs/governance/program-backlog-convergence.json', import.meta.url), 'utf8')
-  );
-  const a32 = (program.taskBlueprints ?? []).find((entry: any) => entry.id === 'TB-W3-A3-02');
-  const a33 = (program.taskBlueprints ?? []).find((entry: any) => entry.id === 'TB-W3-A3-03');
+test('CC-V2 durable grants sharing a principal keep independent client/resource bindings and revisions', async () => {
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-grant-isolation-'));
+  const storePath=path.join(dir,'grants.json');
+  try {
+    const grants=createOAuthRefreshGrantService({storePath,idleTtlSeconds:3600,absoluteTtlSeconds:86400});
+    const a=await grants.issue({subject:'wealthtech-mcp-admin',clientId:'client-a',
+      resource:'https://service-a.example',scopes:['mcp:read','offline_access'],
+      oauthAttemptRef:'oa_abcdefghijklmnopqrstuv'});
+    const b=await grants.issue({subject:'wealthtech-mcp-admin',clientId:'client-b',
+      resource:'https://service-b.example',scopes:['mcp:read','offline_access'],
+      oauthAttemptRef:'oa_zyxwvutsrqponmlkjihgfe'});
+    const initial=JSON.parse(await readFile(storePath,'utf8'));
+    await assert.rejects(grants.rotate({refreshToken:a.refreshToken,clientId:'client-b'}),/OAUTH_REFRESH_CLIENT_MISMATCH/);
+    await assert.rejects(grants.rotate({refreshToken:a.refreshToken,clientId:'client-a',
+      resource:'https://service-b.example'}),/OAUTH_REFRESH_RESOURCE_MISMATCH/);
+    assert.deepEqual(JSON.parse(await readFile(storePath,'utf8')),initial,'failed cross-client/resource rotations do not rewrite the shared store');
+    const rotated=await grants.rotate({refreshToken:a.refreshToken,clientId:'client-a',resource:'https://service-a.example'});
+    assert.equal(rotated.grantId,a.grantId);
+    assert.notEqual(rotated.refreshToken,a.refreshToken);
+    const after=JSON.parse(await readFile(storePath,'utf8'));
+    assert.deepEqual(after.grants.find((g:any)=>g.grantId===b.grantId),
+      initial.grants.find((g:any)=>g.grantId===b.grantId));
+    assert.notEqual(a.grantId,b.grantId);
+    assert.ok(!JSON.stringify(after).includes(a.refreshToken)&&!JSON.stringify(after).includes(b.refreshToken));
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});
 
-  assert.equal(a32?.readiness?.state, 'READY');
-  assert.ok(a33);
-  assert.deepEqual(a33.dependsOn, ['TB-W3-A3-02']);
-  assert.equal(a33.readiness?.state, 'BLOCKED');
-  assert.equal(a33.integrationStrategy, 'EXTEND');
-  assert.equal(a33.materialization?.createsRuntimeTask, false);
-  assert.equal(program.executionModel?.currentReadyBlueprintIds?.includes('TB-W3-A3-03'), false);
+test('CC-06 an altered retired refresh token cannot revoke the legitimate successor', async () => {
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-integrity-'));
+  const storePath=path.join(dir,'grants.json');
+  try {
+    const service=createOAuthRefreshGrantService({storePath,idleTtlSeconds:3600,absoluteTtlSeconds:86400});
+    const issued=await service.issue({subject:'test-only-principal',clientId:'test-client',
+      resource:'https://resource.example',scopes:['mcp:read','offline_access'],
+      oauthAttemptRef:'oa_abcdefghijklmnopqrstuv'});
+    const successor=await service.rotate({refreshToken:issued.refreshToken,clientId:'test-client'});
+    const before=await readFile(storePath,'utf8');
+    // This value is altered from a synthetic token created in this isolated test.
+    // Neither token material nor secret values are emitted by the test.
+    const fields=issued.refreshToken.split('.');
+    fields[3]= (fields[3]![0]==='A'?'B':'A')+fields[3]!.slice(1);
+    let outcome='NO_REJECTION';
+    try{await service.rotate({refreshToken:fields.join('.'),clientId:'test-client'});}
+    catch(error){outcome=error instanceof Error?error.message:'UNEXPECTED_ERROR';}
+    assert.equal(outcome,'OAUTH_REFRESH_TOKEN_INVALID','an unauthentic retired token is not verified replay');
+    assert.equal(await readFile(storePath,'utf8'),before,'invalid tokens must never change the store');
+    const next=await service.rotate({refreshToken:successor.refreshToken,clientId:'test-client'});
+    assert.equal(next.grantId,issued.grantId);
+    // A genuine retired token still invalidates the family.
+    await assert.rejects(service.rotate({refreshToken:issued.refreshToken,clientId:'test-client'}),/OAUTH_REFRESH_TOKEN_REPLAY/);
+    await assert.rejects(service.rotate({refreshToken:next.refreshToken,clientId:'test-client'}),/OAUTH_REFRESH_GRANT_REVOKED/);
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});
 
-  const intake = (program.programIntakes ?? []).find(
-    (entry: any) => entry.id === 'INTAKE-OAUTH-REFRESH-20260930'
-  );
-  assert.equal(intake?.createsParallelProgram, false);
-  assert.equal(intake?.createsRuntimeTasks, false);
-  assert.deepEqual(intake?.targetBlueprintIds, ['TB-W3-A3-02', 'TB-W3-A3-03']);
+
+test('CC-06 integrity key file is bounded, owner-only, non-symlink and independent',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-integrity-key-'));
+  try{
+    const keyPath=path.join(dir,'key');
+    const alias=path.join(dir,'link');
+    assert.throws(()=>loadOAuthRefreshIntegrityKey(keyPath),/OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE/);
+    await writeFile(keyPath,TEST_INTEGRITY_KEY,{mode:0o600});
+    assert.deepEqual(loadOAuthRefreshIntegrityKey(keyPath),TEST_INTEGRITY_KEY);
+    await symlink(keyPath,alias);
+    assert.throws(()=>loadOAuthRefreshIntegrityKey(alias),/OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE/);
+    await chmod(keyPath,0o644);
+    assert.throws(()=>loadOAuthRefreshIntegrityKey(keyPath),/OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE/);
+    await chmod(keyPath,0o600);
+    await writeFile(keyPath,Buffer.alloc(31));
+    assert.throws(()=>loadOAuthRefreshIntegrityKey(keyPath),/OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE/);
+    await writeFile(keyPath,Buffer.alloc(32));
+    assert.throws(()=>loadOAuthRefreshIntegrityKey(keyPath),/OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE/);
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('CC-06 a different process key or unsigned legacy format fails closed without family mutation',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-key-mismatch-'));
+  const storePath=path.join(dir,'grants.json');
+  try{
+    const input={storePath,idleTtlSeconds:3600,absoluteTtlSeconds:86400};
+    const service=createOAuthRefreshGrantService(input);
+    const issued=await service.issue({subject:'test-principal',clientId:'client',
+      resource:'https://resource.example',scopes:['mcp:read','offline_access'],
+      oauthAttemptRef:'oa_abcdefghijklmnopqrstuv'});
+    const before=await readFile(storePath,'utf8');
+    const differentKey=Buffer.from(Array.from({length:32},(_,i)=>i+101));
+    const unshared=createRefreshService({...input,integrityKey:differentKey});
+    await assert.rejects(unshared.rotate({refreshToken:issued.refreshToken}),/OAUTH_REFRESH_TOKEN_INVALID/);
+    const unsigned=issued.refreshToken.split('.').slice(0,4).join('.').replace('mcp_rt2','mcp_rt1');
+    await assert.rejects(service.rotate({refreshToken:unsigned}),/OAUTH_REFRESH_TOKEN_INVALID/);
+    assert.equal(await readFile(storePath,'utf8'),before);
+    assert.ok(!before.includes(TEST_INTEGRITY_KEY.toString('hex'))&&!before.includes(TEST_INTEGRITY_KEY.toString('base64url')));
+    const successor=await createOAuthRefreshGrantService(input).rotate({refreshToken:issued.refreshToken});
+    assert.equal(successor.grantId,issued.grantId);
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('CC-32 recovery of a proven current snapshot keeps the latest refresh generation and consumed codes',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-current-snapshot-'));
+  const original=path.join(dir,'original'), restored=path.join(dir,'restored');
+  const grantOptions={idleTtlSeconds:3600,absoluteTtlSeconds:86400};
+  const instance=(root:string)=>createOAuthRefreshGrantService({
+    ...grantOptions,storePath:path.join(root,'grants.json')
+  });
+  const codes=(root:string)=>createOAuthAuthorizationCodeService({storePath:path.join(root,'codes.json')});
+  const input={subject:'test-principal',clientId:'restore-client',
+    resource:'https://resource.example',scopes:['mcp:read','offline_access'],
+    oauthAttemptRef:'oa_abcdefghijklmnopqrstuv'};
+  try{
+    await mkdir(original);await mkdir(restored);
+    const first=await instance(original).issue(input);
+    const current=await instance(original).rotate({refreshToken:first.refreshToken,clientId:input.clientId});
+    const code=await codes(original).issue({
+      clientId:input.clientId,redirectUri:'https://client.example/callback',
+      scope:'mcp:read',resource:input.resource,codeChallenge:'A'.repeat(43),
+      codeChallengeMethod:'S256',subject:input.subject,oauthAttemptRef:input.oauthAttemptRef,
+      expiresAt:Date.now()+300000
+    });
+    assert.ok(await codes(original).consume(code));
+    for(const name of ['grants.json','codes.json']){
+      await writeFile(path.join(restored,name),await readFile(path.join(original,name)),{mode:0o600});
+    }
+    const resumed=await instance(restored).rotate({refreshToken:current.refreshToken,clientId:input.clientId});
+    assert.equal(resumed.grantId,first.grantId);
+    assert.notEqual(resumed.refreshToken,current.refreshToken);
+    assert.equal(JSON.parse(await readFile(path.join(restored,'grants.json'),'utf8')).grants[0].currentGeneration,2);
+    assert.equal(await codes(restored).consume(code),null,'a code already consumed in the verified snapshot stays consumed');
+    await assert.rejects(instance(restored).rotate({refreshToken:first.refreshToken}),/OAUTH_REFRESH_TOKEN_REPLAY/);
+  }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('CC-32 recovery from an uncertain older snapshot uses a fresh integrity key and expired codes, not old accepted tokens',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'mcp-cc-stale-snapshot-'));
+  const original=path.join(dir,'original'), restored=path.join(dir,'restored');
+  const grantOptions={idleTtlSeconds:3600,absoluteTtlSeconds:86400};
+  const input={subject:'test-principal',clientId:'restore-client',
+    resource:'https://resource.example',scopes:['mcp:read','offline_access'],
+    oauthAttemptRef:'oa_abcdefghijklmnopqrstuv'};
+  const issuedAt=Date.now(), expiry=issuedAt+300000;
+  const rec={clientId:input.clientId,redirectUri:'https://client.example/callback',
+    scope:'mcp:read',resource:input.resource,codeChallenge:'A'.repeat(43),
+    codeChallengeMethod:'S256' as const,subject:input.subject,oauthAttemptRef:input.oauthAttemptRef,expiresAt:expiry};
+  try{
+    await mkdir(original);await mkdir(restored);
+    const before=createOAuthRefreshGrantService({...grantOptions,storePath:path.join(original,'grants.json')});
+    const codeService=createOAuthAuthorizationCodeService({storePath:path.join(original,'codes.json'),now:()=>issuedAt});
+    const first=await before.issue(input);
+    const raw=await codeService.issue(rec);
+    const staleGrantBytes=await readFile(path.join(original,'grants.json'));
+    const staleCodeBytes=await readFile(path.join(original,'codes.json'));
+    const newer=await before.rotate({refreshToken:first.refreshToken});
+    assert.ok(await codeService.consume(raw));
+    // Isolated disaster-recovery exercise, NOT a live restore. The replacement
+    // server uses a distinct integrity key when the newest revision is uncertain.
+    const restoredGrantPath=path.join(restored,'grants.json');
+    const restoredCodePath=path.join(restored,'codes.json');
+    await writeFile(restoredGrantPath,staleGrantBytes,{mode:0o600});
+    await writeFile(restoredCodePath,staleCodeBytes,{mode:0o600});
+    const recoveryKey=Buffer.from(Array.from({length:32},(_,i)=>i+101));
+    const recovered=createRefreshService({...grantOptions,storePath:restoredGrantPath,integrityKey:recoveryKey});
+    await assert.rejects(recovered.rotate({refreshToken:first.refreshToken}),/OAUTH_REFRESH_TOKEN_INVALID/);
+    await assert.rejects(recovered.rotate({refreshToken:newer.refreshToken}),/OAUTH_REFRESH_TOKEN_INVALID/);
+    assert.deepEqual(await readFile(restoredGrantPath),staleGrantBytes,'unverified pre-recovery generations do not mutate');
+    const postRecoveryCodeService=createOAuthAuthorizationCodeService({storePath:restoredCodePath,now:()=>expiry});
+    assert.equal(await postRecoveryCodeService.consume(raw),null,'never reopen a stale code store before all pre-recovery codes expire');
+    const renewed=await recovered.issue(input);
+    assert.notEqual(renewed.grantId,first.grantId);
+    assert.equal((await recovered.rotate({refreshToken:renewed.refreshToken})).grantId,renewed.grantId);
+  }finally{await rm(dir,{recursive:true,force:true});}
 });

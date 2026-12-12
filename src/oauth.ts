@@ -1,8 +1,9 @@
+import { consoleStyleHash, consoleStyleTag } from './web/consoleUi.js';
 import type { Express, Request, Response } from 'express';
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { env } from './config/env.js';
 import { logger } from './logger.js';
-import { getDefaultOAuthRefreshGrantService } from './oauthRefreshTokens.js';
+import { getDefaultOAuthRefreshGrantService, type OAuthRefreshGrantService } from './oauthRefreshTokens.js';
 import { getDefaultOAuthAuthorizationCodeService, type OAuthAuthorizationCodeRecord } from './oauthAuthorizationCodes.js';
 
 const DEFAULT_ISSUER = 'https://mcp.wealthtechinnovations.com';
@@ -50,6 +51,8 @@ type RegisterOAuthRoutesOptions = {
   isAuthenticated: (req: Request) => boolean;
   /** Authenticated server-owned principal, never a client_id or query parameter. */
   authenticatedSubject?: (req: Request) => string | null;
+  /** Server-owned service, injectable for isolated HTTP integration tests. */
+  refreshGrantService?: OAuthRefreshGrantService | null;
 };
 
 function normalizeBaseUrl(value: string): string {
@@ -169,7 +172,7 @@ function normalizeScopeString(rawScope: string | undefined): string {
   return [...scopes].join(' ');
 }
 
-function buildAuthorizationServerMetadata() {
+function buildAuthorizationServerMetadata(refreshEnabled:boolean) {
   const issuer = oauthIssuer();
 
   return {
@@ -177,21 +180,21 @@ function buildAuthorizationServerMetadata() {
     authorization_endpoint: `${issuer}/oauth/authorize`,
     token_endpoint: `${issuer}/oauth/token`,
     response_types_supported: ['code'],
-    grant_types_supported: ['authorization_code', 'refresh_token'],
+    grant_types_supported: refreshEnabled ? ['authorization_code', 'refresh_token'] : ['authorization_code'],
     code_challenge_methods_supported: ['S256'],
     token_endpoint_auth_methods_supported: ['none'],
-    scopes_supported: SUPPORTED_SCOPES,
+    scopes_supported: SUPPORTED_SCOPES.filter(scope=>refreshEnabled||scope!=='offline_access'),
     client_id_metadata_document_supported: true
   };
 }
 
-function buildProtectedResourceMetadata() {
+function buildProtectedResourceMetadata(refreshEnabled:boolean) {
   const issuer = oauthIssuer();
 
   return {
     resource: issuer,
     authorization_servers: [issuer],
-    scopes_supported: SUPPORTED_SCOPES,
+    scopes_supported: SUPPORTED_SCOPES.filter(scope=>refreshEnabled||scope!=='offline_access'),
     bearer_methods_supported: ['header'],
     resource_documentation: `${issuer}/dashboard`
   };
@@ -469,7 +472,7 @@ function renderAuthorizationConsent(res: Response, request: AuthorizationConsent
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader(
     'Content-Security-Policy',
-    `default-src 'none'; style-src 'unsafe-inline'; form-action 'self' ${redirectOrigin}; frame-ancestors 'none'; base-uri 'none'`
+    `default-src 'none'; style-src ${consoleStyleHash}; form-action 'self' ${redirectOrigin}; frame-ancestors 'none'; base-uri 'none'`
   );
   res.status(200).type('html').send(`<!doctype html>
 <html lang="fr">
@@ -477,21 +480,10 @@ function renderAuthorizationConsent(res: Response, request: AuthorizationConsent
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Autoriser une connexion MCP</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #f5f6f8; color: #1f2933; margin: 0; padding: 24px 16px; }
-    main { max-width: 520px; margin: 40px auto; background: #fff; border: 1px solid #d9dee5; border-radius: 10px; padding: 24px; }
-    h1 { font-size: 20px; margin: 0 0 16px; }
-    dl { margin: 0 0 16px; }
-    dt { font-size: 12px; color: #52606d; margin-top: 12px; }
-    dd { margin: 4px 0 0; font-family: ui-monospace, monospace; word-break: break-all; }
-    p { font-size: 14px; line-height: 1.5; }
-    .actions { display: flex; gap: 12px; margin-top: 20px; }
-    button { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #9aa5b1; background: #fff; font-size: 15px; cursor: pointer; }
-    button[value="approve"] { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-  </style>
+  ${consoleStyleTag}
 </head>
 <body>
-  <main>
+  <main class="wt-card wt-consent">
     <h1>Autoriser une connexion MCP</h1>
     <p>Une application demande un accès au serveur MCP WealthTech avec votre session opérateur.</p>
     <dl>
@@ -513,7 +505,7 @@ function renderAuthorizationConsent(res: Response, request: AuthorizationConsent
       ${hidden('code_challenge', request.codeChallenge)}
       ${hidden('code_challenge_method', request.codeChallengeMethod)}
       ${hidden('consent_ticket', issueConsentTicket(request))}
-      <div class="actions">
+      <div class="wt-links">
         <button type="submit" name="decision" value="deny">Refuser</button>
         <button type="submit" name="decision" value="approve">Autoriser</button>
       </div>
@@ -541,6 +533,7 @@ async function handleAuthorizeDecision(
   req: Request,
   res: Response,
   isAuthenticated: (req: Request) => boolean,
+  refreshEnabled:boolean,
   authenticatedSubject?: (req: Request) => string | null
 ): Promise<void> {
   if (!isAuthenticated(req)) {
@@ -599,12 +592,12 @@ async function handleAuthorizeDecision(
 
   const decision = getSingleBodyParam(req, 'decision');
   if (decision === 'approve') {
-    await handleAuthorize(req, res, isAuthenticated, getSingleBodyParam, 'APPROVED', authenticatedSubject);
+    await handleAuthorize(req, res, isAuthenticated, getSingleBodyParam, 'APPROVED', authenticatedSubject,refreshEnabled);
     return;
   }
 
   if (decision === 'deny') {
-    await handleAuthorize(req, res, isAuthenticated, getSingleBodyParam, 'DENIED', authenticatedSubject);
+    await handleAuthorize(req, res, isAuthenticated, getSingleBodyParam, 'DENIED', authenticatedSubject,refreshEnabled);
     return;
   }
 
@@ -617,7 +610,8 @@ async function handleAuthorize(
   isAuthenticated: (req: Request) => boolean,
   readParam: (req: Request, name: string) => string | undefined = getSingleQueryParam,
   consent: 'REQUIRED' | 'APPROVED' | 'DENIED' = 'REQUIRED',
-  authenticatedSubject?: (req: Request) => string | null
+  authenticatedSubject?: (req: Request) => string | null,
+  refreshEnabled=false
 ): Promise<void> {
   if (!isAuthenticated(req)) {
     redirectToLogin(req, res);
@@ -632,6 +626,11 @@ async function handleAuthorize(
   const resource = normalizeResourceAlias(readParam(req, 'resource') || oauthIssuer());
   const codeChallenge = readParam(req, 'code_challenge');
   const codeChallengeMethod = readParam(req, 'code_challenge_method');
+
+  if(!refreshEnabled&&scope.split(/\s+/).includes('offline_access')){
+    sendOAuthError(res,400,'invalid_scope','Le renouvellement OAuth est indisponible.');
+    return;
+  }
 
   if (responseType !== 'code') {
     sendOAuthError(res, 400, 'unsupported_response_type', 'Seul response_type=code est supporté.');
@@ -741,12 +740,17 @@ function issueAccessToken(input: {
   });
 }
 
-async function handleToken(req: Request, res: Response): Promise<void> {
+async function handleToken(req: Request, res: Response,
+  refreshService: OAuthRefreshGrantService | null
+): Promise<void> {
 
   const grantType = getSingleBodyParam(req, 'grant_type');
-  const refreshService = getDefaultOAuthRefreshGrantService();
 
   if (grantType === 'refresh_token') {
+    if(!refreshService){
+      sendOAuthError(res,400,'unsupported_grant_type','Le renouvellement OAuth est indisponible.');
+      return;
+    }
     const refreshToken = getSingleBodyParam(req, 'refresh_token');
     const clientId = getSingleBodyParam(req, 'client_id');
     const resource = normalizeResourceAlias(getSingleBodyParam(req, 'resource') || oauthIssuer());
@@ -836,6 +840,10 @@ async function handleToken(req: Request, res: Response): Promise<void> {
   });
 
   if (record.scope.split(/\s+/).includes('offline_access')) {
+    if(!refreshService){
+      sendOAuthError(res,500,'server_error','Le renouvellement OAuth est indisponible.');
+      return;
+    }
     const refresh = await refreshService.issue({
       subject: record.subject,
       clientId,
@@ -863,12 +871,20 @@ async function handleToken(req: Request, res: Response): Promise<void> {
 }
 
 export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOptions): void {
+  // Keep legacy authorization_code + PKCE available when the server-only
+  // integrity key has not yet been provisioned. No fallback to the shared bearer.
+  let refreshService:OAuthRefreshGrantService|null=options.refreshGrantService??null;
+  if(options.refreshGrantService===undefined){
+    try{refreshService=getDefaultOAuthRefreshGrantService();}
+    catch{logger.warn({reasonCode:'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE'},'Renouvellement OAuth désactivé');}
+  }
+  const refreshEnabled=refreshService!==null;
   app.get('/.well-known/oauth-protected-resource', (_req, res) => {
-    res.json(buildProtectedResourceMetadata());
+    res.json(buildProtectedResourceMetadata(refreshEnabled));
   });
 
   app.get('/.well-known/oauth-authorization-server', (_req, res) => {
-    res.json(buildAuthorizationServerMetadata());
+    res.json(buildAuthorizationServerMetadata(refreshEnabled));
   });
 
   const authorizationFailure = (res: Response) => (_error: unknown) => {
@@ -880,16 +896,16 @@ export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOp
   };
 
   app.get('/oauth/authorize', (req, res) => {
-    void handleAuthorize(req, res, options.isAuthenticated, getSingleQueryParam, 'REQUIRED', options.authenticatedSubject).catch(authorizationFailure(res));
+    void handleAuthorize(req, res, options.isAuthenticated, getSingleQueryParam, 'REQUIRED', options.authenticatedSubject,refreshEnabled).catch(authorizationFailure(res));
   });
 
   app.post('/oauth/authorize', (req, res) => {
-    void handleAuthorizeDecision(req, res, options.isAuthenticated, options.authenticatedSubject).catch(authorizationFailure(res));
+    void handleAuthorizeDecision(req, res, options.isAuthenticated,refreshEnabled,options.authenticatedSubject).catch(authorizationFailure(res));
   });
 
   app.post('/oauth/token', async (req, res) => {
     try {
-      await handleToken(req, res);
+      await handleToken(req, res, refreshService);
     } catch (error) {
       logger.error({ error }, 'Erreur token OAuth MCP');
       if (!res.headersSent) {

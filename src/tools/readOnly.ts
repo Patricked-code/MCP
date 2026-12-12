@@ -3,6 +3,9 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { managedServers, type ServerId } from '../config/servers.js';
 import { runReadOnlyCommand } from '../ssh/client.js';
 import { asText, commandResultToText } from './format.js';
+import { registerCleanupPlanReadOnlyTools } from './cleanupPlan.js';
+import { registerFundsCacheReadOnlyPreflight } from './cleanupCacheFunds.js';
+import { registerS2LeafCleanupReadTools } from './s2LeafCleanup.js';
 import { registerMcpSelfReadOnlyTools } from './selfManagement.js';
 import { registerGithubInventoryReadOnlyTools } from './githubInventory.js';
 import { registerGithubAuthorizationReadOnlyTools } from './githubAuthorization.js';
@@ -11,6 +14,7 @@ import { registerSadiaafTools } from './sadiaafDeploy.js';
 import { registerLegacyFundsScopedTools } from './legacyFundsScoped.js';
 import { registerNigeriaScopedTools } from './nigeriaScoped.js';
 import { registerGitRegistryV2ReadOnlyTools } from './githubRegistryV2.js';
+import { registerMissionContinuityReadTools } from './missionContinuity.js';
 import { registerScopedReadOnlyTools } from './writeScoped.js';
 import { registerRuntimeAttestationReadOnlyTools } from './runtimeAttestation.js';
 import { registerGovernedSessionTools } from './governedSessions.js';
@@ -20,10 +24,14 @@ import { registerE2ContinuityReadTools } from './e2OwnerTools.js';
 import { registerCurrentStateTools } from './currentState.js';
 import { registerGithubControlPlaneReadTools } from './githubControlPlaneRead.js';
 import { registerGithubLifecycleReadTools } from './githubLifecycle.js';
+import { registerWorkersProject4AccessReadTool } from './githubProjectAccess.js';
+import { registerWorkersProjectWorkflowsReadTools } from './githubProjectWorkflows.js';
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
 import { extendProjectContextWithUniversalCapabilities } from '../provisioning/universalCapabilityDiscovery.js';
 import { probeExistingAdminReadCapabilities } from '../provisioning/universalAdminLiveProbe.js';
 import { EXTERNAL_GOVERNED_RECOVERY_FULL_NAME } from '../governedContext/githubFirstOperationalContinuity.js';
+
+import { registerInfrastructureLifecycleTool } from './infrastructureLifecycle.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -97,18 +105,25 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerGithubInventoryReadOnlyTools(server);
   registerGithubControlPlaneReadTools(server);
   registerGithubLifecycleReadTools(server);
+  registerWorkersProject4AccessReadTool(server);
+  registerWorkersProjectWorkflowsReadTools(server);
   registerGithubAuthorizationReadOnlyTools(server);
   registerDurableAccountReadOnlyTools(server);
   registerGitRegistryV2ReadOnlyTools(server);
+  registerMissionContinuityReadTools(server);
   registerRuntimeAttestationReadOnlyTools(server);
   registerGovernedSessionTools(server);
   registerGovernedContextTools(server);
   registerE2PreflightReadOnlyTool(server);
   registerE2ContinuityReadTools(server);
   registerCurrentStateTools(server);
+  registerCleanupPlanReadOnlyTools(server);
+  registerFundsCacheReadOnlyPreflight(server);
+  registerS2LeafCleanupReadTools(server);
   registerMcpSelfReadOnlyTools(server);
   registerSadiaafTools(server);
   registerLegacyFundsScopedTools(server);
   registerNigeriaScopedTools(server);
   registerScopedReadOnlyTools(server);
+  registerInfrastructureLifecycleTool(server);
 }

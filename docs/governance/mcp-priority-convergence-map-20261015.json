@@ -342,8 +342,7 @@
         "GWB-07"
       ],
       "blueprints": [
-        "TB-W3-A3-02",
-        "TB-W3-A3-03"
+        "TB-W3-A3-02"
       ],
       "scope": "connection:oauth-token-continuity",
       "goal": "Réutiliser le candidat PR #207 sans écraser le code de consentement de main",
@@ -634,7 +633,7 @@
   "planningSnapshot": {
     "snapshotType": "READ_ONLY_COPY_OF_PROGRAM_BACKLOG_ORDER_NOT_RUNTIME_QUEUE",
     "observedMainSha": "92f4e51c1e7e3489b5d6e5c78369dcf0249e8703",
-    "total": 95,
+    "total": 94,
     "counts": {
       "DONE": 36,
       "READY": 18,
@@ -832,19 +831,6 @@
       },
       {
         "programOrdinal": 14,
-        "id": "TB-W3-A3-03",
-        "title": "Add durable OAuth grant and refresh-token rotation",
-        "planningStateAsObserved": "BLOCKED",
-        "dependsOn": [
-          "TB-W3-A3-02"
-        ],
-        "collisionDomains": [
-          "connection:oauth-durable-authorization"
-        ],
-        "integrationSlot": "connection.oauth-attempt-correlation"
-      },
-      {
-        "programOrdinal": 15,
         "id": "TB-W3-B3-01",
         "title": "Reconcile remaining MCP-only target consumers",
         "planningStateAsObserved": "DONE",
@@ -859,7 +845,7 @@
         "integrationSlot": "context.multi-repository"
       },
       {
-        "programOrdinal": 16,
+        "programOrdinal": 15,
         "id": "TB-W3-B3-02",
         "title": "Operator-configured server target project and TargetScope propagation",
         "planningStateAsObserved": "DONE",
@@ -872,7 +858,7 @@
         "integrationSlot": "context.multi-repository"
       },
       {
-        "programOrdinal": 17,
+        "programOrdinal": 16,
         "id": "TB-W3-DISPATCH-01",
         "title": "Blueprint-bound governed materialization gate",
         "planningStateAsObserved": "DONE",
@@ -885,7 +871,7 @@
         "integrationSlot": "orchestration.autonomous-dispatch-loop"
       },
       {
-        "programOrdinal": 18,
+        "programOrdinal": 17,
         "id": "TB-W3-DISPATCH-02",
         "title": "Resume-owned-first governed claim",
         "planningStateAsObserved": "DONE",
@@ -898,7 +884,7 @@
         "integrationSlot": "orchestration.autonomous-dispatch-loop"
       },
       {
-        "programOrdinal": 19,
+        "programOrdinal": 18,
         "id": "TB-W3-DISPATCH-03",
         "title": "Connected-agent next-work projection and terminal recompute",
         "planningStateAsObserved": "DONE",
@@ -911,7 +897,7 @@
         "integrationSlot": "orchestration.autonomous-dispatch-loop"
       },
       {
-        "programOrdinal": 20,
+        "programOrdinal": 19,
         "id": "TB-W3-C1-01",
         "title": "Refresh GitRegistry V2 verification evidence",
         "planningStateAsObserved": "DONE",
@@ -926,7 +912,7 @@
         "integrationSlot": "project.gitregistry-verification"
       },
       {
-        "programOrdinal": 21,
+        "programOrdinal": 20,
         "id": "TB-W3-C3-01",
         "title": "Integrate Server Resolution",
         "planningStateAsObserved": "DONE",
@@ -940,7 +926,7 @@
         "integrationSlot": "project.server-runtime-domain-resolution"
       },
       {
-        "programOrdinal": 22,
+        "programOrdinal": 21,
         "id": "TB-W3-C4-01",
         "title": "Integrate Runtime/Container/Proxy Resolution",
         "planningStateAsObserved": "DONE",
@@ -953,7 +939,7 @@
         "integrationSlot": "project.server-runtime-domain-resolution"
       },
       {
-        "programOrdinal": 23,
+        "programOrdinal": 22,
         "id": "TB-W3-C5-01",
         "title": "Integrate Domain Resolution",
         "planningStateAsObserved": "DONE",
@@ -966,7 +952,7 @@
         "integrationSlot": "project.server-runtime-domain-resolution"
       },
       {
-        "programOrdinal": 24,
+        "programOrdinal": 23,
         "id": "TB-W3-C345-02",
         "title": "Project reality acceptance",
         "planningStateAsObserved": "DONE",
@@ -980,7 +966,7 @@
         "integrationSlot": "project.server-runtime-domain-resolution"
       },
       {
-        "programOrdinal": 25,
+        "programOrdinal": 24,
         "id": "TB-W3-D1-01",
         "title": "Existing Governance Inheritance",
         "planningStateAsObserved": "DONE",
@@ -993,7 +979,7 @@
         "integrationSlot": "governance.inheritance"
       },
       {
-        "programOrdinal": 26,
+        "programOrdinal": 25,
         "id": "TB-W3-D2-01",
         "title": "Effective Capabilities",
         "planningStateAsObserved": "DONE",
@@ -1006,7 +992,7 @@
         "integrationSlot": "governance.effective-capabilities"
       },
       {
-        "programOrdinal": 27,
+        "programOrdinal": 26,
         "id": "TB-W3-D3-01",
         "title": "Bootstrap Receipt Enrichment",
         "planningStateAsObserved": "DONE",
@@ -1019,7 +1005,7 @@
         "integrationSlot": "bootstrap.receipt-enrichment"
       },
       {
-        "programOrdinal": 28,
+        "programOrdinal": 27,
         "id": "TB-W3-E1-01",
         "title": "Missing-context Detection",
         "planningStateAsObserved": "DONE",
@@ -1032,7 +1018,7 @@
         "integrationSlot": "context.guided-completion"
       },
       {
-        "programOrdinal": 29,
+        "programOrdinal": 28,
         "id": "TB-W3-E2-01",
         "title": "Context Completion Wizard",
         "planningStateAsObserved": "DONE",
@@ -1045,7 +1031,7 @@
         "integrationSlot": "context.guided-completion"
       },
       {
-        "programOrdinal": 30,
+        "programOrdinal": 29,
         "id": "TB-W3-E3-01",
         "title": "Consent and Validation",
         "planningStateAsObserved": "DONE",
@@ -1058,7 +1044,7 @@
         "integrationSlot": "context.guided-completion"
       },
       {
-        "programOrdinal": 31,
+        "programOrdinal": 30,
         "id": "TB-W3-F-01",
         "title": "Provisioning capability decomposition",
         "planningStateAsObserved": "DONE",
@@ -1072,7 +1058,7 @@
         "integrationSlot": "provisioning.governed"
       },
       {
-        "programOrdinal": 32,
+        "programOrdinal": 31,
         "id": "TB-W3-F-02",
         "title": "Repository provisioning",
         "planningStateAsObserved": "BLOCKED",
@@ -1086,7 +1072,7 @@
         "integrationSlot": "provisioning.governed"
       },
       {
-        "programOrdinal": 33,
+        "programOrdinal": 32,
         "id": "TB-W3-F-03",
         "title": "Project/runtime provisioning",
         "planningStateAsObserved": "DONE",
@@ -1099,7 +1085,7 @@
         "integrationSlot": "provisioning.governed"
       },
       {
-        "programOrdinal": 34,
+        "programOrdinal": 33,
         "id": "TB-W3-F-04",
         "title": "Domain/binding provisioning",
         "planningStateAsObserved": "READY",
@@ -1112,7 +1098,7 @@
         "integrationSlot": "provisioning.governed"
       },
       {
-        "programOrdinal": 35,
+        "programOrdinal": 34,
         "id": "TB-W3-F-05",
         "title": "Provisioning acceptance and rollback",
         "planningStateAsObserved": "BLOCKED",
@@ -1127,7 +1113,7 @@
         "integrationSlot": "provisioning.governed"
       },
       {
-        "programOrdinal": 36,
+        "programOrdinal": 35,
         "id": "TB-W3-PRW-01",
         "title": "Exact-head request-review",
         "planningStateAsObserved": "READY",
@@ -1140,7 +1126,7 @@
         "integrationSlot": "github.pr-write.extensions"
       },
       {
-        "programOrdinal": 37,
+        "programOrdinal": 36,
         "id": "TB-W3-PRW-02",
         "title": "Reduced PR metadata update",
         "planningStateAsObserved": "READY",
@@ -1153,7 +1139,7 @@
         "integrationSlot": "github.pr-write.extensions"
       },
       {
-        "programOrdinal": 38,
+        "programOrdinal": 37,
         "id": "TB-W3-ADMIN-01",
         "title": "Governed private repository creation",
         "planningStateAsObserved": "READY",
@@ -1168,7 +1154,7 @@
         "integrationSlot": "github.admin.create-repository"
       },
       {
-        "programOrdinal": 39,
+        "programOrdinal": 38,
         "id": "TB-W4-G1-01",
         "title": "Client Presence",
         "planningStateAsObserved": "DONE",
@@ -1181,7 +1167,7 @@
         "integrationSlot": "presence.client-two-clock"
       },
       {
-        "programOrdinal": 40,
+        "programOrdinal": 39,
         "id": "TB-W4-G2-01",
         "title": "Two-clock Presence",
         "planningStateAsObserved": "DONE",
@@ -1194,7 +1180,7 @@
         "integrationSlot": "presence.client-two-clock"
       },
       {
-        "programOrdinal": 41,
+        "programOrdinal": 40,
         "id": "TB-W4-G3-01",
         "title": "Tool Surface Attestation residual",
         "planningStateAsObserved": "DONE",
@@ -1207,7 +1193,7 @@
         "integrationSlot": "attestation.tool-surface"
       },
       {
-        "programOrdinal": 42,
+        "programOrdinal": 41,
         "id": "TB-W4-H-01",
         "title": "Trace evidence inventory",
         "planningStateAsObserved": "READY",
@@ -1220,7 +1206,7 @@
         "integrationSlot": "observability.end-to-end-tracing"
       },
       {
-        "programOrdinal": 43,
+        "programOrdinal": 42,
         "id": "TB-W4-H-02",
         "title": "Bounded trace context",
         "planningStateAsObserved": "BLOCKED",
@@ -1233,7 +1219,7 @@
         "integrationSlot": "observability.end-to-end-tracing"
       },
       {
-        "programOrdinal": 44,
+        "programOrdinal": 43,
         "id": "TB-W4-H-03",
         "title": "Event Journal trace integration",
         "planningStateAsObserved": "BLOCKED",
@@ -1246,7 +1232,7 @@
         "integrationSlot": "observability.end-to-end-tracing"
       },
       {
-        "programOrdinal": 45,
+        "programOrdinal": 44,
         "id": "TB-W4-I1-01",
         "title": "Synthetic Monitor",
         "planningStateAsObserved": "BLOCKED",
@@ -1261,7 +1247,7 @@
         "integrationSlot": "observability.synthetic-monitoring"
       },
       {
-        "programOrdinal": 46,
+        "programOrdinal": 45,
         "id": "TB-W4-I2-01",
         "title": "Connection-chain Dashboard",
         "planningStateAsObserved": "BLOCKED",
@@ -1274,7 +1260,7 @@
         "integrationSlot": "observability.synthetic-monitoring"
       },
       {
-        "programOrdinal": 47,
+        "programOrdinal": 46,
         "id": "TB-W4-I3-01",
         "title": "Layer-specific Alerts",
         "planningStateAsObserved": "BLOCKED",
@@ -1287,7 +1273,7 @@
         "integrationSlot": "observability.synthetic-monitoring"
       },
       {
-        "programOrdinal": 48,
+        "programOrdinal": 47,
         "id": "TB-W4-J1-01",
         "title": "Claude certification",
         "planningStateAsObserved": "BLOCKED",
@@ -1301,7 +1287,7 @@
         "integrationSlot": "certification.clients"
       },
       {
-        "programOrdinal": 49,
+        "programOrdinal": 48,
         "id": "TB-W4-J2-01",
         "title": "ChatGPT certification",
         "planningStateAsObserved": "BLOCKED",
@@ -1315,7 +1301,7 @@
         "integrationSlot": "certification.clients"
       },
       {
-        "programOrdinal": 50,
+        "programOrdinal": 49,
         "id": "TB-W4-K-01",
         "title": "Cockpit shell, design system, security baseline and read-only Command Center",
         "planningStateAsObserved": "READY",
@@ -1329,7 +1315,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 51,
+        "programOrdinal": 50,
         "id": "TB-W4-K-02",
         "title": "Program, Sessions, Tasks/nextWork and Claims & Locks explorers with global search (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1342,7 +1328,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 52,
+        "programOrdinal": 51,
         "id": "TB-W4-K-03",
         "title": "Agents & Clients and Tool Catalogue/Inspector (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1355,7 +1341,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 53,
+        "programOrdinal": 52,
         "id": "TB-W4-K-04",
         "title": "Pull Request and CI/Checks operations center (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1368,7 +1354,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 54,
+        "programOrdinal": 53,
         "id": "TB-W4-K-05",
         "title": "Project Reality Explorer and Repository/Git workspace (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1383,7 +1369,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 55,
+        "programOrdinal": 54,
         "id": "TB-W4-K-06",
         "title": "Deployments, runtime and Evidence/Receipts center (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1397,7 +1383,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 56,
+        "programOrdinal": 55,
         "id": "TB-W4-K-07",
         "title": "Identity/OAuth, Capability Reality matrix, Governance center and System configuration (read-only)",
         "planningStateAsObserved": "BLOCKED",
@@ -1413,7 +1399,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 57,
+        "programOrdinal": 56,
         "id": "TB-W4-K-08",
         "title": "Governed action pipeline and PR/CI actions",
         "planningStateAsObserved": "BLOCKED",
@@ -1431,7 +1417,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 58,
+        "programOrdinal": 57,
         "id": "TB-W4-K-09",
         "title": "GitHub control plane, Git and deployment/runtime governed actions",
         "planningStateAsObserved": "BLOCKED",
@@ -1447,7 +1433,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 59,
+        "programOrdinal": 58,
         "id": "TB-W4-K-10",
         "title": "Provisioning Center",
         "planningStateAsObserved": "BLOCKED",
@@ -1462,7 +1448,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 60,
+        "programOrdinal": 59,
         "id": "TB-W4-K-11",
         "title": "Events/Tracing, Monitoring, Alerts/Incidents and Audit/Drift explorers",
         "planningStateAsObserved": "BLOCKED",
@@ -1478,7 +1464,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 61,
+        "programOrdinal": 60,
         "id": "TB-W4-K-12",
         "title": "Cockpit E2E acceptance, browser certification and operational documentation",
         "planningStateAsObserved": "BLOCKED",
@@ -1500,7 +1486,7 @@
         "integrationSlot": "cockpit.super-admin"
       },
       {
-        "programOrdinal": 62,
+        "programOrdinal": 61,
         "id": "TB-M-01",
         "title": "GitHub Actions Node 24 maintenance",
         "planningStateAsObserved": "DEFERRED",
@@ -1511,7 +1497,7 @@
         "integrationSlot": "maintenance.github-actions-node24"
       },
       {
-        "programOrdinal": 63,
+        "programOrdinal": 62,
         "id": "TB-COND-C1-ACTIVATE",
         "title": "GitRegistry V2 validated→active transition",
         "planningStateAsObserved": "CONDITIONAL",
@@ -1525,7 +1511,7 @@
         "integrationSlot": "project.gitregistry-verification"
       },
       {
-        "programOrdinal": 64,
+        "programOrdinal": 63,
         "id": "TB-COND-J4",
         "title": "WRITE gate shadow→enforce",
         "planningStateAsObserved": "CONDITIONAL",
@@ -1538,7 +1524,7 @@
         "integrationSlot": "governance.write-gate-enforcement"
       },
       {
-        "programOrdinal": 65,
+        "programOrdinal": 64,
         "id": "TB-COND-SSH",
         "title": "Optional read-only SSH fallback selection",
         "planningStateAsObserved": "DEFERRED",
@@ -1551,7 +1537,7 @@
         "integrationSlot": "github-first.optional-readonly-fallbacks"
       },
       {
-        "programOrdinal": 66,
+        "programOrdinal": 65,
         "id": "TB-COND-SERVER-WRITE",
         "title": "Additional bounded server WRITE transport",
         "planningStateAsObserved": "DEFERRED",
@@ -1564,7 +1550,7 @@
         "integrationSlot": "github-first.server-write-extensions"
       },
       {
-        "programOrdinal": 67,
+        "programOrdinal": 66,
         "id": "TB-COND-GH-DELETE",
         "title": "Destructive GitHub operations",
         "planningStateAsObserved": "DEFERRED",
@@ -1577,7 +1563,7 @@
         "integrationSlot": "github.destructive-writes"
       },
       {
-        "programOrdinal": 68,
+        "programOrdinal": 67,
         "id": "TB-COND-STABLECOIN-DEPLOY",
         "title": "Stablecoin application-changing deploy",
         "planningStateAsObserved": "CONDITIONAL",
@@ -1588,7 +1574,7 @@
         "integrationSlot": "deployment.stablecoin-application"
       },
       {
-        "programOrdinal": 69,
+        "programOrdinal": 68,
         "id": "TB-COND-OD08",
         "title": "Distributed Operational Memory concurrency",
         "planningStateAsObserved": "DEFERRED",
@@ -1601,7 +1587,7 @@
         "integrationSlot": "operational-memory.distributed-concurrency"
       },
       {
-        "programOrdinal": 70,
+        "programOrdinal": 69,
         "id": "TB-COND-OD09",
         "title": "Contract/Graph incompatible schema migration",
         "planningStateAsObserved": "DEFERRED",
@@ -1614,7 +1600,7 @@
         "integrationSlot": "governed-workflow.schema-migration"
       },
       {
-        "programOrdinal": 71,
+        "programOrdinal": 70,
         "id": "TB-W3-GGCC-GIT-READ",
         "title": "Generic governed Git READ capability layer",
         "planningStateAsObserved": "READY",
@@ -1628,7 +1614,7 @@
         "integrationSlot": "git.capability.read"
       },
       {
-        "programOrdinal": 72,
+        "programOrdinal": 71,
         "id": "TB-W3-GGCC-GIT-SYNC",
         "title": "Governed Git SYNC capability layer",
         "planningStateAsObserved": "BLOCKED",
@@ -1642,7 +1628,7 @@
         "integrationSlot": "git.capability.sync"
       },
       {
-        "programOrdinal": 73,
+        "programOrdinal": 72,
         "id": "TB-W3-GGCC-GIT-BRANCH-COMMIT",
         "title": "Governed Git branch/commit/state capability layer",
         "planningStateAsObserved": "BLOCKED",
@@ -1656,7 +1642,7 @@
         "integrationSlot": "git.capability.branch-commit"
       },
       {
-        "programOrdinal": 74,
+        "programOrdinal": 73,
         "id": "TB-W3-GGCC-GIT-INTEGRATION-RECOVERY",
         "title": "Governed Git integration/recovery capability layer",
         "planningStateAsObserved": "BLOCKED",
@@ -1670,7 +1656,7 @@
         "integrationSlot": "git.capability.integration-recovery"
       },
       {
-        "programOrdinal": 75,
+        "programOrdinal": 74,
         "id": "TB-W3-GGCC-GIT-REMOTE-WORKTREE",
         "title": "Governed Git remote/worktree capability layer",
         "planningStateAsObserved": "BLOCKED",
@@ -1685,7 +1671,7 @@
         "integrationSlot": "git.capability.remote-worktree"
       },
       {
-        "programOrdinal": 76,
+        "programOrdinal": 75,
         "id": "TB-W3-GGCC-GH-REPO-BRANCH",
         "title": "GitHub repository/branch capability completion",
         "planningStateAsObserved": "READY",
@@ -1698,7 +1684,7 @@
         "integrationSlot": "github.control-plane.repository-branch"
       },
       {
-        "programOrdinal": 77,
+        "programOrdinal": 76,
         "id": "TB-W3-GGCC-GH-COMMIT-FILE",
         "title": "GitHub commit/file/tree capability completion",
         "planningStateAsObserved": "READY",
@@ -1712,7 +1698,7 @@
         "integrationSlot": "github.control-plane.commit-file-tree"
       },
       {
-        "programOrdinal": 78,
+        "programOrdinal": 77,
         "id": "TB-W3-GGCC-GH-PR-REVIEW",
         "title": "GitHub PR/review capability completion",
         "planningStateAsObserved": "READY",
@@ -1725,7 +1711,7 @@
         "integrationSlot": "github.pr-review"
       },
       {
-        "programOrdinal": 79,
+        "programOrdinal": 78,
         "id": "TB-W3-GGCC-GH-ACTIONS",
         "title": "GitHub Actions/checks capability completion",
         "planningStateAsObserved": "READY",
@@ -1739,7 +1725,7 @@
         "integrationSlot": "github.actions-checks"
       },
       {
-        "programOrdinal": 80,
+        "programOrdinal": 79,
         "id": "TB-W3-GGCC-GH-RULESETS",
         "title": "GitHub rulesets/protections capability completion",
         "planningStateAsObserved": "READY",
@@ -1753,7 +1739,7 @@
         "integrationSlot": "github.rulesets-protection"
       },
       {
-        "programOrdinal": 81,
+        "programOrdinal": 80,
         "id": "TB-W3-GGCC-GH-WEBHOOKS",
         "title": "GitHub webhook capability completion",
         "planningStateAsObserved": "READY",
@@ -1767,7 +1753,7 @@
         "integrationSlot": "github.webhooks"
       },
       {
-        "programOrdinal": 82,
+        "programOrdinal": 81,
         "id": "TB-W3-GGCC-GH-ENV-VARS-SECRETS",
         "title": "GitHub environments/variables/secrets capability completion",
         "planningStateAsObserved": "READY",
@@ -1781,7 +1767,7 @@
         "integrationSlot": "github.environments-variables-secrets"
       },
       {
-        "programOrdinal": 83,
+        "programOrdinal": 82,
         "id": "TB-W3-GGCC-GH-RELEASES-DEPLOYMENTS",
         "title": "GitHub releases/deployments capability completion",
         "planningStateAsObserved": "READY",
@@ -1795,7 +1781,7 @@
         "integrationSlot": "github.releases-deployments"
       },
       {
-        "programOrdinal": 84,
+        "programOrdinal": 83,
         "id": "TB-W3-GGCC-GH-ISSUES-PROJECTS",
         "title": "GitHub issues/projects capability completion",
         "planningStateAsObserved": "READY",
@@ -1808,7 +1794,7 @@
         "integrationSlot": "github.issues-projects"
       },
       {
-        "programOrdinal": 85,
+        "programOrdinal": 84,
         "id": "TB-W3-GGCC-GH-ORG",
         "title": "GitHub organization capability completion",
         "planningStateAsObserved": "READY",
@@ -1822,7 +1808,7 @@
         "integrationSlot": "github.organization"
       },
       {
-        "programOrdinal": 86,
+        "programOrdinal": 85,
         "id": "TB-W4-GGCC-AUDIT",
         "title": "GitHub audit/governance-state projection",
         "planningStateAsObserved": "BLOCKED",
@@ -1840,7 +1826,7 @@
         "integrationSlot": "github.audit-governance-state"
       },
       {
-        "programOrdinal": 87,
+        "programOrdinal": 86,
         "id": "TB-W4-GGCC-E2E",
         "title": "E2E autonomous Git/GitHub acceptance",
         "planningStateAsObserved": "BLOCKED",
@@ -1868,7 +1854,7 @@
         "integrationSlot": "control-plane.git-github-e2e"
       },
       {
-        "programOrdinal": 88,
+        "programOrdinal": 87,
         "id": "TB-M-GGCC-GIT-MAINTENANCE",
         "title": "Git maintenance diagnostics",
         "planningStateAsObserved": "DEFERRED",
@@ -1881,7 +1867,7 @@
         "integrationSlot": "maintenance.git-capabilities"
       },
       {
-        "programOrdinal": 89,
+        "programOrdinal": 88,
         "id": "TB-COND-GIT-HISTORY-REWRITE",
         "title": "Git history rewrite capabilities",
         "planningStateAsObserved": "CONDITIONAL",
@@ -1895,7 +1881,7 @@
         "integrationSlot": "git.capability.history-rewrite"
       },
       {
-        "programOrdinal": 90,
+        "programOrdinal": 89,
         "id": "TB-COND-GIT-DESTRUCTIVE",
         "title": "Destructive local Git lifecycle operations",
         "planningStateAsObserved": "CONDITIONAL",
@@ -1909,7 +1895,7 @@
         "integrationSlot": "git.capability.destructive"
       },
       {
-        "programOrdinal": 91,
+        "programOrdinal": 90,
         "id": "TB-W3-SSH-ACCESS-01",
         "title": "Governed repository ephemeral SSH certificate transport",
         "planningStateAsObserved": "DONE",
@@ -1927,7 +1913,7 @@
         "integrationSlot": "transport.repository-ssh"
       },
       {
-        "programOrdinal": 92,
+        "programOrdinal": 91,
         "id": "TB-W3-OAUTH-CONSENT-01",
         "title": "Explicit operator consent before OAuth code issuance",
         "planningStateAsObserved": "DONE",
@@ -1940,7 +1926,7 @@
         "integrationSlot": "connection.oauth-authorization-consent"
       },
       {
-        "programOrdinal": 93,
+        "programOrdinal": 92,
         "id": "TB-W3-OAUTH-WRITE-SCOPE-01",
         "title": "Enforce mcp:write after a token-scope inventory",
         "planningStateAsObserved": "BLOCKED",
@@ -1953,7 +1939,7 @@
         "integrationSlot": "connection.oauth-write-scope-enforcement"
       },
       {
-        "programOrdinal": 94,
+        "programOrdinal": 93,
         "id": "TB-W4-MCP-FINAL-ACCEPTANCE",
         "title": "Global MCP terminal acceptance (GLOBAL_MCP_COMPLETE)",
         "planningStateAsObserved": "BLOCKED",
@@ -2063,5 +2049,223 @@
     ],
     "traceabilityBoundary": "GitHub issues/PR/commits and runtime receipts are shared durable records, but not a push notification bus to every chat; connected agents must poll/read them on admission and at checkpoints.",
     "collisionResolution": "Same scope or Task means do not write; coordinate through existing owner/authority, or select a different READY candidate in canonical program order."
-  }
+  },
+  "planningSnapshotExtensions": [
+    {
+      "id": "AILM-492-20261127",
+      "kind": "NON_AUTHORITATIVE_ADDITIVE_PLANNING_SNAPSHOT",
+      "sourceIssue": 492,
+      "sourcePullRequest": 493,
+      "sourceCandidateSha": "8186352957b2e041095abbc3eb37532b6b031a76",
+      "baselineCount": 94,
+      "total": 13,
+      "stageRefs": [
+        "PCM-09",
+        "PCM-10",
+        "PCM-11",
+        "PCM-12",
+        "PCM-13",
+        "PCM-14"
+      ],
+      "allBlueprintsInExistingProgramOrder": [
+        {
+          "programOrdinal": 94,
+          "id": "TB-W3-AILM-01",
+          "title": "Inventory and trusted capacity observations",
+          "planningStateAsObserved": "READY",
+          "dependsOn": [
+            "TB-W3-D3-01"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-01"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 95,
+          "id": "TB-W3-AILM-02",
+          "title": "Observability and resource forecasting",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-01"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-02"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 96,
+          "id": "TB-W3-AILM-03",
+          "title": "Classification and dependencies",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-01"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-03"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 97,
+          "id": "TB-W3-AILM-04",
+          "title": "Recovery-aware retention policy",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-03"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-04"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 98,
+          "id": "TB-W3-AILM-05",
+          "title": "Versioned script lifecycle and admission",
+          "planningStateAsObserved": "READY",
+          "dependsOn": [
+            "TB-W3-F-03"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-05"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 99,
+          "id": "TB-W3-AILM-06",
+          "title": "Bounded persistent executor and machine identity",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-05",
+            "TB-W3-DISPATCH-03",
+            "TB-W3-D2-01"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-06",
+            "github-first:server-write",
+            "orchestration:task-dispatch"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 100,
+          "id": "TB-W3-AILM-07",
+          "title": "Backup and offsite transfer",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-01",
+            "TB-W3-AILM-05",
+            "TB-W3-AILM-06"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-07",
+            "infrastructure:backup-retention"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 101,
+          "id": "TB-W3-AILM-08",
+          "title": "Isolated restore and exact attestation",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-07"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-08",
+            "infrastructure:backup-retention"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 102,
+          "id": "TB-W3-AILM-09",
+          "title": "Targeted cleanup and retention execution",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-04",
+            "TB-W3-AILM-08"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-09",
+            "infrastructure:backup-retention"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 103,
+          "id": "TB-W3-AILM-10",
+          "title": "Remote storage capacity and retention",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-04",
+            "TB-W3-AILM-07",
+            "TB-W3-AILM-08"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-10",
+            "infrastructure:backup-retention"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 104,
+          "id": "TB-W3-AILM-11",
+          "title": "Resource admission and drift",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-03",
+            "TB-W3-AILM-07"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-11"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 105,
+          "id": "TB-W3-AILM-12",
+          "title": "Cockpit and audit",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-02",
+            "TB-W3-AILM-06",
+            "TB-W3-AILM-07",
+            "TB-W4-K-01"
+          ],
+          "collisionDomains": [
+            "cockpit:ailm",
+            "cockpit:observability"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        },
+        {
+          "programOrdinal": 106,
+          "id": "TB-W3-AILM-13",
+          "title": "End-to-end infrastructure lifecycle certification",
+          "planningStateAsObserved": "BLOCKED",
+          "dependsOn": [
+            "TB-W3-AILM-09",
+            "TB-W3-AILM-10",
+            "TB-W3-AILM-11",
+            "TB-W3-AILM-12"
+          ],
+          "collisionDomains": [
+            "infrastructure:ailm-certification"
+          ],
+          "integrationSlot": "infrastructure.lifecycle"
+        }
+      ],
+      "readyCandidateIdsInProgramOrder": [
+        "TB-W3-AILM-01",
+        "TB-W3-AILM-05"
+      ],
+      "createsRuntimeTasks": false,
+      "grantsPermission": false,
+      "instruction": "Historical 15 October snapshot stays unchanged; current Program Backlog V2 is authoritative for readiness. This extension records the 13 additive planning blueprints, not live ownership or certification."
+    }
+  ]
 }

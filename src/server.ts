@@ -1,3 +1,5 @@
+import { createAdmissionsRouter } from './web/admissions.js';
+import { consoleNav, consoleStyleTag, viewportTag } from './web/consoleUi.js';
 import express from 'express';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
@@ -11,6 +13,11 @@ import {
   issueC26OAuthCookieFromLogin
 } from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
+import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
+import { createCugRouter, registerCugAdmissionTool } from './cug/admission.js';
+import { registerGrtResumeTool } from './cug/grtResumeTool.js';
+import { cugAdmission, cugEnabled, cugOrigin, cugGrtResumeRead } from './cug/wiring.js';
+import { createCugWebhookRouter, createCugWebhookReceiptStore, readCugWebhookSecret } from './cug/webhook.js';
 import {
   isSameOriginSubmission,
   issueWebConsentTicket,
@@ -19,13 +26,14 @@ import {
   verifyWebConsentTicket
 } from './oauth.js';
 import { logger } from './logger.js';
+import { createInfrastructureLifecycleRouter } from './web/infrastructureLifecycle.js';
 import { registerReadOnlyTools } from './tools/readOnly.js';
 import { registerScopedWriteTools } from './tools/writeScoped.js';
 import { registerE2AutomaticActivationTool } from './tools/e2Activation.js';
 import { registerE2OwnerTools } from './tools/e2OwnerTools.js';
 import { governedContextInstructions } from './tools/governedContext.js';
 import { getGovernedContextToolDependencies } from './tools/governedContext.js';
-import { getGovernedSessionToolDependencies, sessionRequestFromToolExtra } from './tools/governedSessions.js';
+import { getGovernedSessionToolDependencies } from './tools/governedSessions.js';
 import {
   loadGovernedDashboardContext,
   renderGovernedContextDashboardDisabledSection,
@@ -59,6 +67,9 @@ import {
 import { deriveRepositoryMappingCompletion, safeWebReturnPath } from './governedContext/contextCompletion.js';
 import { decideConnectConsent } from './github/connectConsent.js';
 import { createGithubDeployRouter } from './deploy/routes.js';
+import { projectG1Evidence } from './deploy/g1Documentation.js';
+import { diagnoseG1Unverified } from './deploy/g1ProofDiagnostics.js';
+import { liveStateEngine } from './liveState/engine.js';
 import {
   verifyGithubOidcToken,
   verifyGithubReadonlyEvidenceOidcToken,
@@ -215,11 +226,11 @@ function requireWebLogin(req: express.Request, res: express.Response, next: expr
 }
 
 function renderLoginPage(error?: string, next = '/dashboard'): string {
-  const safeError = error ? `<p style="color:#b91c1c;font-weight:700">${escapeHtml(error)}</p>` : '';
+  const safeError = error ? `<p class="wt-error" role="alert">${escapeHtml(error)}</p>` : '';
   // E2: a completion link returns to the surface that asks for the missing context.
   const destination = next === '/dashboard'
     ? ''
-    : `<p>Après connexion : retour à <code>${escapeHtml(next)}</code> pour compléter le contexte demandé.</p>`;
+    : `<p>Après connexion, vous reprendrez la page demandée <code>${escapeHtml(next)}</code>.</p>`;
 
   return `<!doctype html>
 <html lang="fr">
@@ -227,19 +238,21 @@ function renderLoginPage(error?: string, next = '/dashboard'): string {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Connexion MCP WealthTech</title>
+  ${consoleStyleTag}
 </head>
-<body style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f9fafb;margin:0;color:#111827">
-  <main style="max-width:540px;margin:10vh auto;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px">
+<body>
+  <main class="wt-login">
     <h1>Connexion MCP WealthTech</h1>
-    <p>Entre le token MCP pour accéder au tableau de bord.</p>
+    <p>Saisissez votre jeton MCP pour accéder à la console.</p>
     ${destination}
     ${safeError}
     <form method="post" action="/login">
       <input type="hidden" name="next" value="${escapeHtml(next)}" />
-      <label style="display:block;margin:14px 0 6px;font-weight:700">Token MCP</label>
-      <input name="token" type="password" autocomplete="current-password" required autofocus style="width:100%;padding:12px;box-sizing:border-box" />
-      <button type="submit" style="margin-top:16px;width:100%;padding:12px">Accéder</button>
+      <label for="mcp-login-token">Jeton MCP</label>
+      <input id="mcp-login-token" name="token" type="password" autocomplete="current-password" required autofocus />
+      <button type="submit">Accéder</button>
     </form>
+    <p><a href="${cugJourneyGuidePath}">Guide de création et de reprise CUG / GRT</a></p>
   </main>
 </body>
 </html>`;
@@ -250,16 +263,11 @@ function normalizeAccountParam(value: string): string {
 }
 
 function nav(): string {
-  return `<p>
-    <a href="/dashboard">Dashboard</a> ·
-    <a href="/git">Paramétrage Git</a> ·
-    <a href="/github">GitHub</a> ·
-    <a href="/github/status">Statut JSON</a> ·
-    <a href="/github/Patricked-code">Patricked-code</a> ·
-    <a href="/github/chainsolutions-wealthtech">chainsolutions-wealthtech</a> ·
-    <a href="/provisioning/project-runtime">Provisioning</a> ·
-    <a href="/logout">Déconnexion</a>
-  </p>`;
+  return `<nav class="wt-links" aria-label="Accès rapides GitHub">
+    <a href="/github/status">Statut GitHub JSON</a>
+    <a href="/github/Patricked-code">Patricked-code</a>
+    <a href="/github/chainsolutions-wealthtech">chainsolutions-wealthtech</a>
+  </nav>`;
 }
 
 async function renderDashboardPage(): Promise<string> {
@@ -291,34 +299,42 @@ async function renderDashboardPage(): Promise<string> {
 <head>
   <meta charset="utf-8" />
   <title>MCP WealthTech — Dashboard</title>
+  ${viewportTag}${consoleStyleTag}
 </head>
-<body style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:32px;color:#111827;line-height:1.45">
+<body>
+  ${consoleNav()}
+  <main class="wt-main">
   <h1>MCP WealthTech — Tableau de bord</h1>
+  <p class="wt-copy">Consultez les connexions, les dépôts et l’état gouverné du service.</p>
+  <div class="wt-links" aria-label="Parcours opérateur">
+    <a class="wt-action" href="/admissions">Choisir un parcours d’admission</a>
+    <a class="wt-action wt-secondary" href="/provisioning/project-runtime">Voir les cibles S1</a>
+  </div>
   ${nav()}
-
-  <h2>GitHub</h2>
+  <div class="wt-grid">
+  <section class="wt-card"><h2>GitHub</h2>
   <p>Connexion : <strong>${escapeHtml(connected)}</strong></p>
   <p>Compte : <strong>${escapeHtml(status.login || 'non détecté')}</strong></p>
   <p>Organisation : <strong>${escapeHtml(status.org || 'non définie')}</strong></p>
   <p>Repos visibles : <strong>${escapeHtml(status.reposVisible ?? 'n/a')}</strong></p>
   <p>Expiration token : <strong>${escapeHtml(status.tokenExpiresAt || 'non communiquée')}</strong></p>
 
-  <h2>MCP</h2>
+  </section><section class="wt-card"><h2>MCP</h2>
   <p>Service : <strong>wealthtech_ssh_bridge</strong></p>
   <p>Mode : <strong>${env.ENABLE_WRITE_TOOLS ? 'read-only-plus-scoped-write' : 'read-only-first'}</strong></p>
   <p>GitHub bootstrapped : <strong>${env.MCP_GITHUB_BOOTSTRAPPED ? 'oui' : 'non'}</strong></p>
   <p>Token GitHub : <code>${escapeHtml(status.tokenFile)}</code></p>
 
-  <h2>Registre Git</h2>
+  </section><section class="wt-card"><h2>Registre Git</h2>
   <p>Comptes enregistrés : <strong>${registry.accounts.length}</strong></p>
   <p>Mappings repo ↔ serveur : <strong>${registry.repoMappings.length}</strong></p>
   <p>Dernière mise à jour : <strong>${escapeHtml(registry.updatedAt)}</strong></p>
-  <p><a href="/git/status">Voir JSON</a></p>
+  <p><a href="/git/status">Voir JSON</a></p></section></div>
 
   ${governedContext
     ? renderGovernedContextDashboardSection(governedContext, activeSessionCount ?? 0)
     : renderGovernedContextDashboardDisabledSection()}
-</body>
+</main></body>
 </html>`;
 }
 
@@ -381,6 +397,8 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
   });
 
   registerReadOnlyTools(decorateRegistrationCatalogServer(server, 'read'));
+  registerCugAdmissionTool(decorateRegistrationCatalogServer(server, 'read'), cugAdmission);
+  registerGrtResumeTool(decorateRegistrationCatalogServer(server, 'read'), cugGrtResumeRead);
   if(pairing){
     // Authenticated ToolExtra, not a browser field, is the only transport source.
     registerPleskWebMcpPairingTool(
@@ -427,52 +445,19 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
   return server;
 }
 
-async function autoResumeGovernedSessionForTransport(
-  transportSessionId: string,
-  authInfo: import('@modelcontextprotocol/sdk/server/auth/types.js').AuthInfo | undefined
-): Promise<void> {
-  if (!operationalMemoryConfig.enabled) return;
-
-  try {
-    const result = await getGovernedSessionToolDependencies().sessions.autoResumeCompatibleSession(
-      { repository: 'Patricked-code/MCP' },
-      sessionRequestFromToolExtra({ sessionId: transportSessionId, authInfo })
-    );
-
-    if (result.status === 'ATTACHED') {
-      logger.info(
-        { governedSessionId: result.session.governedSessionId, reasonCode: 'governed_session_auto_attached' },
-        'Transport attaché automatiquement à la governed session active'
-      );
-      return;
-    }
-
-    if (result.status === 'RESUMED') {
-      logger.info(
-        { governedSessionId: result.session.governedSessionId, reasonCode: 'governed_session_auto_resumed' },
-        'Governed session expirée reprise automatiquement'
-      );
-      return;
-    }
-
-    if (result.status === 'AMBIGUOUS') {
-      logger.warn(
-        { reasonCode: 'governed_session_auto_resume_ambiguous' },
-        'Plusieurs governed sessions compatibles; reprise automatique refusée'
-      );
-      return;
-    }
-
-    logger.info(
-      { reasonCode: 'governed_session_auto_resume_none' },
-      'Aucune governed session compatible à reprendre automatiquement'
-    );
-  } catch {
-    logger.warn(
-      { reasonCode: 'governed_session_auto_resume_failed' },
-      'Reprise automatique de governed session impossible'
-    );
-  }
+/** Register the actual HTTP profile before accepting requests or collecting
+ * Live State. The first unconnected server is reused exactly once; subsequent
+ * transports receive fresh SDK servers with the same registration contract.
+ * No tool handler is invoked and no governed session or transport is created.
+ */
+export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing): () => McpServer {
+  let first: McpServer | undefined = buildMcpServer(pairing);
+  return () => {
+    if (!first) return buildMcpServer(pairing);
+    const server = first;
+    first = undefined;
+    return server;
+  };
 }
 
 export async function startHttpServer(): Promise<void> {
@@ -485,9 +470,17 @@ export async function startHttpServer(): Promise<void> {
     lookupSessionId:id=>getGovernedSessionToolDependencies().sessions.lookupGovernedSessionId(id),
     inspectOauth:inspectOauthAccessToken
   });
+  const createTransportServer = createHttpMcpServerFactory(pairing);
   const app = express();
   app.use(createGithubDeployRouter({
     verifyOidc: verifyGithubOidcToken,
+    readG1Evidence: async (sha) => {
+      const state = await liveStateEngine.reconcileNow();
+      const evidence = projectG1Evidence(state, sha);
+      return evidence.status === 'UNVERIFIED'
+        ? { status: 'UNVERIFIED' as const, reasonCodes: diagnoseG1Unverified(state, sha) }
+        : evidence;
+    },
     writeEnabled: () => env.ENABLE_WRITE_TOOLS,
     runWrite: async (command) => runGuardedCommand('s1', command, {
       intent: 'github_oidc_s1_deploy_start',
@@ -564,8 +557,18 @@ export async function startHttpServer(): Promise<void> {
       maxOutputBytes: 32_768
     })
   }));
+  app.use(createCugJourneyGuideRouter());
+  app.use(createAdmissionsRouter(requireWebLogin, cugEnabled));
+  app.use(createCugRouter(cugAdmission, cugOrigin(), cugEnabled));
+  app.use(createCugWebhookRouter({
+    enabled: () => env.MCP_CUG_WEBHOOK_ENABLED,
+    pilotInstallationId: () => env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID,
+    readSecret: () => readCugWebhookSecret('/app/secrets/cug-webhook-secret'),
+    record: createCugWebhookReceiptStore('/app/data/cug-webhook-receipts')
+  }));
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
+  app.use(createInfrastructureLifecycleRouter(requireWebLogin));
 
   registerOauthRoutes(app, {
     isAuthenticated: isOAuthWebAuthenticated,
@@ -1092,7 +1095,6 @@ export async function startHttpServer(): Promise<void> {
   });
 
   const transports: Record<string, StreamableHTTPServerTransport> = {};
-  const transportBootstraps: Record<string, Promise<void>> = {};
 
   app.post('/mcp', async (req, res) => {
     try {
@@ -1101,34 +1103,28 @@ export async function startHttpServer(): Promise<void> {
 
       if (sessionId && transports[sessionId]) {
         transport = transports[sessionId];
-        if (transportBootstraps[sessionId]) {
-          await transportBootstraps[sessionId];
-        }
       } else if (!sessionId && isInitializeRequest(req.body)) {
-        const authInfo = (req as express.Request & {
-          auth?: import('@modelcontextprotocol/sdk/server/auth/types.js').AuthInfo;
-        }).auth;
-
         transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId: string) => {
             transports[newSessionId] = transport;
-            transportBootstraps[newSessionId] = autoResumeGovernedSessionForTransport(newSessionId, authInfo);
-            logger.info({ reasonCode: 'mcp_transport_initialized' }, 'MCP session initialisée');
+            // OAuth authenticates the caller, but never selects a governed work session.
+            // A client must explicitly call mcp_open_governed_session or
+            // mcp_resume_governed_session to bind this transport.
+            logger.info({ reasonCode: 'mcp_transport_initialized_unbound' }, 'Transport MCP initialisé sans session gouvernée');
           }
         });
 
         transport.onclose = () => {
           if (transport.sessionId) {
             delete transports[transport.sessionId];
-            delete transportBootstraps[transport.sessionId];
             if (operationalMemoryConfig.enabled) {
               getGovernedSessionToolDependencies().sessions.unbindTransport(transport.sessionId);
             }
           }
         };
 
-        const mcpServer = buildMcpServer(pairing);
+        const mcpServer = createTransportServer();
         await mcpServer.connect(transport);
       } else {
         res.status(400).json({ error: 'Invalid or missing MCP session' });
@@ -1152,9 +1148,6 @@ export async function startHttpServer(): Promise<void> {
       return;
     }
 
-    if (transportBootstraps[sessionId]) {
-      await transportBootstraps[sessionId];
-    }
     await transports[sessionId].handleRequest(req, res);
   };
 
