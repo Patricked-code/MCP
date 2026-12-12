@@ -38,3 +38,10 @@ Une nouvelle instruction : consigner `REG-INT-*` dans `__INTENTIONS.md`, vérifi
 - [ ] REG-WP-01/02 : attester ProjectRecord, UID candidat, repository ID, GitRegistry et installation/permissions CUG.
 - [ ] REG-WP-04/05/06 : raccorder CUG/P2/Operational Memory, cockpit #432 et Insights #436 après jointures prouvées.
 - [ ] REG-WP-07/08 : garder l'autonomie enfant non certifiée et la mission RG-001…056 ouverte.
+
+## 2026-12-12 — Checklist complémentaire de REG-WP-03 : CC-29 (candidat)
+
+- [ ] Réconcilier #447 avec le main courant ; intégrer uniquement le delta de sélection documentaire testé, régénérer la cartographie runtime et contrôler sa surface client réelle.
+- [ ] Vérifier la recette froide native racine/enfant et `WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS`, action exacte et refus des alias ambigus ; respecter D39 et toutes les protections existantes.
+- [ ] Poursuivre les unités indépendantes du [CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) par leur propriétaire ; n'annuler ni réactiver la tâche OAuth historique.
+- [ ] Attester les bindings et la reprise réellement admissible avant toute promotion opérationnelle.

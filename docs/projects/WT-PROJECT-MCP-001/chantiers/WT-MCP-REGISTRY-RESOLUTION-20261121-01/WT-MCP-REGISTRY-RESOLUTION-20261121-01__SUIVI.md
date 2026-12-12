@@ -55,3 +55,10 @@ Toute intention significative : `__INTENTIONS.md` → impact et décisions dans 
 ## NEXT_ACTION_CURRENT — successeur du checkpoint D39
 
 **Opération :** tester/corriger #447 sur exact HEAD, CI, puis effectuer une recette froide parent/enfant après merge et Governed Deploy admissibles et attestation G1. Ensuite réconcilier identités et preuves auprès des autorités propriétaires GitRegistry/Project Binding/CUG/Task Queue/Operational Memory. **État actuel :** CODE_BRANCH_ONLY, certification de la recette corrective non acquise ; aucune Task ID créée. **Rattachement :** RG-011/019/023/027/034/054, D32–D39.
+
+## 2026-12-12 — Contrôle de reprise CC-V2 et candidat CC-29 (non terminal)
+
+- Baseline observée : MCP `FULLY_ALIGNED` Live State v1753, GitHub/S1/runtime `1778bfd326ce584bc3ce59d118ebcba4fc1929f8`, runtime healthy.
+- Rejoin racine et enfant : `PARTIAL` ; le sélecteur CC n'est pas accepté par la validation runtime actuelle. La tâche historique `TASK-20260929-001` reste CANCELLED ; aucune des six READY observées n'appartient à cette tranche. Pas de claim.
+- Candidat isolé fondé sur #447 `d64e8e0fc34e5d15dadeb580e91cc7302ada64ac` ; contrôle isolé initial 40 tests ciblés, 0 échec ; puis recette SDK MCP sur l'intégration locale avec le main courant. Les résultats de cette validation ne sont ni CI GitHub, ni preuve de la surface cliente externe, ni déploiement.
+- Point de suite propre à cette tranche : [CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) + derniers checkpoints exact-scope dans #430. Le `NEXT_ACTION_CURRENT` général de #447 et les droits réels restent distincts. Ne pas promener cette tranche vers le chantier IAM ni les branches d'autres intervenants.

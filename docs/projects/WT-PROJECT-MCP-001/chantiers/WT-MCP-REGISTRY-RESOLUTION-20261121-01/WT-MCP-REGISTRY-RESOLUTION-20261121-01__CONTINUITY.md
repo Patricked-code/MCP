@@ -209,3 +209,15 @@ Divergence d'HEAD, source/ownership absent, chemin GitHub interdit, identité de
 - Cinq défauts constatés : A24-01…10 non exposées, nomenclature/inheritance enfant, sélection d'un tableau ancien comme prochaine action, Live State déclaré absent malgré readback, checkpoint #7073160993 non reconnu. Correction additive sur la **branche PR #447**, statut runtime **NON ATTESTÉ** à la rédaction.
 - GitRegistry/Project Binding, preuve CUG installation, Governed Task Queue/Task IDs, Operational Memory/locks non joints. Les branches #420/#432/#435/#436 restent séparées.
 - **NEXT_ACTION_CURRENT :** terminer tests et CI exact SHA de #447 sans Codex ni revue facultative, contrôler protections et ownership avant toute fusion, puis Governed Deploy/G1 et appels parent/enfant. Rattacher ensuite P2 aux autorités vivantes sous RG-001…056 ; ne pas déclarer `MISSION_DONE`.
+
+## 2026-12-12 — Rattachement documentaire de la continuité des connexions (CC-29, candidat)
+
+**Sélecteur documentaire exact :** `WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS`. **Racine native inchangée :** `WT-MCP-REGISTRY-RESOLUTION-20261121-01`. Ce sélecteur ne désigne ni un nouveau Continuity ID runtime ni un ProjectRecord, une Task, une session ou un droit.
+
+<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS","programCommentId":7631556428,"currentCommentId":7632698969} -->
+
+- Programme intégral : [CC-V1](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7631556428) ; [CC-V2, successeur applicable](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969). Les deux références sont conservées dans le journal #430 ; elles ne sont pas recopiées dans un second registre.
+- Les références de programme sont vérifiables dans la source GitHub canonique. Le résultat opérationnel déclaré par une référence reste `DECLARED` jusqu'au readback de l'autorité propriétaire.
+- Pour un successeur de cette tranche, utiliser le journal #430 et un titre exact `### Checkpoint — WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS`, une déclaration `**PROGRAMME_CURRENT_ID** : 7632698969`, et un seul marqueur `**NEXT_ACTION_CURRENT** :` propre à cette tranche. Le lecteur borne ses lectures, refuse les correspondances ambiguës et ne substitue pas le checkpoint de cette tranche à l'action de la mission mère ou d'un enfant.
+- **Rattachement :** REG-WP-03 et les propriétaires des CC-00…35 (voir CC-V2). Aucun changement d'ordre des huit REG-WP, aucun claim, activation ou déploiement par la seule sélection.
+- **État de cette proposition :** candidat local non intégré ; son existence ne prouve pas la disponibilité du sélecteur en production. Reprendre #447 sous admission et ownership réels, rapprocher le main courant, régénérer le catalogue natif, vérifier la CI et la recette froide.

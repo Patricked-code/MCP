@@ -1,5 +1,22 @@
 # SUIVI.md
 
+## 2026-12-02 — Lot CAT groupe (#235)
+
+Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.
+
+## 2026-12-02 — Extension du catalogue natif MCP (#504)
+
+- Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.
+- CI de la branche du commit `233866fe85b1595dfe0f1cc0e70d6413bb703152` : [run 46801722792](https://github.com/Patricked-code/MCP/actions/runs/46801722792), 1738 tests réussis, zéro échec ; cartographie conforme au générateur. Ces preuves portent sur le candidat précédent, pas sur le nouveau HEAD documentaire ni sur un déploiement.
+- **NEXT_ACTION** : vérifier la CI du HEAD de la PR #504 et résoudre les remarques réelles, fusion protégée si admise, Governed Deploy puis attestation serveur/client des trois outils. Pas de DONE anticipé.
+
+
+## 2026-12-02 — Rapprochement des bibliothèques de capacités (programme #235)
+
+- Source de besoins commune `MCP-EXT-CATALOGUE-20261202-02` : [index versionné des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json). Comparaison informatique : les 967 noms candidats de la matrice initiale sont exactement ceux de la consolidation ; 120 autres noms natifs à préserver, 61 groupes et 974 occurrences sources. Les identifiants MCP-CAP/MCP-NATIVE existants sont conservés.
+- Les cinq fichiers sources, dont les deux originaux, sont conservés et relus octet pour octet dans le dossier documentaire WealthtechDrive du projet WT-PROJECT-MCP-001. L'index public ne contient que les identifiants, familles et empreintes de provenance ; aucun secret, état d'autorité, Task, claim, lock ou permission n'est créé. Live State V1700 observé FULLY_ALIGNED, 164 outils enregistrés ; les preuves précédentes #502/#504 sont conservées.
+- **NEXT_ACTION** : rapprocher chaque lot des implémentations et des chantiers propriétaires avec les autorités Program Backlog V2, PR et checkpoints #235 ; réutiliser avant de créer, déclarer le périmètre indépendant avant écriture, certifier les effets et l'exposition client. Ne pas traiter les 1087 noms comme 1087 nouveaux endpoints ni présumer d'un ACK d'une autre conversation.
+
 ## 2026-11-21 — Mission de résolution des registres : ancrage global et reprise sans perte (#430)
 
 - **Projet** : `WT-PROJECT-MCP-001` ; **mission** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` ; **enfant** : `WT-MCP-AUTONOMY-24X7-20261121-01`, sans second moteur de mémoire, GitRegistry ou Governed Task Queue.
@@ -2351,3 +2368,61 @@ Date : 2026-08-29
 - Les chemins existants non remplaçables comme blob échouent fermé via `GITHUB_EXISTING_PATH_NOT_REPLACEABLE_BLOB`.
 - Gouvernance : `TASK-20260920-001` reste bloquée jusqu’au HEAD documentaire final vert et à la résolution explicite des deux review threads. Aucun merge `main`, aucune mutation S1/runtime et aucun déploiement n’ont été effectués.
 - NEXT_ACTION : valider le HEAD final après traçabilité documentaire, répondre/résoudre les deux threads P1/P2, réobserver `main` + ruleset + check `validate`, puis seulement réouvrir l’admission de merge.
+
+## POINT DE REPRISE HISTORIQUE — 2026-11-24T07:27:17.502Z
+
+**Navigation active du dépôt MCP — 24 novembre 2026.** Cette section est le point de reprise documentaire explicite ; les entrées datées précédentes restent des preuves historiques. Rechercher cette section par son titre, et non le premier SHA ou le premier NEXT_ACTION trouvé dans le journal. Elle ne se substitue ni aux continuités locales, ni à l'autorité Live State, ni à la file de tâches gouvernées.
+
+- **Projet** : `WT-PROJECT-MCP-001`.
+- **Mission en cours de cette intervention** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01`, sous-chantier `WT-MCP-GLOBAL-RECONCILIATION-20261121-01` ; [issue #441 et checkpoints](https://github.com/Patricked-code/MCP/issues/441). Ce point ne remplace pas les autres chantiers actifs.
+- **Dernière preuve de stabilité avant le lot #464** : Live State v1514 à 2026-11-24T04:12:47.670Z, GitHub/S1/runtime au SHA `5702694f1ebee3162fc5898772301f2104d8bc1f`, healthy, FULLY_ALIGNED. Preuve historique, à réobserver.
+- **Évolution intégrée** : [PR #464](https://github.com/Patricked-code/MCP/pull/464), CI exacte [45323994952](https://github.com/Patricked-code/MCP/actions/runs/45323994952) SUCCESS, fusion `3f4bbd7acd841f0f59816de621b12d6f1e726806`. À 2026-11-24T04:15:30.677Z, GitHub avait avancé, S1/runtime étaient encore sur l'ancien SHA ; [Governed Deploy #45324905246](https://github.com/Patricked-code/MCP/actions/runs/45324905246) en cours à cette observation. Ne pas déclarer ce déploiement réussi sans nouvelle preuve.
+- **Dernière observation opérationnelle attestée** : Live State v1522, 2026-11-24T07:27:17.502Z, GitHub main/S1/origin/runtime `b3f11c0ba4bb3ba01a927413b12f1c361741abe0`, healthy, FULLY_ALIGNED, aucune contradiction. [PR #466](https://github.com/Patricked-code/MCP/pull/466) fusionnée ; la [comparaison](https://github.com/Patricked-code/MCP/compare/3f4bbd7acd841f0f59816de621b12d6f1e726806...b3f11c0ba4bb3ba01a927413b12f1c361741abe0) confirme que seul PRODUCTION_STATE.json a changé. Ceci ne certifie pas la couverture documentaire exhaustive.
+- **Candidat SUIVI / Loopback** : [PR #465](https://github.com/Patricked-code/MCP/pull/465), tests additionnels et correction du lecteur de checkpoints Markdown (commits `1a028f02ab88ea7f8fa13d8b01b7bd17f38e9d98` et `66f2aa302240c81b8d2a28bc34d01f488ce769ed`). CI du nouvel ensemble et intégration non encore attestées à ce checkpoint.
+- **Travaux ouverts** : réconciliation #462 et validation native G1 ; équivalences documentaires et raccordement des admissions ; propagation effective, autorités Operational Memory/CUG/GWC/UAC/Program Backlog et garde terminale. Certification exhaustive non acquise.
+- **NEXT_ACTION** : réobserver GitHub/S1/runtime, vérifier CI et revue du HEAD exact de #465, absence de collision, puis promotion gouvernée et rapport documentaire post-deploy ; réconcilier #462 ensuite, résoudre les obligations résiduelles par niveau et raccorder l'écriture Loopback aux événements autorisés. Ne pas répéter les travaux attestés ni confondre lecture structurelle et certification sémantique.
+- **Relecture** : [Loop Engineering](LOOP_ENGINEERING.md), [source fondatrice](memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md), [Loopback historique](memory/LOOPBACK_WEALTHTECH_CURRENT.md), [suivi mémoire](memory/SUIVI_MEMORY.md), [continuité de la mission](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md) et [plan de réalisation](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md).
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T07:27:17.502Z",
+  "observedMainSha": "b3f11c0ba4bb3ba01a927413b12f1c361741abe0",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+La projection structurée ci-dessus sert à localiser le prochain point de lecture. Elle ne constitue pas une preuve de fraîcheur, une admission, une attribution de tâche, une autorisation d'exécution ou une attestation de clôture. Les mises à jour ultérieures doivent préserver les checkpoints antérieurs en les reliant à la continuité propriétaire et ne remplacer que le point courant après vérification des preuves et des collisions.
+
+## POINT DE REPRISE COURANT
+
+**Navigation automatique proposée — observation de déploiement exacte.**
+Le checkpoint précédent et son contenu sont conservés comme historique. Cette observation ne remplace ni les autorités opérationnelles ni les continuités locales.
+
+- Continuité de navigation conservée : WT-MCP-GLOBAL-RECONCILIATION-20261121-01.
+- Issue de preuve existante : #441.
+- SHA observé : 27b4e9575b2ba2c8002ac82ab7a9681d404b71f8 ; Live State v1557 ; observation 2026-11-24T10:26:27.230Z.
+- Governed Deploy : run 45373939000 ; job mcp-s1-45373939000-27b4e9575b2b ; six comparaisons d’autorités concordantes ; G1 ALIGNED.
+- Empreinte de l’observation runtime : e2e903caa2edbeb892fb8d1da17ff539367e862cd11dd2ac115bf1180823f1f7.
+- Verdict documentaire au moment de l’observation : DOCUMENTARY_CLOSURE_PENDING. **La certification exhaustive n’est pas acquise.**
+- Obligations ouvertes : SEMANTIC_AND_RUNTIME_REGISTRY_COVERAGE_UNVERIFIED.
+- NEXT_ACTION : REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY ; lire les preuves de l’issue existante et le plan commun, ne pas inférer de mandat ou de Task runtime.
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T10:26:27.230Z",
+  "observedMainSha": "27b4e9575b2ba2c8002ac82ab7a9681d404b71f8",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+Le prochain agent revalide les preuves et les propriétaires avant toute intervention. Cette section ne déclare aucun travail DONE.

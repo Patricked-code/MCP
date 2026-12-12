@@ -22,6 +22,12 @@ const BASE = '/repos/' + REPOSITORY;
 const INVENTORY = 'docs/governance/markdown-inventory.json';
 const SHA = /^[a-f0-9]{40}$/i;
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}$/;
+// A selector is a documentary attachment to a canonical root, never an ID
+// in the governed task/project/session stores.
+const SELECTOR_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}::[A-Z][A-Z0-9_-]{2,63}$/;
+const INPUT_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}(?:::[A-Z][A-Z0-9_-]{2,63})?$/;
+const SELECTOR_MARKER = '<!-- MCP_CONTINUITY_SELECTOR_V1 ';
+const JOURNAL_ISSUE_URL = 'https://api.github.com'+BASE+'/issues/430';
 const MAX_FILES = 20;
 const MAX_FILE_BYTES = 180_000;
 const MAX_EVENTS = 400;
@@ -213,6 +219,115 @@ export type EvidencedCheckpoint=Readonly<{
   documentaryNextAction:string|null;
 }>;
 
+type SelectorDeclaration = Readonly<{
+  selector:string;programCommentId:number;currentCommentId:number;
+}>;
+type DocumentaryProgramReference = Readonly<{
+  id:string;source:string;createdAt:string;updatedAt:string;author:string;
+  sourceVerification:'VERIFIED';claimsVerification:'DECLARED';
+}>;
+type DocumentarySelection = Readonly<{
+  selector:string;source:string;verification:'DECLARED';
+  programReferences:readonly DocumentaryProgramReference[];
+}>;
+type SelectorCheckpointScope = Readonly<{
+  selector:string;currentCommentId:number;notBefore:string;
+}>;
+
+function positiveCommentId(value:unknown):value is number{
+  return typeof value==='number'&&Number.isSafeInteger(value)&&value>0;
+}
+// Markdown examples are not declarations. Preserve real line numbers for evidence.
+function topLevelMarkdownLines(text:string):Array<{line:string;number:number}>{
+  const result:Array<{line:string;number:number}>=[];
+  let fence:{char:string;width:number}|null=null;
+  const lines=text.split(/\r?\n/);
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i]!;
+    const marker=/^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if(fence){
+      if(marker&&marker[1]![0]===fence.char&&marker[1]!.length>=fence.width&&!marker[2]!.trim())fence=null;
+      continue;
+    }
+    if(marker){fence={char:marker[1]![0]!,width:marker[1]!.length};continue;}
+    if(!/^(?: {4}|\t)/.test(line))result.push({line,number:i+1});
+  }
+  return result;
+}
+function readSelectorDeclaration(
+  doc:MissionDocumentObservation,selector:string,continuityId:string
+):{declaration:SelectorDeclaration;line:number}|null{
+  const matches:{declaration:SelectorDeclaration;line:number}[]=[];
+  for(const {line,number} of topLevelMarkdownLines(doc.text)){
+    if(!line.startsWith(SELECTOR_MARKER))continue;
+    if(line.length>1024||!line.endsWith(' -->'))
+      throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');
+    let value:Record<string,unknown>|null;
+    try{value=record(JSON.parse(line.slice(SELECTOR_MARKER.length,-4)));}
+    catch{throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');}
+    const declared=value?.selector,initial=value?.programCommentId,current=value?.currentCommentId;
+    if(typeof declared!=='string'||!SELECTOR_ID.test(declared)
+      ||declared.split('::')[0]!==continuityId
+      ||!positiveCommentId(initial)||!positiveCommentId(current)||initial===current){
+      throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');
+    }
+    if(declared===selector)matches.push({
+      declaration:{selector:declared,programCommentId:initial,currentCommentId:current},line:number
+    });
+  }
+  if(matches.length>1)throw new Error('CONTINUITY_SELECTOR_CONFLICT');
+  return matches[0]??null;
+}
+function selectorAction(body:string):string|null{
+  const actions=topLevelMarkdownLines(body).flatMap(({line})=>{
+    const m=/^\s*(?:\*\*)?NEXT_ACTION_CURRENT(?:\s+\([^()\n]{1,160}\))?(?:\*\*)?\s*:\s*(?:\*\*)?\s*(\S.*)$/.exec(line);
+    return m?[m[1]!.trim()]:[];
+  });
+  return actions.length===1?actions[0]!.slice(0,1000):null;
+}
+function checkSelectorComment(
+  comment:Record<string,unknown>,expectedId:number,observedAt:string
+):DocumentaryProgramReference|null{
+  const user=record(comment.user),createdAt=comment.created_at,updatedAt=comment.updated_at;
+  if(comment.id!==expectedId||comment.issue_url!==JOURNAL_ISSUE_URL
+    ||user?.login!=='Patricked-code'||user.id!==270385782
+    ||typeof createdAt!=='string'||typeof updatedAt!=='string'
+    ||!Number.isFinite(Date.parse(createdAt))||!Number.isFinite(Date.parse(updatedAt))
+    ||Date.parse(createdAt)>Date.parse(updatedAt)||Date.parse(updatedAt)>Date.parse(observedAt)){
+    return null;
+  }
+  return {id:String(expectedId),source:'https://github.com/'+REPOSITORY+'/pull/430#issuecomment-'+expectedId,
+    createdAt,updatedAt,author:'Patricked-code',sourceVerification:'VERIFIED',claimsVerification:'DECLARED'};
+}
+async function readSelectorProgram(
+  read:GithubContinuityReader,declaration:SelectorDeclaration,observedAt:string
+):Promise<{references:DocumentaryProgramReference[];action:NonNullable<MissionColdReadResult['documentaryNextAction']>}>{
+  const references:DocumentaryProgramReference[]=[];
+  let action:MissionColdReadResult['documentaryNextAction']=null;
+  for(const id of [declaration.programCommentId,declaration.currentCommentId]){
+    let item:Record<string,unknown>;
+    try{item=await fetchJson(read,BASE+'/issues/comments/'+id);}
+    catch{throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');}
+    const reference=checkSelectorComment(item,id,observedAt);
+    // The immutable document anchors the comment IDs; the comment must also
+    // carry this exact documentary selector, not a prefix or another scope.
+    const selectorTokens=typeof item.body==='string'
+      ?item.body.slice(0,2000).match(/[A-Za-z0-9_:-]+/g):null;
+    if(!reference||typeof item.body!=='string'||!selectorTokens?.includes(declaration.selector)){
+      throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');
+    }
+    references.push(reference);
+    if(id===declaration.currentCommentId){
+      const next=selectorAction(item.body);
+      if(!next)throw new Error('CONTINUITY_SELECTOR_ACTION_INVALID');
+      action={text:next,source:reference.source,verification:'DECLARED'};
+    }
+  }
+  if(!action||Date.parse(references[1]!.createdAt)<Date.parse(references[0]!.createdAt))
+    throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');
+  return {references,action};
+}
+
 function findCurrentAction(
   sha:string,observations:readonly MissionDocumentObservation[]
 ):MissionColdReadResult['documentaryNextAction']{
@@ -229,10 +344,14 @@ function findCurrentAction(
       const selected=[raw];
       for(let j=i+1;j<lines.length&&selected.length<5;j++){
         const next=lines[j]!.trim();
+        // A Markdown heading is normally separated from its action paragraph
+        // by an empty line. Do not return the heading alone as the action.
+        if(!next&&heading&&selected.length===1)continue;
         if(!next||/^\|/.test(next)||/^#{1,6}\s/.test(next)
           ||/^(?:\*\*)?NEXT_ACTION(?:_CURRENT)?\b/i.test(next))break;
         selected.push(next);
       }
+      if(heading&&selected.length===1)continue;
       found={line:i+1,text:selected.join('\n').slice(0,1000)};
     }
     if(found)return {text:found.text,source:sourceUrl(sha,doc.path)+'#L'+found.line,
@@ -242,13 +361,15 @@ function findCurrentAction(
 }
 
 async function readCanonicalCheckpoints(
-  read:GithubContinuityReader,continuityId:string,observedAt:string
+  read:GithubContinuityReader,continuityId:string,observedAt:string,
+  scope?:SelectorCheckpointScope
 ):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
   const items:EvidencedCheckpoint[]=[];
   const seen=new Set<number>();
   try{
-    for(let page=1;page<=4;page++){
-      const response=await read(BASE+'/issues/430/comments?per_page=100&page='+page);
+    const pageSize=scope?25:100,maxPages=400/pageSize;
+    for(let page=1;page<=maxPages;page++){
+      const response=await read(BASE+'/issues/430/comments?per_page='+pageSize+'&page='+page);
       if(!response.ok)return {items,error:'CHECKPOINT_SOURCE_'+statusCode(response.status)};
       if(!Array.isArray(response.json))return {items,error:'CHECKPOINT_SOURCE_INVALID'};
       for(const raw of response.json){
@@ -258,19 +379,36 @@ async function readCanonicalCheckpoints(
         if(typeof id!=='number'||!Number.isSafeInteger(id)||id<=0||seen.has(id)
           ||typeof at!=='string'||typeof body!=='string'
           ||!Number.isFinite(Date.parse(at))||Date.parse(at)>Date.parse(observedAt))continue;
-        // PR parent references never confer child checkpoint ownership.
-        if(!body.slice(0,900).includes(continuityId)
-          ||!/\bcheckpoint\b/i.test(body.slice(0,250)))continue;
+        // A new exact-scope checkpoint must not be inherited by the native root.
+        const heading=body.trimStart().split(/\r?\n/,1)[0]??'';
+        const headingSelector=heading.startsWith('### Checkpoint — ')
+          ?heading.slice('### Checkpoint — '.length):'';
+        let action:string|null=null;
+        if(scope){
+          if(headingSelector!==scope.selector)continue;
+          const versions=topLevelMarkdownLines(body).map(x=>x.line).filter(line=>
+            /^\*\*PROGRAMME_CURRENT_ID\*\*\s*:/.test(line.trim()));
+          if(versions.length!==1||versions[0]!.trim()!=='**PROGRAMME_CURRENT_ID** : '+scope.currentCommentId
+            ||Date.parse(at)<Date.parse(scope.notBefore))continue;
+          if(!checkSelectorComment(c,id,observedAt))continue;
+          action=selectorAction(body);
+          if(!action)return {items,error:'CONTINUITY_SELECTOR_ACTION_INVALID'};
+        }else{
+          if(SELECTOR_ID.test(headingSelector))continue;
+          // Historical root contract remains intact.
+          if(!body.slice(0,900).includes(continuityId)
+            ||!/\bcheckpoint\b/i.test(body.slice(0,250)))continue;
+          action=body.split(/\r?\n/).find(line=>
+            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line))??null;
+        }
         seen.add(id);
-        const action=body.split(/\r?\n/).find(line=>
-          /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line));
         items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
           '/pull/430#issuecomment-'+id,createdAt:at,author:'Patricked-code',
           sourceVerification:'VERIFIED',claimsVerification:'DECLARED',
           documentaryNextAction:action?action.trim().slice(0,1000):null});
       }
-      if(response.json.length<100)break;
-      if(page===4)return {items,error:'CHECKPOINT_HISTORY_TRUNCATED'};
+      if(response.json.length<pageSize)break;
+      if(page===maxPages)return {items,error:'CHECKPOINT_HISTORY_TRUNCATED'};
     }
   }catch{return {items,error:'CHECKPOINT_SOURCE_UNAVAILABLE'};}
   items.sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt)||Number(a.id)-Number(b.id));
@@ -281,6 +419,7 @@ async function readCanonicalCheckpoints(
 export type MissionColdReadResult=Readonly<{
   schemaVersion:1;status:'PARTIAL'|'UNVERIFIED'|'NOT_FOUND'|'BLOCKED';
   continuityId:string;sourceRepository:string;sourceCommitSha:string|null;
+  requestedSelector?:string;documentarySelection?:DocumentarySelection;
   observedAt:string;projectUid:string|null;parentContinuityId:string|null;
   documentationIndex:readonly Readonly<{type:string;path:string;url:string;blobSha:string;verification:'VERIFIED'}>[];
   inheritedDocumentationIndex:readonly InheritedDocument[];
@@ -299,7 +438,10 @@ export async function recoverMissionFromGithub(
   continuityId: string, read: GithubContinuityReader,
   options: {historyOffset?: number; historyLimit?: number; observedAt?: string} = {}
 ): Promise<MissionColdReadResult> {
-  if (!ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
+  if (!INPUT_ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
+  const requestedSelector=SELECTOR_ID.test(continuityId)?continuityId:null;
+  if(requestedSelector)continuityId=requestedSelector.split('::')[0]!;
+  if(!ID.test(continuityId))throw new Error('CONTINUITY_ID_INVALID');
   const offset = options.historyOffset ?? 0;
   const limit = options.historyLimit ?? DEFAULT_PAGE_SIZE;
   if (!Number.isSafeInteger(offset) || offset < 0
@@ -333,18 +475,20 @@ export async function recoverMissionFromGithub(
     const match = missionPath(path, continuityId);
     return match ? [{...match, path}] : [];
   }).sort((a,b)=>a.path.localeCompare(b.path));
-  if (!found.length) return {
+  const notFound=(reason:string):MissionColdReadResult=>({
     schemaVersion: 1, status: 'NOT_FOUND', continuityId,
+    ...(requestedSelector?{requestedSelector}:{}),
     sourceRepository: REPOSITORY, sourceCommitSha: sha,
     observedAt, projectUid: null, parentContinuityId: null,
     documentationIndex: [], historicalDecisions: [], workPackages: [],
     historyNextOffset: null, documentaryNextAction: null, liveState: null,
     inheritedDocumentationIndex: [], checkpointHistory: [], latestVerifiedCheckpoint: null,
     projectId: null, realTaskIds: [],
-    missingAuthorities: ['CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY'],
+    missingAuthorities: [reason],
     blockers: ['PROJECT_BINDING_NOT_ATTESTED'], suggestedNextRead: [],
     automaticExecutionAuthorized: false
-  };
+  });
+  if (!found.length)return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
   const projectUids = [...new Set(found.map(x => x.projectUid))];
   const parents = [...new Set(found.map(x=>x.parentContinuityId ?? ''))];
   if (projectUids.length !== 1 || parents.length !== 1 || found.length > MAX_FILES) {
@@ -360,6 +504,22 @@ export async function recoverMissionFromGithub(
     } catch {
       missing.push('DOCUMENT_UNAVAILABLE:' + item.type);
     }
+  }
+  let documentarySelection:DocumentarySelection|undefined;
+  let scope:SelectorCheckpointScope|undefined;
+  let selectedAction:MissionColdReadResult['documentaryNextAction']=null;
+  if(requestedSelector){
+    if(parents[0])throw new Error('CONTINUITY_SELECTOR_PARENT_REQUIRED');
+    const continuity=observations.find(x=>x.type==='CONTINUITY');
+    if(!continuity)throw new Error('CONTINUITY_SELECTOR_SOURCE_UNVERIFIED');
+    const match=readSelectorDeclaration(continuity,requestedSelector,continuityId);
+    if(!match)return notFound('CONTINUITY_SELECTOR_NOT_INDEXED');
+    const program=await readSelectorProgram(read,match.declaration,observedAt);
+    documentarySelection={selector:requestedSelector,source:sourceUrl(sha,continuity.path)+'#L'+match.line,
+      verification:'DECLARED',programReferences:program.references};
+    scope={selector:requestedSelector,currentCommentId:match.declaration.currentCommentId,
+      notBefore:program.references[1]!.updatedAt};
+    selectedAction=program.action;
   }
   const docs: ContinuityDocument[] = observations.map(item=>({
     ownerContinuityId: continuityId, documentType: item.type, path: item.path,
@@ -410,13 +570,18 @@ export async function recoverMissionFromGithub(
   // GitHub verifies existence/author/date, not claims within comments.
   // The parent journal is not a checkpoint authority for the child.
   const checkpointRead=parents[0]?{items:[] as EvidencedCheckpoint[],error:null}
-    :await readCanonicalCheckpoints(read,continuityId,observedAt);
+    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope);
   const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
-  let documentaryNextAction=findCurrentAction(sha,observations);
+  let documentaryNextAction=requestedSelector
+    ?(checkpointRead.error?null:selectedAction)
+    :findCurrentAction(sha,observations);
+  if(requestedSelector&&!checkpointRead.error&&latestVerifiedCheckpoint?.documentaryNextAction)
+    documentaryNextAction={text:latestVerifiedCheckpoint.documentaryNextAction,
+      source:latestVerifiedCheckpoint.source,verification:'DECLARED'};
   // The scoped SUIVI/CONTINUITY is the declared current-action authority.
   // A GitHub checkpoint is fallback evidence, never an overwrite of that local
   // authority (its claims remain DECLARED even when its source exists).
-  if(!documentaryNextAction && latestVerifiedCheckpoint?.documentaryNextAction){
+  if(!requestedSelector&&!documentaryNextAction && latestVerifiedCheckpoint?.documentaryNextAction){
     documentaryNextAction={text:latestVerifiedCheckpoint.documentaryNextAction,
       source:latestVerifiedCheckpoint.source,verification:'DECLARED'};
   }
@@ -430,6 +595,7 @@ export async function recoverMissionFromGithub(
   return {
     schemaVersion:1, status: observations.length ? 'PARTIAL' : 'BLOCKED',
     continuityId, sourceRepository:REPOSITORY, sourceCommitSha:sha, observedAt,
+    ...(requestedSelector?{requestedSelector,documentarySelection}:{}),
     projectUid:projectUids[0]!, parentContinuityId:parents[0]||null,
     inheritedDocumentationIndex, checkpointHistory:checkpointRead.items,
     latestVerifiedCheckpoint,
@@ -442,7 +608,9 @@ export async function recoverMissionFromGithub(
     historyNextOffset:offset+limit<sortedDecisions.length ? offset+limit : null,
     documentaryNextAction, liveState:null, projectId:null, realTaskIds:[],
     missingAuthorities:missing, blockers,
-    suggestedNextRead: docs.map(x=>x.evidence.reference),
+    suggestedNextRead: [...(documentarySelection?.programReferences.map(x=>x.source)??[]),
+      ...(requestedSelector&&latestVerifiedCheckpoint?[latestVerifiedCheckpoint.source]:[]),
+      ...docs.map(x=>x.evidence.reference)],
     automaticExecutionAuthorized:false
   };
 }
@@ -474,9 +642,9 @@ export function registerMissionContinuityReadTools(
 ): void {
   server.registerTool('mcp_rejoin_continuity', {
     title:'Rejoin Mission by Continuity ID (Read Only)',
-    description:'From a Continuity ID only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.',
+    description:'From a Continuity ID or its registered documentary selector only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Selectors have no task or runtime authority. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.',
     inputSchema: {
-      continuityId: z.string().regex(ID).min(6).max(121),
+      continuityId: z.string().regex(INPUT_ID).min(6).max(187),
       historyOffset: z.number().int().nonnegative().optional(),
       historyLimit: z.number().int().min(1).max(100).optional()
     },

@@ -34,3 +34,12 @@
 | Recette MCP parent/enfant | Deux appels réels PARTIAL, source SHA `b843818d...` | 17/13 docs, A24 manquantes, erreurs d'autorité et prochaine action |
 | [PR #447](https://github.com/Patricked-code/MCP/pull/447) | CODE_BRANCH_ONLY / CI et deploy à confirmer | Correctifs et tests sans nouvelle autorité |
 | GitRegistry/Project Binding/CUG/Queue | UNVERIFIED pour les jointures de cette mission | Aucun Task ID, projectId ou droit d'exécution inféré |
+
+## 2026-12-12 — Liens de preuve du rattachement CC-V2 / CC-29 (candidat)
+
+| Source | Nature | Portée |
+| --- | --- | --- |
+| [CC-V1](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7631556428) et [CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) | Journal #430, référence de programme | 36 unités, clarifications et conditions ; affirmations opérationnelles DECLARED avant preuve propriétaire |
+| [#207](https://github.com/Patricked-code/MCP/pull/207) | Candidat OAuth exact `b1f1654c40fa9b0f416e3388a2441eb0f60f1b80` | CI historique positive ; conflit d'intégration et preuves de topologie/sécurité encore ouvertes |
+| [#447](https://github.com/Patricked-code/MCP/pull/447), [CI historique](https://github.com/Patricked-code/MCP/actions/runs/44983455696) | Candidat propriétaire P2 parent/enfant | Base `d64e8e0fc34e5d15dadeb580e91cc7302ada64ac` ; nouveau delta local, pas de CI du delta, pas de merge ni de deploy revendiqué |
+| Rejoin MCP observé v1753 | Lecture runtime, main `1778bfd326ce584bc3ce59d118ebcba4fc1929f8` | `PARTIAL` racine/enfant, sélecteur refusé ; conserver blockers de Project Binding, CUG et Task Queue |

@@ -1,5 +1,18 @@
 # DECISIONS_LOG.md
 
+## 2026-12-02 — Mutualiser les projections CAT
+
+Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.
+
+## 2026-12-02 — Réutiliser le registre de capacités natif (#504)
+
+**Décision** : exposer les trois outils `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` comme projections bornées de `getCurrentToolCatalog`, sans nouveau registre, sans privilège accordé et sans attestation implicite de callabilité cliente. Un nom absent retourne `CAPABILITY_NOT_REGISTERED`. Conserver les contrats historiques, le parcours GitHub-first externe, les contrôles de fusion, Governed Deploy et l'attestation réelle ; ne pas assimiler CI verte à disponibilité runtime.
+
+
+## 2026-12-02 — Une seule bibliothèque de besoins MCP (programme #235)
+
+**Décision** : conserver les références MCP-CAP/MCP-NATIVE de `MCP-EXT-CATALOGUE-20261202-02` dans [l'index de besoins non autoritaire](docs/governance/mcp-capability-requirements-index-20261202.json). Les matrices originales restent preuves de provenance, non registres concurrents. Program Backlog V2, cartographie issue des registrations, GitRegistry et chantiers propriétaires restent les autorités de leurs périmètres. Toute reprise réobserve les preuves live, vérifie les travaux concurrents et classe les équivalences fonctionnelles avant création d'un nouvel outil. Aucune admission runtime ni permission dérivée du catalogue.
+
 ## 2026-11-21 — Décision transverse : mission registres unique, reprise G1/E2 sans seconde autorité (#430)
 
 **Décision** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` conserve l'ordre RG-001…RG-056 et le point d'arrêt **avant parenthèse**, inscrit dans [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md). Le périmètre UAES `WT-MCP-AUTONOMY-24X7-20261121-01` reste son enfant ; consulter [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md) et [décisions locales](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__DECISIONS.md), sans recopier les registres propriétaires ni réinitialiser les tâches historiques.

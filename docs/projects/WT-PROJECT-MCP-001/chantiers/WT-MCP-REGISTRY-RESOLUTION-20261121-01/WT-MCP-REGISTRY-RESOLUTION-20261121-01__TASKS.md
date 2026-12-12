@@ -30,3 +30,9 @@ Pour toute future Task réellement admise et liée à cette mission, conserver :
 - REG-WP-04/05/06 : conserver les propriétaires #420/#432/#435/#436 ; reprise et jointures soumises aux preuves et à l'isolation.
 - REG-WP-07/08 : enfant UAES, tests C26/C27 et clôture RG-001…056 non certifiés.
 - **NEXT_ACTION_CURRENT (documentaire seulement)** : CI/tests #447 au HEAD final, recette MCP parent/enfant après déploiement gouverné ; ensuite jointures avec autorités runtime existantes.
+
+## 2026-12-12 — Référence complémentaire de REG-WP-03 (candidat)
+
+Les 36 contrôles CC du [programme CC-V1](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7631556428) et de son [delta CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) se rattachent à REG-WP-03 et aux work packages propriétaires existants. Ils sont des **unités de couverture documentaires**, pas 36 entrées de la Governed Task Queue. Le sélecteur `WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS` n'est pas un Task ID.
+
+CC-29 : proposition additive de lecture du sélecteur dans la PR propriétaire #447 ; conserver toutes les preuves D39 et l'action générale de REG-WP-03. Aucun passage à DONE sans CI, intégration, déploiement autorisé et recette live. Ne pas revendiquer un claim sur les travaux externes.

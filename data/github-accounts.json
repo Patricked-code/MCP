@@ -14,7 +14,8 @@
       "type": "user",
       "role": "source",
       "tokenFile": "/app/secrets/github_token",
-      "status": "active"
+      "status": "active",
+      "e2JournalTokenFile": "/app/secrets/github_token_e2_journal"
     },
     {
       "owner": "Wealthtechinnovations",

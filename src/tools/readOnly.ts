@@ -24,10 +24,14 @@ import { registerE2ContinuityReadTools } from './e2OwnerTools.js';
 import { registerCurrentStateTools } from './currentState.js';
 import { registerGithubControlPlaneReadTools } from './githubControlPlaneRead.js';
 import { registerGithubLifecycleReadTools } from './githubLifecycle.js';
+import { registerWorkersProject4AccessReadTool } from './githubProjectAccess.js';
+import { registerWorkersProjectWorkflowsReadTools } from './githubProjectWorkflows.js';
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
 import { extendProjectContextWithUniversalCapabilities } from '../provisioning/universalCapabilityDiscovery.js';
 import { probeExistingAdminReadCapabilities } from '../provisioning/universalAdminLiveProbe.js';
 import { EXTERNAL_GOVERNED_RECOVERY_FULL_NAME } from '../governedContext/githubFirstOperationalContinuity.js';
+
+import { registerInfrastructureLifecycleTool } from './infrastructureLifecycle.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -101,6 +105,8 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerGithubInventoryReadOnlyTools(server);
   registerGithubControlPlaneReadTools(server);
   registerGithubLifecycleReadTools(server);
+  registerWorkersProject4AccessReadTool(server);
+  registerWorkersProjectWorkflowsReadTools(server);
   registerGithubAuthorizationReadOnlyTools(server);
   registerDurableAccountReadOnlyTools(server);
   registerGitRegistryV2ReadOnlyTools(server);
@@ -119,4 +125,5 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerLegacyFundsScopedTools(server);
   registerNigeriaScopedTools(server);
   registerScopedReadOnlyTools(server);
+  registerInfrastructureLifecycleTool(server);
 }

@@ -275,3 +275,196 @@ test('scoped SUIVI current action takes precedence over an older checkpoint decl
   assert.ok(!result.documentaryNextAction?.text.includes('historical action only'));
   assert.equal(result.documentaryNextAction?.verification,'DECLARED');
 });
+
+// CC-29: the selector is a documentary attachment to the existing root,
+// not a child task, a new registry or a grant. Use the real reader contract.
+const SELECTOR=P+'::CONTINUITE-CONNEXIONS';
+const PROGRAM=7631556428, CURRENT=7632698969;
+const OBSERVED='2026-12-12T01:00:00.000Z';
+const OPEN_MARK='<!-- MCP_CONTINUITY_SELECTOR_V1 ';
+function selectorMarker(selector=SELECTOR, initial=PROGRAM, current=CURRENT) {
+  return OPEN_MARK+JSON.stringify({selector,programCommentId:initial,currentCommentId:current})+' -->';
+}
+function withSelector(marker=selectorMarker()) {
+  return old.map(f=>f.path===ROOT+P+'__CONTINUITY.md'
+    ? {...f,content:f.content+'\n'+marker+'\n'}:f);
+}
+const JOURNAL='https://api.github.com/repos/Patricked-code/MCP/issues/430';
+function programComment(id:number, body:string, overrides:Record<string, unknown>={}) {
+  return {id,issue_url:JOURNAL,user:{login:'Patricked-code',id:270385782},
+    created_at:'2026-12-11T18:00:00Z',updated_at:'2026-12-11T19:00:00Z',body,...overrides};
+}
+const initialProgram=programComment(PROGRAM,'# CC-V1\n**Identifiant unique d’entrée :** '+SELECTOR);
+const currentProgram=programComment(CURRENT,'# CC-V2\n**Identifiant d’entrée inchangé : '+SELECTOR+'.**\n'
+  +'**NEXT_ACTION_CURRENT (CC-V2, prévaut sur V1) :** qualifier le candidat OAuth existant, sans ressusciter A3.2.');
+const successor=programComment(7633000001,'### Checkpoint — '+SELECTOR+'\n'
+  +'**PROGRAMME_CURRENT_ID** : '+CURRENT+'\n'
+  +'**NEXT_ACTION_CURRENT** : reprendre le premier contrôle CC encore admissible.',{
+    created_at:'2026-12-11T19:10:00Z',updated_at:'2026-12-11T19:10:00Z'
+  });
+function scopedReader(files=withSelector(),prog=[initialProgram,currentProgram],checkpoints:Record<string,unknown>[]=[]):GithubContinuityReader {
+  const upstream=reader(files,false,checkpoints);
+  return async endpoint=>{
+    // Content reads must stay at the same canonical main SHA.
+    if(endpoint.includes('/contents/'))assert.ok(endpoint.endsWith('?ref='+SHA));
+    const comment=/^\/repos\/Patricked-code\/MCP\/issues\/comments\/(\d+)$/.exec(endpoint);
+    if(comment){
+      const match=prog.find(x=>x.id===Number(comment[1]));
+      return match?{ok:true,status:200,json:match}:{ok:false,status:404,json:null};
+    }
+    return upstream(endpoint);
+  };
+}
+
+test('registered CC selector reads both exact journal references and its own action, never root authority',async()=>{
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(),{observedAt:OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,P);
+  assert.equal(result.requestedSelector,SELECTOR);
+  assert.equal(result.sourceCommitSha,SHA);
+  assert.equal(result.documentarySelection?.selector,SELECTOR);
+  assert.deepEqual(result.documentarySelection?.programReferences.map(x=>x.id),
+    ['7631556428','7632698969']);
+  assert.ok(result.documentarySelection?.programReferences.every(x=>x.sourceVerification==='VERIFIED'&&x.claimsVerification==='DECLARED'));
+  assert.match(result.documentaryNextAction?.text??'',/qualifier le candidat OAuth existant/);
+  assert.ok(result.documentaryNextAction?.source.endsWith('#issuecomment-7632698969'));
+  assert.equal(result.documentaryNextAction?.verification,'DECLARED');
+  assert.equal(result.automaticExecutionAuthorized,false);
+  assert.equal(result.projectId,null);
+  assert.deepEqual(result.realTaskIds,[]);
+  assert.ok(result.blockers.includes('PROJECT_BINDING_NOT_ATTESTED'));
+});
+test('unknown documentary selector never falls back to root action or root tasks',async()=>{
+  const result=await recoverMissionFromGithub(P+'::NON-INSCRIT',scopedReader(),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.requestedSelector,P+'::NON-INSCRIT');
+  assert.equal(result.documentaryNextAction,null);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  assert.deepEqual(result.realTaskIds,[]);
+  assert.equal(result.documentarySelection,undefined);
+});
+test('unregistered selector, including a valid-looking selector with no marker, keeps all scoped authority absent',async()=>{
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(old),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.documentaryNextAction,null);
+  assert.equal(result.documentationIndex.length,0);
+});
+test('ambiguous registrations are not resolved by first or last match',async()=>{
+  const files=withSelector(selectorMarker()+'\n'+selectorMarker(SELECTOR,PROGRAM,CURRENT+1));
+  await assert.rejects(()=>recoverMissionFromGithub(SELECTOR,scopedReader(files),{observedAt:OBSERVED}),/CONTINUITY_SELECTOR_CONFLICT/);
+});
+test('malformed selectors are rejected without any GitHub requests',async()=>{
+  const deny:GithubContinuityReader=async()=>{throw Error('UNEXPECTED_NETWORK_REQUEST');};
+  for(const bad of [P+'::../CHILD',P+'::OTHER::SCOPE',P+'::',P+'::'+'A'.repeat(65),P+'::A%2fB']){
+    await assert.rejects(()=>recoverMissionFromGithub(bad,deny,{observedAt:OBSERVED}),/CONTINUITY_ID_INVALID/);
+  }
+});
+test('unverified initial or current program cannot produce a scoped next action',async()=>{
+  const examples=[
+    [currentProgram],
+    [initialProgram,{...currentProgram,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/441'}],
+    [initialProgram,{...currentProgram,user:{login:'unrelated',id:1}}],
+    [initialProgram,{...currentProgram,updated_at:'2027-01-01T00:00:00Z'}],
+    [initialProgram,{...currentProgram,body:'# Unrelated program '+P}],
+    [initialProgram,{...currentProgram,body:currentProgram.body+'-EXTRA\n**NEXT_ACTION_CURRENT** : ambiguous action'}]
+  ];
+  for(const bad of examples){
+    await assert.rejects(()=>recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),bad),{observedAt:OBSERVED}),
+      /CONTINUITY_SELECTOR_(?:JOURNAL_UNVERIFIED|ACTION_INVALID)/);
+  }
+});
+test('new exact-scope checkpoint advances only this program; parent and native child do not inherit it',async()=>{
+  const foreign={...successor,id:7633000002,body:successor.body.replace(SELECTOR,P+'::OTHER-SCOPE')};
+  const oldVersion={...successor,id:7633000003,body:successor.body.replace(String(CURRENT),String(PROGRAM))};
+  const spoof={...successor,id:7633000004,user:{login:'unknown-user'}};
+  const repoReader=scopedReader(withSelector(),[initialProgram,currentProgram],[successor,foreign,oldVersion,spoof]);
+  const selected=await recoverMissionFromGithub(SELECTOR,repoReader,{observedAt:OBSERVED});
+  assert.equal(selected.latestVerifiedCheckpoint?.id,'7633000001');
+  assert.deepEqual(selected.checkpointHistory.map(x=>x.id),['7633000001']);
+  assert.match(selected.documentaryNextAction?.text??'',/premier contrôle CC/);
+  const root=await recoverMissionFromGithub(P,repoReader,{observedAt:OBSERVED});
+  assert.equal(root.requestedSelector,undefined);
+  assert.equal(root.documentarySelection,undefined);
+  assert.equal(root.latestVerifiedCheckpoint,null);
+  assert.match(root.documentaryNextAction?.text??'',/P2: inspect GitRegistry/);
+  const childResult=await recoverMissionFromGithub(C,repoReader,{observedAt:OBSERVED});
+  assert.match(childResult.documentaryNextAction?.text??'',/child independent action/);
+  assert.equal(childResult.latestVerifiedCheckpoint,null);
+  assert.equal(childResult.automaticExecutionAuthorized,false);
+});
+
+test('marker in a fenced Markdown example is not an authoritative selector declaration',async()=>{
+  const examples=withSelector('```md\n'+selectorMarker()+'\n```');
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(examples),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.documentaryNextAction,null);
+});
+test('a native child cannot use its parent journal through a composed selector',async()=>{
+  const childSelector=C+'::CONTINUITE-CONNEXIONS';
+  await assert.rejects(()=>recoverMissionFromGithub(childSelector,scopedReader(),{observedAt:OBSERVED}),
+    /CONTINUITY_SELECTOR_PARENT_REQUIRED/);
+});
+test('unavailable scoped checkpoint source preserves verified program references but not a stale recommended action',async()=>{
+  const upstream=scopedReader();
+  const failed:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/430/comments?')
+    ? {ok:false,status:403,json:null}:upstream(endpoint);
+  const result=await recoverMissionFromGithub(SELECTOR,failed,{observedAt:OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.documentarySelection?.programReferences.length,2);
+  assert.equal(result.documentaryNextAction,null);
+  assert.ok(result.blockers.includes('CHECKPOINT_SOURCE_INACCESSIBLE'));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('exact-scope successor with an ambiguous next action fails closed instead of falling back',async()=>{
+  const bad={...successor,body:successor.body+'\n**NEXT_ACTION_CURRENT** : wrong second action'};
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),[initialProgram,currentProgram],[bad]),{observedAt:OBSERVED});
+  assert.equal(result.documentaryNextAction,null);
+  assert.ok(result.blockers.includes('CONTINUITY_SELECTOR_ACTION_INVALID'));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('example NEXT_ACTION inside a fenced block cannot supersede the live documentary action',async()=>{
+  const sample={...currentProgram,body:currentProgram.body+'\n```md\n**NEXT_ACTION_CURRENT** : example only\n```\n'};
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),[initialProgram,sample]),{observedAt:OBSERVED});
+  assert.match(result.documentaryNextAction?.text??'',/qualifier le candidat OAuth existant/);
+  assert.ok(!result.documentaryNextAction?.text.includes('example only'));
+});
+
+test('current-action heading followed by a conventional Markdown blank line returns the action body',async()=>{
+  const files=[...old,{path:ROOT+P+'__SUIVI.md',
+    content:'# SUIVI\n## NEXT_ACTION_CURRENT — D39 successor\n\n**Opération :** vérifier la recette froide puis les jointures.\n\n## Archive\nNever select this.'}];
+  const result=await recoverMissionFromGithub(P,reader(files),{observedAt:OBSERVED});
+  assert.match(result.documentaryNextAction?.text??'',/vérifier la recette froide puis les jointures/);
+  assert.ok(!result.documentaryNextAction?.text.includes('Never select this'));
+});
+
+test('actual registered MCP tool accepts the exact documentary selector via SDK and never grants execution',async()=>{
+  const {McpServer}=await import('@modelcontextprotocol/sdk/server/mcp.js');
+  const {Client}=await import('@modelcontextprotocol/sdk/client/index.js');
+  const {InMemoryTransport}=await import('@modelcontextprotocol/sdk/inMemory.js');
+  const {registerMissionContinuityReadTools}=await import('../src/tools/missionContinuity.js');
+  const server=new McpServer({name:'continuity-reader-fixture',version:'1.0.0'});
+  const client=new Client({name:'continuity-client-fixture',version:'1.0.0'});
+  const pair=InMemoryTransport.createLinkedPair();
+  registerMissionContinuityReadTools(server,scopedReader());
+  try{
+    await server.connect(pair[0]);
+    await client.connect(pair[1]);
+    const listed=await client.listTools();
+    const contract=listed.tools.find(tool=>tool.name==='mcp_rejoin_continuity');
+    assert.ok(contract,'existing native tool must be registered');
+    assert.equal(contract.annotations?.readOnlyHint,true);
+    const response=await client.callTool({name:'mcp_rejoin_continuity',
+      arguments:{continuityId:SELECTOR,historyLimit:5}});
+    assert.notEqual(response.isError,true);
+    const blocks=response.content as Array<{type:string;text?:string}>;
+    const answer=JSON.parse(blocks[0]!.text!);
+    assert.equal(answer.continuityId,P);
+    assert.equal(answer.requestedSelector,SELECTOR);
+    assert.equal(answer.automaticExecutionAuthorized,false);
+    assert.deepEqual(answer.realTaskIds,[]);
+    assert.match(answer.documentaryNextAction.text,/qualifier le candidat OAuth existant/);
+  }finally{
+    await client.close();
+    await server.close();
+  }
+});

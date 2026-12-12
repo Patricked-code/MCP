@@ -199,3 +199,28 @@ Les cinq constats ont motivé des corrections candidates : détection des erreur
 ### S2 quarantine — deuxième revue : maintien de lease et état frais (10/11/2026)
 
 L'opération refuse tout Live State STALE, même avec un ancien alignement. Le verrou doit conserver au moins 140 secondes à chaque admission avant SSH ; la session, le Bootstrap Receipt et la tâche sont réobservés après le préflight ; S2 vérifie l'heure et la date limite du lock avant tout déplacement. L'absence d'un domaine dans Plesk n'est acceptée qu'avec code retour grep=1 via here-string sans SIGPIPE. Tout échec de ces contrôles bloque. Aucune suppression exécutée.
+
+## Lecture directe du catalogue natif MCP
+
+- `mcp_get_capability_catalogue` : pagination des noms, titres, surfaces et empreintes des outils enregistres (offset optionnel, limite 1 a 100, defaut 50).
+- `mcp_get_capability_contract` : contrat enregistre exact, recherche par `name`.
+- `mcp_get_tool_schema` : schema d'entree et empreinte du contrat, recherche par `name`.
+
+Ces trois outils read-only reutilisent le registre de fonctions existant. Ils ne conferent aucune permission et ne prouvent pas la disponibilite cote client. Une fonction absente renvoie `CAPABILITY_NOT_REGISTERED`.
+
+## Bloc CAT — projections de lecture groupees (programme #235)
+
+Les huit outils suivants reutilisent le catalogue runtime, la decouverte GD-U et les preuves de session/Live State existantes. Aucun appel de fonction cible, aucune mutation ni autorisation implicite.
+
+| Outil | Arguments | Resultat / garde |
+| --- | --- | --- |
+| `mcp_search_capabilities` | query, offset?, limit? (1..100) | Recherche litterale bornee dans noms/titres/descriptions |
+| `mcp_discover_capabilities` | offset?, limit? (1..100) | Decouverte GD-U : cibles distinctes des handlers reels, bindings existants |
+| `mcp_get_capability_version` | name | Version du catalogue, empreintes exactes |
+| `mcp_validate_capability_contract` | name, expectedDigest | MATCH/MISMATCH de l'empreinte, pas de validation semantique |
+| `mcp_validate_tool_schema` | name, expectedDigest | MATCH/MISMATCH du schema canonique, pas de validation d'un payload ni invocation |
+| `mcp_get_capability_coverage` | aucun | Projection existante sur la seule session authentifiee, UNKNOWN sans preuve |
+| `mcp_diagnose_missing_capability` | name | Presence dans le registre, callabilite et droits non inferes |
+| `mcp_verify_capability_release` | name, expectedDigest, expectedRevision | Correspondance contrat/runtime/Live State courant, pas de preuve CI ou d'invocation |
+
+Droits : lecture MCP authentifiee ; pour couverture/diagnostic/release, resolution du contexte de transport et de la session par le service existant. Les resultats ne permettent aucune ecriture. `mcp_get_tool_schema` ajoute schemaDigest sans modifier son schema d'entree. Les alias de comparaison restent des exigences a rapprocher de la couverture, sans creation d'un deuxieme comparateur.
