@@ -22,6 +22,12 @@ const BASE = '/repos/' + REPOSITORY;
 const INVENTORY = 'docs/governance/markdown-inventory.json';
 const SHA = /^[a-f0-9]{40}$/i;
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}$/;
+// A selector is a documentary attachment to a canonical root, never an ID
+// in the governed task/project/session stores.
+const SELECTOR_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}::[A-Z][A-Z0-9_-]{2,63}$/;
+const INPUT_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}(?:::[A-Z][A-Z0-9_-]{2,63})?$/;
+const SELECTOR_MARKER = '<!-- MCP_CONTINUITY_SELECTOR_V1 ';
+const JOURNAL_ISSUE_URL = 'https://api.github.com'+BASE+'/issues/430';
 const MAX_FILES = 20;
 const MAX_FILE_BYTES = 180_000;
 const MAX_EVENTS = 400;
@@ -143,93 +149,299 @@ function decisionReferences(
 
 
 /** All D-numbered headings remain discoverable even without a dated event. */
+
 function decisionIndex(
   sha: string, observations: readonly MissionDocumentObservation[]
 ): Array<{id:string;heading:string;source:string}> {
   type Entry={id:string;heading:string;source:string;kind:'HEADING'|'BULLET'};
   const entries=new Map<string,Entry>();
-  for(const observation of observations){
-    if(observation.type!=='DECISIONS')continue;
-    const lines=observation.text.split(/\r?\n/);
+  for(const doc of observations) {
+    if(doc.type!=='DECISIONS')continue;
+    const lines=doc.text.split(/\r?\n/);
     for(let i=0;i<lines.length;i++){
       const line=lines[i]!.trim();
-      const heading=/^#{2,4}\s+D(\d{1,4})(?:\s*[–-]\s*D(\d{1,4}))?\b/i.exec(line);
-      const bullet=/^-\s+(?:\*\*)?D(\d{1,4})\b/i.exec(line);
+      const heading=/^#{2,4}\s+(D\d{1,4}|A\d{1,4}-\d{1,4})(?:\s*[–-]\s*(D\d{1,4}))?\b/i.exec(line);
+      const bullet=/^-\s+(?:\*\*)?(D\d{1,4}|A\d{1,4}-\d{1,4})\b/i.exec(line);
       if(!heading&&!bullet)continue;
-      const first=Number((bullet??heading)![1]!);
-      const last=heading?.[2] ? Number(heading[2]) : first;
-      if(last<first||last-first>10)throw new Error('CONTINUITY_DECISION_RANGE_INVALID');
-      const source=sourceUrl(sha,observation.path)+'#L'+(i+1);
-      for(let n=first;n<=last;n++){
-        const id='D'+String(n).padStart(2,'0');
+      const firstId=(bullet??heading)![1]!.toUpperCase();
+      const parent=/^D(\d+)$/.exec(firstId);
+      const start=parent?Number(parent[1]):0;
+      const end=parent&&heading?.[2]?Number(heading[2]):start;
+      if(end<start||end-start>10)throw new Error('CONTINUITY_DECISION_RANGE_INVALID');
+      const ref=sourceUrl(sha,doc.path)+'#L'+(i+1);
+      for(let n=start;n<=end;n++){
+        const id=parent?'D'+String(n).padStart(2,'0'):firstId;
         const kind=bullet?'BULLET' as const:'HEADING' as const;
-        const candidate:Entry={id,heading:line.slice(0,500),source,kind};
-        const previous=entries.get(id);
-        if(previous?.kind==='BULLET'&&kind==='HEADING')continue;
-        if(previous?.kind==='BULLET'&&kind==='BULLET'
-          &&previous.heading!==candidate.heading)throw new Error('CONTINUITY_DECISION_ID_CONFLICT');
-        entries.set(id,candidate);
+        const item:Entry={id,heading:line.slice(0,500),source:ref,kind};
+        const old=entries.get(id);
+        if(old?.kind==='BULLET'&&kind==='HEADING')continue;
+        if(old?.kind==='BULLET'&&kind==='BULLET'&&old.heading!==item.heading)
+          throw new Error('CONTINUITY_DECISION_ID_CONFLICT');
+        entries.set(id,item);
       }
     }
   }
-  return [...entries.values()]
-    .sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))
+  return [...entries.values()].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))
     .map(({id,heading,source})=>({id,heading,source}));
 }
+
+
 function documentedWork(
-  sha: string, observations: readonly MissionDocumentObservation[]
-): Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}> {
-  const result: Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}> = [];
-  const seen = new Set<string>();
-  for (const observation of observations) {
-    if (observation.type !== 'TASKS') continue;
-    const lines = observation.text.split(/\r?\n/);
+  sha:string,observations:readonly MissionDocumentObservation[]
+):Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>{
+  const result:Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>=[];
+  const seen=new Set<string>();
+  for(const doc of observations){
+    if(doc.type!=='TASKS')continue;
+    const lines=doc.text.split(/\r?\n/);
     for(let i=0;i<lines.length;i++){
-      const match = /^\|\s*\x60?(REG-WP-\d{2})\x60?\s*\|/.exec(lines[i]!);
-      if (!match || seen.has(match[1]!)) continue;
-      seen.add(match[1]!);
-      result.push({
-        id:match[1]!,source:sourceUrl(sha,observation.path)+'#L'+(i+1),
-        classification:'DOCUMENTARY_ONLY'
-      });
+      const line=lines[i]!;
+      const match=/^\|\s*\x60?([A-Z][A-Z0-9_-]{4,80})\x60?\s*\|/.exec(line);
+      if(!match||!/\bRG-\d{3}\b/.test(line))continue;
+      const id=match[1]!;
+      if(!/^REG-WP-\d{2}$/.test(id)&&!/^[A-Z][A-Z_]+$/.test(id))continue;
+      if(seen.has(id))continue;
+      seen.add(id);
+      result.push({id,source:sourceUrl(sha,doc.path)+'#L'+(i+1),classification:'DOCUMENTARY_ONLY'});
     }
   }
   return result;
 }
 
-export type MissionColdReadResult = Readonly<{
-  schemaVersion: 1;
-  status: 'PARTIAL' | 'UNVERIFIED' | 'NOT_FOUND' | 'BLOCKED';
-  continuityId: string;
-  sourceRepository: string;
-  sourceCommitSha: string | null;
-  observedAt: string;
-  projectUid: string | null;
-  parentContinuityId: string | null;
-  documentationIndex: readonly Readonly<{
-    type: string; path: string; url: string; blobSha: string;
-    verification: 'VERIFIED';
-  }>[];
-  historicalDecisions: readonly Readonly<{
-    id: string; heading: string; source: string;
-  }>[];
-  historyNextOffset: number | null;
-  workPackages: readonly Readonly<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>[];
-  documentaryNextAction: Readonly<{text: string; source: string; verification: 'DECLARED'}> | null;
-  liveState: null;
-  projectId: null;
-  realTaskIds: readonly string[];
-  missingAuthorities: readonly string[];
-  blockers: readonly string[];
-  suggestedNextRead: readonly string[];
-  automaticExecutionAuthorized: false;
+type InheritedDocument=Readonly<{
+  type:string;path:string;url:string;blobSha:string;
+  ownerContinuityId:string;inherited:true;verification:'VERIFIED';
+}>;
+
+export type EvidencedCheckpoint=Readonly<{
+  id:string;source:string;createdAt:string;author:string;
+  sourceVerification:'VERIFIED';claimsVerification:'DECLARED';
+  documentaryNextAction:string|null;
+}>;
+
+type SelectorDeclaration = Readonly<{
+  selector:string;programCommentId:number;currentCommentId:number;
+}>;
+type DocumentaryProgramReference = Readonly<{
+  id:string;source:string;createdAt:string;updatedAt:string;author:string;
+  sourceVerification:'VERIFIED';claimsVerification:'DECLARED';
+}>;
+type DocumentarySelection = Readonly<{
+  selector:string;source:string;verification:'DECLARED';
+  programReferences:readonly DocumentaryProgramReference[];
+}>;
+type SelectorCheckpointScope = Readonly<{
+  selector:string;currentCommentId:number;notBefore:string;
+}>;
+
+function positiveCommentId(value:unknown):value is number{
+  return typeof value==='number'&&Number.isSafeInteger(value)&&value>0;
+}
+// Markdown examples are not declarations. Preserve real line numbers for evidence.
+function topLevelMarkdownLines(text:string):Array<{line:string;number:number}>{
+  const result:Array<{line:string;number:number}>=[];
+  let fence:{char:string;width:number}|null=null;
+  const lines=text.split(/\r?\n/);
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i]!;
+    const marker=/^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if(fence){
+      if(marker&&marker[1]![0]===fence.char&&marker[1]!.length>=fence.width&&!marker[2]!.trim())fence=null;
+      continue;
+    }
+    if(marker){fence={char:marker[1]![0]!,width:marker[1]!.length};continue;}
+    if(!/^(?: {4}|\t)/.test(line))result.push({line,number:i+1});
+  }
+  return result;
+}
+function readSelectorDeclaration(
+  doc:MissionDocumentObservation,selector:string,continuityId:string
+):{declaration:SelectorDeclaration;line:number}|null{
+  const matches:{declaration:SelectorDeclaration;line:number}[]=[];
+  for(const {line,number} of topLevelMarkdownLines(doc.text)){
+    if(!line.startsWith(SELECTOR_MARKER))continue;
+    if(line.length>1024||!line.endsWith(' -->'))
+      throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');
+    let value:Record<string,unknown>|null;
+    try{value=record(JSON.parse(line.slice(SELECTOR_MARKER.length,-4)));}
+    catch{throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');}
+    const declared=value?.selector,initial=value?.programCommentId,current=value?.currentCommentId;
+    if(typeof declared!=='string'||!SELECTOR_ID.test(declared)
+      ||declared.split('::')[0]!==continuityId
+      ||!positiveCommentId(initial)||!positiveCommentId(current)||initial===current){
+      throw new Error('CONTINUITY_SELECTOR_DECLARATION_INVALID');
+    }
+    if(declared===selector)matches.push({
+      declaration:{selector:declared,programCommentId:initial,currentCommentId:current},line:number
+    });
+  }
+  if(matches.length>1)throw new Error('CONTINUITY_SELECTOR_CONFLICT');
+  return matches[0]??null;
+}
+function selectorAction(body:string):string|null{
+  const actions=topLevelMarkdownLines(body).flatMap(({line})=>{
+    const m=/^\s*(?:\*\*)?NEXT_ACTION_CURRENT(?:\s+\([^()\n]{1,160}\))?(?:\*\*)?\s*:\s*(?:\*\*)?\s*(\S.*)$/.exec(line);
+    return m?[m[1]!.trim()]:[];
+  });
+  return actions.length===1?actions[0]!.slice(0,1000):null;
+}
+function checkSelectorComment(
+  comment:Record<string,unknown>,expectedId:number,observedAt:string
+):DocumentaryProgramReference|null{
+  const user=record(comment.user),createdAt=comment.created_at,updatedAt=comment.updated_at;
+  if(comment.id!==expectedId||comment.issue_url!==JOURNAL_ISSUE_URL
+    ||user?.login!=='Patricked-code'||user.id!==270385782
+    ||typeof createdAt!=='string'||typeof updatedAt!=='string'
+    ||!Number.isFinite(Date.parse(createdAt))||!Number.isFinite(Date.parse(updatedAt))
+    ||Date.parse(createdAt)>Date.parse(updatedAt)||Date.parse(updatedAt)>Date.parse(observedAt)){
+    return null;
+  }
+  return {id:String(expectedId),source:'https://github.com/'+REPOSITORY+'/pull/430#issuecomment-'+expectedId,
+    createdAt,updatedAt,author:'Patricked-code',sourceVerification:'VERIFIED',claimsVerification:'DECLARED'};
+}
+async function readSelectorProgram(
+  read:GithubContinuityReader,declaration:SelectorDeclaration,observedAt:string
+):Promise<{references:DocumentaryProgramReference[];action:NonNullable<MissionColdReadResult['documentaryNextAction']>}>{
+  const references:DocumentaryProgramReference[]=[];
+  let action:MissionColdReadResult['documentaryNextAction']=null;
+  for(const id of [declaration.programCommentId,declaration.currentCommentId]){
+    let item:Record<string,unknown>;
+    try{item=await fetchJson(read,BASE+'/issues/comments/'+id);}
+    catch{throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');}
+    const reference=checkSelectorComment(item,id,observedAt);
+    // The immutable document anchors the comment IDs; the comment must also
+    // carry this exact documentary selector, not a prefix or another scope.
+    const selectorTokens=typeof item.body==='string'
+      ?item.body.slice(0,2000).match(/[A-Za-z0-9_:-]+/g):null;
+    if(!reference||typeof item.body!=='string'||!selectorTokens?.includes(declaration.selector)){
+      throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');
+    }
+    references.push(reference);
+    if(id===declaration.currentCommentId){
+      const next=selectorAction(item.body);
+      if(!next)throw new Error('CONTINUITY_SELECTOR_ACTION_INVALID');
+      action={text:next,source:reference.source,verification:'DECLARED'};
+    }
+  }
+  if(!action||Date.parse(references[1]!.createdAt)<Date.parse(references[0]!.createdAt))
+    throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');
+  return {references,action};
+}
+
+function findCurrentAction(
+  sha:string,observations:readonly MissionDocumentObservation[]
+):MissionColdReadResult['documentaryNextAction']{
+  for(const type of ['SUIVI','CONTINUITY']){
+    const doc=observations.find(x=>x.type===type);
+    if(!doc)continue;
+    const lines=doc.text.split(/\r?\n/);
+    let found:{line:number;text:string}|null=null;
+    for(let i=0;i<lines.length;i++){
+      const raw=lines[i]!.trim();
+      const heading=/^#{1,6}\s+NEXT_ACTION(?:_CURRENT)?\b/i.test(raw);
+      const inline=/^(?:[-*]\s+)?(?:\*\*)?NEXT_ACTION(?:_CURRENT)?(?:\*\*)?\s*[:：]\s*/i.test(raw);
+      if(!heading&&!inline)continue;
+      const selected=[raw];
+      for(let j=i+1;j<lines.length&&selected.length<5;j++){
+        const next=lines[j]!.trim();
+        // A Markdown heading is normally separated from its action paragraph
+        // by an empty line. Do not return the heading alone as the action.
+        if(!next&&heading&&selected.length===1)continue;
+        if(!next||/^\|/.test(next)||/^#{1,6}\s/.test(next)
+          ||/^(?:\*\*)?NEXT_ACTION(?:_CURRENT)?\b/i.test(next))break;
+        selected.push(next);
+      }
+      if(heading&&selected.length===1)continue;
+      found={line:i+1,text:selected.join('\n').slice(0,1000)};
+    }
+    if(found)return {text:found.text,source:sourceUrl(sha,doc.path)+'#L'+found.line,
+      verification:'DECLARED'};
+  }
+  return null;
+}
+
+async function readCanonicalCheckpoints(
+  read:GithubContinuityReader,continuityId:string,observedAt:string,
+  scope?:SelectorCheckpointScope
+):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
+  const items:EvidencedCheckpoint[]=[];
+  const seen=new Set<number>();
+  try{
+    const pageSize=scope?25:100,maxPages=400/pageSize;
+    for(let page=1;page<=maxPages;page++){
+      const response=await read(BASE+'/issues/430/comments?per_page='+pageSize+'&page='+page);
+      if(!response.ok)return {items,error:'CHECKPOINT_SOURCE_'+statusCode(response.status)};
+      if(!Array.isArray(response.json))return {items,error:'CHECKPOINT_SOURCE_INVALID'};
+      for(const raw of response.json){
+        const c=record(raw),u=record(c?.user);
+        if(!c||u?.login!=='Patricked-code')continue;
+        const id=c.id,at=c.created_at,body=c.body;
+        if(typeof id!=='number'||!Number.isSafeInteger(id)||id<=0||seen.has(id)
+          ||typeof at!=='string'||typeof body!=='string'
+          ||!Number.isFinite(Date.parse(at))||Date.parse(at)>Date.parse(observedAt))continue;
+        // A new exact-scope checkpoint must not be inherited by the native root.
+        const heading=body.trimStart().split(/\r?\n/,1)[0]??'';
+        const headingSelector=heading.startsWith('### Checkpoint — ')
+          ?heading.slice('### Checkpoint — '.length):'';
+        let action:string|null=null;
+        if(scope){
+          if(headingSelector!==scope.selector)continue;
+          const versions=topLevelMarkdownLines(body).map(x=>x.line).filter(line=>
+            /^\*\*PROGRAMME_CURRENT_ID\*\*\s*:/.test(line.trim()));
+          if(versions.length!==1||versions[0]!.trim()!=='**PROGRAMME_CURRENT_ID** : '+scope.currentCommentId
+            ||Date.parse(at)<Date.parse(scope.notBefore))continue;
+          if(!checkSelectorComment(c,id,observedAt))continue;
+          action=selectorAction(body);
+          if(!action)return {items,error:'CONTINUITY_SELECTOR_ACTION_INVALID'};
+        }else{
+          if(SELECTOR_ID.test(headingSelector))continue;
+          // Historical root contract remains intact.
+          if(!body.slice(0,900).includes(continuityId)
+            ||!/\bcheckpoint\b/i.test(body.slice(0,250)))continue;
+          action=body.split(/\r?\n/).find(line=>
+            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line))??null;
+        }
+        seen.add(id);
+        items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
+          '/pull/430#issuecomment-'+id,createdAt:at,author:'Patricked-code',
+          sourceVerification:'VERIFIED',claimsVerification:'DECLARED',
+          documentaryNextAction:action?action.trim().slice(0,1000):null});
+      }
+      if(response.json.length<pageSize)break;
+      if(page===maxPages)return {items,error:'CHECKPOINT_HISTORY_TRUNCATED'};
+    }
+  }catch{return {items,error:'CHECKPOINT_SOURCE_UNAVAILABLE'};}
+  items.sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt)||Number(a.id)-Number(b.id));
+  return {items,error:null};
+}
+
+
+export type MissionColdReadResult=Readonly<{
+  schemaVersion:1;status:'PARTIAL'|'UNVERIFIED'|'NOT_FOUND'|'BLOCKED';
+  continuityId:string;sourceRepository:string;sourceCommitSha:string|null;
+  requestedSelector?:string;documentarySelection?:DocumentarySelection;
+  observedAt:string;projectUid:string|null;parentContinuityId:string|null;
+  documentationIndex:readonly Readonly<{type:string;path:string;url:string;blobSha:string;verification:'VERIFIED'}>[];
+  inheritedDocumentationIndex:readonly InheritedDocument[];
+  historicalDecisions:readonly Readonly<{id:string;heading:string;source:string}>[];
+  historyNextOffset:number|null;
+  workPackages:readonly Readonly<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>[];
+  documentaryNextAction:Readonly<{text:string;source:string;verification:'DECLARED'}>|null;
+  checkpointHistory:readonly EvidencedCheckpoint[];
+  latestVerifiedCheckpoint:EvidencedCheckpoint|null;
+  liveState:null;projectId:null;realTaskIds:readonly string[];
+  missingAuthorities:readonly string[];blockers:readonly string[];
+  suggestedNextRead:readonly string[];automaticExecutionAuthorized:false;
 }>;
 
 export async function recoverMissionFromGithub(
   continuityId: string, read: GithubContinuityReader,
   options: {historyOffset?: number; historyLimit?: number; observedAt?: string} = {}
 ): Promise<MissionColdReadResult> {
-  if (!ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
+  if (!INPUT_ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
+  const requestedSelector=SELECTOR_ID.test(continuityId)?continuityId:null;
+  if(requestedSelector)continuityId=requestedSelector.split('::')[0]!;
+  if(!ID.test(continuityId))throw new Error('CONTINUITY_ID_INVALID');
   const offset = options.historyOffset ?? 0;
   const limit = options.historyLimit ?? DEFAULT_PAGE_SIZE;
   if (!Number.isSafeInteger(offset) || offset < 0
@@ -263,17 +475,20 @@ export async function recoverMissionFromGithub(
     const match = missionPath(path, continuityId);
     return match ? [{...match, path}] : [];
   }).sort((a,b)=>a.path.localeCompare(b.path));
-  if (!found.length) return {
+  const notFound=(reason:string):MissionColdReadResult=>({
     schemaVersion: 1, status: 'NOT_FOUND', continuityId,
+    ...(requestedSelector?{requestedSelector}:{}),
     sourceRepository: REPOSITORY, sourceCommitSha: sha,
     observedAt, projectUid: null, parentContinuityId: null,
     documentationIndex: [], historicalDecisions: [], workPackages: [],
     historyNextOffset: null, documentaryNextAction: null, liveState: null,
+    inheritedDocumentationIndex: [], checkpointHistory: [], latestVerifiedCheckpoint: null,
     projectId: null, realTaskIds: [],
-    missingAuthorities: ['CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY'],
+    missingAuthorities: [reason],
     blockers: ['PROJECT_BINDING_NOT_ATTESTED'], suggestedNextRead: [],
     automaticExecutionAuthorized: false
-  };
+  });
+  if (!found.length)return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
   const projectUids = [...new Set(found.map(x => x.projectUid))];
   const parents = [...new Set(found.map(x=>x.parentContinuityId ?? ''))];
   if (projectUids.length !== 1 || parents.length !== 1 || found.length > MAX_FILES) {
@@ -290,12 +505,45 @@ export async function recoverMissionFromGithub(
       missing.push('DOCUMENT_UNAVAILABLE:' + item.type);
     }
   }
+  let documentarySelection:DocumentarySelection|undefined;
+  let scope:SelectorCheckpointScope|undefined;
+  let selectedAction:MissionColdReadResult['documentaryNextAction']=null;
+  if(requestedSelector){
+    if(parents[0])throw new Error('CONTINUITY_SELECTOR_PARENT_REQUIRED');
+    const continuity=observations.find(x=>x.type==='CONTINUITY');
+    if(!continuity)throw new Error('CONTINUITY_SELECTOR_SOURCE_UNVERIFIED');
+    const match=readSelectorDeclaration(continuity,requestedSelector,continuityId);
+    if(!match)return notFound('CONTINUITY_SELECTOR_NOT_INDEXED');
+    const program=await readSelectorProgram(read,match.declaration,observedAt);
+    documentarySelection={selector:requestedSelector,source:sourceUrl(sha,continuity.path)+'#L'+match.line,
+      verification:'DECLARED',programReferences:program.references};
+    scope={selector:requestedSelector,currentCommentId:match.declaration.currentCommentId,
+      notBefore:program.references[1]!.updatedAt};
+    selectedAction=program.action;
+  }
   const docs: ContinuityDocument[] = observations.map(item=>({
     ownerContinuityId: continuityId, documentType: item.type, path: item.path,
     inherited: false,
     evidence: {authority: 'GITHUB', reference: sourceUrl(sha, item.path),
       observedAt, sourceCommitSha: sha, verification: 'VERIFIED'}
   }));
+
+  // Child authorities are local; explicit inherited links retain parent ownership.
+  const inheritedDocumentationIndex:InheritedDocument[]=[];
+  if(parents[0]){
+    const owner=parents[0]!;
+    for(const type of ['MISSION','IMPLEMENTATION_PLAN','DOCUMENT_AUTHORITIES']){
+      const path='docs/projects/'+projectUids[0]+'/chantiers/'+owner+'/'+owner+'__'+type+'.md';
+      const indexed=entries.some(item=>record(item)?.path===path&&Boolean(missionPath(path,owner)));
+      if(!indexed){missing.push('INHERITED_DOCUMENT_UNINDEXED:'+type);continue;}
+      try{
+        const file=await fetchText(read,path,sha);
+        inheritedDocumentationIndex.push({type,path,url:sourceUrl(sha,path),
+          blobSha:file.blobSha,ownerContinuityId:owner,
+          inherited:true,verification:'VERIFIED'});
+      }catch{missing.push('INHERITED_DOCUMENT_UNAVAILABLE:'+type);}
+    }
+  }
   const rawEvents = decisionReferences(continuityId, sha, observedAt, observations);
   const projection = buildMissionContinuityReadProjection({
     continuityId, parentContinuityId: parents[0] || null,
@@ -309,40 +557,48 @@ export async function recoverMissionFromGithub(
   const sortedDecisions = decisionIndex(sha, observations);
   const workPackages = documentedWork(sha, observations);
   const selected = sortedDecisions.slice(offset,offset+limit);
-  let documentaryNextAction: MissionColdReadResult['documentaryNextAction'] = null;
-  // Follow actual scope-local declarations, not the mere presence of SUIVI.
-  // A child SUIVI can exist without a NEXT_ACTION while CONTINUITY has one.
-  for (const documentType of ['SUIVI', 'CONTINUITY']) {
-    const candidate = observations.find(x=>x.type===documentType);
-    if (!candidate) continue;
-    const lines = candidate.text.split(/\r?\n/);
-    let latest = -1;
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i]!.trim();
-      if (/(?:\bNEXT_ACTION(?:_CURRENT)?\*{0,2}\s*(?::|$)|prochaine action)/i.test(line)) latest = i;
-    }
-    if (latest >= 0) {
-      documentaryNextAction = {
-        text: lines.slice(latest, Math.min(lines.length, latest + 5)).join('\n').slice(0, 1000),
-        source: sourceUrl(sha, candidate.path) + '#L' + (latest + 1),
-        verification: 'DECLARED'
-      };
-      break;
-    }
+
+  const required=parents[0]
+    ? ['MANDATE','DECISIONS','CONTINUITY','ROADMAP','SOURCE_OF_TRUTH',
+      'AGENTS','MEMORY','SUIVI','TASKS','TODO','EVIDENCE_INDEX','ARCHITECTURE','CARTOGRAPHY']
+    : ['MISSION','DECISIONS','CONTINUITY','ROADMAP','IMPLEMENTATION_PLAN',
+      'SOURCE_OF_TRUTH','DOCUMENT_AUTHORITIES','AGENTS','MEMORY','INTENTIONS',
+      'SUIVI','TASKS','TODO','EVIDENCE_INDEX'];
+  for(const item of required){
+    if(!observations.some(x=>x.type===item))missing.push('DOCUMENT_MISSING:'+item);
   }
-  const required = ['MISSION','DECISIONS','CONTINUITY','ROADMAP','IMPLEMENTATION_PLAN',
-    'SOURCE_OF_TRUTH','DOCUMENT_AUTHORITIES','AGENTS','MEMORY','INTENTIONS',
-    'SUIVI','TASKS','TODO','EVIDENCE_INDEX'];
-  for (const item of required) {
-    if (!observations.some(x=>x.type===item)) missing.push('DOCUMENT_MISSING:'+item);
+  // GitHub verifies existence/author/date, not claims within comments.
+  // The parent journal is not a checkpoint authority for the child.
+  const checkpointRead=parents[0]?{items:[] as EvidencedCheckpoint[],error:null}
+    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope);
+  const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
+  let documentaryNextAction=requestedSelector
+    ?(checkpointRead.error?null:selectedAction)
+    :findCurrentAction(sha,observations);
+  if(requestedSelector&&!checkpointRead.error&&latestVerifiedCheckpoint?.documentaryNextAction)
+    documentaryNextAction={text:latestVerifiedCheckpoint.documentaryNextAction,
+      source:latestVerifiedCheckpoint.source,verification:'DECLARED'};
+  // The scoped SUIVI/CONTINUITY is the declared current-action authority.
+  // A GitHub checkpoint is fallback evidence, never an overwrite of that local
+  // authority (its claims remain DECLARED even when its source exists).
+  if(!requestedSelector&&!documentaryNextAction && latestVerifiedCheckpoint?.documentaryNextAction){
+    documentaryNextAction={text:latestVerifiedCheckpoint.documentaryNextAction,
+      source:latestVerifiedCheckpoint.source,verification:'DECLARED'};
   }
+
   missing.push('PROJECT_BINDING_NOT_ATTESTED','CUG_INSTALLATION_NOT_ATTESTED',
     'TASK_SCOPE_BINDINGS_NOT_ATTESTED','LIVE_STATE_NOT_OBSERVED');
-  const blockers = [...new Set([...projection.blockers,...missing])].sort();
+  const blockers=[...new Set([
+    ...projection.blockers.filter(x=>x!=='VERIFIED_CHECKPOINT_MISSING'||!latestVerifiedCheckpoint),
+    ...missing,...(checkpointRead.error?[checkpointRead.error]:[])
+  ])].sort();
   return {
     schemaVersion:1, status: observations.length ? 'PARTIAL' : 'BLOCKED',
     continuityId, sourceRepository:REPOSITORY, sourceCommitSha:sha, observedAt,
+    ...(requestedSelector?{requestedSelector,documentarySelection}:{}),
     projectUid:projectUids[0]!, parentContinuityId:parents[0]||null,
+    inheritedDocumentationIndex, checkpointHistory:checkpointRead.items,
+    latestVerifiedCheckpoint,
     documentationIndex:observations.map(x=>({
       type:x.type,path:x.path,url:sourceUrl(sha,x.path),
       blobSha:x.blobSha,verification:'VERIFIED' as const
@@ -352,9 +608,33 @@ export async function recoverMissionFromGithub(
     historyNextOffset:offset+limit<sortedDecisions.length ? offset+limit : null,
     documentaryNextAction, liveState:null, projectId:null, realTaskIds:[],
     missingAuthorities:missing, blockers,
-    suggestedNextRead: docs.map(x=>x.evidence.reference),
+    suggestedNextRead: [...(documentarySelection?.programReferences.map(x=>x.source)??[]),
+      ...(requestedSelector&&latestVerifiedCheckpoint?[latestVerifiedCheckpoint.source]:[]),
+      ...docs.map(x=>x.evidence.reference)],
     automaticExecutionAuthorized:false
   };
+}
+
+
+export type ObservedMissionLiveState=Readonly<{
+  stateVersion:number;observedAt:string;freshness:string;alignment:string;
+  githubHead:string|null;s1Head:string|null;runtimeRevision:string|null;runtimeHealth:string|null;
+}>;
+
+/** Live readback is evidence, never a grant to execute documentary tasks. */
+export function applyObservedMissionLiveState(
+  result:MissionColdReadResult,liveState:ObservedMissionLiveState|null
+){
+  const missingAuthorities=liveState
+    ?result.missingAuthorities.filter(x=>x!=='LIVE_STATE_NOT_OBSERVED')
+    :[...result.missingAuthorities];
+  const blockers=liveState
+    ?[...new Set([...result.blockers.filter(x=>x!=='LIVE_STATE_NOT_OBSERVED'),
+       ...(liveState.githubHead&&liveState.githubHead===result.sourceCommitSha?[]:['GITHUB_LIVE_SHA_MISMATCH']),
+       ...(liveState.freshness==='CURRENT'?[]:['LIVE_STATE_STALE'])])].sort()
+    :[...result.blockers];
+  return {...result,liveState,missingAuthorities,blockers,
+    automaticExecutionAuthorized:false as const};
 }
 
 export function registerMissionContinuityReadTools(
@@ -362,9 +642,9 @@ export function registerMissionContinuityReadTools(
 ): void {
   server.registerTool('mcp_rejoin_continuity', {
     title:'Rejoin Mission by Continuity ID (Read Only)',
-    description:'From a Continuity ID only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.',
+    description:'From a Continuity ID or its registered documentary selector only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Selectors have no task or runtime authority. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.',
     inputSchema: {
-      continuityId: z.string().regex(ID).min(6).max(121),
+      continuityId: z.string().regex(INPUT_ID).min(6).max(187),
       historyOffset: z.number().int().nonnegative().optional(),
       historyLimit: z.number().int().min(1).max(100).optional()
     },
@@ -382,15 +662,8 @@ export function registerMissionContinuityReadTools(
         runtimeRevision:current.runtime.revision,
         runtimeHealth:current.runtime.health
       } : null;
-      const blockers=liveState
-        ? [...result.blockers.filter(x=>x!=='LIVE_STATE_NOT_OBSERVED'),
-          ...(liveState.githubHead===result.sourceCommitSha ? [] : ['GITHUB_LIVE_SHA_MISMATCH']),
-          ...(liveState.freshness==='CURRENT' ? [] : ['LIVE_STATE_STALE'])]
-        : result.blockers;
-      return {content:[{type:'text' as const,text:JSON.stringify({
-        ...result,liveState,blockers,
-        automaticExecutionAuthorized:false
-      })}]};
+      const merged=applyObservedMissionLiveState(result,liveState);
+      return {content:[{type:'text' as const,text:JSON.stringify(merged)}]};
     } catch(error) {
       const code=error instanceof Error && /^[A-Z_]{6,80}$/.test(error.message)
         ? error.message : 'CONTINUITY_RECOVERY_UNAVAILABLE';
