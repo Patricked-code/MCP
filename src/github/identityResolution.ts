@@ -1,4 +1,4 @@
-import type { GithubIdentityPolicy } from './identityPolicy.js';
+import type { GithubIdentityPolicy, GithubPrincipalBinding } from './identityPolicy.js';
 
 export type GithubIdentityStatus = 'RESOLVED' | 'NONE' | 'AMBIGUOUS' | 'UNVERIFIED';
 export type GithubIdentityFreshness = 'CURRENT' | 'STALE' | 'UNKNOWN';
@@ -36,6 +36,8 @@ export type DurableGithubIdentityObservation = {
   authenticationContextId: string | null;
   principal: GithubAuthenticatedPrincipalObservation;
   accountVerified: boolean;
+  /** Internal explicit-slot observation only; absent in the historical transport. */
+  credentialRef?: string;
 };
 
 export type GithubIdentityResolutionInput = {
@@ -64,6 +66,7 @@ export type GithubIdentityResolution = {
     owner: string;
     type: 'user' | 'organization';
     source: 'durable_account';
+    credentialRef?: string;
   } | null;
   accessibleAccountContexts: Array<{
     owner: string;
@@ -75,6 +78,12 @@ export type GithubIdentityResolution = {
   reasonCodes: GithubIdentityReasonCode[];
   policyDigest: string | null;
 };
+
+/** Reject calendar-normalized UTC dates rather than treating them as fresh evidence. */
+export const isGithubCredentialEvidenceTimestamp = (v: unknown): v is string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(v)
+    && Number.isFinite(Date.parse(v))
+    && new Date(v).toISOString() === (v.length === 20 ? v.slice(0, -1) + '.000Z' : v);
 
 function same(left: string, right: string): boolean {
   return left.localeCompare(right, undefined, { sensitivity: 'accent' }) === 0;
@@ -118,44 +127,45 @@ function unresolved(
   };
 }
 
+export type GithubIdentityBindingSelection =
+  | {status:'MATCHED';binding:GithubPrincipalBinding}
+  | {status:'NONE'|'AMBIGUOUS'|'UNVERIFIED';reasonCode:GithubIdentityReasonCode};
+
+export function selectGithubIdentityBinding(input:Pick<GithubIdentityResolutionInput,
+  'oauthPrincipalId'|'repositoryContext'|'policy'|'policyValid'>):GithubIdentityBindingSelection {
+  if(!input.policyValid||!input.policy) return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_POLICY_INVALID'};
+  if(!input.oauthPrincipalId) return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_OAUTH_PRINCIPAL_UNAVAILABLE'};
+  const bindings=input.policy.schemaVersion===2?input.policy.githubPrincipalBindings.filter(binding=>
+    binding.enabled&&binding.provider==='github'&&same(binding.oauthPrincipalId,input.oauthPrincipalId!)):[];
+  const contextRequired=bindings.some(binding=>Boolean(binding.context?.repository)&&!input.repositoryContext);
+  const applicable=bindings.filter(binding=>{
+    const expectedRepository=binding.context?.repository;
+    return !expectedRepository||Boolean(input.repositoryContext&&same(expectedRepository,input.repositoryContext));
+  });
+  if(applicable.length===0) return contextRequired
+    ? {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_CONTEXT_REQUIRED'}
+    : {status:'NONE',reasonCode:'GITHUB_IDENTITY_BINDING_NOT_FOUND'};
+  if(applicable.length>1) return {status:'AMBIGUOUS',reasonCode:'GITHUB_IDENTITY_BINDING_AMBIGUOUS'};
+  const binding=applicable[0]!;
+  const ref=binding.connectionSelector.credentialRef;
+  if(ref!==undefined&&(!/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/.test(ref)||!binding.context?.repository))
+    return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_POLICY_INVALID'};
+  return {status:'MATCHED',binding};
+}
+
 export function resolveGithubIdentity(
   input: GithubIdentityResolutionInput
 ): GithubIdentityResolution {
-  if (!input.policyValid || !input.policy) {
-    return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_POLICY_INVALID');
-  }
-  if (!input.oauthPrincipalId) {
-    return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_OAUTH_PRINCIPAL_UNAVAILABLE');
-  }
-  const bindings = input.policy.schemaVersion === 2
-    ? input.policy.githubPrincipalBindings.filter((binding) => (
-        binding.enabled
-        && binding.provider === 'github'
-        && same(binding.oauthPrincipalId, input.oauthPrincipalId!)
-      ))
-    : [];
-  const contextRequired = bindings.some((binding) => (
-    Boolean(binding.context?.repository) && !input.repositoryContext
-  ));
-  const applicable = bindings.filter((binding) => {
-    const expectedRepository = binding.context?.repository;
-    return !expectedRepository || Boolean(
-      input.repositoryContext && same(expectedRepository, input.repositoryContext)
-    );
-  });
-  if (applicable.length === 0) {
-    return contextRequired
-      ? unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_CONTEXT_REQUIRED')
-      : unresolved(input, 'NONE', 'GITHUB_IDENTITY_BINDING_NOT_FOUND');
-  }
-  if (applicable.length > 1) {
-    return unresolved(input, 'AMBIGUOUS', 'GITHUB_IDENTITY_BINDING_AMBIGUOUS');
-  }
-  const binding = applicable[0]!;
-  const matches = input.connections.filter((connection) => (
-    same(connection.owner, binding.connectionSelector.owner)
-    && connection.type === binding.connectionSelector.type
-  ));
+  const selection=selectGithubIdentityBinding(input);
+  if(selection.status!=='MATCHED') return unresolved(input,selection.status,selection.reasonCode);
+  const binding=selection.binding;
+  const exactRef=binding.connectionSelector.credentialRef;
+  const accountMatches=input.connections.filter(connection=>same(connection.owner,binding.connectionSelector.owner)
+    &&connection.type===binding.connectionSelector.type);
+  // Legacy selection must never silently select an alternative tagged slot.
+  if(exactRef===undefined&&accountMatches.some(c=>c.credentialRef!==undefined))
+    return unresolved(input,'AMBIGUOUS','GITHUB_IDENTITY_CONNECTION_AMBIGUOUS',binding.bindingId);
+  const matches=exactRef===undefined?accountMatches:accountMatches.filter(c=>c.credentialRef===exactRef);
   if (matches.length === 0) {
     return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_CONNECTION_NOT_FOUND', binding.bindingId);
   }
@@ -171,7 +181,17 @@ export function resolveGithubIdentity(
       binding.bindingId
     );
   }
+  if(exactRef!==undefined&&input.connections.some(c=>c.authenticationContextId===connection.authenticationContextId
+    &&c.credentialRef!==exactRef))
+    return unresolved(input,'AMBIGUOUS','GITHUB_IDENTITY_CONNECTION_AMBIGUOUS',binding.bindingId);
   const principal = connection.principal;
+  // The explicitly selected IAM slot must carry valid UTC evidence. The
+  // historical collector records its start time before provider observations;
+  // do not impose a new ordering or alter the legacy selector contract here.
+  if (exactRef !== undefined && (!isGithubCredentialEvidenceTimestamp(input.observedAt)
+    || !isGithubCredentialEvidenceTimestamp(principal.observedAt))) {
+    return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_EVIDENCE_STALE', binding.bindingId, 'UNKNOWN');
+  }
   if (principal.freshness !== 'CURRENT') {
     return unresolved(input, 'UNVERIFIED', 'GITHUB_IDENTITY_EVIDENCE_STALE', binding.bindingId, principal.freshness);
   }
@@ -211,7 +231,8 @@ export function resolveGithubIdentity(
     selectedAccountContext: {
       owner: connection.owner,
       type: binding.connectionSelector.type,
-      source: 'durable_account'
+      source: 'durable_account',
+      ...(exactRef!==undefined?{credentialRef:exactRef}:{})
     },
     accessibleAccountContexts: contexts(input.connections, connection.authenticationContextId),
     freshness: 'CURRENT',

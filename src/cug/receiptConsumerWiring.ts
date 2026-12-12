@@ -3,7 +3,7 @@ import { readGitRegistryEvidence } from '../github/registry.js';
 import { logger } from '../logger.js';
 import { readCugPilotPrivateKey } from './pilotCredentials.js';
 import { collectCugPilotInventory } from './pilotInventory.js';
-import { configureCugPilotReceiptConsumer, createCugPilotReceiptConsumer, startCugPilotReceiptPolling } from './receiptConsumer.js';
+import { CUG_PILOT_RECEIPT_DIRECTORIES, configureCugPilotReceiptConsumer, createCugPilotReceiptConsumer, startCugPilotReceiptPolling } from './receiptConsumer.js';
 
 export function startConfiguredCugPilotReceiptConsumer(): void {
   const status = configureCugPilotReceiptConsumer({
@@ -17,8 +17,7 @@ export function startConfiguredCugPilotReceiptConsumer(): void {
 
 function start(installationId: number): void {
   const consumer = createCugPilotReceiptConsumer({
-    receiptDirectory: '/app/data/cug-webhook-receipts',
-    inventoryDirectory: '/app/data/cug-receipt-inventory',
+    ...CUG_PILOT_RECEIPT_DIRECTORIES,
     installationId,
     collect: (id) => collectCugPilotInventory(id, {
       readPrivateKey: readCugPilotPrivateKey, fetchImpl: fetch, readRegistryEvidence: readGitRegistryEvidence,
