@@ -1863,3 +1863,47 @@ test('IAM-11 CAP31 incomplete or contradictory role tuple is never projected as 
     assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
   }
 });
+
+test('IAM-12/16 CAP55/56 malformed dependency links fail closed before impact review',()=>{
+  const link=impactConsumers.links[0]!;
+  const invalid:unknown[]=[null,{...link,bindingId:'!'},{...link,accountOwner:null},
+    {...link,accountType:'invalid'},{...link,effect:'PERMISSION_GRANT'},
+    {...link,repositoryFullName:'../outside'},{...link,credentialRef:null},
+    {...link,status:'DISABLED'},{...link,status:'DECLARED_UNVERIFIED'}];
+  for(const entry of invalid){
+    const consumers={...impactConsumers,links:[...impactConsumers.links,
+      (entry===null?null:{...(entry as typeof link),bindingId:((entry as typeof link).bindingId==='!'?'!':'fixture-invalid')}) as unknown as typeof link]};
+    const r=impactReview(impactJoined,consumers);
+    assert.equal(r.reason,'SCOPE_UNVERIFIED');assert.deepEqual(r.declaredConsumerIds,[]);
+    assert.equal(r.impact,'UNKNOWN');assert.equal(r.ownerReviewRequired,true);
+    assert.equal(r.startsRotation,false);assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+    const aggregate=projectGithubCredentialChangeImpact(impactJoined,consumers,NOW);
+    assert.equal(aggregate.status,'CONFLICT');assert.deepEqual(aggregate.rows,[]);
+    assert.equal(aggregate.startsRevocation,false);assert.equal(aggregate.grantsPermission,false);
+  }
+});
+test('IAM-12/16 CAP55/56 valid nonmatching selectors never claim actual usage or no impact',()=>{
+  const link=impactConsumers.links[0]!;
+  const consumers={...impactConsumers,links:[
+    {...link,status:'DISABLED' as const,credentialRef:null,principalGithubUserId:null},
+    {...link,bindingId:'fixture-unverified',status:'DECLARED_UNVERIFIED' as const,credentialRef:null,principalGithubUserId:null}
+  ]};
+  const r=impactReview(impactJoined,consumers);
+  assert.equal(r.reason,'USAGE_COVERAGE_INCOMPLETE');assert.deepEqual(r.declaredConsumerIds,[]);
+  assert.equal(r.impact,'UNKNOWN');assert.equal(r.ownerReviewRequired,true);assert.equal(r.startsRotation,false);
+  const a=projectGithubCredentialChangeImpact(impactJoined,consumers,NOW);
+  assert.equal(a.status,'PARTIAL');assert.ok(a.rows.every(row=>row.impact==='UNKNOWN'));
+  assert.equal(a.rows.find(row=>row.purpose==='e2_journal')?.review,'DEDICATED_EXCLUDED');
+  assert.equal(a.startsRevocation,false);assert.equal(a.writesPerformed,false);
+});
+test('IAM-12/16 CAP55/56 malformed access binding cannot throw or be accepted as evidence',()=>{
+  const normal=impactJoined.bindings.find(b=>b.purpose==='account')!;
+  for(const b of [null,{...normal,owner:null},{...normal,accountType:'invalid'}]){
+    const access={...impactJoined,bindings:[...impactJoined.bindings,b as unknown as typeof normal]};
+    const r=impactReview(access,impactConsumers);
+    assert.equal(r.reason,'SCOPE_UNVERIFIED');assert.deepEqual(r.declaredConsumerIds,[]);
+    const a=projectGithubCredentialChangeImpact(access,impactConsumers,NOW);
+    assert.equal(a.status,'CONFLICT');assert.deepEqual(a.rows,[]);
+    assert.equal(a.startsRotation,false);assert.equal(a.startsRevocation,false);
+  }
+});

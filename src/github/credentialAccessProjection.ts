@@ -903,21 +903,44 @@ export function projectGithubCredentialProvisioningReadiness(
     .localeCompare(k(b.credentialRef,b.accountOwner,b.accountType,b.purpose))),reasons:[...reasons].sort()};
 }
 
+/** Validate the existing identity-only consumer contract before impact review. */
+function validImpactConsumerLink(link:GithubCredentialConsumerProjection['links'][number]):boolean {
+  if(!link||typeof link.bindingId!=='string'||!/^[A-Za-z0-9._-]{3,200}$/.test(link.bindingId)
+    ||!loginValid(link.accountOwner)||!typeValid(link.accountType)||link.effect!=='IDENTITY_ONLY'
+    ||(link.repositoryFullName!==null&&!repoFullNameValid(link.repositoryFullName)))return false;
+  if(link.status==='DECLARED_SELECTOR_MATCH')return refValid(link.credentialRef)&&positiveId(link.principalGithubUserId);
+  return (link.status==='DISABLED'||link.status==='DECLARED_UNVERIFIED')
+    &&link.credentialRef===null&&link.principalGithubUserId===null;
+}
 export function assessGithubCredentialRotationImpact(access:GithubCredentialAccessProjection, consumers:GithubCredentialConsumerProjection, credentialRef:string, observedAt:string){
- const effects={grantsPermission:false as const,writesPerformed:false as const,startsRotation:false as const};
+  const effects={grantsPermission:false as const,writesPerformed:false as const,startsRotation:false as const};
   const unknown=(reason:'SCOPE_UNVERIFIED'|'USAGE_COVERAGE_INCOMPLETE',declaredConsumerIds:string[]=[])=>({...effects,impact:'UNKNOWN' as const,ownerReviewRequired:true as const,reason,declaredConsumerIds});
+  if(!refValid(credentialRef)||!access||!consumers||access.status==='CONFLICT'||consumers.status==='CONFLICT'
+    ||consumers.coverage!=='IDENTITY_POLICY_DECLARATIONS_ONLY'||!dateValid(observedAt)||!dateValid(access.observedAt)
+    ||typeof consumers.policyDigest!=='string'||!/^[a-f0-9]{64}$/.test(consumers.policyDigest)
+    ||!freshAt(access.observedAt,observedAt)||consumers.observedAt!==access.observedAt
+    ||!Array.isArray(access.bindings)||access.bindings.length>200
+    ||!Array.isArray(consumers.links)||consumers.links.length>200)return unknown('SCOPE_UNVERIFIED');
+  if(access.bindings.some(b=>!b||!refValid(b.credentialRef)||!loginValid(b.owner)||!typeValid(b.accountType)))
+    return unknown('SCOPE_UNVERIFIED');
   const scopes=access.bindings.filter(b=>b.purpose==='account'&&b.status==='VERIFIED'&&b.credentialRef===credentialRef);
-  if(!refValid(credentialRef)||access.status==='CONFLICT'||consumers.status==='CONFLICT'||consumers.coverage!=='IDENTITY_POLICY_DECLARATIONS_ONLY'||!dateValid(observedAt)||!dateValid(access.observedAt)||!/^[a-f0-9]{64}$/.test(consumers.policyDigest ?? '')||!freshAt(access.observedAt,observedAt)||consumers.observedAt!==access.observedAt||scopes.length===0)return unknown('SCOPE_UNVERIFIED');
+  if(scopes.length===0)return unknown('SCOPE_UNVERIFIED');
   const scopeByAccount=new Map(scopes.map(b=>[key(b.owner,b.accountType),b]));
   if(scopeByAccount.size!==scopes.length)return unknown('SCOPE_UNVERIFIED');
   const seen=new Set<string>();
   const names=new Set<string>();
   for(const binding of consumers.links){
-    if(seen.has(binding.bindingId))return unknown('SCOPE_UNVERIFIED');seen.add(binding.bindingId);if(binding.credentialRef!==credentialRef||binding.status!=='DECLARED_SELECTOR_MATCH'||binding.effect!=='IDENTITY_ONLY')continue;
-  const ownerScope=scopeByAccount.get(key(binding.accountOwner,binding.accountType));
-  if(!ownerScope?.principal||!dateValid(ownerScope.observedAt)||!freshAt(ownerScope.observedAt,observedAt)||!positiveId(binding.principalGithubUserId)||ownerScope.principal.githubUserId!==binding.principalGithubUserId)return unknown('SCOPE_UNVERIFIED');
-  names.add(binding.bindingId);} return unknown('USAGE_COVERAGE_INCOMPLETE',[...names].sort());
+    if(!validImpactConsumerLink(binding)||seen.has(binding.bindingId))return unknown('SCOPE_UNVERIFIED');
+    seen.add(binding.bindingId);
+    if(binding.credentialRef!==credentialRef||binding.status!=='DECLARED_SELECTOR_MATCH')continue;
+    const ownerScope=scopeByAccount.get(key(binding.accountOwner,binding.accountType));
+    if(!ownerScope?.principal||!dateValid(ownerScope.observedAt)||!freshAt(ownerScope.observedAt,observedAt)
+      ||!positiveId(binding.principalGithubUserId)||ownerScope.principal.githubUserId!==binding.principalGithubUserId)
+      return unknown('SCOPE_UNVERIFIED');
+    names.add(binding.bindingId);
   }
+  return unknown('USAGE_COVERAGE_INCOMPLETE',[...names].sort());
+}
 
 /** CAP55/56: review of declared dependency impact before either rotation or
  * revocation. Reuse the existing rotation assessment; H23 usage is not
@@ -959,15 +982,15 @@ export function projectGithubCredentialChangeImpact(
   }
   const bound=new Set<string>();
   for(const binding of access.bindings){
-    if(!binding||!slots.has(binding.credentialRef)||slots.get(binding.credentialRef)!==binding.purpose)
+    if(!binding||!loginValid(binding.owner)||!typeValid(binding.accountType)
+      ||!slots.has(binding.credentialRef)||slots.get(binding.credentialRef)!==binding.purpose)
       return conflict();
     bound.add(binding.credentialRef);
   }
   if(bound.size!==slots.size)return conflict();
   const links=new Map<string,GithubCredentialConsumerProjection['links'][number]>();
   for(const link of consumers?.links??[]){
-    if(!link||typeof link.bindingId!=='string'||!/^[A-Za-z0-9._-]{3,200}$/.test(link.bindingId)
-      ||links.has(link.bindingId))return conflict();
+    if(!validImpactConsumerLink(link)||links.has(link.bindingId))return conflict();
     links.set(link.bindingId,link);
   }
   const rows:GithubCredentialChangeImpactProjection['rows']=[];
