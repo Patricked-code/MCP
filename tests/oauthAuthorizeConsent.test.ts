@@ -593,3 +593,73 @@ test('CC-06 without an integrity service, discovery and consent disable refresh 
     assert.equal(Object.hasOwn(issued,'refresh_token'),false);
   },undefined,null);
 });
+
+test('CC-06 refresh requires a signing key of at least 32 UTF-8 bytes', async () => {
+  const { env } = await import('../src/config/env.js');
+  const { createOAuthRefreshGrantService } = await import('../src/oauthRefreshTokens.js');
+  const grants = createOAuthRefreshGrantService({
+    storePath: path.join(codeStoreDir, 'cc-signing-key-refresh-grants.json'),
+    idleTtlSeconds: 3600,
+    absoluteTtlSeconds: 86400,
+    integrityKey: Buffer.from(Array.from({ length: 32 }, (_, i) => i + 1))
+  });
+  const previousKey = env.MCP_AUTH_TOKEN;
+  const { challenge, verifier } = pkce();
+
+  try {
+    env.MCP_AUTH_TOKEN = 'x'.repeat(31);
+    await withOauthServer(true, async (base) => {
+      const metadata = await (await fetch(base + '/.well-known/oauth-authorization-server')).json() as {
+        grant_types_supported: string[];
+        scopes_supported: string[];
+      };
+      assert.deepEqual(metadata.grant_types_supported, ['authorization_code']);
+      assert.ok(!metadata.scopes_supported.includes('offline_access'));
+
+      const blocked = await consentForm(base, authorizeQuery(challenge, { scope: 'mcp:read offline_access' }));
+      assert.equal(blocked.response.status, 400);
+      assert.equal((JSON.parse(blocked.html) as { error: string }).error, 'invalid_scope');
+
+      const refresh = await fetch(base + '/oauth/token', {
+        method: 'POST',
+        body: new URLSearchParams({ grant_type: 'refresh_token' })
+      });
+      assert.equal(refresh.status, 400);
+      assert.equal((await refresh.json() as { error: string }).error, 'unsupported_grant_type');
+
+      const legacy = await consentForm(base, authorizeQuery(challenge));
+      assert.equal(legacy.response.status, 200);
+      const approved = await submitConsent(base, legacy.fields, 'approve');
+      assert.equal(approved.status, 302);
+      const code = new URL(approved.headers.get('location')!).searchParams.get('code');
+      assert.ok(code);
+      const exchange = await fetch(base + '/oauth/token', {
+        method: 'POST',
+        body: new URLSearchParams({
+          grant_type: 'authorization_code',
+          code,
+          redirect_uri: REDIRECT_URI,
+          client_id: 'https://client.example/oauth-client',
+          code_verifier: verifier,
+          resource: oauthIssuer()
+        })
+      });
+      assert.equal(exchange.status, 200);
+      const issued = await exchange.json() as { access_token: string; refresh_token?: string };
+      assert.ok(issued.access_token);
+      assert.equal(Object.hasOwn(issued, 'refresh_token'), false);
+    }, undefined, grants);
+
+    env.MCP_AUTH_TOKEN = 'x'.repeat(24) + 'é'.repeat(4);
+    await withOauthServer(true, async (base) => {
+      const metadata = await (await fetch(base + '/.well-known/oauth-authorization-server')).json() as {
+        grant_types_supported: string[];
+        scopes_supported: string[];
+      };
+      assert.deepEqual(metadata.grant_types_supported, ['authorization_code', 'refresh_token']);
+      assert.ok(metadata.scopes_supported.includes('offline_access'));
+    }, undefined, grants);
+  } finally {
+    env.MCP_AUTH_TOKEN = previousKey;
+  }
+});

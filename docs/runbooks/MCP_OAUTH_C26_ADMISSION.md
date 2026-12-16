@@ -90,6 +90,8 @@ La qualification supplémentaire du candidat a révélé un écart vérifiable :
 
 Sans clé admissible, la découverte n'annonce ni refresh_token ni offline_access, et le serveur refuse cette nouvelle portée sans toucher aux parcours historiques authorization_code + PKCE. Les valeurs non authentifiées (dont le format candidat unsigned antérieur) ne peuvent révoquer une famille ; si un pilote ancien existe, prévoir une nouvelle autorisation légitime, jamais une migration aveugle ni une suppression de grants. L'état de production observé sur le main actuel ne contient pas la fonctionnalité refresh. Aucune preuve de provisionnement de la clé ou de client réel n'est présumée.
 
+Le renouvellement exige aussi une clé de signature HS256 des jetons d'accès d'au moins 32 octets UTF-8. En dessous de ce seuil, les parcours historiques `authorization_code` et PKCE restent disponibles. La provenance et l'entropie de cette clé relèvent de l'attestation opérateur. [RFC 7518, §3.2](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.2)
+
 Les tests utilisent des clés fictives isolées, hors chemin de production : RED/GREEN sur jeton altéré, véritable rejeu ancien, stabilité du store en cas de clé incompatible, absence de clé et maintien PKCE, contrôle des fichiers. Toutes les préconditions initiales d'ownership, topologie/stockage/restore, revue indépendante de sécurité exacte et livraison réelle restent impératives.
 
 ## 12/12/2026 — reprise propriétaire CC-V2 et recette de restauration CC-32

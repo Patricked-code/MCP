@@ -19,6 +19,7 @@ const AUTHORIZATION_CODE_TTL_MS = Math.max(
 
 const AUTHORIZATION_CONSENT_TTL_MS = 10 * 60 * 1000;
 const WEB_CONSENT_TTL_MS = 10 * 60 * 1000;
+const HS256_MINIMUM_KEY_BYTES = 32;
 
 const SUPPORTED_SCOPES = ['mcp:read', 'mcp:write', 'offline_access'] as const;
 
@@ -872,12 +873,19 @@ async function handleToken(req: Request, res: Response,
 }
 
 export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOptions): void {
-  // Keep legacy authorization_code + PKCE available when the server-only
-  // integrity key has not yet been provisioned. No fallback to the shared bearer.
-  let refreshService:OAuthRefreshGrantService|null=options.refreshGrantService??null;
-  if(options.refreshGrantService===undefined){
-    try{refreshService=getDefaultOAuthRefreshGrantService();}
-    catch{logger.warn({reasonCode:'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE'},'Renouvellement OAuth désactivé');}
+  // Keep legacy authorization_code + PKCE available when either key is
+  // unsuitable for refresh. HS256 requires at least 256 bits (RFC 7518 §3.2).
+  let refreshService: OAuthRefreshGrantService | null = null;
+  if (Buffer.byteLength(oauthSecret(), 'utf8') < HS256_MINIMUM_KEY_BYTES) {
+    logger.warn({ reasonCode: 'OAUTH_REFRESH_HS256_KEY_TOO_SHORT' }, 'Renouvellement OAuth désactivé');
+  } else if (options.refreshGrantService !== undefined) {
+    refreshService = options.refreshGrantService;
+  } else {
+    try {
+      refreshService = getDefaultOAuthRefreshGrantService();
+    } catch {
+      logger.warn({ reasonCode: 'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE' }, 'Renouvellement OAuth désactivé');
+    }
   }
   const refreshEnabled=refreshService!==null;
   const discoveryRateLimit = createWebRateLimit('mcp-oauth-discovery', 240);
