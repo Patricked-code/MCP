@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 296,
+  "trackedCount": 297,
   "categories": {
     "canonical": 7,
     "documentation": 145,
-    "engineering-plan": 8,
+    "engineering-plan": 9,
     "engineering-spec": 10,
     "history": 1,
     "memory": 61,
@@ -872,6 +872,10 @@
     },
     {
       "path": "docs/superpowers/plans/2026-09-12-africafunds-project-aware-s2-mapping.md",
+      "category": "engineering-plan"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-02-capability-production-2026-12-02.md",
       "category": "engineering-plan"
     },
     {
