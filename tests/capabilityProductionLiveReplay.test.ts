@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs';
 import { buildObservationBatch } from '../src/capabilityProduction/observationBatch.js';
 import { projectObservationConsumption } from '../src/capabilityProduction/consumption.js';
 import { prepareObservationCheckpoint, inspectObservationCheckpoint } from '../src/capabilityProduction/checkpointProjection.js';
+import { projectIdentificationResume } from '../src/capabilityProduction/resumeProjection.js';
 
-test('historical real MCP inventory replay through exact source bytes, consumer mappings and checkpoint preparation', t => {
+test('historical real MCP inventory replay through exact source bytes, consumer mappings and checkpoint preparation', async t => {
   const fixture = JSON.parse(readFileSync(new URL('./fixtures/mcpworkInventoryReplay20261203.json', import.meta.url), 'utf8'));
   const r = fixture.capture;
   const sources = {
@@ -53,6 +54,64 @@ test('historical real MCP inventory replay through exact source bytes, consumer 
   assert.equal(replay.status, 'MATCHED'); // Simulated readback only; actual publication is separate.
   assert.equal(replay.sourceAuthorityAttested, false);
   assert.equal(projected.transitionReceipt, null);
+
+  const persisted = JSON.parse(readFileSync(new URL('./fixtures/mcpworkIdentificationReadback20261203.json', import.meta.url), 'utf8'));
+  assert.equal(persisted.kind, 'HISTORICAL_GITHUB_COMMENT_REPLAY_ONLY');
+  assert.equal(persisted.matchingManifestCountAtCapture, 1);
+  const resume = (comments = persisted.comments, anchors = persisted.anchors, revision = r.sourceRevision, complete = true, definition = sources.definition) =>
+    projectIdentificationResume(batch, r.asOf, definition, comments, complete, anchors, revision);
+  await t.test('MCPWork reads persisted manifest and receipt 01 and derives historical transition 02', () => {
+    const decision = resume();
+    assert.equal(decision.status, 'HISTORICAL_HANDOFF_READY', decision.reasons.join(','));
+    assert.equal(decision.nextAction, 'ACT-02-Q01');
+    assert.equal(decision.documentaryClosureMatched, true);
+    assert.deepEqual(decision.reportedCriteria, ['I01','I02','I03','I04','I05','I06']);
+    assert.equal(decision.historicalHandoff?.manifestCommentId, 7385565194);
+    assert.equal(decision.historicalHandoff?.closureCommentId, 7335916707);
+    assert.equal(decision.historicalHandoff?.ficheCommentId, 7335915912);
+    assert.equal(decision.historicalHandoff?.admission, 'NOT_EVALUATED');
+    assert.equal(decision.independentRequirementVerified, false);
+    assert.equal(decision.nativeClosureAttested, false);
+    assert.equal(decision.executionAuthorized, false);
+    assert.equal(decision.sourceAuthorityAttested, false);
+    assert.equal(decision.transitionReceipt, null);
+  });
+  await t.test('MCPWork does not promote historical handoff when current revision has changed', () => {
+    const changed = resume(persisted.comments, persisted.anchors, 'e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35');
+    assert.equal(changed.status, 'REVALIDATION_REQUIRED');
+    assert.equal(changed.nextAction, 'REOBSERVE_AFFECTED_SOURCES');
+    assert.equal(changed.historicalHandoff?.actionId, 'ACT-02-Q01');
+    assert.equal(changed.executionAuthorized, false);
+  });
+  await t.test('MCPWork refuses missing, duplicated, tampered or foreign persisted records', () => {
+    const mutate = (id: number, patch: object) => persisted.comments.map((c: any) => c.id === id ? { ...c, ...patch } : c);
+    const receipt = persisted.comments.find((c: any) => c.id === 7335916707);
+    for (const comments of [
+      persisted.comments.filter((c: any) => c.id !== receipt.id),
+      [...persisted.comments, receipt],
+      mutate(receipt.id, { body: receipt.body + '\n' }),
+      mutate(receipt.id, { issue_url: 'https://api.github.com/repos/other/example/issues/235' }),
+      [...persisted.comments, { ...persisted.comments[0], id: 987654321 }]
+    ]) {
+      const result = resume(comments);
+      assert.equal(result.status, 'UNVERIFIED');
+      assert.equal(result.nextAction, null);
+      assert.equal(result.executionAuthorized, false);
+    }
+    assert.equal(resume(persisted.comments, persisted.anchors, r.sourceRevision, false).status, 'UNVERIFIED');
+  });
+  await t.test('MCPWork rejects nonpassing criterion even with a matching supplied receipt digest', () => {
+    const modified = persisted.comments.map((c: any) => c.id === 7335916707 ? { ...c, body: c.body.replace('I06 PASS', 'I06 FAIL') } : c);
+    const receipt = modified.find((c: any) => c.id === 7335916707);
+    const anchors = { ...persisted.anchors, receipt: { ...persisted.anchors.receipt, bodySha256: createHash('sha256').update(receipt.body).digest('hex') } };
+    const rejected = resume(modified, anchors);
+    assert.equal(rejected.status, 'UNVERIFIED');
+    assert.equal(rejected.reasons[0], 'IDENTIFICATION_CRITERIA_NOT_ALL_REPORTED_PASS');
+  });
+  await t.test('MCPWork rejects changed definition bytes and stale observation evaluation', () => {
+    assert.equal(resume(persisted.comments, persisted.anchors, r.sourceRevision, true, Buffer.concat([sources.definition, Buffer.from('\n')])).status, 'UNVERIFIED');
+    assert.equal(projectIdentificationResume(batch, '2026-12-16T19:58:00Z', sources.definition, persisted.comments, true, persisted.anchors, r.sourceRevision).status, 'UNVERIFIED');
+  });
   // Reference-only evidence for external, separately authorized issue publication. Never raw inventory or secrets.
   console.log('MCPWORK_HISTORICAL_REPLAY_RECEIPT=' + JSON.stringify({ checkpointKey: prepared.checkpointKey, evidenceId: batch.evidence?.evidenceId, observedAt: r.asOf, outputs: batch.outputVersions.length, inputs: projected.actions.flatMap(a => a.bindings).length, body: prepared.body }));
 });
