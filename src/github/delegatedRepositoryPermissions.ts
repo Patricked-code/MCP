@@ -5,6 +5,9 @@
  */
 export type GithubRepoRequestResponse = Readonly<{ok:boolean;status:number|null;json:unknown}>;
 export type GithubRepoReadPort = (endpoint:string)=>Promise<GithubRepoRequestResponse>;
+export type GithubRepositoryReportedRoleFlags = Readonly<{
+  admin:boolean; maintain:boolean; pull:boolean; push:boolean; triage:boolean;
+}>;
 export type GithubRepositoryPermissionEvidence = Readonly<{
   repository:string;
   status:'VERIFIED_REPOSITORY_PERMISSIONS'|'BLOCKED';
@@ -12,6 +15,8 @@ export type GithubRepositoryPermissionEvidence = Readonly<{
   readObserved:boolean;
   writeObserved:boolean;
   adminObserved:boolean;
+  /** Exact complete provider tuple; absent when any flag is undisclosed. Diagnostic only. */
+  reportedRoleFlags?:GithubRepositoryReportedRoleFlags;
   source:'GITHUB_REPOSITORY_API';
   tokenExposed:false;
   runtimeWriteAuthorized:false;
@@ -45,6 +50,10 @@ export async function probeDelegatedGithubRepositoryPermissions(
     && typeof permissions.pull==='boolean'
     && typeof permissions.push==='boolean'
     && typeof permissions.admin==='boolean';
+  const reportedRoleFlags:GithubRepositoryReportedRoleFlags|undefined = verified
+    && typeof permissions!.maintain==='boolean' && typeof permissions!.triage==='boolean'
+    ? {admin:permissions!.admin===true,maintain:permissions!.maintain,pull:permissions!.pull===true,
+        push:permissions!.push===true,triage:permissions!.triage} : undefined;
   return {
     repository,
     status:verified?'VERIFIED_REPOSITORY_PERMISSIONS':'BLOCKED',
@@ -52,6 +61,7 @@ export async function probeDelegatedGithubRepositoryPermissions(
     readObserved:verified && (permissions!.pull===true||permissions!.push===true||permissions!.admin===true),
     writeObserved:verified && (permissions!.push===true||permissions!.admin===true),
     adminObserved:verified && permissions!.admin===true,
+    ...(reportedRoleFlags ? {reportedRoleFlags} : {}),
     source:'GITHUB_REPOSITORY_API',
     tokenExposed:false,
     runtimeWriteAuthorized:false

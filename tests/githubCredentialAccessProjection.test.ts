@@ -1815,3 +1815,51 @@ test('IAM-12 CAP22 valid unscoped and disabled selectors remain non-correlating'
   assert.ok(r.reasons.includes('NO_EXACT_CONSUMER_PERMISSION_MATCH'));
   assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
 });
+
+test('IAM-11 CAP31 collector preserves the five exact reported role flags from one scoped GET',async()=>{
+  let requests=0;
+  const roleFlags={admin:false,maintain:false,pull:true,push:true,triage:true};
+  const r=await collectDurableGithubCredentialResourceInventory([primary],[resourceTarget()],{
+    now:()=>new Date(NOW),readToken:async()=> 'fixture-a',
+    observePrincipal:async()=>observation().principal,verifyAccountContext:async()=>true,
+    requestJson:async()=>{requests++;return {ok:true,status:200,
+      json:{id:99,owner:{login:'example-org',type:'Organization'},name:'repo',full_name:'example-org/repo',
+        default_branch:'main',visibility:'private',archived:false,fork:false,permissions:roleFlags},
+      oauthScopes:[],tokenExpiresAt:null};}
+  });
+  assert.equal(requests,1);
+  assert.deepEqual(r.permissionEvidence.rows[0]?.reportedRepositoryCapabilities,
+    {read:true,write:true,admin:false,source:'GITHUB_REPOSITORY_API',observedAt:NOW,roleFlags});
+  assert.equal(r.permissionEvidence.rows[0]?.operations.find(o=>o.operation==='contents_write')?.status,'UNVERIFIED');
+  assert.equal(r.permissionEvidence.rows[0]?.operations.find(o=>o.operation==='administration_write')?.status,'UNVERIFIED');
+  assert.equal(r.permissionEvidence.grantsPermission,false);assert.equal(r.permissionEvidence.writesPerformed,false);
+});
+test('IAM-11 CAP31 role parity evidence remains scoped to each exact credential and repository',()=>{
+  const base={repository:'example-org/repo',status:'VERIFIED_REPOSITORY_PERMISSIONS' as const,httpStatus:200,
+    readObserved:true,writeObserved:true,source:'GITHUB_REPOSITORY_API' as const,
+    tokenExposed:false as const,runtimeWriteAuthorized:false as const};
+  const p={admin:true,maintain:true,pull:true,push:true,triage:true};
+  const w={admin:false,maintain:false,pull:true,push:true,triage:true};
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[
+    {...resourceEvidence(),reportedRepositoryPermissions:{...base,adminObserved:true,reportedRoleFlags:p}},
+    {...resourceEvidence(resourceTarget('bob','user',secondary.credentialRef),repoObservation(),11),
+      reportedRepositoryPermissions:{...base,adminObserved:false,reportedRoleFlags:w}}
+  ],NOW);
+  assert.deepEqual(r.rows.find(x=>x.credentialRef===primary.credentialRef)?.reportedRepositoryCapabilities?.roleFlags,p);
+  assert.deepEqual(r.rows.find(x=>x.credentialRef===secondary.credentialRef)?.reportedRepositoryCapabilities?.roleFlags,w);
+  assert.ok(r.rows.every(x=>x.operations.filter(o=>o.operation.endsWith('_write')).every(o=>o.status==='UNVERIFIED')));
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+});
+test('IAM-11 CAP31 incomplete or contradictory role tuple is never projected as complete evidence',()=>{
+  const base={repository:'example-org/repo',status:'VERIFIED_REPOSITORY_PERMISSIONS' as const,httpStatus:200,
+    readObserved:true,writeObserved:true,adminObserved:false,source:'GITHUB_REPOSITORY_API' as const,
+    tokenExposed:false as const,runtimeWriteAuthorized:false as const};
+  const full={admin:false,maintain:false,pull:true,push:true,triage:true};
+  for(const raw of [undefined,{...full,triage:undefined},{...full,maintain:'true'},{...full,admin:true},{...full,push:false}]){
+    const flags={...base,reportedRoleFlags:raw as typeof full|undefined};
+    const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[{...resourceEvidence(),reportedRepositoryPermissions:flags}],NOW);
+    assert.deepEqual(r.rows[0]?.reportedRepositoryCapabilities,
+      {read:true,write:true,admin:false,source:'GITHUB_REPOSITORY_API',observedAt:NOW});
+    assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  }
+});

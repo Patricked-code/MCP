@@ -11,7 +11,7 @@ import { parseGithubIdentityPolicy, type LoadedGithubIdentityPolicy } from './id
 import type { GitHubAuthenticatedPrincipalEvidence } from './connection.js';
 import type { GitRegistryV2 } from './registryV2.js';
 import { asRecord } from '../cug/discoveryRegister.js';
-import type { GithubRepositoryPermissionEvidence } from './delegatedRepositoryPermissions.js';
+import type { GithubRepositoryPermissionEvidence, GithubRepositoryReportedRoleFlags } from './delegatedRepositoryPermissions.js';
 
 import {
   GITHUB_OIDC_POLICY, GITHUB_READONLY_EVIDENCE_OIDC_POLICY,
@@ -371,7 +371,7 @@ export type GithubCredentialPermissionEvidence = {
     githubRepositoryId: number | null;
     declaredPermissions: 'UNVERIFIED';
     reportedRepositoryCapabilities: {read:boolean;write:boolean;admin:boolean;
-      source:'GITHUB_REPOSITORY_API';observedAt:string} | null;
+      source:'GITHUB_REPOSITORY_API';observedAt:string;roleFlags?:GithubRepositoryReportedRoleFlags} | null;
     operations: Array<{
       operation: CredentialPermissionOperation;
       status: 'OBSERVED_SUCCESS' | 'OBSERVED_REFUSAL' | 'UNVERIFIED';
@@ -424,6 +424,15 @@ export function projectGithubCredentialPermissionEvidence(
       && (!p.adminObserved || (p.writeObserved && p.readObserved)) && (!p.writeObserved || p.readObserved)
       ? {read:p.readObserved,write:p.writeObserved,admin:p.adminObserved,source:p.source,observedAt:row.observedAt}
       : null;
+    // Preserve the five exact provider flags only when complete and consistent
+    // with the legacy summary from the same scoped GET. No operation grant.
+    const raw=p?.reportedRoleFlags;
+    const exactRoleFlags=flags && raw && typeof raw.admin==='boolean'
+      && typeof raw.maintain==='boolean' && typeof raw.pull==='boolean'
+      && typeof raw.push==='boolean' && typeof raw.triage==='boolean'
+      && raw.admin===flags.admin && (raw.pull||raw.push||raw.admin)===flags.read
+      && (raw.push||raw.admin)===flags.write
+      ? {admin:raw.admin,maintain:raw.maintain,pull:raw.pull,push:raw.push,triage:raw.triage}:null;
     const list=e?.pullRequestListEvidence;
     const listProof=e?.target.observePullRequests===true&&row.status==='VISIBLE'&&row.observedAt
       &&positiveId(row.githubRepositoryId)&&list?.source==='github_api:list_pull_requests'
@@ -444,7 +453,8 @@ export function projectGithubCredentialPermissionEvidence(
       credentialRef:row.credentialRef,accountOwner:row.accountOwner,accountType:row.accountType,
       principalGithubUserId:observed ? binding?.principal?.githubUserId ?? null : null,
       requestedFullName:row.requestedFullName,githubRepositoryId:row.githubRepositoryId,
-      declaredPermissions:'UNVERIFIED',reportedRepositoryCapabilities:flags,
+      declaredPermissions:'UNVERIFIED',reportedRepositoryCapabilities:flags && exactRoleFlags
+        ? {...flags,roleFlags:exactRoleFlags}:flags,
       operations:permissionOperations.map(operation => {
         if(operation==='pull_requests_read'&&listProof) return {operation,status:listProof.status,
           source:listProof.source,observedAt:listProof.observedAt};
