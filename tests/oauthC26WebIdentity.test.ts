@@ -85,7 +85,7 @@ test('C26 subject can only enter the OAuth route; web admin and shared Bearer re
   assert.doesNotMatch(server.match(/function isWebAuthenticated\([\s\S]*?\n\}/)?.[0] ?? '', /c26SubjectFromCookie/);
   assert.match(server, /sealC26OAuthSession\(token, \{/);
   assert.match(server, /res\.cookie\(C26_OAUTH_COOKIE_NAME, c26Session, \{/);
-  assert.match(server, /next\.split\(\/\[\?\#\]\/, 1\)\[0\] !== '\/oauth\/authorize'/);
+  assert.match(server, /isSafeWebReturnPath\(next\) && next\.split\(\/\[\?\#\]\/, 1\)\[0\] === '\/oauth\/authorize'/);
   assert.match(auth, /token === env\.MCP_AUTH_TOKEN/);
   assert.doesNotMatch(auth, /C26_OAUTH_COOKIE_NAME|verifyC26OAuthLoginToken/);
 });

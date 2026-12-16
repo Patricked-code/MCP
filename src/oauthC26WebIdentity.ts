@@ -11,12 +11,7 @@ import { lstatSync, readFileSync } from 'node:fs';
 export const C26_OAUTH_SUBJECT = 'wealthtech-mcp-c26-agent';
 export const C26_OAUTH_LOGIN_SECRET_PATH = '/app/secrets/mcp-c26-oauth-login-token';
 export const C26_OAUTH_COOKIE_NAME = 'mcp_c26_oauth_session';
-export const C26_OAUTH_COOKIE_OPTIONS = {
-  httpOnly: true,
-  path: '/oauth',
-  sameSite: 'lax',
-  secure: true
-} as const;
+export const C26_OAUTH_COOKIE_PATH = '/oauth';
 
 const SESSION_NONCE_BYTES = 12;
 const SESSION_TAG_BYTES = 16;

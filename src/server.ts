@@ -10,7 +10,7 @@ import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
 import {
   C26_OAUTH_COOKIE_NAME,
-  C26_OAUTH_COOKIE_OPTIONS,
+  C26_OAUTH_COOKIE_PATH,
   resolveVerifiedOAuthWebSubject,
   sealC26OAuthSession
 } from './oauthC26WebIdentity.js';
@@ -66,7 +66,7 @@ import {
   recordGithubConnection,
   renderGitSettingsPage
 } from './github/registry.js';
-import { deriveRepositoryMappingCompletion, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { deriveRepositoryMappingCompletion, isSafeWebReturnPath, safeWebReturnPath } from './governedContext/contextCompletion.js';
 import { createWebRateLimit } from './web/requestRateLimit.js';
 import { decideConnectConsent } from './github/connectConsent.js';
 import { createGithubDeployRouter } from './deploy/routes.js';
@@ -264,47 +264,57 @@ function sendWebLoginPage(res: express.Response, status: number, next: string, e
   }).status(status).type('html').send(renderLoginPage(error, next));
 }
 
-export function registerWebLoginRoutes(app: express.Express): void {
+export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () => string | null): void {
+  const loginFormRateLimit = createWebRateLimit('mcp-web-login-form', 120);
   const loginRateLimit = createWebRateLimit('mcp-web-login', 30, true);
   const logoutRateLimit = createWebRateLimit('mcp-web-logout', 120);
   const c26MaxAgeSeconds = Math.min(WEB_SESSION_MAX_AGE_SECONDS, 86_400);
 
-  app.get('/login', (req, res) => {
+  app.get('/login', loginFormRateLimit, (req, res) => {
     const next = safeWebReturnPath(req.query.next);
     sendWebLoginPage(res, 200, next);
   });
 
   app.post('/login', loginRateLimit, (req, res) => {
     const token = typeof req.body?.token === 'string' ? req.body.token : '';
-    const next = safeWebReturnPath(req.body?.next);
+    const next = req.body?.next;
 
     // The existing admin login stays byte-for-byte compatible. The optional
     // C26 credential is separate and creates an OAuth-path-only cookie.
     if (tokenMatches(token)) {
       res.setHeader('Set-Cookie', createWebSessionCookie());
-      res.redirect(next);
+      if (isSafeWebReturnPath(next)) {
+        res.redirect(next);
+      } else {
+        res.redirect('/dashboard');
+      }
       return;
     }
-    const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds });
+    const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds, readSecret: readC26Secret });
     if (c26Session !== null) {
-      if (next.split(/[?#]/, 1)[0] !== '/oauth/authorize') {
+      if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === '/oauth/authorize') {
+        res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
+          httpOnly: true,
+          secure: true,
+          sameSite: 'lax',
+          path: C26_OAUTH_COOKIE_PATH,
+          maxAge: c26MaxAgeSeconds * 1000
+        });
+        res.redirect(next);
+      } else {
         sendWebLoginPage(res, 403, '/oauth/authorize', 'Ce compte est réservé à OAuth.');
-        return;
       }
-      res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
-        ...C26_OAUTH_COOKIE_OPTIONS,
-        maxAge: c26MaxAgeSeconds * 1000
-      });
-      res.redirect(next);
       return;
     }
 
-    sendWebLoginPage(res, 401, next, 'Token MCP invalide.');
+    sendWebLoginPage(res, 401, safeWebReturnPath(next), 'Token MCP invalide.');
   });
 
   app.get('/logout', logoutRateLimit, (_req, res) => {
     res.setHeader('Set-Cookie', clearWebSessionCookie());
-    res.clearCookie(C26_OAUTH_COOKIE_NAME, C26_OAUTH_COOKIE_OPTIONS);
+    res.clearCookie(C26_OAUTH_COOKIE_NAME, {
+      httpOnly: true, secure: true, sameSite: 'lax', path: C26_OAUTH_COOKIE_PATH
+    });
     res.redirect('/login');
   });
 }

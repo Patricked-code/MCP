@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — Durcissement de la connexion OAuth (#207)
 
-Le formulaire de connexion conserve les liens de retour internes. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. La découverte, le consentement, l’échange de jetons, la connexion web et la déconnexion disposent de budgets de requêtes distincts par pair réseau. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7782592612) portent la validation et la reprise.
+Le formulaire de connexion conserve les liens de retour internes. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. Le chargement du formulaire de connexion et la vérification des identifiants disposent chacun d’un budget de requêtes par pair réseau, comme la découverte OAuth, le consentement, l’échange de jetons et la déconnexion. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7783157418) portent la validation et la reprise.
 
 ## 2026-12-02 — Lot CAT groupe (#235)
 

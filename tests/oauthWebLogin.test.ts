@@ -12,11 +12,12 @@ process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
 const { registerWebLoginRoutes } = await import('../src/server.js');
+const { c26SubjectFromCookie, C26_OAUTH_SUBJECT } = await import('../src/oauthC26WebIdentity.js');
 
-async function withWebLogin(fn: (base: URL) => Promise<void>): Promise<void> {
+async function withWebLogin(fn: (base: URL) => Promise<void>, readC26Secret?: () => string): Promise<void> {
   const app = express();
   app.use(express.urlencoded({ extended: false }));
-  registerWebLoginRoutes(app);
+  registerWebLoginRoutes(app, readC26Secret);
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   try {
@@ -78,6 +79,44 @@ test('a web login without form data receives the normal authentication error', a
     assert.equal(response.headers.get('set-cookie'), null);
     await response.text();
   });
+});
+
+test('the login form has a separate rate budget from credential submissions', async () => {
+  await withWebLogin(async (base) => {
+    const form = await fetch(new URL('/login', base));
+    assert.equal(form.status, 200);
+    assert.match(form.headers.get('ratelimit-policy') ?? '', /mcp-web-login-form.*q=120/);
+    const denied = await postLogin(base, 'ordinary-invalid-test-credential', '/dashboard');
+    assert.equal(denied.status, 401);
+    assert.match(denied.headers.get('ratelimit-policy') ?? '', /"mcp-web-login".*q=30/);
+    await form.text();
+    await denied.text();
+  });
+});
+
+test('C26 issues a Secure HttpOnly cookie only for the OAuth authorization route', async () => {
+  const c26TestCredential = 'c26-browser-test-value-' + 'a'.repeat(40);
+  const readSecret = () => c26TestCredential;
+  await withWebLogin(async (base) => {
+    const allowedPath = '/oauth/authorize?client_id=client.example';
+    const granted = await postLogin(base, c26TestCredential, allowedPath);
+    assert.equal(granted.status, 302);
+    assert.equal(granted.headers.get('location'), allowedPath);
+    const cookies = granted.headers.getSetCookie();
+    assert.equal(cookies.length, 1);
+    const cookie = cookies[0] ?? '';
+    assert.ok(/^mcp_c26_oauth_session=v2\.[A-Za-z0-9_-]{48};/.test(cookie));
+    assert.ok(/(?:^|; )Secure(?:;|$)/.test(cookie) && cookie.includes('; HttpOnly'));
+    assert.ok(cookie.includes('; SameSite=Lax') && cookie.includes('; Path=/oauth'));
+    assert.equal(cookie.includes(c26TestCredential), false);
+    assert.equal(c26SubjectFromCookie(cookie, { readSecret }), C26_OAUTH_SUBJECT);
+    await granted.text();
+
+    const denied = await postLogin(base, c26TestCredential, '/oauth/authorize/details');
+    assert.equal(denied.status, 403);
+    assert.equal(denied.headers.get('set-cookie'), null);
+    await denied.text();
+  }, readSecret);
 });
 
 test('logout expires the Secure C26 cookie on the OAuth path and clears the legacy cookie', async () => {

@@ -170,13 +170,17 @@ export function deriveRepositoryMappingCompletion(
 }
 
 /** /login: the guided return stays on a same-origin path of the MCP surfaces. */
-export function safeWebReturnPath(value: unknown, fallback = '/dashboard'): string {
-  if (typeof value !== 'string' || value.length > MAX_RETURN_PATH) return fallback;
-  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
-  if (/[\u0000-\u001f\u007f]/.test(value)) return fallback;
+export function isSafeWebReturnPath(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length > MAX_RETURN_PATH) return false;
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return false;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return false;
   try {
-    return new URL(value, WEB_RETURN_ORIGIN).origin === WEB_RETURN_ORIGIN ? value : fallback;
+    return new URL(value, WEB_RETURN_ORIGIN).origin === WEB_RETURN_ORIGIN;
   } catch {
-    return fallback;
+    return false;
   }
+}
+
+export function safeWebReturnPath(value: unknown, fallback = '/dashboard'): string {
+  return isSafeWebReturnPath(value) ? value : fallback;
 }
