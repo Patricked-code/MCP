@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "95ffc15c896abc8d5e65a4ca1fba9caefe04b6a3c90141a2e0d464406a5f69e8",
+  "catalogueDigest": "49bfd6dfb1ecfdd0e3aef88320bc2da9bde42ce4147b77632160551de5055a54",
   "registeredToolCount": 175,
   "readOnlyToolCount": 118,
   "writeToolCount": 57,
@@ -4485,7 +4485,7 @@
     {
       "name": "mcp_rejoin_continuity",
       "title": "Rejoin Mission by Continuity ID (Read Only)",
-      "description": "From a Continuity ID only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.",
+      "description": "From a Continuity ID or its registered documentary selector only, recover the mission documents and evidenced history from the canonical public MCP GitHub repository. Selectors have no task or runtime authority. Reports missing Project Binding, CUG, Task Queue and runtime authorities without guessing them; NEVER claims a task or writes. Requires an authenticated MCP connection.",
       "surface": "read",
       "annotations": {
         "readOnlyHint": true,
@@ -4498,8 +4498,8 @@
           "continuityId": {
             "type": "string",
             "minLength": 6,
-            "maxLength": 121,
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{5,120}$"
+            "maxLength": 187,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{5,120}(?:::[A-Z][A-Z0-9_-]{2,63})?$"
           },
           "historyOffset": {
             "type": "integer",
@@ -4517,7 +4517,7 @@
         ],
         "additionalProperties": false
       },
-      "contractDigest": "dd95b286ba0b09155be221e08307b4fe68193dafcc49c1fa4f6d18be4bf276f5"
+      "contractDigest": "5d5b3f8f8ee68a9e542f50f1c68e0c74865456df8093022f9388606ad6dda114"
     },
     {
       "name": "mcp_release_governed_lock",

@@ -29,3 +29,20 @@ Classes : `NEW`, `COMPLEMENT`, `DUPLICATE`, `DECISION`, `CONTRADICTION`, `EVIDEN
 - Rendre l'index stable et exploitable par un futur résolveur MCP ; à ce jour, sa mise à jour automatique depuis tous les canaux **n'est pas implémentée**.
 
 **NEXT_ACTION** : qualifier `REG-INT-006`/`007` dans P2, relier la carte des autorités à une projection read-only testée et démontrer la récupération par Continuity ID.
+
+## 2026-11-22 — D39 : correction des autorités de reprise (successeur)
+
+| IntentId | Date/source | Classe | Objet | Rattachement/état |
+| --- | --- | --- | --- | --- |
+| REG-INT-008 | 22/11/2026, recette MCP réelle parent/enfant communiquée par le propriétaire et reproduite par la connexion présente | EVIDENCE + CORRECTION | Résolveur PARTIAL (A24, héritage, action, Live State, checkpoint), préserver D39 et terminer la même mission | RG-011/019/023/027/034/054, PR #447, correction BRANCH_ONLY ; pas de promotion opérationnelle |
+| REG-INT-009 | 22/11/2026, [#7073160993](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7073160993) et lectures GitHub/S1/runtime | CHECKPOINT | #444/#445/#446 fusionnées, G1 V1458 aligné, P2 encore PARTIAL | D32/D39, R01–R07, REG-WP-03 ; succède aux assertions historiques branch-only |
+
+**NEXT_ACTION_LOCAL** : CI tests de #447 sur SHA exact, puis recette froide après livraison gouvernée et rapprochement des autorités existantes. Aucune action documentée ne devient une admission P2 sans source légitime.
+
+## 2026-12-12 — Intention de continuité des connexions rattachée à REG-WP-03 (candidat)
+
+| IntentId | Date/source | Classe | Objet et rattachement | État |
+| --- | --- | --- | --- | --- |
+| REG-INT-010 | 11–12/12/2026, [CC-V1](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7631556428) et [clarification CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) | INTENTION + RATTACHEMENT DOCUMENTAIRE | `WT-MCP-REGISTRY-RESOLUTION-20261121-01::CONTINUITE-CONNEXIONS` ; continuité OAuth, sessions, identités, contextes, checkpoints et reprise inter-conversations ; réutiliser REG-WP-03 et les propriétaires existants | DOCUMENTARY_PREPARED ; alias testé en candidat local, aucun Task ID ni droit conféré |
+
+La tâche historique `TASK-20260929-001` CANCELLED reste historique. La nouvelle intention ne la réactive pas ; les gates réels et les scopes OAuth/IAM restent distincts.
