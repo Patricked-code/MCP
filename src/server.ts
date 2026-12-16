@@ -116,6 +116,7 @@ import {
 } from './tools/governedTasks.js';
 
 const WEB_SESSION_COOKIE = 'mcp_web_session';
+const C26_OAUTH_AUTHORIZE_PATH = '/oauth/authorize';
 const WEB_SESSION_MAX_AGE_SECONDS = Math.max(1, Number.parseInt(process.env.MCP_SESSION_TTL_HOURS || '8', 10)) * 60 * 60;
 
 function mcpAuthSecret(): string {
@@ -284,7 +285,8 @@ export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () 
     if (tokenMatches(token)) {
       res.setHeader('Set-Cookie', createWebSessionCookie());
       if (isSafeWebReturnPath(next)) {
-        res.redirect(next);
+        // A root dot segment fixes the URL authority and resolves to the same local path.
+        res.redirect('/.' + next);
       } else {
         res.redirect('/dashboard');
       }
@@ -292,7 +294,7 @@ export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () 
     }
     const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds, readSecret: readC26Secret });
     if (c26Session !== null) {
-      if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === '/oauth/authorize') {
+      if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === C26_OAUTH_AUTHORIZE_PATH) {
         res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
           httpOnly: true,
           secure: true,
@@ -300,9 +302,9 @@ export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () 
           path: C26_OAUTH_COOKIE_PATH,
           maxAge: c26MaxAgeSeconds * 1000
         });
-        res.redirect(next);
+        res.redirect(C26_OAUTH_AUTHORIZE_PATH + next.slice(C26_OAUTH_AUTHORIZE_PATH.length));
       } else {
-        sendWebLoginPage(res, 403, '/oauth/authorize', 'Ce compte est réservé à OAuth.');
+        sendWebLoginPage(res, 403, C26_OAUTH_AUTHORIZE_PATH, 'Ce compte est réservé à OAuth.');
       }
       return;
     }

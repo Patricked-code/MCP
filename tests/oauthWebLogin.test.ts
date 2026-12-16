@@ -41,7 +41,9 @@ test('web login preserves a local deep link and rejects an absolute return addre
     const localPath = '/git?repository=Patricked-code%2FMCP';
     const localResponse = await postLogin(base, process.env.MCP_AUTH_TOKEN!, localPath);
     assert.equal(localResponse.status, 302);
-    assert.equal(localResponse.headers.get('location'), localPath);
+    const localLocation = localResponse.headers.get('location');
+    assert.ok(localLocation?.startsWith('/./'));
+    assert.equal(new URL(localLocation, new URL('/login', base)).href, new URL(localPath, base).href);
     assert.match(localResponse.headers.get('set-cookie') ?? '', /^mcp_web_session=/);
     await localResponse.text();
 
