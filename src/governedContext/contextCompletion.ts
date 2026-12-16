@@ -63,6 +63,7 @@ const PUBLIC_ORIGIN = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0
 const LOCAL_ORIGIN = /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/;
 const REPOSITORY_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
 const MAX_RETURN_PATH = 512;
+const WEB_RETURN_ORIGIN = 'https://mcp-local.invalid';
 const MAX_CANDIDATES = 20;
 
 function origin(baseUrl: string | null | undefined): string | null {
@@ -172,5 +173,10 @@ export function deriveRepositoryMappingCompletion(
 export function safeWebReturnPath(value: unknown, fallback = '/dashboard'): string {
   if (typeof value !== 'string' || value.length > MAX_RETURN_PATH) return fallback;
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
-  return /[\u0000-\u001f\u007f]/.test(value) ? fallback : value;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  try {
+    return new URL(value, WEB_RETURN_ORIGIN).origin === WEB_RETURN_ORIGIN ? value : fallback;
+  } catch {
+    return fallback;
+  }
 }

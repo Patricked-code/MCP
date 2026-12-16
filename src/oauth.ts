@@ -1,6 +1,7 @@
 import { consoleStyleHash, consoleStyleTag } from './web/consoleUi.js';
 import type { Express, Request, Response } from 'express';
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createWebRateLimit } from './web/requestRateLimit.js';
 import { env } from './config/env.js';
 import { logger } from './logger.js';
 import { getDefaultOAuthRefreshGrantService, type OAuthRefreshGrantService } from './oauthRefreshTokens.js';
@@ -879,11 +880,15 @@ export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOp
     catch{logger.warn({reasonCode:'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE'},'Renouvellement OAuth désactivé');}
   }
   const refreshEnabled=refreshService!==null;
-  app.get('/.well-known/oauth-protected-resource', (_req, res) => {
+  const discoveryRateLimit = createWebRateLimit('mcp-oauth-discovery', 240);
+  const authorizeRateLimit = createWebRateLimit('mcp-oauth-authorize', 240);
+  const tokenRateLimit = createWebRateLimit('mcp-oauth-token', 240);
+
+  app.get('/.well-known/oauth-protected-resource', discoveryRateLimit, (_req, res) => {
     res.json(buildProtectedResourceMetadata(refreshEnabled));
   });
 
-  app.get('/.well-known/oauth-authorization-server', (_req, res) => {
+  app.get('/.well-known/oauth-authorization-server', discoveryRateLimit, (_req, res) => {
     res.json(buildAuthorizationServerMetadata(refreshEnabled));
   });
 
@@ -895,15 +900,15 @@ export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOp
     }
   };
 
-  app.get('/oauth/authorize', (req, res) => {
+  app.get('/oauth/authorize', authorizeRateLimit, (req, res) => {
     void handleAuthorize(req, res, options.isAuthenticated, getSingleQueryParam, 'REQUIRED', options.authenticatedSubject,refreshEnabled).catch(authorizationFailure(res));
   });
 
-  app.post('/oauth/authorize', (req, res) => {
+  app.post('/oauth/authorize', authorizeRateLimit, (req, res) => {
     void handleAuthorizeDecision(req, res, options.isAuthenticated,refreshEnabled,options.authenticatedSubject).catch(authorizationFailure(res));
   });
 
-  app.post('/oauth/token', async (req, res) => {
+  app.post('/oauth/token', tokenRateLimit, async (req, res) => {
     try {
       await handleToken(req, res, refreshService);
     } catch (error) {

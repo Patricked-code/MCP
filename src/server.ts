@@ -1,6 +1,7 @@
 import { createAdmissionsRouter } from './web/admissions.js';
 import { consoleNav, consoleStyleTag, viewportTag } from './web/consoleUi.js';
 import express from 'express';
+import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -8,9 +9,10 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
 import {
+  C26_OAUTH_COOKIE_NAME,
+  C26_OAUTH_COOKIE_OPTIONS,
   resolveVerifiedOAuthWebSubject,
-  clearC26OAuthCookie,
-  issueC26OAuthCookieFromLogin
+  sealC26OAuthSession
 } from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
 import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
@@ -65,6 +67,7 @@ import {
   renderGitSettingsPage
 } from './github/registry.js';
 import { deriveRepositoryMappingCompletion, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { createWebRateLimit } from './web/requestRateLimit.js';
 import { decideConnectConsent } from './github/connectConsent.js';
 import { createGithubDeployRouter } from './deploy/routes.js';
 import { projectG1Evidence } from './deploy/g1Documentation.js';
@@ -122,12 +125,7 @@ function mcpAuthSecret(): string {
 }
 
 function escapeHtml(value: unknown): string {
-  return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+  return escapeHtmlString(String(value ?? ''));
 }
 
 function signSession(expiresAt: number): string {
@@ -256,6 +254,59 @@ function renderLoginPage(error?: string, next = '/dashboard'): string {
   </main>
 </body>
 </html>`;
+}
+
+function sendWebLoginPage(res: express.Response, status: number, next: string, error?: string): void {
+  res.set({
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer'
+  }).status(status).type('html').send(renderLoginPage(error, next));
+}
+
+export function registerWebLoginRoutes(app: express.Express): void {
+  const loginRateLimit = createWebRateLimit('mcp-web-login', 30, true);
+  const logoutRateLimit = createWebRateLimit('mcp-web-logout', 120);
+  const c26MaxAgeSeconds = Math.min(WEB_SESSION_MAX_AGE_SECONDS, 86_400);
+
+  app.get('/login', (req, res) => {
+    const next = safeWebReturnPath(req.query.next);
+    sendWebLoginPage(res, 200, next);
+  });
+
+  app.post('/login', loginRateLimit, (req, res) => {
+    const token = typeof req.body?.token === 'string' ? req.body.token : '';
+    const next = safeWebReturnPath(req.body?.next);
+
+    // The existing admin login stays byte-for-byte compatible. The optional
+    // C26 credential is separate and creates an OAuth-path-only cookie.
+    if (tokenMatches(token)) {
+      res.setHeader('Set-Cookie', createWebSessionCookie());
+      res.redirect(next);
+      return;
+    }
+    const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds });
+    if (c26Session !== null) {
+      if (next.split(/[?#]/, 1)[0] !== '/oauth/authorize') {
+        sendWebLoginPage(res, 403, '/oauth/authorize', 'Ce compte est réservé à OAuth.');
+        return;
+      }
+      res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
+        ...C26_OAUTH_COOKIE_OPTIONS,
+        maxAge: c26MaxAgeSeconds * 1000
+      });
+      res.redirect(next);
+      return;
+    }
+
+    sendWebLoginPage(res, 401, next, 'Token MCP invalide.');
+  });
+
+  app.get('/logout', logoutRateLimit, (_req, res) => {
+    res.setHeader('Set-Cookie', clearWebSessionCookie());
+    res.clearCookie(C26_OAUTH_COOKIE_NAME, C26_OAUTH_COOKIE_OPTIONS);
+    res.redirect('/login');
+  });
 }
 
 function normalizeAccountParam(value: string): string {
@@ -876,43 +927,7 @@ export async function startHttpServer(): Promise<void> {
     res.redirect('/dashboard');
   });
 
-  app.get('/login', (req, res) => {
-    const next = safeWebReturnPath(req.query.next);
-    res.type('html').send(renderLoginPage(undefined, next));
-  });
-
-  app.post('/login', (req, res) => {
-    const token = typeof req.body.token === 'string' ? req.body.token : '';
-    const next = safeWebReturnPath(req.body.next);
-
-    // The existing admin login stays byte-for-byte compatible. The optional
-    // C26 credential is separate and creates an OAuth-path-only cookie.
-    if (tokenMatches(token)) {
-      res.setHeader('Set-Cookie', createWebSessionCookie());
-      res.redirect(next);
-      return;
-    }
-    const c26Cookie = issueC26OAuthCookieFromLogin(token, {
-      maxAgeSeconds: Math.min(WEB_SESSION_MAX_AGE_SECONDS, 86_400),
-      secure: secureCookieAttribute().includes('Secure')
-    });
-    if (c26Cookie !== null) {
-      if (!next.startsWith('/oauth/authorize')) {
-        res.status(403).type('html').send(renderLoginPage('Ce compte est réservé à OAuth.', '/oauth/authorize'));
-        return;
-      }
-      res.setHeader('Set-Cookie', c26Cookie);
-      res.redirect(next);
-      return;
-    }
-
-    res.status(401).type('html').send(renderLoginPage('Token MCP invalide.', next));
-  });
-
-  app.get('/logout', (_req, res) => {
-    res.setHeader('Set-Cookie', [clearWebSessionCookie(), clearC26OAuthCookie(secureCookieAttribute().includes('Secure'))]);
-    res.redirect('/login');
-  });
+  registerWebLoginRoutes(app);
 
   app.get('/dashboard', requireWebLogin, async (_req, res) => {
     try {

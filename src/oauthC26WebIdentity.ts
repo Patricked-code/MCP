@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createCipheriv, createDecipheriv, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
 
 /**
@@ -11,6 +11,22 @@ import { lstatSync, readFileSync } from 'node:fs';
 export const C26_OAUTH_SUBJECT = 'wealthtech-mcp-c26-agent';
 export const C26_OAUTH_LOGIN_SECRET_PATH = '/app/secrets/mcp-c26-oauth-login-token';
 export const C26_OAUTH_COOKIE_NAME = 'mcp_c26_oauth_session';
+export const C26_OAUTH_COOKIE_OPTIONS = {
+  httpOnly: true,
+  path: '/oauth',
+  sameSite: 'lax',
+  secure: true
+} as const;
+
+const SESSION_NONCE_BYTES = 12;
+const SESSION_TAG_BYTES = 16;
+const SESSION_KEY_INFO = 'wealthtech-mcp:c26:oauth-cookie:v2';
+
+type C26SessionOptions = {
+  maxAgeSeconds: number;
+  now?: number;
+  readSecret?: () => string | null;
+};
 
 function readConfiguredSecret(): string | null {
   try {
@@ -33,10 +49,34 @@ function equalsConstantTime(input: string, expected: string): boolean {
   return candidate.length === known.length && timingSafeEqual(candidate, known);
 }
 
-function signature(secret: string, expiresAt: number): string {
-  return createHmac('sha256', secret)
-    .update('wealthtech-mcp:c26:oauth-cookie:v1\n' + String(expiresAt))
-    .digest('hex');
+function sessionKey(secret: string): ArrayBuffer {
+  return hkdfSync('sha256', secret, Buffer.alloc(0), SESSION_KEY_INFO, 32);
+}
+
+function sealSessionExpiry(secret: string, expiresAt: number): string {
+  const nonce = randomBytes(SESSION_NONCE_BYTES);
+  const expiry = Buffer.alloc(8);
+  expiry.writeBigUInt64BE(BigInt(expiresAt));
+  const cipher = createCipheriv('aes-256-gcm', sessionKey(secret), nonce, { authTagLength: SESSION_TAG_BYTES });
+  const ciphertext = Buffer.concat([cipher.update(expiry), cipher.final()]);
+  return 'v2.' + Buffer.concat([nonce, ciphertext, cipher.getAuthTag()]).toString('base64url');
+}
+
+function openSessionExpiry(secret: string, value: string): number | null {
+  // 12-byte nonce, 8-byte expiry and 16-byte authentication tag.
+  if (!/^v2\.[A-Za-z0-9_-]{48}$/.test(value)) return null;
+  const payload = Buffer.from(value.slice(3), 'base64url');
+  const nonce = payload.subarray(0, SESSION_NONCE_BYTES);
+  const ciphertext = payload.subarray(SESSION_NONCE_BYTES, -SESSION_TAG_BYTES);
+  const tag = payload.subarray(-SESSION_TAG_BYTES);
+  try {
+    const decipher = createDecipheriv('aes-256-gcm', sessionKey(secret), nonce, { authTagLength: SESSION_TAG_BYTES });
+    decipher.setAuthTag(tag);
+    const expiry = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+    return Number(expiry.readBigUInt64BE());
+  } catch {
+    return null;
+  }
 }
 
 function cookieValue(cookieHeader: string | undefined): string | null {
@@ -63,41 +103,19 @@ export function verifyC26OAuthLoginToken(
 }
 
 /**
- * Single-read login exchange: the credential that was verified signs the same
- * cookie even during an operator-controlled secret rotation. Null means disabled
- * or invalid; no response contains the credential or its checksum.
+ * The verified credential derives the encryption key for this session, even
+ * across a concurrent operator-controlled secret rotation.
  */
-export function issueC26OAuthCookieFromLogin(
-  input: string,
-  options: { maxAgeSeconds: number; secure: boolean; now?: number; readSecret?: () => string | null }
-): string | null {
+export function sealC26OAuthSession(input: string, options: C26SessionOptions): string | null {
   const secret = (options.readSecret ?? readConfiguredSecret)();
   if (!secret || secret === process.env.MCP_AUTH_TOKEN
     || !/^[A-Za-z0-9_-]{43,256}$/.test(secret) || !equalsConstantTime(input, secret)) return null;
-  return issueC26OAuthCookie({ ...options, readSecret: () => secret });
-}
-
-/**
- * This cookie has Path=/oauth; it is not an administrative web-session cookie.
- * It can only be minted after a verified dedicated C26 login token.
- */
-export function issueC26OAuthCookie(options: {
-  maxAgeSeconds: number;
-  secure: boolean;
-  now?: number;
-  readSecret?: () => string | null;
-}): string {
-  const secret = (options.readSecret ?? readConfiguredSecret)();
-  if (secret === null || !/^[A-Za-z0-9_-]{43,256}$/.test(secret)) {
-    throw new Error('C26_OAUTH_IDENTITY_NOT_PROVISIONED');
-  }
   if (!Number.isSafeInteger(options.maxAgeSeconds)
     || options.maxAgeSeconds < 60 || options.maxAgeSeconds > 86_400) {
     throw new Error('C26_OAUTH_SESSION_TTL_INVALID');
   }
   const expiresAt = (options.now ?? Date.now()) + options.maxAgeSeconds * 1000;
-  const value = `v1.${expiresAt}.${signature(secret, expiresAt)}`;
-  return `${C26_OAUTH_COOKIE_NAME}=${encodeURIComponent(value)}; HttpOnly; SameSite=Lax; Path=/oauth; Max-Age=${options.maxAgeSeconds}${options.secure ? '; Secure' : ''}`;
+  return sealSessionExpiry(secret, expiresAt);
 }
 
 export function c26SubjectFromCookie(
@@ -105,18 +123,15 @@ export function c26SubjectFromCookie(
   options: { now?: number; readSecret?: () => string | null } = {}
 ): string | null {
   const secret = (options.readSecret ?? readConfiguredSecret)();
-  if (secret === null || !/^[A-Za-z0-9_-]{43,256}$/.test(secret)) return null;
+  if (secret === null || secret === process.env.MCP_AUTH_TOKEN || !/^[A-Za-z0-9_-]{43,256}$/.test(secret)) return null;
   const value = cookieValue(header);
   if (!value) return null;
-  const chunks = value.split('.');
-  if (chunks.length !== 3 || chunks[0] !== 'v1') return null;
-  const expiresAt = Number(chunks[1]);
+  const expiresAt = openSessionExpiry(secret, value);
   const now = options.now ?? Date.now();
-  if (!Number.isSafeInteger(expiresAt) || expiresAt <= now
-    || expiresAt > now + 86_400_000
-    || !/^[0-9a-f]{64}$/.test(chunks[2] ?? '')) return null;
-  return equalsConstantTime(chunks[2]!, signature(secret, expiresAt))
-    ? C26_OAUTH_SUBJECT : null;
+  return expiresAt !== null && Number.isSafeInteger(expiresAt)
+    && expiresAt > now && expiresAt <= now + 86_400_000
+    ? C26_OAUTH_SUBJECT
+    : null;
 }
 
 /**
@@ -131,8 +146,4 @@ export function resolveVerifiedOAuthWebSubject(
 ): string | null {
   if (adminVerified) return 'wealthtech-mcp-admin';
   return c26SubjectFromCookie(cookieHeader, options);
-}
-
-export function clearC26OAuthCookie(secure: boolean): string {
-  return `${C26_OAUTH_COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/oauth; Max-Age=0${secure ? '; Secure' : ''}`;
 }

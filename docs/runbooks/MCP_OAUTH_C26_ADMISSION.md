@@ -58,7 +58,7 @@ Un résultat `PASS` sur S1 ne certifie **pas** une autre machine : l'inventaire 
 - Utiliser le montage `./secrets:/app/secrets` déjà déclaré par `docker-compose.yml`, avec un fichier ordinaire `mcp-c26-oauth-login-token`, mode `0600`, secret aléatoire fort, différent de `MCP_AUTH_TOKEN`.
 - Générer et conserver le secret directement par une procédure S1/coffre autorisée, hors Git et hors conversation. Ne jamais copier sa valeur dans les preuves.
 - Une absence de fichier, un lien symbolique, des droits trop ouverts ou le réemploi du Bearer administrateur laisse **C26 désactivé**.
-- Le login C26 n'autorise que `/oauth/authorize`. Son cookie `Path=/oauth` n'est pas une session administrateur. Le principal OAuth attendu est exactement `oauth:wealthtech-mcp-c26-agent`.
+- Le login C26 n'autorise que `/oauth/authorize`. Son cookie chiffré et authentifié se limite à `Path=/oauth` et porte toujours l'attribut `Secure`. Le principal OAuth attendu est exactement `oauth:wealthtech-mcp-c26-agent`.
 - Garder une session navigateur distincte de Regulatory : en présence d'un cookie administrateur valide, l'identité administrateur conserve la priorité.
 
 ## Admission, déploiement et certification
@@ -105,5 +105,9 @@ L'utilisateur a autorisé la reprise de la branche **existante** #207 par le com
 5. Vérifier ensuite la nouvelle autorisation, la rotation et l'isolation sous le vrai client, le rollback compatible et la santé du parcours historique. Ne pas interpréter un test local sur snapshot comme une preuve de restauration S1.
 
 Des tests de caractérisation supplémentaires dans `tests/oauthDurableAuthorization.test.ts` copient des documents de test dans des répertoires temporaires distincts : reprise d'un snapshot exactement courant ; récupération fermée à tout refresh antérieur lorsque la clé change et refus d'un ancien code après son expiration. Ils ne modifient ni les données ni les secrets de production. Aucun nouveau store, mécanisme d'ownership, session ou secret n'est créé par cette recette.
+
+### Limitation de débit du candidat OAuth
+
+Chaque budget s’applique à l’adresse du pair TCP vue par Express. Un proxy S1 peut donc partager son budget entre plusieurs clients. La découverte et l’autorisation disposent chacune de 240 requêtes par minute, avec un budget de 240 distinct pour l’échange et le renouvellement des jetons. Le login web limite les échecs à 30 par minute et la déconnexion à 120. La recette opérateur doit vérifier les parcours clients dans la topologie proxy réellement utilisée. Les en-têtes de transfert fournis dans les requêtes ne participent pas au calcul du budget.
 
 Le correctif documentaire natif du déploiement #447, [PR #521](https://github.com/Patricked-code/MCP/pull/521), est ensuite fusionné sur `e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35`. Seul `PRODUCTION_STATE.json` a changé ; sa version canonique est intégralement conservée dans le candidat réconcilié. Les tests et contrôles sont rejoués sur cette base exacte avant publication de #207. Le statut du déploiement courant doit être réobservé séparément ; la présence de ce SHA ne constitue pas une attestation runtime.

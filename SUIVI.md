@@ -1,5 +1,9 @@
 # SUIVI.md
 
+## 2026-12-16 — Durcissement de la connexion OAuth (#207)
+
+Le formulaire de connexion conserve les liens de retour internes. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. La découverte, le consentement, l’échange de jetons, la connexion web et la déconnexion disposent de budgets de requêtes distincts par pair réseau. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7782592612) portent la validation et la reprise.
+
 ## 2026-12-02 — Lot CAT groupe (#235)
 
 Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.

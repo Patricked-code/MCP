@@ -26,7 +26,9 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.30.0",
     "dotenv": "latest",
+    "escape-html": "1.0.3",
     "express": "latest",
+    "express-rate-limit": "8.5.2",
     "pino": "latest",
     "pino-pretty": "latest",
     "ssh2": "latest",
@@ -34,6 +36,7 @@
     "zod": "latest"
   },
   "devDependencies": {
+    "@types/escape-html": "1.0.4",
     "@types/express": "latest",
     "@types/node": "latest",
     "@types/ssh2": "latest",

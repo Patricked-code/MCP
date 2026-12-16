@@ -73,6 +73,32 @@ async function withOauthServer(
   }
 }
 
+test('OAuth discovery, consent, and token exchange have separate rate policies', async () => {
+  await withOauthServer(false, async (baseUrl) => {
+    const paths = [
+      ['/.well-known/oauth-authorization-server', 'GET'],
+      ['/oauth/authorize', 'GET'],
+      ['/oauth/authorize', 'POST'],
+      ['/oauth/token', 'POST']
+    ] as const;
+    const policies: string[] = [];
+    for (const [path, method] of paths) {
+      const response = await fetch(baseUrl + path, {
+        method,
+        redirect: 'manual',
+        ...(method === 'POST' ? { body: new URLSearchParams({ scope: 'mcp:read' }) } : {})
+      });
+      const policy = response.headers.get('ratelimit-policy');
+      assert.ok(policy, path);
+      policies.push(policy);
+      await response.text();
+    }
+    assert.equal(policies[1], policies[2]);
+    assert.notEqual(policies[0], policies[1]);
+    assert.notEqual(policies[1], policies[3]);
+  });
+});
+
 function unescapeHtml(value: string): string {
   return value
     .replaceAll('&quot;', '"')

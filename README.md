@@ -95,7 +95,7 @@ Cette candidate **n'active aucune identité C26 par défaut**. La session histor
 - chemin du conteneur : `/app/secrets/mcp-c26-oauth-login-token` (montage existant `./secrets:/app/secrets`) ;
 - fichier ordinaire, **ni lien symbolique, ni accès groupe/autres**, mode `0600` ; contenu base64url ou hex aléatoire de 43 à 256 caractères, différent de `MCP_AUTH_TOKEN` ;
 - aucun secret dans GitHub, les journaux CI, les issues ou les conversations ;
-- le login web existant `/login` reconnaît ce secret uniquement pour un retour vers `/oauth/authorize` et émet un cookie signé distinct `mcp_c26_oauth_session` (`HttpOnly; SameSite=Lax; Path=/oauth; Secure` en HTTPS) ;
+- le login web existant `/login` reconnaît ce secret uniquement pour un retour vers `/oauth/authorize` et émet le cookie distinct `mcp_c26_oauth_session`, chiffré et authentifié (`HttpOnly; SameSite=Lax; Path=/oauth; Secure`) ;
 - ce cookie n'est accepté ni par `requireWebLogin`, ni par `/dashboard`, `/git`, `/github`, les opérations Plesk, ni par le middleware Bearer de `/mcp` ;
 - après consentement OAuth explicite, le serveur peut signer des access/refresh tokens avec `sub=wealthtech-mcp-c26-agent`, projetés dans le MCP sous `oauth:wealthtech-mcp-c26-agent`, **distinct de `oauth:wealthtech-mcp-admin`** ;
 - la séparation effective du transport MCP, la nouvelle connexion OAuth ChatGPT, un Bootstrap Receipt propre et la permission `SCHEDULED` sont des preuves distinctes qui restent à recueillir.
