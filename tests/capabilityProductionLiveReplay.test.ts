@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { buildObservationBatch } from '../src/capabilityProduction/observationBatch.js';
 import { projectObservationConsumption } from '../src/capabilityProduction/consumption.js';
 import { prepareObservationCheckpoint, inspectObservationCheckpoint } from '../src/capabilityProduction/checkpointProjection.js';
@@ -16,11 +17,27 @@ test('historical real MCP inventory replay through exact source bytes, consumer 
     definition: readFileSync(new URL('../src/capabilityProduction/definition.json', import.meta.url))
   };
   const gitBlob = (bytes: Buffer) => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
-  // Historical exact-source replay must not become a regression gate against legitimate future baselines.
-  // The independent synthetic and canonical-current-source integration tests continue to run on all revisions.
-  if (gitBlob(sources.index) !== r.indexBlob || gitBlob(sources.cartography) !== r.cartographyBlob || gitBlob(sources.definition) !== r.definitionBlob) {
-    t.skip('Historical capture requires its three exact source blobs; current-source tests cover evolved baselines.');
-    return;
+  // Historical replay deliberately uses its own exact Git objects, not the current
+  // cartography. Full-history CI can therefore replay the receipt after main evolves.
+  // Current-source tests remain independent and never compare new baselines to old counts.
+  const historicalBlobs = { index: r.indexBlob, cartography: r.cartographyBlob, definition: r.definitionBlob };
+  for (const key of ['index', 'cartography', 'definition'] as const) {
+    const expected = historicalBlobs[key];
+    assert.match(expected, /^[a-f0-9]{40}$/);
+    if (gitBlob(sources[key]) === expected) continue;
+    try {
+      // Fixed Git object ID; no shell, network, checkout, or new copy of the historical registry.
+      sources[key] = execFileSync('git', ['cat-file', 'blob', expected], {
+        cwd: new URL('../', import.meta.url), maxBuffer: 16 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+    } catch (error) {
+      // A shallow local checkout may not possess the historical object; full CI must.
+      if (process.env.CI === 'true') throw new Error('MCPWORK_HISTORICAL_GIT_OBJECT_UNAVAILABLE:' + key, { cause: error });
+      t.skip('Historical Git object unavailable in local checkout: ' + key);
+      return;
+    }
+    assert.equal(gitBlob(sources[key]), expected, 'historical source blob: ' + key);
   }
   type Tool = { name: string; contractDigest: string };
   const cartography = JSON.parse(sources.cartography.toString('utf8'));
