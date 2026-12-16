@@ -119,16 +119,20 @@ function escapeHtml(value:string):string{
   return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 }
 export function createIamCredentialRegistryRouter(
-  requireLogin:RequestHandler,
+  security:Readonly<{limitRead:RequestHandler;requireLogin:RequestHandler}>,
   authorizeRead:(req:Request)=>Promise<IamRegistryReadScope|null>,
   readProjection:(scope:IamRegistryReadScope)=>Promise<IamRegistryReadProjection>,
   now:()=>Date=()=>new Date()
 ){
+  if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
+    throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
   const router=Router();
   // Intentionally not mounted. The real existing scope authority and
   // shared server/navigation integration must be reconciled before mounting.
-  router.get('/iam/credential-registry',requireLogin,async(req,res)=>{
+  router.get('/iam/credential-registry',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
+    next();
+  },security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'){res.sendStatus(405);return;}
     if(Object.keys(req.query).length){res.status(400).type('text').send('Paramètres non admis.');return;}
     let scope:IamRegistryReadScope|null;

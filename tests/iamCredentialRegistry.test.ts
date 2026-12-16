@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { once } from 'node:events';
-import express from 'express';
+import express, { type RequestHandler } from 'express';
 import { projectIamRegistryView, createIamCredentialRegistryRouter, type IamRegistryReadScope } from '../src/web/iamCredentialRegistry.js';
 import { projectGithubCredentialAccess, projectGithubCredentialLifecycle, projectGithubCredentialPermissionEvidence } from '../src/github/credentialAccessProjection.js';
 import type { DurableGithubIdentityObservation } from '../src/github/identityResolution.js';
@@ -62,9 +62,9 @@ test('IAM-17 duplicate operations and unsupported write evidence never display s
 test('IAM-17 independent route requires login and exact scope, rejects parameters and never exposes raw projection',async()=>{
   let authorized=0,reads=0;
   const app=express();
-  app.use(createIamCredentialRegistryRouter((req,res,next)=>{
+  app.use(createIamCredentialRegistryRouter({limitRead:(_req,_res,next)=>next(),requireLogin:(req,res,next)=>{
     if(req.headers.cookie==='fixture=valid')next();else res.sendStatus(401);
-  },async req=>{authorized++;return req.headers['x-fixture-scope']==='valid'?scope:null;},async s=>{
+  }},async req=>{authorized++;return req.headers['x-fixture-scope']==='valid'?scope:null;},async s=>{
     reads++;assert.deepEqual(s,scope);return fixture();
   },()=>new Date(at)));
   const server=app.listen(0,'127.0.0.1');
@@ -205,4 +205,43 @@ test('IAM-17 never displays a diagnostic proof with an impossible calendar times
     assert.equal(view?.grantsPermission,false);
     assert.equal(view?.writesPerformed,false);
   }
+});
+
+test('IAM-17 requires explicit limiter and login middleware before route registration',()=>{
+  const pass:RequestHandler=(_req,_res,next)=>next();
+  const missing=undefined as unknown as RequestHandler;
+  for(const security of [{limitRead:missing,requireLogin:pass},{limitRead:pass,requireLogin:missing}]){
+    assert.throws(()=>createIamCredentialRegistryRouter(security,async()=>null,async()=>fixture(),
+      ()=>new Date(at)),/IAM_ROUTE_SECURITY_REQUIRED/);
+  }
+});
+test('IAM-17 injected limiter refusal prevents login, authorization and projection reads',async()=>{
+  const order:string[]=[];
+  let blocked=true;
+  const app=express();
+  app.use(createIamCredentialRegistryRouter({
+    limitRead:(_req,res,next)=>{
+      order.push('limit');
+      if(blocked){res.set('Retry-After','1').sendStatus(429);return;}
+      next();
+    },
+    requireLogin:(_req,_res,next)=>{order.push('login');next();}
+  },async()=>{order.push('scope');return scope;},async s=>{
+    order.push('read');assert.deepEqual(s,scope);return fixture();
+  },()=>new Date(at)));
+  const server=app.listen(0,'127.0.0.1');
+  try{
+    await once(server,'listening');const addr=server.address();if(!addr||typeof addr==='string')throw Error('fixture');
+    const url='http://127.0.0.1:'+addr.port+'/iam/credential-registry';
+    const refused=await fetch(url);
+    assert.equal(refused.status,429);
+    assert.equal(refused.headers.get('retry-after'),'1');
+    assert.match(refused.headers.get('cache-control')??'',/private, no-store/);
+    assert.match(refused.headers.get('content-security-policy')??'',/frame-ancestors 'none'/);
+    assert.deepEqual(order,['limit']);await refused.text();
+    blocked=false;order.length=0;
+    const allowed=await fetch(url);assert.equal(allowed.status,200);
+    assert.deepEqual(order,['limit','login','scope','read']);
+    assert.match(await allowed.text(),/WT-CRED-FIXTURE-ALICE/);
+  }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });
