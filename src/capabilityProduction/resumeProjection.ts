@@ -32,7 +32,7 @@ export function projectIdentificationResume(batch: unknown, asOf: string, defini
       const matches = records.filter(c => c.id === id);
       if (matches.length !== 1) throw Error('ANCHOR_MISSING_OR_DUPLICATE');
       const c = matches[0];
-      if (typeof c.body !== 'string' || c.body.length > 65536 || hash(c.body) !== bodySha256
+      if (!c || typeof c.body !== 'string' || c.body.length > 65536 || hash(c.body) !== bodySha256
         || c.issue_url !== 'https://api.github.com/repos/' + evidence.repository + '/issues/235') throw Error('ANCHOR_READBACK_MISMATCH');
       return { id, body: c.body };
     };
@@ -55,7 +55,7 @@ export function projectIdentificationResume(batch: unknown, asOf: string, defini
     const fields = (Array.isArray(d.fields) ? d.fields.map(obj) : []).filter(x => typeof x.id === 'string' && x.id.startsWith('01.'));
     const expectedCriteria = identification.map(x => x.criterion);
     if (d.schemaVersion !== 1 || d.workstream !== 'MCP-EXT-CATALOGUE-20261202-02'
-      || stage.length !== 1 || next.length !== 1 || stage[0].fieldCount !== 40 || stage[0].actionCount !== 6
+      || stage.length !== 1 || next.length !== 1 || stage[0]?.fieldCount !== 40 || stage[0]?.actionCount !== 6
       || fields.length !== 40 || new Set(fields.map(f => f.id)).size !== 40
       || expectedCriteria.length !== 6 || new Set(expectedCriteria).size !== 6
       || identification.some(x => typeof x.criterion !== 'string' || !/^I0[1-6]$/.test(x.criterion) || x.id !== 'ACT-01-' + x.criterion)
@@ -73,7 +73,7 @@ export function projectIdentificationResume(batch: unknown, asOf: string, defini
       return refuse('IDENTIFICATION_FICHE_MISMATCH');
 
     const receiptLines = receipt.body.split('\n');
-    const one = (prefix: string) => { const matches = receiptLines.filter(x => x.startsWith(prefix)); return matches.length === 1 ? matches[0] : ''; };
+    const one = (prefix: string) => { const matches = receiptLines.filter(x => x.startsWith(prefix)); return matches.length === 1 ? (matches[0] ?? '') : ''; };
     const check = one('- CRITERION_CHECK après persistance : ');
     const verdicts = [...check.matchAll(/\b(I0[1-6]) (PASS|FAIL|PENDING|UNKNOWN)\b/g)];
     if (verdicts.length !== expectedCriteria.length || new Set(verdicts.map(v => v[1])).size !== expectedCriteria.length
