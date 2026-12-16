@@ -1764,3 +1764,54 @@ test('IAM-12/16 CAP55/56 aggregate reuses one existing observation and excludes 
   assert.equal(r.changeImpact.rows.find(x=>x.purpose==='e2_journal')?.review,'DEDICATED_EXCLUDED');
   assert.equal(r.changeImpact.startsRevocation,false);assert.equal(r.changeImpact.grantsPermission,false);
 });
+
+// CAP22 recovery: repository regression cases reconstructed from the documented
+// 12 December candidate, using the existing GREEN-094 fixtures.
+test('IAM-12 CAP22 rejects malformed matched consumer binding fields',()=>{
+  const access=resourceAccess();
+  const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const permissions=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  assert.equal(projectGithubCredentialConsumerPermissionLinks(consumers,permissions,NOW).rows.length,1);
+  const link=consumers.links[0]!;
+  const invalid:unknown[]=[
+    {...link,bindingId:'!'},
+    {...link,credentialRef:'invalid-reference'},
+    {...link,accountOwner:'../invalid'},
+    {...link,accountType:'invalid'},
+    {...link,effect:'PERMISSION_GRANT'},
+    {...link,credentialRef:null}
+  ];
+  for(const candidate of invalid){
+    const r=projectGithubCredentialConsumerPermissionLinks({...consumers,links:[candidate as typeof link]},permissions,NOW);
+    assert.equal(r.status,'CONFLICT');assert.deepEqual(r.rows,[]);
+    assert.deepEqual(r.reasons,['CONSUMER_BINDING_INVALID']);
+    assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-12 CAP22 later malformed binding discards all previously correlated rows',()=>{
+  const access=resourceAccess();
+  const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const permissions=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  assert.equal(projectGithubCredentialConsumerPermissionLinks(consumers,permissions,NOW).rows.length,1);
+  const link=consumers.links[0]!;
+  const later={...link,bindingId:'fixture-later',credentialRef:null};
+  const r=projectGithubCredentialConsumerPermissionLinks({...consumers,links:[link,later]},permissions,NOW);
+  assert.equal(r.status,'CONFLICT');assert.deepEqual(r.rows,[]);
+  assert.deepEqual(r.reasons,['CONSUMER_BINDING_INVALID']);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+});
+test('IAM-12 CAP22 valid unscoped and disabled selectors remain non-correlating',()=>{
+  const access=resourceAccess();
+  const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const permissions=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  assert.equal(projectGithubCredentialConsumerPermissionLinks(consumers,permissions,NOW).rows.length,1);
+  const link=consumers.links[0]!;
+  const excluded:typeof consumers.links=[
+    {...link,repositoryFullName:null},
+    {...link,bindingId:'fixture-disabled',status:'DISABLED',credentialRef:null,principalGithubUserId:null}
+  ];
+  const r=projectGithubCredentialConsumerPermissionLinks({...consumers,links:excluded},permissions,NOW);
+  assert.equal(r.status,'PARTIAL');assert.deepEqual(r.rows,[]);
+  assert.ok(r.reasons.includes('NO_EXACT_CONSUMER_PERMISSION_MATCH'));
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+});

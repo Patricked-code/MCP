@@ -588,10 +588,16 @@ export function projectGithubCredentialConsumerPermissionLinks(
     return {...base,status:'PARTIAL' as const,rows,reasons:['CONSUMER_PERMISSION_EVIDENCE_STALE']};
   const seen = new Set<string>();
   for (const link of consumers.links) {
+    if (!link || typeof link.bindingId !== 'string' || !/^[A-Za-z0-9._-]{3,200}$/.test(link.bindingId))
+      return conflict('CONSUMER_BINDING_INVALID');
     if (seen.has(link.bindingId)) return conflict('CONSUMER_BINDING_DUPLICATE');
     seen.add(link.bindingId);
-    if (link.status !== 'DECLARED_SELECTOR_MATCH' || !link.credentialRef
-      || !positiveId(link.principalGithubUserId) || !repoFullNameValid(link.repositoryFullName)) continue;
+    if (link.status !== 'DECLARED_SELECTOR_MATCH') continue;
+    // Revalidate the identity-only binding before correlating or projecting its fields.
+    if (link.effect !== 'IDENTITY_ONLY' || !refValid(link.credentialRef)
+      || !loginValid(link.accountOwner) || !typeValid(link.accountType))
+      return conflict('CONSUMER_BINDING_INVALID');
+    if (!positiveId(link.principalGithubUserId) || !repoFullNameValid(link.repositoryFullName)) continue;
     const matches = permissions.rows.filter(row => row.credentialRef === link.credentialRef
       && row.accountOwner.toLowerCase() === link.accountOwner.toLowerCase()
       && row.accountType === link.accountType
