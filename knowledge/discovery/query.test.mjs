@@ -166,3 +166,34 @@ test("OSINT multiple methods and stale source are candidates, never permission",
  const direct=prepare(b,"issue #529",null,null,null,experience);
  assert.equal(direct.intentResolution.status,"DIRECT_FRAMEWORK_REFERENCE");
 });
+
+import {qualifyWorkContext} from "./query.mjs";
+test("OSINT work context qualifies exact metadata drift without treating source SHA as freshness",()=>{
+ const h=a.sourceCommit,head="a".repeat(40),next="b".repeat(40),updatedAt="2026-12-17T00:00:00Z";
+ const g={sourceCommit:h,prs:[{number:1,state:"open",head,draft:false,updatedAt},{number:2,state:"open",head:next,draft:false,updatedAt},{number:3,state:"open",head,draft:false,updatedAt},{number:4,state:"closed",head,draft:false,updatedAt}]};
+ const row=number=>({number,headSha:head,draft:false,updatedAt});
+ const work={sourceCommit:h,pullRequests:[row(1),row(2),row(4)]};
+ const out=qualifyWorkContext(g,work,h);
+ assert.equal(out.status,"METADATA_DRIFT");assert.deepEqual(out.matching.map(x=>x.number),[1]);assert.deepEqual(out.changed,[2]);assert.deepEqual(out.missing,[3]);assert.deepEqual(out.noLongerOpen,[4]);assert.equal(out.permissionsGranted,false);
+ const fixed={...work,pullRequests:[row(1),{...row(2),headSha:next},row(3)]};
+ assert.equal(qualifyWorkContext(g,fixed,h).status,"SNAPSHOT_MATCH_NOT_LIVE");
+ assert.deepEqual(qualifyWorkContext(g,{...fixed,pullRequests:[...fixed.pullRequests,row(1)]},h).matching,[]);
+ assert.equal(qualifyWorkContext(g,{...fixed,sourceCommit:"invalid"},h).status,"STALE_OR_MISSING");
+ assert.equal(qualifyWorkContext({...g,prs:[...g.prs,g.prs[0]]},fixed,h).status,"INVALID_OR_DUPLICATE_PR");
+ assert.deepEqual(qualifyWorkContext(g,{...fixed,pullRequests:fixed.pullRequests.map(x=>x.number===1?{...x,updatedAt:"2026-12-17T01:00:00Z"}:x)},h).changed,[1]);
+});
+test("OSINT prepare and mesh reject stale work metadata while preserving matching references",()=>{
+ const work=JSON.parse(readFileSync(new URL("WORK_CONTEXT.json",import.meta.url),"utf8")),g=b["GITHUB_WORK_INDEX.json"],open=g.prs.find(x=>x.state==="open"&&work.pullRequests.some(y=>y.number===x.number));assert.ok(open);
+ const altered={...work,pullRequests:work.pullRequests.map(x=>x.number===open.number?{...x,headSha:"0".repeat(40)}:x)};
+ const p=prepare(b,"OAuth",null,altered,null,experience);
+ assert.equal(p.intentResolution.workStatus,"METADATA_DRIFT");assert.ok(p.intentResolution.workQualification.changed.includes(open.number));assert.ok(p.existingWork.pullRequests.every(x=>x.number!==open.number));assert.equal(p.permissionsGranted,false);
+ const m=osintMesh(experience,b,null,altered,{summary:true});assert.equal(m.workContextStatus,"METADATA_DRIFT");assert.ok(m.workQualification.changed.includes(open.number));assert.equal(m.permissionsGranted,false);
+});
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+test("OSINT cold start CLI restores canonical identity without prior conversation state",()=>{
+ const cli=fileURLToPath(new URL("query.mjs",import.meta.url));
+ const result=JSON.parse(execFileSync(process.execPath,[cli,"prepare",experience.framework.continuityId],{encoding:"utf8",maxBuffer:8*1024*1024}));
+ assert.equal(result.frameworkContinuity.continuityId,experience.framework.continuityId);assert.equal(result.frameworkContinuity.authorityIssue,529);assert.equal(result.frameworkContinuity.identityAndTracking.logicalStates.length,24);assert.equal(result.permissionsGranted,false);
+ assert.equal(result.intentResolution.automaticAcquisitionOrMutation,false);
+});
