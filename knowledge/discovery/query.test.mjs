@@ -45,3 +45,23 @@ test("prepare exposes historic knowledge without authorization",()=>{
  assert.equal(found.permissionsGranted,false);
  assert.equal(found.runtime.status,"UNKNOWN");
 });
+
+
+import {frameworkContinuity} from "./query.mjs";
+test("universal framework identity resolves with historical authorities and no grants",()=>{
+ const id="WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01";
+ const f=frameworkContinuity(b,id,experience);
+ assert.equal(f.directMatch,true);
+ assert.equal(f.continuityId,id);
+ assert.equal(f.dimensions.length,24);
+ assert.equal(f.permissionsGranted,false);
+ assert.equal(f.references.length,11);
+ assert.ok(f.checkpoints.length>=2);
+ assert.equal(prepare(b,id,null,null,null,experience).frameworkContinuity.continuityId,id);
+});
+test("framework continuity marks missing or changed authority blobs and rejects grants",()=>{
+ const f=frameworkContinuity({"SOURCE_INDEX.json":{files:[]}},"unknown future work",experience);
+ assert.ok(f.references.every(x=>x.sourceStatus==="CHANGED_OR_UNKNOWN"));
+ assert.equal(f.permissionsGranted,false);
+ assert.equal(frameworkContinuity(b,"x",{...experience,permissionsGranted:true}).status,"UNKNOWN");
+});
