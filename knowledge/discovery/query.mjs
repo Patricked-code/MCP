@@ -132,6 +132,16 @@ function osintRelations(experience){
  for(const c of f.continuity.initialCheckpoints)if(c.previous)edge(c.previous,c.id,"suite_chronologique");
  for(const group of r.checkpointCommitGroups)for(const c of group.commits){add(commit(c.sha),"commit",c.sha,"COMMIT_REFERENCE");edge(group.checkpointId,commit(c.sha),"commit");}
  for(const p of g.lotPlans){add(p.id,"plan",p.action,p.status);edge(p.lotId,p.id,"plan");for(const o of p.objectiveIds)edge(o,p.id,"contribue");}
+ const ordered=g.lotPlans.filter(p=>p.executionOrder!==undefined);
+ if(ordered.length){
+  const byLot=new Map(g.lotPlans.map(p=>[p.lotId,p]));
+  if(ordered.length!==g.lotPlans.length||byLot.size!==g.lotPlans.length||new Set(ordered.map(p=>p.executionOrder)).size!==ordered.length)throw Error("PLAN_ORDER_INCOMPLETE_OR_DUPLICATE");
+  for(const p of ordered){
+   if(!Number.isSafeInteger(p.executionOrder)||p.executionOrder<1||p.executionOrder>ordered.length||!Array.isArray(p.prerequisiteLotIds)||!Array.isArray(p.evidenceRefs)||new Set(p.prerequisiteLotIds).size!==p.prerequisiteLotIds.length)throw Error("PLAN_ORDER_INVALID");
+   for(const lotId of p.prerequisiteLotIds){const prerequisite=byLot.get(lotId);if(!prerequisite||prerequisite.executionOrder>=p.executionOrder)throw Error("PLAN_PREREQUISITE_INVALID");edge(lotId,p.id,"prerequis_planifie");}
+   for(const ref of p.evidenceRefs){if(typeof ref!=="string"||!/^https:\/\/github\.com\/Patricked-code\/MCP\/issues\/(441|529)#issuecomment-\d+$/.test(ref))throw Error("PLAN_EVIDENCE_INVALID");evidence(p.id,ref);}
+  }
+ }
  for(const w of g.work){add(w.id,"work",w.title,w.status);edge(w.lotId,w.id,"travail");if(w.checkpointId)edge(w.id,w.checkpointId,"trace");}
  for(const d of g.deliverables){add(d.id,"deliverable",d.title,d.status);edge(d.workId,d.id,"livrable");if(d.checkpointId)edge(d.id,d.checkpointId,"trace");if(d.reference&&nodes.has(entry(d.reference)))edge(d.id,entry(d.reference),"expose");else if(d.reference?.startsWith("https://"))evidence(d.id,d.reference);}
  for(const v of g.validationRecords){add(v.id,"validation",v.title,v.status);edge(root,v.id,"validation");if(v.checkpointId)edge(v.id,v.checkpointId,"trace");}
@@ -163,7 +173,7 @@ function osintMesh(experience,b,links=null,work=null,options={}){
  const n=new Map(base.nodes.map(x=>[x.id,{...x,provenance:"EXPERIENCE_PATHS.json",sourceRevision:experience.sourceCommit}]));
  const edges=new Map();
  const put=(from,to,relation,provenance,kind,sourceRevision=rev)=>{if(!n.has(from)||!n.has(to))throw Error("MESH_DANGLING "+from+" "+to);edges.set(JSON.stringify([from,to,relation,provenance]),{from,to,relation,provenance,kind,sourceRevision});};
- for(const x of base.edges)put(x.from,x.to,x.relation,"EXPERIENCE_PATHS.json",x.relation.includes("candidate")?"CANDIDATE_RELEVANCE":x.relation.includes("reference_explicite")?"EXPLICIT_REFERENCE":x.relation==="preuve_ou_provenance"||x.relation==="trace"?"HISTORICAL_EVIDENCE":"PARENT_OR_ASSOCIATION",experience.sourceCommit);
+ for(const x of base.edges)put(x.from,x.to,x.relation,"EXPERIENCE_PATHS.json",(x.relation.includes("candidate")||x.relation==="prerequis_planifie")?"CANDIDATE_RELEVANCE":x.relation.includes("reference_explicite")?"EXPLICIT_REFERENCE":x.relation==="preuve_ou_provenance"||x.relation==="trace"?"HISTORICAL_EVIDENCE":"PARENT_OR_ASSOCIATION",experience.sourceCommit);
  const add=(id,kind,label,metadata={},provenance="SOURCE_INDEX.json")=>{const old=n.get(id);if(old)n.set(id,{...old,...metadata,canonicalProvenance:provenance,canonicalRevision:rev});else n.set(id,{id,kind,label,...metadata,provenance,sourceRevision:rev});return id};
  const file=p=>"SOURCE:"+p,dir=p=>"DIRECTORY:"+p,sha=s=>"COMMIT:"+s,pr=x=>"PR-"+x,iss=x=>"ISSUE-"+x;
  const layer=k=>{const id="MESH:"+k;add(id,"layer",k,{},"meshContract");put(root,id,"layer","meshContract","PARENT_OR_ASSOCIATION");return id};

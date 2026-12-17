@@ -4,8 +4,8 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **683 nœuds, 1286 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
-- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62172 nœuds, 66443 relations, 128616 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **694 nœuds, 1409 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62196 nœuds, 66592 relations, 128789 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La couverture sémantique complète, la suite Node et le rendu navigateur restent à vérifier.
 
@@ -127,6 +127,9 @@ erDiagram
     string acceptance
     string status
     string source_issue FK
+    int execution_order
+    json prerequisite_lot_ids
+    json evidence_refs
   }
   WORK {
     string work_id PK
@@ -360,11 +363,11 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | objective | 6 |
 | decision | 18 |
 | direction | 6 |
-| evidence | 117 |
+| evidence | 126 |
 | instruction | 18 |
 | message | 13 |
-| checkpoint | 13 |
-| commit | 869 |
+| checkpoint | 14 |
+| commit | 870 |
 | plan | 20 |
 | work | 14 |
 | deliverable | 8 |
@@ -384,14 +387,14 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | tool | 172 |
 | contract | 172 |
 | tool_location | 303 |
-| observation | 13 |
+| observation | 26 |
 | change | 8 |
 
 ## Relations qualifiées
 
 | Type | Signification | Relations observées dans cette projection |
 |---|---|---:|
-| PARENT_OR_ASSOCIATION | Existing logical registry, not a causal or runtime authority | 873 |
+| PARENT_OR_ASSOCIATION | Existing logical registry, not a causal or runtime authority | 902 |
 | SOURCE_CONTAINS | Exact Git tree path/identity at source SHA | 1198 |
 | STATIC_IMPORT | Static import candidate, not runtime dependency proof | 712 |
 | STATIC_SYMBOL | Syntax-indexed symbol at source SHA | 16103 |
@@ -403,8 +406,8 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | FIRST_PARENT_SEQUENCE | Ordered first-parent history only | 865 |
 | PUBLIC_METADATA | Paginated non-atomic GitHub snapshot | 1707 |
 | EXPLICIT_REFERENCE | Textual link only, not dependency | 41 |
-| HISTORICAL_EVIDENCE | Historical checkpoint/provenance, revalidate applicability | 189 |
-| CANDIDATE_RELEVANCE | Curated possible use; not attested causal link | 230 |
+| HISTORICAL_EVIDENCE | Historical checkpoint/provenance, revalidate applicability | 246 |
+| CANDIDATE_RELEVANCE | Curated possible use; not attested causal link | 293 |
 | UNRESOLVED | Missing or unknown source/target; do not infer | 0 |
 | VERIFIED_FACT | Only direct evidence supports stated bounded fact | 0 |
 
@@ -694,7 +697,7 @@ flowchart TD
 
 ## Plans, travaux, livrables, risques et validations
 
-102 nœuds · 129 relations
+103 nœuds · 194 relations
 
 ```mermaid
 flowchart TD
@@ -744,62 +747,63 @@ flowchart TD
   N44["CP-004-C - CP-004-C Automatisation existante raccordée; admission runtime non attestée; aucun fichier modifié / HISTORICAL_CHECKPOINT"]
   N45["CP-004-C-E1 - CP-004-C-E1 Exécution immédiate du mandat et preuve matérielle de la projection; suite discovery non exécutée / HISTORICAL_CHECKPOINT"]
   N46["CP-004-D - CP-004-D Diagnostic natif de continuité et deux preuves historiques qualifiées; raccordement résolveur et publisher à faire; aucun fichier modifié / HISTORICAL_CHECKPOINT"]
-  N47["PLAN-00 - Vérifier identité et issue; maintenir rattachements / IDENTITY_RECORDED"]
-  N48["PLAN-01 - Index exact du code; symboles et modules / STRUCTURAL_BASELINE_EXISTS"]
-  N49["PLAN-02 - Graphe imports/appels/contrats; distinguer candidats / STRUCTURAL_BASELINE_EXISTS"]
-  N50["PLAN-03 - Observer GitHub/S1/runtime, contradictions / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
-  N51["PLAN-04 - Actualiser métadonnées issues/PR et références / PARTIAL"]
-  N52["PLAN-05 - Lire commentaires/revues/décisions nouveaux / PARTIAL"]
-  N53["PLAN-06 - Réutiliser chronologie, compléter commits manquants / NOT_EXHAUSTIVELY_QUALIFIED"]
-  N54["PLAN-07 - Extraire démarches de découverte et acquis / PARTIAL"]
-  N55["PLAN-08 - Qualifier modèles de développement par domaine / PARTIAL"]
-  N56["PLAN-09 - Cartographier emplacements, handlers et dépendances / PARTIAL"]
-  N57["PLAN-10 - Capitaliser méthodes d'audit et d'alignement / PARTIAL"]
-  N58["PLAN-11 - Relier incidents, causes, essais et résolution / PARTIAL"]
-  N59["PLAN-12 - Retrouver tests, fixtures et assertions / PARTIAL"]
-  N60["PLAN-13 - Rapprocher CI, revues, fusion et runtime / PARTIAL"]
-  N61["PLAN-14 - Restituer par intention, issue, PR et ID / INITIAL_IMPLEMENTATION"]
-  N62["PLAN-15 - Gérer inconnues et domaine nouveau / RULE_DOCUMENTED"]
-  N63["PLAN-16 - Conserver IDs, décisions, messages et checkpoints / INITIAL_IMPLEMENTATION"]
-  N64["PLAN-17 - Actualiser par événements et delta / NOT_AUTOMATICALLY_REFRESHED"]
-  N65["PLAN-18 - Exécuter recette et qualification couverture / EXACT_NODE_SUITE_PENDING"]
-  N66["PLAN-19 - Maintenir via mécanismes existants / MAINTENANCE_LINK_PENDING"]
-  N67["WORK-01 - Identité autonome et issue propre / REALIZED"]
-  N68["WORK-02 - Projection des 19 parcours et 142 issues / REALIZED_PARTIAL_COVERAGE"]
-  N69["WORK-03 - Moteur prepare et exposition du registre / IMPLEMENTED_UNCERTIFIED"]
-  N70["WORK-04 - Raccordement des archives existantes / REFERENCED_NOT_FULLY_CONSUMED"]
-  N71["WORK-05 - Recette Node exacte / TO_DO"]
-  N72["WORK-06 - Exploitation des commentaires, revues et CI / REALIZED_PARTIAL_COVERAGE"]
-  N73["WORK-07 - Qualification des méthodes et modèles d’intégration / TO_DO"]
-  N74["WORK-08 - Qualification de la couverture par state / TO_DO"]
-  N75["WORK-09 - Raccordement actualisation différentielle / IMPLEMENTED_UNCERTIFIED"]
-  N76["WORK-10 - Maintenance existante / IMPLEMENTED_UNCERTIFIED"]
-  N77["WORK-11 - Écart PR #525 fusionnée / queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N78["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
-  N79["WORK-13 - Résolution des nouvelles intentions et inconnues / PLANNED"]
-  N80["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
-  N81["DEL-01 - Identité et issue #529 / REALIZED"]
-  N82["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
-  N83["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
-  N84["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
-  N85["DEL-05 - Rapport de recette exacte Node / TO_DO"]
-  N86["DEL-06 - Qualification des 24 states / TO_DO"]
-  N87["DEL-07 - Actualisation différentielle attestée / TO_DO"]
-  N88["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N89["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
-  N90["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
-  N91["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
-  N92["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N93["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
-  N94["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
-  N95["RISK-02 - Suite Node exacte non exécutée / OPEN"]
-  N96["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
-  N97["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
-  N98["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N99["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
-  N100["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
-  N101["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
-  N102["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N47["CP-004-E - CP-004-E Matérialisation atomique du delta 72 et des preuves E2; certification partielle / HISTORICAL_CHECKPOINT"]
+  N48["PLAN-00 - Vérifier identité et issue; maintenir rattachements — Déroulé proposé : Contrôler projet/chantier/issue/branch, distinguer ancien parent, rejoin et journal dynamique #529; préserver les deux admissions. / IDENTITY_RECORDED"]
+  N49["PLAN-01 - Index exact du code; symboles et modules — Déroulé proposé : Revalider manifeste, source SHA/tree, digests, fichiers, modules, symboles et tests; traiter les écarts. / STRUCTURAL_BASELINE_EXISTS"]
+  N50["PLAN-02 - Graphe imports/appels/contrats; distinguer candidats — Déroulé proposé : Relier Mermaid code par dépôt/dossier/fichier/symbole/import/appel/contrat/test; navigation et impact inverse. / STRUCTURAL_BASELINE_EXISTS"]
+  N51["PLAN-03 - Observer GitHub/S1/runtime, contradictions — Déroulé proposé : Observer Live State, transport, profils HTTP/autonome, catalogue et contrats; rapprocher code/runtime; preuves privées protégées, écart #525 avec propriétaire. / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
+  N52["PLAN-04 - Actualiser métadonnées issues/PR et références — Déroulé proposé : Réutiliser index GitHub, pagination, fraîcheur, issues/PR/branches/états; rattacher les chantiers sources. / PARTIAL"]
+  N53["PLAN-05 - Lire commentaires/revues/décisions nouveaux — Déroulé proposé : Consommer archives commentaires/revues/décisions avant collecte; qualifier provenance et état, seulement nouveaux éléments/lacunes. / PARTIAL"]
+  N54["PLAN-06 - Réutiliser chronologie, compléter commits manquants — Déroulé proposé : Réconcilier chronologie et commits depuis archives, first-parent et commits de construction; préserver parents et SHA. / NOT_EXHAUSTIVELY_QUALIFIED"]
+  N55["PLAN-07 - Extraire démarches de découverte et acquis — Déroulé proposé : Qualifier 19 parcours existants et lacunes par preuves, conserver méthodes historiques et étapes, préparer recherche par intention. / PARTIAL"]
+  N56["PLAN-08 - Qualifier modèles de développement par domaine — Déroulé proposé : Structurer méthodes, contrats, emplacements, dépendances, contrôles et critères; familles par delta. / PARTIAL"]
+  N57["PLAN-09 - Cartographier emplacements, handlers et dépendances — Déroulé proposé : Rapprocher outils, contrats, handlers si prouvés, routes et tests, modèles d'intégration et collisions. / PARTIAL"]
+  N58["PLAN-10 - Capitaliser méthodes d'audit et d'alignement — Déroulé proposé : Capitaliser audits et alignements G1/GitHub/S1/runtime, diagnostic et contradictions; méthode ≠ autorité. / PARTIAL"]
+  N59["PLAN-11 - Relier incidents, causes, essais et résolution — Déroulé proposé : Rattacher incidents, causes prouvées/inconnues, tentatives échouées, corrections, tests et résultats. / PARTIAL"]
+  N60["PLAN-12 - Retrouver tests, fixtures et assertions — Déroulé proposé : Retrouver fixtures/tests; exécuter dès que possible suite discovery native exacte en pré-recette et après changements; distinguer tests adaptés/unitaires/CI/comportement. / PARTIAL"]
+  N61["PLAN-13 - Rapprocher CI, revues, fusion et runtime — Déroulé proposé : Qualifier GitHub→CI→review→main→Governed Deploy→attestation; préserver autorités; branche de projection non déployable. / PARTIAL"]
+  N62["PLAN-14 - Restituer par intention, issue, PR et ID — Déroulé proposé : Finaliser restitution par intention, outil, fichier, issue, PR, ID, méthode, impact; deux cartographies et journal natif sans accorder de droits. / INITIAL_IMPLEMENTATION"]
+  N63["PLAN-15 - Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif. / RULE_DOCUMENTED"]
+  N64["PLAN-16 - Conserver IDs, décisions, messages et checkpoints — Déroulé proposé : Réconcilier candidat 72 et résidus #441; chronologie, provenance, décisions, messages, changements et graphes; activité continue. / INITIAL_IMPLEMENTATION"]
+  N65["PLAN-17 - Actualiser par événements et delta — Déroulé proposé : Raccorder refresh suppléments au publisher existant avec propriétaire, observer événements et comparer snapshots; conservation preuves et régénération. / NOT_AUTOMATICALLY_REFRESHED"]
+  N66["PLAN-18 - Exécuter recette et qualification couverture — Déroulé proposé : Recette terminale après validation continue : suite Node native, CI documentaire/code exact SHA, rendu/PK-FK, matrice 24 states, couverture, cold-start, maintenance et réconci / EXACT_NODE_SUITE_PENDING"]
+  N67["PLAN-19 - Maintenir via mécanismes existants — Déroulé proposé : Réutiliser pilotage périodique et publisher, fraîcheur/readback, éviter nouvel exécuteur, coordonner #525. / MAINTENANCE_LINK_PENDING"]
+  N68["WORK-01 - Identité autonome et issue propre / REALIZED"]
+  N69["WORK-02 - Projection des 19 parcours et 142 issues / REALIZED_PARTIAL_COVERAGE"]
+  N70["WORK-03 - Moteur prepare et exposition du registre / IMPLEMENTED_UNCERTIFIED"]
+  N71["WORK-04 - Raccordement des archives existantes / REFERENCED_NOT_FULLY_CONSUMED"]
+  N72["WORK-05 - Recette Node exacte / TO_DO"]
+  N73["WORK-06 - Exploitation des commentaires, revues et CI / REALIZED_PARTIAL_COVERAGE"]
+  N74["WORK-07 - Qualification des méthodes et modèles d’intégration / TO_DO"]
+  N75["WORK-08 - Qualification de la couverture par state / TO_DO"]
+  N76["WORK-09 - Raccordement actualisation différentielle / IMPLEMENTED_UNCERTIFIED"]
+  N77["WORK-10 - Maintenance existante / IMPLEMENTED_UNCERTIFIED"]
+  N78["WORK-11 - Écart PR #525 fusionnée / queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N79["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
+  N80["WORK-13 - Résolution des nouvelles intentions et inconnues / PLANNED"]
+  N81["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
+  N82["DEL-01 - Identité et issue #529 / REALIZED"]
+  N83["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
+  N84["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
+  N85["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
+  N86["DEL-05 - Rapport de recette exacte Node / TO_DO"]
+  N87["DEL-06 - Qualification des 24 states / TO_DO"]
+  N88["DEL-07 - Actualisation différentielle attestée / TO_DO"]
+  N89["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N90["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
+  N91["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
+  N92["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
+  N93["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N94["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
+  N95["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
+  N96["RISK-02 - Suite Node exacte non exécutée / OPEN"]
+  N97["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
+  N98["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
+  N99["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N100["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
+  N101["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
+  N102["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
+  N103["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
   N1 -->|axe| N2
   N1 -->|axe| N3
   N1 -->|axe| N4
@@ -845,6 +849,7 @@ flowchart TD
   N1 -->|checkpoint| N44
   N1 -->|checkpoint| N45
   N1 -->|checkpoint| N46
+  N1 -->|checkpoint| N47
   N34 -->|suite_chronologique| N35
   N35 -->|suite_chronologique| N36
   N36 -->|suite_chronologique| N37
@@ -857,78 +862,142 @@ flowchart TD
   N43 -->|suite_chronologique| N44
   N44 -->|suite_chronologique| N45
   N45 -->|suite_chronologique| N46
-  N14 -->|plan| N47
-  N15 -->|plan| N48
-  N16 -->|plan| N49
-  N17 -->|plan| N50
-  N18 -->|plan| N51
-  N19 -->|plan| N52
-  N20 -->|plan| N53
-  N21 -->|plan| N54
-  N22 -->|plan| N55
-  N23 -->|plan| N56
-  N24 -->|plan| N57
-  N25 -->|plan| N58
-  N26 -->|plan| N59
-  N27 -->|plan| N60
-  N28 -->|plan| N61
-  N29 -->|plan| N62
-  N30 -->|plan| N63
-  N31 -->|plan| N64
-  N32 -->|plan| N65
-  N33 -->|plan| N66
-  N14 -->|travail| N67
-  N67 -->|trace| N38
-  N18 -->|travail| N68
-  N68 -->|trace| N34
-  N28 -->|travail| N69
-  N69 -->|trace| N39
-  N20 -->|travail| N70
-  N70 -->|trace| N36
-  N32 -->|travail| N71
-  N19 -->|travail| N72
-  N72 -->|trace| N46
-  N22 -->|travail| N73
-  N32 -->|travail| N74
-  N31 -->|travail| N75
-  N75 -->|trace| N43
-  N33 -->|travail| N76
-  N76 -->|trace| N44
-  N17 -->|travail| N77
-  N30 -->|travail| N78
-  N78 -->|trace| N40
-  N29 -->|travail| N79
-  N30 -->|travail| N80
-  N80 -->|trace| N43
-  N67 -->|livrable| N81
-  N81 -->|trace| N38
+  N46 -->|suite_chronologique| N47
+  N14 -->|plan| N48
+  N15 -->|plan| N49
+  N16 -->|plan| N50
+  N17 -->|plan| N51
+  N18 -->|plan| N52
+  N19 -->|plan| N53
+  N20 -->|plan| N54
+  N21 -->|plan| N55
+  N22 -->|plan| N56
+  N23 -->|plan| N57
+  N24 -->|plan| N58
+  N25 -->|plan| N59
+  N26 -->|plan| N60
+  N27 -->|plan| N61
+  N28 -->|plan| N62
+  N29 -->|plan| N63
+  N30 -->|plan| N64
+  N31 -->|plan| N65
+  N32 -->|plan| N66
+  N33 -->|plan| N67
+  N14 -->|prerequis_planifie| N49
+  N15 -->|prerequis_planifie| N50
+  N15 -->|prerequis_planifie| N51
+  N15 -->|prerequis_planifie| N52
+  N18 -->|prerequis_planifie| N53
+  N30 -->|prerequis_planifie| N53
+  N18 -->|prerequis_planifie| N54
+  N30 -->|prerequis_planifie| N54
+  N19 -->|prerequis_planifie| N55
+  N20 -->|prerequis_planifie| N55
+  N21 -->|prerequis_planifie| N56
+  N16 -->|prerequis_planifie| N57
+  N21 -->|prerequis_planifie| N57
+  N22 -->|prerequis_planifie| N57
+  N17 -->|prerequis_planifie| N58
+  N21 -->|prerequis_planifie| N58
+  N19 -->|prerequis_planifie| N59
+  N21 -->|prerequis_planifie| N59
+  N16 -->|prerequis_planifie| N60
+  N21 -->|prerequis_planifie| N60
+  N19 -->|prerequis_planifie| N61
+  N20 -->|prerequis_planifie| N61
+  N24 -->|prerequis_planifie| N61
+  N26 -->|prerequis_planifie| N61
+  N16 -->|prerequis_planifie| N62
+  N17 -->|prerequis_planifie| N62
+  N21 -->|prerequis_planifie| N62
+  N22 -->|prerequis_planifie| N62
+  N23 -->|prerequis_planifie| N62
+  N24 -->|prerequis_planifie| N62
+  N25 -->|prerequis_planifie| N62
+  N26 -->|prerequis_planifie| N62
+  N27 -->|prerequis_planifie| N62
+  N30 -->|prerequis_planifie| N62
+  N28 -->|prerequis_planifie| N63
+  N14 -->|prerequis_planifie| N64
+  N15 -->|prerequis_planifie| N65
+  N18 -->|prerequis_planifie| N65
+  N19 -->|prerequis_planifie| N65
+  N20 -->|prerequis_planifie| N65
+  N28 -->|prerequis_planifie| N65
+  N29 -->|prerequis_planifie| N65
+  N30 -->|prerequis_planifie| N65
+  N14 -->|prerequis_planifie| N66
+  N15 -->|prerequis_planifie| N66
+  N16 -->|prerequis_planifie| N66
+  N17 -->|prerequis_planifie| N66
+  N18 -->|prerequis_planifie| N66
+  N19 -->|prerequis_planifie| N66
+  N20 -->|prerequis_planifie| N66
+  N21 -->|prerequis_planifie| N66
+  N22 -->|prerequis_planifie| N66
+  N23 -->|prerequis_planifie| N66
+  N24 -->|prerequis_planifie| N66
+  N25 -->|prerequis_planifie| N66
+  N26 -->|prerequis_planifie| N66
+  N27 -->|prerequis_planifie| N66
+  N28 -->|prerequis_planifie| N66
+  N29 -->|prerequis_planifie| N66
+  N30 -->|prerequis_planifie| N66
+  N31 -->|prerequis_planifie| N66
+  N33 -->|prerequis_planifie| N66
+  N31 -->|prerequis_planifie| N67
+  N14 -->|travail| N68
+  N68 -->|trace| N38
+  N18 -->|travail| N69
+  N69 -->|trace| N34
+  N28 -->|travail| N70
+  N70 -->|trace| N39
+  N20 -->|travail| N71
+  N71 -->|trace| N36
+  N32 -->|travail| N72
+  N19 -->|travail| N73
+  N73 -->|trace| N46
+  N22 -->|travail| N74
+  N32 -->|travail| N75
+  N31 -->|travail| N76
+  N76 -->|trace| N43
+  N33 -->|travail| N77
+  N77 -->|trace| N44
+  N17 -->|travail| N78
+  N30 -->|travail| N79
+  N79 -->|trace| N40
+  N29 -->|travail| N80
+  N30 -->|travail| N81
+  N81 -->|trace| N43
   N68 -->|livrable| N82
-  N82 -->|trace| N34
+  N82 -->|trace| N38
   N69 -->|livrable| N83
-  N83 -->|trace| N39
+  N83 -->|trace| N34
   N70 -->|livrable| N84
-  N84 -->|trace| N36
+  N84 -->|trace| N39
   N71 -->|livrable| N85
-  N74 -->|livrable| N86
+  N85 -->|trace| N36
+  N72 -->|livrable| N86
   N75 -->|livrable| N87
-  N78 -->|livrable| N88
-  N1 -->|validation| N89
-  N89 -->|trace| N35
+  N76 -->|livrable| N88
+  N79 -->|livrable| N89
   N1 -->|validation| N90
-  N90 -->|trace| N39
+  N90 -->|trace| N35
   N1 -->|validation| N91
+  N91 -->|trace| N39
   N1 -->|validation| N92
   N1 -->|validation| N93
-  N93 -->|trace| N42
-  N32 -->|risque| N94
+  N1 -->|validation| N94
+  N94 -->|trace| N42
   N32 -->|risque| N95
-  N31 -->|risque| N96
-  N33 -->|risque| N97
-  N17 -->|risque| N98
-  N19 -->|risque| N99
-  N29 -->|risque| N100
-  N30 -->|risque| N101
-  N32 -->|risque| N102
+  N32 -->|risque| N96
+  N31 -->|risque| N97
+  N33 -->|risque| N98
+  N17 -->|risque| N99
+  N19 -->|risque| N100
+  N29 -->|risque| N101
+  N30 -->|risque| N102
+  N32 -->|risque| N103
 ```
 
 ## États, méthodes, lots et familles
@@ -1358,7 +1427,7 @@ flowchart TD
 
 ## Continuité chronologique, commits et prompt
 
-63 nœuds · 82 relations
+65 nœuds · 89 relations
 
 ```mermaid
 flowchart TD
@@ -1379,57 +1448,62 @@ flowchart TD
   N15["CP-004-C - CP-004-C Automatisation existante raccordée; admission runtime non attestée; aucun fichier modifié / HISTORICAL_CHECKPOINT"]
   N16["CP-004-C-E1 - CP-004-C-E1 Exécution immédiate du mandat et preuve matérielle de la projection; suite discovery non exécutée / HISTORICAL_CHECKPOINT"]
   N17["CP-004-D - CP-004-D Diagnostic natif de continuité et deux preuves historiques qualifiées; raccordement résolveur et publisher à faire; aucun fichier modifié / HISTORICAL_CHECKPOINT"]
-  N18["COMMIT:32b89cf574fadfc4753c311ef460d01cda55b733 - 32b89cf574fadfc4753c311ef460d01cda55b733 / COMMIT_REFERENCE"]
-  N19["COMMIT:b7172d6bccd0036c285b841eb5601d7ba14a682c - b7172d6bccd0036c285b841eb5601d7ba14a682c / COMMIT_REFERENCE"]
-  N20["COMMIT:deba66ed55b4ee4a92df51b29802200bb8ae10af - deba66ed55b4ee4a92df51b29802200bb8ae10af / COMMIT_REFERENCE"]
-  N21["COMMIT:1d6e5f00b7040140068017e7621e63d7a76ee7ed - 1d6e5f00b7040140068017e7621e63d7a76ee7ed / COMMIT_REFERENCE"]
-  N22["COMMIT:3070360148e87dade0d74bce3f322978cbcbadf1 - 3070360148e87dade0d74bce3f322978cbcbadf1 / COMMIT_REFERENCE"]
-  N23["COMMIT:6ccb06478bf9d65aa42c46f044edfec21799f5a3 - 6ccb06478bf9d65aa42c46f044edfec21799f5a3 / COMMIT_REFERENCE"]
-  N24["COMMIT:18b4db7a1b2ef06f485cca59e99968e89388d2b8 - 18b4db7a1b2ef06f485cca59e99968e89388d2b8 / COMMIT_REFERENCE"]
-  N25["COMMIT:9ad59ae625bf26d4ef04a245724a0ec0bc2a640c - 9ad59ae625bf26d4ef04a245724a0ec0bc2a640c / COMMIT_REFERENCE"]
-  N26["COMMIT:62d21e7593e741f3b8e28efe563c02b4c86728f4 - 62d21e7593e741f3b8e28efe563c02b4c86728f4 / COMMIT_REFERENCE"]
-  N27["COMMIT:c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 - c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 / COMMIT_REFERENCE"]
-  N28["COMMIT:d28e8d880b70d88622d64e877a97b1118071166a - d28e8d880b70d88622d64e877a97b1118071166a / COMMIT_REFERENCE"]
-  N29["COMMIT:17a683c5be59f3764c966b2c86731a2991ca3d9b - 17a683c5be59f3764c966b2c86731a2991ca3d9b / COMMIT_REFERENCE"]
-  N30["COMMIT:40d0b309356bca927442ffc3b1131e242b6834a5 - 40d0b309356bca927442ffc3b1131e242b6834a5 / COMMIT_REFERENCE"]
-  N31["COMMIT:e942544c4b2c186444c3cb5162f4663967a4f97b - e942544c4b2c186444c3cb5162f4663967a4f97b / COMMIT_REFERENCE"]
-  N32["COMMIT:7e2cd3026ddfe3a20ad8447b172268b56e2188d3 - 7e2cd3026ddfe3a20ad8447b172268b56e2188d3 / COMMIT_REFERENCE"]
-  N33["COMMIT:3a5b2352a22ed82e0ed7816da18dfd29a123912f - 3a5b2352a22ed82e0ed7816da18dfd29a123912f / COMMIT_REFERENCE"]
-  N34["COMMIT:49856af23d5dcecb0f7aa4fb7c167678dc0b10ce - 49856af23d5dcecb0f7aa4fb7c167678dc0b10ce / COMMIT_REFERENCE"]
-  N35["COMMIT:629bab7bb7ead3245214d2a2f4c915f172c0165f - 629bab7bb7ead3245214d2a2f4c915f172c0165f / COMMIT_REFERENCE"]
-  N36["COMMIT:032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 - 032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 / COMMIT_REFERENCE"]
-  N37["COMMIT:b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa - b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa / COMMIT_REFERENCE"]
-  N38["COMMIT:0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a - 0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a / COMMIT_REFERENCE"]
-  N39["COMMIT:18a9bdd993075395241ec74adf3264a038ac7e2b - 18a9bdd993075395241ec74adf3264a038ac7e2b / COMMIT_REFERENCE"]
-  N40["COMMIT:6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a - 6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a / COMMIT_REFERENCE"]
-  N41["COMMIT:14b7dbfedda90e408783be1bdbef6f02e41d1ce6 - 14b7dbfedda90e408783be1bdbef6f02e41d1ce6 / COMMIT_REFERENCE"]
-  N42["COMMIT:dfa1bbc333d396f03716f358457a7f078c208d15 - dfa1bbc333d396f03716f358457a7f078c208d15 / COMMIT_REFERENCE"]
-  N43["COMMIT:275ad26ebebba251445d6516899f98ed03a75e10 - 275ad26ebebba251445d6516899f98ed03a75e10 / COMMIT_REFERENCE"]
-  N44["COMMIT:26aa9a1aa4e46e997cba377508993f6e766fc4fc - 26aa9a1aa4e46e997cba377508993f6e766fc4fc / COMMIT_REFERENCE"]
-  N45["COMMIT:7cc3e938eaba565b42b0135237fed77a81622825 - 7cc3e938eaba565b42b0135237fed77a81622825 / COMMIT_REFERENCE"]
-  N46["COMMIT:6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 - 6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 / COMMIT_REFERENCE"]
-  N47["COMMIT:599329e079930e6ff56270dc96c3ccd41e361e7d - 599329e079930e6ff56270dc96c3ccd41e361e7d / COMMIT_REFERENCE"]
-  N48["COMMIT:1b589f7129e80f8c0aeca06a222c4f286b352595 - 1b589f7129e80f8c0aeca06a222c4f286b352595 / COMMIT_REFERENCE"]
-  N49["COMMIT:bfe523304e6c9abc4a62c67c40c78c6451555365 - bfe523304e6c9abc4a62c67c40c78c6451555365 / COMMIT_REFERENCE"]
-  N50["COMMIT:8f77ebecaf52fe326076dee4e44513cdc6c40e51 - 8f77ebecaf52fe326076dee4e44513cdc6c40e51 / COMMIT_REFERENCE"]
-  N51["COMMIT:8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 - 8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 / COMMIT_REFERENCE"]
-  N52["COMMIT:a88d229f0ba8f79de6e1f90ef45c439be26543c1 - a88d229f0ba8f79de6e1f90ef45c439be26543c1 / COMMIT_REFERENCE"]
-  N53["COMMIT:8874b67c2e4903d125bbf2b70793b40d5d04ae55 - 8874b67c2e4903d125bbf2b70793b40d5d04ae55 / COMMIT_REFERENCE"]
-  N54["COMMIT:d1df991987d34ad8a487720b9ab0d551b2683ea0 - d1df991987d34ad8a487720b9ab0d551b2683ea0 / COMMIT_REFERENCE"]
-  N55["COMMIT:ab1b652884feb2ba6373a8ffced1d92ed35c898f - ab1b652884feb2ba6373a8ffced1d92ed35c898f / COMMIT_REFERENCE"]
-  N56["COMMIT:fc48425d0792d9a59d55b88a0dc8f193f6b4c38f - fc48425d0792d9a59d55b88a0dc8f193f6b4c38f / COMMIT_REFERENCE"]
-  N57["COMMIT:a96cf13a251e8ebdf28fceb731f177fce1c9b4cc - a96cf13a251e8ebdf28fceb731f177fce1c9b4cc / COMMIT_REFERENCE"]
-  N58["COMMIT:dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 - dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 / COMMIT_REFERENCE"]
-  N59["COMMIT:2d7bfe4bd07a4d61cc816a4a90248998b4643167 - 2d7bfe4bd07a4d61cc816a4a90248998b4643167 / COMMIT_REFERENCE"]
-  N60["COMMIT:718dc456026bda622db37897e7f64da2d644e22f - 718dc456026bda622db37897e7f64da2d644e22f / COMMIT_REFERENCE"]
-  N61["COMMIT:b8fc4aae73283c2fd92869c54aac7555ee853de5 - b8fc4aae73283c2fd92869c54aac7555ee853de5 / COMMIT_REFERENCE"]
-  N62["PROMPT - Prompt permanent de continuation / ACTIVE"]
-  N63["CP-004 - CP-004 recette et enrichissement / TO_DO"]
+  N18["CP-004-E - CP-004-E Matérialisation atomique du delta 72 et des preuves E2; certification partielle / HISTORICAL_CHECKPOINT"]
+  N19["COMMIT:32b89cf574fadfc4753c311ef460d01cda55b733 - 32b89cf574fadfc4753c311ef460d01cda55b733 / COMMIT_REFERENCE"]
+  N20["COMMIT:b7172d6bccd0036c285b841eb5601d7ba14a682c - b7172d6bccd0036c285b841eb5601d7ba14a682c / COMMIT_REFERENCE"]
+  N21["COMMIT:deba66ed55b4ee4a92df51b29802200bb8ae10af - deba66ed55b4ee4a92df51b29802200bb8ae10af / COMMIT_REFERENCE"]
+  N22["COMMIT:1d6e5f00b7040140068017e7621e63d7a76ee7ed - 1d6e5f00b7040140068017e7621e63d7a76ee7ed / COMMIT_REFERENCE"]
+  N23["COMMIT:3070360148e87dade0d74bce3f322978cbcbadf1 - 3070360148e87dade0d74bce3f322978cbcbadf1 / COMMIT_REFERENCE"]
+  N24["COMMIT:6ccb06478bf9d65aa42c46f044edfec21799f5a3 - 6ccb06478bf9d65aa42c46f044edfec21799f5a3 / COMMIT_REFERENCE"]
+  N25["COMMIT:18b4db7a1b2ef06f485cca59e99968e89388d2b8 - 18b4db7a1b2ef06f485cca59e99968e89388d2b8 / COMMIT_REFERENCE"]
+  N26["COMMIT:9ad59ae625bf26d4ef04a245724a0ec0bc2a640c - 9ad59ae625bf26d4ef04a245724a0ec0bc2a640c / COMMIT_REFERENCE"]
+  N27["COMMIT:62d21e7593e741f3b8e28efe563c02b4c86728f4 - 62d21e7593e741f3b8e28efe563c02b4c86728f4 / COMMIT_REFERENCE"]
+  N28["COMMIT:c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 - c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 / COMMIT_REFERENCE"]
+  N29["COMMIT:d28e8d880b70d88622d64e877a97b1118071166a - d28e8d880b70d88622d64e877a97b1118071166a / COMMIT_REFERENCE"]
+  N30["COMMIT:17a683c5be59f3764c966b2c86731a2991ca3d9b - 17a683c5be59f3764c966b2c86731a2991ca3d9b / COMMIT_REFERENCE"]
+  N31["COMMIT:40d0b309356bca927442ffc3b1131e242b6834a5 - 40d0b309356bca927442ffc3b1131e242b6834a5 / COMMIT_REFERENCE"]
+  N32["COMMIT:e942544c4b2c186444c3cb5162f4663967a4f97b - e942544c4b2c186444c3cb5162f4663967a4f97b / COMMIT_REFERENCE"]
+  N33["COMMIT:7e2cd3026ddfe3a20ad8447b172268b56e2188d3 - 7e2cd3026ddfe3a20ad8447b172268b56e2188d3 / COMMIT_REFERENCE"]
+  N34["COMMIT:3a5b2352a22ed82e0ed7816da18dfd29a123912f - 3a5b2352a22ed82e0ed7816da18dfd29a123912f / COMMIT_REFERENCE"]
+  N35["COMMIT:49856af23d5dcecb0f7aa4fb7c167678dc0b10ce - 49856af23d5dcecb0f7aa4fb7c167678dc0b10ce / COMMIT_REFERENCE"]
+  N36["COMMIT:629bab7bb7ead3245214d2a2f4c915f172c0165f - 629bab7bb7ead3245214d2a2f4c915f172c0165f / COMMIT_REFERENCE"]
+  N37["COMMIT:032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 - 032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 / COMMIT_REFERENCE"]
+  N38["COMMIT:b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa - b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa / COMMIT_REFERENCE"]
+  N39["COMMIT:0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a - 0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a / COMMIT_REFERENCE"]
+  N40["COMMIT:18a9bdd993075395241ec74adf3264a038ac7e2b - 18a9bdd993075395241ec74adf3264a038ac7e2b / COMMIT_REFERENCE"]
+  N41["COMMIT:6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a - 6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a / COMMIT_REFERENCE"]
+  N42["COMMIT:14b7dbfedda90e408783be1bdbef6f02e41d1ce6 - 14b7dbfedda90e408783be1bdbef6f02e41d1ce6 / COMMIT_REFERENCE"]
+  N43["COMMIT:dfa1bbc333d396f03716f358457a7f078c208d15 - dfa1bbc333d396f03716f358457a7f078c208d15 / COMMIT_REFERENCE"]
+  N44["COMMIT:275ad26ebebba251445d6516899f98ed03a75e10 - 275ad26ebebba251445d6516899f98ed03a75e10 / COMMIT_REFERENCE"]
+  N45["COMMIT:26aa9a1aa4e46e997cba377508993f6e766fc4fc - 26aa9a1aa4e46e997cba377508993f6e766fc4fc / COMMIT_REFERENCE"]
+  N46["COMMIT:7cc3e938eaba565b42b0135237fed77a81622825 - 7cc3e938eaba565b42b0135237fed77a81622825 / COMMIT_REFERENCE"]
+  N47["COMMIT:6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 - 6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 / COMMIT_REFERENCE"]
+  N48["COMMIT:599329e079930e6ff56270dc96c3ccd41e361e7d - 599329e079930e6ff56270dc96c3ccd41e361e7d / COMMIT_REFERENCE"]
+  N49["COMMIT:1b589f7129e80f8c0aeca06a222c4f286b352595 - 1b589f7129e80f8c0aeca06a222c4f286b352595 / COMMIT_REFERENCE"]
+  N50["COMMIT:bfe523304e6c9abc4a62c67c40c78c6451555365 - bfe523304e6c9abc4a62c67c40c78c6451555365 / COMMIT_REFERENCE"]
+  N51["COMMIT:8f77ebecaf52fe326076dee4e44513cdc6c40e51 - 8f77ebecaf52fe326076dee4e44513cdc6c40e51 / COMMIT_REFERENCE"]
+  N52["COMMIT:8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 - 8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 / COMMIT_REFERENCE"]
+  N53["COMMIT:a88d229f0ba8f79de6e1f90ef45c439be26543c1 - a88d229f0ba8f79de6e1f90ef45c439be26543c1 / COMMIT_REFERENCE"]
+  N54["COMMIT:8874b67c2e4903d125bbf2b70793b40d5d04ae55 - 8874b67c2e4903d125bbf2b70793b40d5d04ae55 / COMMIT_REFERENCE"]
+  N55["COMMIT:d1df991987d34ad8a487720b9ab0d551b2683ea0 - d1df991987d34ad8a487720b9ab0d551b2683ea0 / COMMIT_REFERENCE"]
+  N56["COMMIT:ab1b652884feb2ba6373a8ffced1d92ed35c898f - ab1b652884feb2ba6373a8ffced1d92ed35c898f / COMMIT_REFERENCE"]
+  N57["COMMIT:fc48425d0792d9a59d55b88a0dc8f193f6b4c38f - fc48425d0792d9a59d55b88a0dc8f193f6b4c38f / COMMIT_REFERENCE"]
+  N58["COMMIT:a96cf13a251e8ebdf28fceb731f177fce1c9b4cc - a96cf13a251e8ebdf28fceb731f177fce1c9b4cc / COMMIT_REFERENCE"]
+  N59["COMMIT:dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 - dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 / COMMIT_REFERENCE"]
+  N60["COMMIT:2d7bfe4bd07a4d61cc816a4a90248998b4643167 - 2d7bfe4bd07a4d61cc816a4a90248998b4643167 / COMMIT_REFERENCE"]
+  N61["COMMIT:718dc456026bda622db37897e7f64da2d644e22f - 718dc456026bda622db37897e7f64da2d644e22f / COMMIT_REFERENCE"]
+  N62["COMMIT:b8fc4aae73283c2fd92869c54aac7555ee853de5 - b8fc4aae73283c2fd92869c54aac7555ee853de5 / COMMIT_REFERENCE"]
+  N63["COMMIT:e0a502f683726f223a6c7451c8e1b72e7c760fd7 - e0a502f683726f223a6c7451c8e1b72e7c760fd7 / COMMIT_REFERENCE"]
+  N64["PROMPT - Prompt permanent de continuation / ACTIVE"]
+  N65["CP-004 - CP-004 recette et enrichissement / TO_DO"]
   N1 -->|parent_direct| N2
   N2 -->|autorite_propre| N4
   N2 -->|origine_historique_non_parent| N3
   N4 -->|reference_explicite_non_semantique| N3
   N2 -->|historical_origin| N3
+  N2 -->|knowledge_source| N3
+  N2 -->|experience_source| N3
+  N2 -->|related_workstream| N3
   N2 -->|checkpoint| N5
   N2 -->|checkpoint| N6
   N2 -->|checkpoint| N7
@@ -1443,6 +1517,7 @@ flowchart TD
   N2 -->|checkpoint| N15
   N2 -->|checkpoint| N16
   N2 -->|checkpoint| N17
+  N2 -->|checkpoint| N18
   N5 -->|suite_chronologique| N6
   N6 -->|suite_chronologique| N7
   N7 -->|suite_chronologique| N8
@@ -1455,28 +1530,28 @@ flowchart TD
   N14 -->|suite_chronologique| N15
   N15 -->|suite_chronologique| N16
   N16 -->|suite_chronologique| N17
-  N5 -->|commit| N18
-  N6 -->|commit| N19
+  N17 -->|suite_chronologique| N18
+  N5 -->|commit| N19
   N6 -->|commit| N20
   N6 -->|commit| N21
-  N7 -->|commit| N22
+  N6 -->|commit| N22
   N7 -->|commit| N23
   N7 -->|commit| N24
   N7 -->|commit| N25
-  N8 -->|commit| N26
+  N7 -->|commit| N26
   N8 -->|commit| N27
   N8 -->|commit| N28
   N8 -->|commit| N29
-  N9 -->|commit| N30
+  N8 -->|commit| N30
   N9 -->|commit| N31
   N9 -->|commit| N32
   N9 -->|commit| N33
-  N10 -->|commit| N34
+  N9 -->|commit| N34
   N10 -->|commit| N35
   N10 -->|commit| N36
   N10 -->|commit| N37
   N10 -->|commit| N38
-  N11 -->|commit| N39
+  N10 -->|commit| N39
   N11 -->|commit| N40
   N11 -->|commit| N41
   N11 -->|commit| N42
@@ -1485,7 +1560,7 @@ flowchart TD
   N11 -->|commit| N45
   N11 -->|commit| N46
   N11 -->|commit| N47
-  N14 -->|commit| N48
+  N11 -->|commit| N48
   N14 -->|commit| N49
   N14 -->|commit| N50
   N14 -->|commit| N51
@@ -1499,14 +1574,17 @@ flowchart TD
   N14 -->|commit| N59
   N14 -->|commit| N60
   N14 -->|commit| N61
-  N2 -->|continuation| N62
-  N62 -->|relire_autorite| N4
-  N62 -->|point_reprise_historique| N9
-  N62 -->|point_reprise_historique| N10
-  N62 -->|point_reprise_historique| N13
-  N62 -->|point_reprise_historique| N17
-  N62 -->|dernier_point_reprise_snapshot| N17
-  N62 -->|prochaine_action| N63
+  N14 -->|commit| N62
+  N18 -->|commit| N63
+  N2 -->|continuation| N64
+  N64 -->|relire_autorite| N4
+  N64 -->|point_reprise_historique| N9
+  N64 -->|point_reprise_historique| N10
+  N64 -->|point_reprise_historique| N13
+  N64 -->|point_reprise_historique| N17
+  N64 -->|point_reprise_historique| N18
+  N64 -->|dernier_point_reprise_snapshot| N18
+  N64 -->|prochaine_action| N65
 ```
 
 ## Sources, points d'entrée et méthodes
@@ -1873,7 +1951,7 @@ flowchart TD
 
 ## Issues historiques — tranche 2
 
-60 nœuds · 71 relations
+60 nœuds · 74 relations
 
 ```mermaid
 flowchart TD
@@ -1938,6 +2016,9 @@ flowchart TD
   N59["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
   N60["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
   N1 -->|method_source_not_universal_parent| N39
+  N1 -->|knowledge_source| N39
+  N1 -->|knowledge_source| N21
+  N1 -->|knowledge_source| N40
   N1 -->|methode_capitalisee| N42
   N42 -->|source_issue| N39
   N1 -->|methode_capitalisee| N43
@@ -2012,7 +2093,7 @@ flowchart TD
 
 ## Issues historiques — tranche 3
 
-60 nœuds · 61 relations
+60 nœuds · 62 relations
 
 ```mermaid
 flowchart TD
@@ -2076,6 +2157,7 @@ flowchart TD
   N58["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
   N59["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
   N60["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
+  N1 -->|knowledge_source| N30
   N1 -->|methode_capitalisee| N42
   N1 -->|methode_capitalisee| N43
   N1 -->|methode_capitalisee| N44
@@ -2141,7 +2223,7 @@ flowchart TD
 
 ## Issues historiques — tranche 4
 
-42 nœuds · 54 relations
+42 nœuds · 62 relations
 
 ```mermaid
 flowchart TD
@@ -2193,6 +2275,14 @@ flowchart TD
   N18 -->|reference_explicite_non_semantique| N15
   N23 -->|reference_explicite_non_semantique| N18
   N1 -->|historical_origin| N18
+  N1 -->|knowledge_source| N12
+  N1 -->|knowledge_source| N14
+  N1 -->|knowledge_source| N16
+  N1 -->|knowledge_source| N17
+  N1 -->|knowledge_source| N19
+  N1 -->|knowledge_source| N18
+  N1 -->|experience_source| N18
+  N1 -->|related_workstream| N18
   N1 -->|methode_capitalisee| N24
   N1 -->|methode_capitalisee| N25
   N1 -->|methode_capitalisee| N26
@@ -2478,71 +2568,71 @@ flowchart TD
 
 ### `METHOD:CAPABILITY-ADDITIVE`
 
-80 nœuds · 119 relations · troncature : oui
+80 nœuds · 133 relations · troncature : oui
 
 ```mermaid
 flowchart TD
   M1["WT-PROJECT-MCP-001 - Projet MCP"]
   M2["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 - MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M3["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
-  M4["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
-  M5["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M6["PR-502 - PR #502"]
-  M7["PR-504 - PR #504"]
-  M8["PR-511 - PR #511"]
-  M9["PR-507 - PR #507"]
-  M10["PR-524 - PR #524"]
-  M11["PR-525 - PR #525"]
-  M12["PR-514 - PR #514"]
-  M13["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
-  M14["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
-  M15["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
-  M16["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
-  M17["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
-  M18["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
-  M19["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
-  M20["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
-  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
-  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
-  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
-  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
-  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07 - OSINT-07 Parcours de découverte"]
-  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08 - OSINT-08 Méthodes de développement"]
-  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09 - OSINT-09 Modèles d’intégration"]
-  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12 - OSINT-12 Stratégies de tests"]
-  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13 - OSINT-13 Méthodes de livraison"]
-  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
-  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
-  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
-  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
-  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
-  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
-  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
-  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
-  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
-  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
-  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
-  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
-  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
-  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
-  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
-  M45["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
-  M46["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
-  M47["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
-  M48["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
-  M49["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
-  M50["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21 - STATE-21 governance"]
-  M51["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22 - STATE-22 continuity"]
-  M52["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23 - STATE-23 incidents and resolutions"]
-  M53["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24 - STATE-24 knowledge coverage"]
-  M54["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
-  M55["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
-  M56["FAMILY-03 - FAMILY-03 Ajout de module"]
-  M57["FAMILY-04 - FAMILY-04 Extension de module"]
-  M58["FAMILY-05 - FAMILY-05 Intervention chirurgicale"]
-  M59["FAMILY-06 - FAMILY-06 Correction de bug"]
-  M60["FAMILY-07 - FAMILY-07 Résolution d'incident"]
-  M61["FAMILY-08 - FAMILY-08 Audit général"]
+  M3["ISSUE-177 - #177 PROGRAM INTAKE GIT/GITHUB CAPABILITY COMPLETION — governed full control plane"]
+  M4["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
+  M5["ISSUE-236 - #236 PROGRAM INTAKE MCP SUPER ADMIN COCKPIT — total governed control-plane frontend"]
+  M6["ISSUE-313 - #313 PROGRAM INTAKE MCP AGENT BUS LIVE — communication gouvernée inter-agents"]
+  M7["ISSUE-346 - #346 P1 — Persistance OAuth gouvernée : codes atomiques, sessions et renouvellement"]
+  M8["ISSUE-349 - #349 Évolution additive — provisionnement S1/S2 : domaines, répertoires, GitHub et archivage"]
+  M9["ISSUE-397 - #397 DESIGN WT-LE-WORK-20261111-001 Travail récursif ID + mémoire — registre et parcours fondateurs Loop Engineering"]
+  M10["ISSUE-425 - #425 CUG/GRT/GRGS — raccorder les parcours d'admission réels au frontend sans régression"]
+  M11["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
+  M12["ISSUE-492 - #492 PROGRAM INTAKE MCP AILM — gestion autonome des capacités, sauvegardes, maintenance et rétention"]
+  M13["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
+  M14["PR-502 - PR #502"]
+  M15["PR-504 - PR #504"]
+  M16["PR-511 - PR #511"]
+  M17["PR-507 - PR #507"]
+  M18["PR-524 - PR #524"]
+  M19["PR-525 - PR #525"]
+  M20["PR-514 - PR #514"]
+  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
+  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
+  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
+  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
+  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
+  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
+  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
+  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
+  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
+  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
+  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
+  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
+  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07 - OSINT-07 Parcours de découverte"]
+  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08 - OSINT-08 Méthodes de développement"]
+  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09 - OSINT-09 Modèles d’intégration"]
+  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12 - OSINT-12 Stratégies de tests"]
+  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13 - OSINT-13 Méthodes de livraison"]
+  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
+  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
+  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
+  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
+  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
+  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
+  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
+  M45["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
+  M46["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
+  M47["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
+  M48["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
+  M49["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
+  M50["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
+  M51["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
+  M52["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
+  M53["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
+  M54["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
+  M55["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
+  M56["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
+  M57["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
+  M58["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21 - STATE-21 governance"]
+  M59["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22 - STATE-22 continuity"]
+  M60["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
+  M61["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
   M62["FAMILY-34 - FAMILY-34 Construction des tests"]
   M63["FAMILY-35 - FAMILY-35 Non-régression"]
   M64["FAMILY-36 - FAMILY-36 CI"]
@@ -2563,40 +2653,46 @@ flowchart TD
   M79["SOURCE:tests/capabilityCatalogueTools.test.ts - tests/capabilityCatalogueTools.test.ts"]
   M80["SOURCE:tests/capabilityDiscoveryProjection.test.ts - tests/capabilityDiscoveryProjection.test.ts"]
   M1 -->|parent_direct| M2
-  M2 -->|autorite_propre| M5
-  M2 -->|origine_historique_non_parent| M4
-  M5 -->|reference_explicite_non_semantique| M4
-  M5 -->|reference_explicite_non_semantique| M11
-  M2 -->|historical_origin| M4
-  M2 -->|knowledge_publication_foundation| M10
-  M2 -->|publication_dependency_reconcile_queue| M11
-  M2 -->|method_source_not_universal_parent| M3
-  M2 -->|method_source_not_universal_parent| M12
-  M2 -->|axe| M13
-  M2 -->|axe| M14
-  M2 -->|axe| M15
-  M2 -->|axe| M16
-  M2 -->|axe| M17
-  M2 -->|axe| M18
-  M2 -->|axe| M19
-  M2 -->|axe| M20
+  M2 -->|autorite_propre| M13
+  M2 -->|origine_historique_non_parent| M11
+  M6 -->|reference_explicite_non_semantique| M4
+  M9 -->|reference_explicite_non_semantique| M9
+  M13 -->|reference_explicite_non_semantique| M11
+  M13 -->|reference_explicite_non_semantique| M19
+  M2 -->|historical_origin| M11
+  M2 -->|knowledge_publication_foundation| M18
+  M2 -->|publication_dependency_reconcile_queue| M19
+  M2 -->|method_source_not_universal_parent| M4
+  M2 -->|method_source_not_universal_parent| M20
+  M2 -->|knowledge_source| M4
+  M2 -->|knowledge_source| M3
+  M2 -->|knowledge_source| M5
+  M2 -->|knowledge_source| M6
+  M2 -->|knowledge_source| M7
+  M2 -->|knowledge_source| M8
+  M2 -->|knowledge_source| M9
+  M2 -->|knowledge_source| M10
+  M2 -->|knowledge_source| M12
+  M2 -->|knowledge_source| M11
+  M2 -->|experience_source| M11
+  M2 -->|related_workstream| M11
   M2 -->|axe| M21
   M2 -->|axe| M22
   M2 -->|axe| M23
   M2 -->|axe| M24
-  M16 -->|lot| M25
-  M17 -->|lot| M26
-  M18 -->|lot| M27
-  M17 -->|lot| M28
-  M17 -->|lot| M29
-  M2 -->|dimension| M30
-  M2 -->|dimension| M31
-  M2 -->|dimension| M32
-  M2 -->|dimension| M33
-  M2 -->|dimension| M34
-  M2 -->|dimension| M35
-  M2 -->|dimension| M36
-  M2 -->|dimension| M37
+  M2 -->|axe| M25
+  M2 -->|axe| M26
+  M2 -->|axe| M27
+  M2 -->|axe| M28
+  M2 -->|axe| M29
+  M2 -->|axe| M30
+  M2 -->|axe| M31
+  M2 -->|axe| M32
+  M24 -->|lot| M33
+  M25 -->|lot| M34
+  M26 -->|lot| M35
+  M25 -->|lot| M36
+  M25 -->|lot| M37
   M2 -->|dimension| M38
   M2 -->|dimension| M39
   M2 -->|dimension| M40
@@ -2613,12 +2709,12 @@ flowchart TD
   M2 -->|dimension| M51
   M2 -->|dimension| M52
   M2 -->|dimension| M53
-  M2 -->|famille| M54
-  M2 -->|famille| M55
-  M2 -->|famille| M56
-  M2 -->|famille| M57
-  M2 -->|famille| M58
-  M2 -->|famille| M59
+  M2 -->|dimension| M54
+  M2 -->|dimension| M55
+  M2 -->|dimension| M56
+  M2 -->|dimension| M57
+  M2 -->|dimension| M58
+  M2 -->|dimension| M59
   M2 -->|famille| M60
   M2 -->|famille| M61
   M2 -->|famille| M62
@@ -2626,11 +2722,11 @@ flowchart TD
   M2 -->|famille| M64
   M2 -->|famille| M65
   M2 -->|methode_capitalisee| M67
-  M67 -->|source_issue| M3
-  M67 -->|source_pr| M6
-  M67 -->|source_pr| M7
-  M67 -->|source_pr| M8
-  M67 -->|source_pr| M9
+  M67 -->|source_issue| M4
+  M67 -->|source_pr| M14
+  M67 -->|source_pr| M15
+  M67 -->|source_pr| M16
+  M67 -->|source_pr| M17
   M67 -->|preuve_ou_provenance| M68
   M67 -->|preuve_ou_provenance| M69
   M67 -->|preuve_ou_provenance| M70
@@ -2645,32 +2741,40 @@ flowchart TD
   M67 -->|positionnement_candidat| M78
   M67 -->|positionnement_candidat| M79
   M67 -->|positionnement_candidat| M80
-  M25 -->|methode_candidate| M67
-  M26 -->|methode_candidate| M67
-  M27 -->|methode_candidate| M67
-  M28 -->|methode_candidate| M67
-  M29 -->|methode_candidate| M67
-  M30 -->|methode_candidate| M67
-  M32 -->|methode_candidate| M67
   M33 -->|methode_candidate| M67
-  M42 -->|methode_candidate| M67
-  M44 -->|methode_candidate| M67
-  M48 -->|methode_candidate| M67
-  M49 -->|methode_candidate| M67
-  M54 -->|methode_candidate| M67
-  M55 -->|methode_candidate| M67
+  M34 -->|methode_candidate| M67
+  M35 -->|methode_candidate| M67
+  M36 -->|methode_candidate| M67
+  M37 -->|methode_candidate| M67
+  M38 -->|methode_candidate| M67
+  M40 -->|methode_candidate| M67
+  M41 -->|methode_candidate| M67
+  M50 -->|methode_candidate| M67
+  M52 -->|methode_candidate| M67
+  M56 -->|methode_candidate| M67
+  M57 -->|methode_candidate| M67
+  M60 -->|methode_candidate| M67
+  M61 -->|methode_candidate| M67
   M62 -->|methode_candidate| M67
   M63 -->|methode_candidate| M67
   M64 -->|methode_candidate| M67
   M65 -->|methode_candidate| M67
   M2 -->|issue_observee_ou_reference| M3
-  M2 -->|pr_referencee| M6
-  M2 -->|pr_referencee| M7
-  M2 -->|pr_referencee| M8
-  M2 -->|pr_referencee| M9
-  M2 -->|pr_referencee| M10
-  M2 -->|pr_referencee| M11
-  M2 -->|pr_referencee| M12
+  M2 -->|issue_observee_ou_reference| M4
+  M2 -->|issue_observee_ou_reference| M5
+  M2 -->|issue_observee_ou_reference| M6
+  M2 -->|issue_observee_ou_reference| M7
+  M2 -->|issue_observee_ou_reference| M8
+  M2 -->|issue_observee_ou_reference| M9
+  M2 -->|issue_observee_ou_reference| M10
+  M2 -->|issue_observee_ou_reference| M12
+  M2 -->|pr_referencee| M14
+  M2 -->|pr_referencee| M15
+  M2 -->|pr_referencee| M16
+  M2 -->|pr_referencee| M17
+  M2 -->|pr_referencee| M18
+  M2 -->|pr_referencee| M19
+  M2 -->|pr_referencee| M20
   M2 -->|source_referencee| M76
   M2 -->|source_referencee| M77
   M2 -->|source_referencee| M78
@@ -2685,69 +2789,69 @@ flowchart TD
 
 ### `PR-511`
 
-80 nœuds · 128 relations · troncature : oui
+80 nœuds · 150 relations · troncature : oui
 
 ```mermaid
 flowchart TD
   M1["WT-PROJECT-MCP-001 - Projet MCP"]
   M2["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 - MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M3["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
-  M4["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
-  M5["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M6["PR-502 - PR #502"]
-  M7["PR-504 - PR #504"]
-  M8["PR-511 - PR #511"]
-  M9["PR-507 - PR #507"]
-  M10["PR-524 - PR #524"]
-  M11["PR-525 - PR #525"]
-  M12["PR-514 - PR #514"]
-  M13["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
-  M14["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
-  M15["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
-  M16["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
-  M17["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
-  M18["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
-  M19["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
-  M20["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
-  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
-  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
-  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
-  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
-  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07 - OSINT-07 Parcours de découverte"]
-  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08 - OSINT-08 Méthodes de développement"]
-  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09 - OSINT-09 Modèles d’intégration"]
-  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12 - OSINT-12 Stratégies de tests"]
-  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13 - OSINT-13 Méthodes de livraison"]
-  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
-  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
-  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
-  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
-  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
-  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
-  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
-  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
-  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
-  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
-  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
-  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
-  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
-  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
-  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
-  M45["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
-  M46["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
-  M47["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
-  M48["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
-  M49["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
-  M50["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21 - STATE-21 governance"]
-  M51["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22 - STATE-22 continuity"]
-  M52["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23 - STATE-23 incidents and resolutions"]
-  M53["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24 - STATE-24 knowledge coverage"]
-  M54["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
-  M55["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
-  M56["FAMILY-03 - FAMILY-03 Ajout de module"]
-  M57["FAMILY-04 - FAMILY-04 Extension de module"]
-  M58["FAMILY-05 - FAMILY-05 Intervention chirurgicale"]
-  M59["FAMILY-06 - FAMILY-06 Correction de bug"]
+  M3["ISSUE-177 - #177 PROGRAM INTAKE GIT/GITHUB CAPABILITY COMPLETION — governed full control plane"]
+  M4["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
+  M5["ISSUE-236 - #236 PROGRAM INTAKE MCP SUPER ADMIN COCKPIT — total governed control-plane frontend"]
+  M6["ISSUE-313 - #313 PROGRAM INTAKE MCP AGENT BUS LIVE — communication gouvernée inter-agents"]
+  M7["ISSUE-346 - #346 P1 — Persistance OAuth gouvernée : codes atomiques, sessions et renouvellement"]
+  M8["ISSUE-349 - #349 Évolution additive — provisionnement S1/S2 : domaines, répertoires, GitHub et archivage"]
+  M9["ISSUE-397 - #397 DESIGN WT-LE-WORK-20261111-001 Travail récursif ID + mémoire — registre et parcours fondateurs Loop Engineering"]
+  M10["ISSUE-425 - #425 CUG/GRT/GRGS — raccorder les parcours d'admission réels au frontend sans régression"]
+  M11["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
+  M12["ISSUE-492 - #492 PROGRAM INTAKE MCP AILM — gestion autonome des capacités, sauvegardes, maintenance et rétention"]
+  M13["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
+  M14["PR-502 - PR #502"]
+  M15["PR-504 - PR #504"]
+  M16["PR-511 - PR #511"]
+  M17["PR-507 - PR #507"]
+  M18["PR-524 - PR #524"]
+  M19["PR-525 - PR #525"]
+  M20["PR-514 - PR #514"]
+  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
+  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
+  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
+  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
+  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
+  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
+  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
+  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
+  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
+  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
+  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
+  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
+  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07 - OSINT-07 Parcours de découverte"]
+  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08 - OSINT-08 Méthodes de développement"]
+  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09 - OSINT-09 Modèles d’intégration"]
+  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12 - OSINT-12 Stratégies de tests"]
+  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13 - OSINT-13 Méthodes de livraison"]
+  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
+  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
+  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
+  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
+  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
+  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
+  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
+  M45["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
+  M46["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
+  M47["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
+  M48["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
+  M49["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
+  M50["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
+  M51["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
+  M52["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
+  M53["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
+  M54["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
+  M55["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
+  M56["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
+  M57["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
+  M58["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
+  M59["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
   M60["FAMILY-34 - FAMILY-34 Construction des tests"]
   M61["FAMILY-35 - FAMILY-35 Non-régression"]
   M62["FAMILY-36 - FAMILY-36 CI"]
@@ -2770,19 +2874,267 @@ flowchart TD
   M79["MESH:repository - repository"]
   M80["COMMIT:15524560438a82a45868a77093d3a2f803e549cb - 15524560438a82a45868a77093d3a2f803e549cb"]
   M1 -->|parent_direct| M2
-  M2 -->|autorite_propre| M5
-  M2 -->|origine_historique_non_parent| M4
-  M5 -->|reference_explicite_non_semantique| M4
-  M5 -->|reference_explicite_non_semantique| M11
-  M2 -->|historical_origin| M4
-  M2 -->|knowledge_publication_foundation| M10
-  M2 -->|publication_dependency_reconcile_queue| M11
-  M2 -->|method_source_not_universal_parent| M3
-  M2 -->|method_source_not_universal_parent| M12
-  M2 -->|axe| M13
-  M2 -->|axe| M14
-  M2 -->|axe| M15
-  M2 -->|axe| M16
+  M2 -->|autorite_propre| M13
+  M2 -->|origine_historique_non_parent| M11
+  M6 -->|reference_explicite_non_semantique| M4
+  M9 -->|reference_explicite_non_semantique| M9
+  M13 -->|reference_explicite_non_semantique| M11
+  M13 -->|reference_explicite_non_semantique| M19
+  M2 -->|historical_origin| M11
+  M2 -->|knowledge_publication_foundation| M18
+  M2 -->|publication_dependency_reconcile_queue| M19
+  M2 -->|method_source_not_universal_parent| M4
+  M2 -->|method_source_not_universal_parent| M20
+  M2 -->|knowledge_source| M4
+  M2 -->|knowledge_source| M3
+  M2 -->|knowledge_source| M5
+  M2 -->|knowledge_source| M6
+  M2 -->|knowledge_source| M7
+  M2 -->|knowledge_source| M8
+  M2 -->|knowledge_source| M9
+  M2 -->|knowledge_source| M10
+  M2 -->|knowledge_source| M12
+  M2 -->|knowledge_source| M11
+  M2 -->|experience_source| M11
+  M2 -->|related_workstream| M11
+  M2 -->|axe| M21
+  M2 -->|axe| M22
+  M2 -->|axe| M23
+  M2 -->|axe| M24
+  M2 -->|axe| M25
+  M2 -->|axe| M26
+  M2 -->|axe| M27
+  M2 -->|axe| M28
+  M2 -->|axe| M29
+  M2 -->|axe| M30
+  M2 -->|axe| M31
+  M2 -->|axe| M32
+  M24 -->|lot| M33
+  M25 -->|lot| M34
+  M26 -->|lot| M35
+  M25 -->|lot| M36
+  M25 -->|lot| M37
+  M2 -->|dimension| M38
+  M2 -->|dimension| M39
+  M2 -->|dimension| M40
+  M2 -->|dimension| M41
+  M2 -->|dimension| M42
+  M2 -->|dimension| M43
+  M2 -->|dimension| M44
+  M2 -->|dimension| M45
+  M2 -->|dimension| M46
+  M2 -->|dimension| M47
+  M2 -->|dimension| M48
+  M2 -->|dimension| M49
+  M2 -->|dimension| M50
+  M2 -->|dimension| M51
+  M2 -->|dimension| M52
+  M2 -->|dimension| M53
+  M2 -->|dimension| M54
+  M2 -->|dimension| M55
+  M2 -->|dimension| M56
+  M2 -->|dimension| M57
+  M2 -->|famille| M58
+  M2 -->|famille| M59
+  M2 -->|famille| M60
+  M2 -->|famille| M61
+  M2 -->|famille| M62
+  M2 -->|famille| M63
+  M2 -->|methode_capitalisee| M65
+  M65 -->|source_issue| M4
+  M65 -->|source_pr| M14
+  M65 -->|source_pr| M15
+  M65 -->|source_pr| M16
+  M65 -->|source_pr| M17
+  M65 -->|preuve_ou_provenance| M66
+  M65 -->|preuve_ou_provenance| M67
+  M65 -->|preuve_ou_provenance| M68
+  M65 -->|preuve_ou_provenance| M69
+  M65 -->|preuve_ou_provenance| M70
+  M65 -->|preuve_ou_provenance| M71
+  M65 -->|preuve_ou_provenance| M72
+  M65 -->|preuve_ou_provenance| M73
+  M65 -->|preuve_ou_provenance| M64
+  M65 -->|positionnement_candidat| M74
+  M65 -->|positionnement_candidat| M75
+  M65 -->|positionnement_candidat| M76
+  M65 -->|positionnement_candidat| M77
+  M65 -->|positionnement_candidat| M78
+  M33 -->|methode_candidate| M65
+  M34 -->|methode_candidate| M65
+  M35 -->|methode_candidate| M65
+  M36 -->|methode_candidate| M65
+  M37 -->|methode_candidate| M65
+  M38 -->|methode_candidate| M65
+  M40 -->|methode_candidate| M65
+  M41 -->|methode_candidate| M65
+  M50 -->|methode_candidate| M65
+  M52 -->|methode_candidate| M65
+  M56 -->|methode_candidate| M65
+  M57 -->|methode_candidate| M65
+  M58 -->|methode_candidate| M65
+  M59 -->|methode_candidate| M65
+  M60 -->|methode_candidate| M65
+  M61 -->|methode_candidate| M65
+  M62 -->|methode_candidate| M65
+  M63 -->|methode_candidate| M65
+  M2 -->|issue_observee_ou_reference| M3
+  M2 -->|issue_observee_ou_reference| M4
+  M2 -->|issue_observee_ou_reference| M5
+  M2 -->|issue_observee_ou_reference| M6
+  M2 -->|issue_observee_ou_reference| M7
+  M2 -->|issue_observee_ou_reference| M8
+  M2 -->|issue_observee_ou_reference| M9
+  M2 -->|issue_observee_ou_reference| M10
+  M2 -->|issue_observee_ou_reference| M12
+  M2 -->|pr_referencee| M14
+  M2 -->|pr_referencee| M15
+  M2 -->|pr_referencee| M16
+  M2 -->|pr_referencee| M17
+  M2 -->|pr_referencee| M18
+  M2 -->|pr_referencee| M19
+  M2 -->|pr_referencee| M20
+  M2 -->|source_referencee| M74
+  M2 -->|source_referencee| M75
+  M2 -->|source_referencee| M76
+  M2 -->|source_referencee| M77
+  M2 -->|source_referencee| M78
+  M2 -->|layer| M79
+  M76 -->|static_import| M75
+  M74 -->|static_import| M76
+  M74 -->|static_import| M75
+  M77 -->|test_imports| M75
+  M78 -->|test_imports| M76
+  M79 -->|issue_metadata| M3
+  M79 -->|issue_metadata| M4
+  M79 -->|issue_metadata| M5
+  M79 -->|issue_metadata| M6
+  M79 -->|issue_metadata| M7
+  M79 -->|issue_metadata| M8
+  M79 -->|issue_metadata| M9
+  M79 -->|issue_metadata| M10
+  M79 -->|issue_metadata| M11
+  M79 -->|issue_metadata| M12
+  M79 -->|pr_metadata| M14
+  M79 -->|pr_metadata| M15
+  M79 -->|pr_metadata| M17
+  M79 -->|pr_metadata| M16
+  M16 -->|pr_head| M80
+  M79 -->|pr_metadata| M20
+  M79 -->|pr_metadata| M18
+  M79 -->|pr_metadata| M19
+```
+
+### `ISSUE-529`
+
+80 nœuds · 101 relations · troncature : oui
+
+```mermaid
+flowchart TD
+  M1["WT-PROJECT-MCP-001 - Projet MCP"]
+  M2["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 - MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
+  M3["ISSUE-177 - #177 PROGRAM INTAKE GIT/GITHUB CAPABILITY COMPLETION — governed full control plane"]
+  M4["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
+  M5["ISSUE-236 - #236 PROGRAM INTAKE MCP SUPER ADMIN COCKPIT — total governed control-plane frontend"]
+  M6["ISSUE-313 - #313 PROGRAM INTAKE MCP AGENT BUS LIVE — communication gouvernée inter-agents"]
+  M7["ISSUE-346 - #346 P1 — Persistance OAuth gouvernée : codes atomiques, sessions et renouvellement"]
+  M8["ISSUE-349 - #349 Évolution additive — provisionnement S1/S2 : domaines, répertoires, GitHub et archivage"]
+  M9["ISSUE-397 - #397 DESIGN WT-LE-WORK-20261111-001 Travail récursif ID + mémoire — registre et parcours fondateurs Loop Engineering"]
+  M10["ISSUE-425 - #425 CUG/GRT/GRGS — raccorder les parcours d'admission réels au frontend sans régression"]
+  M11["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
+  M12["ISSUE-492 - #492 PROGRAM INTAKE MCP AILM — gestion autonome des capacités, sauvegardes, maintenance et rétention"]
+  M13["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
+  M14["PR-524 - PR #524"]
+  M15["PR-525 - PR #525"]
+  M16["PR-514 - PR #514"]
+  M17["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
+  M18["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
+  M19["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
+  M20["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
+  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
+  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
+  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
+  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
+  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
+  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
+  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
+  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
+  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
+  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
+  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
+  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
+  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
+  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
+  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
+  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
+  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
+  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
+  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
+  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
+  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
+  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
+  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
+  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
+  M45["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
+  M46["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
+  M47["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
+  M48["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
+  M49["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21 - STATE-21 governance"]
+  M50["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22 - STATE-22 continuity"]
+  M51["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23 - STATE-23 incidents and resolutions"]
+  M52["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24 - STATE-24 knowledge coverage"]
+  M53["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
+  M54["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
+  M55["FAMILY-03 - FAMILY-03 Ajout de module"]
+  M56["FAMILY-04 - FAMILY-04 Extension de module"]
+  M57["FAMILY-05 - FAMILY-05 Intervention chirurgicale"]
+  M58["FAMILY-06 - FAMILY-06 Correction de bug"]
+  M59["FAMILY-07 - FAMILY-07 Résolution d'incident"]
+  M60["FAMILY-08 - FAMILY-08 Audit général"]
+  M61["FAMILY-09 - FAMILY-09 Audit ciblé"]
+  M62["FAMILY-10 - FAMILY-10 Audit architectural"]
+  M63["FAMILY-11 - FAMILY-11 Audit de sécurité"]
+  M64["FAMILY-12 - FAMILY-12 Audit fonctionnel"]
+  M65["FAMILY-13 - FAMILY-13 Audit documentaire"]
+  M66["FAMILY-14 - FAMILY-14 Alignement GitHub/serveur"]
+  M67["FAMILY-15 - FAMILY-15 Alignement code/runtime"]
+  M68["FAMILY-16 - FAMILY-16 Alignement documentaire"]
+  M69["FAMILY-17 - FAMILY-17 Réconciliation globale"]
+  M70["FAMILY-18 - FAMILY-18 Reprise de chantier"]
+  M71["FAMILY-19 - FAMILY-19 Reprise de PR"]
+  M72["FAMILY-20 - FAMILY-20 Intégration de développements parallèles"]
+  M73["FAMILY-21 - FAMILY-21 Authentification"]
+  M74["FAMILY-22 - FAMILY-22 Continuité des connexions"]
+  M75["FAMILY-23 - FAMILY-23 Gestion des identités"]
+  M76["FAMILY-24 - FAMILY-24 Gestion des sessions"]
+  M77["FAMILY-25 - FAMILY-25 Gestion des tâches"]
+  M78["FAMILY-26 - FAMILY-26 Communication inter-agents"]
+  M79["FAMILY-27 - FAMILY-27 Évolution du cockpit"]
+  M80["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PROMPT - Prompt permanent de continuation"]
+  M1 -->|parent_direct| M2
+  M2 -->|autorite_propre| M13
+  M2 -->|origine_historique_non_parent| M11
+  M6 -->|reference_explicite_non_semantique| M4
+  M9 -->|reference_explicite_non_semantique| M9
+  M13 -->|reference_explicite_non_semantique| M11
+  M13 -->|reference_explicite_non_semantique| M15
+  M2 -->|historical_origin| M11
+  M2 -->|knowledge_publication_foundation| M14
+  M2 -->|publication_dependency_reconcile_queue| M15
+  M2 -->|method_source_not_universal_parent| M4
+  M2 -->|method_source_not_universal_parent| M16
+  M2 -->|knowledge_source| M4
+  M2 -->|knowledge_source| M3
+  M2 -->|knowledge_source| M5
+  M2 -->|knowledge_source| M6
+  M2 -->|knowledge_source| M7
+  M2 -->|knowledge_source| M8
+  M2 -->|knowledge_source| M9
+  M2 -->|knowledge_source| M10
+  M2 -->|knowledge_source| M12
+  M2 -->|knowledge_source| M11
+  M2 -->|experience_source| M11
+  M2 -->|related_workstream| M11
   M2 -->|axe| M17
   M2 -->|axe| M18
   M2 -->|axe| M19
@@ -2791,11 +3143,11 @@ flowchart TD
   M2 -->|axe| M22
   M2 -->|axe| M23
   M2 -->|axe| M24
-  M16 -->|lot| M25
-  M17 -->|lot| M26
-  M18 -->|lot| M27
-  M17 -->|lot| M28
-  M17 -->|lot| M29
+  M2 -->|axe| M25
+  M2 -->|axe| M26
+  M2 -->|axe| M27
+  M2 -->|axe| M28
+  M2 -->|dimension| M29
   M2 -->|dimension| M30
   M2 -->|dimension| M31
   M2 -->|dimension| M32
@@ -2819,226 +3171,6 @@ flowchart TD
   M2 -->|dimension| M50
   M2 -->|dimension| M51
   M2 -->|dimension| M52
-  M2 -->|dimension| M53
-  M2 -->|famille| M54
-  M2 -->|famille| M55
-  M2 -->|famille| M56
-  M2 -->|famille| M57
-  M2 -->|famille| M58
-  M2 -->|famille| M59
-  M2 -->|famille| M60
-  M2 -->|famille| M61
-  M2 -->|famille| M62
-  M2 -->|famille| M63
-  M2 -->|methode_capitalisee| M65
-  M65 -->|source_issue| M3
-  M65 -->|source_pr| M6
-  M65 -->|source_pr| M7
-  M65 -->|source_pr| M8
-  M65 -->|source_pr| M9
-  M65 -->|preuve_ou_provenance| M66
-  M65 -->|preuve_ou_provenance| M67
-  M65 -->|preuve_ou_provenance| M68
-  M65 -->|preuve_ou_provenance| M69
-  M65 -->|preuve_ou_provenance| M70
-  M65 -->|preuve_ou_provenance| M71
-  M65 -->|preuve_ou_provenance| M72
-  M65 -->|preuve_ou_provenance| M73
-  M65 -->|preuve_ou_provenance| M64
-  M65 -->|positionnement_candidat| M74
-  M65 -->|positionnement_candidat| M75
-  M65 -->|positionnement_candidat| M76
-  M65 -->|positionnement_candidat| M77
-  M65 -->|positionnement_candidat| M78
-  M25 -->|methode_candidate| M65
-  M26 -->|methode_candidate| M65
-  M27 -->|methode_candidate| M65
-  M28 -->|methode_candidate| M65
-  M29 -->|methode_candidate| M65
-  M30 -->|methode_candidate| M65
-  M32 -->|methode_candidate| M65
-  M33 -->|methode_candidate| M65
-  M42 -->|methode_candidate| M65
-  M44 -->|methode_candidate| M65
-  M48 -->|methode_candidate| M65
-  M49 -->|methode_candidate| M65
-  M54 -->|methode_candidate| M65
-  M55 -->|methode_candidate| M65
-  M60 -->|methode_candidate| M65
-  M61 -->|methode_candidate| M65
-  M62 -->|methode_candidate| M65
-  M63 -->|methode_candidate| M65
-  M2 -->|issue_observee_ou_reference| M3
-  M2 -->|pr_referencee| M6
-  M2 -->|pr_referencee| M7
-  M2 -->|pr_referencee| M8
-  M2 -->|pr_referencee| M9
-  M2 -->|pr_referencee| M10
-  M2 -->|pr_referencee| M11
-  M2 -->|pr_referencee| M12
-  M2 -->|source_referencee| M74
-  M2 -->|source_referencee| M75
-  M2 -->|source_referencee| M76
-  M2 -->|source_referencee| M77
-  M2 -->|source_referencee| M78
-  M2 -->|layer| M79
-  M76 -->|static_import| M75
-  M74 -->|static_import| M76
-  M74 -->|static_import| M75
-  M77 -->|test_imports| M75
-  M78 -->|test_imports| M76
-  M79 -->|issue_metadata| M3
-  M79 -->|issue_metadata| M4
-  M79 -->|pr_metadata| M6
-  M79 -->|pr_metadata| M7
-  M79 -->|pr_metadata| M9
-  M79 -->|pr_metadata| M8
-  M8 -->|pr_head| M80
-  M79 -->|pr_metadata| M12
-  M79 -->|pr_metadata| M10
-  M79 -->|pr_metadata| M11
-```
-
-### `ISSUE-529`
-
-80 nœuds · 87 relations · troncature : oui
-
-```mermaid
-flowchart TD
-  M1["WT-PROJECT-MCP-001 - Projet MCP"]
-  M2["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 - MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M3["ISSUE-235 - #235 PROGRAM INTAKE MCP COMPLETE-TO-TERMINAL — continuous governed completion"]
-  M4["ISSUE-441 - #441 CHANTIER WT-MCP-GLOBAL-RECONCILIATION-20261121-01 Réconciliation globale continue — GitHub, runtime, documentation, registres et E2"]
-  M5["ISSUE-529 - #529 CHANTIER TECHNIQUE AUTONOME WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK"]
-  M6["PR-524 - PR #524"]
-  M7["PR-525 - PR #525"]
-  M8["PR-514 - PR #514"]
-  M9["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION - OSINT-ACQUISITION Acquisition des sources"]
-  M10["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE - OSINT-STRUCTURE Code, architecture et capacités"]
-  M11["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY - OSINT-HISTORY Historique GitHub et commits"]
-  M12["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE - OSINT-EXPERIENCE Capitalisation des parcours"]
-  M13["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS - OSINT-METHODS Méthodes de développement, audit, tests et livraison"]
-  M14["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION - OSINT-INTEGRATION Modèles de positionnement et intégration"]
-  M15["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME - OSINT-RUNTIME Rapprochement code, infrastructure et runtime"]
-  M16["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE - OSINT-INTELLIGENCE Résolution des intentions et des inconnues"]
-  M17["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION - OSINT-RESTITUTION Restitution intelligente"]
-  M18["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
-  M19["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH - OSINT-REFRESH Actualisation et maintenance"]
-  M20["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
-  M21["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01 - STATE-01 source code"]
-  M22["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02 - STATE-02 architecture"]
-  M23["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03 - STATE-03 capabilities"]
-  M24["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04 - STATE-04 dependencies"]
-  M25["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05 - STATE-05 GitHub repository"]
-  M26["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06 - STATE-06 servers"]
-  M27["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07 - STATE-07 runtime"]
-  M28["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08 - STATE-08 integrations"]
-  M29["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09 - STATE-09 programs"]
-  M30["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10 - STATE-10 work"]
-  M31["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11 - STATE-11 candidate developments"]
-  M32["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12 - STATE-12 historical developments"]
-  M33["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13 - STATE-13 discovery"]
-  M34["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14 - STATE-14 understanding"]
-  M35["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15 - STATE-15 positioning"]
-  M36["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16 - STATE-16 intervention"]
-  M37["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17 - STATE-17 audit"]
-  M38["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18 - STATE-18 alignment"]
-  M39["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19 - STATE-19 tests"]
-  M40["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20 - STATE-20 delivery"]
-  M41["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21 - STATE-21 governance"]
-  M42["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22 - STATE-22 continuity"]
-  M43["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23 - STATE-23 incidents and resolutions"]
-  M44["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24 - STATE-24 knowledge coverage"]
-  M45["FAMILY-01 - FAMILY-01 Ajout d'une fonction MCP"]
-  M46["FAMILY-02 - FAMILY-02 Ajout groupé de fonctions"]
-  M47["FAMILY-03 - FAMILY-03 Ajout de module"]
-  M48["FAMILY-04 - FAMILY-04 Extension de module"]
-  M49["FAMILY-05 - FAMILY-05 Intervention chirurgicale"]
-  M50["FAMILY-06 - FAMILY-06 Correction de bug"]
-  M51["FAMILY-07 - FAMILY-07 Résolution d'incident"]
-  M52["FAMILY-08 - FAMILY-08 Audit général"]
-  M53["FAMILY-09 - FAMILY-09 Audit ciblé"]
-  M54["FAMILY-10 - FAMILY-10 Audit architectural"]
-  M55["FAMILY-11 - FAMILY-11 Audit de sécurité"]
-  M56["FAMILY-12 - FAMILY-12 Audit fonctionnel"]
-  M57["FAMILY-13 - FAMILY-13 Audit documentaire"]
-  M58["FAMILY-14 - FAMILY-14 Alignement GitHub/serveur"]
-  M59["FAMILY-15 - FAMILY-15 Alignement code/runtime"]
-  M60["FAMILY-16 - FAMILY-16 Alignement documentaire"]
-  M61["FAMILY-17 - FAMILY-17 Réconciliation globale"]
-  M62["FAMILY-18 - FAMILY-18 Reprise de chantier"]
-  M63["FAMILY-19 - FAMILY-19 Reprise de PR"]
-  M64["FAMILY-20 - FAMILY-20 Intégration de développements parallèles"]
-  M65["FAMILY-21 - FAMILY-21 Authentification"]
-  M66["FAMILY-22 - FAMILY-22 Continuité des connexions"]
-  M67["FAMILY-23 - FAMILY-23 Gestion des identités"]
-  M68["FAMILY-24 - FAMILY-24 Gestion des sessions"]
-  M69["FAMILY-25 - FAMILY-25 Gestion des tâches"]
-  M70["FAMILY-26 - FAMILY-26 Communication inter-agents"]
-  M71["FAMILY-27 - FAMILY-27 Évolution du cockpit"]
-  M72["FAMILY-28 - FAMILY-28 Provisionnement"]
-  M73["FAMILY-29 - FAMILY-29 Sauvegardes"]
-  M74["FAMILY-30 - FAMILY-30 Maintenance d'infrastructure"]
-  M75["FAMILY-31 - FAMILY-31 Automatisations"]
-  M76["FAMILY-32 - FAMILY-32 Repositories et CUG/GRT/GRGS"]
-  M77["FAMILY-33 - FAMILY-33 Développement multiprojet"]
-  M78["FAMILY-34 - FAMILY-34 Construction des tests"]
-  M79["FAMILY-35 - FAMILY-35 Non-régression"]
-  M80["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PROMPT - Prompt permanent de continuation"]
-  M1 -->|parent_direct| M2
-  M2 -->|autorite_propre| M5
-  M2 -->|origine_historique_non_parent| M4
-  M5 -->|reference_explicite_non_semantique| M4
-  M5 -->|reference_explicite_non_semantique| M7
-  M2 -->|historical_origin| M4
-  M2 -->|knowledge_publication_foundation| M6
-  M2 -->|publication_dependency_reconcile_queue| M7
-  M2 -->|method_source_not_universal_parent| M3
-  M2 -->|method_source_not_universal_parent| M8
-  M2 -->|axe| M9
-  M2 -->|axe| M10
-  M2 -->|axe| M11
-  M2 -->|axe| M12
-  M2 -->|axe| M13
-  M2 -->|axe| M14
-  M2 -->|axe| M15
-  M2 -->|axe| M16
-  M2 -->|axe| M17
-  M2 -->|axe| M18
-  M2 -->|axe| M19
-  M2 -->|axe| M20
-  M2 -->|dimension| M21
-  M2 -->|dimension| M22
-  M2 -->|dimension| M23
-  M2 -->|dimension| M24
-  M2 -->|dimension| M25
-  M2 -->|dimension| M26
-  M2 -->|dimension| M27
-  M2 -->|dimension| M28
-  M2 -->|dimension| M29
-  M2 -->|dimension| M30
-  M2 -->|dimension| M31
-  M2 -->|dimension| M32
-  M2 -->|dimension| M33
-  M2 -->|dimension| M34
-  M2 -->|dimension| M35
-  M2 -->|dimension| M36
-  M2 -->|dimension| M37
-  M2 -->|dimension| M38
-  M2 -->|dimension| M39
-  M2 -->|dimension| M40
-  M2 -->|dimension| M41
-  M2 -->|dimension| M42
-  M2 -->|dimension| M43
-  M2 -->|dimension| M44
-  M2 -->|famille| M45
-  M2 -->|famille| M46
-  M2 -->|famille| M47
-  M2 -->|famille| M48
-  M2 -->|famille| M49
-  M2 -->|famille| M50
-  M2 -->|famille| M51
-  M2 -->|famille| M52
   M2 -->|famille| M53
   M2 -->|famille| M54
   M2 -->|famille| M55
@@ -3067,11 +3199,19 @@ flowchart TD
   M2 -->|famille| M78
   M2 -->|famille| M79
   M2 -->|issue_observee_ou_reference| M3
-  M2 -->|pr_referencee| M6
-  M2 -->|pr_referencee| M7
-  M2 -->|pr_referencee| M8
+  M2 -->|issue_observee_ou_reference| M4
+  M2 -->|issue_observee_ou_reference| M5
+  M2 -->|issue_observee_ou_reference| M6
+  M2 -->|issue_observee_ou_reference| M7
+  M2 -->|issue_observee_ou_reference| M8
+  M2 -->|issue_observee_ou_reference| M9
+  M2 -->|issue_observee_ou_reference| M10
+  M2 -->|issue_observee_ou_reference| M12
+  M2 -->|pr_referencee| M14
+  M2 -->|pr_referencee| M15
+  M2 -->|pr_referencee| M16
   M2 -->|continuation| M80
-  M80 -->|relire_autorite| M5
+  M80 -->|relire_autorite| M13
 ```
 
 ## Enrichissement différentiel permanent
@@ -3102,3 +3242,7 @@ node --test knowledge/discovery/query.test.mjs
 Le delta sépare added, changed, notObserved et unchanged. Une non-observation n'est ni suppression ni réfutation. Les snapshots doivent rester accessibles et leurs preuves être rattachées à #529. Comparabilité limitée à la disponibilité des suppléments; pas de certification de couverture. Le publisher existant reste à raccorder au refresh des compléments; ne contourner ni les gates ni le défaut CI docs documenté dans CP-004-A-E1. Le mode mesh ne publie aucune donnée runtime privée.
 
 Dernier diagnostic technique consommé : [CP-004-D](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795537313). [Candidat historique](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796023604), [reprise E2](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796165372) et [contrôle indépendant](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993) raccordés au modèle ; recette native et raccordement publisher non certifiés. Lire le dernier checkpoint correspondant à l'identifiant dans #529 avant toute reprise.
+
+## Filiation et plan de terminaison réconciliés
+
+Les 14 preuves fondatrices #441 sont désormais référencées dans le registre existant. Les 20 plans comportent un ordre logique, des prérequis planifiés et des preuves publiques (relations candidates, non dépendances runtime). CP-004-E et son commit sont rattachés. Source du complément : [candidat 123](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796208412), [réconciliation](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796309965). Recette originale Node, CI et publisher restent à certifier ; le présent graphe n'est pas une autorité de mutation.

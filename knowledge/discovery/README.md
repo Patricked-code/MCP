@@ -142,7 +142,7 @@ Relire le dernier checkpoint #529, vérifier le HEAD et la fraîcheur des autori
 
 ### Maillage technique continu multi-échelle
 
-Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 172 nœuds, 66 443 relations et 128 616 lignes Mermaid générables. Le graphe de pilotage publié contient 683 nœuds et 1 286 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
+Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 196 nœuds, 66 592 relations et 128 789 lignes Mermaid générables. Le graphe de pilotage publié contient 694 nœuds et 1 409 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
 
 ```sh
 node knowledge/discovery/query.mjs mesh --summary
@@ -153,3 +153,7 @@ node knowledge/discovery/query.mjs mesh-delta < /tmp/mcp-osint-previous.json
 ```
 
 La comparaison différentielle n'applique aucune modification et distingue non-observation et suppression. Conserver les snapshots et leurs preuves, relire le dernier checkpoint #529 et respecter les autorités de publication existantes. La recette Node, le rendu navigateur et le raccordement automatique restent à vérifier; le défaut CI docs de CP-004-A-E1 n'est pas contourné.
+
+### Filiation et terminaison — #529
+
+14 références fondatrices #441, CP-004-E et son commit, 20 plans avec ordre logique, prérequis et références qualifiées intégrés dans le registre existant. Aucune admission runtime ni achèvement déduit. Le dernier commentaire #529 reste l'autorité de reprise. Les preuves isolées du chargeur et du delta sont conservées ; la recette Discovery originale et les cycles du publisher restent à certifier.

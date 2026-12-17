@@ -2478,6 +2478,15 @@
           "event": "Diagnostic natif de continuité et deux preuves historiques qualifiées; raccordement résolveur et publisher à faire; aucun fichier modifié",
           "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795378540",
           "recordedAt": "2026-12-17T04:42:25Z"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D",
+          "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+          "branchAfter": "e0a502f683726f223a6c7451c8e1b72e7c760fd7",
+          "event": "Matérialisation atomique du delta 72 et des preuves E2; certification partielle",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796223862",
+          "recordedAt": "2026-12-17T05:29:08Z"
         }
       ],
       "transfer": {
@@ -2801,6 +2810,87 @@
           "pr": 514,
           "url": "https://github.com/Patricked-code/MCP/pull/514",
           "observedState": "OPEN_DRAFT"
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 235,
+          "url": "https://github.com/Patricked-code/MCP/issues/235",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 177,
+          "url": "https://github.com/Patricked-code/MCP/issues/177",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 236,
+          "url": "https://github.com/Patricked-code/MCP/issues/236",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 313,
+          "url": "https://github.com/Patricked-code/MCP/issues/313",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 346,
+          "url": "https://github.com/Patricked-code/MCP/issues/346",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 349,
+          "url": "https://github.com/Patricked-code/MCP/issues/349",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 397,
+          "url": "https://github.com/Patricked-code/MCP/issues/397",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 425,
+          "url": "https://github.com/Patricked-code/MCP/issues/425",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 492,
+          "url": "https://github.com/Patricked-code/MCP/issues/492",
+          "observedState": "open",
+          "rule": "Source de connaissance désignée; ni parent, ni preuve de dépendance technique, ni autorité de continuation OSINT."
+        },
+        {
+          "type": "KNOWLEDGE_SOURCE",
+          "issue": 441,
+          "url": "https://github.com/Patricked-code/MCP/issues/441",
+          "rule": "Source historique et technique; autorité active exclusive #529; aucune subordination."
+        },
+        {
+          "type": "EXPERIENCE_SOURCE",
+          "issue": 441,
+          "url": "https://github.com/Patricked-code/MCP/issues/441",
+          "rule": "Source historique et technique; autorité active exclusive #529; aucune subordination."
+        },
+        {
+          "type": "RELATED_WORKSTREAM",
+          "issue": 441,
+          "url": "https://github.com/Patricked-code/MCP/issues/441",
+          "rule": "Source historique et technique; autorité active exclusive #529; aucune subordination."
         }
       ],
       "logicalSubworkstreams": [
@@ -3668,6 +3758,15 @@
               "url": "https://github.com/Patricked-code/MCP/commit/b8fc4aae73283c2fd92869c54aac7555ee853de5"
             }
           ]
+        },
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+          "commits": [
+            {
+              "sha": "e0a502f683726f223a6c7451c8e1b72e7c760fd7",
+              "url": "https://github.com/Patricked-code/MCP/commit/e0a502f683726f223a6c7451c8e1b72e7c760fd7"
+            }
+          ]
         }
       ],
       "baseline": {
@@ -3715,10 +3814,10 @@
         "rule": "Reuse existing authority and no new automation. Private ChatGPT identifiers not published in public GitHub."
       },
       "resume": {
-        "latestVerifiedBeforeThisUpdate": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D",
-        "latestEvidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795537313",
+        "latestVerifiedBeforeThisUpdate": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+        "latestEvidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796223862",
         "nextTechnicalCheckpoint": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004",
-        "nextAction": "Faire admettre le raccordement natif au journal #529 et la recette Node exacte; coordonner propriétaire publisher/CI; synchroniser les preuves et certifier les cycles de maintenance. Préserver les checkpoints historiques et les inconnues.",
+        "nextAction": "Recette Discovery native exacte, coordination CI/publisher avec propriétaire, certification des cycles refresh avec et sans delta et reprise autonome; raccordement applicatif natif distinct, sans droit runtime déduit.",
         "prompt": "Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Priorité actuelle CP-004: recette exacte Node et exploitation différentielle des archives; maintenance existante à raccorder. Consulter également framework.identityAndTracking.relationalModel et knowledge/discovery/OSINT_RELATIONS.md; relier chaque objectif, orientation, décision, instruction, demande, lot, état, plan, réalisation, livrable, validation, risque, preuve et checkpoint à ses identifiants. Préserver les décisions supersédées et les inconnues, distinguer réalisé, partiel, prévu, restant, bloqué et non vérifié. Régénérer le Mermaid intégral et les vues du même modèle après modification; contrôler les relations et le rendu sans inventer de preuves. Exploiter le maillage multi-échelle existant (meshContract, mode mesh); relier les éléments aux index canoniques, conserver la provenance et le statut de chaque arête, ne jamais confondre occurrence syntaxique, référence explicite, dépendance réelle et preuve de comportement. Réconcilier les nouveaux checkpoints et les écarts CI; ne pas contourner les gates. À chaque enrichissement, conserver les identifiants historiques, comparer le delta et valider les relations. Pour chaque passage de maintenance, comparer les projections complètes successives via mesh-delta (snapshot précédent conservé); distinguer ajout, modification, non-observation et inchangé, sans assimiler absence à suppression. Consigner le delta dans le checkpoint existant.",
         "commands": [
           "node knowledge/discovery/query.mjs prepare \"issue #529\"",
@@ -3734,7 +3833,8 @@
         "previousResumeRefs": [
           "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
           "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-C",
-          "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-A-E1"
+          "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-A-E1",
+          "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D"
         ]
       },
       "checkpointContract": {
@@ -3767,7 +3867,8 @@
         "The 40 families are a proposed open taxonomy, not proof of coverage.",
         "Canonical indexes cover static source; historical method coverage is partial.",
         "Full Node suite and automated supplemental refresh remain pending.",
-        "Public repository: do not copy private conversation URLs, credentials or opaque automation IDs."
+        "Public repository: do not copy private conversation URLs, credentials or opaque automation IDs.",
+        "Ordre d'exécution des 20 plans proposé par réconciliation #441/#529; ordre logique et prérequis documentaires, non calendrier daté ni dépendances Task Queue, ni preuve d'achèvement. Statuts historiques conservés; contrôles LOT-16 et LOT-18 continus."
       ],
       "nativeObservationContract": {
         "sourcePath": "src/liveState/types.ts",
@@ -4537,6 +4638,27 @@
                 "primaryKey": false,
                 "foreignKey": "ISSUE",
                 "nullable": false
+              },
+              {
+                "field": "execution_order",
+                "type": "int",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              },
+              {
+                "field": "prerequisite_lot_ids",
+                "type": "json",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              },
+              {
+                "field": "evidence_refs",
+                "type": "json",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
               }
             ]
           },
@@ -6261,10 +6383,16 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04"
             ],
-            "action": "Vérifier identité et issue; maintenir rattachements",
-            "acceptance": "Readback #529 et ID unique",
+            "action": "Vérifier identité et issue; maintenir rattachements — Déroulé proposé : Contrôler projet/chantier/issue/branch, distinguer ancien parent, rejoin et journal dynamique #529; préserver les deux admissions.",
+            "acceptance": "Readback #529 et ID unique — Critères de sortie détaillés proposés : Readback identifiants, autonomie, journal #529 résolu ou blocage; identité documentaire ≠ admission runtime.",
             "status": "IDENTITY_RECORDED",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 1,
+            "prerequisiteLotIds": [],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-01",
@@ -6272,10 +6400,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Index exact du code; symboles et modules",
-            "acceptance": "Inventaire et digest exact SHA",
+            "action": "Index exact du code; symboles et modules — Déroulé proposé : Revalider manifeste, source SHA/tree, digests, fichiers, modules, symboles et tests; traiter les écarts.",
+            "acceptance": "Inventaire et digest exact SHA — Critères de sortie détaillés proposés : SHA/digests concordants, couverture mesurable, exclusions et non-observations explicites.",
             "status": "STRUCTURAL_BASELINE_EXISTS",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 3,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-02",
@@ -6283,10 +6419,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Graphe imports/appels/contrats; distinguer candidats",
-            "acceptance": "Couverture structurelle et limites",
+            "action": "Graphe imports/appels/contrats; distinguer candidats — Déroulé proposé : Relier Mermaid code par dépôt/dossier/fichier/symbole/import/appel/contrat/test; navigation et impact inverse.",
+            "acceptance": "Couverture structurelle et limites — Critères de sortie détaillés proposés : Graphes complets dans leur périmètre, liens exact-SHA, rendu et requêtes ciblées testés; aucune causalité inférée.",
             "status": "STRUCTURAL_BASELINE_EXISTS",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 4,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-03",
@@ -6294,10 +6438,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Observer GitHub/S1/runtime, contradictions",
-            "acceptance": "Live State frais et rapprochement exact",
+            "action": "Observer GitHub/S1/runtime, contradictions — Déroulé proposé : Observer Live State, transport, profils HTTP/autonome, catalogue et contrats; rapprocher code/runtime; preuves privées protégées, écart #525 avec propriétaire.",
+            "acceptance": "Live State frais et rapprochement exact — Critères de sortie détaillés proposés : Freshness, exact SHA/digests, aligned/source-only/runtime-only/mismatch/unknown; pas de droit implicite ni réouverture #525.",
             "status": "BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 5,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-04",
@@ -6305,10 +6457,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Actualiser métadonnées issues/PR et références",
-            "acceptance": "Pagination et couverture explicitée",
+            "action": "Actualiser métadonnées issues/PR et références — Déroulé proposé : Réutiliser index GitHub, pagination, fraîcheur, issues/PR/branches/états; rattacher les chantiers sources.",
+            "acceptance": "Pagination et couverture explicitée — Critères de sortie détaillés proposés : Couverture par source/pages, références non résolues, historique préservé; métadonnées non atomiques signalées.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 6,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-05",
@@ -6316,10 +6476,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Lire commentaires/revues/décisions nouveaux",
-            "acceptance": "Provenance, auteurs publics, statut et limites",
+            "action": "Lire commentaires/revues/décisions nouveaux — Déroulé proposé : Consommer archives commentaires/revues/décisions avant collecte; qualifier provenance et état, seulement nouveaux éléments/lacunes.",
+            "acceptance": "Provenance, auteurs publics, statut et limites — Critères de sortie détaillés proposés : Matrice de couverture, référence et date de publication, claim ≠ preuve; ni texte privé ni horodatage inventé.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 7,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-06",
@@ -6327,10 +6495,19 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
             ],
-            "action": "Réutiliser chronologie, compléter commits manquants",
-            "acceptance": "Couverture historique et liens exact SHA",
+            "action": "Réutiliser chronologie, compléter commits manquants — Déroulé proposé : Réconcilier chronologie et commits depuis archives, first-parent et commits de construction; préserver parents et SHA.",
+            "acceptance": "Couverture historique et liens exact SHA — Critères de sortie détaillés proposés : 44 commits et 13 checkpoints du candidat retrouvables; couverture Git bornée; first-parent ≠ tout historique.",
             "status": "NOT_EXHAUSTIVELY_QUALIFIED",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 8,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-07",
@@ -6338,10 +6515,19 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Extraire démarches de découverte et acquis",
-            "acceptance": "Cas historique + preuves",
+            "action": "Extraire démarches de découverte et acquis — Déroulé proposé : Qualifier 19 parcours existants et lacunes par preuves, conserver méthodes historiques et étapes, préparer recherche par intention.",
+            "acceptance": "Cas historique + preuves — Critères de sortie détaillés proposés : Cas réels et échecs, sources et limites; pas de duplication ni promotion de candidat en méthode certifiée.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 9,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-08",
@@ -6349,10 +6535,17 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Qualifier modèles de développement par domaine",
-            "acceptance": "Méthode et étapes attestées",
+            "action": "Qualifier modèles de développement par domaine — Déroulé proposé : Structurer méthodes, contrats, emplacements, dépendances, contrôles et critères; familles par delta.",
+            "acceptance": "Méthode et étapes attestées — Critères de sortie détaillés proposés : Exemples historiques avec preuve, conditions d'applicabilité/non-régression, inconnues qualifiées.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 10,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-09",
@@ -6360,10 +6553,20 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Cartographier emplacements, handlers et dépendances",
-            "acceptance": "Candidats vérifiés et tests associés",
+            "action": "Cartographier emplacements, handlers et dépendances — Déroulé proposé : Rapprocher outils, contrats, handlers si prouvés, routes et tests, modèles d'intégration et collisions.",
+            "acceptance": "Candidats vérifiés et tests associés — Critères de sortie détaillés proposés : Emplacements exact-SHA et statut candidat/attesté, exemples de positionnement; vérification ciblée avant intervention.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 11,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-10",
@@ -6371,10 +6574,19 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Capitaliser méthodes d'audit et d'alignement",
-            "acceptance": "Critères, observations, conclusions, limites",
+            "action": "Capitaliser méthodes d'audit et d'alignement — Déroulé proposé : Capitaliser audits et alignements G1/GitHub/S1/runtime, diagnostic et contradictions; méthode ≠ autorité.",
+            "acceptance": "Critères, observations, conclusions, limites — Critères de sortie détaillés proposés : Cas contrôle, écart et réattestation; état live non déduit du passé.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 12,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-11",
@@ -6382,10 +6594,20 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Relier incidents, causes, essais et résolution",
-            "acceptance": "Preuves positives et négatives",
+            "action": "Relier incidents, causes, essais et résolution — Déroulé proposé : Rattacher incidents, causes prouvées/inconnues, tentatives échouées, corrections, tests et résultats.",
+            "acceptance": "Preuves positives et négatives — Critères de sortie détaillés proposés : Incident→action→preuve→résolution/statut, pas de diagnostic inventé ni confusion entre panne historique et actuelle.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 13,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-12",
@@ -6393,10 +6615,19 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Retrouver tests, fixtures et assertions",
-            "acceptance": "Tests réutilisables et limites",
+            "action": "Retrouver tests, fixtures et assertions — Déroulé proposé : Retrouver fixtures/tests; exécuter dès que possible suite discovery native exacte en pré-recette et après changements; distinguer tests adaptés/unitaires/CI/comportement.",
+            "acceptance": "Tests réutilisables et limites — Critères de sortie détaillés proposés : Tests positifs/négatifs, exact SHA, résultats natifs vérifiables ou blocage.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 14,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-13",
@@ -6404,10 +6635,21 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
             ],
-            "action": "Rapprocher CI, revues, fusion et runtime",
-            "acceptance": "Livraison attestée distincte de CI",
+            "action": "Rapprocher CI, revues, fusion et runtime — Déroulé proposé : Qualifier GitHub→CI→review→main→Governed Deploy→attestation; préserver autorités; branche de projection non déployable.",
+            "acceptance": "Livraison attestée distincte de CI — Critères de sortie détaillés proposés : Preuves exact-head CI/revues/fusion/runtime si applicables, protection et absence de déploiement de la branche.",
             "status": "PARTIAL",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 15,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-14",
@@ -6415,10 +6657,27 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03"
             ],
-            "action": "Restituer par intention, issue, PR et ID",
-            "acceptance": "Recette Node + cas pertinents",
+            "action": "Restituer par intention, issue, PR et ID — Déroulé proposé : Finaliser restitution par intention, outil, fichier, issue, PR, ID, méthode, impact; deux cartographies et journal natif sans accorder de droits.",
+            "acceptance": "Recette Node + cas pertinents — Critères de sortie détaillés proposés : Cold-start sur deux états et IDs distincts, requête ciblée sans rescan général; cas réel évolution et correction chirurgicale.",
             "status": "INITIAL_IMPLEMENTATION",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 16,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-15",
@@ -6426,10 +6685,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03"
             ],
-            "action": "Gérer inconnues et domaine nouveau",
-            "acceptance": "Delta minimal, pas de fausse certitude",
+            "action": "Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif.",
+            "acceptance": "Delta minimal, pas de fausse certitude — Critères de sortie détaillés proposés : Cas inconnu, ambigu, périmé, non trouvé; résultat et limites explicites, capitalisation vérifiée sans duplication.",
             "status": "RULE_DOCUMENTED",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 17,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-16",
@@ -6437,10 +6704,19 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04"
             ],
-            "action": "Conserver IDs, décisions, messages et checkpoints",
-            "acceptance": "PK/FK, historique et reprise",
+            "action": "Conserver IDs, décisions, messages et checkpoints — Déroulé proposé : Réconcilier candidat 72 et résidus #441; chronologie, provenance, décisions, messages, changements et graphes; activité continue.",
+            "acceptance": "PK/FK, historique et reprise — Critères de sortie détaillés proposés : PK/FK, IDs stables, comparaison sans perte, 14 références historiques, paraphrases distinctes des originaux; aucune donnée privée; checkpoint et NEXT_ACTION retrouvables.",
             "status": "INITIAL_IMPLEMENTATION",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 2,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-17",
@@ -6448,10 +6724,25 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05"
             ],
-            "action": "Actualiser par événements et delta",
-            "acceptance": "Preuves de refresh sans duplication",
+            "action": "Actualiser par événements et delta — Déroulé proposé : Raccorder refresh suppléments au publisher existant avec propriétaire, observer événements et comparer snapshots; conservation preuves et régénération.",
+            "acceptance": "Preuves de refresh sans duplication — Critères de sortie détaillés proposés : Changement et no-op, idempotence, concurrence, absence de boucle/fuite/déploiement, digests exacts, non-observation ≠ suppression.",
             "status": "NOT_AUTOMATICALLY_REFRESHED",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 18,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-18",
@@ -6459,10 +6750,38 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-06"
             ],
-            "action": "Exécuter recette et qualification couverture",
-            "acceptance": "Suite exacte et matrice de preuves",
+            "action": "Exécuter recette et qualification couverture — Déroulé proposé : Recette terminale après validation continue : suite Node native, CI documentaire/code exact SHA, rendu/PK-FK, matrice 24 states, couverture, cold-start, maintenance et réconciliation runtime applicable.",
+            "acceptance": "Suite exacte et matrice de preuves — Critères de sortie détaillés proposés : Preuves par critère, limites acceptées et inconnues non masquées; gates/reviews requises, aucun déploiement de la branche; reprise #529 et mcp/state/current démontrée.",
             "status": "EXACT_NODE_SUITE_PENDING",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 20,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-19",
@@ -6470,10 +6789,18 @@
             "objectiveIds": [
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05"
             ],
-            "action": "Maintenir via mécanismes existants",
-            "acceptance": "Readback et continuité attestés",
+            "action": "Maintenir via mécanismes existants — Déroulé proposé : Réutiliser pilotage périodique et publisher, fraîcheur/readback, éviter nouvel exécuteur, coordonner #525.",
+            "acceptance": "Readback et continuité attestés — Critères de sortie détaillés proposés : Deux cycles attestés avec/sans delta, suivi des échecs et rattrapage, protections maintenues.",
             "status": "MAINTENANCE_LINK_PENDING",
-            "source": "ISSUE-529"
+            "source": "ISSUE-529",
+            "executionOrder": 19,
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17"
+            ],
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+            ]
           }
         ],
         "risks": [
@@ -7466,6 +7793,110 @@
               "scope": "Contrôle indépendant 72/72 sur base exacte; candidat 45 tables non cumulé",
               "status": "INDEPENDENT_STRUCTURAL_CHECK_NOT_NATIVE_NODE",
               "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-19",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-16T23:35:05Z. Intake fondateur REC-00/06/07 : projection consolidée incrémentale public/protégé; réutilisation Current State, cartographie, CI; recette cold-start, provenance, idempotence, concurrence, absence de fuite/boucle/déploiement; aucune création attestée à cet instant.",
+              "status": "HISTORICAL_INTAKE_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
+              "sourceRevision": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-20",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-16T23:41:27Z. Clarification de la vocation globale, inventaire exact 1034 blobs/231 sources, deux profils distincts, 11 tests synthétiques du candidat; pas de publication à cet instant.",
+              "status": "HISTORICAL_SCOPE_AND_BASELINE_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
+              "sourceRevision": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-14",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-16T23:51:09Z. Contrat de reprise par ID : fraîcheur, empreinte, ping/reconcile/inventory/rejoin, autorités manquantes, impacts et collision, preuve et NEXT_ACTION; admission CONFLICT historique; recette sur deux états et IDs distincts.",
+              "status": "HISTORICAL_COLD_START_CONTRACT_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
+              "sourceRevision": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-15",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-17T00:51:40Z. Activation de la protection #29755592 no-force/no-delete; PR #524 fusionnée 8147f6d61ca093da7f7f2ae74e7f0a19fe80078b; refus publication historique run 49943849916; correctif #525, preview 14/14; ownership TASK-20261216-001 conservé.",
+              "status": "HISTORICAL_PROTECTION_AND_REPAIR_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
+              "sourceRevision": "8147f6d61ca093da7f7f2ae74e7f0a19fe80078b"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-16",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-17T00:56:56Z. Première publication automatique rapportée : #525 fusionnée 67bd870267a9ff112a3cc5bf58e30893cad08d99, run 49945501849, job 153944522935, projection 364abb47220e720f03f5a7d03c16e0a2c056baed; manifeste et 7 digests rapportés concordants; deuxième cycle/no-op et suppléments non certifiés.",
+              "status": "HISTORICAL_FIRST_PUBLICATION_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "sourceRevision": "67bd870267a9ff112a3cc5bf58e30893cad08d99"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-17",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-17T02:02:41Z. Contrôle navigation : impactCandidates déjà présent; enrichissement START_HERE, Mermaid segmentés, ciblage et consultation live; propriétaire #525 actif, SESSION_UNBOUND; aucun patch publié par ce passage.",
+              "status": "HISTORICAL_NAVIGATION_DIAGNOSIS_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-18",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+              "scope": "Antécédent contextualisé (pas un checkpoint CP-001 lui-même), publication 2026-12-17T02:08:44Z. Candidat navigation : six tests sur fixtures et 172/172 noms/digests HTTP rapportés; création de branche refusée par session_unbound; aucune mutation Git; application exacte et CI non exécutées; rattachement publisher proposé.",
+              "status": "HISTORICAL_NAVIGATION_CANDIDATE_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-21",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D",
+              "scope": "Échec de recette exacte (DNS) et rejoin NOT_FOUND; 18 tests déclarés à ce passage",
+              "status": "HISTORICAL_FAILED_ATTEMPT",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795354157",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-22",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "CI exact CP-004-E en échec documentaire 296/303; propriétaire #525 conservé; candidat 123 réconcilié",
+              "status": "CI_FAILURE_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796309965",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-23",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "Candidat correctif CI documentaire 7/7 contrôles structurels; aucun changement au mécanisme commun",
+              "status": "CANDIDATE_NOT_PUBLISHED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796348251",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-24",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "Chargeur canonique : 8/8 blobs concordants, banc Node 5/5, pas la recette Discovery originale",
+              "status": "PARTIAL_TEST_EVIDENCE",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796680048",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-25",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "Banc Node delta 8/8; comparaison réelle B/E et auto-comparaison sans changement; pas cycle de publication",
+              "status": "PARTIAL_TEST_EVIDENCE",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796883265",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-26",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "Vue unique de terminaison des 20 plans, critères et ordre logique réconciliés",
+              "status": "PLAN_RECONCILIATION_REPORTED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796975938",
               "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
             }
           ],

@@ -119,3 +119,18 @@ import {osintMeshDelta} from "./query.mjs";
 test("OSINT delta distinguishes content changes from non-observation and refuses focused projections",()=>{const p={kind:"DERIVED_READ_ONLY_MULTISCALE_MESH",permissionsGranted:false,sourceCommit:"a".repeat(40),nodeCount:2,edgeCount:1,nodes:[{id:"A",label:"old"},{id:"B"}],edges:[{from:"A",to:"B",relation:"r",provenance:"index",kind:"STATIC_IMPORT"}]};const n={...p,sourceCommit:"b".repeat(40),nodes:[{id:"A",label:"new"},{id:"B"}],edges:[],edgeCount:0};const d=osintMeshDelta(p,n);assert.equal(d.entities.counts.changed,1);assert.equal(d.entities.counts.unchanged,1);assert.equal(d.relations.counts.notObserved,1);assert.equal(osintMeshDelta(p,p).relations.counts.unchanged,1);assert.throws(()=>osintMeshDelta({...p,focus:"A"},n));});
 
 test("OSINT retains historical resume links when the active pointer advances",()=>{const r=experience.framework.identityAndTracking.resume,g=osintRelations(experience),p=experience.framework.continuityId+"-PROMPT";assert.ok(r.previousResumeRefs.every(id=>g.edges.some(e=>e.from===p&&e.to===id&&e.relation==="point_reprise_historique")));assert.ok(g.edges.some(e=>e.from===p&&e.to===r.latestVerifiedBeforeThisUpdate&&e.relation==="dernier_point_reprise_snapshot"));});
+
+test("OSINT planned execution order is complete, acyclic, linked and non-authorizing",()=>{
+ const g=osintRelations(experience),plans=experience.framework.identityAndTracking.relationalModel.lotPlans,root=experience.framework.continuityId;
+ if(!plans.some(p=>p.executionOrder!==undefined))return;
+ assert.equal(plans.length,20);
+ assert.equal(new Set(plans.map(p=>p.executionOrder)).size,20);
+ assert.equal(g.edges.filter(e=>e.relation==="prerequis_planifie").length,plans.reduce((a,p)=>a+p.prerequisiteLotIds.length,0));
+ assert.equal(g.permissionsGranted,false);
+ const broken=JSON.parse(JSON.stringify(experience));broken.framework.identityAndTracking.relationalModel.lotPlans[0].prerequisiteLotIds=[root+"-LOT-18"];
+ assert.throws(()=>osintRelations(broken));
+ const dup=JSON.parse(JSON.stringify(experience));dup.framework.identityAndTracking.relationalModel.lotPlans[0].executionOrder=2;
+ assert.throws(()=>osintRelations(dup));
+ const forged=JSON.parse(JSON.stringify(experience));forged.framework.identityAndTracking.relationalModel.lotPlans[0].evidenceRefs=["https://example.com/not-proof"];
+ assert.throws(()=>osintRelations(forged));
+});
