@@ -94,9 +94,20 @@ export function verifyBundle(out){
   for(const k of INDEX.filter(k=>k.endsWith('.json')))check(JSON.parse(out[k]).sourceCommit===p.sourceCommit,'INDEX_SOURCE_MISMATCH');
   return p;
 }
-export function protectionVerified(rules,details){
+export function protectionVerified(rules,details,attestation=null){
   if(!Array.isArray(rules)||!Array.isArray(details))return false;
-  return ['non_fast_forward','deletion'].every(type=>rules.some(r=>r.type===type&&details.some(d=>d.id===r.ruleset_id&&d.enforcement==='active'&&Array.isArray(d.bypass_actors)&&d.bypass_actors.length===0)));
+  function noBypass(d){
+    if(d.enforcement!=='active')return false;
+    if(Array.isArray(d.bypass_actors))return d.bypass_actors.length===0;
+    // GitHub omits bypass_actors for non-admin readers. Only an exact, protected-main,
+    // owner-observed ruleset revision can establish the absent field; no admin token in CI.
+    return Boolean(attestation&&attestation.noBypass===true&&attestation.rulesetId===d.id&&
+      attestation.updatedAt===d.updated_at&&typeof d.updated_at==='string'&&
+      attestation.rulesetName===d.name&&d.target==='branch'&&
+      JSON.stringify(d.conditions?.ref_name?.include)===JSON.stringify(['refs/heads/'+BRANCH])&&
+      Array.isArray(d.conditions?.ref_name?.exclude)&&d.conditions.ref_name.exclude.length===0);
+  }
+  return ['non_fast_forward','deletion'].every(type=>rules.some(r=>r.type===type&&details.some(d=>d.id===r.ruleset_id&&noBypass(d))));
 }
 export function impactCandidates(bundle,seeds){
   verifyBundle(bundle);const a=JSON.parse(bundle['ARCHITECTURE_INDEX.json']),known=new Set(a.modules);
@@ -149,7 +160,13 @@ async function publish(output){
   await main();
   const rules=await api('/rules/branches/'+encodeURIComponent(BRANCH)),ids=[...new Set(rules.map(r=>r.ruleset_id).filter(validNumber))],details=[];
   for(const id of ids)details.push(await api('/rulesets/'+id));
-  check(protectionVerified(rules,details),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
+  const git=args=>execFileSync('git',args,{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:1024*1024});
+  check(git(['rev-parse','HEAD']).trim()===expected,'PUBLISHER_HEAD_MISMATCH');
+  const policyPath='.mcp/branch-governance.json',rawPolicy=readFileSync(policyPath,'utf8');
+  check(rawPolicy===git(['show',expected+':'+policyPath]),'POLICY_NOT_EXACT_HEAD');
+  const policy=JSON.parse(rawPolicy).knowledgeProjection;
+  check(policy?.branch===BRANCH&&policy.requiresNoBypass===true,'PUBLICATION_POLICY_INVALID');
+  check(protectionVerified(rules,details,policy.protectionAttestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
   const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
   check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');

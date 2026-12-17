@@ -46,6 +46,7 @@
     "requiresNoBypass": true,
     "requireExactSourceHead": true,
     "publicMetadataOnly": true,
-    "grantsRuntimeAuthority": false
+    "grantsRuntimeAuthority": false,
+    "protectionAttestation": null
   }
 }
