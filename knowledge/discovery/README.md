@@ -133,3 +133,8 @@ Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT
 #### Contrôle de reprise
 
 Relire le dernier checkpoint #529, vérifier le HEAD et la fraîcheur des autorités, puis reprendre uniquement les unités admissibles. Les liens privés et les identifiants opaques d'automatisation ne sont pas publiés. Le publisher natif et la maintenance existante restent à raccorder au rafraîchissement des compléments.
+
+
+### Cartographie relationnelle profonde — #529
+
+[Diagramme Mermaid intégral](OSINT_RELATIONS.mmd) · [Guide, modèle ER et vues thématiques](OSINT_RELATIONS.md). Le modèle `framework.identityAndTracking.relationalModel` contient 36 tables logiques, objectifs, orientations, décisions, instructions, messages paraphrasés, plans, travaux, livrables, validations, risques et associations vers méthodes, states, lots, familles et sources. Les graphes sont générés depuis ce modèle sans créer une base concurrente. La commande `node knowledge/discovery/query.mjs relations --mermaid` restitue le graphe complet; `--er` le modèle de tables, et `relations` les nœuds/relations et vues. Le snapshot publié est à régénérer lors des mises à jour; la suite Node exacte et le rendu navigateur restent à vérifier.
