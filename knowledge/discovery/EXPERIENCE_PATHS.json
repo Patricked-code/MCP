@@ -1,0 +1,2226 @@
+{
+  "schemaVersion": 1,
+  "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
+  "repository": "Patricked-code/MCP",
+  "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+  "coverage": {
+    "issues": "PAGINATED_BY_STATE_NON_ATOMIC",
+    "issueCount": 141,
+    "bodyReferences": "EXPLICIT_SAME_REPOSITORY_REFERENCES_ONLY_NOT_SEMANTIC_DEPENDENCIES",
+    "methodCount": 19,
+    "methodCoverage": "SELECTED_HISTORICAL_PATHS_NOT_EXHAUSTIVE",
+    "comments": "SELECTED_REFERENCES_REVIEWED_NOT_ALL_COMMENTS",
+    "prReviewsCommits": "NOT_EXHAUSTIVELY_QUALIFIED"
+  },
+  "permissionsGranted": false,
+  "historicalOnly": true,
+  "issues": [
+    {
+      "number": 2,
+      "title": "[MCP blocker] Authorize GitHub/Codex/MCP connector on chainsolutions-wealthtech",
+      "state": "open",
+      "updatedAt": "2026-07-08T00:45:16Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/2",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 3,
+      "title": "[MCP blocker] Collect private server inventory and operator approval evidence",
+      "state": "open",
+      "updatedAt": "2026-11-10T08:28:35Z",
+      "commentCount": 3,
+      "url": "https://github.com/Patricked-code/MCP/issues/3",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 17,
+      "title": "P0 — Restore S1 to clean baseline 097dac9 with snapshot and rollback",
+      "state": "closed",
+      "updatedAt": "2026-08-05T09:20:09Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/17",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:16"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Protect main with mandatory MCP CI and pull requests",
+      "state": "closed",
+      "updatedAt": "2026-08-05T08:30:37Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/24",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:18",
+        "pr:19",
+        "pr:21",
+        "pr:22",
+        "pr:23"
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Attestation read-only S1 — terminée, verdict NO-GO pour alignement direct",
+      "state": "closed",
+      "updatedAt": "2026-08-05T08:49:27Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/29",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 32,
+      "title": "P0 — Prepare isolated S1 recovery candidate from protected main",
+      "state": "open",
+      "updatedAt": "2026-08-05T09:37:23Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/32",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "issue:29",
+        "pr:30",
+        "pr:31"
+      ]
+    },
+    {
+      "number": 101,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:04Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/101",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 103,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:08Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/103",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 105,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:11Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/105",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 106,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:14Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/106",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 107,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:17Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/107",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 109,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:20Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/109",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 110,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:24Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/110",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 112,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:27Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/112",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 113,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:32Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/113",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 114,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:36Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/114",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 115,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:38Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/115",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 116,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:43Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/116",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 118,
+      "title": "MCP_STABLECOIN_FAST_FORWARD_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-23T00:36:18Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/118",
+      "kind": "GOVERNED_SYNC_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 119,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:46Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/119",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 120,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:49Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/120",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 121,
+      "title": "MCP_STABLECOIN_FAST_FORWARD_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-23T00:36:21Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/121",
+      "kind": "GOVERNED_SYNC_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 122,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:53Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/122",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 123,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:49:56Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/123",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 125,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-21T18:23:26Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/125",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 128,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T16:47:45Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/128",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 129,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T16:47:48Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/129",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 131,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T17:03:27Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/131",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 132,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T17:03:30Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/132",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 134,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T19:31:49Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/134",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 135,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T19:31:53Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/135",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 137,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T19:53:29Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/137",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 138,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T19:53:33Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/138",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 140,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T20:14:05Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/140",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 141,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T20:14:11Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/141",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 143,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T20:26:24Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/143",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 144,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T20:26:30Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/144",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 147,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T21:56:42Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/147",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 148,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T21:56:45Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/148",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 150,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:03:36Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/150",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 151,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:03:39Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/151",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 152,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:11:29Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/152",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 153,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:11:32Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/153",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 155,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:50:00Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/155",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 156,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:50:04Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/156",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 157,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:50:08Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/157",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 158,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T22:50:12Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/158",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 160,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T23:46:47Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/160",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 161,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-22T23:46:49Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/161",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 162,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-23T00:09:57Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/162",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 163,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-23T00:10:01Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/163",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 165,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-23T00:50:48Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/165",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 166,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T16:35:49Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/166",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 167,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T16:35:49Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/167",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 169,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T16:45:11Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/169",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 170,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T16:45:19Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/170",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 172,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T17:16:12Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/172",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 173,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T17:15:43Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/173",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 175,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-24T19:56:38Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/175",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 177,
+      "title": "[PROGRAM INTAKE] GIT/GITHUB CAPABILITY COMPLETION — governed full control plane",
+      "state": "open",
+      "updatedAt": "2026-10-27T23:48:11Z",
+      "commentCount": 3,
+      "url": "https://github.com/Patricked-code/MCP/issues/177",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:88"
+      ]
+    },
+    {
+      "number": 179,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T05:27:32Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/179",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 180,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T05:27:32Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/180",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 182,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T05:54:07Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/182",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 183,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T05:54:07Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/183",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 185,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T06:00:00Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/185",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 186,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-25T06:00:01Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/186",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 190,
+      "title": "[Governed SSH CA Bootstrap]",
+      "state": "open",
+      "updatedAt": "2026-09-25T11:38:31Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/190",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 192,
+      "title": "[PROGRAM INTAKE] Governed Repository Template — repository-ssh OIDC certificate broker returns 403",
+      "state": "closed",
+      "updatedAt": "2026-09-26T19:39:08Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/192",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 197,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-28T17:41:57Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/197",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 198,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-09-28T17:41:59Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/198",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 201,
+      "title": "[PROGRAM INTAKE] Governed Repository Template — expired public MCP TLS certificate blocks BOTH discovery",
+      "state": "closed",
+      "updatedAt": "2026-09-29T22:57:54Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/201",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 204,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-29T22:53:25Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/204",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 205,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-29T22:53:30Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/205",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 206,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-09-29T22:53:27Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/206",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 220,
+      "title": "[PROGRAM INTAKE] B3.2 — owner decision: operator-configured server target, extensible multi-project",
+      "state": "closed",
+      "updatedAt": "2026-10-04T17:19:56Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/220",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:207"
+      ]
+    },
+    {
+      "number": 221,
+      "title": "[PROGRAM INTAKE] PROGRAM_AUTO_CONTINUE — forbid self-created human gates for deducible technical decisions",
+      "state": "closed",
+      "updatedAt": "2026-10-04T16:57:29Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/221",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 222,
+      "title": "[PROGRAM INTAKE] Autonomous task dispatch loop — converge to canonical target architecture",
+      "state": "closed",
+      "updatedAt": "2026-10-04T18:18:49Z",
+      "commentCount": 2,
+      "url": "https://github.com/Patricked-code/MCP/issues/222",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 235,
+      "title": "[PROGRAM INTAKE] MCP COMPLETE-TO-TERMINAL — continuous governed completion",
+      "state": "open",
+      "updatedAt": "2026-12-17T00:24:23Z",
+      "commentCount": 217,
+      "url": "https://github.com/Patricked-code/MCP/issues/235",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:154"
+      ]
+    },
+    {
+      "number": 236,
+      "title": "[PROGRAM INTAKE] MCP SUPER ADMIN COCKPIT — total governed control-plane frontend",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:15:55Z",
+      "commentCount": 4,
+      "url": "https://github.com/Patricked-code/MCP/issues/236",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 262,
+      "title": "F-03 provisioning: S1-dependent known limits before the first target",
+      "state": "open",
+      "updatedAt": "2026-10-16T16:51:44Z",
+      "commentCount": 5,
+      "url": "https://github.com/Patricked-code/MCP/issues/262",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:261"
+      ]
+    },
+    {
+      "number": 264,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-10-08T18:18:22Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/264",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 265,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-10-08T18:18:23Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/265",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 266,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "closed",
+      "updatedAt": "2026-10-08T18:18:24Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/266",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 268,
+      "title": "F-04 observe-binding: known limits after PR #267",
+      "state": "open",
+      "updatedAt": "2026-10-16T17:10:34Z",
+      "commentCount": 6,
+      "url": "https://github.com/Patricked-code/MCP/issues/268",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:267"
+      ]
+    },
+    {
+      "number": 276,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T17:03:41Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/276",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 277,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T17:46:58Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/277",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 278,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T17:46:57Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/278",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 279,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T17:46:59Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/279",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 280,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T17:47:01Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/280",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 281,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-11T19:17:52Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/281",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 282,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:05:16Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/282",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 283,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:11:24Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/283",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 284,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:15:51Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/284",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 285,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:15:53Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/285",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 286,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:15:55Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/286",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 287,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:15:56Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/287",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 288,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T18:15:58Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/288",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 297,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T21:40:22Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/297",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 298,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T21:40:29Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/298",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 299,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T21:40:34Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/299",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 301,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T22:35:08Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/301",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 302,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T22:35:11Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/302",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 303,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T22:35:15Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/303",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 306,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:13:45Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/306",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 307,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:13:45Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/307",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 308,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:16:32Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/308",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 309,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:16:33Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/309",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 310,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-15T23:16:36Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/310",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 313,
+      "title": "[PROGRAM INTAKE] MCP AGENT BUS LIVE — communication gouvernée inter-agents",
+      "state": "open",
+      "updatedAt": "2026-10-29T23:17:16Z",
+      "commentCount": 48,
+      "url": "https://github.com/Patricked-code/MCP/issues/313",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "issue:235",
+        "issue:262",
+        "pr:207",
+        "pr:305",
+        "pr:312",
+        "pr:88",
+        "pr:89"
+      ]
+    },
+    {
+      "number": 314,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-16T17:00:33Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/314",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 315,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-16T17:00:33Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/315",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 316,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-16T17:00:39Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/316",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 322,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-19T19:09:39Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/322",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 323,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-19T19:09:40Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/323",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 324,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-19T19:09:42Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/324",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 325,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T04:33:52Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/325",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 326,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T04:33:58Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/326",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 327,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T04:33:58Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/327",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 328,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T04:40:17Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/328",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 331,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T18:44:04Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/331",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 332,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T18:44:08Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/332",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 333,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T18:44:11Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/333",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 335,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T19:33:36Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/335",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 336,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T19:40:20Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/336",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 338,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:04:06Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/338",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 339,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:17:59Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/339",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 340,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:19:13Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/340",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 341,
+      "title": "P0 — Second canal OIDC de diagnostic HTTP OAuth sur S1 (lecture seule, gouverné)",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:21:02Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/341",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:207"
+      ]
+    },
+    {
+      "number": 343,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:32:39Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/343",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 344,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:42:22Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/344",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 346,
+      "title": "P1 — Persistance OAuth gouvernée : codes atomiques, sessions et renouvellement",
+      "state": "open",
+      "updatedAt": "2026-12-12T06:15:15Z",
+      "commentCount": 11,
+      "url": "https://github.com/Patricked-code/MCP/issues/346",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:345"
+      ]
+    },
+    {
+      "number": 347,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-10-22T20:53:31Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/347",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 349,
+      "title": "Évolution additive — provisionnement S1/S2 : domaines, répertoires, GitHub et archivage",
+      "state": "open",
+      "updatedAt": "2026-10-30T18:10:41Z",
+      "commentCount": 98,
+      "url": "https://github.com/Patricked-code/MCP/issues/349",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:345"
+      ]
+    },
+    {
+      "number": 359,
+      "title": "PILOT-E2-01 — traçabilité vérifiable des deux entrées de nouveaux chantiers MCP",
+      "state": "closed",
+      "updatedAt": "2026-12-16T22:35:28Z",
+      "commentCount": 64,
+      "url": "https://github.com/Patricked-code/MCP/issues/359",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:355"
+      ]
+    },
+    {
+      "number": 397,
+      "title": "[DESIGN][WT-LE-WORK-20261111-001] Travail récursif ID + mémoire — registre et parcours fondateurs Loop Engineering",
+      "state": "open",
+      "updatedAt": "2026-11-11T08:10:29Z",
+      "commentCount": 12,
+      "url": "https://github.com/Patricked-code/MCP/issues/397",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "issue:397",
+        "pr:28",
+        "pr:38",
+        "pr:389",
+        "pr:39",
+        "pr:44",
+        "pr:49",
+        "pr:55",
+        "pr:6",
+        "pr:60"
+      ]
+    },
+    {
+      "number": 425,
+      "title": "CUG/GRT/GRGS — raccorder les parcours d'admission réels au frontend sans régression",
+      "state": "open",
+      "updatedAt": "2026-11-20T12:34:39Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/425",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "pr:413",
+        "pr:420"
+      ]
+    },
+    {
+      "number": 441,
+      "title": "[CHANTIER][WT-MCP-GLOBAL-RECONCILIATION-20261121-01] Réconciliation globale continue — GitHub, runtime, documentation, registres et E2",
+      "state": "open",
+      "updatedAt": "2026-12-17T02:29:00Z",
+      "commentCount": 192,
+      "url": "https://github.com/Patricked-code/MCP/issues/441",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "issue:359",
+        "pr:431"
+      ]
+    },
+    {
+      "number": 492,
+      "title": "[PROGRAM INTAKE] MCP AILM — gestion autonome des capacités, sauvegardes, maintenance et rétention",
+      "state": "open",
+      "updatedAt": "2026-12-06T01:38:46Z",
+      "commentCount": 18,
+      "url": "https://github.com/Patricked-code/MCP/issues/492",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": []
+    },
+    {
+      "number": 522,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-12-16T20:02:05Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/522",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 523,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-12-16T21:43:10Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/523",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    },
+    {
+      "number": 528,
+      "title": "MCP_READONLY_EVIDENCE_REQUEST",
+      "state": "open",
+      "updatedAt": "2026-12-17T02:35:00Z",
+      "commentCount": 1,
+      "url": "https://github.com/Patricked-code/MCP/issues/528",
+      "kind": "EVIDENCE_REQUEST",
+      "explicitReferences": []
+    }
+  ],
+  "methods": [
+    {
+      "id": "CAPABILITY-ADDITIVE",
+      "title": "Ajout groupé de capacités MCP",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        235
+      ],
+      "prNumbers": [
+        502,
+        504,
+        511,
+        507
+      ],
+      "terms": [
+        "fonction",
+        "capability",
+        "catalogue",
+        "contrat",
+        "registration",
+        "handler",
+        "ajout",
+        "discovery",
+        "test"
+      ],
+      "paths": [
+        "src/tools/currentState.ts",
+        "src/currentState/toolCatalog.ts",
+        "src/currentState/capabilityDiscovery.ts",
+        "tests/capabilityCatalogueTools.test.ts",
+        "tests/capabilityDiscoveryProjection.test.ts"
+      ],
+      "steps": [
+        "Réutiliser le catalogue natif, les contrats et la registration existante.",
+        "Regrouper les fonctions partageant les services, définir le delta et les entrées bornées.",
+        "Préserver les contrats historiques, régénérer la cartographie, exécuter tests et CI exact-HEAD."
+      ],
+      "limits": "11 noms ajoutés entre les baselines documentées; les invocations clientes individuelles restent à attester. Le parcours 00–10 a été formalisé après les premières livraisons.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/235",
+        "https://github.com/Patricked-code/MCP/pull/502",
+        "https://github.com/Patricked-code/MCP/pull/504",
+        "https://github.com/Patricked-code/MCP/pull/511",
+        "https://github.com/Patricked-code/MCP/pull/507",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333796706",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336100128"
+      ]
+    },
+    {
+      "id": "CAPABILITY-QUEUE",
+      "title": "Extension de la file de tâches par projections",
+      "status": "CANDIDATE_NOT_CERTIFIED",
+      "issueNumbers": [
+        235
+      ],
+      "prNumbers": [
+        510,
+        513
+      ],
+      "terms": [
+        "queue",
+        "tache",
+        "dependency",
+        "graphe",
+        "cycle",
+        "readiness",
+        "qualification"
+      ],
+      "paths": [
+        "src/operationalMemory/taskQueue.ts",
+        "src/tools/governedTasks.ts",
+        "src/tools/currentState.ts"
+      ],
+      "steps": [
+        "Réutiliser la file et le service de preuves; isoler la projection read-only.",
+        "Qualifier les cycles, références manquantes et accès; mutualiser les tests.",
+        "Contrôler les fichiers partagés et réconcilier la cartographie après la première fusion."
+      ],
+      "limits": "Deux PR candidates au dernier checkpoint consulté; aucune certification runtime de leurs dix ajouts.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/235",
+        "https://github.com/Patricked-code/MCP/pull/510",
+        "https://github.com/Patricked-code/MCP/pull/513",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002"
+      ]
+    },
+    {
+      "id": "S1-RECOVERY",
+      "title": "Récupération et alignement serveur",
+      "status": "HISTORICAL_NO_GO_AND_SUPERSESSION",
+      "issueNumbers": [
+        17,
+        29,
+        32
+      ],
+      "prNumbers": [],
+      "terms": [
+        "recovery",
+        "rollback",
+        "restauration",
+        "s1",
+        "alignement",
+        "drift",
+        "dirty"
+      ],
+      "paths": [],
+      "steps": [
+        "Observer GitHub, checkout et runtime séparément; inventorier le delta local.",
+        "Ne pas aligner sur une baseline obsolète; préserver les preuves et les modifications locales.",
+        "Définir un candidat isolé et un rollback avant tout effet autorisé."
+      ],
+      "limits": "Le NO-GO historique et la supersession de #17 par #32 ne sont pas un verdict courant.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/17",
+        "https://github.com/Patricked-code/MCP/issues/29",
+        "https://github.com/Patricked-code/MCP/issues/32",
+        "https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169",
+        "https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655"
+      ]
+    },
+    {
+      "id": "PROTECTED-DELIVERY",
+      "title": "Intégration et protection de main",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        24
+      ],
+      "prNumbers": [
+        18,
+        25,
+        26,
+        27
+      ],
+      "terms": [
+        "ci",
+        "merge",
+        "fusion",
+        "protection",
+        "ruleset",
+        "review",
+        "livraison",
+        "deploiement"
+      ],
+      "paths": [
+        ".mcp/branch-governance.json",
+        ".github/workflows/mcp-ci.yml",
+        ".github/workflows/mcp-deploy.yml"
+      ],
+      "steps": [
+        "Vérifier les protections natives et le SHA exact; passer par une PR.",
+        "Satisfaire checks et résolution des conversations selon les règles actuelles.",
+        "Après fusion, attester le déploiement séparément de la CI."
+      ],
+      "limits": "Les règles historiques doivent être relues avant chaque livraison.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/24",
+        "https://github.com/Patricked-code/MCP/pull/18",
+        "https://github.com/Patricked-code/MCP/pull/25",
+        "https://github.com/Patricked-code/MCP/pull/26",
+        "https://github.com/Patricked-code/MCP/pull/27",
+        "https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344"
+      ]
+    },
+    {
+      "id": "GITHUB-EXPOSURE",
+      "title": "Couverture Git/GitHub et exposition cliente",
+      "status": "HISTORICAL_AUDIT_REPORTED",
+      "issueNumbers": [
+        177,
+        235
+      ],
+      "prNumbers": [
+        502
+      ],
+      "terms": [
+        "github",
+        "git",
+        "connecteur",
+        "exposition",
+        "callability",
+        "client",
+        "coverage"
+      ],
+      "paths": [
+        "src/governance/toolSurfaceAttestation.ts",
+        ".mcp/function-cartography.json",
+        "tests/clientToolSurfaceCoverage.test.ts"
+      ],
+      "steps": [
+        "Comparer les noms et empreintes des outils serveur avec les outils exposés au client.",
+        "Distinguer non exposé, non attesté et non autorisé; ne pas élargir les droits.",
+        "Étendre le comparateur existant, tester les cas contradictoires."
+      ],
+      "limits": "Les nombres historiques ne sont pas un inventaire client actuel.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/177",
+        "https://github.com/Patricked-code/MCP/issues/235",
+        "https://github.com/Patricked-code/MCP/pull/502",
+        "https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719",
+        "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402"
+      ]
+    },
+    {
+      "id": "SSH-OIDC",
+      "title": "Incident SSH OIDC repository",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        192
+      ],
+      "prNumbers": [
+        191,
+        193
+      ],
+      "terms": [
+        "ssh",
+        "oidc",
+        "403",
+        "broker",
+        "certificate",
+        "gRT",
+        "incident"
+      ],
+      "paths": [],
+      "steps": [
+        "Reprendre le chantier SSH existant et isoler la correction du broker.",
+        "Vérifier CI, déploiement puis rejeu de l'intégration externe sur SHA exact.",
+        "Conserver le fallback read-only borné et les autorités existantes."
+      ],
+      "limits": "La réussite est historique; elle n'accorde aucun droit SSH présent.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/192",
+        "https://github.com/Patricked-code/MCP/pull/191",
+        "https://github.com/Patricked-code/MCP/pull/193",
+        "https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568"
+      ]
+    },
+    {
+      "id": "TLS-RECOVERY",
+      "title": "Rétablissement TLS et reprise gouvernée",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        201
+      ],
+      "prNumbers": [
+        203
+      ],
+      "terms": [
+        "tls",
+        "certificat",
+        "ssl",
+        "incident",
+        "502",
+        "oidc",
+        "recovery"
+      ],
+      "paths": [],
+      "steps": [
+        "Qualifier le défaut TLS sans désactiver la validation.",
+        "Passer par une voie d'infrastructure autorisée et un rollback adapté.",
+        "Relancer le déploiement exact puis réobserver tâches, sessions et locks."
+      ],
+      "limits": "La restauration historique ne prouve pas l'état TLS courant.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/201",
+        "https://github.com/Patricked-code/MCP/pull/203",
+        "https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061",
+        "https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979"
+      ]
+    },
+    {
+      "id": "TARGET-BINDING",
+      "title": "Sélection de cible et multiprojet",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        220
+      ],
+      "prNumbers": [
+        224,
+        225,
+        226
+      ],
+      "terms": [
+        "target",
+        "cible",
+        "project",
+        "multiprojet",
+        "binding",
+        "server-map"
+      ],
+      "paths": [
+        ".mcp/server-map.json",
+        "src/operationalMemory/targetScope.ts",
+        "src/liveState/types.ts"
+      ],
+      "steps": [
+        "Réutiliser le server-map et GitRegistry; construire le scope côté serveur.",
+        "Maintenir le comportement sans cible et les invariants de compatibilité.",
+        "Distinguer composants observés et UNVERIFIED; préserver l'extension multiprojet."
+      ],
+      "limits": "Le résultat B3.2 historique ne démontre pas la couverture de toutes les cibles.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/220",
+        "https://github.com/Patricked-code/MCP/pull/224",
+        "https://github.com/Patricked-code/MCP/pull/225",
+        "https://github.com/Patricked-code/MCP/pull/226",
+        "https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427",
+        "https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670"
+      ]
+    },
+    {
+      "id": "AUTOCONTINUE",
+      "title": "Continuité sans gates humaines artificielles",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        221
+      ],
+      "prNumbers": [
+        224
+      ],
+      "terms": [
+        "auto",
+        "continue",
+        "gate",
+        "decision",
+        "gouvernance",
+        "continuite"
+      ],
+      "paths": [
+        "CLAUDE.md",
+        "docs/governance/program-backlog-convergence.json",
+        "tests/programIntakes220to222Convergence.test.ts"
+      ],
+      "steps": [
+        "Réconcilier le mandat avec la gouvernance existante; classifier les gates.",
+        "Vérifier automatiquement les gates non cataloguées et inadmissibles.",
+        "Traiter un blocage local sans arrêter les travaux admissibles; ne jamais supprimer une gate réelle."
+      ],
+      "limits": "La règle n'est pas une autorisation de mutation.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/221",
+        "https://github.com/Patricked-code/MCP/pull/224",
+        "https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410"
+      ]
+    },
+    {
+      "id": "DISPATCH",
+      "title": "Distribution autonome et reprise propriétaire",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        222
+      ],
+      "prNumbers": [
+        224,
+        227,
+        229,
+        231,
+        232
+      ],
+      "terms": [
+        "dispatch",
+        "agent",
+        "task",
+        "claim",
+        "nextwork",
+        "reprise",
+        "orchestration"
+      ],
+      "paths": [
+        "src/governance/nextWorkProjection.ts",
+        "src/governance/programBlueprintMaterialization.ts",
+        "src/operationalMemory/taskQueue.ts",
+        "src/tools/governedTasks.ts"
+      ],
+      "steps": [
+        "Réutiliser matérialisation, session, queue et locks existants.",
+        "Reprendre le travail déjà détenu avant une nouvelle attribution.",
+        "Projeter nextWork sans claim implicite; réattester les scopes et collisions."
+      ],
+      "limits": "Aucune attribution ou prise de propriété ne peut être déduite de ce parcours.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/222",
+        "https://github.com/Patricked-code/MCP/pull/224",
+        "https://github.com/Patricked-code/MCP/pull/227",
+        "https://github.com/Patricked-code/MCP/pull/229",
+        "https://github.com/Patricked-code/MCP/pull/231",
+        "https://github.com/Patricked-code/MCP/pull/232",
+        "https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462",
+        "https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668"
+      ]
+    },
+    {
+      "id": "COCKPIT",
+      "title": "Extension frontend sur l'exposition MCP existante",
+      "status": "DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED",
+      "issueNumbers": [
+        236,
+        425
+      ],
+      "prNumbers": [],
+      "terms": [
+        "cockpit",
+        "frontend",
+        "route",
+        "dashboard",
+        "interface",
+        "cug",
+        "grt"
+      ],
+      "paths": [
+        "src/server.ts",
+        "src/governedContext/dashboard.ts",
+        "src/cug/page.ts",
+        "src/cug/journeyGuide.ts",
+        "tests/governedDashboard.test.ts"
+      ],
+      "steps": [
+        "Observer l'exposition existante et réutiliser le serveur et Governed Deploy.",
+        "Cartographier les routes et leurs services avant d'ajouter une vue.",
+        "Distinguer authentification web et autorisation individuelle de mutation."
+      ],
+      "limits": "Le pré-inventaire historique ne certifie pas tous les parcours frontend.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/236",
+        "https://github.com/Patricked-code/MCP/issues/425",
+        "https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741",
+        "https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988"
+      ]
+    },
+    {
+      "id": "PROVISIONING-AUDIT",
+      "title": "Audit de provisionnement et contrats de domaine",
+      "status": "HISTORICAL_AUDIT_REPORTED",
+      "issueNumbers": [
+        262,
+        268
+      ],
+      "prNumbers": [
+        261,
+        267,
+        271
+      ],
+      "terms": [
+        "provisioning",
+        "domain",
+        "route",
+        "audit",
+        "ressource",
+        "f03",
+        "f04",
+        "plesk"
+      ],
+      "paths": [
+        "src/provisioning/routes.ts",
+        "src/liveState/types.ts"
+      ],
+      "steps": [
+        "Examiner le contrat exact de la route avant de qualifier un défaut.",
+        "Préserver le constat initial et ajouter une requalification avec preuves.",
+        "Distinguer défaut, limite acceptée et non-applicable; relire les décisions du propriétaire."
+      ],
+      "limits": "Les verdicts producteur historiques ne sont pas une contre-expertise actuelle.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/262",
+        "https://github.com/Patricked-code/MCP/issues/268",
+        "https://github.com/Patricked-code/MCP/pull/261",
+        "https://github.com/Patricked-code/MCP/pull/267",
+        "https://github.com/Patricked-code/MCP/pull/271",
+        "https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360",
+        "https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250"
+      ]
+    },
+    {
+      "id": "AGENT-BUS",
+      "title": "Coordination inter-agents et partage des surfaces",
+      "status": "DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED",
+      "issueNumbers": [
+        313
+      ],
+      "prNumbers": [
+        354,
+        355,
+        356
+      ],
+      "terms": [
+        "bus",
+        "agent",
+        "communication",
+        "event",
+        "collision",
+        "coordination"
+      ],
+      "paths": [],
+      "steps": [
+        "Rapprocher le besoin des autorités de coordination existantes.",
+        "Observer PR et fichiers partagés avant d'intervenir.",
+        "Ne pas assimiler un checkpoint documentaire à une admission ou un bus opérationnel."
+      ],
+      "limits": "Aucun état actuel du bus n'est déduit des commentaires.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/313",
+        "https://github.com/Patricked-code/MCP/pull/354",
+        "https://github.com/Patricked-code/MCP/pull/355",
+        "https://github.com/Patricked-code/MCP/pull/356",
+        "https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085",
+        "https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071"
+      ]
+    },
+    {
+      "id": "OAUTH-CONTINUITY",
+      "title": "Évolution OAuth et reprise de branche existante",
+      "status": "HISTORICAL_CANDIDATE_REPORTED",
+      "issueNumbers": [
+        346
+      ],
+      "prNumbers": [
+        207
+      ],
+      "terms": [
+        "oauth",
+        "refresh",
+        "token",
+        "connexion",
+        "authentification",
+        "session",
+        "persistance"
+      ],
+      "paths": [
+        "src/oauth.ts"
+      ],
+      "steps": [
+        "Reprendre la branche propriétaire existante; réconcilier le nouveau main.",
+        "Tester les transitions de renouvellement, rejeu et refus sans mutation indue.",
+        "Vérifier les blobs, CI exacte et conditions de déploiement; ne pas publier de secrets."
+      ],
+      "limits": "Candidat historique non assimilable à une livraison OAuth durable.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/346",
+        "https://github.com/Patricked-code/MCP/pull/207",
+        "https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719",
+        "https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001"
+      ]
+    },
+    {
+      "id": "E2-RECOVERY",
+      "title": "Deux portes d'entrée et reçus de continuité",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        359,
+        492
+      ],
+      "prNumbers": [
+        515,
+        517
+      ],
+      "terms": [
+        "e2",
+        "e1",
+        "admission",
+        "continuity",
+        "reprise",
+        "github-first",
+        "oidc",
+        "deploy"
+      ],
+      "paths": [
+        ".mcp/github-first-operational-policy.json",
+        "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
+        "src/deploy/githubOidc.ts",
+        ".github/workflows/mcp-deploy.yml"
+      ],
+      "steps": [
+        "Sélectionner l'entrée admissible; réutiliser PCTG-MCP, pas un pipeline concurrent.",
+        "Lire les reçus natifs et distinguer activation, reprise et preuve de livraison.",
+        "Réconcilier CI, jobs documentaires, SHA et runtime sans confondre succès global et effets."
+      ],
+      "limits": "Les reçus historiques ne confèrent pas un droit ou une session courante.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/359",
+        "https://github.com/Patricked-code/MCP/issues/492",
+        "https://github.com/Patricked-code/MCP/pull/515",
+        "https://github.com/Patricked-code/MCP/pull/517",
+        "https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212",
+        "https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114",
+        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284"
+      ]
+    },
+    {
+      "id": "GD-U",
+      "title": "Évolution du provisionnement universel",
+      "status": "DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED",
+      "issueNumbers": [
+        349
+      ],
+      "prNumbers": [
+        364
+      ],
+      "terms": [
+        "gdu",
+        "provisionnement",
+        "github",
+        "plesk",
+        "serveur",
+        "manifest",
+        "archivage"
+      ],
+      "paths": [],
+      "steps": [
+        "Réutiliser les ports fournisseurs, vérifier manifestes sur SHA exact.",
+        "Distinguer préflight sans effet, capacité spécifiée et outil livré.",
+        "Préserver les IDs et contrats; suivre le parcours de livraison commun."
+      ],
+      "limits": "Le mandat de 165 outils n'est pas une preuve de livraison.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/349",
+        "https://github.com/Patricked-code/MCP/pull/364",
+        "https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967",
+        "https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412"
+      ]
+    },
+    {
+      "id": "LOOP-MEMORY",
+      "title": "Filiation des prescriptions, mémoire et reprise",
+      "status": "HISTORICAL_AUDIT_REPORTED",
+      "issueNumbers": [
+        397
+      ],
+      "prNumbers": [
+        6,
+        39
+      ],
+      "terms": [
+        "loop",
+        "memoire",
+        "historique",
+        "work",
+        "continuite",
+        "filiation"
+      ],
+      "paths": [
+        "AGENTS.md",
+        "memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md"
+      ],
+      "steps": [
+        "Rapprocher prescriptions fondatrices, PR et autorités actuelles.",
+        "Distinguer existence de documents, complétude, provenance et conformité.",
+        "Préserver l'historique et actualiser les seuls écarts."
+      ],
+      "limits": "La conformité partielle historique ne prouve pas l'état présent.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/397",
+        "https://github.com/Patricked-code/MCP/pull/6",
+        "https://github.com/Patricked-code/MCP/pull/39",
+        "https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802",
+        "https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384"
+      ]
+    },
+    {
+      "id": "AILM",
+      "title": "Maintenance, sauvegardes et cycle de vie infrastructure",
+      "status": "HISTORICAL_PARTIAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        492,
+        359
+      ],
+      "prNumbers": [
+        498,
+        500,
+        515
+      ],
+      "terms": [
+        "ailm",
+        "maintenance",
+        "backup",
+        "sauvegarde",
+        "retention",
+        "infrastructure",
+        "freebox",
+        "plesk"
+      ],
+      "paths": [],
+      "steps": [
+        "Vérifier syntaxe et plan sans effet avant exécution privée autorisée.",
+        "Distinguer capacité source, client, claim exact et effet machine.",
+        "Attester les fenêtres, les jobs documentaires et le runtime séparément."
+      ],
+      "limits": "La livraison de la fenêtre n'est pas une preuve de sauvegarde ou de déclassement effectif.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/492",
+        "https://github.com/Patricked-code/MCP/issues/359",
+        "https://github.com/Patricked-code/MCP/pull/498",
+        "https://github.com/Patricked-code/MCP/pull/500",
+        "https://github.com/Patricked-code/MCP/pull/515",
+        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980",
+        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676",
+        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284"
+      ]
+    },
+    {
+      "id": "KNOWLEDGE-RECONCILIATION",
+      "title": "Réconciliation et connaissance permanente",
+      "status": "HISTORICAL_PARTIAL_DELIVERY_REPORTED",
+      "issueNumbers": [
+        441
+      ],
+      "prNumbers": [
+        524,
+        525
+      ],
+      "terms": [
+        "knowledge",
+        "osint",
+        "connaissance",
+        "audit",
+        "reconciliation",
+        "cartographie",
+        "prepare"
+      ],
+      "paths": [
+        "scripts/knowledge-projection.mjs",
+        "tests/knowledge-projection.test.mjs",
+        ".github/workflows/mcp-knowledge-publication.yml"
+      ],
+      "steps": [
+        "Réutiliser les index et le publisher; conserver la branche non déployable.",
+        "Rapprocher code, contrats et runtime avec provenance et fraîcheur.",
+        "Préserver les huit fichiers canoniques; publier seulement des données publiques, sans droit implicite."
+      ],
+      "limits": "Les vues complémentaires historiques ne sont pas automatiquement actualisées par le publisher actuel.",
+      "provenance": [
+        "https://github.com/Patricked-code/MCP/issues/441",
+        "https://github.com/Patricked-code/MCP/pull/524",
+        "https://github.com/Patricked-code/MCP/pull/525",
+        "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+        "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
+        "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028"
+      ]
+    }
+  ]
+}
