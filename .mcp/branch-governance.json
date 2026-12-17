@@ -47,6 +47,11 @@
     "requireExactSourceHead": true,
     "publicMetadataOnly": true,
     "grantsRuntimeAuthority": false,
-    "protectionAttestation": null
+    "protectionAttestation": {
+      "rulesetId": 29755592,
+      "rulesetName": "protect-mcp-knowledge-history",
+      "updatedAt": "2026-12-17T01:35:50.440+01:00",
+      "noBypass": true
+    }
   }
 }
