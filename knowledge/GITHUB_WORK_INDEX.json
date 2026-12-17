@@ -1192,10 +1192,10 @@
     {
       "number": 207,
       "state": "open",
-      "draft": true,
+      "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-16T23:38:11Z",
-      "head": "f4844b3436d3e783f26ab7c2ddc800114d25eac4",
+      "updatedAt": "2026-12-17T06:37:40Z",
+      "head": "0ff7fd4aa3c2bd5ffede58eb1a5e8cd54c06975a",
       "url": "https://github.com/Patricked-code/MCP/pull/207"
     },
     {
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-17T00:02:22Z",
+      "updatedAt": "2026-12-17T06:31:12Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4421,7 +4421,7 @@
       "number": 359,
       "state": "closed",
       "closedAt": "2026-10-30T06:07:07Z",
-      "updatedAt": "2026-12-16T22:35:28Z",
+      "updatedAt": "2026-12-17T05:24:40Z",
       "url": "https://github.com/Patricked-code/MCP/issues/359"
     },
     {
@@ -4442,7 +4442,7 @@
       "number": 441,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-17T00:56:56Z",
+      "updatedAt": "2026-12-17T04:15:15Z",
       "url": "https://github.com/Patricked-code/MCP/issues/441"
     },
     {
@@ -4465,6 +4465,20 @@
       "closedAt": null,
       "updatedAt": "2026-12-16T21:43:10Z",
       "url": "https://github.com/Patricked-code/MCP/issues/523"
+    },
+    {
+      "number": 528,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2026-12-17T02:35:00Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/528"
+    },
+    {
+      "number": 529,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2026-12-17T06:33:20Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/529"
     }
   ],
   "branches": [
@@ -6085,7 +6099,7 @@
     },
     {
       "name": "mcp/w3-a3-oauth-continuity-20260930",
-      "sha": "f4844b3436d3e783f26ab7c2ddc800114d25eac4",
+      "sha": "0ff7fd4aa3c2bd5ffede58eb1a5e8cd54c06975a",
       "protected": false
     },
     {
