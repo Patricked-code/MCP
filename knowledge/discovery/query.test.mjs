@@ -134,3 +134,35 @@ test("OSINT planned execution order is complete, acyclic, linked and non-authori
  const forged=JSON.parse(JSON.stringify(experience));forged.framework.identityAndTracking.relationalModel.lotPlans[0].evidenceRefs=["https://example.com/not-proof"];
  assert.throws(()=>osintRelations(forged));
 });
+
+test("OSINT unknown intent is explicit and bounded without authority",()=>{
+ const p=prepare(b,"zzqvnonexistentfeaturexk",null,null,null,experience);
+ assert.equal(p.intentResolution.status,"NO_CANDIDATE");
+ assert.equal(p.intentResolution.automaticAcquisitionOrMutation,false);
+ assert.equal(p.intentResolution.permissionsGranted,false);
+ assert.equal(p.intentResolution.sourceLinksStatus,"STALE_OR_MISSING");
+});
+test("OSINT unobserved explicit issue is not a generic issue-module match",()=>{
+ const p=prepare(b,"issue #999999999",null,null,null,experience);
+ assert.equal(p.intentResolution.status,"UNOBSERVED_EXPLICIT_REFERENCE");
+ assert.equal(p.intentResolution.referenceChecks[0].status,"NOT_OBSERVED");
+ assert.equal(p.tools.length,0);assert.equal(p.modules.length,0);
+ assert.equal(p.intentResolution.genericCandidatesAreNotReferenceEvidence,true);
+});
+test("OSINT mixed references preserve observed and unobserved states",()=>{
+ const p=prepare(b,"issue #529 et issue #999999999",null,null,null,experience);
+ assert.equal(p.intentResolution.status,"PARTIALLY_OBSERVED_EXPLICIT_REFERENCES");
+ assert.ok(p.intentResolution.referenceChecks.some(x=>x.number===529&&x.status!=="NOT_OBSERVED"));
+ assert.ok(p.intentResolution.referenceChecks.some(x=>x.number===999999999&&x.status==="NOT_OBSERVED"));
+ assert.equal(p.frameworkContinuity.directMatch,true);
+});
+test("OSINT multiple methods and stale source are candidates, never permission",()=>{
+ const links=JSON.parse(readFileSync(new URL("TOOL_SOURCE_LINKS.json",import.meta.url),"utf8"));
+ const p=prepare(b,"OAuth et sauvegarde",{...links,sourceCommit:"invalid"},null,null,experience);
+ assert.equal(p.intentResolution.status,"CANDIDATES_REQUIRE_TARGETED_VERIFICATION");
+ assert.equal(p.intentResolution.multipleMethodCandidates,true);
+ assert.equal(p.intentResolution.sourceLinksStatus,"STALE_OR_MISSING");
+ assert.equal(p.intentResolution.permissionsGranted,false);
+ const direct=prepare(b,"issue #529",null,null,null,experience);
+ assert.equal(direct.intentResolution.status,"DIRECT_FRAMEWORK_REFERENCE");
+});

@@ -4,8 +4,8 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **694 nœuds, 1409 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
-- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62196 nœuds, 66592 relations, 128789 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **696 nœuds, 1412 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62199 nœuds, 66597 relations, 128797 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La couverture sémantique complète, la suite Node et le rendu navigateur restent à vérifier.
 
@@ -363,11 +363,11 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | objective | 6 |
 | decision | 18 |
 | direction | 6 |
-| evidence | 126 |
+| evidence | 127 |
 | instruction | 18 |
 | message | 13 |
 | checkpoint | 14 |
-| commit | 870 |
+| commit | 871 |
 | plan | 20 |
 | work | 14 |
 | deliverable | 8 |
@@ -387,7 +387,7 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | tool | 172 |
 | contract | 172 |
 | tool_location | 303 |
-| observation | 26 |
+| observation | 27 |
 | change | 8 |
 
 ## Relations qualifiées
@@ -448,7 +448,7 @@ flowchart TD
   N27["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
   N28["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
   N29["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N30["LOT-15 - OSINT-15 Résolution des connaissances manquantes / RULE_DOCUMENTED"]
+  N30["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
   N31["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
   N32["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
   N33["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
@@ -697,7 +697,7 @@ flowchart TD
 
 ## Plans, travaux, livrables, risques et validations
 
-103 nœuds · 194 relations
+103 nœuds · 195 relations
 
 ```mermaid
 flowchart TD
@@ -729,7 +729,7 @@ flowchart TD
   N26["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
   N27["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
   N28["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N29["LOT-15 - OSINT-15 Résolution des connaissances manquantes / RULE_DOCUMENTED"]
+  N29["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
   N30["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
   N31["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
   N32["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
@@ -763,7 +763,7 @@ flowchart TD
   N60["PLAN-12 - Retrouver tests, fixtures et assertions — Déroulé proposé : Retrouver fixtures/tests; exécuter dès que possible suite discovery native exacte en pré-recette et après changements; distinguer tests adaptés/unitaires/CI/comportement. / PARTIAL"]
   N61["PLAN-13 - Rapprocher CI, revues, fusion et runtime — Déroulé proposé : Qualifier GitHub→CI→review→main→Governed Deploy→attestation; préserver autorités; branche de projection non déployable. / PARTIAL"]
   N62["PLAN-14 - Restituer par intention, issue, PR et ID — Déroulé proposé : Finaliser restitution par intention, outil, fichier, issue, PR, ID, méthode, impact; deux cartographies et journal natif sans accorder de droits. / INITIAL_IMPLEMENTATION"]
-  N63["PLAN-15 - Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif. / RULE_DOCUMENTED"]
+  N63["PLAN-15 - Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif. / IMPLEMENTED_UNCERTIFIED"]
   N64["PLAN-16 - Conserver IDs, décisions, messages et checkpoints — Déroulé proposé : Réconcilier candidat 72 et résidus #441; chronologie, provenance, décisions, messages, changements et graphes; activité continue. / INITIAL_IMPLEMENTATION"]
   N65["PLAN-17 - Actualiser par événements et delta — Déroulé proposé : Raccorder refresh suppléments au publisher existant avec propriétaire, observer événements et comparer snapshots; conservation preuves et régénération. / NOT_AUTOMATICALLY_REFRESHED"]
   N66["PLAN-18 - Exécuter recette et qualification couverture — Déroulé proposé : Recette terminale après validation continue : suite Node native, CI documentaire/code exact SHA, rendu/PK-FK, matrice 24 states, couverture, cold-start, maintenance et réconci / EXACT_NODE_SUITE_PENDING"]
@@ -780,7 +780,7 @@ flowchart TD
   N77["WORK-10 - Maintenance existante / IMPLEMENTED_UNCERTIFIED"]
   N78["WORK-11 - Écart PR #525 fusionnée / queue REVIEW / RELATED_OWNER_RECONCILIATION"]
   N79["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
-  N80["WORK-13 - Résolution des nouvelles intentions et inconnues / PLANNED"]
+  N80["WORK-13 - Résolution des nouvelles intentions et inconnues / IMPLEMENTED_UNCERTIFIED"]
   N81["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
   N82["DEL-01 - Identité et issue #529 / REALIZED"]
   N83["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
@@ -967,6 +967,7 @@ flowchart TD
   N30 -->|travail| N79
   N79 -->|trace| N40
   N29 -->|travail| N80
+  N80 -->|trace| N47
   N30 -->|travail| N81
   N81 -->|trace| N43
   N68 -->|livrable| N82
@@ -1022,7 +1023,7 @@ flowchart TD
   N14["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
   N15["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
   N16["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N17["LOT-15 - OSINT-15 Résolution des connaissances manquantes / RULE_DOCUMENTED"]
+  N17["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
   N18["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
   N19["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
   N20["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
@@ -1427,7 +1428,7 @@ flowchart TD
 
 ## Continuité chronologique, commits et prompt
 
-65 nœuds · 89 relations
+66 nœuds · 90 relations
 
 ```mermaid
 flowchart TD
@@ -1494,8 +1495,9 @@ flowchart TD
   N61["COMMIT:718dc456026bda622db37897e7f64da2d644e22f - 718dc456026bda622db37897e7f64da2d644e22f / COMMIT_REFERENCE"]
   N62["COMMIT:b8fc4aae73283c2fd92869c54aac7555ee853de5 - b8fc4aae73283c2fd92869c54aac7555ee853de5 / COMMIT_REFERENCE"]
   N63["COMMIT:e0a502f683726f223a6c7451c8e1b72e7c760fd7 - e0a502f683726f223a6c7451c8e1b72e7c760fd7 / COMMIT_REFERENCE"]
-  N64["PROMPT - Prompt permanent de continuation / ACTIVE"]
-  N65["CP-004 - CP-004 recette et enrichissement / TO_DO"]
+  N64["COMMIT:0b5832035f067ec24da958f1907e42a7ef57dc8f - 0b5832035f067ec24da958f1907e42a7ef57dc8f / COMMIT_REFERENCE"]
+  N65["PROMPT - Prompt permanent de continuation / ACTIVE"]
+  N66["CP-004 - CP-004 recette et enrichissement / TO_DO"]
   N1 -->|parent_direct| N2
   N2 -->|autorite_propre| N4
   N2 -->|origine_historique_non_parent| N3
@@ -1576,15 +1578,16 @@ flowchart TD
   N14 -->|commit| N61
   N14 -->|commit| N62
   N18 -->|commit| N63
-  N2 -->|continuation| N64
-  N64 -->|relire_autorite| N4
-  N64 -->|point_reprise_historique| N9
-  N64 -->|point_reprise_historique| N10
-  N64 -->|point_reprise_historique| N13
-  N64 -->|point_reprise_historique| N17
-  N64 -->|point_reprise_historique| N18
-  N64 -->|dernier_point_reprise_snapshot| N18
-  N64 -->|prochaine_action| N65
+  N18 -->|commit| N64
+  N2 -->|continuation| N65
+  N65 -->|relire_autorite| N4
+  N65 -->|point_reprise_historique| N9
+  N65 -->|point_reprise_historique| N10
+  N65 -->|point_reprise_historique| N13
+  N65 -->|point_reprise_historique| N17
+  N65 -->|point_reprise_historique| N18
+  N65 -->|dernier_point_reprise_snapshot| N18
+  N65 -->|prochaine_action| N66
 ```
 
 ## Sources, points d'entrée et méthodes

@@ -142,7 +142,7 @@ Relire le dernier checkpoint #529, vérifier le HEAD et la fraîcheur des autori
 
 ### Maillage technique continu multi-échelle
 
-Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 196 nœuds, 66 592 relations et 128 789 lignes Mermaid générables. Le graphe de pilotage publié contient 694 nœuds et 1 409 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
+Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 199 nœuds, 66 597 relations et 128 797 lignes Mermaid générables. Le graphe de pilotage publié contient 696 nœuds et 1 412 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
 
 ```sh
 node knowledge/discovery/query.mjs mesh --summary
@@ -157,3 +157,8 @@ La comparaison différentielle n'applique aucune modification et distingue non-o
 ### Filiation et terminaison — #529
 
 14 références fondatrices #441, CP-004-E et son commit, 20 plans avec ordre logique, prérequis et références qualifiées intégrés dans le registre existant. Aucune admission runtime ni achèvement déduit. Le dernier commentaire #529 reste l'autorité de reprise. Les preuves isolées du chargeur et du delta sont conservées ; la recette Discovery originale et les cycles du publisher restent à certifier.
+
+
+### Qualification des intentions et des inconnues — LOT-15
+
+`prepare` expose `intentResolution` : références explicites observées dans le snapshot, seulement historiques ou non observées, candidats à qualifier, absence de candidat, fraîcheur des suppléments et prochaine acquisition minimale. Les références explicites ne servent pas de mots génériques de classement; une non-observation n'est pas une preuve d'inexistence. Aucun droit ni collecte/mutation automatique n'est accordé. Les cas synthétiques et réels ont été contrôlés par banc JS adapté; la recette Node originale et la capitalisation automatique restent à certifier. [Preuve #529](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714).

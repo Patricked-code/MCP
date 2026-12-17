@@ -3149,7 +3149,7 @@
           "alias": "OSINT-15",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE",
           "title": "Résolution des connaissances manquantes",
-          "status": "RULE_DOCUMENTED",
+          "status": "IMPLEMENTED_UNCERTIFIED",
           "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
         },
         {
@@ -3765,6 +3765,10 @@
             {
               "sha": "e0a502f683726f223a6c7451c8e1b72e7c760fd7",
               "url": "https://github.com/Patricked-code/MCP/commit/e0a502f683726f223a6c7451c8e1b72e7c760fd7"
+            },
+            {
+              "sha": "0b5832035f067ec24da958f1907e42a7ef57dc8f",
+              "url": "https://github.com/Patricked-code/MCP/commit/0b5832035f067ec24da958f1907e42a7ef57dc8f"
             }
           ]
         }
@@ -6358,12 +6362,12 @@
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-13",
             "title": "Résolution des nouvelles intentions et inconnues",
-            "status": "PLANNED",
+            "status": "IMPLEMENTED_UNCERTIFIED",
             "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
-            "checkpointId": null,
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
             "acceptance": "Cas sans correspondance, collecte minimale et capitalisation",
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "nextAction": "Cas sans correspondance, collecte minimale et capitalisation"
+            "nextAction": "Recetter la suite Node originale et la capitalisation réelle par le publisher; préserver les états explicites et la non-autorisation."
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-14",
@@ -6687,7 +6691,7 @@
             ],
             "action": "Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif.",
             "acceptance": "Delta minimal, pas de fausse certitude — Critères de sortie détaillés proposés : Cas inconnu, ambigu, périmé, non trouvé; résultat et limites explicites, capitalisation vérifiée sans duplication.",
-            "status": "RULE_DOCUMENTED",
+            "status": "IMPLEMENTED_UNCERTIFIED",
             "source": "ISSUE-529",
             "executionOrder": 17,
             "prerequisiteLotIds": [
@@ -6695,7 +6699,8 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714"
             ]
           },
           {
@@ -7897,6 +7902,14 @@
               "scope": "Vue unique de terminaison des 20 plans, critères et ordre logique réconciliés",
               "status": "PLAN_RECONCILIATION_REPORTED",
               "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796975938",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-27",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
+              "scope": "LOT-15/WORK-13 : RED explicite et 23 corps de tests JS; absence de recette native; mécanisme de connaissance manquante non autorisant",
+              "status": "PARTIAL_QUALIFIED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714",
               "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
             }
           ],
