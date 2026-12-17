@@ -3558,7 +3558,72 @@
         "Canonical indexes cover static source; historical method coverage is partial.",
         "Full Node suite and automated supplemental refresh remain pending.",
         "Public repository: do not copy private conversation URLs, credentials or opaque automation IDs."
-      ]
+      ],
+      "nativeObservationContract": {
+        "sourcePath": "src/liveState/types.ts",
+        "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+        "families": [
+          "github",
+          "s1",
+          "runtime",
+          "documentation",
+          "capabilities",
+          "governance",
+          "auditBaseline",
+          "inventory",
+          "servedDomains",
+          "targetSelection",
+          "targetContext",
+          "provisionedRuntimes"
+        ],
+        "conditionalFamilies": [
+          "targetSelection",
+          "targetContext",
+          "provisionedRuntimes"
+        ],
+        "logicalKnowledgeStatesAreSeparate": true,
+        "observationFreshness": "Apply the actual Live State maxAgeSeconds contract; do not treat historical snapshots as live."
+      },
+      "methodologyReference": {
+        "name": "MCPWork capability production 00–10",
+        "role": "REUSABLE_METHOD_SOURCE_NOT_UNIVERSAL_WORKFLOW",
+        "issue": 235,
+        "pr": 514,
+        "stageOutputFieldCounts": [
+          38,
+          40,
+          32,
+          30,
+          35,
+          24,
+          22,
+          30,
+          35,
+          35,
+          36
+        ],
+        "totalFields": 357,
+        "documentedActionGroups": 61,
+        "documentedProducers": 50,
+        "documentedTargets": 89,
+        "documentedLots": 37,
+        "documentedSublots": 159,
+        "provenance": [
+          "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336100128",
+          "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526",
+          "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336832683",
+          "https://github.com/Patricked-code/MCP/pull/514"
+        ],
+        "limits": "Historical production design and candidate implementation, not evidence every stage or capability executed. Other intervention types use their own established methods."
+      },
+      "admissionReferences": {
+        "existing": [
+          "INITIAL_GOVERNED_ENTRY",
+          "EXTERNAL_GOVERNED_RECOVERY"
+        ],
+        "surgicalMode": "Scope restriction, not a third admission",
+        "knowledgeGrantsPermission": false
+      }
     }
   }
 }
