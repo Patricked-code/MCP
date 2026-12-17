@@ -113,3 +113,23 @@ node knowledge/discovery/query.mjs prepare "issue #529"
 ```
 
 Reprendre les nouveaux checkpoints dans #529 et vérifier le HEAD exact. Ne pas modifier le mandat #441 ni le lot de publication #525. Aucune nouvelle branche ou automatisation concurrente.
+
+
+### Registre consolidé d'identité et de suivi (issue #529)
+
+Le registre est intégré au fichier existant [EXPERIENCE_PATHS.json](EXPERIENCE_PATHS.json), champ `framework.identityAndTracking`. Il ne constitue pas un registre runtime concurrent. Il contient l'identité GitHub et projet, les 12 axes logiques, 20 lots avec identifiants et parents, 24 dimensions identifiées, 40 familles proposées, les 19 méthodes existantes, les points d'entrée, autorités source exact-SHA, dépendances, groupes de commits, checkpoints, limites, maintenance et prompt permanent.
+
+```sh
+node knowledge/discovery/query.mjs prepare "issue #529"
+node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"
+```
+
+Le résultat `frameworkContinuity.identityAndTracking` est restitué pour une demande directe du chantier, sans alourdir les autres recherches. Les statuts sont une baseline et non un état live. L'issue #529 porte le dernier checkpoint; le registre expose une référence de reprise connue avant sa mise à jour, pas un auto-SHA. Les identifiants des axes/lots/states sont logiques et ne matérialisent aucune tâche ni permission.
+
+#### Prompt de continuation permanent
+
+Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Priorité actuelle CP-004: recette exacte Node et exploitation différentielle des archives; maintenance existante à raccorder.
+
+#### Contrôle de reprise
+
+Relire le dernier checkpoint #529, vérifier le HEAD et la fraîcheur des autorités, puis reprendre uniquement les unités admissibles. Les liens privés et les identifiants opaques d'automatisation ne sont pas publiés. Le publisher natif et la maintenance existante restent à raccorder au rafraîchissement des compléments.
