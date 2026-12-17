@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -20,3 +20,6 @@ const attest={rulesetId:1,rulesetName:'protect-mcp-knowledge-history',updatedAt:
 test('exact dedicated active ruleset accepts equivalent timezone representations',()=>{assert.equal(protectionVerified(ruleFixture(),attest),true);});
 test('read-only API omission requires exact attestation; drift and bypass fail closed',()=>{const r=ruleFixture();delete r.bypass_actors;assert.equal(protectionVerified(r,attest),true);assert.equal(protectionVerified(r,null),false);assert.equal(protectionVerified({...r,updated_at:'2026-12-17T00:35:50.441Z'},attest),false);assert.equal(protectionVerified({...r,bypass_actors:[{}]},attest),false);assert.equal(protectionVerified({...r,current_user_can_bypass:'always'},attest),false);});
 test('wrong scope, missing rule or inactive ruleset refuses publication',()=>{const r=ruleFixture();for(const delta of [{source:'Other/repo'},{id:2},{enforcement:'evaluate'},{rules:[{type:'deletion'}]},{conditions:{ref_name:{include:['refs/heads/main'],exclude:[]}}},{bypass_actors:null}])assert.equal(protectionVerified({...r,...delta},attest),false);});
+
+test('overlapping pages restart the complete observation without duplicates',async()=>{let attempt=0;const rows=await collectPages(async(page)=>{if(page===1){attempt++;return [{id:1},{id:2}];}return attempt===1?[{id:2},{id:3}]:[{id:3}];},r=>r.id,{pageSize:2,maxPages:4,attempts:2});assert.deepEqual(rows.map(r=>r.id),[1,2,3]);assert.equal(attempt,2);});
+test('persistent page overlap or pagination overflow fails closed',async()=>{await assert.rejects(collectPages(async()=>[{id:1}],r=>r.id,{pageSize:1,maxPages:3,attempts:2}),/GITHUB_PAGINATION_UNSTABLE/);await assert.rejects(collectPages(async(p)=>[{id:p}],r=>r.id,{pageSize:1,maxPages:2,attempts:2}),/PAGINATION_LIMIT/);});

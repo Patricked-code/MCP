@@ -120,8 +120,23 @@ async function api(path,method='GET',body){
   const r=await fetch('https://api.github.com/repos/'+REPO+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(30000)});
   check(r.ok,'GITHUB_HTTP_'+r.status);const s=await r.text();check(Buffer.byteLength(s)<=16*1024*1024,'API_RESPONSE_LIMIT');return JSON.parse(s);
 }
-async function list(path){
-  const out=[];for(let page=1;page<=20;page++){const rows=await api(path+(path.includes('?')?'&':'?')+'per_page=100&page='+page);check(Array.isArray(rows),'PAGE_INVALID');out.push(...rows);if(rows.length<100)return out;}throw Error('PAGINATION_LIMIT');
+// GitHub listings are non-atomic. Retry a whole listing when page boundaries
+// overlap; never silently drop duplicates or advertise transactional coverage.
+export async function collectPages(fetchPage,key,{pageSize=100,maxPages=20,attempts=3}={}){
+  for(let attempt=0;attempt<attempts;attempt++){
+    const out=[],seen=new Set();let unstable=false;
+    for(let page=1;page<=maxPages;page++){
+      const rows=await fetchPage(page,pageSize);check(Array.isArray(rows)&&rows.length<=pageSize,'PAGE_INVALID');
+      for(const row of rows){const id=key(row);check(id!==null&&id!==undefined,'PAGE_ID_INVALID');if(seen.has(id)){unstable=true;break;}seen.add(id);out.push(row);}
+      if(unstable)break;
+      if(rows.length<pageSize)return out;
+    }
+    if(!unstable)throw Error('PAGINATION_LIMIT');
+  }
+  throw Error('GITHUB_PAGINATION_UNSTABLE');
+}
+async function list(path,key){
+  return collectPages((page,size)=>api(path+(path.includes('?')?'&':'?')+'per_page='+size+'&page='+page),key);
 }
 function trustedMain(){
   check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_REF==='refs/heads/main'&&['push','schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_WORKFLOW');
@@ -156,7 +171,7 @@ async function generate(root,output,preview=false){
   const standalone=JSON.parse(git(['show',head+':.mcp/function-cartography.json']));
   const env={...process.env};delete env.GITHUB_TOKEN;
   const http=JSON.parse(execFileSync(process.execPath,['--import','tsx','scripts/emit-function-cartography.ts','--http-runtime'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024,env}));
-  const prs=await list('/pulls?state=all'),issues=await list('/issues?state=all'),branches=await list('/branches');
+  const prs=await list('/pulls?state=all&sort=created&direction=asc',r=>r.number),issues=await list('/issues?state=all&sort=created&direction=asc',r=>r.number),branches=await list('/branches',r=>r.name);
   const history=git(['log','--first-parent','--format=%H','--max-count=10000',head]).trim().split('\n').filter(Boolean);
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
   const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history});verifyBundle(out);
