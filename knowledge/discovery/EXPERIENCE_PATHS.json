@@ -2397,6 +2397,15 @@
           "branchAfter": "17a683c5be59f3764c966b2c86731a2991ca3d9b",
           "event": "Historical hierarchy recorded before owner-directed reclassification; superseded as active hierarchy, preserved as historical evidence",
           "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-A",
+          "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+          "branchAfter": "3a5b2352a22ed82e0ed7816da18dfd29a123912f",
+          "event": "Own authority #529 created and connected; 19 methods preserved; 142 observed issues; 13 tests present, full suite not run",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809",
+          "recordedAt": "2026-12-17T03:21:16Z"
         }
       ],
       "transfer": {
@@ -2493,6 +2502,1063 @@
         ],
         "url": "https://github.com/Patricked-code/MCP/issues/441"
       }
-    ]
+    ],
+    "identityAndTracking": {
+      "schemaVersion": 1,
+      "kind": "IDENTITY_AND_TRACKING_PROJECTION_NOT_NEW_AUTHORITY",
+      "identity": {
+        "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+        "frameworkId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+        "chantierId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+        "projectId": "WT-PROJECT-MCP-001",
+        "parentId": "WT-PROJECT-MCP-001",
+        "subChantierId": null,
+        "classification": "AUTONOMOUS_TRANSVERSAL_TECHNICAL_ENGINEERING_WORKSTREAM",
+        "repositoryId": "1285534440",
+        "repository": "Patricked-code/MCP",
+        "issueNumber": 529,
+        "githubIssueId": "7068703877",
+        "issueUrl": "https://github.com/Patricked-code/MCP/issues/529",
+        "createdAt": "2026-12-17T03:19:47Z",
+        "githubAuthor": "Patricked-code",
+        "defaultBranch": "main",
+        "exposureBranch": "mcp/state/current",
+        "projectIdentityStatus": "DOCUMENTARY_CANDIDATE",
+        "runtimeAdmission": "NOT_INFERRED"
+      },
+      "entryPoints": [
+        {
+          "path": "knowledge/START_HERE.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/START_HERE.md"
+        },
+        {
+          "path": "knowledge/CURRENT_STATE.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/CURRENT_STATE.json"
+        },
+        {
+          "path": "knowledge/README.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/README.md"
+        },
+        {
+          "path": "knowledge/SOURCE_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/SOURCE_INDEX.json"
+        },
+        {
+          "path": "knowledge/ARCHITECTURE_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/ARCHITECTURE_INDEX.json"
+        },
+        {
+          "path": "knowledge/CAPABILITY_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/CAPABILITY_INDEX.json"
+        },
+        {
+          "path": "knowledge/GITHUB_WORK_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/GITHUB_WORK_INDEX.json"
+        },
+        {
+          "path": "knowledge/HISTORY_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/HISTORY_INDEX.json"
+        },
+        {
+          "path": "knowledge/CONTINUITY_INDEX.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/CONTINUITY_INDEX.json"
+        },
+        {
+          "path": "knowledge/discovery/README.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/README.md"
+        },
+        {
+          "path": "knowledge/discovery/query.mjs",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/query.mjs"
+        },
+        {
+          "path": "knowledge/discovery/query.test.mjs",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/query.test.mjs"
+        },
+        {
+          "path": "knowledge/discovery/EXPERIENCE_PATHS.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/EXPERIENCE_PATHS.json"
+        },
+        {
+          "path": "knowledge/discovery/TOOL_SOURCE_LINKS.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/TOOL_SOURCE_LINKS.json"
+        },
+        {
+          "path": "knowledge/discovery/WORK_CONTEXT.json",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/WORK_CONTEXT.json"
+        },
+        {
+          "path": "knowledge/discovery/GITHUB_CODE_ARCHITECTURE.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/GITHUB_CODE_ARCHITECTURE.md"
+        },
+        {
+          "path": "knowledge/discovery/MCP_SOURCE_TOOLS.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/MCP_SOURCE_TOOLS.md"
+        },
+        {
+          "path": "knowledge/discovery/INTERVENTION_FLOW.md",
+          "url": "https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/INTERVENTION_FLOW.md"
+        }
+      ],
+      "sourceAuthorities": [
+        {
+          "path": "AGENTS.md",
+          "blobSha": "7259a0447c60e0d0f9239c6a4b75f572fe9aa332",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/AGENTS.md"
+        },
+        {
+          "path": "CLAUDE.md",
+          "blobSha": "906369ca74898893912e2b6e317d364be01dbfea",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/CLAUDE.md"
+        },
+        {
+          "path": "README.md",
+          "blobSha": "2a648600259e98f0780f8a203cb9a15497331ee0",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/README.md"
+        },
+        {
+          "path": "SUIVI.md",
+          "blobSha": "0cdc4c429eb52e52423e8940649ed29a6f0025b4",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/SUIVI.md"
+        },
+        {
+          "path": "SOURCE_OF_TRUTH.md",
+          "blobSha": "9ac9f1a6b41e8145671b95ac5a4c9cd09083877a",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/SOURCE_OF_TRUTH.md"
+        },
+        {
+          "path": "NO_REGRESSION_POLICY.md",
+          "blobSha": "1468410c9c4f23f1d73ce6abad6bf60767ba16b0",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/NO_REGRESSION_POLICY.md"
+        },
+        {
+          "path": ".mcp/branch-governance.json",
+          "blobSha": "8cdbad745e9fca3fd6df9d989679357986977ff4",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.mcp/branch-governance.json"
+        },
+        {
+          "path": ".mcp/github-first-operational-policy.json",
+          "blobSha": "8b12cc7d5c4fec12970f57e14680f6f2bacc4b12",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.mcp/github-first-operational-policy.json"
+        },
+        {
+          "path": ".mcp/function-cartography.json",
+          "blobSha": "318c807fe82d0b70510c2aec798b42107a411921",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.mcp/function-cartography.json"
+        },
+        {
+          "path": ".mcp/identity-policy.json",
+          "blobSha": "1b600bb32a35fc83e14c61b11668ae4413d82a1a",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.mcp/identity-policy.json"
+        },
+        {
+          "path": "scripts/knowledge-projection.mjs",
+          "blobSha": "ba1b90b5736d86bf931d926f87faea9ab46aed32",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/scripts/knowledge-projection.mjs"
+        },
+        {
+          "path": "tests/knowledge-projection.test.mjs",
+          "blobSha": "ef3ecd58ceba448225079308e78dc5e5e63fce60",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/tests/knowledge-projection.test.mjs"
+        },
+        {
+          "path": ".github/workflows/mcp-knowledge-publication.yml",
+          "blobSha": "5b27329e1036ec8ee86a09de852c9b313656db9a",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.github/workflows/mcp-knowledge-publication.yml"
+        },
+        {
+          "path": ".github/workflows/mcp-ci.yml",
+          "blobSha": "76ed3c19d830e5b004c733ae1fa1ac9ef7489c34",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.github/workflows/mcp-ci.yml"
+        },
+        {
+          "path": ".github/workflows/mcp-deploy.yml",
+          "blobSha": "94696ee4d0591eb919a76a29941c382a32a52321",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/.github/workflows/mcp-deploy.yml"
+        },
+        {
+          "path": "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
+          "blobSha": "5cef455ea8d7f08ec3010166ede82d6cfe725a51",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md"
+        },
+        {
+          "path": "docs/governance/program-backlog-convergence.json",
+          "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/docs/governance/program-backlog-convergence.json"
+        },
+        {
+          "path": "docs/governance/mcp-priority-convergence-map-20261015.json",
+          "blobSha": "08d20eab31f226e229526e4f24aa68ccd1289632",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/docs/governance/mcp-priority-convergence-map-20261015.json"
+        },
+        {
+          "path": "src/liveState/types.ts",
+          "blobSha": "5cfb4f457cdd713622ffe613b4bbb332b927c9ab",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/src/liveState/types.ts"
+        },
+        {
+          "path": "src/currentState/service.ts",
+          "blobSha": "0de58a23bd45c16c1b5d865f5f3892f68ae57dee",
+          "url": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/src/currentState/service.ts"
+        }
+      ],
+      "relatedAuthorityRefs": [
+        {
+          "type": "HISTORICAL_ORIGIN",
+          "issue": 441,
+          "url": "https://github.com/Patricked-code/MCP/issues/441"
+        },
+        {
+          "type": "KNOWLEDGE_PUBLICATION_FOUNDATION",
+          "pr": 524,
+          "url": "https://github.com/Patricked-code/MCP/pull/524",
+          "observedState": "MERGED"
+        },
+        {
+          "type": "PUBLICATION_DEPENDENCY_RECONCILE_QUEUE",
+          "pr": 525,
+          "url": "https://github.com/Patricked-code/MCP/pull/525",
+          "observedGitHubState": "MERGED",
+          "observedQueueState": "REVIEW",
+          "taskId": "TASK-20261216-001",
+          "rule": "Observe discrepancy; do not claim, close or replay another workstream."
+        },
+        {
+          "type": "METHOD_SOURCE_NOT_UNIVERSAL_PARENT",
+          "issue": 235,
+          "pr": 514,
+          "url": "https://github.com/Patricked-code/MCP/pull/514",
+          "observedState": "OPEN_DRAFT"
+        }
+      ],
+      "logicalSubworkstreams": [
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION",
+          "alias": "OSINT-ACQUISITION",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Acquisition des sources",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE",
+          "alias": "OSINT-STRUCTURE",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Code, architecture et capacités",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY",
+          "alias": "OSINT-HISTORY",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Historique GitHub et commits",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE",
+          "alias": "OSINT-EXPERIENCE",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Capitalisation des parcours",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
+          "alias": "OSINT-METHODS",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Méthodes de développement, audit, tests et livraison",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION",
+          "alias": "OSINT-INTEGRATION",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Modèles de positionnement et intégration",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME",
+          "alias": "OSINT-RUNTIME",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Rapprochement code, infrastructure et runtime",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE",
+          "alias": "OSINT-INTELLIGENCE",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Résolution des intentions et des inconnues",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION",
+          "alias": "OSINT-RESTITUTION",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Restitution intelligente",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY",
+          "alias": "OSINT-CONTINUITY",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Identité et traçabilité",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH",
+          "alias": "OSINT-REFRESH",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Actualisation et maintenance",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION",
+          "alias": "OSINT-CERTIFICATION",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "title": "Couverture et non-régression",
+          "lotIds": [
+            "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18"
+          ],
+          "kind": "LOGICAL_SUBWORKSTREAM_NOT_SEPARATE_ISSUE_OR_TASK"
+        }
+      ],
+      "logicalLots": [
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00",
+          "alias": "OSINT-00",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY",
+          "title": "Identité, mandat, rattachement",
+          "status": "IDENTITY_RECORDED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+          "alias": "OSINT-01",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE",
+          "title": "Patrimoine source",
+          "status": "STRUCTURAL_BASELINE_EXISTS",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+          "alias": "OSINT-02",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE",
+          "title": "Cartographie architecturale et fonctionnelle",
+          "status": "STRUCTURAL_BASELINE_EXISTS",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+          "alias": "OSINT-03",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME",
+          "title": "Rapprochement GitHub et runtime",
+          "status": "BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+          "alias": "OSINT-04",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION",
+          "title": "Acquisition issues et PR",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+          "alias": "OSINT-05",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION",
+          "title": "Commentaires, revues et décisions",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+          "alias": "OSINT-06",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY",
+          "title": "Commits et évolutions historiques",
+          "status": "NOT_EXHAUSTIVELY_QUALIFIED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+          "alias": "OSINT-07",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE",
+          "title": "Parcours de découverte",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+          "alias": "OSINT-08",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
+          "title": "Méthodes de développement",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+          "alias": "OSINT-09",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION",
+          "title": "Modèles d’intégration",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+          "alias": "OSINT-10",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
+          "title": "Audits et alignements",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+          "alias": "OSINT-11",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE",
+          "title": "Incidents et corrections",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+          "alias": "OSINT-12",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
+          "title": "Stratégies de tests",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+          "alias": "OSINT-13",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
+          "title": "Méthodes de livraison",
+          "status": "PARTIAL",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+          "alias": "OSINT-14",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION",
+          "title": "Restitution par intention",
+          "status": "INITIAL_IMPLEMENTATION",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+          "alias": "OSINT-15",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE",
+          "title": "Résolution des connaissances manquantes",
+          "status": "RULE_DOCUMENTED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+          "alias": "OSINT-16",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY",
+          "title": "Traçabilité chronologique et hiérarchique",
+          "status": "INITIAL_IMPLEMENTATION",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+          "alias": "OSINT-17",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH",
+          "title": "Actualisation différentielle",
+          "status": "NOT_AUTOMATICALLY_REFRESHED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18",
+          "alias": "OSINT-18",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION",
+          "title": "Certification de couverture et non-régression",
+          "status": "EXACT_NODE_SUITE_PENDING",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19",
+          "alias": "OSINT-19",
+          "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH",
+          "title": "Maintenance permanente",
+          "status": "MAINTENANCE_LINK_PENDING",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+        }
+      ],
+      "logicalStates": [
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01",
+          "alias": "STATE-01",
+          "name": "source code",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02",
+          "alias": "STATE-02",
+          "name": "architecture",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
+          "alias": "STATE-03",
+          "name": "capabilities",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
+          "alias": "STATE-04",
+          "name": "dependencies",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05",
+          "alias": "STATE-05",
+          "name": "GitHub repository",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+          "alias": "STATE-06",
+          "name": "servers",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
+          "alias": "STATE-07",
+          "name": "runtime",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+          "alias": "STATE-08",
+          "name": "integrations",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09",
+          "alias": "STATE-09",
+          "name": "programs",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
+          "alias": "STATE-10",
+          "name": "work",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11",
+          "alias": "STATE-11",
+          "name": "candidate developments",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12",
+          "alias": "STATE-12",
+          "name": "historical developments",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13",
+          "alias": "STATE-13",
+          "name": "discovery",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14",
+          "alias": "STATE-14",
+          "name": "understanding",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15",
+          "alias": "STATE-15",
+          "name": "positioning",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16",
+          "alias": "STATE-16",
+          "name": "intervention",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
+          "alias": "STATE-17",
+          "name": "audit",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
+          "alias": "STATE-18",
+          "name": "alignment",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
+          "alias": "STATE-19",
+          "name": "tests",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+          "alias": "STATE-20",
+          "name": "delivery",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21",
+          "alias": "STATE-21",
+          "name": "governance",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22",
+          "alias": "STATE-22",
+          "name": "continuity",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23",
+          "alias": "STATE-23",
+          "name": "incidents and resolutions",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24",
+          "alias": "STATE-24",
+          "name": "knowledge coverage",
+          "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+        }
+      ],
+      "interventionTaxonomy": {
+        "kind": "PROPOSED_OPEN_TAXONOMY_NOT_EXHAUSTIVE",
+        "families": [
+          {
+            "id": "FAMILY-01",
+            "name": "Ajout d'une fonction MCP"
+          },
+          {
+            "id": "FAMILY-02",
+            "name": "Ajout groupé de fonctions"
+          },
+          {
+            "id": "FAMILY-03",
+            "name": "Ajout de module"
+          },
+          {
+            "id": "FAMILY-04",
+            "name": "Extension de module"
+          },
+          {
+            "id": "FAMILY-05",
+            "name": "Intervention chirurgicale"
+          },
+          {
+            "id": "FAMILY-06",
+            "name": "Correction de bug"
+          },
+          {
+            "id": "FAMILY-07",
+            "name": "Résolution d'incident"
+          },
+          {
+            "id": "FAMILY-08",
+            "name": "Audit général"
+          },
+          {
+            "id": "FAMILY-09",
+            "name": "Audit ciblé"
+          },
+          {
+            "id": "FAMILY-10",
+            "name": "Audit architectural"
+          },
+          {
+            "id": "FAMILY-11",
+            "name": "Audit de sécurité"
+          },
+          {
+            "id": "FAMILY-12",
+            "name": "Audit fonctionnel"
+          },
+          {
+            "id": "FAMILY-13",
+            "name": "Audit documentaire"
+          },
+          {
+            "id": "FAMILY-14",
+            "name": "Alignement GitHub/serveur"
+          },
+          {
+            "id": "FAMILY-15",
+            "name": "Alignement code/runtime"
+          },
+          {
+            "id": "FAMILY-16",
+            "name": "Alignement documentaire"
+          },
+          {
+            "id": "FAMILY-17",
+            "name": "Réconciliation globale"
+          },
+          {
+            "id": "FAMILY-18",
+            "name": "Reprise de chantier"
+          },
+          {
+            "id": "FAMILY-19",
+            "name": "Reprise de PR"
+          },
+          {
+            "id": "FAMILY-20",
+            "name": "Intégration de développements parallèles"
+          },
+          {
+            "id": "FAMILY-21",
+            "name": "Authentification"
+          },
+          {
+            "id": "FAMILY-22",
+            "name": "Continuité des connexions"
+          },
+          {
+            "id": "FAMILY-23",
+            "name": "Gestion des identités"
+          },
+          {
+            "id": "FAMILY-24",
+            "name": "Gestion des sessions"
+          },
+          {
+            "id": "FAMILY-25",
+            "name": "Gestion des tâches"
+          },
+          {
+            "id": "FAMILY-26",
+            "name": "Communication inter-agents"
+          },
+          {
+            "id": "FAMILY-27",
+            "name": "Évolution du cockpit"
+          },
+          {
+            "id": "FAMILY-28",
+            "name": "Provisionnement"
+          },
+          {
+            "id": "FAMILY-29",
+            "name": "Sauvegardes"
+          },
+          {
+            "id": "FAMILY-30",
+            "name": "Maintenance d'infrastructure"
+          },
+          {
+            "id": "FAMILY-31",
+            "name": "Automatisations"
+          },
+          {
+            "id": "FAMILY-32",
+            "name": "Repositories et CUG/GRT/GRGS"
+          },
+          {
+            "id": "FAMILY-33",
+            "name": "Développement multiprojet"
+          },
+          {
+            "id": "FAMILY-34",
+            "name": "Construction des tests"
+          },
+          {
+            "id": "FAMILY-35",
+            "name": "Non-régression"
+          },
+          {
+            "id": "FAMILY-36",
+            "name": "CI"
+          },
+          {
+            "id": "FAMILY-37",
+            "name": "Déploiement gouverné"
+          },
+          {
+            "id": "FAMILY-38",
+            "name": "Rollback et récupération"
+          },
+          {
+            "id": "FAMILY-39",
+            "name": "Qualification et certification"
+          },
+          {
+            "id": "FAMILY-40",
+            "name": "Maintenance de connaissance"
+          }
+        ]
+      },
+      "methodIds": [
+        "CAPABILITY-ADDITIVE",
+        "CAPABILITY-QUEUE",
+        "S1-RECOVERY",
+        "PROTECTED-DELIVERY",
+        "GITHUB-EXPOSURE",
+        "SSH-OIDC",
+        "TLS-RECOVERY",
+        "TARGET-BINDING",
+        "AUTOCONTINUE",
+        "DISPATCH",
+        "COCKPIT",
+        "PROVISIONING-AUDIT",
+        "AGENT-BUS",
+        "OAUTH-CONTINUITY",
+        "E2-RECOVERY",
+        "GD-U",
+        "LOOP-MEMORY",
+        "AILM",
+        "KNOWLEDGE-RECONCILIATION"
+      ],
+      "historicalIssues": 142,
+      "checkpointCommitGroups": [
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+          "commits": [
+            {
+              "sha": "32b89cf574fadfc4753c311ef460d01cda55b733",
+              "url": "https://github.com/Patricked-code/MCP/commit/32b89cf574fadfc4753c311ef460d01cda55b733"
+            }
+          ]
+        },
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-002",
+          "commits": [
+            {
+              "sha": "b7172d6bccd0036c285b841eb5601d7ba14a682c",
+              "url": "https://github.com/Patricked-code/MCP/commit/b7172d6bccd0036c285b841eb5601d7ba14a682c"
+            },
+            {
+              "sha": "deba66ed55b4ee4a92df51b29802200bb8ae10af",
+              "url": "https://github.com/Patricked-code/MCP/commit/deba66ed55b4ee4a92df51b29802200bb8ae10af"
+            },
+            {
+              "sha": "1d6e5f00b7040140068017e7621e63d7a76ee7ed",
+              "url": "https://github.com/Patricked-code/MCP/commit/1d6e5f00b7040140068017e7621e63d7a76ee7ed"
+            }
+          ]
+        },
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003",
+          "commits": [
+            {
+              "sha": "3070360148e87dade0d74bce3f322978cbcbadf1",
+              "url": "https://github.com/Patricked-code/MCP/commit/3070360148e87dade0d74bce3f322978cbcbadf1"
+            },
+            {
+              "sha": "6ccb06478bf9d65aa42c46f044edfec21799f5a3",
+              "url": "https://github.com/Patricked-code/MCP/commit/6ccb06478bf9d65aa42c46f044edfec21799f5a3"
+            },
+            {
+              "sha": "18b4db7a1b2ef06f485cca59e99968e89388d2b8",
+              "url": "https://github.com/Patricked-code/MCP/commit/18b4db7a1b2ef06f485cca59e99968e89388d2b8"
+            },
+            {
+              "sha": "9ad59ae625bf26d4ef04a245724a0ec0bc2a640c",
+              "url": "https://github.com/Patricked-code/MCP/commit/9ad59ae625bf26d4ef04a245724a0ec0bc2a640c"
+            }
+          ]
+        },
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-A",
+          "commits": [
+            {
+              "sha": "62d21e7593e741f3b8e28efe563c02b4c86728f4",
+              "url": "https://github.com/Patricked-code/MCP/commit/62d21e7593e741f3b8e28efe563c02b4c86728f4"
+            },
+            {
+              "sha": "c5a7e07adce3b484a41a06c12fcdf4499e4d33a8",
+              "url": "https://github.com/Patricked-code/MCP/commit/c5a7e07adce3b484a41a06c12fcdf4499e4d33a8"
+            },
+            {
+              "sha": "d28e8d880b70d88622d64e877a97b1118071166a",
+              "url": "https://github.com/Patricked-code/MCP/commit/d28e8d880b70d88622d64e877a97b1118071166a"
+            },
+            {
+              "sha": "17a683c5be59f3764c966b2c86731a2991ca3d9b",
+              "url": "https://github.com/Patricked-code/MCP/commit/17a683c5be59f3764c966b2c86731a2991ca3d9b"
+            }
+          ]
+        },
+        {
+          "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+          "commits": [
+            {
+              "sha": "40d0b309356bca927442ffc3b1131e242b6834a5",
+              "url": "https://github.com/Patricked-code/MCP/commit/40d0b309356bca927442ffc3b1131e242b6834a5"
+            },
+            {
+              "sha": "e942544c4b2c186444c3cb5162f4663967a4f97b",
+              "url": "https://github.com/Patricked-code/MCP/commit/e942544c4b2c186444c3cb5162f4663967a4f97b"
+            },
+            {
+              "sha": "7e2cd3026ddfe3a20ad8447b172268b56e2188d3",
+              "url": "https://github.com/Patricked-code/MCP/commit/7e2cd3026ddfe3a20ad8447b172268b56e2188d3"
+            },
+            {
+              "sha": "3a5b2352a22ed82e0ed7816da18dfd29a123912f",
+              "url": "https://github.com/Patricked-code/MCP/commit/3a5b2352a22ed82e0ed7816da18dfd29a123912f"
+            }
+          ]
+        }
+      ],
+      "baseline": {
+        "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+        "knowledgeHeadBefore": "3a5b2352a22ed82e0ed7816da18dfd29a123912f",
+        "canonicalCounts": {
+          "files": 1037,
+          "source": 231,
+          "tests": 271,
+          "tools": 171,
+          "httpTools": 172,
+          "pr": 387,
+          "issues": 140,
+          "branches": 333,
+          "symbols": 15822,
+          "callCandidates": 42308,
+          "testImports": 334
+        },
+        "canonicalCoverage": {
+          "gitTree": "EXACT_COMMIT",
+          "indexed": 1037,
+          "tracked": 1037,
+          "httpProfile": "GENERATED",
+          "symbolGraph": "STATIC_SYNTAX_CANDIDATES",
+          "privateRuntime": "LIVE_AUTHORIZED_READ_ONLY",
+          "githubMetadata": "PAGINATED_NON_ATOMIC",
+          "semanticCoverage": "NOT_ASSERTED"
+        },
+        "methodCount": 19,
+        "issueCount": 142,
+        "testsPresent": 13,
+        "exactNodeSuite": "NOT_EXECUTED",
+        "sourceReferences": 11,
+        "priorCommits": 16,
+        "liveStateVersion": 1779,
+        "alignment": "FULLY_ALIGNED_AT_PREFLIGHT_NOT_CURRENT_GUARANTEE"
+      },
+      "maintenance": {
+        "publisherPath": ".github/workflows/mcp-knowledge-publication.yml",
+        "publisherExisting": true,
+        "automationName": "Connaissance globale MCP",
+        "automationReadback": "UNAVAILABLE_404",
+        "automationMutationPerformed": false,
+        "supplementRefresh": "NOT_AUTOMATICALLY_CONNECTED",
+        "rule": "Reuse existing authority and no new automation. Private ChatGPT identifiers not published in public GitHub."
+      },
+      "resume": {
+        "latestVerifiedBeforeThisUpdate": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+        "latestEvidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809",
+        "nextTechnicalCheckpoint": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004",
+        "nextAction": "Validate exact checkout Node suite; preserve previous evidence.",
+        "prompt": "Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Priorité actuelle CP-004: recette exacte Node et exploitation différentielle des archives; maintenance existante à raccorder.",
+        "commands": [
+          "node knowledge/discovery/query.mjs prepare \"issue #529\"",
+          "node knowledge/discovery/query.mjs prepare \"WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01\"",
+          "node --test knowledge/discovery/query.test.mjs"
+        ]
+      },
+      "checkpointContract": {
+        "required": [
+          "continuityId",
+          "checkpointId",
+          "previousCheckpoint",
+          "parentId",
+          "lotIdIfApplicable",
+          "timestampUtc",
+          "sourceCommit",
+          "branchBefore",
+          "branchAfter",
+          "changedFiles",
+          "actionsPerformed",
+          "acquiredKnowledge",
+          "evidence",
+          "validation",
+          "coverage",
+          "limitations",
+          "blockers",
+          "nextAction"
+        ],
+        "authorityIssue": 529,
+        "appendOnly": true
+      },
+      "limits": [
+        "No new runtime task, ProjectRecord, claim, lock, session or permission inferred.",
+        "The 12 axes and 20 lots are logical planning IDs, not materialized runtime tasks or separate issues.",
+        "The 40 families are a proposed open taxonomy, not proof of coverage.",
+        "Canonical indexes cover static source; historical method coverage is partial.",
+        "Full Node suite and automated supplemental refresh remain pending.",
+        "Public repository: do not copy private conversation URLs, credentials or opaque automation IDs."
+      ]
+    }
   }
 }
