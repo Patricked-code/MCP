@@ -1,6 +1,6 @@
 {
   "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
-  "coverage": "STATIC_LITERAL_OCCURRENCES_NOT_HANDLER_PROOF",
+  "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "scannedFiles": 45,
   "unreadableFiles": [],
   "tools": [
@@ -1369,7 +1369,18 @@
     },
     {
       "name": "mcp_infrastructure_lifecycle",
-      "locations": []
+      "locations": [
+        {
+          "path": "src/infrastructureLifecycle/service.ts",
+          "line": 9,
+          "kind": "STATIC_CONSTANT_DEFINITION"
+        },
+        {
+          "path": "src/tools/infrastructureLifecycle.ts",
+          "line": 7,
+          "kind": "STATIC_REGISTRATION_CONSTANT_REFERENCE"
+        }
+      ]
     },
     {
       "name": "mcp_issue_plesk_web_pairing_proof",
@@ -2075,5 +2086,8 @@
         }
       ]
     }
+  ],
+  "additionalResolvedConstantFiles": [
+    "src/infrastructureLifecycle/service.ts"
   ]
 }
