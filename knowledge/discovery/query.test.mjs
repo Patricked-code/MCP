@@ -10,3 +10,38 @@ test("runtime exact evidence and contract mismatch",()=>{const p=c.profiles.find
 import {prepare} from "./query.mjs";
 import {readFileSync} from "node:fs";
 test("intervention brief resolves source candidates and fails closed on stale supplement",()=>{const links=JSON.parse(readFileSync(new URL("TOOL_SOURCE_LINKS.json",import.meta.url),"utf8")),work=JSON.parse(readFileSync(new URL("WORK_CONTEXT.json",import.meta.url),"utf8"));const p=prepare(b,"github_create_commit",links,work);assert.equal(p.permissionsGranted,false);assert.equal(p.runtime.status,"UNKNOWN");assert.ok(p.tools.some(t=>t.name==="github_create_commit"));assert.equal(prepare(b,"github_create_commit",{...links,sourceCommit:"invalid"},work).sourceLinkCoverage,"STALE_OR_MISSING");});
+
+
+import {historicalKnowledge} from "./query.mjs";
+const experience=JSON.parse(readFileSync(new URL("EXPERIENCE_PATHS.json",import.meta.url),"utf8"));
+test("historical methods are discoverable for distinct intervention families",()=>{
+ const cases=[["issue #235","CAPABILITY-ADDITIVE"],["issue #441","KNOWLEDGE-RECONCILIATION"],["PR #510","CAPABILITY-QUEUE"],["diagnostic OAuth refresh","OAUTH-CONTINUITY"],["restauration TLS","TLS-RECOVERY"],["extension cockpit frontend","COCKPIT"],["sauvegarde AILM","AILM"],["dispatch agent","DISPATCH"],["audit provisionnement","PROVISIONING-AUDIT"],["issue #17","S1-RECOVERY"]];
+ for(const [query,id] of cases){
+  const found=historicalKnowledge(b,query,experience);
+  assert.ok(found.methods.some(m=>m.id===id),query);
+  assert.equal(found.permissionsGranted,false);
+  assert.equal(found.requiresCurrentVerification,true);
+  assert.ok(found.methods.every(m=>m.currentApplicability==="REQUIRES_TARGETED_VERIFICATION"));
+ }
+});
+test("historical data cannot establish current authorization or stale source placement",()=>{
+ const changed=historicalKnowledge(b,"issue #441",{...experience,sourceCommit:"invalid"});
+ assert.equal(changed.status,"HISTORICAL_SOURCE_CHANGED");
+ assert.equal(changed.candidatePaths.length,0);
+ assert.ok(changed.methods.some(m=>m.id==="KNOWLEDGE-RECONCILIATION"));
+ assert.equal(historicalKnowledge(b,"issue #441",null).status,"MISSING_OR_INVALID");
+ assert.equal(historicalKnowledge(b,"issue #441",{...experience,permissionsGranted:true}).status,"MISSING_OR_INVALID");
+});
+test("evidence requests are not promoted to implementation mandates",()=>{
+ const found=historicalKnowledge(b,"issue #528",experience);
+ assert.equal(found.issues[0]?.number,528);
+ assert.equal(found.issues[0]?.kind,"EVIDENCE_REQUEST");
+ assert.equal(found.issues[0]?.currentStatus,"REQUIRES_FRESH_GITHUB_READ");
+ assert.equal(found.methods.length,0);
+});
+test("prepare exposes historic knowledge without authorization",()=>{
+ const found=prepare(b,"issue #441",null,null,null,experience);
+ assert.ok(found.historicalExperience.methods.some(m=>m.id==="KNOWLEDGE-RECONCILIATION"));
+ assert.equal(found.permissionsGranted,false);
+ assert.equal(found.runtime.status,"UNKNOWN");
+});
