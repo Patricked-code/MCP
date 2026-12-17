@@ -23,7 +23,10 @@
     "tools": 171,
     "pr": 383,
     "issues": 140,
-    "continuityDocuments": 14
+    "continuityDocuments": 14,
+    "modules": 231,
+    "imports": 726,
+    "routeSources": 50
   },
   "authorities": [
     {
@@ -71,7 +74,8 @@
     "SOURCE_INDEX.json",
     "GITHUB_WORK_INDEX.json",
     "CONTINUITY_INDEX.json",
-    "CAPABILITY_INDEX.json"
+    "CAPABILITY_INDEX.json",
+    "ARCHITECTURE_INDEX.json"
   ],
   "liveReadOrder": [
     "ping",
@@ -79,5 +83,14 @@
     "mcp_get_current_state_inventory",
     "mcp_rejoin_continuity"
   ],
-  "permissionsGranted": false
+  "permissionsGranted": false,
+  "indexGitBlobShas": {
+    "ARCHITECTURE_INDEX.json": "eab3c485d1a789ec0f1a861db360be704b3c42bb",
+    "CAPABILITY_INDEX.json": "47cfece2fd78758837d41d51bcc67e0533759a06",
+    "CONTINUITY_INDEX.json": "6313278d599c3a9a18e7caf101fe6414405aa7cc",
+    "GITHUB_WORK_INDEX.json": "2f372bc77a34b36ae6fe3d28ed255b003b5b2382",
+    "SOURCE_INDEX.json": "c7454b2a68f04ec60b252aac3912e040e0a7c7e3",
+    "START_HERE.md": "afb7af2dff76ab04f2d28a04952d42328bd52f2d"
+  },
+  "integrity": "GIT_BLOB_SHAS_AT_PROJECTION_COMMIT; SHA256_BUNDLE_PENDING_PR_524"
 }

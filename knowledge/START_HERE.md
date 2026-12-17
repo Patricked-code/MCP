@@ -12,6 +12,8 @@ Projection de lecture, indépendante des chantiers. **Source Git exacte : e2378d
 
 ## Index
 
+- [Architecture : modules, dépendances et sources des routes](ARCHITECTURE_INDEX.json)
+
 - [Fichiers et empreintes](SOURCE_INDEX.json)
 - [PR et issues GitHub : états publics](GITHUB_WORK_INDEX.json)
 - [Documents de continuité par ID](CONTINUITY_INDEX.json)

@@ -1,0 +1,3347 @@
+{
+  "sourceCommit": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35",
+  "coverage": "CURRENT_STATE_STATIC_IMPORT_CANDIDATES_ONLY",
+  "modules": [
+    "src/auth.ts",
+    "src/config/env.ts",
+    "src/config/servers.ts",
+    "src/cug/admission.ts",
+    "src/cug/cockpit.ts",
+    "src/cug/discoveryRegister.ts",
+    "src/cug/grgsDocumentPolicy.ts",
+    "src/cug/grgsInventoryProjection.ts",
+    "src/cug/grtResumeTool.ts",
+    "src/cug/journeyGuide.ts",
+    "src/cug/page.ts",
+    "src/cug/pilotCredentials.ts",
+    "src/cug/pilotInventory.ts",
+    "src/cug/questionnaire.ts",
+    "src/cug/receiptConsumer.ts",
+    "src/cug/receiptConsumerWiring.ts",
+    "src/cug/runPilotInventory.ts",
+    "src/cug/runScopedInventory.ts",
+    "src/cug/webhook.ts",
+    "src/cug/wiring.ts",
+    "src/currentState/capabilityDiscovery.ts",
+    "src/currentState/service.ts",
+    "src/currentState/toolCatalog.ts",
+    "src/deploy/documentaryRuntimeEvidence.ts",
+    "src/deploy/g1Documentation.ts",
+    "src/deploy/g1MergeAdmission.ts",
+    "src/deploy/g1ProofDiagnostics.ts",
+    "src/deploy/githubOidc.ts",
+    "src/deploy/routes.ts",
+    "src/deploy/s1Deploy.ts",
+    "src/evidence/gitRegistryReadinessProbe.ts",
+    "src/evidence/githubReadonlyRoutes.ts",
+    "src/github/appInstallationToken.ts",
+    "src/github/authorizationDiagnostics.ts",
+    "src/github/connectConsent.ts",
+    "src/github/connection.ts",
+    "src/github/credentialCompletion.ts",
+    "src/github/delegatedRepositoryPermissions.ts",
+    "src/github/domainResolution.ts",
+    "src/github/e2JournalCredential.ts",
+    "src/github/governPilotArchiveSource.ts",
+    "src/github/identityPolicy.ts",
+    "src/github/identityResolution.ts",
+    "src/github/installationCapabilityReadiness.ts",
+    "src/github/installationLiveReadiness.ts",
+    "src/github/inventory.ts",
+    "src/github/observeGithubReviewAndCi.ts",
+    "src/github/projectReality.ts",
+    "src/github/projectResolution.ts",
+    "src/github/registry.ts",
+    "src/github/registryV2.ts",
+    "src/github/repositoryResolution.ts",
+    "src/github/runtimeResolution.ts",
+    "src/github/serverResolution.ts",
+    "src/governance/branchGovernance.ts",
+    "src/governance/e2AutoActivation.ts",
+    "src/governance/e2EntryFlow.ts",
+    "src/governance/e2EntryJournal.ts",
+    "src/governance/e2GitHubEvidence.ts",
+    "src/governance/e2LivePreflight.ts",
+    "src/governance/e2OwnerLifecycle.ts",
+    "src/governance/e2S1GithubProposal.ts",
+    "src/governance/mcpS1ReconciliationCycle.ts",
+    "src/governance/mcpS1ToMainPolicy.ts",
+    "src/governance/nextWorkProjection.ts",
+    "src/governance/operationalDecision.ts",
+    "src/governance/programBlueprintMaterialization.ts",
+    "src/governance/provisioningContracts.ts",
+    "src/governance/scopedWriteGate.ts",
+    "src/governance/toolSurfaceAttestation.ts",
+    "src/governance/workEntryContinuityIndex.ts",
+    "src/governance/workEntryTrace.ts",
+    "src/governedContext/agentCoordination.ts",
+    "src/governedContext/candidateContinuity.ts",
+    "src/governedContext/contextCompletion.ts",
+    "src/governedContext/dashboard.ts",
+    "src/governedContext/github.ts",
+    "src/governedContext/githubFirstOperationalContinuity.ts",
+    "src/governedContext/missingContext.ts",
+    "src/governedContext/receiptReferences.ts",
+    "src/governedContext/service.ts",
+    "src/governedContext/types.ts",
+    "src/governedWorkflow/adapters/session.ts",
+    "src/governedWorkflow/adapters/task.ts",
+    "src/governedWorkflow/authority/index.ts",
+    "src/governedWorkflow/contractSubstrate.ts",
+    "src/governedWorkflow/deploy/index.ts",
+    "src/governedWorkflow/development/index.ts",
+    "src/governedWorkflow/executionEngine.ts",
+    "src/governedWorkflow/governance/effectiveCapabilities.ts",
+    "src/governedWorkflow/governance/projectCapabilities.ts",
+    "src/governedWorkflow/governance/projectInheritance.ts",
+    "src/governedWorkflow/intentCapture.ts",
+    "src/governedWorkflow/resolvers/domain.ts",
+    "src/governedWorkflow/resolvers/githubResolvers.ts",
+    "src/governedWorkflow/resolvers/runtime.ts",
+    "src/governedWorkflow/resolvers/server.ts",
+    "src/governedWorkflow/review/index.ts",
+    "src/governedWorkflow/terminal/index.ts",
+    "src/index.ts",
+    "src/infrastructureLifecycle/backupAutomation.ts",
+    "src/infrastructureLifecycle/backupReceipt.ts",
+    "src/infrastructureLifecycle/capacityProbe.ts",
+    "src/infrastructureLifecycle/dockerInventory.ts",
+    "src/infrastructureLifecycle/freeboxCapacity.ts",
+    "src/infrastructureLifecycle/maintenancePlan.ts",
+    "src/infrastructureLifecycle/prc17Operation.ts",
+    "src/infrastructureLifecycle/privateReceiptObservation.ts",
+    "src/infrastructureLifecycle/scriptRevision.ts",
+    "src/infrastructureLifecycle/scriptValidation.ts",
+    "src/infrastructureLifecycle/service.ts",
+    "src/liveState/collect.ts",
+    "src/liveState/engine.ts",
+    "src/liveState/provisionedRuntime.ts",
+    "src/liveState/reconcile.ts",
+    "src/liveState/runtimeObservation.ts",
+    "src/liveState/servedDomains.ts",
+    "src/liveState/store.ts",
+    "src/liveState/targetProject.ts",
+    "src/liveState/types.ts",
+    "src/logger.ts",
+    "src/oauth.ts",
+    "src/operationalMemory/atomicStore.ts",
+    "src/operationalMemory/clientPresence.ts",
+    "src/operationalMemory/config.ts",
+    "src/operationalMemory/connectionContext.ts",
+    "src/operationalMemory/eventJournal.ts",
+    "src/operationalMemory/lockService.ts",
+    "src/operationalMemory/maintenance.ts",
+    "src/operationalMemory/operationalAudit.ts",
+    "src/operationalMemory/resumeProof.ts",
+    "src/operationalMemory/sessionService.ts",
+    "src/operationalMemory/targetScope.ts",
+    "src/operationalMemory/taskLifecycleCoordinator.ts",
+    "src/operationalMemory/taskQueue.ts",
+    "src/operationalMemory/transportBindings.ts",
+    "src/operationalMemory/types.ts",
+    "src/provisioning/composePolicy.ts",
+    "src/provisioning/consent.ts",
+    "src/provisioning/dockerfilePolicy.ts",
+    "src/provisioning/existingPleskAuthorityReader.ts",
+    "src/provisioning/governPilot.ts",
+    "src/provisioning/governPilotRoutes.ts",
+    "src/provisioning/governedPleskSubdomainExecutor.ts",
+    "src/provisioning/pleskE3GovernedConsumption.ts",
+    "src/provisioning/pleskE3SingleUse.ts",
+    "src/provisioning/pleskExecute.ts",
+    "src/provisioning/pleskFoundationCompletionGate.ts",
+    "src/provisioning/pleskGovernedReleaseGate.ts",
+    "src/provisioning/pleskGovernedWebExecutionBridge.ts",
+    "src/provisioning/pleskHttpToMcpAdmission.ts",
+    "src/provisioning/pleskMcpPairingTool.ts",
+    "src/provisioning/pleskOwnedWebSession.ts",
+    "src/provisioning/pleskSite.ts",
+    "src/provisioning/pleskSshAdapter.ts",
+    "src/provisioning/pleskSubscriptionReadProbe.ts",
+    "src/provisioning/pleskWebOauthBridge.ts",
+    "src/provisioning/pleskWebRoutes.ts",
+    "src/provisioning/pleskWebTransportLink.ts",
+    "src/provisioning/pleskWebTransportPairing.ts",
+    "src/provisioning/projectRuntime.ts",
+    "src/provisioning/repositoryPleskHostingRoute.ts",
+    "src/provisioning/revisionAdmission.ts",
+    "src/provisioning/routes.ts",
+    "src/provisioning/runtimeExecutor.ts",
+    "src/provisioning/sourceArchive.ts",
+    "src/provisioning/universalAdminCapabilityCatalog.ts",
+    "src/provisioning/universalAdminLiveProbe.ts",
+    "src/provisioning/universalAutonomyAdvice.ts",
+    "src/provisioning/universalCapabilityDiscovery.ts",
+    "src/provisioning/universalDeploymentBlueprint.ts",
+    "src/provisioning/universalExecutableBindings.ts",
+    "src/provisioning/universalResumeAdvice.ts",
+    "src/provisioning/wiring.ts",
+    "src/registryFederation/fromAuthorities.ts",
+    "src/registryFederation/missionContinuityReadProjection.ts",
+    "src/registryFederation/missionIdentityCrosswalk.ts",
+    "src/registryFederation/projection.ts",
+    "src/server.ts",
+    "src/ssh/client.ts",
+    "src/ssh/githubRepositoryAccessRoutes.ts",
+    "src/ssh/githubRepositoryCaBootstrapRoutes.ts",
+    "src/ssh/repositoryAccess.ts",
+    "src/ssh/repositoryCertificate.ts",
+    "src/ssh/repositoryGateway.ts",
+    "src/ssh/repositoryGatewayCli.ts",
+    "src/ssh/safety.ts",
+    "src/ssh/writeSafety.ts",
+    "src/stablecoin/githubFastForward.ts",
+    "src/tools/amfRegistry.ts",
+    "src/tools/cleanupCacheFunds.ts",
+    "src/tools/cleanupPlan.ts",
+    "src/tools/currentState.ts",
+    "src/tools/durableAccounts.ts",
+    "src/tools/e2Activation.ts",
+    "src/tools/e2Entry.ts",
+    "src/tools/e2OwnerTools.ts",
+    "src/tools/format.ts",
+    "src/tools/githubAuthorization.ts",
+    "src/tools/githubControlPlaneRead.ts",
+    "src/tools/githubInventory.ts",
+    "src/tools/githubLifecycle.ts",
+    "src/tools/githubProjectAccess.ts",
+    "src/tools/githubProjectWorkflows.ts",
+    "src/tools/githubRegistryV2.ts",
+    "src/tools/governedContext.ts",
+    "src/tools/governedSessions.ts",
+    "src/tools/governedTasks.ts",
+    "src/tools/infrastructureLifecycle.ts",
+    "src/tools/legacyFundsScoped.ts",
+    "src/tools/legacyVhostsScoped.ts",
+    "src/tools/liveState.ts",
+    "src/tools/mcpGitSync.ts",
+    "src/tools/mcpReconcileS1ToMain.ts",
+    "src/tools/mcpRuntimeDeploy.ts",
+    "src/tools/mcpS1ExactContentReconcile.ts",
+    "src/tools/missionContinuity.ts",
+    "src/tools/nigeriaScoped.ts",
+    "src/tools/pleskProvisioning.ts",
+    "src/tools/readOnly.ts",
+    "src/tools/registrationPolicy.ts",
+    "src/tools/runtimeAttestation.ts",
+    "src/tools/s2LeafCleanup.ts",
+    "src/tools/sadiaafDeploy.ts",
+    "src/tools/sadiaafScoped.ts",
+    "src/tools/selfManagement.ts",
+    "src/tools/writeScoped.ts",
+    "src/web/admissionCatalogue.ts",
+    "src/web/admissions.ts",
+    "src/web/consoleUi.ts",
+    "src/web/infrastructureLifecycle.ts"
+  ],
+  "imports": [
+    {
+      "from": "src/auth.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/auth.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/config/servers.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/cug/admission.ts",
+      "to": "src/cug/cockpit.ts"
+    },
+    {
+      "from": "src/cug/admission.ts",
+      "to": "src/cug/page.ts"
+    },
+    {
+      "from": "src/cug/admission.ts",
+      "to": "src/cug/questionnaire.ts"
+    },
+    {
+      "from": "src/cug/cockpit.ts",
+      "to": "src/cug/grgsDocumentPolicy.ts"
+    },
+    {
+      "from": "src/cug/cockpit.ts",
+      "to": "src/cug/questionnaire.ts"
+    },
+    {
+      "from": "src/cug/discoveryRegister.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/grgsInventoryProjection.ts",
+      "to": "src/cug/grgsDocumentPolicy.ts"
+    },
+    {
+      "from": "src/cug/grtResumeTool.ts",
+      "to": "capsules/grt-repository-creation/src/resume.mjs"
+    },
+    {
+      "from": "src/cug/grtResumeTool.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/grtResumeTool.ts",
+      "to": "src/cug/grgsInventoryProjection.ts"
+    },
+    {
+      "from": "src/cug/grtResumeTool.ts",
+      "to": "src/cug/questionnaire.ts"
+    },
+    {
+      "from": "src/cug/grtResumeTool.ts",
+      "to": "src/github/appInstallationToken.ts"
+    },
+    {
+      "from": "src/cug/journeyGuide.ts",
+      "to": "src/web/admissionCatalogue.ts"
+    },
+    {
+      "from": "src/cug/pilotInventory.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/pilotInventory.ts",
+      "to": "src/cug/discoveryRegister.ts"
+    },
+    {
+      "from": "src/cug/pilotInventory.ts",
+      "to": "src/github/appInstallationToken.ts"
+    },
+    {
+      "from": "src/cug/pilotInventory.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/cug/questionnaire.ts",
+      "to": "src/github/appInstallationToken.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumer.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumer.ts",
+      "to": "src/cug/discoveryRegister.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumer.ts",
+      "to": "src/cug/pilotInventory.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/cug/pilotCredentials.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/cug/pilotInventory.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/cug/receiptConsumer.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/cug/receiptConsumerWiring.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/cug/runPilotInventory.ts",
+      "to": "src/cug/pilotCredentials.ts"
+    },
+    {
+      "from": "src/cug/runPilotInventory.ts",
+      "to": "src/cug/pilotInventory.ts"
+    },
+    {
+      "from": "src/cug/runPilotInventory.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/cug/runScopedInventory.ts",
+      "to": "src/cug/pilotCredentials.ts"
+    },
+    {
+      "from": "src/cug/runScopedInventory.ts",
+      "to": "src/cug/pilotInventory.ts"
+    },
+    {
+      "from": "src/cug/runScopedInventory.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/cug/webhook.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/webhook.ts",
+      "to": "src/cug/discoveryRegister.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/cug/grtResumeTool.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/cug/questionnaire.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/github/installationLiveReadiness.ts"
+    },
+    {
+      "from": "src/cug/wiring.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/currentState/capabilityDiscovery.ts",
+      "to": "src/currentState/service.ts"
+    },
+    {
+      "from": "src/currentState/capabilityDiscovery.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/currentState/capabilityDiscovery.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/currentState/capabilityDiscovery.ts",
+      "to": "src/governance/toolSurfaceAttestation.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/governance/nextWorkProjection.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/governedWorkflow/adapters/session.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/governedWorkflow/adapters/task.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/currentState/service.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/deploy/documentaryRuntimeEvidence.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/deploy/documentaryRuntimeEvidence.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/deploy/documentaryRuntimeEvidence.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/deploy/documentaryRuntimeEvidence.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/deploy/documentaryRuntimeEvidence.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/deploy/g1Documentation.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/deploy/g1Documentation.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/deploy/g1MergeAdmission.ts",
+      "to": "src/deploy/g1Documentation.ts"
+    },
+    {
+      "from": "src/deploy/g1ProofDiagnostics.ts",
+      "to": "src/deploy/g1Documentation.ts"
+    },
+    {
+      "from": "src/deploy/g1ProofDiagnostics.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/deploy/routes.ts",
+      "to": "src/deploy/documentaryRuntimeEvidence.ts"
+    },
+    {
+      "from": "src/deploy/routes.ts",
+      "to": "src/deploy/g1Documentation.ts"
+    },
+    {
+      "from": "src/deploy/routes.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/deploy/routes.ts",
+      "to": "src/deploy/s1Deploy.ts"
+    },
+    {
+      "from": "src/evidence/gitRegistryReadinessProbe.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/evidence/githubReadonlyRoutes.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/github/authorizationDiagnostics.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/github/authorizationDiagnostics.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/github/connectConsent.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/github/credentialCompletion.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/github/credentialCompletion.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/provisioning/sourceArchive.ts"
+    },
+    {
+      "from": "src/github/connection.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/github/credentialCompletion.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/github/domainResolution.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/github/domainResolution.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/github/domainResolution.ts",
+      "to": "src/governedWorkflow/resolvers/domain.ts"
+    },
+    {
+      "from": "src/github/domainResolution.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/github/governPilotArchiveSource.ts",
+      "to": "src/provisioning/governPilot.ts"
+    },
+    {
+      "from": "src/github/governPilotArchiveSource.ts",
+      "to": "src/provisioning/sourceArchive.ts"
+    },
+    {
+      "from": "src/github/identityResolution.ts",
+      "to": "src/github/identityPolicy.ts"
+    },
+    {
+      "from": "src/github/installationLiveReadiness.ts",
+      "to": "src/github/appInstallationToken.ts"
+    },
+    {
+      "from": "src/github/installationLiveReadiness.ts",
+      "to": "src/github/installationCapabilityReadiness.ts"
+    },
+    {
+      "from": "src/github/inventory.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/github/inventory.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/github/observeGithubReviewAndCi.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/github/observeGithubReviewAndCi.ts",
+      "to": "src/provisioning/pleskGovernedReleaseGate.ts"
+    },
+    {
+      "from": "src/github/projectReality.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/github/projectReality.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/github/projectReality.ts",
+      "to": "src/governedWorkflow/resolvers/domain.ts"
+    },
+    {
+      "from": "src/github/projectReality.ts",
+      "to": "src/governedWorkflow/resolvers/runtime.ts"
+    },
+    {
+      "from": "src/github/projectReality.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/github/projectResolution.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/github/projectResolution.ts",
+      "to": "src/github/registryV2.ts"
+    },
+    {
+      "from": "src/github/projectResolution.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/github/connectConsent.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/github/credentialCompletion.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/github/registryV2.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/governedContext/contextCompletion.ts"
+    },
+    {
+      "from": "src/github/registry.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/github/repositoryResolution.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/github/runtimeResolution.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/github/runtimeResolution.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/github/runtimeResolution.ts",
+      "to": "src/governedWorkflow/resolvers/runtime.ts"
+    },
+    {
+      "from": "src/github/runtimeResolution.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/github/serverResolution.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/github/serverResolution.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/github/serverResolution.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/governance/e2AutoActivation.ts",
+      "to": "src/governance/e2LivePreflight.ts"
+    },
+    {
+      "from": "src/governance/e2AutoActivation.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governance/e2EntryFlow.ts",
+      "to": "src/governance/workEntryContinuityIndex.ts"
+    },
+    {
+      "from": "src/governance/e2EntryFlow.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governance/e2EntryJournal.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/governance/e2EntryJournal.ts",
+      "to": "src/github/e2JournalCredential.ts"
+    },
+    {
+      "from": "src/governance/e2GitHubEvidence.ts",
+      "to": "src/governance/workEntryContinuityIndex.ts"
+    },
+    {
+      "from": "src/governance/e2GitHubEvidence.ts",
+      "to": "src/governance/workEntryTrace.ts"
+    },
+    {
+      "from": "src/governance/e2GitHubEvidence.ts",
+      "to": "src/governance/workEntryTrace.ts"
+    },
+    {
+      "from": "src/governance/e2LivePreflight.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governance/e2OwnerLifecycle.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/governance/e2OwnerLifecycle.ts",
+      "to": "src/governance/e2EntryJournal.ts"
+    },
+    {
+      "from": "src/governance/e2OwnerLifecycle.ts",
+      "to": "src/governance/e2LivePreflight.ts"
+    },
+    {
+      "from": "src/governance/e2OwnerLifecycle.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/governance/e2OwnerLifecycle.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governance/e2S1GithubProposal.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/governance/e2S1GithubProposal.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governance/e2S1GithubProposal.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/governance/mcpS1ReconciliationCycle.ts",
+      "to": "src/governance/mcpS1ToMainPolicy.ts"
+    },
+    {
+      "from": "src/governance/mcpS1ReconciliationCycle.ts",
+      "to": "src/governance/mcpS1ToMainPolicy.ts"
+    },
+    {
+      "from": "src/governance/nextWorkProjection.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/governance/nextWorkProjection.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/governance/nextWorkProjection.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/governance/nextWorkProjection.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governance/operationalDecision.ts",
+      "to": "src/governance/toolSurfaceAttestation.ts"
+    },
+    {
+      "from": "src/governance/operationalDecision.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governance/programBlueprintMaterialization.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/operationalMemory/config.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/tools/governedContext.ts"
+    },
+    {
+      "from": "src/governance/scopedWriteGate.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/governance/toolSurfaceAttestation.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governance/workEntryContinuityIndex.ts",
+      "to": "src/governance/workEntryTrace.ts"
+    },
+    {
+      "from": "src/governance/workEntryContinuityIndex.ts",
+      "to": "src/governance/workEntryTrace.ts"
+    },
+    {
+      "from": "src/governedContext/contextCompletion.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedContext/contextCompletion.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/governedContext/contextCompletion.ts",
+      "to": "src/governedContext/missingContext.ts"
+    },
+    {
+      "from": "src/governedContext/dashboard.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/authorizationDiagnostics.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/domainResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/identityPolicy.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/runtimeResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/github/serverResolution.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/governedWorkflow/resolvers/domain.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/governedWorkflow/resolvers/runtime.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/liveState/runtimeObservation.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/liveState/servedDomains.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/governedContext/github.ts",
+      "to": "src/tools/durableAccounts.ts"
+    },
+    {
+      "from": "src/governedContext/githubFirstOperationalContinuity.ts",
+      "to": "src/governance/e2EntryFlow.ts"
+    },
+    {
+      "from": "src/governedContext/githubFirstOperationalContinuity.ts",
+      "to": "src/governance/workEntryContinuityIndex.ts"
+    },
+    {
+      "from": "src/governedContext/githubFirstOperationalContinuity.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/missingContext.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/governedContext/missingContext.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedContext/missingContext.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/missingContext.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/governedContext/receiptReferences.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedContext/receiptReferences.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/receiptReferences.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/currentState/service.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governance/branchGovernance.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governance/toolSurfaceAttestation.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedContext/contextCompletion.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedContext/github.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedContext/missingContext.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedWorkflow/governance/projectCapabilities.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/governedWorkflow/governance/projectInheritance.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/clientPresence.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/operationalAudit.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/governedContext/service.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governance/toolSurfaceAttestation.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedContext/contextCompletion.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedContext/missingContext.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedWorkflow/governance/projectCapabilities.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedWorkflow/governance/projectInheritance.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedWorkflow/resolvers/domain.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedWorkflow/resolvers/runtime.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/governedWorkflow/resolvers/server.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/operationalMemory/clientPresence.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/governedContext/types.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/governedContext/agentCoordination.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/governedWorkflow/executionEngine.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/session.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/governedWorkflow/executionEngine.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/governedWorkflow/adapters/task.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/authority/index.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/authority/index.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/authority/index.ts",
+      "to": "src/governedWorkflow/executionEngine.ts"
+    },
+    {
+      "from": "src/governedWorkflow/deploy/index.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/development/index.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/executionEngine.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/effectiveCapabilities.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/effectiveCapabilities.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/github/registryV2.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/governance/operationalDecision.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/governedWorkflow/governance/projectInheritance.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectCapabilities.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectInheritance.ts",
+      "to": "src/github/projectReality.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectInheritance.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectInheritance.ts",
+      "to": "src/governance/branchGovernance.ts"
+    },
+    {
+      "from": "src/governedWorkflow/governance/projectInheritance.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/domain.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/githubResolvers.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/githubResolvers.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/githubResolvers.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/githubResolvers.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/runtime.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/server.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/governedWorkflow/resolvers/server.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/review/index.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/governedWorkflow/review/index.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/governedWorkflow/terminal/index.ts",
+      "to": "src/governedWorkflow/contractSubstrate.ts"
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/cug/receiptConsumerWiring.ts"
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/server.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/backupAutomation.ts",
+      "to": "src/infrastructureLifecycle/capacityProbe.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/backupReceipt.ts",
+      "to": "src/infrastructureLifecycle/maintenancePlan.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/dockerInventory.ts",
+      "to": "src/infrastructureLifecycle/capacityProbe.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/freeboxCapacity.ts",
+      "to": "src/infrastructureLifecycle/capacityProbe.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/prc17Operation.ts",
+      "to": "src/infrastructureLifecycle/backupReceipt.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/prc17Operation.ts",
+      "to": "src/infrastructureLifecycle/maintenancePlan.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/privateReceiptObservation.ts",
+      "to": "src/infrastructureLifecycle/backupReceipt.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/privateReceiptObservation.ts",
+      "to": "src/infrastructureLifecycle/capacityProbe.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/privateReceiptObservation.ts",
+      "to": "src/infrastructureLifecycle/maintenancePlan.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/scriptRevision.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/scriptRevision.ts",
+      "to": "src/provisioning/revisionAdmission.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/scriptValidation.ts",
+      "to": "src/infrastructureLifecycle/scriptRevision.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/scriptValidation.ts",
+      "to": "src/provisioning/revisionAdmission.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/backupAutomation.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/capacityProbe.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/dockerInventory.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/freeboxCapacity.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/maintenancePlan.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/privateReceiptObservation.ts"
+    },
+    {
+      "from": "src/infrastructureLifecycle/service.ts",
+      "to": "src/infrastructureLifecycle/scriptValidation.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/liveState/provisionedRuntime.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/liveState/runtimeObservation.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/liveState/servedDomains.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/liveState/collect.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/engine.ts",
+      "to": "src/liveState/collect.ts"
+    },
+    {
+      "from": "src/liveState/engine.ts",
+      "to": "src/liveState/collect.ts"
+    },
+    {
+      "from": "src/liveState/engine.ts",
+      "to": "src/liveState/reconcile.ts"
+    },
+    {
+      "from": "src/liveState/engine.ts",
+      "to": "src/liveState/store.ts"
+    },
+    {
+      "from": "src/liveState/engine.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/provisionedRuntime.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/liveState/provisionedRuntime.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/liveState/provisionedRuntime.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/liveState/reconcile.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/runtimeObservation.ts",
+      "to": "src/github/runtimeResolution.ts"
+    },
+    {
+      "from": "src/liveState/runtimeObservation.ts",
+      "to": "src/liveState/reconcile.ts"
+    },
+    {
+      "from": "src/liveState/runtimeObservation.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/runtimeObservation.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/liveState/servedDomains.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/liveState/servedDomains.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/liveState/servedDomains.ts",
+      "to": "src/governedWorkflow/resolvers/domain.ts"
+    },
+    {
+      "from": "src/liveState/servedDomains.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/store.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/targetProject.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/liveState/targetProject.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/liveState/targetProject.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/liveState/types.ts",
+      "to": "src/liveState/servedDomains.ts"
+    },
+    {
+      "from": "src/liveState/types.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/liveState/types.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/logger.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/oauth.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/oauth.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/oauth.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/operationalMemory/clientPresence.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/operationalMemory/config.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/operationalMemory/connectionContext.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/operationalMemory/connectionContext.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/atomicStore.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/operationalAudit.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/transportBindings.ts"
+    },
+    {
+      "from": "src/operationalMemory/lockService.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/operationalAudit.ts",
+      "to": "src/governedContext/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/operationalAudit.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/operationalMemory/operationalAudit.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/atomicStore.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/operationalAudit.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/resumeProof.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/taskLifecycleCoordinator.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/transportBindings.ts"
+    },
+    {
+      "from": "src/operationalMemory/sessionService.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/taskQueue.ts",
+      "to": "src/operationalMemory/atomicStore.ts"
+    },
+    {
+      "from": "src/operationalMemory/taskQueue.ts",
+      "to": "src/operationalMemory/operationalAudit.ts"
+    },
+    {
+      "from": "src/operationalMemory/taskQueue.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/operationalMemory/taskQueue.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/transportBindings.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/operationalMemory/types.ts",
+      "to": "src/operationalMemory/connectionContext.ts"
+    },
+    {
+      "from": "src/operationalMemory/types.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/provisioning/composePolicy.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/consent.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/existingPleskAuthorityReader.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/provisioning/existingPleskAuthorityReader.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/provisioning/existingPleskAuthorityReader.ts",
+      "to": "src/provisioning/governedPleskSubdomainExecutor.ts"
+    },
+    {
+      "from": "src/provisioning/governPilotRoutes.ts",
+      "to": "src/provisioning/governPilot.ts"
+    },
+    {
+      "from": "src/provisioning/governPilotRoutes.ts",
+      "to": "src/provisioning/governPilot.ts"
+    },
+    {
+      "from": "src/provisioning/governPilotRoutes.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/provisioning/governedPleskSubdomainExecutor.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/provisioning/governedPleskSubdomainExecutor.ts",
+      "to": "src/provisioning/pleskExecute.ts"
+    },
+    {
+      "from": "src/provisioning/governedPleskSubdomainExecutor.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/governedPleskSubdomainExecutor.ts",
+      "to": "src/provisioning/pleskSshAdapter.ts"
+    },
+    {
+      "from": "src/provisioning/pleskE3GovernedConsumption.ts",
+      "to": "src/provisioning/pleskE3SingleUse.ts"
+    },
+    {
+      "from": "src/provisioning/pleskE3GovernedConsumption.ts",
+      "to": "src/provisioning/pleskGovernedReleaseGate.ts"
+    },
+    {
+      "from": "src/provisioning/pleskExecute.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskExecute.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskFoundationCompletionGate.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedReleaseGate.ts",
+      "to": "src/provisioning/governedPleskSubdomainExecutor.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedReleaseGate.ts",
+      "to": "src/provisioning/pleskOwnedWebSession.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedReleaseGate.ts",
+      "to": "src/provisioning/pleskWebOauthBridge.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedReleaseGate.ts",
+      "to": "src/provisioning/pleskWebTransportLink.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedWebExecutionBridge.ts",
+      "to": "src/provisioning/pleskExecute.ts"
+    },
+    {
+      "from": "src/provisioning/pleskGovernedWebExecutionBridge.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskHttpToMcpAdmission.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/provisioning/pleskHttpToMcpAdmission.ts",
+      "to": "src/provisioning/existingPleskAuthorityReader.ts"
+    },
+    {
+      "from": "src/provisioning/pleskHttpToMcpAdmission.ts",
+      "to": "src/provisioning/pleskOwnedWebSession.ts"
+    },
+    {
+      "from": "src/provisioning/pleskHttpToMcpAdmission.ts",
+      "to": "src/provisioning/pleskWebOauthBridge.ts"
+    },
+    {
+      "from": "src/provisioning/pleskHttpToMcpAdmission.ts",
+      "to": "src/provisioning/pleskWebTransportLink.ts"
+    },
+    {
+      "from": "src/provisioning/pleskMcpPairingTool.ts",
+      "to": "src/provisioning/pleskWebTransportPairing.ts"
+    },
+    {
+      "from": "src/provisioning/pleskMcpPairingTool.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/provisioning/pleskOwnedWebSession.ts",
+      "to": "src/provisioning/pleskWebOauthBridge.ts"
+    },
+    {
+      "from": "src/provisioning/pleskSshAdapter.ts",
+      "to": "src/provisioning/pleskExecute.ts"
+    },
+    {
+      "from": "src/provisioning/pleskSshAdapter.ts",
+      "to": "src/provisioning/pleskExecute.ts"
+    },
+    {
+      "from": "src/provisioning/pleskSshAdapter.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskSshAdapter.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebOauthBridge.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebOauthBridge.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebOauthBridge.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebRoutes.ts",
+      "to": "src/provisioning/pleskExecute.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebRoutes.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebRoutes.ts",
+      "to": "src/provisioning/pleskSshAdapter.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebRoutes.ts",
+      "to": "src/provisioning/pleskSshAdapter.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebRoutes.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebTransportLink.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebTransportLink.ts",
+      "to": "src/provisioning/pleskOwnedWebSession.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebTransportLink.ts",
+      "to": "src/provisioning/pleskWebOauthBridge.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebTransportPairing.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/provisioning/pleskWebTransportPairing.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/provisioning/projectRuntime.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/provisioning/projectRuntime.ts",
+      "to": "src/github/runtimeResolution.ts"
+    },
+    {
+      "from": "src/provisioning/projectRuntime.ts",
+      "to": "src/governedWorkflow/governance/projectInheritance.ts"
+    },
+    {
+      "from": "src/provisioning/projectRuntime.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/provisioning/repositoryPleskHostingRoute.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/provisioning/routes.ts",
+      "to": "src/provisioning/consent.ts"
+    },
+    {
+      "from": "src/provisioning/routes.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/routes.ts",
+      "to": "src/provisioning/runtimeExecutor.ts"
+    },
+    {
+      "from": "src/provisioning/routes.ts",
+      "to": "src/provisioning/wiring.ts"
+    },
+    {
+      "from": "src/provisioning/routes.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/governedWorkflow/governance/projectInheritance.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/provisioning/composePolicy.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/provisioning/dockerfilePolicy.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/runtimeExecutor.ts",
+      "to": "src/provisioning/revisionAdmission.ts"
+    },
+    {
+      "from": "src/provisioning/universalAdminLiveProbe.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/provisioning/universalAdminLiveProbe.ts",
+      "to": "src/github/delegatedRepositoryPermissions.ts"
+    },
+    {
+      "from": "src/provisioning/universalAdminLiveProbe.ts",
+      "to": "src/provisioning/pleskSubscriptionReadProbe.ts"
+    },
+    {
+      "from": "src/provisioning/universalAutonomyAdvice.ts",
+      "to": "src/github/installationCapabilityReadiness.ts"
+    },
+    {
+      "from": "src/provisioning/universalAutonomyAdvice.ts",
+      "to": "src/governedContext/candidateContinuity.ts"
+    },
+    {
+      "from": "src/provisioning/universalAutonomyAdvice.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/provisioning/universalCapabilityDiscovery.ts",
+      "to": "src/provisioning/universalAdminCapabilityCatalog.ts"
+    },
+    {
+      "from": "src/provisioning/universalCapabilityDiscovery.ts",
+      "to": "src/provisioning/universalAdminLiveProbe.ts"
+    },
+    {
+      "from": "src/provisioning/universalCapabilityDiscovery.ts",
+      "to": "src/provisioning/universalExecutableBindings.ts"
+    },
+    {
+      "from": "src/provisioning/universalDeploymentBlueprint.ts",
+      "to": "src/provisioning/universalAdminCapabilityCatalog.ts"
+    },
+    {
+      "from": "src/provisioning/universalDeploymentBlueprint.ts",
+      "to": "src/provisioning/universalAutonomyAdvice.ts"
+    },
+    {
+      "from": "src/provisioning/universalExecutableBindings.ts",
+      "to": "src/provisioning/universalAdminCapabilityCatalog.ts"
+    },
+    {
+      "from": "src/provisioning/universalResumeAdvice.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/provisioning/universalResumeAdvice.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/liveState/provisionedRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/provisioning/projectRuntime.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/provisioning/revisionAdmission.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/provisioning/runtimeExecutor.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/provisioning/sourceArchive.ts"
+    },
+    {
+      "from": "src/provisioning/wiring.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/registryFederation/fromAuthorities.ts",
+      "to": "src/github/registryV2.ts"
+    },
+    {
+      "from": "src/registryFederation/fromAuthorities.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/registryFederation/fromAuthorities.ts",
+      "to": "src/registryFederation/projection.ts"
+    },
+    {
+      "from": "src/registryFederation/missionContinuityReadProjection.ts",
+      "to": "src/registryFederation/missionIdentityCrosswalk.ts"
+    },
+    {
+      "from": "src/registryFederation/missionContinuityReadProjection.ts",
+      "to": "src/registryFederation/projection.ts"
+    },
+    {
+      "from": "src/registryFederation/missionIdentityCrosswalk.ts",
+      "to": "src/github/projectResolution.ts"
+    },
+    {
+      "from": "src/registryFederation/missionIdentityCrosswalk.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/auth.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/cug/admission.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/cug/grtResumeTool.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/cug/journeyGuide.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/cug/webhook.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/cug/wiring.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/deploy/g1Documentation.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/deploy/g1ProofDiagnostics.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/deploy/routes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/evidence/gitRegistryReadinessProbe.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/evidence/githubReadonlyRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/github/appInstallationToken.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/github/connectConsent.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/github/governPilotArchiveSource.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/github/registry.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/governance/scopedWriteGate.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/governedContext/contextCompletion.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/governedContext/dashboard.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/liveState/targetProject.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/operationalMemory/clientPresence.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/operationalMemory/config.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/operationalMemory/maintenance.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/governPilot.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/governPilotRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskGovernedReleaseGate.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskGovernedWebExecutionBridge.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskHttpToMcpAdmission.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskMcpPairingTool.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskWebRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/pleskWebTransportPairing.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/routes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/runtimeExecutor.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/sourceArchive.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/provisioning/wiring.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/ssh/githubRepositoryAccessRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/ssh/githubRepositoryCaBootstrapRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/ssh/repositoryCertificate.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/stablecoin/githubFastForward.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/e2Activation.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/e2OwnerTools.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/governedContext.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/governedContext.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/governedTasks.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/pleskProvisioning.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/readOnly.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/tools/writeScoped.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/web/admissions.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/server.ts",
+      "to": "src/web/infrastructureLifecycle.ts"
+    },
+    {
+      "from": "src/ssh/client.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/ssh/client.ts",
+      "to": "src/logger.ts"
+    },
+    {
+      "from": "src/ssh/client.ts",
+      "to": "src/ssh/safety.ts"
+    },
+    {
+      "from": "src/ssh/client.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/ssh/githubRepositoryAccessRoutes.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/ssh/githubRepositoryAccessRoutes.ts",
+      "to": "src/ssh/repositoryAccess.ts"
+    },
+    {
+      "from": "src/ssh/githubRepositoryAccessRoutes.ts",
+      "to": "src/ssh/repositoryCertificate.ts"
+    },
+    {
+      "from": "src/ssh/githubRepositoryCaBootstrapRoutes.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/ssh/githubRepositoryCaBootstrapRoutes.ts",
+      "to": "src/ssh/repositoryAccess.ts"
+    },
+    {
+      "from": "src/ssh/repositoryCertificate.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/ssh/repositoryCertificate.ts",
+      "to": "src/ssh/repositoryAccess.ts"
+    },
+    {
+      "from": "src/ssh/repositoryGateway.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/ssh/repositoryGateway.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/ssh/repositoryGateway.ts",
+      "to": "src/ssh/repositoryAccess.ts"
+    },
+    {
+      "from": "src/ssh/repositoryGatewayCli.ts",
+      "to": "src/ssh/repositoryGateway.ts"
+    },
+    {
+      "from": "src/stablecoin/githubFastForward.ts",
+      "to": "src/deploy/githubOidc.ts"
+    },
+    {
+      "from": "src/tools/amfRegistry.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/amfRegistry.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/amfRegistry.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/cleanupCacheFunds.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/cleanupCacheFunds.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/cleanupPlan.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/tools/cleanupPlan.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/cleanupPlan.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/currentState/capabilityDiscovery.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/currentState/service.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/governance/nextWorkProjection.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/provisioning/universalCapabilityDiscovery.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/tools/currentState.ts",
+      "to": "src/tools/governedTasks.ts"
+    },
+    {
+      "from": "src/tools/durableAccounts.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/durableAccounts.ts",
+      "to": "src/github/identityResolution.ts"
+    },
+    {
+      "from": "src/tools/durableAccounts.ts",
+      "to": "src/github/repositoryResolution.ts"
+    },
+    {
+      "from": "src/tools/durableAccounts.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/governance/e2AutoActivation.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/governance/e2EntryJournal.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/governance/e2S1GithubProposal.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/e2Activation.ts",
+      "to": "src/tools/mcpReconcileS1ToMain.ts"
+    },
+    {
+      "from": "src/tools/e2Entry.ts",
+      "to": "src/governance/e2LivePreflight.ts"
+    },
+    {
+      "from": "src/tools/e2Entry.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/e2Entry.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/governance/e2EntryJournal.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/governance/e2GitHubEvidence.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/governance/e2OwnerLifecycle.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/e2OwnerTools.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/format.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/githubAuthorization.ts",
+      "to": "src/github/authorizationDiagnostics.ts"
+    },
+    {
+      "from": "src/tools/githubAuthorization.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubAuthorization.ts",
+      "to": "src/tools/liveState.ts"
+    },
+    {
+      "from": "src/tools/githubControlPlaneRead.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/githubControlPlaneRead.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/githubControlPlaneRead.ts",
+      "to": "src/governedContext/github.ts"
+    },
+    {
+      "from": "src/tools/githubControlPlaneRead.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubInventory.ts",
+      "to": "src/github/inventory.ts"
+    },
+    {
+      "from": "src/tools/githubInventory.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubLifecycle.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/githubLifecycle.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/githubLifecycle.ts",
+      "to": "src/governance/scopedWriteGate.ts"
+    },
+    {
+      "from": "src/tools/githubLifecycle.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/githubLifecycle.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubProjectAccess.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/githubProjectAccess.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubProjectWorkflows.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/tools/githubProjectWorkflows.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/githubProjectWorkflows.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/githubProjectWorkflows.ts",
+      "to": "src/tools/githubProjectAccess.ts"
+    },
+    {
+      "from": "src/tools/githubRegistryV2.ts",
+      "to": "src/github/registryV2.ts"
+    },
+    {
+      "from": "src/tools/githubRegistryV2.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/governedContext/github.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/governedContext/service.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/oauth.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/operationalMemory/clientPresence.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/operationalMemory/config.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/tools/currentState.ts"
+    },
+    {
+      "from": "src/tools/governedContext.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/governedContext/receiptReferences.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/atomicStore.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/config.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/eventJournal.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/lockService.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/operationalAudit.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/taskLifecycleCoordinator.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/transportBindings.ts"
+    },
+    {
+      "from": "src/tools/governedSessions.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/atomicStore.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/config.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/sessionService.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/targetScope.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/taskLifecycleCoordinator.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/taskQueue.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/tools/governedTasks.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/tools/infrastructureLifecycle.ts",
+      "to": "src/infrastructureLifecycle/service.ts"
+    },
+    {
+      "from": "src/tools/infrastructureLifecycle.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/legacyFundsScoped.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/legacyFundsScoped.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/legacyFundsScoped.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/legacyFundsScoped.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/legacyVhostsScoped.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/legacyVhostsScoped.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/legacyVhostsScoped.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/legacyVhostsScoped.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/liveState.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/liveState.ts",
+      "to": "src/liveState/types.ts"
+    },
+    {
+      "from": "src/tools/liveState.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/missionContinuity.ts",
+      "to": "src/github/connection.ts"
+    },
+    {
+      "from": "src/tools/missionContinuity.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/tools/missionContinuity.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/missionContinuity.ts",
+      "to": "src/registryFederation/missionContinuityReadProjection.ts"
+    },
+    {
+      "from": "src/tools/nigeriaScoped.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/nigeriaScoped.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/nigeriaScoped.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/nigeriaScoped.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/provisioning/pleskSite.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/provisioning/pleskSshAdapter.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/provisioning/pleskSshAdapter.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/pleskProvisioning.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/config/servers.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/currentState/toolCatalog.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/governedContext/githubFirstOperationalContinuity.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/provisioning/universalAdminLiveProbe.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/provisioning/universalCapabilityDiscovery.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/cleanupCacheFunds.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/cleanupPlan.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/currentState.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/durableAccounts.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/e2Entry.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/e2OwnerTools.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubAuthorization.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubControlPlaneRead.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubInventory.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubLifecycle.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubProjectAccess.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubProjectWorkflows.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/githubRegistryV2.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/governedContext.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/infrastructureLifecycle.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/legacyFundsScoped.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/missionContinuity.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/nigeriaScoped.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/runtimeAttestation.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/s2LeafCleanup.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/sadiaafDeploy.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/selfManagement.ts"
+    },
+    {
+      "from": "src/tools/readOnly.ts",
+      "to": "src/tools/writeScoped.ts"
+    },
+    {
+      "from": "src/tools/runtimeAttestation.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/runtimeAttestation.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/governance/programBlueprintMaterialization.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/liveState/engine.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/operationalMemory/types.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/tools/governedSessions.ts"
+    },
+    {
+      "from": "src/tools/s2LeafCleanup.ts",
+      "to": "src/tools/governedTasks.ts"
+    },
+    {
+      "from": "src/tools/sadiaafDeploy.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/sadiaafDeploy.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/sadiaafDeploy.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/sadiaafDeploy.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/sadiaafScoped.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/sadiaafScoped.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/sadiaafScoped.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/sadiaafScoped.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/tools/mcpGitSync.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/tools/mcpReconcileS1ToMain.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/tools/mcpRuntimeDeploy.ts"
+    },
+    {
+      "from": "src/tools/selfManagement.ts",
+      "to": "src/tools/mcpS1ExactContentReconcile.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/config/env.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/ssh/client.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/ssh/writeSafety.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/amfRegistry.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/format.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/githubLifecycle.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/legacyVhostsScoped.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/pleskProvisioning.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/s2LeafCleanup.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/sadiaafScoped.ts"
+    },
+    {
+      "from": "src/tools/writeScoped.ts",
+      "to": "src/tools/selfManagement.ts"
+    },
+    {
+      "from": "src/web/admissions.ts",
+      "to": "src/web/admissionCatalogue.ts"
+    },
+    {
+      "from": "src/web/admissions.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/web/infrastructureLifecycle.ts",
+      "to": "src/infrastructureLifecycle/service.ts"
+    },
+    {
+      "from": "src/web/infrastructureLifecycle.ts",
+      "to": "src/web/consoleUi.ts"
+    }
+  ],
+  "routeSources": [
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/oauth.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/oauth.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/ssh/githubRepositoryCaBootstrapRoutes.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/ssh/githubRepositoryAccessRoutes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/admissions.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/admissions.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/admissions.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/admissions.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/admissions.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/deploy/routes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/deploy/routes.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/stablecoin/githubFastForward.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/evidence/githubReadonlyRoutes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/provisioning/governPilotRoutes.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/provisioning/governPilotRoutes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/cug/journeyGuide.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/cug/journeyGuide.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/web/infrastructureLifecycle.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "DELETE",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "USE",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "USE",
+      "source": "src/server.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/oauth.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/oauth.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/oauth.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/provisioning/pleskWebRoutes.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/provisioning/pleskWebRoutes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/provisioning/routes.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/provisioning/routes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/provisioning/routes.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/cug/admission.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/cug/admission.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/cug/admission.ts"
+    },
+    {
+      "method": "GET",
+      "source": "src/cug/admission.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/cug/admission.ts"
+    },
+    {
+      "method": "POST",
+      "source": "src/cug/admission.ts"
+    }
+  ],
+  "symbolGraph": "PENDING_PR_524",
+  "note": "Public Git paths and static import/route-source relationships only. No private runtime state or route values."
+}
