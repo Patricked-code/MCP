@@ -89,3 +89,20 @@ test("issue 529 is the sole current OSINT authority; issue 441 stays historical"
  assert.equal(historicalKnowledge(b,"issue #529",experience).issues[0]?.number,529);
  assert.equal(prepare(b,"issue #529",null,null,null,experience).frameworkContinuity.authorityIssue,529);
 });
+
+test("OSINT identity registry is directly discoverable with linked logical work packages and historical checkpoints",()=>{
+ const f=frameworkContinuity(b,"issue #529",experience),r=f.identityAndTracking;
+ assert.equal(r.identity.issueNumber,529);
+ assert.equal(r.identity.chantierId,f.continuityId);
+ assert.equal(r.identity.parentId,"WT-PROJECT-MCP-001");
+ assert.equal(r.logicalSubworkstreams.length,12);
+ assert.equal(r.logicalLots.length,20);
+ assert.equal(r.logicalStates.length,24);
+ assert.equal(r.interventionTaxonomy.families.length,40);
+ assert.equal(new Set(r.logicalSubworkstreams.flatMap(x=>x.lotIds)).size,20);
+ assert.ok(r.logicalLots.every(l=>r.logicalSubworkstreams.find(x=>x.id===l.parentId)?.lotIds.includes(l.id)));
+ assert.ok(r.resume.prompt.includes("CP-004"));
+ assert.ok(f.checkpoints.some(x=>x.id===f.continuityId+"-CP-003-B"));
+ assert.equal(f.permissionsGranted,false);
+ assert.equal(frameworkContinuity(b,"diagnostic OAuth",experience).identityAndTracking,null);
+});
