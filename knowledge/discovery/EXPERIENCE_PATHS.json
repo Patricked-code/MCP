@@ -4,8 +4,8 @@
   "repository": "Patricked-code/MCP",
   "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
   "coverage": {
-    "issues": "PAGINATED_BY_STATE_NON_ATOMIC",
-    "issueCount": 141,
+    "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
+    "issueCount": 142,
     "bodyReferences": "EXPLICIT_SAME_REPOSITORY_REFERENCES_ONLY_NOT_SEMANTIC_DEPENDENCIES",
     "methodCount": 19,
     "methodCoverage": "SELECTED_HISTORICAL_PATHS_NOT_EXHAUSTIVE",
@@ -1479,6 +1479,19 @@
       "url": "https://github.com/Patricked-code/MCP/issues/528",
       "kind": "EVIDENCE_REQUEST",
       "explicitReferences": []
+    },
+    {
+      "number": 529,
+      "title": "[CHANTIER TECHNIQUE AUTONOME][WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01] MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK",
+      "state": "open",
+      "updatedAt": "2026-12-17T03:19:47Z",
+      "commentCount": 0,
+      "url": "https://github.com/Patricked-code/MCP/issues/529",
+      "kind": "WORK_OR_DECISION",
+      "explicitReferences": [
+        "issue:441",
+        "pr:525"
+      ]
     }
   ],
   "methods": [
@@ -2226,9 +2239,9 @@
   "framework": {
     "name": "MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK",
     "continuityId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
-    "parentContinuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+    "parentContinuityId": "WT-PROJECT-MCP-001",
     "projectId": "WT-PROJECT-MCP-001",
-    "authorityIssue": 441,
+    "authorityIssue": 529,
     "exposureBranch": "mcp/state/current",
     "authority": "DERIVED_READ_ONLY_PUBLIC_SOURCE",
     "scope": "All past, present and future MCP work, not limited to known issues or capability production",
@@ -2349,7 +2362,7 @@
       "knowledge coverage"
     ],
     "continuity": {
-      "authority": "GitHub issue #441 comments and fast-forward Git history; no independent runtime registry",
+      "authority": "GitHub issue #529 comments and fast-forward Git history; #441 preserves pre-transfer historical checkpoints; no independent runtime registry",
       "checkpointPrefix": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-",
       "rule": "Append checkpoints with sequence, previous checkpoint, source SHA, branch before/after, changed files, evidence, limitations and nextAction. Never replace prior evidence; conflicts remain explicit.",
       "initialCheckpoints": [
@@ -2376,8 +2389,24 @@
           "branchAfter": "9ad59ae625bf26d4ef04a245724a0ec0bc2a640c",
           "event": "Universal framework identity, 24 dimensions, archive references, continuity lookup and checkpoint protocol; Node full suite not executed",
           "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-A",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003",
+          "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+          "branchAfter": "17a683c5be59f3764c966b2c86731a2991ca3d9b",
+          "event": "Historical hierarchy recorded before owner-directed reclassification; superseded as active hierarchy, preserved as historical evidence",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496"
         }
-      ]
+      ],
+      "transfer": {
+        "status": "OWN_AUTHORITY_REGISTERED",
+        "fromIssue": 441,
+        "toIssue": 529,
+        "previousCheckpoint": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-A",
+        "source": "https://github.com/Patricked-code/MCP/issues/529",
+        "nextTechnicalCheckpoint": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004"
+      }
     },
     "nextActions": [
       "Validate exact checkout Node suite; preserve previous evidence.",
@@ -2388,6 +2417,30 @@
     ],
     "unknownIntentRule": "For any new intent, retrieve structural candidates and reusable historical methods; if insufficient, report unknown, investigate the minimal missing scope and capitalize verified new knowledge. Never infer execution permission.",
     "hierarchy": {
+      "status": "TECHNICAL_WORKSTREAM_LINKAGE_NOT_RUNTIME_ADMISSION",
+      "projectId": "WT-PROJECT-MCP-001",
+      "projectIdentityStatus": "DOCUMENTARY_CANDIDATE_PER_EXISTING_PROJECT_SOURCE",
+      "chantierId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+      "subChantierId": null,
+      "associatedKnowledgeWorkstreamId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+      "associatedKnowledgeWorkstreamType": "AUTONOMOUS_TRANSVERSAL_TECHNICAL_ENGINEERING_WORKSTREAM",
+      "authorityIssue": 529,
+      "ancestors": [
+        {
+          "id": "WT-PROJECT-MCP-001",
+          "kind": "PROJECT",
+          "status": "DOCUMENTARY_CANDIDATE"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "parentId": "WT-PROJECT-MCP-001",
+          "kind": "TECHNICAL_CHANTIER",
+          "sourceUrl": "https://github.com/Patricked-code/MCP/issues/529"
+        }
+      ],
+      "rule": "Own technical workstream directly attached to MCP project; no runtime admission, ProjectRecord, task or grant inferred."
+    },
+    "historicalHierarchy": {
       "status": "DOCUMENTARY_LINKAGE_NOT_RUNTIME_ADMISSION",
       "projectId": "WT-PROJECT-MCP-001",
       "projectIdentityStatus": "DOCUMENTARY_CANDIDATE_PER_PARENT_SOURCE",
@@ -2426,6 +2479,20 @@
         }
       ],
       "rule": "Reuse continuityId as specialized workstream ID. No new runtime ProjectRecord, task, session, admission or separate registry. Parent links are documentary, not an assertion of operational hierarchy."
-    }
+    },
+    "classification": "AUTONOMOUS_TRANSVERSAL_TECHNICAL_ENGINEERING_WORKSTREAM",
+    "relatedWorkstreams": [
+      {
+        "id": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+        "issue": 441,
+        "relations": [
+          "HISTORICAL_ORIGIN",
+          "KNOWLEDGE_SOURCE",
+          "EXPERIENCE_SOURCE",
+          "RELATED_WORKSTREAM"
+        ],
+        "url": "https://github.com/Patricked-code/MCP/issues/441"
+      }
+    ]
   }
 }
