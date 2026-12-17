@@ -3,7 +3,7 @@ import { consoleNav, consoleStyleTag, viewportTag } from './web/consoleUi.js';
 import express from 'express';
 import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
-import { createCipheriv, createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
@@ -117,17 +117,6 @@ import {
 
 const WEB_SESSION_COOKIE = 'mcp_web_session';
 const C26_OAUTH_AUTHORIZE_PATH = '/oauth/authorize';
-const C26_COOKIE_ENC_CONTEXT = 'c26-oauth-cookie-v1';
-
-function encryptCookieValue(value: string, readSecret?: () => string | null): string {
-  const baseSecret = readSecret?.() ?? env.MCP_TOKEN;
-  const key = scryptSync(baseSecret, C26_COOKIE_ENC_CONTEXT, 32);
-  const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const ciphertext = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
-  const tag = cipher.getAuthTag();
-  return `v1.${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${tag.toString('base64url')}`;
-}
 const WEB_SESSION_MAX_AGE_SECONDS = Math.max(1, Number.parseInt(process.env.MCP_SESSION_TTL_HOURS || '8', 10)) * 60 * 60;
 
 function mcpAuthSecret(): string {
@@ -306,7 +295,7 @@ export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () 
     const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds, readSecret: readC26Secret });
     if (c26Session !== null) {
       if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === C26_OAUTH_AUTHORIZE_PATH) {
-        res.cookie(C26_OAUTH_COOKIE_NAME, encryptCookieValue(c26Session, readC26Secret), {
+        res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
           httpOnly: true,
           secure: true,
           sameSite: 'lax',
