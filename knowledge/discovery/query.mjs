@@ -49,7 +49,7 @@ function frameworkContinuity(b,query,experience){
  const src=b["SOURCE_INDEX.json"],files=new Map(src.files.map(x=>[x.path,x.sha]));
  const references=(f.sources??[]).filter(x=>typeof x.path==="string"&&/^[a-f0-9]{40}$/.test(x.blobSha)&&x.url==="https://github.com/Patricked-code/MCP/blob/"+experience.sourceCommit+"/"+x.path).map(x=>({...x,sourceStatus:files.get(x.path)===x.blobSha?"BLOB_UNCHANGED_IN_INDEX":"CHANGED_OR_UNKNOWN"}));
  const direct=String(query).toUpperCase().includes(id)||/universal intelligent knowledge osint framework/i.test(query);
- return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,authorityIssue:441,authorityUrl:"https://github.com/Patricked-code/MCP/issues/441",directMatch:direct,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
+ return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,hierarchy:f.hierarchy??null,authorityIssue:441,authorityUrl:"https://github.com/Patricked-code/MCP/issues/441",directMatch:direct,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
 }
 function historicalKnowledge(b,query,experience){
  const unknown={status:"MISSING_OR_INVALID",permissionsGranted:false,historicalOnly:true,methods:[],issues:[],candidatePaths:[],requiresCurrentVerification:true};
