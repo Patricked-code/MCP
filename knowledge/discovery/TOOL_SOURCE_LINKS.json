@@ -1,0 +1,2079 @@
+{
+  "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+  "coverage": "STATIC_LITERAL_OCCURRENCES_NOT_HANDLER_PROOF",
+  "scannedFiles": 45,
+  "unreadableFiles": [],
+  "tools": [
+    {
+      "name": "amf_registry_native_chunk",
+      "locations": [
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 40
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "name": "amf_registry_native_export",
+      "locations": [
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 30
+        },
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 33
+        },
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 34
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "name": "amf_registry_native_info",
+      "locations": [
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 37
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "name": "amf_registry_publish_download",
+      "locations": [
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 45
+        },
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 48
+        },
+        {
+          "path": "src/tools/amfRegistry.ts",
+          "line": 60
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "name": "brvm_container_logs_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 16
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 353
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 388
+        }
+      ]
+    },
+    {
+      "name": "brvm_run_sql_readonly_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 17
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 327
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "name": "check_disk_s1",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 38
+        },
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "name": "check_disk_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "name": "cleanup_cache_preflight_funds_s2",
+      "locations": [
+        {
+          "path": "src/tools/cleanupCacheFunds.ts",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "name": "cleanup_plan_s1",
+      "locations": [
+        {
+          "path": "src/tools/cleanupPlan.ts",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "name": "cleanup_plan_s2",
+      "locations": [
+        {
+          "path": "src/tools/cleanupPlan.ts",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "name": "cleanup_s2_leaf_preflight",
+      "locations": [
+        {
+          "path": "src/tools/s2LeafCleanup.ts",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "name": "cleanup_s2_leaf_quarantine",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 18
+        },
+        {
+          "path": "src/tools/s2LeafCleanup.ts",
+          "line": 302
+        },
+        {
+          "path": "src/tools/s2LeafCleanup.ts",
+          "line": 313
+        }
+      ]
+    },
+    {
+      "name": "curl_domain",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "name": "deploy_brvm_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 19
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 435
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 437
+        }
+      ]
+    },
+    {
+      "name": "deploy_project_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 20
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 428
+        }
+      ]
+    },
+    {
+      "name": "deploy_sadiaaf_s1",
+      "locations": [
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 63
+        },
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 68
+        },
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "name": "docker_status_s1",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 39
+        },
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "name": "docker_status_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "name": "exec_repo_script_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 21
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 394
+        }
+      ]
+    },
+    {
+      "name": "get_project_context",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "name": "get_write_tools_context",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 2
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 295
+        }
+      ]
+    },
+    {
+      "name": "git_pull_project_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 22
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 421
+        }
+      ]
+    },
+    {
+      "name": "git_status_project_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 5
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 313
+        }
+      ]
+    },
+    {
+      "name": "github_account_inventory",
+      "locations": [
+        {
+          "path": "src/tools/githubInventory.ts",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "name": "github_compare_refs",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 29
+        },
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 222
+        }
+      ]
+    },
+    {
+      "name": "github_create_branch",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 30
+        },
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 404
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "name": "github_create_commit",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 31
+        },
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 436
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "name": "github_create_or_update_file",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 32
+        },
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 464
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "name": "github_create_pull_request",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 33
+        },
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 492
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "name": "github_durable_accounts_inventory",
+      "locations": [
+        {
+          "path": "src/tools/durableAccounts.ts",
+          "line": 482
+        }
+      ]
+    },
+    {
+      "name": "github_durable_accounts_status",
+      "locations": [
+        {
+          "path": "src/tools/durableAccounts.ts",
+          "line": 475
+        }
+      ]
+    },
+    {
+      "name": "github_get_branch_state",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 204
+        }
+      ]
+    },
+    {
+      "name": "github_get_commit_checks",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "name": "github_get_commit_state",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "name": "github_get_commits",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "name": "github_get_deployments",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 527
+        }
+      ]
+    },
+    {
+      "name": "github_get_pull_request_reviews",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 241
+        }
+      ]
+    },
+    {
+      "name": "github_get_pull_request_state",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "name": "github_get_releases",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 509
+        }
+      ]
+    },
+    {
+      "name": "github_get_repository_state",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 28
+        },
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "name": "github_get_required_checks",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 390
+        }
+      ]
+    },
+    {
+      "name": "github_get_review_threads",
+      "locations": [
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 360
+        }
+      ]
+    },
+    {
+      "name": "github_get_rulesets",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 475
+        }
+      ]
+    },
+    {
+      "name": "github_get_tree",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 335
+        }
+      ]
+    },
+    {
+      "name": "github_get_webhooks",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 493
+        }
+      ]
+    },
+    {
+      "name": "github_get_workflow_runs",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 35
+        },
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 449
+        }
+      ]
+    },
+    {
+      "name": "github_mark_pr_ready",
+      "locations": [
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 529
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "name": "github_merge_pull_request",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 34
+        },
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 639
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "name": "github_org_inventory",
+      "locations": [
+        {
+          "path": "src/tools/githubInventory.ts",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "github_pr_authorization_diagnostic",
+      "locations": [
+        {
+          "path": "src/tools/githubAuthorization.ts",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "name": "github_project_access_preflight",
+      "locations": [
+        {
+          "path": "src/tools/githubProjectAccess.ts",
+          "line": 130
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 46
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 47
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 48
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 49
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "name": "github_project_v2_inventory",
+      "locations": [
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 47
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 48
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 49
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 193
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "name": "github_project_v2_workflow_catalogue",
+      "locations": [
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 184
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "name": "github_project_v2_workflow_preflight",
+      "locations": [
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 194
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "name": "github_project_v2_workflow_run_readonly",
+      "locations": [
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 195
+        },
+        {
+          "path": "src/tools/githubProjectWorkflows.ts",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "name": "github_registry_v2_dry_run",
+      "locations": [
+        {
+          "path": "src/tools/githubRegistryV2.ts",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "name": "github_reply_review_thread",
+      "locations": [
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 569
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "name": "github_resolve_review_thread",
+      "locations": [
+        {
+          "path": "src/tools/githubLifecycle.ts",
+          "line": 605
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "name": "inspect_sadiaaf_s1",
+      "locations": [
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "name": "legacy_funds_api_status_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 109
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "name": "legacy_funds_api_test_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 115
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 116
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "name": "legacy_funds_frontend_build_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 111
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 112
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "name": "legacy_funds_frontend_status_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 108
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_commit_push_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 541
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_delete_path_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 414
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_deploy_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 668
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_git_init_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 502
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_git_status_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 465
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_inventory_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 200
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_purge_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 722
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_quality_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 616
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_read_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 261
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_search_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 297
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhost_write_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 339
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "name": "legacy_vhosts_context_s1",
+      "locations": [
+        {
+          "path": "src/tools/legacyVhostsScoped.ts",
+          "line": 184
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "name": "list_backups_s1",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "name": "list_backups_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "name": "list_domains_s1",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 37
+        },
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "name": "list_domains_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "name": "list_large_files_s1",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "name": "list_large_files_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "name": "list_mcp_code_files_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "name": "logs_legacy_funds_api_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 132
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "name": "logs_legacy_funds_frontend_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 129
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "name": "mcp_acknowledge_governed_context",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "name": "mcp_acquire_governed_lock",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 340
+        }
+      ]
+    },
+    {
+      "name": "mcp_attest_client_tool_surface",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 414
+        }
+      ]
+    },
+    {
+      "name": "mcp_bridge",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 12
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "name": "mcp_build_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 43
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 284
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 288
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 291
+        }
+      ]
+    },
+    {
+      "name": "mcp_claim_next_governed_task",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "name": "mcp_close_governed_session",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 296
+        },
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 315
+        }
+      ]
+    },
+    {
+      "name": "mcp_container_logs_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "name": "mcp_create_governed_checkpoint",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "name": "mcp_diagnose_missing_capability",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 190
+        }
+      ]
+    },
+    {
+      "name": "mcp_discover_capabilities",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "name": "mcp_e2_activate",
+      "locations": [
+        {
+          "path": "src/tools/e2Activation.ts",
+          "line": 72
+        },
+        {
+          "path": "src/tools/e2Activation.ts",
+          "line": 98
+        },
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "name": "mcp_e2_list_continuities",
+      "locations": [
+        {
+          "path": "src/tools/e2OwnerTools.ts",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "name": "mcp_e2_reconcile_preflight",
+      "locations": [
+        {
+          "path": "src/tools/e2Entry.ts",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "name": "mcp_e2_recover_continuity",
+      "locations": [
+        {
+          "path": "src/tools/e2OwnerTools.ts",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "name": "mcp_e2_select_chantier",
+      "locations": [
+        {
+          "path": "src/tools/e2OwnerTools.ts",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_capability_catalogue",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_capability_contract",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_capability_coverage",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_capability_version",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_current_state_inventory",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 40
+        },
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_governed_context",
+      "locations": [
+        {
+          "path": "src/tools/governedContext.ts",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_governed_session",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_governed_task",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_live_state",
+      "locations": [
+        {
+          "path": "src/tools/liveState.ts",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_tool_schema",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "name": "mcp_get_work_queue",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "name": "mcp_git_diff_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "name": "mcp_git_status_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "name": "mcp_governed_session_heartbeat",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "name": "mcp_infrastructure_lifecycle",
+      "locations": []
+    },
+    {
+      "name": "mcp_issue_plesk_web_pairing_proof",
+      "locations": [
+        {
+          "path": "src/provisioning/pleskMcpPairingTool.ts",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "name": "mcp_list_governed_sessions",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 321
+        }
+      ]
+    },
+    {
+      "name": "mcp_materialize_program_blueprint",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 209
+        }
+      ]
+    },
+    {
+      "name": "mcp_open_governed_session",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "name": "mcp_pause_governed_session",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 296
+        },
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 310
+        }
+      ]
+    },
+    {
+      "name": "mcp_read_governed_request_checkpoint",
+      "locations": [
+        {
+          "path": "src/cug/admission.ts",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "name": "mcp_reconcile_agent_intent",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "name": "mcp_reconcile_governed_context",
+      "locations": [
+        {
+          "path": "src/tools/governedContext.ts",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "name": "mcp_reconcile_live_state",
+      "locations": [
+        {
+          "path": "src/tools/liveState.ts",
+          "line": 15
+        },
+        {
+          "path": "src/tools/liveState.ts",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "name": "mcp_reconcile_s1_approved_registry_to_main",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 44
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 222
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 234
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 237
+        }
+      ]
+    },
+    {
+      "name": "mcp_reconcile_s1_to_main",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 45
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 201
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 212
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "name": "mcp_rejoin_continuity",
+      "locations": [
+        {
+          "path": "src/tools/missionContinuity.ts",
+          "line": 643
+        }
+      ]
+    },
+    {
+      "name": "mcp_release_governed_lock",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 400
+        }
+      ]
+    },
+    {
+      "name": "mcp_resume_governed_session",
+      "locations": [
+        {
+          "path": "src/tools/governedSessions.ts",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "name": "mcp_resume_grt_repository_creation",
+      "locations": [
+        {
+          "path": "src/cug/grtResumeTool.ts",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "name": "mcp_runtime_image_attestation_s1",
+      "locations": [
+        {
+          "path": "src/tools/runtimeAttestation.ts",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "name": "mcp_search_capabilities",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "name": "mcp_start_governed_request_auth",
+      "locations": [
+        {
+          "path": "src/cug/admission.ts",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "name": "mcp_sync_from_github_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 46
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 192
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 196
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "name": "mcp_transition_governed_task",
+      "locations": [
+        {
+          "path": "src/tools/governedTasks.ts",
+          "line": 276
+        }
+      ]
+    },
+    {
+      "name": "mcp_typecheck_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 47
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 274
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 278
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 281
+        }
+      ]
+    },
+    {
+      "name": "mcp_validate_capability_contract",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "name": "mcp_validate_tool_schema",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "name": "mcp_verify_capability_release",
+      "locations": [
+        {
+          "path": "src/tools/currentState.ts",
+          "line": 198
+        }
+      ]
+    },
+    {
+      "name": "nigeria_bootstrap_s2",
+      "locations": [
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 44
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 48
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "name": "nigeria_commit_push_s2",
+      "locations": [
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 91
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 96
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "name": "nigeria_deploy_s2",
+      "locations": [
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 113
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 117
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "name": "nigeria_patch_file_s2",
+      "locations": [
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 72
+        },
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "name": "nigeria_project_status_s2",
+      "locations": [
+        {
+          "path": "src/tools/nigeriaScoped.ts",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "name": "patch_mcp_code_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 48
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 243
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 249
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "name": "ping",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "name": "plesk_subdomain_preview_s1s2",
+      "locations": [
+        {
+          "path": "src/provisioning/universalExecutableBindings.ts",
+          "line": 36
+        },
+        {
+          "path": "src/tools/pleskProvisioning.ts",
+          "line": 65
+        },
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "name": "pm2_status_s1",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "name": "pm2_status_s2",
+      "locations": [
+        {
+          "path": "src/tools/readOnly.ts",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "name": "read_mcp_code_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "name": "restart_legacy_funds_api_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 124
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 125
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "name": "restart_legacy_funds_frontend_s2",
+      "locations": [
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 120
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 121
+        },
+        {
+          "path": "src/tools/legacyFundsScoped.ts",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "name": "restart_mcp_bridge_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 49
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 294
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 298
+        },
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 299
+        }
+      ]
+    },
+    {
+      "name": "rollback_sadiaaf_s1",
+      "locations": [
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 96
+        },
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 104
+        },
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "name": "run_sql_readonly_s2",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 4
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 304
+        },
+        {
+          "path": "src/tools/writeScoped.ts",
+          "line": 310
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_commit_push_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 50
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 634
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_deploy_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 51
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 720
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_git_diff_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 52
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 412
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_git_status_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 53
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_list_files_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 54
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 292
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_patch_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 55
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 443
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_prepare_branch_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 56
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 586
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_projects_context_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 57
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_quality_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 58
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 543
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_quarantine_contents_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 59
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 780
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_read_file_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 60
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 334
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_restore_quarantine_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 61
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 862
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_search_code_s1",
+      "locations": [
+        {
+          "path": "src/tools/registrationPolicy.ts",
+          "line": 62
+        },
+        {
+          "path": "src/tools/sadiaafScoped.ts",
+          "line": 370
+        }
+      ]
+    },
+    {
+      "name": "sadiaaf_status_s1",
+      "locations": [
+        {
+          "path": "src/tools/sadiaafDeploy.ts",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "name": "scan_mcp_secrets_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "name": "search_mcp_code_s1",
+      "locations": [
+        {
+          "path": "src/tools/selfManagement.ts",
+          "line": 168
+        }
+      ]
+    }
+  ]
+}

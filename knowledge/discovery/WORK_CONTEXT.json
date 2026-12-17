@@ -1,0 +1,477 @@
+{
+  "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+  "coverage": "PUBLIC_OPEN_PR_OBSERVATION_NON_ATOMIC",
+  "observedAt": "2026-12-17T02:27:15.104Z",
+  "pullRequests": [
+    {
+      "number": 85,
+      "title": "docs(governance): plan governed Actions SSH transport",
+      "head": "mcp/plan-governed-actions-ssh-transport-20260914",
+      "headSha": "490d58597e4df0b133effd1825ababaa92f6463a",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-09-14T20:41:49Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/85"
+    },
+    {
+      "number": 86,
+      "title": "feat(stablecoin): add governed S2 SSH sync and deploy recipe",
+      "head": "mcp/stablecoin-s2-governed-ssh-20260915",
+      "headSha": "5f54b78c87ae3a5e8a402ac80af42355a7f4ec08",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-09-14T23:17:34Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/86"
+    },
+    {
+      "number": 88,
+      "title": "feat(github): add governed organization repository creation",
+      "head": "mcp/github-admin-repository-create-20260915",
+      "headSha": "d5eb87c46b458f0c061d2b4dc3af0e7ba2d51993",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-09-15T01:41:35Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/88"
+    },
+    {
+      "number": 89,
+      "title": "feat(control-plane): add complete Git/GitHub capability foundation",
+      "head": "mcp/git-github-control-plane-foundation-20260915",
+      "headSha": "5bc82c175311a76c2b70ec1b55ecc659ac692549",
+      "base": "mcp/github-admin-repository-create-20260915",
+      "draft": true,
+      "updatedAt": "2026-10-16T16:04:56Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/89"
+    },
+    {
+      "number": 90,
+      "title": "feat(github): add governed lifecycle controls",
+      "head": "mcp/github-lifecycle-control-20260915",
+      "headSha": "b18f419a7b00ee5ccdd7688a6654ed9ac4330478",
+      "base": "mcp/git-github-control-plane-foundation-20260915",
+      "draft": true,
+      "updatedAt": "2026-09-15T02:11:52Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/90"
+    },
+    {
+      "number": 207,
+      "title": "feat(oauth): add durable refresh-token continuity",
+      "head": "mcp/w3-a3-oauth-continuity-20260930",
+      "headSha": "f4844b3436d3e783f26ab7c2ddc800114d25eac4",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-12-16T23:38:11Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/207"
+    },
+    {
+      "number": 305,
+      "title": "docs(governance): GWB04 H.1 inventory existing trace IDs and cross-hop gaps",
+      "head": "mcp/gwb04-h01-trace-inventory-20261016",
+      "headSha": "0d4b0d513e05ceb89b3b5eeb3e701bf9acde28e4",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-10-16T16:04:52Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/305"
+    },
+    {
+      "number": 319,
+      "title": "fix(opmem): checkpoint window keeps unreferenced events, evicts closed sessions and keeps its coverage range (G10 R45, R46, COV-S1)",
+      "head": "claude/trusting-ride-knf5tu",
+      "headSha": "2cadba36a5e9271d155deb83b0aa021e3347c569",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-28T04:55:54Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/319"
+    },
+    {
+      "number": 320,
+      "title": "feat(bus): bounded eventId replay reader on canonical Operational Event Journal (R44 interface)",
+      "head": "mcp/bus-existing-event-journal-replay-20261016",
+      "headSha": "05db818aa8d785c57e968ebe39d3d9e44bf7959c",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-12-10T08:14:45Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/320"
+    },
+    {
+      "number": 321,
+      "title": "docs(agents): anchor AUDIT_SUPERVISOR and existing AUTO-INTAKE/BUS",
+      "head": "mcp/audit-supervisor-canonical-anchor-20261019",
+      "headSha": "4e81a6482d1d304f536f25095a97a3e385cbb2ee",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-21T19:05:26Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/321"
+    },
+    {
+      "number": 330,
+      "title": "feat(governance): isolated OIDC targeted claim adapter (fail-closed)",
+      "head": "mcp/oidc-governed-target-claim-20261022",
+      "headSha": "cccbece4f3af3dd12cb7d1f7004f9a381538f381",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-22T18:15:38Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/330"
+    },
+    {
+      "number": 348,
+      "title": "docs(governance): carte directrice unique, architecture et reprise historique",
+      "head": "docs/single-root-architecture-map-20261023",
+      "headSha": "4b440785e0a02024ee614d68c6ab68f0200d19fe",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-23T01:25:14Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/348"
+    },
+    {
+      "number": 351,
+      "title": "feat(pilot): TDD guarded runtime admission for GRT snapshot on S1",
+      "head": "mcp/grt-runtime-admission-tdd-20261023",
+      "headSha": "58bcf5764e79f16c69301ec923b691e2a844953e",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-30T01:25:25Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/351"
+    },
+    {
+      "number": 352,
+      "title": "feat(provisioning): RED-GREEN exact Regulatory S1 /regulatory preflight",
+      "head": "mcp/regulatory-s1-subpath-20261023",
+      "headSha": "ed8bc5f0463a52b87b3b7e90e9fc2f5548894760",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-30T06:52:49Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/352"
+    },
+    {
+      "number": 353,
+      "title": "docs(regulatory): scope governed S1 Plesk admission and acceptance gates",
+      "head": "mcp/regulatory-s1-governed-admission-20261023",
+      "headSha": "0234a2ae3708d92993a2dc9b798b0ac95633ced1",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-30T06:52:51Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/353"
+    },
+    {
+      "number": 354,
+      "title": "GWC PRECODE candidate build — phase F happy path and beyond",
+      "head": "claude/ecstatic-edison-v1dyt1",
+      "headSha": "c4bd277495176de8adfb7c436a54f4b009968e68",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-29T22:00:40Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/354"
+    },
+    {
+      "number": 356,
+      "title": "docs(history): dossier historique intégral Governed Deploy / provisioning universel — première collecte vérifiable",
+      "head": "docs/governed-deploy-integral-history-20261029",
+      "headSha": "c7d7b44b1fedf1954e63b0d921f992362daae4b3",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-30T17:40:11Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/356"
+    },
+    {
+      "number": 362,
+      "title": "fix(gd-u-e2): reject traversal in existing GitRegistry Plesk bindings",
+      "head": "mcp/gd-u-e2-registry-host-path-boundary-20261030",
+      "headSha": "1124494cc06f13b278633c261e0942c6ac2667b7",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-10-30T06:56:09Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/362"
+    },
+    {
+      "number": 364,
+      "title": "feat(gd-u-e2): fail closed on source deployment target drift",
+      "head": "mcp/gd-u-e2-deployment-manifest-target-check-20261030",
+      "headSha": "2aee2c6af929ad77783776ddcbb6d800ba1ff75e",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-10-30T17:44:16Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/364"
+    },
+    {
+      "number": 369,
+      "title": "fix(e2-block1): discover canonical chantier roots before NEW/RESUME",
+      "head": "mcp/e2-block1-g2-canonical-discovery-20261103",
+      "headSha": "f418e06f3a8ffa293d6670c7e5cf1fe528ad60af",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-05T12:50:09Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/369"
+    },
+    {
+      "number": 371,
+      "title": "docs(history): complete MCP main merge SHA registry since first merged PR (186)",
+      "head": "mcp/history-main-merge-sha-ledger-20261103",
+      "headSha": "dbe022d545fc1afa2e18c2695de83159d7d08db1",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-03T07:09:08Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/371"
+    },
+    {
+      "number": 372,
+      "title": "feat(audit): PR372 matrice historique et contrats UTL D/L V0.3 (additif)",
+      "head": "audit/mcp-historical-merge-traceability-20261103",
+      "headSha": "6516b4ab6d320739016f0229e75afbf51de324c5",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-05T05:05:00Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/372"
+    },
+    {
+      "number": 373,
+      "title": "docs(continuity): canonical living discussion tree and stable deep node IDs",
+      "head": "mcp/canonical-conversation-continuity-20261104",
+      "headSha": "7e5b6a2c623684cdecdd7a917d6c4b7871f97674",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-05T05:03:04Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/373"
+    },
+    {
+      "number": 374,
+      "title": "docs(global-work): index GWC, UAC et Program Backlog V2 sans autorité parallèle",
+      "head": "docs/global-work-nomenclature-20261105",
+      "headSha": "95c5c0562bfeb23a60d78971392322113c4fc5b8",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-05T05:03:10Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/374"
+    },
+    {
+      "number": 378,
+      "title": "docs(architecture): registre versionné des 189 branches et fichiers de main",
+      "head": "mcp/architecture-registry-20261107",
+      "headSha": "9221acf071b9a1fd697fdfccc29f76d0b87b0a69",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-07T08:43:10Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/378"
+    },
+    {
+      "number": 379,
+      "title": "docs(governance): index provisoire des documents et périmètres MCP",
+      "head": "mcp/docs-program-scope-index-20261107",
+      "headSha": "b7b07daae5b0daa558832bd344d1e48826465b52",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-07T13:48:04Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/379"
+    },
+    {
+      "number": 389,
+      "title": "docs(governance): racine Project UID MCP et registres Markdown de continuite profonde",
+      "head": "mcp/canonical-project-deep-markdown-20261110",
+      "headSha": "23337610a33300e395bd869388c3bbb0f1a1e37c",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-14T02:39:41Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/389"
+    },
+    {
+      "number": 390,
+      "title": "docs(migration): audit réel S1/S2, saturation 96 %, matrice de nettoyage gouvernée",
+      "head": "audit/s1-s2-cleanup-migration-evidence-20261110",
+      "headSha": "54536f21ac19293e89639550e0d897f90145df8a",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-10T07:33:59Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/390"
+    },
+    {
+      "number": 395,
+      "title": "feat(governance): sélection des sessions et transport MCP, préflights S2, sauvegarde Git privée",
+      "head": "mcp/s2-governed-cleanup-transport-credentials-git-20261110",
+      "headSha": "d15fb8762f22d6bab46c251e1bb1b159589dbee4",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-24T11:58:19Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/395"
+    },
+    {
+      "number": 413,
+      "title": "docs(cug): dossier de continuité propre au chantier",
+      "head": "mcp/cug-continuity-docs-20261120",
+      "headSha": "a5cb12995d6ed3bd3e64e75e2d0a7db5b35e6099",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-20T08:24:15Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/413"
+    },
+    {
+      "number": 420,
+      "title": "feat(cug): vérifier la couverture réelle des installations — B2",
+      "head": "mcp/cug-b2-coverage-evidence-20261120",
+      "headSha": "be62773ff455fa80c7fb1edeffbde11246b2976d",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-11-20T17:12:22Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/420"
+    },
+    {
+      "number": 432,
+      "title": "feat(registry-cockpit): protected live GitRegistry + Task Queue browser (RG-025–RG-028)",
+      "head": "mcp/registry-federation-cockpit-20261121",
+      "headSha": "43252967d009640358f2d02316825f61d65a8616",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-24T11:58:18Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/432"
+    },
+    {
+      "number": 433,
+      "title": "ci(registry-resolution): guarded automatic independent review requests after green CI",
+      "head": "mcp/registry-governed-review-dispatch-20261121",
+      "headSha": "fdd073effadf8a60822e4213b4f3875ca0c389d9",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-21T19:24:09Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/433"
+    },
+    {
+      "number": 435,
+      "title": "feat(cug): classify verified webhook receipts into governed task intent candidates",
+      "head": "mcp/registry-cug-intent-candidates-20261121",
+      "headSha": "024c7a5020bda1f870ceba90d870b0396f1e4b50",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-21T19:42:53Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/435"
+    },
+    {
+      "number": 436,
+      "title": "feat(registry): scoped GitHub Insights observation contract (RG-036–RG-039)",
+      "head": "mcp/registry-insights-readonly-observer-20261121",
+      "headSha": "4f8799d632ac4d0a8cf034b70d7d595703a05c4c",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-21T22:40:02Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/436"
+    },
+    {
+      "number": 437,
+      "title": "chore(deps): bump @modelcontextprotocol/sdk from 1.30.0 to 1.32.0",
+      "head": "dependabot/npm_and_yarn/modelcontextprotocol/sdk-1.32.0",
+      "headSha": "9489f8bcdc10801707a6fbb921ddab996a47973c",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-21T20:42:46Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/437"
+    },
+    {
+      "number": 438,
+      "title": "chore(deps): bump qs from 6.15.3 to 6.17.1",
+      "head": "dependabot/npm_and_yarn/qs-6.17.1",
+      "headSha": "977ce3e999bc3364e7f45a778d9d2697e046eb3e",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-21T20:42:49Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/438"
+    },
+    {
+      "number": 450,
+      "title": "feat(workers): discover GitHub Projects V2 + isolated read-only credential",
+      "head": "fix/workers-project4-dedicated-read-credential-20261122",
+      "headSha": "cbdc77f3756dfabead9eea90ee29f15510a4a820",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-22T13:25:35Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/450"
+    },
+    {
+      "number": 454,
+      "title": "chore(deps): bump body-parser from 2.3.0 to 2.4.0",
+      "head": "dependabot/npm_and_yarn/body-parser-2.4.0",
+      "headSha": "b702910106440db43531e7e32d449a56fd554f30",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-24T03:02:09Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/454"
+    },
+    {
+      "number": 455,
+      "title": "chore(deps): bump zod from 4.4.3 to 4.6.7",
+      "head": "dependabot/npm_and_yarn/zod-4.6.7",
+      "headSha": "7314622ca4bc6619aa961bf256905354d20616d3",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-24T03:02:12Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/455"
+    },
+    {
+      "number": 456,
+      "title": "chore(deps): bump proxy-addr from 2.0.7 to 2.0.8",
+      "head": "dependabot/npm_and_yarn/proxy-addr-2.0.8",
+      "headSha": "646cefc46e1a03abfdaeca9f0eda9d327cd254b9",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-24T03:02:13Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/456"
+    },
+    {
+      "number": 457,
+      "title": "chore(deps): bump fast-copy from 4.0.3 to 4.3.3",
+      "head": "dependabot/npm_and_yarn/fast-copy-4.3.3",
+      "headSha": "65bddfc8f6da727654deac93253fb116f55ee89f",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-11-24T03:02:15Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/457"
+    },
+    {
+      "number": 510,
+      "title": "feat(tasks): six native dependency analysis capabilities (#235)",
+      "head": "mcp/task-dependency-capabilities-20261202",
+      "headSha": "157cb5e87fcf82137939115908b1b037af36dfa3",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-12-17T00:20:39Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/510"
+    },
+    {
+      "number": 513,
+      "title": "feat(cat): shared capability assessment and four handler candidates (#235)",
+      "head": "mcp/cat-assessment-20261202",
+      "headSha": "0d77abcb5463873dfa1cf844871dc68544265046",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-12-16T20:05:19Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/513"
+    },
+    {
+      "number": 514,
+      "title": "feat(mcpwork): 00–10 capability production module (#235)",
+      "head": "mcp/capability-production-20261202",
+      "headSha": "1368c1399476324595a030bc794f88009eca24de",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-12-16T20:13:33Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/514"
+    },
+    {
+      "number": 518,
+      "title": "feat(iam): WT-IAM credential access registry — initial additive projection (#441)",
+      "head": "mcp/wt-iam-20261205-01",
+      "headSha": "50ffbfcc01e579d4a6426f68b8dcb3867622d44c",
+      "base": "main",
+      "draft": true,
+      "updatedAt": "2026-12-16T22:40:07Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/518"
+    },
+    {
+      "number": 520,
+      "title": "build(deps): bump cross-spawn from 7.0.6 to 7.1.2",
+      "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
+      "headSha": "2cbd428b594ff0a8f94ad83c8398db0924473c9b",
+      "base": "main",
+      "draft": false,
+      "updatedAt": "2026-12-10T18:59:59Z",
+      "url": "https://github.com/Patricked-code/MCP/pull/520"
+    }
+  ]
+}

@@ -43,7 +43,35 @@ function runtime(b,inventory,now=Date.now()){
  const mermaids=[];const present=rows.filter(r=>r.runtimeDigest);for(let i=0;i<present.length;i+=40)mermaids.push(["flowchart TD",'root["Runtime MCP - '+live.size+' outils"]',...present.slice(i,i+40).map((r,j)=>'root --> n'+j+'["'+label(r.name)+' - '+r.status+'"]')].join("\n"));
  return {status:rows.every(r=>r.status==="ALIGNED")&&p.catalogueDigest===cat.catalogueDigest?"ALIGNED":"DIFFERENCES",sourceCommit:h,observedAt:ls.generatedAt,rows,mermaids,public:false,permissionsGranted:false};
 }
-export {views,search,impact,runtime};
+function prepare(b,query,links,work,live=null){
+ if(typeof query!=="string"||!query.trim()||query.length>500)throw Error("INVALID_QUERY");
+ const a=b["ARCHITECTURE_INDEX.json"],s=b["SOURCE_INDEX.json"],c=b["CAPABILITY_INDEX.json"],g=b["GITHUB_WORK_INDEX.json"],d=b["CONTINUITY_INDEX.json"],h=a.sourceCommit;
+ const normalize=x=>String(x??"").replace(/([a-z0-9])([A-Z])/g,"$1 $2").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ");
+ const stop=new Set("a au aux avec ce cet cette ces comment dans de des du en et il je la le les leur lui me moi on ou par pas pour que qui se si sur un une vous veut veux ajouter faire creer integrer modifier corriger developper fonctionnalite fonction fonctions outil outils nouveau nouvelle mcp".split(" "));
+ const aliases={connexion:["connect","connection","auth"],authentification:["auth","oauth","identity"],deploiement:["deploy","deployment"],gouvernance:["governance","governed"],memoire:["memory","continuity"],tache:["task"],taches:["task"],serveur:["server","runtime"],reprise:["resume","continuity"],registre:["registry"],securite:["security","auth"],recherche:["search","discovery"]};
+ const terms=[...new Set(normalize(query).trim().split(/\s+/).filter(t=>t&&!stop.has(t)))];if(!terms.length)throw Error("QUERY_NEEDS_TECHNICAL_SUBJECT");
+ const score=(...v)=>{const hay=normalize(v.join(" "));return terms.reduce((n,t)=>n+([t,...(aliases[t]??[])].some(x=>hay.includes(x))?1:0),0);};
+ const ranked=(rows,fn,max)=>rows.map(x=>({x,n:fn(x)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,max).map(r=>({...r.x,matchScore:r.n}));
+ const candidates=ranked(a.modules.map(path=>({path})),x=>score(x.path),25);
+ const symbols=ranked(a.symbols,x=>score(x.name,x.path),40);
+ const toolProfiles=c.profiles.flatMap(p=>p.tools.map(t=>({...t,profile:p.profile})));
+ const tools=ranked(toolProfiles,x=>score(x.name),40);
+ const sourceLinksCurrent=links?.sourceCommit===h&&Array.isArray(links.tools);
+ const sourceRefs=sourceLinksCurrent?new Map(links.tools.map(x=>[x.name,x.locations])):new Map();
+ const known=new Set(a.modules),paths=[...new Set([...tools.flatMap(t=>(sourceRefs.get(t.name)??[]).map(r=>r.path)),...candidates.map(x=>x.path),...symbols.map(x=>x.path)].filter(p=>known.has(p)))];
+ const seeds=paths.slice(0,12), visited=new Set(seeds),queue=[...seeds];for(let i=0;i<queue.length;i++)for(const e of a.imports)if(e.to===queue[i]&&!visited.has(e.from)){visited.add(e.from);queue.push(e.from);}
+ const url=(p,line)=>"https://github.com/Patricked-code/MCP/blob/"+h+"/"+p.split("/").map(encodeURIComponent).join("/")+(line?"#L"+line:"");
+ const tests=[...new Set(a.testImports.filter(e=>visited.has(e.source)).map(e=>e.test))].sort();
+ const metaCurrent=work?.sourceCommit===h&&Array.isArray(work.pullRequests);
+ const indexed=new Map(g.prs.filter(p=>p.state==="open").map(p=>[p.number,p]));
+ const prCandidates=metaCurrent?ranked(work.pullRequests.filter(p=>indexed.get(p.number)?.head===p.headSha),p=>score(p.title,p.head),20):[];
+ const branchCandidates=ranked(g.branches,p=>score(p.name),20);
+ const continuity=ranked(d.documents,x=>score(x.id,x.path),20).map(x=>({...x,url:url(x.path)}));
+ const fileSet=new Set(s.files.map(x=>x.path));
+ const authorities=["AGENTS.md","CLAUDE.md","README.md","SUIVI.md",".mcp/branch-governance.json",".mcp/github-first-operational-policy.json","docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",".github/workflows/mcp-ci.yml",".github/workflows/mcp-deploy.yml","src/index.ts","src/server.ts"].filter(p=>fileSet.has(p)).map(path=>({path,url:url(path)}));
+ return {sourceCommit:h,query,terms,classification:"READ_ONLY_INTERVENTION_BRIEF_STATIC_CANDIDATES",permissionsGranted:false,public:live===null,sourceLinkCoverage:sourceLinksCurrent?links.coverage:"STALE_OR_MISSING",workCoverage:metaCurrent?work.coverage:"STALE_OR_MISSING",workObservedAt:metaCurrent?work.observedAt:null,openPRCountIndexed:indexed.size,tools:tools.map(t=>({...t,sourceLocations:(sourceRefs.get(t.name)??[]).map(r=>({...r,url:url(r.path,r.line)})),runtimeStatus:live?.rows?.find(r=>r.name===t.name)?.status??"UNKNOWN"})),modules:paths.map(path=>({path,url:url(path)})),symbols:symbols.map(x=>({...x,url:url(x.path,x.line)})),impactSeeds:seeds,impactTruncated:paths.length>seeds.length,impactModules:[...visited].sort().map(path=>({path,url:url(path)})),tests:tests.map(path=>({path,url:url(path)})),existingWork:{pullRequests:prCandidates,branches:branchCandidates,continuity,collisionStatus:"REQUIRES_FRESH_OWNERSHIP_AND_CHANGED_FILES_CHECK"},runtime:live?{status:live.status,observedAt:live.observedAt??null}: {status:"UNKNOWN"},authorities,steps:["Verify exact current main SHA and projection freshness.","Review candidates; confirm actual registrations, contracts, implementation and reuse before adding code.","Check open PR changed files, ownership and collisions in the native authorities; never infer permission from this brief.","Select one existing governed admission and exact work scope.","Implement and test on the authorized GitHub work branch; preserve contracts and add targeted and regression tests.","Run exact-head CI and independent review; merge only after required gates.","Use the existing governed deploy workflow from main; re-attest S1/runtime revision, health and contracts.","Allow the canonical publisher to refresh knowledge; preserve checkpoints and verify derived views."],requiresTargetedVerification:true};
+}
+export {views,search,impact,runtime,prepare};
 export function loadBundle(dir=fileURLToPath(new URL("../",import.meta.url))){
  const read=n=>readFileSync(resolve(dir,n),"utf8"), digest=s=>createHash("sha256").update(s).digest("hex");
  const m=JSON.parse(read("CURRENT_STATE.json")), {projectionDigest,...body}=m;
@@ -52,4 +80,4 @@ export function loadBundle(dir=fileURLToPath(new URL("../",import.meta.url))){
  for(const k of keys){const raw=read(k);if(digest(raw)!==m.indexDigests[k])throw Error("INDEX_DIGEST_INVALID: "+k);if(k.endsWith(".json")){b[k]=JSON.parse(raw);if(b[k].sourceCommit!==m.sourceCommit)throw Error("SOURCE_MISMATCH");}}
  return b;
 }
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{const [mode,...args]=process.argv.slice(2),b=loadBundle();let out;if(mode==="search")out=search(b,args.join(" "));else if(mode==="impact")out=impact(b,args);else if(mode==="views")out=views(b);else if(mode==="runtime"){if(args.length)throw Error("RUNTIME_INPUT_STDIN_ONLY");out=runtime(b,JSON.parse(readFileSync(0,"utf8")));}else throw Error("Modes: search QUERY | impact MODULE... | views | runtime (private JSON stdin)");console.log(JSON.stringify(out,null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{const [mode,...args]=process.argv.slice(2),b=loadBundle();let out;if(mode==="search")out=search(b,args.join(" "));else if(mode==="impact")out=impact(b,args);else if(mode==="views")out=views(b);else if(mode==="prepare"){const privateInput=args[0]==="--runtime-stdin";if(privateInput)args.shift();const supplement=n=>{try{return JSON.parse(readFileSync(fileURLToPath(new URL(n,import.meta.url)),"utf8"));}catch{return null;}};out=prepare(b,args.join(" "),supplement("TOOL_SOURCE_LINKS.json"),supplement("WORK_CONTEXT.json"),privateInput?runtime(b,JSON.parse(readFileSync(0,"utf8"))):null);}else if(mode==="runtime"){if(args.length)throw Error("RUNTIME_INPUT_STDIN_ONLY");out=runtime(b,JSON.parse(readFileSync(0,"utf8")));}else throw Error("Modes: search QUERY | impact MODULE... | views | prepare [--runtime-stdin] QUERY | runtime (private JSON stdin)");console.log(JSON.stringify(out,null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
