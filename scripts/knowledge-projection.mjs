@@ -1,0 +1,204 @@
+// Global knowledge: public-source adapter of the existing Current State collector.
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,realpathSync} from 'node:fs';
+import {resolve,posix} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const REPO='Patricked-code/MCP',BRANCH='mcp/state/current';
+const SHA=/^[a-f0-9]{40}$/,DIGEST=/^[a-f0-9]{64}$/;
+const check=(v,c)=>{if(!v)throw Error(c);};
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const json=v=>JSON.stringify(v,null,2)+'\n';
+const digest=s=>createHash('sha256').update(s).digest('hex');
+const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','SOURCE_INDEX.json','START_HERE.md'];
+const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
+export const safePath=p=>typeof p==='string'&&p.length<=512&&/^[A-Za-z0-9_./ -]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)(?:\.env(?:\.|$)|secrets?|credentials?)(?:\/|$)/i.test(p);
+export function parseTree(raw){
+  const seen=new Set(),out=[];
+  for(const entry of raw.split('\0').filter(Boolean)){
+    const i=entry.indexOf('\t');check(i>=0,'INVALID_TREE');
+    const [mode,type,sha,size]=entry.slice(0,i).trim().split(/\s+/),path=entry.slice(i+1);
+    check(/^[0-9]{6}$/.test(mode)&&SHA.test(sha)&&!seen.has(path),'INVALID_TREE');seen.add(path);
+    out.push({path,mode,type,sha,size:size==='-'?null:Number(size)});
+  }
+  check(out.length<=5000,'TREE_LIMIT');return out;
+}
+function profile(raw,name){
+  check(raw&&DIGEST.test(raw.catalogueDigest)&&Array.isArray(raw.tools),'CATALOGUE_INVALID');
+  const tools=raw.tools.map(t=>{check(safeName(t.name)&&DIGEST.test(t.contractDigest),'CONTRACT_INVALID');return {name:t.name,contractDigest:t.contractDigest};}).sort((a,b)=>cmp(a.name,b.name));
+  check(raw.registeredToolCount===tools.length&&new Set(tools.map(t=>t.name)).size===tools.length,'CATALOGUE_COUNT_INVALID');
+  return {profile:name,catalogueDigest:raw.catalogueDigest,tools,resourceCount:raw.resourceCount};
+}
+export function indexSyntax(ts,path,source,paths){
+  const sf=ts.createSourceFile(path,source,ts.ScriptTarget.Latest,true),symbols=[],calls=[],testImports=[];
+  const line=n=>sf.getLineAndCharacterOfPosition(n.getStart(sf)).line+1;
+  function walk(n){
+    if((ts.isFunctionDeclaration(n)||ts.isClassDeclaration(n)||ts.isInterfaceDeclaration(n)||ts.isTypeAliasDeclaration(n)||ts.isEnumDeclaration(n)||ts.isMethodDeclaration(n)||ts.isVariableDeclaration(n))&&n.name&&ts.isIdentifier(n.name)&&safeName(n.name.text))symbols.push({path,name:n.name.text,kind:ts.SyntaxKind[n.kind],line:line(n)});
+    if(ts.isCallExpression(n)){
+      const e=n.expression,name=ts.isIdentifier(e)?e.text:ts.isPropertyAccessExpression(e)&&ts.isIdentifier(e.name)?e.name.text:null;
+      if(safeName(name))calls.push({path,name,line:line(n)});
+    }
+    if(path.startsWith('tests/')&&ts.isImportDeclaration(n)&&ts.isStringLiteral(n.moduleSpecifier)&&n.moduleSpecifier.text.startsWith('.')){
+      const p=posix.normalize(posix.join(posix.dirname(path),n.moduleSpecifier.text));
+      const target=[p,p.replace(/\.js$/,'.ts'),p.replace(/\.js$/,'.tsx'),p+'.ts',p+'/index.ts'].find(x=>paths.has(x)&&x.startsWith('src/'));
+      if(target)testImports.push({test:path,source:target});
+    }
+    ts.forEachChild(n,walk);
+  }
+  walk(sf);return {symbols,calls,testImports};
+}
+const validNumber=x=>Number.isSafeInteger(x)&&x>0;
+const timeOrNull=x=>{check(x==null||typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x),'INVALID_TIMESTAMP');return x??null;};
+const state=x=>{check(x==='open'||x==='closed','STATE_INVALID');return x;};
+const sortRecords=a=>{check(new Set(a.map(x=>x.number)).size===a.length,'DUPLICATE_GITHUB_RECORD');return a.sort((a,b)=>a.number-b.number);};
+export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[]}){
+  check(SHA.test(head)&&SHA.test(treeSha)&&evidence?.evidenceHead===head&&DIGEST.test(evidence.sourceDigest),'EVIDENCE_HEAD_MISMATCH');
+  check(Array.isArray(evidence.contradictions)&&!evidence.contradictions.length,'EVIDENCE_CONTRADICTIONS');
+  check(Array.isArray(tree)&&tree.length<=5000&&new Set(tree.map(e=>e.path)).size===tree.length,'TREE_INVALID');
+  const files=tree.filter(e=>safePath(e.path)&&e.type==='blob'&&['100644','100755'].includes(e.mode)).map(e=>{check(SHA.test(e.sha)&&Number.isSafeInteger(e.size)&&e.size>=0,'INVALID_BLOB');return {path:e.path,sha:e.sha,mode:e.mode,size:e.size};}).sort((a,b)=>cmp(a.path,b.path)),paths=new Set(files.map(e=>e.path));
+  const a=evidence.architecture;
+  check(a&&Array.isArray(a.modules)&&Array.isArray(a.imports)&&Array.isArray(a.routes),'ARCHITECTURE_INVALID');
+  const modules=[...new Set(a.modules.filter(p=>paths.has(p)))].sort(cmp);
+  const imports=a.imports.filter(e=>paths.has(e.from)&&paths.has(e.to)).map(e=>({from:e.from,to:e.to})).sort((a,b)=>cmp(a.from,b.from)||cmp(a.to,b.to));
+  const routes=a.routes.filter(r=>paths.has(r.source)&&/^(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD|USE)$/.test(r.method)).map(r=>({source:r.source,method:r.method})).sort((a,b)=>cmp(a.source,b.source)||cmp(a.method,b.method));
+  const loc=(a,b)=>cmp(a.path,b.path)||a.line-b.line||cmp(a.name,b.name);
+  const symbols=syntax.flatMap(s=>s.symbols).filter(s=>paths.has(s.path)&&safeName(s.name)&&safeName(s.kind)&&validNumber(s.line)).map(s=>({path:s.path,name:s.name,kind:s.kind,line:s.line})).sort(loc);
+  const calls=syntax.flatMap(s=>s.calls).filter(s=>paths.has(s.path)&&safeName(s.name)&&validNumber(s.line)).map(s=>({path:s.path,name:s.name,line:s.line})).sort(loc);
+  const testImports=syntax.flatMap(s=>s.testImports).filter(s=>paths.has(s.test)&&paths.has(s.source)&&s.test.startsWith('tests/')&&s.source.startsWith('src/')).map(s=>({test:s.test,source:s.source})).sort((a,b)=>cmp(a.test,b.test)||cmp(a.source,b.source));
+  const profiles=[profile(standalone,'standalone')];if(http)profiles.push(profile(http,'http'));
+  const prIndex=sortRecords(prs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'PR_INVALID');return {number:p.number,state:state(p.state),draft:p.draft===true,mergedAt:timeOrNull(p.merged_at),updatedAt:timeOrNull(p.updated_at),head:p.head.sha,url:'https://github.com/'+REPO+'/pull/'+p.number};}));
+  const issueIndex=sortRecords(issues.filter(i=>!i.pull_request).map(i=>{check(validNumber(i.number),'ISSUE_INVALID');return {number:i.number,state:state(i.state),closedAt:timeOrNull(i.closed_at),updatedAt:timeOrNull(i.updated_at),url:'https://github.com/'+REPO+'/issues/'+i.number};}));
+  const branchIndex=branches.filter(b=>typeof b.name==='string'&&/^[A-Za-z0-9._/-]{1,240}$/.test(b.name)&&b.name!==BRANCH).map(b=>{check(SHA.test(b.commit?.sha),'BRANCH_INVALID');return {name:b.name,sha:b.commit.sha,protected:b.protected===true};}).sort((a,b)=>cmp(a.name,b.name));
+  check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
+  const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
+  const authorities=['AGENTS.md','CLAUDE.md','README.md','SUIVI.md','docs/governance/program-backlog-convergence.json','docs/governance/mcp-priority-convergence-map-20261015.json','.mcp/function-cartography.json','.mcp/branch-governance.json','.mcp/github-first-operational-policy.json','scripts/current-state-evidence.mjs','docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md'].filter(p=>paths.has(p));
+  const sourceUrl='https://github.com/'+REPO+'/blob/'+head+'/';
+  const data={
+    'SOURCE_INDEX.json':{sourceCommit:head,sourceTree:treeSha,files},
+    'ARCHITECTURE_INDEX.json':{sourceCommit:head,modules,imports,routeSources:routes,symbols,callCandidates:calls,testImports,coverage:'STATIC_SYNTAX_AND_IMPORT_CANDIDATES_ONLY'},
+    'CAPABILITY_INDEX.json':{sourceCommit:head,profiles},
+    'CONTINUITY_INDEX.json':{sourceCommit:head,documents:continuity,coverage:'DOCUMENT_PATHS_ONLY'},
+    'GITHUB_WORK_INDEX.json':{sourceCommit:head,prs:prIndex,issues:issueIndex,branches:branchIndex,classification:'PUBLIC_METADATA_NOT_RUNTIME_TASK_AUTHORITY'},
+    'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'}
+  };
+  const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
+  out['START_HERE.md']=['# MCP — Connaissance globale permanente','','Source main exacte : '+head+'. Cette branche ne doit jamais être déployée.','Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorités',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## Reprise par ID','Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes nécessaires et vérifier l’admission, les collisions et les permissions. Aucun droit de mutation ou de déploiement n’est accordé.','','## Portes d’intervention existantes','Après consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur sélection explicite du propriétaire). L’intervention chirurgicale est une limitation du périmètre et non une troisième admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés. Voir les autorités AGENTS.md et le runbook ci-dessus.',''].join('\n');
+  const manifest={schemaVersion:1,kind:'PUBLIC_SOURCE_KNOWLEDGE_PROJECTION',repository:REPO,sourceCommit:head,sourceTree:treeSha,evidenceDigest:evidence.sourceDigest,coverage:{gitTree:'EXACT_COMMIT',indexed:files.length,tracked:tree.filter(e=>e.type==='blob').length,httpProfile:http?'GENERATED':'UNVERIFIED',symbolGraph:'STATIC_SYNTAX_CANDIDATES',privateRuntime:'LIVE_AUTHORIZED_READ_ONLY',githubMetadata:'PAGINATED_NON_ATOMIC',semanticCoverage:'NOT_ASSERTED'},counts:{files:files.length,source:modules.length,tests:files.filter(f=>/^tests\/.*\.(test|spec)\.[cm]?[jt]sx?$/.test(f.path)).length,tools:profiles[0].tools.length,httpTools:profiles[1]?.tools.length??null,pr:prIndex.length,issues:issueIndex.length,branches:branchIndex.length,symbols:symbols.length,callCandidates:calls.length,testImports:testImports.length},authorities:authorities.map(path=>({path,url:sourceUrl+encodeURI(path)})),indexes:Object.keys(data).sort(cmp),indexDigests:Object.fromEntries(INDEX.map(k=>[k,digest(out[k])])),liveReadOrder:['ping','mcp_reconcile_governed_context','mcp_get_current_state_inventory','mcp_rejoin_continuity'],permissionsGranted:false};
+  out['CURRENT_STATE.json']=json({...manifest,projectionDigest:digest(json(manifest))});return out;
+}
+export function verifyBundle(out){
+  check(Object.keys(out).sort(cmp).join('|')===[...INDEX,'CURRENT_STATE.json'].sort(cmp).join('|'),'BUNDLE_FILES_INVALID');
+  const p=JSON.parse(out['CURRENT_STATE.json']),{projectionDigest,...manifest}=p;
+  check(p.repository===REPO&&p.kind==='PUBLIC_SOURCE_KNOWLEDGE_PROJECTION'&&SHA.test(p.sourceCommit)&&SHA.test(p.sourceTree)&&p.permissionsGranted===false&&DIGEST.test(projectionDigest)&&digest(json(manifest))===projectionDigest,'MANIFEST_INVALID');
+  check(INDEX.every(k=>typeof out[k]==='string'&&Buffer.byteLength(out[k])<=8*1024*1024&&DIGEST.test(p.indexDigests?.[k])&&digest(out[k])===p.indexDigests[k]),'INDEX_DIGEST_INVALID');
+  for(const k of INDEX.filter(k=>k.endsWith('.json')))check(JSON.parse(out[k]).sourceCommit===p.sourceCommit,'INDEX_SOURCE_MISMATCH');
+  return p;
+}
+// Verify the exact dedicated repository ruleset directly. Equivalent timezone
+// representations of the same revision are accepted, but no revision drift.
+export function protectionVerified(ruleset,attestation){
+  if(!ruleset||!attestation||attestation.noBypass!==true||
+    ruleset.id!==attestation.rulesetId||ruleset.name!==attestation.rulesetName||
+    ruleset.source_type!=='Repository'||ruleset.source!==REPO||
+    ruleset.target!=='branch'||ruleset.enforcement!=='active')return false;
+  const actual=Date.parse(ruleset.updated_at),expected=Date.parse(attestation.updatedAt);
+  if(!Number.isFinite(actual)||actual!==expected)return false;
+  if(JSON.stringify(ruleset.conditions?.ref_name?.include)!==JSON.stringify(['refs/heads/'+BRANCH])||
+    !Array.isArray(ruleset.conditions?.ref_name?.exclude)||ruleset.conditions.ref_name.exclude.length!==0)return false;
+  if(Object.hasOwn(ruleset,'bypass_actors')&&(!Array.isArray(ruleset.bypass_actors)||ruleset.bypass_actors.length!==0))return false;
+  if(ruleset.current_user_can_bypass&&ruleset.current_user_can_bypass!=='never')return false;
+  return Array.isArray(ruleset.rules)&&['non_fast_forward','deletion'].every(type=>ruleset.rules.some(r=>r.type===type));
+}
+export function impactCandidates(bundle,seeds){
+  verifyBundle(bundle);const a=JSON.parse(bundle['ARCHITECTURE_INDEX.json']),known=new Set(a.modules);
+  check(seeds.length&&seeds.every(s=>known.has(s)),'UNKNOWN_MODULE');
+  const visited=new Set(seeds),queue=[...seeds];for(let i=0;i<queue.length;i++)for(const e of a.imports)if(e.to===queue[i]&&!visited.has(e.from)){visited.add(e.from);queue.push(e.from);}
+  return {modules:[...visited].sort(cmp),requiresTargetedVerification:true};
+}
+async function api(path,method='GET',body){
+  const token=process.env.GITHUB_TOKEN;check(typeof token==='string'&&token.length>0,'TOKEN_UNAVAILABLE');
+  const r=await fetch('https://api.github.com/repos/'+REPO+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(30000)});
+  check(r.ok,'GITHUB_HTTP_'+r.status);const s=await r.text();check(Buffer.byteLength(s)<=16*1024*1024,'API_RESPONSE_LIMIT');return JSON.parse(s);
+}
+// GitHub listings are non-atomic. Retry a whole listing when page boundaries
+// overlap; never silently drop duplicates or advertise transactional coverage.
+export async function collectPages(fetchPage,key,{pageSize=100,maxPages=20,attempts=3}={}){
+  for(let attempt=0;attempt<attempts;attempt++){
+    const out=[],seen=new Set();let unstable=false;
+    for(let page=1;page<=maxPages;page++){
+      const rows=await fetchPage(page,pageSize);check(Array.isArray(rows)&&rows.length<=pageSize,'PAGE_INVALID');
+      for(const row of rows){const id=key(row);check(id!==null&&id!==undefined,'PAGE_ID_INVALID');if(seen.has(id)){unstable=true;break;}seen.add(id);out.push(row);}
+      if(unstable)break;
+      if(rows.length<pageSize)return out;
+    }
+    if(!unstable)throw Error('PAGINATION_LIMIT');
+  }
+  throw Error('GITHUB_PAGINATION_UNSTABLE');
+}
+async function list(path,key){
+  return collectPages((page,size)=>api(path+(path.includes('?')?'&':'?')+'per_page='+size+'&page='+page),key);
+}
+function trustedMain(){
+  check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_REF==='refs/heads/main'&&['push','schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_WORKFLOW');
+  return process.env.GITHUB_SHA;
+}
+function trustedPreview(){
+  check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_EVENT_NAME==='pull_request'&&/^refs\/pull\/[0-9]+\/merge$/.test(process.env.GITHUB_REF)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_PREVIEW');
+  return process.env.GITHUB_SHA;
+}
+async function verifyPublicationProtection(root,expected,git){
+  const policyPath='.mcp/branch-governance.json',rawPolicy=readFileSync(resolve(root,policyPath),'utf8');
+  check(rawPolicy===git(['show',expected+':'+policyPath]),'POLICY_NOT_EXACT_HEAD');
+  const policy=JSON.parse(rawPolicy).knowledgeProjection;
+  check(policy?.branch===BRANCH&&policy.requiresNoBypass===true,'PUBLICATION_POLICY_INVALID');
+  const attestation=policy.protectionAttestation;
+  check(validNumber(attestation?.rulesetId),'PROJECTION_ATTESTATION_MISSING');
+  const ruleset=await api('/rulesets/'+attestation.rulesetId);
+  check(protectionVerified(ruleset,attestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
+  console.log('PROJECTION_PROTECTION_VERIFIED '+attestation.rulesetId);
+}
+async function generate(root,output,preview=false){
+  const expected=preview?trustedPreview():trustedMain(),git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:32*1024*1024});
+  const head=git(['rev-parse','HEAD']).trim(),treeSha=git(['rev-parse','HEAD^{tree}']).trim();check(head===expected,'HEAD_MISMATCH');
+  await verifyPublicationProtection(root,expected,git);
+  const collector=resolve(root,'scripts/current-state-evidence.mjs');
+  check(realpathSync(collector)===collector&&readFileSync(collector,'utf8')===git(['show',head+':scripts/current-state-evidence.mjs']),'COLLECTOR_NOT_EXACT_HEAD');
+  const {collectCurrentStateEvidence}=await import(pathToFileURL(collector).href);
+  const evidence=collectCurrentStateEvidence({repositoryRoot:root}),tree=parseTree(git(['ls-tree','-r','-z','--long',head]));
+  const paths=new Set(tree.filter(e=>e.type==='blob'&&safePath(e.path)&&['100644','100755'].includes(e.mode)).map(e=>e.path));
+  const ts=(await import('typescript')).default,syntax=[];
+  for(const e of tree)if(paths.has(e.path)&&/^(src|tests)\/.*\.tsx?$/.test(e.path)){check(e.size<=1000000,'SOURCE_FILE_LIMIT');syntax.push(indexSyntax(ts,e.path,git(['show',head+':'+e.path]),paths));}
+  const standalone=JSON.parse(git(['show',head+':.mcp/function-cartography.json']));
+  const env={...process.env};delete env.GITHUB_TOKEN;
+  const http=JSON.parse(execFileSync(process.execPath,['--import','tsx','scripts/emit-function-cartography.ts','--http-runtime'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024,env}));
+  const prs=await list('/pulls?state=all&sort=created&direction=asc',r=>r.number),issues=await list('/issues?state=all&sort=created&direction=asc',r=>r.number),branches=await list('/branches',r=>r.name);
+  const history=git(['log','--first-parent','--format=%H','--max-count=10000',head]).trim().split('\n').filter(Boolean);
+  check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history});verifyBundle(out);
+  check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
+  check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out))writeFileSync(resolve(output,k),v,{flag:'wx'});
+  console.log('PROJECTION_GENERATED '+head);
+}
+async function publish(output){
+  const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
+  for(const k of readdirSync(output)){check([...INDEX,'CURRENT_STATE.json'].includes(k),'UNEXPECTED_ARTIFACT');const p=resolve(output,k),s=lstatSync(p);check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[k]=readFileSync(p,'utf8');}
+  const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
+  const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
+  await main();
+  const git=args=>execFileSync('git',args,{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:1024*1024});
+  check(git(['rev-parse','HEAD']).trim()===expected,'PUBLISHER_HEAD_MISMATCH');
+  await verifyPublicationProtection(process.cwd(),expected,git);
+  const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
+  check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
+  const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
+  const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
+  check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
+  const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
+  await main();check((await api(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
+  const updated=await api('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await api(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
+  console.log('PROJECTION_PUBLISHED '+c.sha);
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  const [cmd,arg]=process.argv.slice(2);
+  Promise.resolve().then(()=>{check(arg,'OUTPUT_REQUIRED');const output=resolve(arg);if(cmd==='generate')return generate(realpathSync(process.cwd()),output);if(cmd==='preview')return generate(realpathSync(process.cwd()),output,true);if(cmd==='publish')return publish(output);throw Error('COMMAND_INVALID');}).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'KNOWLEDGE_OPERATION_FAILED');process.exitCode=1;});
+}
