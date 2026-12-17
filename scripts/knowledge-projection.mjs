@@ -116,8 +116,12 @@ function trustedMain(){
   check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_REF==='refs/heads/main'&&['push','schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_WORKFLOW');
   return process.env.GITHUB_SHA;
 }
-async function generate(root,output){
-  const expected=trustedMain(),git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:32*1024*1024});
+function trustedPreview(){
+  check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_EVENT_NAME==='pull_request'&&/^refs\/pull\/[0-9]+\/merge$/.test(process.env.GITHUB_REF)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_PREVIEW');
+  return process.env.GITHUB_SHA;
+}
+async function generate(root,output,preview=false){
+  const expected=preview?trustedPreview():trustedMain(),git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:32*1024*1024});
   const head=git(['rev-parse','HEAD']).trim(),treeSha=git(['rev-parse','HEAD^{tree}']).trim();check(head===expected,'HEAD_MISMATCH');
   const collector=resolve(root,'scripts/current-state-evidence.mjs');
   check(realpathSync(collector)===collector&&readFileSync(collector,'utf8')===git(['show',head+':scripts/current-state-evidence.mjs']),'COLLECTOR_NOT_EXACT_HEAD');
@@ -158,5 +162,5 @@ async function publish(output){
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [cmd,arg]=process.argv.slice(2);
-  Promise.resolve().then(()=>{check(arg,'OUTPUT_REQUIRED');const output=resolve(arg);if(cmd==='generate')return generate(realpathSync(process.cwd()),output);if(cmd==='publish')return publish(output);throw Error('COMMAND_INVALID');}).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'KNOWLEDGE_OPERATION_FAILED');process.exitCode=1;});
+  Promise.resolve().then(()=>{check(arg,'OUTPUT_REQUIRED');const output=resolve(arg);if(cmd==='generate')return generate(realpathSync(process.cwd()),output);if(cmd==='preview')return generate(realpathSync(process.cwd()),output,true);if(cmd==='publish')return publish(output);throw Error('COMMAND_INVALID');}).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'KNOWLEDGE_OPERATION_FAILED');process.exitCode=1;});
 }

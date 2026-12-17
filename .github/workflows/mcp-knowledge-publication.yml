@@ -17,12 +17,17 @@ concurrency:
   group: mcp-knowledge-publication
   cancel-in-progress: false
 jobs:
-  validate:
+  validate-knowledge:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -30,9 +35,14 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: node --test tests/knowledge-projection.test.mjs
+      - name: Preview actual checkout without publication
+        if: github.event_name == 'pull_request' && github.repository == 'Patricked-code/MCP'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/knowledge-projection.mjs preview "$RUNNER_TEMP/knowledge-preview"
   generate:
     if: github.repository == 'Patricked-code/MCP' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate
+    needs: validate-knowledge
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
