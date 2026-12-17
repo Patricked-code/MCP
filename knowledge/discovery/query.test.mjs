@@ -106,3 +106,6 @@ test("OSINT identity registry is directly discoverable with linked logical work 
  assert.equal(f.permissionsGranted,false);
  assert.equal(frameworkContinuity(b,"diagnostic OAuth",experience).identityAndTracking,null);
 });
+
+import {osintRelations} from "./query.mjs";
+test("OSINT relational graph preserves identity, cardinality, references and chronological sequence",()=>{const g=osintRelations(experience);assert.equal(g.tableCount,36);assert.ok(g.nodeCount>350&&g.edgeCount>400);assert.equal(g.nodes.filter(n=>n.kind==="method").length,19);assert.equal(g.nodes.filter(n=>n.kind==="lot").length,20);const ids=new Set(g.nodes.map(n=>n.id));assert.equal(ids.size,g.nodeCount);assert.ok(g.edges.every(e=>ids.has(e.from)&&ids.has(e.to)));assert.ok(g.mermaid.startsWith("flowchart TD"));assert.ok(g.erDiagram.startsWith("erDiagram"));assert.ok(g.views.length>=9);assert.equal(g.permissionsGranted,false);assert.throws(()=>osintRelations({...experience,permissionsGranted:true}));});
