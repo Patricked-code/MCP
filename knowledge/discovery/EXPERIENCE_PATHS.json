@@ -3633,6 +3633,10 @@
           "node knowledge/discovery/query.mjs mesh --summary",
           "node knowledge/discovery/query.mjs mesh --focus METHOD:CAPABILITY-ADDITIVE --depth 2",
           "node knowledge/discovery/query.mjs mesh-delta < previous-mesh.json"
+        ],
+        "previousResumeRefs": [
+          "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+          "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-C"
         ]
       },
       "checkpointContract": {
