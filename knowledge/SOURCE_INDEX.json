@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35",
-  "sourceTree": "4c90c89a80e567f0bdf444376c5b0028cfe27479",
+  "sourceCommit": "67bd870267a9ff112a3cc5bf58e30893cad08d99",
+  "sourceTree": "8545eb4fa87d465458c2fcc6acb7e378183038fd",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -37,6 +37,12 @@
       "sha": "94696ee4d0591eb919a76a29941c382a32a52321",
       "mode": "100644",
       "size": 23889
+    },
+    {
+      "path": ".github/workflows/mcp-knowledge-publication.yml",
+      "sha": "5b27329e1036ec8ee86a09de852c9b313656db9a",
+      "mode": "100644",
+      "size": 2950
     },
     {
       "path": ".github/workflows/mcp-readonly-evidence.yml",
@@ -82,9 +88,9 @@
     },
     {
       "path": ".mcp/branch-governance.json",
-      "sha": "593692aa4e71ec62e5e5d40c3baf7aba255a2881",
+      "sha": "8cdbad745e9fca3fd6df9d989679357986977ff4",
       "mode": "100644",
-      "size": 1114
+      "size": 1786
     },
     {
       "path": ".mcp/function-cartography.json",
@@ -166,9 +172,9 @@
     },
     {
       "path": ".mcp/provisioning-contracts.json",
-      "sha": "80aa79cc602aab3ae0fc4e0b80608cc9217c6218",
+      "sha": "40439cd671b1485d1b69a2507bc03be390a331f6",
       "mode": "100644",
-      "size": 40687
+      "size": 41056
     },
     {
       "path": ".mcp/server-map.json",
@@ -196,9 +202,9 @@
     },
     {
       "path": "AGENTS.md",
-      "sha": "facf55e8a052657bba39e24ead63e07a997e84cc",
+      "sha": "7259a0447c60e0d0f9239c6a4b75f572fe9aa332",
       "mode": "100644",
-      "size": 23234
+      "size": 24226
     },
     {
       "path": "AGENTS_ARCHITECTURE.md",
@@ -520,7 +526,7 @@
     },
     {
       "path": "PRODUCTION_STATE.json",
-      "sha": "af4930790247866278ae1a5a7ee7be2659cb6b32",
+      "sha": "6f2aad0dd3083ee186845b885a355bb80998f3b8",
       "mode": "100644",
       "size": 34414
     },
@@ -2995,6 +3001,12 @@
       "sha": "066dc870eca151e53b381b7ebf85ae099de10096",
       "mode": "100644",
       "size": 34392
+    },
+    {
+      "path": "scripts/knowledge-projection.mjs",
+      "sha": "ba1b90b5736d86bf931d926f87faea9ab46aed32",
+      "mode": "100644",
+      "size": 21826
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -5473,6 +5485,12 @@
       "sha": "0faa77310b3545c74ded40bde84da94672d9d04c",
       "mode": "100644",
       "size": 3186
+    },
+    {
+      "path": "tests/knowledge-projection.test.mjs",
+      "sha": "ef3ecd58ceba448225079308e78dc5e5e63fce60",
+      "mode": "100644",
+      "size": 5628
     },
     {
       "path": "tests/liveStateCollectors.test.ts",

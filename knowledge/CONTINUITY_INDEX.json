@@ -1,6 +1,5 @@
 {
-  "sourceCommit": "e2378d9bf4dcaddd4ed38a4f89c8aa55a8be3a35",
-  "coverage": "DOCUMENT_PATHS_ONLY",
+  "sourceCommit": "67bd870267a9ff112a3cc5bf58e30893cad08d99",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -27,6 +26,12 @@
       "sha": "d7b2dcd1f99206be0d110d53d952739b72462adf"
     },
     {
+      "id": "PLESK-FREEBOX-BACKUP-20261120-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__ROADMAP.md",
+      "sha": "9cd0e816b857f502d45d7e782e0bd8fe552d1a6d"
+    },
+    {
       "id": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",
       "kind": "CONTINUITY",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md",
@@ -51,6 +56,12 @@
       "sha": "4bd467221e3144abdce80f31766a5d3244a1d70d"
     },
     {
+      "id": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__ROADMAP.md",
+      "sha": "1178d222923f73193c75614291608271cb651291"
+    },
+    {
       "id": "WT-MCP-AUTONOMY-24X7-20261121-01",
       "kind": "CONTINUITY",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-AUTONOMY-24X7-20261121-01/WT-MCP-AUTONOMY-24X7-20261121-01__CONTINUITY.md",
@@ -61,6 +72,12 @@
       "kind": "MANDATE",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-AUTONOMY-24X7-20261121-01/WT-MCP-AUTONOMY-24X7-20261121-01__MANDATE.md",
       "sha": "cb2d0baea2f1367c9bc7332672d4bcfd26942bb5"
+    },
+    {
+      "id": "WT-MCP-AUTONOMY-24X7-20261121-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-AUTONOMY-24X7-20261121-01/WT-MCP-AUTONOMY-24X7-20261121-01__ROADMAP.md",
+      "sha": "2ff345b94695e2a532fa17bfcc1c3221bb71d925"
     },
     {
       "id": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
@@ -85,6 +102,13 @@
       "kind": "MISSION",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__MISSION.md",
       "sha": "80515152bbf3f3342929639bd4956668f0b18473"
+    },
+    {
+      "id": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__ROADMAP.md",
+      "sha": "106e9149becd28dfca4075a7b7535c56d8eea4e1"
     }
-  ]
+  ],
+  "coverage": "DOCUMENT_PATHS_ONLY"
 }
