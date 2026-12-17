@@ -90,6 +90,7 @@ export function classifyMarkdownPath(path, declaration = defaultDocumentGovernan
   if (path.startsWith('memory/')) return 'memory';
   if (path.startsWith('wealthtech_project_memory/')) return 'runtime-mirror-tracked';
   if (path.startsWith('tests/fixtures/current-state-evidence-repo/')) return 'documentation';
+  if (/^knowledge\/(?:README|START_HERE)\.md$/.test(path) || /^knowledge\/discovery\/(?:GITHUB_CODE_ARCHITECTURE|INTERVENTION_FLOW|MCP_SOURCE_TOOLS|OSINT_RELATIONS|README)\.md$/.test(path)) return 'knowledge-projection';
   if (path.startsWith('docs/')) return 'documentation';
   if (!path.includes('/')) return 'root-documentation';
   return null;

@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 296,
+  "trackedCount": 303,
   "categories": {
+    "root-documentation": 50,
     "canonical": 7,
+    "migration-history": 7,
     "documentation": 145,
+    "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
-    "history": 1,
+    "knowledge-projection": 7,
     "memory": 61,
-    "migration-history": 7,
-    "root-documentation": 50,
     "runtime-mirror-tracked": 7
   },
   "entries": [
@@ -913,6 +914,34 @@
     {
       "path": "docs/superpowers/specs/2026-09-20-github-first-operational-continuity-v1-design.md",
       "category": "engineering-spec"
+    },
+    {
+      "path": "knowledge/README.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/START_HERE.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/discovery/GITHUB_CODE_ARCHITECTURE.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/discovery/INTERVENTION_FLOW.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/discovery/MCP_SOURCE_TOOLS.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/discovery/OSINT_RELATIONS.md",
+      "category": "knowledge-projection"
+    },
+    {
+      "path": "knowledge/discovery/README.md",
+      "category": "knowledge-projection"
     },
     {
       "path": "memory/2026-05-05-stablecoin-ewari-conversation-memory.md",

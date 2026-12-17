@@ -68,6 +68,24 @@ jobs:
       - name: OAuth consent and PKCE regression tests
         run: npx tsx --test tests/oauthAuthorizeConsent.test.ts tests/oauthTransportSessionIsolation.test.ts
 
+      - name: OSINT native Discovery recipe (knowledge branch only)
+        if: github.ref == 'refs/heads/mcp/state/current' || github.base_ref == 'mcp/state/current'
+        shell: bash
+        env:
+          OSINT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$OSINT_BASE_SHA" ]]; then
+            [[ "$OSINT_BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+            base_dir="$RUNNER_TEMP/osint-exact-base"
+            git worktree add --detach "$base_dir" "$OSINT_BASE_SHA"
+            trap 'git worktree remove --force "$base_dir"' EXIT
+            printf 'Original exact SHA: %s\n' "$OSINT_BASE_SHA"
+            (cd "$base_dir" && node --test knowledge/discovery/query.test.mjs)
+          fi
+          printf 'Candidate checked-out SHA: %s\n' "$(git rev-parse HEAD)"
+          node --test knowledge/discovery/query.test.mjs
+
       - name: Docs check
         run: npm run docs:check
 

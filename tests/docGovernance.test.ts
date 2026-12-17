@@ -319,3 +319,22 @@ test('les miroirs réellement suivis doivent tous déclarer leur autorité histo
     assert.deepEqual(docGovernance.validateHistoricalMirrorBanner(path, content).issues, [], path);
   }
 });
+
+test('OSINT projection: only the seven declared Markdown paths are classified; no authority promotion', () => {
+  const paths = [
+    "knowledge/README.md",
+    "knowledge/START_HERE.md",
+    "knowledge/discovery/GITHUB_CODE_ARCHITECTURE.md",
+    "knowledge/discovery/INTERVENTION_FLOW.md",
+    "knowledge/discovery/MCP_SOURCE_TOOLS.md",
+    "knowledge/discovery/OSINT_RELATIONS.md",
+    "knowledge/discovery/README.md"
+  ];
+  for (const path of paths) assert.equal(classifyMarkdownPath(path), 'knowledge-projection', path);
+  assert.equal(classifyMarkdownPath('knowledge/discovery/unknown.md'), null);
+  assert.equal(classifyMarkdownPath('knowledge/../SUIVI.md'), null);
+  assert.equal(classifyMarkdownPath('SUIVI.md'), 'canonical');
+  const expected = paths.map(path => ({ path, category: 'knowledge-projection' }));
+  assert.equal(validateMarkdownBaseline(expected, paths).ok, true);
+  assert.equal(validateMarkdownBaseline(expected, [...paths, 'knowledge/discovery/unknown.md']).ok, false);
+});
