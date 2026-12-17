@@ -131,9 +131,21 @@ function trustedPreview(){
   check(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY===REPO&&process.env.GITHUB_EVENT_NAME==='pull_request'&&/^refs\/pull\/[0-9]+\/merge$/.test(process.env.GITHUB_REF)&&SHA.test(process.env.GITHUB_SHA),'UNTRUSTED_PREVIEW');
   return process.env.GITHUB_SHA;
 }
+async function verifyPublicationProtection(root,expected,git){
+  const policyPath='.mcp/branch-governance.json',rawPolicy=readFileSync(resolve(root,policyPath),'utf8');
+  check(rawPolicy===git(['show',expected+':'+policyPath]),'POLICY_NOT_EXACT_HEAD');
+  const policy=JSON.parse(rawPolicy).knowledgeProjection;
+  check(policy?.branch===BRANCH&&policy.requiresNoBypass===true,'PUBLICATION_POLICY_INVALID');
+  const attestation=policy.protectionAttestation;
+  check(validNumber(attestation?.rulesetId),'PROJECTION_ATTESTATION_MISSING');
+  const ruleset=await api('/rulesets/'+attestation.rulesetId);
+  check(protectionVerified(ruleset,attestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
+  console.log('PROJECTION_PROTECTION_VERIFIED '+attestation.rulesetId);
+}
 async function generate(root,output,preview=false){
   const expected=preview?trustedPreview():trustedMain(),git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:32*1024*1024});
   const head=git(['rev-parse','HEAD']).trim(),treeSha=git(['rev-parse','HEAD^{tree}']).trim();check(head===expected,'HEAD_MISMATCH');
+  await verifyPublicationProtection(root,expected,git);
   const collector=resolve(root,'scripts/current-state-evidence.mjs');
   check(realpathSync(collector)===collector&&readFileSync(collector,'utf8')===git(['show',head+':scripts/current-state-evidence.mjs']),'COLLECTOR_NOT_EXACT_HEAD');
   const {collectCurrentStateEvidence}=await import(pathToFileURL(collector).href);
@@ -160,14 +172,7 @@ async function publish(output){
   await main();
   const git=args=>execFileSync('git',args,{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:1024*1024});
   check(git(['rev-parse','HEAD']).trim()===expected,'PUBLISHER_HEAD_MISMATCH');
-  const policyPath='.mcp/branch-governance.json',rawPolicy=readFileSync(policyPath,'utf8');
-  check(rawPolicy===git(['show',expected+':'+policyPath]),'POLICY_NOT_EXACT_HEAD');
-  const policy=JSON.parse(rawPolicy).knowledgeProjection;
-  check(policy?.branch===BRANCH&&policy.requiresNoBypass===true,'PUBLICATION_POLICY_INVALID');
-  const attestation=policy.protectionAttestation;
-  check(validNumber(attestation?.rulesetId),'PROJECTION_ATTESTATION_MISSING');
-  const ruleset=await api('/rulesets/'+attestation.rulesetId);
-  check(protectionVerified(ruleset,attestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
+  await verifyPublicationProtection(process.cwd(),expected,git);
   const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
   check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
