@@ -65,3 +65,14 @@ test("framework continuity marks missing or changed authority blobs and rejects 
  assert.equal(f.permissionsGranted,false);
  assert.equal(frameworkContinuity(b,"x",{...experience,permissionsGranted:true}).status,"UNKNOWN");
 });
+
+
+test("continuity exposes the existing chantier and subchantier lineage without a runtime grant",()=>{
+ const f=frameworkContinuity(b,experience.framework.continuityId,experience);
+ assert.equal(f.hierarchy.chantierId,"WT-MCP-REGISTRY-RESOLUTION-20261121-01");
+ assert.equal(f.hierarchy.subChantierId,f.parentContinuityId);
+ assert.equal(f.hierarchy.associatedKnowledgeWorkstreamId,f.continuityId);
+ assert.equal(f.hierarchy.status,"DOCUMENTARY_LINKAGE_NOT_RUNTIME_ADMISSION");
+ assert.equal(f.permissionsGranted,false);
+ assert.equal(f.checkpoints.at(-1).id,f.continuityId+"-CP-003");
+});
