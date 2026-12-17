@@ -3677,7 +3677,14 @@
           "checkpointAuthority": "https://github.com/Patricked-code/MCP/issues/529",
           "historicalOrigin": "https://github.com/Patricked-code/MCP/issues/441",
           "stateOfImplementation": "PARTIAL_NOT_CERTIFIED",
-          "noRuntimeGrant": true
+          "noRuntimeGrant": true,
+          "scopeBoundary": "Knowledge engineering and preparation; governed execution and native runtime remain separate",
+          "dataModelVersion": "1 (logical, relational; no physical database)",
+          "ownerDirection": "Autonomous technical workstream, universal scope, cumulative updates, full traceability",
+          "currentAuthorityState": "OPEN #529",
+          "futureWorkPolicy": "Discover unknown intent; verify minimal delta; capitalize new evidence; no artificial coverage limits",
+          "currentCheckpointReference": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793956737",
+          "currentBaselineStatus": "Observed before current enrichment; refresh via latest issue comment"
         },
         "tables": [
           {
@@ -4777,6 +4784,209 @@
                 "nullable": false
               }
             ]
+          },
+          {
+            "name": "DIRECTION",
+            "storage": "relationalModel.directions",
+            "fields": [
+              {
+                "field": "direction_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "objective_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "OBJECTIVE",
+                "nullable": false
+              },
+              {
+                "field": "title",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "DIRECTION_DECISION",
+            "storage": "directions[].decisionIds",
+            "fields": [
+              {
+                "field": "direction_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "DIRECTION",
+                "nullable": false
+              },
+              {
+                "field": "decision_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "DECISION",
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "DELIVERABLE",
+            "storage": "relationalModel.deliverables",
+            "fields": [
+              {
+                "field": "deliverable_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "work_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "WORK",
+                "nullable": false
+              },
+              {
+                "field": "checkpoint_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "CHECKPOINT",
+                "nullable": true
+              },
+              {
+                "field": "title",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "reference",
+                "type": "text?",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              }
+            ]
+          },
+          {
+            "name": "VALIDATION",
+            "storage": "relationalModel.validationRecords",
+            "fields": [
+              {
+                "field": "validation_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "checkpoint_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "CHECKPOINT",
+                "nullable": true
+              },
+              {
+                "field": "title",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "scope",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "METHOD_LOT",
+            "storage": "methodRelations[].lotIds",
+            "fields": [
+              {
+                "field": "method_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "METHOD",
+                "nullable": false
+              },
+              {
+                "field": "lot_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "LOT",
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "METHOD_STATE",
+            "storage": "methodRelations[].stateIds",
+            "fields": [
+              {
+                "field": "method_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "METHOD",
+                "nullable": false
+              },
+              {
+                "field": "state_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "STATE",
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "METHOD_FAMILY",
+            "storage": "methodRelations[].familyIds",
+            "fields": [
+              {
+                "field": "method_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "METHOD",
+                "nullable": false
+              },
+              {
+                "field": "family_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "FAMILY",
+                "nullable": false
+              }
+            ]
           }
         ],
         "objectives": [
@@ -5699,7 +5909,600 @@
           "guidePath": "knowledge/discovery/OSINT_RELATIONS.md",
           "generatorMode": "relations",
           "rule": "Generated from current relation model and existing records; full raw source plus thematic views to avoid renderer limits"
-        }
+        },
+        "methodRelations": [
+          {
+            "methodId": "CAPABILITY-ADDITIVE",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13"
+            ],
+            "familyIds": [
+              "FAMILY-01",
+              "FAMILY-02",
+              "FAMILY-34",
+              "FAMILY-35",
+              "FAMILY-36",
+              "FAMILY-37"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "CAPABILITY-QUEUE",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12"
+            ],
+            "familyIds": [
+              "FAMILY-04",
+              "FAMILY-25",
+              "FAMILY-34"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "S1-RECOVERY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11"
+            ],
+            "familyIds": [
+              "FAMILY-07",
+              "FAMILY-14",
+              "FAMILY-15",
+              "FAMILY-17",
+              "FAMILY-38"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "PROTECTED-DELIVERY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18"
+            ],
+            "familyIds": [
+              "FAMILY-19",
+              "FAMILY-20",
+              "FAMILY-35",
+              "FAMILY-36",
+              "FAMILY-37"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "GITHUB-EXPOSURE",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12"
+            ],
+            "familyIds": [
+              "FAMILY-11",
+              "FAMILY-12",
+              "FAMILY-15",
+              "FAMILY-32"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "SSH-OIDC",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11"
+            ],
+            "familyIds": [
+              "FAMILY-07",
+              "FAMILY-21",
+              "FAMILY-22",
+              "FAMILY-32"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "TLS-RECOVERY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13"
+            ],
+            "familyIds": [
+              "FAMILY-07",
+              "FAMILY-30",
+              "FAMILY-37",
+              "FAMILY-38"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "TARGET-BINDING",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09"
+            ],
+            "familyIds": [
+              "FAMILY-23",
+              "FAMILY-28",
+              "FAMILY-33"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "AUTOCONTINUE",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19"
+            ],
+            "familyIds": [
+              "FAMILY-18",
+              "FAMILY-31",
+              "FAMILY-37"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "DISPATCH",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "familyIds": [
+              "FAMILY-18",
+              "FAMILY-24",
+              "FAMILY-25",
+              "FAMILY-26"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "COCKPIT",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09"
+            ],
+            "familyIds": [
+              "FAMILY-03",
+              "FAMILY-04",
+              "FAMILY-27"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "PROVISIONING-AUDIT",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10"
+            ],
+            "familyIds": [
+              "FAMILY-09",
+              "FAMILY-12",
+              "FAMILY-28"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "AGENT-BUS",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "familyIds": [
+              "FAMILY-24",
+              "FAMILY-25",
+              "FAMILY-26"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "OAUTH-CONTINUITY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12"
+            ],
+            "familyIds": [
+              "FAMILY-07",
+              "FAMILY-21",
+              "FAMILY-22",
+              "FAMILY-23"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "E2-RECOVERY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "familyIds": [
+              "FAMILY-18",
+              "FAMILY-24",
+              "FAMILY-37",
+              "FAMILY-38"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "GD-U",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09"
+            ],
+            "familyIds": [
+              "FAMILY-28",
+              "FAMILY-29",
+              "FAMILY-32"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "LOOP-MEMORY",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "familyIds": [
+              "FAMILY-13",
+              "FAMILY-18",
+              "FAMILY-40"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "AILM",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13"
+            ],
+            "familyIds": [
+              "FAMILY-28",
+              "FAMILY-29",
+              "FAMILY-30",
+              "FAMILY-39"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          },
+          {
+            "methodId": "KNOWLEDGE-RECONCILIATION",
+            "lotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19"
+            ],
+            "familyIds": [
+              "FAMILY-08",
+              "FAMILY-10",
+              "FAMILY-13",
+              "FAMILY-14",
+              "FAMILY-15",
+              "FAMILY-16",
+              "FAMILY-17",
+              "FAMILY-39",
+              "FAMILY-40"
+            ],
+            "stateIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24"
+            ],
+            "status": "CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF"
+          }
+        ],
+        "directions": [
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-01",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01",
+            "title": "Observer et rapprocher l'ensemble du système",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-07"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-02",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02",
+            "title": "Capitaliser les parcours réels",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-08"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-03",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03",
+            "title": "Préparer par réutilisation et delta",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-08"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-04",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04",
+            "title": "Organiser identité et suivi autonome",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-11"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-05",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05",
+            "title": "Maintenir la connaissance sans concurrence",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-12"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DIR-06",
+            "objectiveId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-06",
+            "title": "Vérifier couverture, preuves et non-régression",
+            "decisionIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEC-12"
+            ],
+            "status": "ACTIVE_DIRECTION"
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-01",
+            "title": "Identité et issue #529",
+            "status": "REALIZED",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-01",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+            "reference": "https://github.com/Patricked-code/MCP/issues/529"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-02",
+            "title": "Projection expérience et issues",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-02",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-001",
+            "reference": "knowledge/discovery/EXPERIENCE_PATHS.json"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-03",
+            "title": "Moteur prepare et registre",
+            "status": "IMPLEMENTED_UNCERTIFIED",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-03",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-C",
+            "reference": "knowledge/discovery/query.mjs"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-04",
+            "title": "Archives historiques référencées",
+            "status": "REFERENCED_NOT_FULLY_CONSUMED",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-04",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003",
+            "reference": "knowledge/discovery/EXPERIENCE_PATHS.json"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-05",
+            "title": "Rapport de recette exacte Node",
+            "status": "TO_DO",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-05",
+            "checkpointId": null,
+            "reference": "knowledge/discovery/query.test.mjs"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-06",
+            "title": "Qualification des 24 states",
+            "status": "TO_DO",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-08",
+            "checkpointId": null,
+            "reference": null
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-07",
+            "title": "Actualisation différentielle attestée",
+            "status": "TO_DO",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-09",
+            "checkpointId": null,
+            "reference": null
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-DEL-08",
+            "title": "Graphe Mermaid intégral et vues thématiques",
+            "status": "IMPLEMENTATION_IN_CURRENT_PASS",
+            "workId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-12",
+            "checkpointId": null,
+            "reference": "knowledge/discovery/OSINT_RELATIONS.mmd"
+          }
+        ],
+        "validationRecords": [
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-VAL-01",
+            "title": "Assertions en mémoire sur CP-002",
+            "status": "REPORTED_PASS",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-002",
+            "scope": "13 assertions de la fonction historique, pas suite Node"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-VAL-02",
+            "title": "Contrôles identité et continuité CP-003-C",
+            "status": "REPORTED_PASS",
+            "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-C",
+            "scope": "4 groupes d’assertions et readback; pas suite Node"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-VAL-03",
+            "title": "Recette Node intégrale",
+            "status": "NOT_EXECUTED",
+            "checkpointId": null,
+            "scope": "14 tests présents à la baseline avant enrichissement"
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-VAL-04",
+            "title": "Validation du modèle relationnel",
+            "status": "IMPLEMENTATION_IN_CURRENT_PASS",
+            "checkpointId": null,
+            "scope": "PK, FK, relations, graphes, readback; résultat au checkpoint #529"
+          }
+        ]
       }
     }
   }
