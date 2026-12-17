@@ -4,10 +4,10 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **696 nœuds, 1412 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
-- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62199 nœuds, 66597 relations, 128797 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **697 nœuds, 1414 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62200 nœuds, 66600 relations, 128802 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
-Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La couverture sémantique complète, la suite Node et le rendu navigateur restent à vérifier.
+Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La recette native précédente 26/26 est attestée sur #531 ; la présente révision, la couverture sémantique complète et le rendu navigateur restent à vérifier.
 
 ## Modèle relationnel — 42 tables logiques
 
@@ -363,7 +363,7 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | objective | 6 |
 | decision | 18 |
 | direction | 6 |
-| evidence | 127 |
+| evidence | 128 |
 | instruction | 18 |
 | message | 13 |
 | checkpoint | 14 |
@@ -394,7 +394,7 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 
 | Type | Signification | Relations observées dans cette projection |
 |---|---|---:|
-| PARENT_OR_ASSOCIATION | Existing logical registry, not a causal or runtime authority | 902 |
+| PARENT_OR_ASSOCIATION | Existing logical registry, not a causal or runtime authority | 904 |
 | SOURCE_CONTAINS | Exact Git tree path/identity at source SHA | 1198 |
 | STATIC_IMPORT | Static import candidate, not runtime dependency proof | 712 |
 | STATIC_SYMBOL | Syntax-indexed symbol at source SHA | 16103 |
@@ -402,12 +402,12 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 | STATIC_TEST_IMPORT | Test source import, not coverage proof | 327 |
 | STATIC_TOOL_OCCURRENCE | Literal or resolved constant name location, not handler proof | 606 |
 | PROFILE_CONTRACT | Exact catalogue name+digest under profile | 517 |
-| GIT_HEAD_REFERENCE | Exact branch/PR head SHA at metadata snapshot | 767 |
+| GIT_HEAD_REFERENCE | Exact branch/PR head SHA at metadata snapshot | 766 |
 | FIRST_PARENT_SEQUENCE | Ordered first-parent history only | 865 |
-| PUBLIC_METADATA | Paginated non-atomic GitHub snapshot | 1707 |
+| PUBLIC_METADATA | Paginated non-atomic GitHub snapshot | 1709 |
 | EXPLICIT_REFERENCE | Textual link only, not dependency | 41 |
-| HISTORICAL_EVIDENCE | Historical checkpoint/provenance, revalidate applicability | 246 |
-| CANDIDATE_RELEVANCE | Curated possible use; not attested causal link | 293 |
+| HISTORICAL_EVIDENCE | Historical checkpoint/provenance, revalidate applicability | 250 |
+| CANDIDATE_RELEVANCE | Curated possible use; not attested causal link | 294 |
 | UNRESOLVED | Missing or unknown source/target; do not infer | 0 |
 | VERIFIED_FACT | Only direct evidence supports stated bounded fact | 0 |
 
@@ -1003,7 +1003,7 @@ flowchart TD
 
 ## États, méthodes, lots et familles
 
-104 nœuds · 313 relations
+104 nœuds · 314 relations
 
 ```mermaid
 flowchart TD
@@ -1357,6 +1357,7 @@ flowchart TD
   N41 -->|methode_candidate| N100
   N42 -->|methode_candidate| N100
   N43 -->|methode_candidate| N100
+  N50 -->|methode_candidate| N100
   N63 -->|methode_candidate| N100
   N69 -->|methode_candidate| N100
   N82 -->|methode_candidate| N100
@@ -2792,7 +2793,7 @@ flowchart TD
 
 ### `PR-511`
 
-80 nœuds · 150 relations · troncature : oui
+80 nœuds · 151 relations · troncature : oui
 
 ```mermaid
 flowchart TD
@@ -3018,6 +3019,7 @@ flowchart TD
   M79 -->|issue_metadata| M10
   M79 -->|issue_metadata| M11
   M79 -->|issue_metadata| M12
+  M79 -->|issue_metadata| M13
   M79 -->|pr_metadata| M14
   M79 -->|pr_metadata| M15
   M79 -->|pr_metadata| M17
@@ -3030,7 +3032,7 @@ flowchart TD
 
 ### `ISSUE-529`
 
-80 nœuds · 101 relations · troncature : oui
+80 nœuds · 115 relations · troncature : oui
 
 ```mermaid
 flowchart TD
@@ -3112,8 +3114,8 @@ flowchart TD
   M76["FAMILY-24 - FAMILY-24 Gestion des sessions"]
   M77["FAMILY-25 - FAMILY-25 Gestion des tâches"]
   M78["FAMILY-26 - FAMILY-26 Communication inter-agents"]
-  M79["FAMILY-27 - FAMILY-27 Évolution du cockpit"]
-  M80["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PROMPT - Prompt permanent de continuation"]
+  M79["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PROMPT - Prompt permanent de continuation"]
+  M80["MESH:repository - repository"]
   M1 -->|parent_direct| M2
   M2 -->|autorite_propre| M13
   M2 -->|origine_historique_non_parent| M11
@@ -3200,7 +3202,6 @@ flowchart TD
   M2 -->|famille| M76
   M2 -->|famille| M77
   M2 -->|famille| M78
-  M2 -->|famille| M79
   M2 -->|issue_observee_ou_reference| M3
   M2 -->|issue_observee_ou_reference| M4
   M2 -->|issue_observee_ou_reference| M5
@@ -3213,8 +3214,23 @@ flowchart TD
   M2 -->|pr_referencee| M14
   M2 -->|pr_referencee| M15
   M2 -->|pr_referencee| M16
-  M2 -->|continuation| M80
-  M80 -->|relire_autorite| M13
+  M2 -->|continuation| M79
+  M79 -->|relire_autorite| M13
+  M2 -->|layer| M80
+  M80 -->|issue_metadata| M3
+  M80 -->|issue_metadata| M4
+  M80 -->|issue_metadata| M5
+  M80 -->|issue_metadata| M6
+  M80 -->|issue_metadata| M7
+  M80 -->|issue_metadata| M8
+  M80 -->|issue_metadata| M9
+  M80 -->|issue_metadata| M10
+  M80 -->|issue_metadata| M11
+  M80 -->|issue_metadata| M12
+  M80 -->|issue_metadata| M13
+  M80 -->|pr_metadata| M16
+  M80 -->|pr_metadata| M14
+  M80 -->|pr_metadata| M15
 ```
 
 ## Enrichissement différentiel permanent
@@ -3242,10 +3258,10 @@ node knowledge/discovery/query.mjs mesh-delta < /tmp/mcp-osint-previous.json
 node --test knowledge/discovery/query.test.mjs
 ```
 
-Le delta sépare added, changed, notObserved et unchanged. Une non-observation n'est ni suppression ni réfutation. Les snapshots doivent rester accessibles et leurs preuves être rattachées à #529. Comparabilité limitée à la disponibilité des suppléments; pas de certification de couverture. Le publisher existant reste à raccorder au refresh des compléments; ne contourner ni les gates ni le défaut CI docs documenté dans CP-004-A-E1. Le mode mesh ne publie aucune donnée runtime privée.
+Le delta sépare added, changed, notObserved et unchanged. Une non-observation n'est ni suppression ni réfutation. Les snapshots doivent rester accessibles et leurs preuves être rattachées à #529. Comparabilité limitée à la disponibilité des suppléments; pas de certification de couverture. Le publisher existant reste à raccorder au refresh des compléments; conserver les gates ; le défaut CI docs historique a été corrigé par #530. Le mode mesh ne publie aucune donnée runtime privée.
 
-Dernier diagnostic technique consommé : [CP-004-D](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795537313). [Candidat historique](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796023604), [reprise E2](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796165372) et [contrôle indépendant](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993) raccordés au modèle ; recette native et raccordement publisher non certifiés. Lire le dernier checkpoint correspondant à l'identifiant dans #529 avant toute reprise.
+Dernier diagnostic technique consommé : [CP-004-D](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795537313). [Candidat historique](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796023604), [reprise E2](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796165372) et [contrôle indépendant](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993) raccordés au modèle ; recette native 26/26 attestée sur #531 ; raccordement publisher non certifié. Lire le dernier checkpoint correspondant à l'identifiant dans #529 avant toute reprise.
 
 ## Filiation et plan de terminaison réconciliés
 
-Les 14 preuves fondatrices #441 sont désormais référencées dans le registre existant. Les 20 plans comportent un ordre logique, des prérequis planifiés et des preuves publiques (relations candidates, non dépendances runtime). CP-004-E et son commit sont rattachés. Source du complément : [candidat 123](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796208412), [réconciliation](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796309965). Recette originale Node, CI et publisher restent à certifier ; le présent graphe n'est pas une autorité de mutation.
+Les 14 preuves fondatrices #441 sont désormais référencées dans le registre existant. Les 20 plans comportent un ordre logique, des prérequis planifiés et des preuves publiques (relations candidates, non dépendances runtime). CP-004-E et son commit sont rattachés. Source du complément : [candidat 123](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796208412), [réconciliation](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796309965). Recette originale Node et CI attestées sur #531 ; nouvelle recette et publisher restent à certifier ; le présent graphe n'est pas une autorité de mutation.

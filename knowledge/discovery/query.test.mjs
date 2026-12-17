@@ -221,3 +221,8 @@ test("OSINT prepare exposes direct knowledge references, not invented methods or
  const f=prepare(b,"FAMILY-05",null,null,null,experience).intentResolution.knowledgeReference;
  assert.ok(f.families[0].methodIds.includes("E2-RECOVERY"));
 });
+
+test("OSINT published relational Mermaid matches current derived registry",()=>{
+ const published=readFileSync(new URL("OSINT_RELATIONS.mmd",import.meta.url),"utf8");
+ assert.equal(published.trimEnd(),osintRelations(experience).mermaid.trimEnd());
+});
