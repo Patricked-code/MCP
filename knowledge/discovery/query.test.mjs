@@ -67,12 +67,25 @@ test("framework continuity marks missing or changed authority blobs and rejects 
 });
 
 
-test("continuity exposes the existing chantier and subchantier lineage without a runtime grant",()=>{
+test("continuity exposes autonomous technical chantier and preserves historical lineage without runtime grants",()=>{
  const f=frameworkContinuity(b,experience.framework.continuityId,experience);
- assert.equal(f.hierarchy.chantierId,"WT-MCP-REGISTRY-RESOLUTION-20261121-01");
- assert.equal(f.hierarchy.subChantierId,f.parentContinuityId);
+ assert.equal(f.hierarchy.chantierId,f.continuityId);
+ assert.equal(f.hierarchy.subChantierId,null);
+ assert.equal(f.parentContinuityId,"WT-PROJECT-MCP-001");
  assert.equal(f.hierarchy.associatedKnowledgeWorkstreamId,f.continuityId);
- assert.equal(f.hierarchy.status,"DOCUMENTARY_LINKAGE_NOT_RUNTIME_ADMISSION");
+ assert.equal(f.hierarchy.status,"TECHNICAL_WORKSTREAM_LINKAGE_NOT_RUNTIME_ADMISSION");
  assert.equal(f.permissionsGranted,false);
- assert.equal(f.checkpoints.at(-1).id,f.continuityId+"-CP-003");
+ assert.ok(f.checkpoints.some(x=>x.id===f.continuityId+"-CP-003"));
+ assert.ok(f.checkpoints.some(x=>x.id===f.continuityId+"-CP-003-A"));
+ assert.equal(experience.framework.historicalHierarchy.authorityIssue,441);
+});
+test("issue 529 is the sole current OSINT authority; issue 441 stays historical",()=>{
+ const f=frameworkContinuity(b,"issue #529",experience);
+ assert.equal(f.authorityIssue,529);
+ assert.equal(f.directMatch,true);
+ assert.equal(f.relatedWorkstreams[0].issue,441);
+ assert.equal(frameworkContinuity(b,"issue #441",experience).directMatch,false);
+ assert.equal(frameworkContinuity(b,"x",{...experience,framework:{...experience.framework,authorityIssue:441}}).status,"UNKNOWN");
+ assert.equal(historicalKnowledge(b,"issue #529",experience).issues[0]?.number,529);
+ assert.equal(prepare(b,"issue #529",null,null,null,experience).frameworkContinuity.authorityIssue,529);
 });
