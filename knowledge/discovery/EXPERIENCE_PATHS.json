@@ -3752,7 +3752,7 @@
           "stateOfImplementation": "PARTIAL_NOT_CERTIFIED",
           "noRuntimeGrant": true,
           "scopeBoundary": "Knowledge engineering and preparation; governed execution and native runtime remain separate",
-          "dataModelVersion": "1 (logical, relational; no physical database)",
+          "dataModelVersion": "1 (extended logical model, no physical database)",
           "ownerDirection": "Autonomous technical workstream, universal scope, cumulative updates, full traceability",
           "currentAuthorityState": "OPEN #529",
           "futureWorkPolicy": "Discover unknown intent; verify minimal delta; capitalize new evidence; no artificial coverage limits",
@@ -5060,6 +5060,266 @@
                 "nullable": false
               }
             ]
+          },
+          {
+            "name": "RELATION_TYPE",
+            "storage": "relationalModel.meshContract.relationTypes",
+            "fields": [
+              {
+                "field": "type",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "meaning",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "MESH_ENTITY",
+            "storage": "derived mesh.nodes",
+            "fields": [
+              {
+                "field": "entity_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "kind",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "label",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "source_revision",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "provenance",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text?",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              },
+              {
+                "field": "metadata",
+                "type": "json",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "MESH_RELATION",
+            "storage": "derived mesh.edges",
+            "fields": [
+              {
+                "field": "from_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "MESH_ENTITY",
+                "nullable": false
+              },
+              {
+                "field": "to_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "MESH_ENTITY",
+                "nullable": false
+              },
+              {
+                "field": "predicate",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "provenance",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "type",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "RELATION_TYPE",
+                "nullable": false
+              },
+              {
+                "field": "source_revision",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "OBSERVATION",
+            "storage": "relationalModel.meshContract.observations",
+            "fields": [
+              {
+                "field": "observation_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "checkpoint_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "CHECKPOINT",
+                "nullable": false
+              },
+              {
+                "field": "scope",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "evidence",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "source_revision",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "CHANGE",
+            "storage": "relationalModel.meshContract.changes",
+            "fields": [
+              {
+                "field": "change_id",
+                "type": "text",
+                "primaryKey": true,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "checkpoint_id",
+                "type": "reference",
+                "primaryKey": false,
+                "foreignKey": "CHECKPOINT",
+                "nullable": false
+              },
+              {
+                "field": "operation",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "scope",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "before_ref",
+                "type": "text?",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              },
+              {
+                "field": "after_ref",
+                "type": "text?",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": true
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
+          },
+          {
+            "name": "UNRESOLVED_REFERENCE",
+            "storage": "derived mesh unresolved references",
+            "fields": [
+              {
+                "field": "entity_id",
+                "type": "reference",
+                "primaryKey": true,
+                "foreignKey": "MESH_ENTITY",
+                "nullable": false
+              },
+              {
+                "field": "reason",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "next_action",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              },
+              {
+                "field": "status",
+                "type": "text",
+                "primaryKey": false,
+                "foreignKey": null,
+                "nullable": false
+              }
+            ]
           }
         ],
         "objectives": [
@@ -6035,7 +6295,7 @@
           "sourcePath": "knowledge/discovery/OSINT_RELATIONS.mmd",
           "guidePath": "knowledge/discovery/OSINT_RELATIONS.md",
           "generatorMode": "relations",
-          "rule": "Generated from current relation model and existing records; full raw source plus thematic views to avoid renderer limits"
+          "rule": "Generated from current relation model and existing records; full raw source plus thematic views to avoid renderer limits; full multiscale mesh generated on demand from canonical indexes, no duplicate technical index"
         },
         "methodRelations": [
           {
@@ -6772,7 +7032,7 @@
           "queryPolicy": {
             "mode": "mesh",
             "full": "Machine-readable graph derived from existing indexes; may be large",
-            "focused": "mesh --focus EXACT_ID --depth N, bounded traversal with explicit truncation",
+            "focused": "mesh --focus EXACT_ID --depth N, bounded traversal with explicit truncation; source and direction can be inspected through provenance and kind on every edge; no transitive causal inference",
             "statistics": "mesh --summary; coverage not semantic completeness",
             "graphRendering": "Use bounded focused Mermaid; full graph source/JSON remains available",
             "permissionsGranted": false
@@ -6809,7 +7069,54 @@
             "doNotAlterOtherOwners": true,
             "ciGate": "Existing docs check failure must be reconciled; do not bypass",
             "noNewStore": true
-          }
+          },
+          "observations": [
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-01",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-A",
+              "scope": "Canonical source and historical archives",
+              "status": "PARTIAL_QUALIFIED",
+              "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794148566",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBS-02",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-A-E1",
+              "scope": "Exact-head CI docs check and publisher",
+              "status": "FAILURE_AT_HISTORICAL_HEAD",
+              "evidence": "https://github.com/Patricked-code/MCP/actions/runs/49968771412/job/154021594930",
+              "sourceRevision": "63b4dcbcda83471a1e1a0d036734194dc72acb13"
+            }
+          ],
+          "changes": [
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CHANGE-01",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-B",
+              "operation": "SUPERSEDE_PARENT",
+              "scope": "Identity and own issue",
+              "beforeRef": "issue #441",
+              "afterRef": "issue #529",
+              "status": "ATTESTED"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CHANGE-02",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003-D",
+              "operation": "ADD_RELATIONAL_PROJECTION",
+              "scope": "Logical model and Mermaid",
+              "beforeRef": "0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a",
+              "afterRef": "599329e079930e6ff56270dc96c3ccd41e361e7d",
+              "status": "STRUCTURAL_READBACK_PASS_NOT_FULL_CERTIFICATION"
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CHANGE-03",
+              "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-A-E1",
+              "operation": "RECORD_CONTRADICTION",
+              "scope": "Historical CI documentation check",
+              "beforeRef": "baseline Markdown 296",
+              "afterRef": "observed Markdown 303",
+              "status": "OPEN_NO_BYPASS"
+            }
+          ]
         }
       }
     }
