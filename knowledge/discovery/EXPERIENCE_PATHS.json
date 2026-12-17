@@ -2073,7 +2073,7 @@
         "Lire les reçus natifs et distinguer activation, reprise et preuve de livraison.",
         "Réconcilier CI, jobs documentaires, SHA et runtime sans confondre succès global et effets."
       ],
-      "limits": "Les reçus historiques ne confèrent pas un droit ou une session courante.",
+      "limits": "Les reçus historiques ne confèrent pas un droit ou une session courante. FAMILY-05 est un périmètre ciblé du cycle commun E1/E2, non une troisième admission ; précédent borné PR #345, non preuve universelle.",
       "provenance": [
         "https://github.com/Patricked-code/MCP/issues/359",
         "https://github.com/Patricked-code/MCP/issues/492",
@@ -2081,7 +2081,8 @@
         "https://github.com/Patricked-code/MCP/pull/517",
         "https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212",
         "https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114",
-        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284"
+        "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284",
+        "https://github.com/Patricked-code/MCP/pull/345"
       ]
     },
     {
@@ -7207,6 +7208,7 @@
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
             ],
             "familyIds": [
+              "FAMILY-05",
               "FAMILY-18",
               "FAMILY-24",
               "FAMILY-37",
