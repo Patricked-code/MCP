@@ -77,7 +77,7 @@ node --test knowledge/discovery/query.test.mjs
 
 Le champ `historicalExperience` de prepare distingue la résolution de références explicites des candidats lexicaux. Les chemins historiques servent de candidats de positionnement uniquement si leur SHA source correspond à l'index courant et si les chemins existent. En cas de divergence, les méthodes restent consultables comme histoire; aucun chemin n'est réinjecté dans la projection actuelle. Une issue de preuve n'est pas une tâche. L'état d'une issue doit être confirmé dans GitHub, même si les snapshots correspondent.
 
-### Maintenance différentielle à raccorder au mandat #441
+### Maintenance différentielle à raccorder au mandat #529
 
 - Préserver les six index, START_HERE, CURRENT_STATE et le publisher natif; ne pas créer de seconde autorité ni de workflow concurrent.
 - Lors d'un passage de maintenance, comparer les issues par numéro et updatedAt, les PR par HEAD/merge, les commits et les sources documentaires par SHA. Lire seulement les nouvelles traces ou celles affectées, puis qualifier les nouveaux savoir-faire avec leur provenance.
@@ -88,7 +88,7 @@ Le champ `historicalExperience` de prepare distingue la résolution de référen
 
 ## MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK
 
-Continuity ID: **WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01**. Parent: WT-MCP-GLOBAL-RECONCILIATION-20261121-01, project WT-PROJECT-MCP-001. [Authority issue #441](https://github.com/Patricked-code/MCP/issues/441). Exposure: this branch only, never deploy.
+Continuity ID: **WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01**. Direct parent project: WT-PROJECT-MCP-001. Autonomous transversal technical engineering workstream. [Own tracking authority #529](https://github.com/Patricked-code/MCP/issues/529). Historical origin: #441, not a parent workstream. Exposure: this branch only, never deploy.
 
 ```sh
 node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"
@@ -96,15 +96,20 @@ node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-202
 
 The `frameworkContinuity` result exposes the identifier, parent, 24 logical knowledge dimensions, archive coverage, source references with blob comparison, initial checkpoints and next actions. It is not a new task, admission, or runtime registry. For future intents with no historical match, investigate only the unknown delta; capture the evidence and improve the existing projection. Reuse the October chronology, review archive and blueprint trace before collecting gaps; do not treat archived verdicts as current.
 
-Checkpoint rule: append an issue #441 comment containing continuity ID, checkpoint sequence, previous checkpoint link, UTC timestamp, exact source SHA, knowledge branch before/after, files, evidence, coverage/limits, blockers and next action. Git commits are the immutable-content references; never rewrite history or past issue comments. Initial checkpoint references live in EXPERIENCE_PATHS.json; newer checkpoints are authoritative as historical traces in #441 and Git history, not runtime authority. Reconcile the initial projection with those references rather than inventing a parallel task queue. Read the latest matching #441 comment and verify the referenced commit before resuming.
+Checkpoint rule: append an issue #529 comment containing continuity ID, checkpoint sequence, previous checkpoint link, UTC timestamp, exact source SHA, knowledge branch before/after, files, evidence, coverage/limits, blockers and next action. Git commits are the immutable-content references; never rewrite history or past issue comments. Initial checkpoint references live in EXPERIENCE_PATHS.json; newer checkpoints are historical traces in #529 and Git history; pre-transfer checkpoints remain in #441, not runtime authority. Reconcile the initial projection with those references rather than inventing a parallel task queue. Read the latest matching #529 comment and verify the referenced commit before resuming.
 
 
-### Hiérarchie documentaire de continuité
+### Hiérarchie technique actuelle — transfert de continuité
 
-- Projet : `WT-PROJECT-MCP-001` (UID documentaire candidat selon les sources parentes).
-- Chantier : `WT-MCP-REGISTRY-RESOLUTION-20261121-01`.
-- Sous-chantier parent : `WT-MCP-GLOBAL-RECONCILIATION-20261121-01`.
-- Périmètre spécialisé de connaissance : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01` (même identifiant que le framework, sans second ID concurrent).
-- Autorité de suivi : issue #441. Le résultat `frameworkContinuity.hierarchy` expose ces rattachements et les sources exact-SHA. Ils n'établissent ni ProjectRecord runtime ni admission ni permission.
+- Projet parent direct : `WT-PROJECT-MCP-001` (UID documentaire candidat, pas un ProjectRecord runtime certifié).
+- Chantier technique autonome : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01`.
+- Autorité propre : [issue #529](https://github.com/Patricked-code/MCP/issues/529).
+- #441 est une source historique et un chantier associé, sans subordination. L'ancienne hiérarchie est conservée dans `framework.historicalHierarchy` et dans les commits précédents.
+- `frameworkContinuity.hierarchy` expose la hiérarchie actuelle ; `relatedWorkstreams` et `transfer` exposent la filiation historique. Aucun grant runtime.
+- CP-001 à CP-003-A sont préservés à leurs emplacements originaux. CP-004 demeure la prochaine recette technique. Le transfert d'autorité est un complément administratif, pas une certification du moteur.
 
-Les checkpoints CP-001 à CP-003 restent acquis. Tout complément administratif au CP-003 est référencé dans #441 sans consommer CP-004, qui reste réservé à la recette et à l'enrichissement historique. Relire le dernier commentaire correspondant à l'identifiant et son SHA avant reprise.
+```sh
+node knowledge/discovery/query.mjs prepare "issue #529"
+```
+
+Reprendre les nouveaux checkpoints dans #529 et vérifier le HEAD exact. Ne pas modifier le mandat #441 ni le lot de publication #525. Aucune nouvelle branche ou automatisation concurrente.
