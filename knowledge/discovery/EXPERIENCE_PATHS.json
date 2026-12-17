@@ -2368,6 +2368,14 @@
           "branchAfter": "1d6e5f00b7040140068017e7621e63d7a76ee7ed",
           "event": "prepare integration, tests and documentation; 13 in-memory assertions; Node suite unexecuted",
           "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-003",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-002",
+          "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+          "branchAfter": "9ad59ae625bf26d4ef04a245724a0ec0bc2a640c",
+          "event": "Universal framework identity, 24 dimensions, archive references, continuity lookup and checkpoint protocol; Node full suite not executed",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
         }
       ]
     },
@@ -2378,6 +2386,46 @@
       "Reconcile fresh issue/PR/commit deltas and 24 dimensions; maintain source SHA and provenance.",
       "Integrate refresh with existing maintenance authority; no new workflow or deployment."
     ],
-    "unknownIntentRule": "For any new intent, retrieve structural candidates and reusable historical methods; if insufficient, report unknown, investigate the minimal missing scope and capitalize verified new knowledge. Never infer execution permission."
+    "unknownIntentRule": "For any new intent, retrieve structural candidates and reusable historical methods; if insufficient, report unknown, investigate the minimal missing scope and capitalize verified new knowledge. Never infer execution permission.",
+    "hierarchy": {
+      "status": "DOCUMENTARY_LINKAGE_NOT_RUNTIME_ADMISSION",
+      "projectId": "WT-PROJECT-MCP-001",
+      "projectIdentityStatus": "DOCUMENTARY_CANDIDATE_PER_PARENT_SOURCE",
+      "chantierId": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",
+      "subChantierId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+      "associatedKnowledgeWorkstreamId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+      "associatedKnowledgeWorkstreamType": "SPECIALIZED_DOCUMENTARY_CHILD_SCOPE",
+      "authorityIssue": 441,
+      "ancestors": [
+        {
+          "id": "WT-PROJECT-MCP-001",
+          "kind": "PROJECT",
+          "status": "DOCUMENTARY_CANDIDATE"
+        },
+        {
+          "id": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",
+          "parentId": "WT-PROJECT-MCP-001",
+          "kind": "CHANTIER",
+          "sourcePath": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md",
+          "sourceBlob": "9460a5c35943fafaaab576dda4b6a09577f33357",
+          "sourceUrl": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md"
+        },
+        {
+          "id": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+          "parentId": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",
+          "kind": "SUBCHANTIER",
+          "sourcePath": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__CONTINUITY.md",
+          "sourceBlob": "3c3426800731ef036eb0bdbdb21a6beeff0762c1",
+          "sourceUrl": "https://github.com/Patricked-code/MCP/blob/63b4dcbcda83471a1e1a0d036734194dc72acb13/docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__CONTINUITY.md"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
+          "parentId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+          "kind": "KNOWLEDGE_SPECIALIZED_CHILD_SCOPE",
+          "sourceUrl": "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+        }
+      ],
+      "rule": "Reuse continuityId as specialized workstream ID. No new runtime ProjectRecord, task, session, admission or separate registry. Parent links are documentary, not an assertion of operational hierarchy."
+    }
   }
 }
