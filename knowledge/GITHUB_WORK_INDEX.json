@@ -1194,8 +1194,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-17T06:37:40Z",
-      "head": "0ff7fd4aa3c2bd5ffede58eb1a5e8cd54c06975a",
+      "updatedAt": "2026-12-17T07:12:09Z",
+      "head": "2640e48fec1f54781e1d54b081e877d19d561eea",
       "url": "https://github.com/Patricked-code/MCP/pull/207"
     },
     {
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-17T06:31:12Z",
+      "updatedAt": "2026-12-17T07:13:27Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3483,6 +3483,33 @@
       "updatedAt": "2026-12-17T00:59:54Z",
       "head": "b7ad4a464a6ac4077ab8899bf9b38158953576c9",
       "url": "https://github.com/Patricked-code/MCP/pull/527"
+    },
+    {
+      "number": 530,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-17T07:09:36Z",
+      "updatedAt": "2026-12-17T07:09:36Z",
+      "head": "6b8686ea0f2751270e2802e4997c88f35e971739",
+      "url": "https://github.com/Patricked-code/MCP/pull/530"
+    },
+    {
+      "number": 531,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-17T07:43:48Z",
+      "updatedAt": "2026-12-17T07:43:48Z",
+      "head": "6a3c2bb61cc169c1a1b8764aea8e233db0c499b9",
+      "url": "https://github.com/Patricked-code/MCP/pull/531"
+    },
+    {
+      "number": 532,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-17T07:46:52Z",
+      "head": "1f9978fca7d82fae93712fa643ac9733bdc20433",
+      "url": "https://github.com/Patricked-code/MCP/pull/532"
     }
   ],
   "issues": [
@@ -4477,7 +4504,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-17T06:33:20Z",
+      "updatedAt": "2026-12-17T07:47:36Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     }
   ],
@@ -5718,6 +5745,11 @@
       "protected": false
     },
     {
+      "name": "mcp/osint-certification-529",
+      "sha": "1f9978fca7d82fae93712fa643ac9733bdc20433",
+      "protected": false
+    },
+    {
       "name": "mcp/pilot-e2-01-work-entry-trace-20261030",
       "sha": "94857b62c203ed1ca79648b208d839e41015cd32",
       "protected": false
@@ -6099,7 +6131,7 @@
     },
     {
       "name": "mcp/w3-a3-oauth-continuity-20260930",
-      "sha": "0ff7fd4aa3c2bd5ffede58eb1a5e8cd54c06975a",
+      "sha": "2640e48fec1f54781e1d54b081e877d19d561eea",
       "protected": false
     },
     {
