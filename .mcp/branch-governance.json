@@ -31,5 +31,27 @@
     "pullRequestsAndHeadSha": "github",
     "deploymentAndAlignment": "live_state"
   },
-  "staticDynamicValuesForbidden": true
+  "staticDynamicValuesForbidden": true,
+  "knowledgeProjection": {
+    "branch": "mcp/state/current",
+    "role": "DERIVED_READ_ONLY_PUBLIC_SOURCE",
+    "deploymentAllowed": false,
+    "source": "refs/heads/main",
+    "publisher": "MCP Knowledge Publication",
+    "writeMode": "FAST_FORWARD_ONLY",
+    "requiresActiveRules": [
+      "non_fast_forward",
+      "deletion"
+    ],
+    "requiresNoBypass": true,
+    "requireExactSourceHead": true,
+    "publicMetadataOnly": true,
+    "grantsRuntimeAuthority": false,
+    "protectionAttestation": {
+      "rulesetId": 29755592,
+      "rulesetName": "protect-mcp-knowledge-history",
+      "updatedAt": "2026-12-17T01:35:50.440+01:00",
+      "noBypass": true
+    }
+  }
 }
