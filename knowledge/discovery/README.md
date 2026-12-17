@@ -97,3 +97,14 @@ node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-202
 The `frameworkContinuity` result exposes the identifier, parent, 24 logical knowledge dimensions, archive coverage, source references with blob comparison, initial checkpoints and next actions. It is not a new task, admission, or runtime registry. For future intents with no historical match, investigate only the unknown delta; capture the evidence and improve the existing projection. Reuse the October chronology, review archive and blueprint trace before collecting gaps; do not treat archived verdicts as current.
 
 Checkpoint rule: append an issue #441 comment containing continuity ID, checkpoint sequence, previous checkpoint link, UTC timestamp, exact source SHA, knowledge branch before/after, files, evidence, coverage/limits, blockers and next action. Git commits are the immutable-content references; never rewrite history or past issue comments. Initial checkpoint references live in EXPERIENCE_PATHS.json; newer checkpoints are authoritative as historical traces in #441 and Git history, not runtime authority. Reconcile the initial projection with those references rather than inventing a parallel task queue. Read the latest matching #441 comment and verify the referenced commit before resuming.
+
+
+### Hiérarchie documentaire de continuité
+
+- Projet : `WT-PROJECT-MCP-001` (UID documentaire candidat selon les sources parentes).
+- Chantier : `WT-MCP-REGISTRY-RESOLUTION-20261121-01`.
+- Sous-chantier parent : `WT-MCP-GLOBAL-RECONCILIATION-20261121-01`.
+- Périmètre spécialisé de connaissance : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01` (même identifiant que le framework, sans second ID concurrent).
+- Autorité de suivi : issue #441. Le résultat `frameworkContinuity.hierarchy` expose ces rattachements et les sources exact-SHA. Ils n'établissent ni ProjectRecord runtime ni admission ni permission.
+
+Les checkpoints CP-001 à CP-003 restent acquis. Tout complément administratif au CP-003 est référencé dans #441 sans consommer CP-004, qui reste réservé à la recette et à l'enrichissement historique. Relire le dernier commentaire correspondant à l'identifiant et son SHA avant reprise.
