@@ -3832,6 +3832,16 @@
       "head": "3f34ea0d58c21dc37a323ed2c1531263af904ba2",
       "base": "main",
       "url": "https://github.com/Patricked-code/MCP/pull/521"
+    },
+    {
+      "number": 524,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-17T00:21:04Z",
+      "head": "f70f142701ff257f032357d89455ea53b904f1e7",
+      "base": "main",
+      "url": "https://github.com/Patricked-code/MCP/pull/524"
     }
   ],
   "issues": [
@@ -4816,5 +4826,6 @@
       "url": "https://github.com/Patricked-code/MCP/issues/523"
     }
   ],
-  "classification": "PUBLIC_GITHUB_METADATA_NOT_RUNTIME_TASK_AUTHORITY"
+  "classification": "PUBLIC_GITHUB_METADATA_NOT_RUNTIME_TASK_AUTHORITY",
+  "refreshMode": "INITIAL_FULL_PAGINATION_PLUS_TARGETED_PR524_ISSUE441_REFRESH; OTHER_METADATA_MAY_BE_STALE"
 }

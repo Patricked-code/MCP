@@ -14,14 +14,15 @@
     "privateRuntime": "LIVE_AUTHORIZED_READ_ONLY",
     "symbolGraph": "NOT_YET_INDEXED",
     "automaticRefresh": "NOT_YET_CERTIFIED",
-    "branchProtection": "NOT_YET_ATTESTED"
+    "branchProtection": "NOT_YET_ATTESTED",
+    "githubMetadata": "INITIAL_FULL_PAGINATION_PLUS_TARGETED_PR524_ISSUE441_REFRESH; OTHER_METADATA_MAY_BE_STALE"
   },
   "counts": {
     "files": 1034,
     "source": 231,
     "tests": 270,
     "tools": 171,
-    "pr": 383,
+    "pr": 384,
     "issues": 140,
     "continuityDocuments": 14,
     "modules": 231,
@@ -88,7 +89,7 @@
     "ARCHITECTURE_INDEX.json": "eab3c485d1a789ec0f1a861db360be704b3c42bb",
     "CAPABILITY_INDEX.json": "47cfece2fd78758837d41d51bcc67e0533759a06",
     "CONTINUITY_INDEX.json": "6313278d599c3a9a18e7caf101fe6414405aa7cc",
-    "GITHUB_WORK_INDEX.json": "2f372bc77a34b36ae6fe3d28ed255b003b5b2382",
+    "GITHUB_WORK_INDEX.json": "c7671206042f02f9664a578ad01a417725263d17",
     "SOURCE_INDEX.json": "c7454b2a68f04ec60b252aac3912e040e0a7c7e3",
     "START_HERE.md": "afb7af2dff76ab04f2d28a04952d42328bd52f2d"
   },
