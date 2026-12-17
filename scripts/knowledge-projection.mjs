@@ -71,7 +71,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
   const branchIndex=branches.filter(b=>typeof b.name==='string'&&/^[A-Za-z0-9._/-]{1,240}$/.test(b.name)&&b.name!==BRANCH).map(b=>{check(SHA.test(b.commit?.sha),'BRANCH_INVALID');return {name:b.name,sha:b.commit.sha,protected:b.protected===true};}).sort((a,b)=>cmp(a.name,b.name));
   check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
   const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
-  const authorities=['AGENTS.md','CLAUDE.md','README.md','SUIVI.md','docs/governance/program-backlog-convergence.json','docs/governance/mcp-priority-convergence-map-20261015.json','.mcp/function-cartography.json','.mcp/branch-governance.json','.mcp/github-first-operational-policy.json','scripts/current-state-evidence.mjs'].filter(p=>paths.has(p));
+  const authorities=['AGENTS.md','CLAUDE.md','README.md','SUIVI.md','docs/governance/program-backlog-convergence.json','docs/governance/mcp-priority-convergence-map-20261015.json','.mcp/function-cartography.json','.mcp/branch-governance.json','.mcp/github-first-operational-policy.json','scripts/current-state-evidence.mjs','docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md'].filter(p=>paths.has(p));
   const sourceUrl='https://github.com/'+REPO+'/blob/'+head+'/';
   const data={
     'SOURCE_INDEX.json':{sourceCommit:head,sourceTree:treeSha,files},
@@ -82,7 +82,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'}
   };
   const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
-  out['START_HERE.md']=['# MCP — Connaissance globale permanente','','Source main exacte : '+head+'. Cette branche ne doit jamais être déployée.','Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorités',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## Reprise par ID','Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes nécessaires et vérifier l’admission, les collisions et les permissions. Aucun droit de mutation ou de déploiement n’est accordé.',''].join('\n');
+  out['START_HERE.md']=['# MCP — Connaissance globale permanente','','Source main exacte : '+head+'. Cette branche ne doit jamais être déployée.','Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorités',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## Reprise par ID','Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes nécessaires et vérifier l’admission, les collisions et les permissions. Aucun droit de mutation ou de déploiement n’est accordé.','','## Portes d’intervention existantes','Après consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur sélection explicite du propriétaire). L’intervention chirurgicale est une limitation du périmètre et non une troisième admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés. Voir les autorités AGENTS.md et le runbook ci-dessus.',''].join('\n');
   const manifest={schemaVersion:1,kind:'PUBLIC_SOURCE_KNOWLEDGE_PROJECTION',repository:REPO,sourceCommit:head,sourceTree:treeSha,evidenceDigest:evidence.sourceDigest,coverage:{gitTree:'EXACT_COMMIT',indexed:files.length,tracked:tree.filter(e=>e.type==='blob').length,httpProfile:http?'GENERATED':'UNVERIFIED',symbolGraph:'STATIC_SYNTAX_CANDIDATES',privateRuntime:'LIVE_AUTHORIZED_READ_ONLY',githubMetadata:'PAGINATED_NON_ATOMIC',semanticCoverage:'NOT_ASSERTED'},counts:{files:files.length,source:modules.length,tests:files.filter(f=>/^tests\/.*\.(test|spec)\.[cm]?[jt]sx?$/.test(f.path)).length,tools:profiles[0].tools.length,httpTools:profiles[1]?.tools.length??null,pr:prIndex.length,issues:issueIndex.length,branches:branchIndex.length,symbols:symbols.length,callCandidates:calls.length,testImports:testImports.length},authorities:authorities.map(path=>({path,url:sourceUrl+encodeURI(path)})),indexes:Object.keys(data).sort(cmp),indexDigests:Object.fromEntries(INDEX.map(k=>[k,digest(out[k])])),liveReadOrder:['ping','mcp_reconcile_governed_context','mcp_get_current_state_inventory','mcp_rejoin_continuity'],permissionsGranted:false};
   out['CURRENT_STATE.json']=json({...manifest,projectionDigest:digest(json(manifest))});return out;
 }
@@ -94,20 +94,20 @@ export function verifyBundle(out){
   for(const k of INDEX.filter(k=>k.endsWith('.json')))check(JSON.parse(out[k]).sourceCommit===p.sourceCommit,'INDEX_SOURCE_MISMATCH');
   return p;
 }
-export function protectionVerified(rules,details,attestation=null){
-  if(!Array.isArray(rules)||!Array.isArray(details))return false;
-  function noBypass(d){
-    if(d.enforcement!=='active')return false;
-    if(Array.isArray(d.bypass_actors))return d.bypass_actors.length===0;
-    // GitHub omits bypass_actors for non-admin readers. Only an exact, protected-main,
-    // owner-observed ruleset revision can establish the absent field; no admin token in CI.
-    return Boolean(attestation&&attestation.noBypass===true&&attestation.rulesetId===d.id&&
-      attestation.updatedAt===d.updated_at&&typeof d.updated_at==='string'&&
-      attestation.rulesetName===d.name&&d.target==='branch'&&
-      JSON.stringify(d.conditions?.ref_name?.include)===JSON.stringify(['refs/heads/'+BRANCH])&&
-      Array.isArray(d.conditions?.ref_name?.exclude)&&d.conditions.ref_name.exclude.length===0);
-  }
-  return ['non_fast_forward','deletion'].every(type=>rules.some(r=>r.type===type&&details.some(d=>d.id===r.ruleset_id&&noBypass(d))));
+// Verify the exact dedicated repository ruleset directly. Equivalent timezone
+// representations of the same revision are accepted, but no revision drift.
+export function protectionVerified(ruleset,attestation){
+  if(!ruleset||!attestation||attestation.noBypass!==true||
+    ruleset.id!==attestation.rulesetId||ruleset.name!==attestation.rulesetName||
+    ruleset.source_type!=='Repository'||ruleset.source!==REPO||
+    ruleset.target!=='branch'||ruleset.enforcement!=='active')return false;
+  const actual=Date.parse(ruleset.updated_at),expected=Date.parse(attestation.updatedAt);
+  if(!Number.isFinite(actual)||actual!==expected)return false;
+  if(JSON.stringify(ruleset.conditions?.ref_name?.include)!==JSON.stringify(['refs/heads/'+BRANCH])||
+    !Array.isArray(ruleset.conditions?.ref_name?.exclude)||ruleset.conditions.ref_name.exclude.length!==0)return false;
+  if(Object.hasOwn(ruleset,'bypass_actors')&&(!Array.isArray(ruleset.bypass_actors)||ruleset.bypass_actors.length!==0))return false;
+  if(ruleset.current_user_can_bypass&&ruleset.current_user_can_bypass!=='never')return false;
+  return Array.isArray(ruleset.rules)&&['non_fast_forward','deletion'].every(type=>ruleset.rules.some(r=>r.type===type));
 }
 export function impactCandidates(bundle,seeds){
   verifyBundle(bundle);const a=JSON.parse(bundle['ARCHITECTURE_INDEX.json']),known=new Set(a.modules);
@@ -158,15 +158,16 @@ async function publish(output){
   const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
   const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
   await main();
-  const rules=await api('/rules/branches/'+encodeURIComponent(BRANCH)),ids=[...new Set(rules.map(r=>r.ruleset_id).filter(validNumber))],details=[];
-  for(const id of ids)details.push(await api('/rulesets/'+id));
   const git=args=>execFileSync('git',args,{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:1024*1024});
   check(git(['rev-parse','HEAD']).trim()===expected,'PUBLISHER_HEAD_MISMATCH');
   const policyPath='.mcp/branch-governance.json',rawPolicy=readFileSync(policyPath,'utf8');
   check(rawPolicy===git(['show',expected+':'+policyPath]),'POLICY_NOT_EXACT_HEAD');
   const policy=JSON.parse(rawPolicy).knowledgeProjection;
   check(policy?.branch===BRANCH&&policy.requiresNoBypass===true,'PUBLICATION_POLICY_INVALID');
-  check(protectionVerified(rules,details,policy.protectionAttestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
+  const attestation=policy.protectionAttestation;
+  check(validNumber(attestation?.rulesetId),'PROJECTION_ATTESTATION_MISSING');
+  const ruleset=await api('/rulesets/'+attestation.rulesetId);
+  check(protectionVerified(ruleset,attestation),'PROJECTION_BRANCH_PROTECTION_UNVERIFIED');
   const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
   check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
