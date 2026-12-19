@@ -13,17 +13,23 @@
   - 7 scénarios d'autonomie exécutés (5 PASS, 2 PARTIAL).
   - 29/29 tests knowledge + 29/29 tests continuity.
   - MCP V1783 CURRENT attesté, OAuth expiré.
+  - Stubs documentaires enrichis (PR #540, draft, CI green).
+  - Qualification connaissance §11 : CAS 1-6 (31/31 PASS).
+  - Certification registres §13 : all structural checks PASS.
+  - Audit reconstruction continuité §35 : 7/7 PASS.
+  - **Matrice certification terminale LOT-18 : 30/35 PASS, 19/20 LOTs certifiables.**
+  - CP-008 posté (ID 7860767726).
 
 ## Blocages
 
-- MCP OAuth expiré : `mcp_rejoin_continuity` non vérifié post-merge.
-- PR #539 en attente de revue propriétaire.
-- FAMILY-06 (Correction de bug) : methodIds vides.
+- MCP OAuth expiré : OSINT-03 (rapprochement runtime) non re-vérifié.
+- PR #539 en attente de revue propriétaire (WORK_CONTEXT alignment).
+- PR #540 en attente de revue propriétaire (documentary enrichment).
 
 ## Prochaines actions
 
-1. Merge PR #539 (propriétaire).
-2. Reconnexion MCP OAuth.
-3. Vérification `mcp_rejoin_continuity` retourne PARTIAL.
-4. Enrichissement des stubs documentaires.
-5. Progression LOT-14..18 : qualification globale et certification.
+1. Merge PR #539 et #540 (propriétaire).
+2. Reconnexion MCP OAuth → re-vérifier `mcp_rejoin_continuity` PARTIAL et runtime state.
+3. Après reconnexion : OSINT-03 → CERTIFIED, TC-27 PASS.
+4. Après reviews : TC-04 PASS, TC-20 PASS.
+5. Checkpoint terminal et clôture du chantier selon §19.

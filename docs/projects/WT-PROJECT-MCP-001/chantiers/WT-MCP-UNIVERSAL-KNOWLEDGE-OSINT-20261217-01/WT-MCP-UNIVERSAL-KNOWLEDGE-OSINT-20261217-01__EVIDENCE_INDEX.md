@@ -35,3 +35,62 @@
 | E — Préservation | PASS (15/15) | Enrichissements historiques préservés |
 | F — Échec contrôlé | PASS (4/5) | Rejets corrects, null non gracieux |
 | G — Identité et non-acquisition | PASS (8/10) | permissionsGranted=false partout |
+
+## Qualification de la connaissance (mandate §11)
+
+| CAS | Résultat | Vérifications |
+|-----|----------|---------------|
+| CAS-1 — Ajout de fonctionnalités | PASS (8/8) | modules, tools, import graph, symbols, test imports, PR history, issue #235, FAMILY-01 |
+| CAS-2 — Réconciliation globale | PASS (3/3) | issue #441, continuity documents, audit dimension STATE-10 |
+| CAS-3 — Intervention chirurgicale | PASS (4/4) | FAMILY-05 par id, STATE-16, E2-RECOVERY, modules |
+| CAS-4 — Compréhension et positionnement | PASS (5/5) | architecture index, routes, call candidates, STATE-14, STATE-15 |
+| CAS-5 — Reprise par identifiant | PASS (7/7) | continuityId, projectId, authority 529, LOTs, states |
+| CAS-6 — Écart repository/serveur | PASS (4/4) | HTTP profile, tools, sourceCommit, reconciliation |
+
+## Certification des registres et du maillage (mandate §13)
+
+| Vérification | Résultat |
+|-------------|----------|
+| 24 états logiques uniques | PASS |
+| 40 familles d'intervention uniques | PASS |
+| 20 LOTs uniques | PASS |
+| 0 parentIds orphelins | PASS |
+| Relations méthodes valides | PASS |
+| Provenance correcte | PASS |
+| Identité correcte | PASS |
+
+## Audit de reconstruction de continuité (mandate §35)
+
+| Test | Point d'entrée | Résultat |
+|------|---------------|----------|
+| A | continuityId seul | PASS |
+| B | URL issue #529 | PASS |
+| C | START_HERE.md | PASS |
+| D | Dernier checkpoint | PASS |
+| E | Référence PR | PASS |
+| F | Référence commit | PASS |
+| G | Composant/méthode | PASS |
+
+## Matrice de certification terminale LOT-18 (mandate §18)
+
+**30/35 PASS, 4 PARTIAL, 1 IN_PROGRESS → après audit LOT: 19/20 certifiable**
+
+| Critère | Statut |
+|---------|--------|
+| TC-01..03 Identité, branche, alignement | PASS |
+| TC-04 Index/empreintes | PARTIAL (PR #539 pending) |
+| TC-05..19 Couverture, architecture, fonctions, tests, CI | PASS |
+| TC-20 Revues | PARTIAL (PRs #539/#540 pending) |
+| TC-21..26 Publisher, cycles, préservation, cold-start | PASS |
+| TC-27 Rapprochement runtime | PARTIAL (MCP OAuth expiré) |
+| TC-28..33 Données privées, inconnues, non-régression, continuité | PASS |
+| TC-34 Critères sortie LOT | 19/20 certifiable (OSINT-03 blocked) |
+| TC-35 Preuves terminales | CP-008 posted |
+
+## Preuves complémentaires
+
+| Référence | Type | Source | Résultat |
+|-----------|------|--------|----------|
+| PR #540 | Documentary enrichment | main | Draft, CI green |
+| CP-008 | Terminal certification | GitHub #529 | Posted, ID 7860767726 |
+| MCP ping | Runtime verification | V1783 CURRENT | FULLY_ALIGNED (historical, OAuth expired) |
