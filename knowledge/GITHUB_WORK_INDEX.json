@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "afcd8cdeb97e90a0b096f4fdd42559f784e7a9b1",
+  "sourceCommit": "dcfba1642f2a29955d748e3ef5c3d40e9145b667",
   "prs": [
     {
       "number": 1,
@@ -3549,11 +3549,11 @@
     },
     {
       "number": 540,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2026-12-19T04:29:32Z",
-      "head": "f16f6cabab6d6ad46a776af9c02691712fa67996",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T17:29:18Z",
+      "updatedAt": "2026-12-19T17:29:18Z",
+      "head": "4abbd02ac7620d92fb7233edb9969f12035efb00",
       "url": "https://github.com/Patricked-code/MCP/pull/540"
     }
   ],
@@ -4549,7 +4549,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-19T04:29:10Z",
+      "updatedAt": "2026-12-19T17:29:31Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4602,7 +4602,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "f16f6cabab6d6ad46a776af9c02691712fa67996",
+      "sha": "4abbd02ac7620d92fb7233edb9969f12035efb00",
       "protected": false
     },
     {
@@ -4777,7 +4777,7 @@
     },
     {
       "name": "main",
-      "sha": "afcd8cdeb97e90a0b096f4fdd42559f784e7a9b1",
+      "sha": "dcfba1642f2a29955d748e3ef5c3d40e9145b667",
       "protected": true
     },
     {
