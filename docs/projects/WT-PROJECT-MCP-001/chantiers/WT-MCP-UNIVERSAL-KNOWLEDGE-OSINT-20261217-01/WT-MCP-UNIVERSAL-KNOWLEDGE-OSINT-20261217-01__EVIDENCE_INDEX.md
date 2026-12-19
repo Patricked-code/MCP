@@ -1,0 +1,3 @@
+# WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — EVIDENCE_INDEX
+
+> Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
