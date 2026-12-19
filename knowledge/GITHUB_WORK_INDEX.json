@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "dcfba1642f2a29955d748e3ef5c3d40e9145b667",
+  "sourceCommit": "c47265566e151e5e964df7d52bd277b782e5e54c",
   "prs": [
     {
       "number": 1,
@@ -3543,7 +3543,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-19T03:57:18Z",
+      "updatedAt": "2026-12-19T17:59:32Z",
       "head": "0063337bfebfbee07857cfe8f8c73b650bfbfcfa",
       "url": "https://github.com/Patricked-code/MCP/pull/539"
     },
@@ -3555,6 +3555,33 @@
       "updatedAt": "2026-12-19T17:29:18Z",
       "head": "4abbd02ac7620d92fb7233edb9969f12035efb00",
       "url": "https://github.com/Patricked-code/MCP/pull/540"
+    },
+    {
+      "number": 541,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T17:40:04Z",
+      "updatedAt": "2026-12-19T17:40:05Z",
+      "head": "e96e498062d72d10ef3b0b076bbfc610d37cd7ff",
+      "url": "https://github.com/Patricked-code/MCP/pull/541"
+    },
+    {
+      "number": 542,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T18:03:20Z",
+      "updatedAt": "2026-12-19T18:03:20Z",
+      "head": "9d3fd826b685dad2278cec7d92ee723ea2d2492b",
+      "url": "https://github.com/Patricked-code/MCP/pull/542"
+    },
+    {
+      "number": 543,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T18:10:05Z",
+      "updatedAt": "2026-12-19T18:10:05Z",
+      "head": "44810fcf7f800a7d3325afd69a3db67bdfa2132d",
+      "url": "https://github.com/Patricked-code/MCP/pull/543"
     }
   ],
   "issues": [
@@ -4549,7 +4576,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-19T17:29:31Z",
+      "updatedAt": "2026-12-19T18:06:16Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4602,7 +4629,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "4abbd02ac7620d92fb7233edb9969f12035efb00",
+      "sha": "44810fcf7f800a7d3325afd69a3db67bdfa2132d",
       "protected": false
     },
     {
@@ -4777,7 +4804,7 @@
     },
     {
       "name": "main",
-      "sha": "dcfba1642f2a29955d748e3ef5c3d40e9145b667",
+      "sha": "c47265566e151e5e964df7d52bd277b782e5e54c",
       "protected": true
     },
     {
@@ -5828,6 +5855,16 @@
     {
       "name": "mcp/osint-checkpoint-authority-529",
       "sha": "f1413c5d1784939e7d099f8e0074046d19adfc53",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-work-context-draft-fix-529",
+      "sha": "9d3fd826b685dad2278cec7d92ee723ea2d2492b",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-work-context-fix-539",
+      "sha": "e96e498062d72d10ef3b0b076bbfc610d37cd7ff",
       "protected": false
     },
     {
