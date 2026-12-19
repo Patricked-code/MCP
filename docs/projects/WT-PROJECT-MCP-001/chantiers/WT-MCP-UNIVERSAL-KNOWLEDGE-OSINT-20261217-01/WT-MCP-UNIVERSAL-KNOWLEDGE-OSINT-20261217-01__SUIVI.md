@@ -19,6 +19,8 @@
   - Audit reconstruction continuité §35 : 7/7 PASS.
   - **Matrice certification terminale LOT-18 : 30/35 PASS, 19/20 LOTs certifiables.**
   - CP-008 posté (ID 7860767726).
+  - Publisher cold-start analysé : START_HERE.md générique par conception, 5 docs OSINT matchent CONTINUITY_INDEX.
+  - CP-009 posté (ID 7860842719) — pre-delivery status.
 
 ## Blocages
 

@@ -94,3 +94,5 @@
 | PR #540 | Documentary enrichment | main | Draft, CI green |
 | CP-008 | Terminal certification | GitHub #529 | Posted, ID 7860767726 |
 | MCP ping | Runtime verification | V1783 CURRENT | FULLY_ALIGNED (historical, OAuth expired) |
+| CP-009 | Pre-delivery status | GitHub #529 | Posted, ID 7860842719 |
+| Publisher analysis | Cold-start path | scripts/knowledge-projection.mjs | 5 OSINT docs match CONTINUITY_INDEX pattern |
