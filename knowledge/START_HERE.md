@@ -1,6 +1,6 @@
 # MCP — Connaissance globale permanente
 
-Source main exacte : addb32b8581c99ea6058ea66417cf7182da9ef9f. Cette branche ne doit jamais être déployée.
+Source main exacte : a4534baf8cb00819ea81b36b7abcfdf50b7e018f. Cette branche ne doit jamais être déployée.
 Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.
 
 ## Index
@@ -13,17 +13,17 @@ Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remp
 - [discovery/WORK_CONTEXT.json](discovery/WORK_CONTEXT.json)
 
 ## Autorités
-- [AGENTS.md](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/AGENTS.md)
-- [CLAUDE.md](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/CLAUDE.md)
-- [README.md](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/README.md)
-- [SUIVI.md](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/SUIVI.md)
-- [docs/governance/program-backlog-convergence.json](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/governance/program-backlog-convergence.json)
-- [docs/governance/mcp-priority-convergence-map-20261015.json](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/governance/mcp-priority-convergence-map-20261015.json)
-- [.mcp/function-cartography.json](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/function-cartography.json)
-- [.mcp/branch-governance.json](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/branch-governance.json)
-- [.mcp/github-first-operational-policy.json](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/github-first-operational-policy.json)
-- [scripts/current-state-evidence.mjs](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/scripts/current-state-evidence.mjs)
-- [docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md](https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md)
+- [AGENTS.md](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/AGENTS.md)
+- [CLAUDE.md](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/CLAUDE.md)
+- [README.md](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/README.md)
+- [SUIVI.md](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/SUIVI.md)
+- [docs/governance/program-backlog-convergence.json](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/docs/governance/program-backlog-convergence.json)
+- [docs/governance/mcp-priority-convergence-map-20261015.json](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/docs/governance/mcp-priority-convergence-map-20261015.json)
+- [.mcp/function-cartography.json](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/.mcp/function-cartography.json)
+- [.mcp/branch-governance.json](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/.mcp/branch-governance.json)
+- [.mcp/github-first-operational-policy.json](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/.mcp/github-first-operational-policy.json)
+- [scripts/current-state-evidence.mjs](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/scripts/current-state-evidence.mjs)
+- [docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md](https://github.com/Patricked-code/MCP/blob/a4534baf8cb00819ea81b36b7abcfdf50b7e018f/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md)
 
 ## Reprise par ID
 Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "addb32b8581c99ea6058ea66417cf7182da9ef9f",
-  "sourceTree": "106f8eb2977c608cfcbcaa3d75066d21684f9db9",
+  "sourceCommit": "a4534baf8cb00819ea81b36b7abcfdf50b7e018f",
+  "sourceTree": "c606f6c242f4b6f0909cbba4ef76bcc12a6c827e",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3057,6 +3057,12 @@
       "size": 1765
     },
     {
+      "path": "scripts/enrich-experience-lots.mjs",
+      "sha": "e5cfbfe853c0acf689a6d758eeb54ba9cb005087",
+      "mode": "100644",
+      "size": 7478
+    },
+    {
       "path": "scripts/generate-autodeploy-governance-candidates.mjs",
       "sha": "40a7d9e3b70feb1a0fda0ac0d01eda408e899b7b",
       "mode": "100644",
@@ -3088,9 +3094,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "00acb62411af022fa6ba9340171762e99c1868c1",
+      "sha": "91f098ea490d3378b6b7826f575d85beff8fd22c",
       "mode": "100644",
-      "size": 23094
+      "size": 27677
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -5572,9 +5578,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "3bc3f6b90f80bfaa8b83e70bf2f167f78eeb62af",
+      "sha": "a9e7585124baf45c46f8f3237a0da6840a60b4fb",
       "mode": "100644",
-      "size": 8141
+      "size": 10094
     },
     {
       "path": "tests/liveStateCollectors.test.ts",

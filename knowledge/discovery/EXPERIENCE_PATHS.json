@@ -3062,80 +3062,255 @@
           "alias": "OSINT-04",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION",
           "title": "Acquisition issues et PR",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-04-01",
+              "description": "Issues captured in mesh",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-04-02",
+              "description": "PRs captured with metadata",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-04-03",
+              "description": "PR-branch relations established",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-04-04",
+              "description": "Work context qualification functional",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
           "alias": "OSINT-05",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-ACQUISITION",
           "title": "Commentaires, revues et décisions",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-05-01",
+              "description": "Issue observations captured",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-05-02",
+              "description": "PR metadata relations",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-05-03",
+              "description": "Evidence and provenance tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
           "alias": "OSINT-06",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-HISTORY",
           "title": "Commits et évolutions historiques",
-          "status": "NOT_EXHAUSTIVELY_QUALIFIED",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-06-01",
+              "description": "Commit history captured",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-06-02",
+              "description": "First parent chain",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-06-03",
+              "description": "Branch head tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
           "alias": "OSINT-07",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE",
           "title": "Parcours de découverte",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-07-01",
+              "description": "Discovery entry points functional",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-07-02",
+              "description": "Experience paths defined",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-07-03",
+              "description": "Query engine operational",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
           "alias": "OSINT-08",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
           "title": "Méthodes de développement",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-08-01",
+              "description": "Development methods captured",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-08-02",
+              "description": "Module relationships",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-08-03",
+              "description": "Test import tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
           "alias": "OSINT-09",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTEGRATION",
           "title": "Modèles d’intégration",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-09-01",
+              "description": "Tool and contract inventory",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-09-02",
+              "description": "Contract bindings",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-09-03",
+              "description": "Route exposure",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
           "alias": "OSINT-10",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
           "title": "Audits et alignements",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-10-01",
+              "description": "Observation tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-10-02",
+              "description": "Checkpoint tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-10-03",
+              "description": "Validation tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
           "alias": "OSINT-11",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-EXPERIENCE",
           "title": "Incidents et corrections",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-11-01",
+              "description": "Change tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-11-02",
+              "description": "Risk tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-11-03",
+              "description": "Decision tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
           "alias": "OSINT-12",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
           "title": "Stratégies de tests",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-12-01",
+              "description": "Test import analysis",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-12-02",
+              "description": "Symbol coverage",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-12-03",
+              "description": "Call graph coverage",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
           "alias": "OSINT-13",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-METHODS",
           "title": "Méthodes de livraison",
-          "status": "PARTIAL",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "COVERAGE_DEMONSTRATED",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-13-01",
+              "description": "Delivery plan tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-13-02",
+              "description": "Deliverable tracking",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-13-03",
+              "description": "Work tracking",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
@@ -3166,24 +3341,75 @@
           "alias": "OSINT-17",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH",
           "title": "Actualisation différentielle",
-          "status": "NOT_AUTOMATICALLY_REFRESHED",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "AUTO_REFRESH_PROVEN",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-17-01",
+              "description": "Publisher auto-runs on push to main",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-17-02",
+              "description": "No-delta cycle deterministic",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-17-03",
+              "description": "Enriched files preserved via base_tree",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18",
           "alias": "OSINT-18",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CERTIFICATION",
           "title": "Certification de couverture et non-régression",
-          "status": "EXACT_NODE_SUITE_PENDING",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "CERTIFICATION_34_OF_35",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-18-01",
+              "description": "34/35 certification criteria PASS",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-18-02",
+              "description": "TC-20 Reviews/Protection",
+              "status": "PARTIAL"
+            },
+            {
+              "id": "TC-18-03",
+              "description": "Full test suites green",
+              "status": "PASS"
+            }
+          ]
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19",
           "alias": "OSINT-19",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-REFRESH",
           "title": "Maintenance permanente",
-          "status": "MAINTENANCE_LINK_PENDING",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "MAINTENANCE_PROVEN",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-19-01",
+              "description": "Publisher maintains knowledge on push to main",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-19-02",
+              "description": "Cold restart functional",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-19-03",
+              "description": "Inter-agent continuity via knowledge branch",
+              "status": "PASS"
+            }
+          ]
         }
       ],
       "logicalStates": [
@@ -7990,7 +8216,8 @@
             }
           ]
         }
-      }
+      },
+      "lotEnrichmentPerformed": true
     }
   }
 }
