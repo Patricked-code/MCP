@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -72,3 +72,34 @@ test('wrong scope, missing rule or inactive ruleset refuses publication',()=>{co
 
 test('overlapping pages restart the complete observation without duplicates',async()=>{let attempt=0;const rows=await collectPages(async(page)=>{if(page===1){attempt++;return [{id:1},{id:2}];}return attempt===1?[{id:2},{id:3}]:[{id:3}];},r=>r.id,{pageSize:2,maxPages:4,attempts:2});assert.deepEqual(rows.map(r=>r.id),[1,2,3]);assert.equal(attempt,2);});
 test('persistent page overlap or pagination overflow fails closed',async()=>{await assert.rejects(collectPages(async()=>[{id:1}],r=>r.id,{pageSize:1,maxPages:3,attempts:2}),/GITHUB_PAGINATION_UNSTABLE/);await assert.rejects(collectPages(async(p)=>[{id:p}],r=>r.id,{pageSize:1,maxPages:2,attempts:2}),/PAGINATION_LIMIT/);});
+
+test('enrichExperienceLots adds criteria to LOTs 4-13 and 17-19',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'X-LOT-04',alias:'OSINT-04',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-05',alias:'OSINT-05',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-17',alias:'OSINT-17',status:'NOT_AUTOMATICALLY_REFRESHED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-00',alias:'OSINT-00',status:'IDENTITY_RECORDED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+  ]}}};
+  const result=enrichExperienceLots(exp);
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].certificationCriteria.length,4);
+  assert.equal(result.framework.identityAndTracking.logicalLots[1].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'AUTO_REFRESH_PROVEN');
+  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'IDENTITY_RECORDED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[3].certificationCriteria,undefined);
+  assert.equal(result.framework.identityAndTracking.lotEnrichmentPerformed,true);
+});
+
+test('enrichExperienceLots does not overwrite existing criteria',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'X-LOT-04',status:'CUSTOM',certificationCriteria:[{id:'CUSTOM-01'}]},
+  ]}}};
+  const result=enrichExperienceLots(exp);
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'CUSTOM');
+  assert.deepEqual(result.framework.identityAndTracking.logicalLots[0].certificationCriteria,[{id:'CUSTOM-01'}]);
+});
+
+test('enrichExperienceLots handles missing framework gracefully',()=>{
+  assert.deepEqual(enrichExperienceLots({}),{});
+  assert.deepEqual(enrichExperienceLots(null),null);
+});
