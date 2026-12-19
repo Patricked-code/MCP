@@ -51,7 +51,7 @@ const validNumber=x=>Number.isSafeInteger(x)&&x>0;
 const timeOrNull=x=>{check(x==null||typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x),'INVALID_TIMESTAMP');return x??null;};
 const state=x=>{check(x==='open'||x==='closed','STATE_INVALID');return x;};
 const sortRecords=a=>{check(new Set(a.map(x=>x.number)).size===a.length,'DUPLICATE_GITHUB_RECORD');return a.sort((a,b)=>a.number-b.number);};
-export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[]}){
+export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null}){
   check(SHA.test(head)&&SHA.test(treeSha)&&evidence?.evidenceHead===head&&DIGEST.test(evidence.sourceDigest),'EVIDENCE_HEAD_MISMATCH');
   check(Array.isArray(evidence.contradictions)&&!evidence.contradictions.length,'EVIDENCE_CONTRADICTIONS');
   check(Array.isArray(tree)&&tree.length<=5000&&new Set(tree.map(e=>e.path)).size===tree.length,'TREE_INVALID');
@@ -70,9 +70,10 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
   const issueIndex=sortRecords(issues.filter(i=>!i.pull_request).map(i=>{check(validNumber(i.number),'ISSUE_INVALID');return {number:i.number,state:state(i.state),closedAt:timeOrNull(i.closed_at),updatedAt:timeOrNull(i.updated_at),url:'https://github.com/'+REPO+'/issues/'+i.number};}));
   const branchIndex=branches.filter(b=>typeof b.name==='string'&&/^[A-Za-z0-9._/-]{1,240}$/.test(b.name)&&b.name!==BRANCH).map(b=>{check(SHA.test(b.commit?.sha),'BRANCH_INVALID');return {name:b.name,sha:b.commit.sha,protected:b.protected===true};}).sort((a,b)=>cmp(a.name,b.name));
   const openPrs=prs.filter(p=>p.state==='open');
-  const workPullRequests=openPrs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'WORK_PR_INVALID');return {number:p.number,title:typeof p.title==='string'?p.title:'',state:'open',headSha:p.head.sha,updatedAt:timeOrNull(p.updated_at),base:typeof p.base?.ref==='string'?p.base.ref:'unknown',draft:p.draft===true};}).sort((a,b)=>a.number-b.number);
+  const workPullRequests=openPrs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'WORK_PR_INVALID');return {number:p.number,title:typeof p.title==='string'?p.title:'',state:'open',head:typeof p.head?.ref==='string'?p.head.ref:'unknown',headSha:p.head.sha,updatedAt:timeOrNull(p.updated_at),base:typeof p.base?.ref==='string'?p.base.ref:'unknown',draft:p.draft===true};}).sort((a,b)=>a.number-b.number);
   const targetBranches=[...new Set(workPullRequests.map(p=>p.base))].sort(cmp);
-  const workContext={sourceCommit:head,pullRequests:workPullRequests,coverage:{openPullRequests:workPullRequests.length,targetBranches,draftCount:workPullRequests.filter(p=>p.draft).length,observedAt:new Date().toISOString().replace(/\.\d+Z$/,'Z')}};
+  const stableDate=commitDate?new Date(commitDate).toISOString().replace(/\.\d+Z$/,'Z'):new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  const workContext={sourceCommit:head,pullRequests:workPullRequests,coverage:{openPullRequests:workPullRequests.length,targetBranches,draftCount:workPullRequests.filter(p=>p.draft).length,observedAt:stableDate}};
   check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
   const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
   const authorities=['AGENTS.md','CLAUDE.md','README.md','SUIVI.md','docs/governance/program-backlog-convergence.json','docs/governance/mcp-priority-convergence-map-20261015.json','.mcp/function-cartography.json','.mcp/branch-governance.json','.mcp/github-first-operational-policy.json','scripts/current-state-evidence.mjs','docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md'].filter(p=>paths.has(p));
@@ -178,8 +179,9 @@ async function generate(root,output,preview=false){
   const http=JSON.parse(execFileSync(process.execPath,['--import','tsx','scripts/emit-function-cartography.ts','--http-runtime'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024,env}));
   const prs=await list('/pulls?state=all&sort=created&direction=asc',r=>r.number),issues=await list('/issues?state=all&sort=created&direction=asc',r=>r.number),branches=await list('/branches',r=>r.name);
   const history=git(['log','--first-parent','--format=%H','--max-count=10000',head]).trim().split('\n').filter(Boolean);
+  const commitDate=git(['log','-1','--format=%cI',head]).trim();
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history});verifyBundle(out);
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate});verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);

@@ -18,9 +18,9 @@ test('generated branch excluded from work metadata to avoid recursive refresh',(
 test('WORK_CONTEXT generated from PR data with correct fields and coverage',()=>{
   const f=fixture();
   f.prs=[
-    {number:1,state:'open',draft:true,head:{sha:h},base:{ref:'main'},title:'Draft PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null},
-    {number:2,state:'open',draft:false,head:{sha:h},base:{ref:'main'},title:'Ready PR',updated_at:'2026-12-19T11:00:00Z',merged_at:null},
-    {number:3,state:'closed',draft:false,head:{sha:h},base:{ref:'main'},title:'Closed PR',updated_at:'2026-12-19T09:00:00Z',merged_at:'2026-12-19T09:30:00Z'},
+    {number:1,state:'open',draft:true,head:{sha:h,ref:'feature/draft-branch'},base:{ref:'main'},title:'Draft PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null},
+    {number:2,state:'open',draft:false,head:{sha:h,ref:'feature/ready-branch'},base:{ref:'main'},title:'Ready PR',updated_at:'2026-12-19T11:00:00Z',merged_at:null},
+    {number:3,state:'closed',draft:false,head:{sha:h,ref:'feature/closed-branch'},base:{ref:'main'},title:'Closed PR',updated_at:'2026-12-19T09:00:00Z',merged_at:'2026-12-19T09:30:00Z'},
   ];
   const b=buildBundle(f);
   const wc=JSON.parse(b['discovery/WORK_CONTEXT.json']);
@@ -29,7 +29,9 @@ test('WORK_CONTEXT generated from PR data with correct fields and coverage',()=>
   assert.deepEqual(wc.pullRequests.map(p=>p.number),[1,2]);
   assert.equal(wc.pullRequests[0].draft,true);
   assert.equal(wc.pullRequests[1].draft,false);
+  assert.equal(wc.pullRequests[0].head,'feature/draft-branch');
   assert.equal(wc.pullRequests[0].headSha,h);
+  assert.equal(wc.pullRequests[1].head,'feature/ready-branch');
   assert.equal(wc.pullRequests[0].base,'main');
   assert.equal(wc.pullRequests[0].state,'open');
   assert.equal(wc.coverage.openPullRequests,2);
@@ -37,6 +39,29 @@ test('WORK_CONTEXT generated from PR data with correct fields and coverage',()=>
   assert.deepEqual(wc.coverage.targetBranches,['main']);
   assert.ok(wc.coverage.observedAt);
   verifyBundle(b);
+});
+
+test('WORK_CONTEXT head defaults to unknown when head.ref is missing',()=>{
+  const f=fixture();
+  f.prs=[{number:10,state:'open',draft:false,head:{sha:h},base:{ref:'main'},title:'No ref PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null}];
+  const b=buildBundle(f);
+  const wc=JSON.parse(b['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.pullRequests[0].head,'unknown');
+  assert.equal(wc.pullRequests[0].headSha,h);
+  verifyBundle(b);
+});
+
+test('no-delta cycle produces identical output with commitDate',()=>{
+  const f=fixture();
+  f.prs=[{number:1,state:'open',draft:false,head:{sha:h,ref:'feat/x'},base:{ref:'main'},title:'PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null}];
+  f.commitDate='2026-12-19T12:00:00+01:00';
+  const b1=buildBundle(f);
+  const b2=buildBundle(f);
+  assert.deepEqual(Object.keys(b1).sort(),Object.keys(b2).sort());
+  for(const k of Object.keys(b1))assert.equal(b1[k],b2[k],'content mismatch in '+k);
+  const wc=JSON.parse(b1['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.coverage.observedAt,'2026-12-19T11:00:00Z');
+  verifyBundle(b1);
 });
 
 const ruleFixture=()=>({id:1,name:'protect-mcp-knowledge-history',source_type:'Repository',source:'Patricked-code/MCP',target:'branch',enforcement:'active',updated_at:'2026-12-17T01:35:50.440+01:00',conditions:{ref_name:{include:['refs/heads/mcp/state/current'],exclude:[]}},rules:[{type:'non_fast_forward'},{type:'deletion'}],bypass_actors:[],current_user_can_bypass:'never'});
