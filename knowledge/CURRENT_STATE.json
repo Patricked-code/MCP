@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "PUBLIC_SOURCE_KNOWLEDGE_PROJECTION",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "b89b125382c5d78ab917f5d20b9b6d8fb2a3745e",
-  "sourceTree": "a06ab6f45988bf2f89422a22311d7b1da00cebc6",
-  "evidenceDigest": "a57829d97ea733f5753b64eb2c2061ce5fe5f150311e580480a910afe96ebe62",
+  "sourceCommit": "addb32b8581c99ea6058ea66417cf7182da9ef9f",
+  "sourceTree": "106f8eb2977c608cfcbcaa3d75066d21684f9db9",
+  "evidenceDigest": "7ed1a12f01060f4a7d7cfa5f8f2c8af3b7fcc1fddcc84bb31cca717a09fed3c5",
   "coverage": {
     "gitTree": "EXACT_COMMIT",
     "indexed": 1051,
@@ -21,9 +21,9 @@
     "tests": 271,
     "tools": 171,
     "httpTools": 172,
-    "pr": 400,
+    "pr": 401,
     "issues": 148,
-    "branches": 341,
+    "branches": 342,
     "symbols": 15830,
     "callCandidates": 42324,
     "testImports": 334
@@ -31,47 +31,47 @@
   "authorities": [
     {
       "path": "AGENTS.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/AGENTS.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/AGENTS.md"
     },
     {
       "path": "CLAUDE.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/CLAUDE.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/CLAUDE.md"
     },
     {
       "path": "README.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/README.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/README.md"
     },
     {
       "path": "SUIVI.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/SUIVI.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/SUIVI.md"
     },
     {
       "path": "docs/governance/program-backlog-convergence.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/docs/governance/program-backlog-convergence.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/governance/program-backlog-convergence.json"
     },
     {
       "path": "docs/governance/mcp-priority-convergence-map-20261015.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/docs/governance/mcp-priority-convergence-map-20261015.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/governance/mcp-priority-convergence-map-20261015.json"
     },
     {
       "path": ".mcp/function-cartography.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/.mcp/function-cartography.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/function-cartography.json"
     },
     {
       "path": ".mcp/branch-governance.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/.mcp/branch-governance.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/branch-governance.json"
     },
     {
       "path": ".mcp/github-first-operational-policy.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/.mcp/github-first-operational-policy.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/.mcp/github-first-operational-policy.json"
     },
     {
       "path": "scripts/current-state-evidence.mjs",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/scripts/current-state-evidence.mjs"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/scripts/current-state-evidence.mjs"
     },
     {
       "path": "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/b89b125382c5d78ab917f5d20b9b6d8fb2a3745e/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/addb32b8581c99ea6058ea66417cf7182da9ef9f/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md"
     }
   ],
   "indexes": [
@@ -84,14 +84,14 @@
     "discovery/WORK_CONTEXT.json"
   ],
   "indexDigests": {
-    "ARCHITECTURE_INDEX.json": "ed57c7e321ed1c56fff960ce8c9a77d378bd8c895dc904c9f1dcc326758441e7",
-    "CAPABILITY_INDEX.json": "540e6b9331ea057e7ab39787f339b0df78a4c5e77d9e330476d4672d5a160547",
-    "CONTINUITY_INDEX.json": "8bc08a85902447241230e9f3ebafd04716a9897fbc72ac568fdd12f2e51fa1bd",
-    "GITHUB_WORK_INDEX.json": "49418681714b2b4b23f51bf04eea07e47ca19bf8daf7c973156a375e5f3b81ec",
-    "HISTORY_INDEX.json": "96123ccab36e543459122fd894e3ed0a7af685be49c35fce052ed298f75d6de8",
-    "SOURCE_INDEX.json": "699eab12bf3791bbafd94ae4ab93b576c8a7d50b2c35089e5edc689483830bad",
-    "START_HERE.md": "9f277a78aeea1092e9f80cc03d465043e00da8d9147eb583b4e0eafd48f238c8",
-    "discovery/WORK_CONTEXT.json": "77b2048b2e35ce44a30ee819800cf11daa96c55ee683b9658954b75bf8076b42"
+    "ARCHITECTURE_INDEX.json": "341e18c2b0461926a5b6c5e6c353d45e2b81072a8e0ce5d0d9e88f19d290dcaa",
+    "CAPABILITY_INDEX.json": "903aa5af8df555ff06d88238e9c6564018e3707978b4eb42d21b98e5744f830c",
+    "CONTINUITY_INDEX.json": "75167813e7dce41274a477d1f550d6f188aa0afe949e29ac5855a6d1457411cc",
+    "GITHUB_WORK_INDEX.json": "5754b48e9e64fd87c03c6616613bb26455942ceb1aa5bfc03331d0bbb08ca81a",
+    "HISTORY_INDEX.json": "5f5fa5fc88f2dda1167b2f3fb74e501eef9f0137cf52e90f39630b6ac3d9e5f6",
+    "SOURCE_INDEX.json": "bbb4c66e62d2021eb9c77327e706b93ab13870566a58c604ae5e7565ced082a5",
+    "START_HERE.md": "bd11bbd8a65803ca7553e7c5475f4243336bad8e5ef9c88deb31cdcadd33ea22",
+    "discovery/WORK_CONTEXT.json": "05f2fd561e79440959ac4a410f166a4a275e88301d00d0ac449fc70ee25d8324"
   },
   "liveReadOrder": [
     "ping",
@@ -100,5 +100,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "9a5b826f5379d04714cd840d9dd279425dbca844ad8fd1c55eee04632c26de94"
+  "projectionDigest": "62534f2bfd851c4b6233de1f8fa4897cefc30560b9ba4bc69927309deae5fee8"
 }
