@@ -21,17 +21,18 @@
   - CP-008 posté (ID 7860767726).
   - Publisher cold-start analysé : START_HERE.md générique par conception, 5 docs OSINT matchent CONTINUITY_INDEX.
   - CP-009 posté (ID 7860842719) — pre-delivery status.
+  - **MCP OAuth reconnecté** : V1794 CURRENT FULLY_ALIGNED healthy.
+  - `mcp_rejoin_continuity` → **PARTIAL** : 14 docs VERIFIED, 6 checkpoints, 2 décisions.
+  - TC-27 → **PASS**, OSINT-03 → **CERTIFIED**, TC-34 → **20/20 certifiable**.
+  - **Matrice mise à jour : 32/35 PASS, 2 PARTIAL (PR reviews), 20/20 LOTs certifiables.**
 
 ## Blocages
 
-- MCP OAuth expiré : OSINT-03 (rapprochement runtime) non re-vérifié.
 - PR #539 en attente de revue propriétaire (WORK_CONTEXT alignment).
 - PR #540 en attente de revue propriétaire (documentary enrichment).
 
 ## Prochaines actions
 
 1. Merge PR #539 et #540 (propriétaire).
-2. Reconnexion MCP OAuth → re-vérifier `mcp_rejoin_continuity` PARTIAL et runtime state.
-3. Après reconnexion : OSINT-03 → CERTIFIED, TC-27 PASS.
-4. Après reviews : TC-04 PASS, TC-20 PASS.
-5. Checkpoint terminal et clôture du chantier selon §19.
+2. Après reviews : TC-04 PASS, TC-20 PASS → 34/35 PASS.
+3. Checkpoint terminal CP-010 et clôture du chantier selon §19.

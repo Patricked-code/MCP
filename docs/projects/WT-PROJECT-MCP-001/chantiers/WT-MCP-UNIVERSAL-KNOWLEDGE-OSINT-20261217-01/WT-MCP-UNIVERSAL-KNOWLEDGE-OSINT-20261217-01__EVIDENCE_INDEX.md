@@ -73,7 +73,7 @@
 
 ## Matrice de certification terminale LOT-18 (mandate §18)
 
-**30/35 PASS, 4 PARTIAL, 1 IN_PROGRESS → après audit LOT: 19/20 certifiable**
+**32/35 PASS, 2 PARTIAL, 1 updated → après audit LOT: 20/20 certifiable**
 
 | Critère | Statut |
 |---------|--------|
@@ -82,9 +82,9 @@
 | TC-05..19 Couverture, architecture, fonctions, tests, CI | PASS |
 | TC-20 Revues | PARTIAL (PRs #539/#540 pending) |
 | TC-21..26 Publisher, cycles, préservation, cold-start | PASS |
-| TC-27 Rapprochement runtime | PARTIAL (MCP OAuth expiré) |
+| TC-27 Rapprochement runtime | **PASS** (V1794 FULLY_ALIGNED, rejoin PARTIAL) |
 | TC-28..33 Données privées, inconnues, non-régression, continuité | PASS |
-| TC-34 Critères sortie LOT | 19/20 certifiable (OSINT-03 blocked) |
+| TC-34 Critères sortie LOT | **20/20 certifiable** (OSINT-03 unblocked by OAuth reconnect) |
 | TC-35 Preuves terminales | CP-008 posted |
 
 ## Preuves complémentaires
@@ -93,6 +93,8 @@
 |-----------|------|--------|----------|
 | PR #540 | Documentary enrichment | main | Draft, CI green |
 | CP-008 | Terminal certification | GitHub #529 | Posted, ID 7860767726 |
-| MCP ping | Runtime verification | V1783 CURRENT | FULLY_ALIGNED (historical, OAuth expired) |
+| MCP ping | Runtime verification | V1794 CURRENT | FULLY_ALIGNED, healthy |
+| mcp_reconcile_governed_context | Runtime reconciliation | V1794 | CURRENT FULLY_ALIGNED |
+| mcp_rejoin_continuity | Continuity resolution | PARTIAL | 14 docs VERIFIED, 6 checkpoints, 2 decisions |
 | CP-009 | Pre-delivery status | GitHub #529 | Posted, ID 7860842719 |
 | Publisher analysis | Cold-start path | scripts/knowledge-projection.mjs | 5 OSINT docs match CONTINUITY_INDEX pattern |
