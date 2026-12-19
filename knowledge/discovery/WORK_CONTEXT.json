@@ -18,7 +18,8 @@
       "state": "open",
       "headSha": "0063337bfebfbee07857cfe8f8c73b650bfbfcfa",
       "updatedAt": "2026-12-19T17:36:33Z",
-      "base": "mcp/state/current"
+      "base": "mcp/state/current",
+      "draft": true
     },
     {
       "number": 520,
@@ -26,23 +27,26 @@
       "state": "open",
       "headSha": "2cbd428b594ff0a8f94ad83c8398db0924473c9b",
       "updatedAt": "2026-12-10T18:59:59Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 518,
-      "title": "feat(iam): WT-IAM credential access registry \u2014 initial additive projection (#441)",
+      "title": "feat(iam): WT-IAM credential access registry — initial additive projection (#441)",
       "state": "open",
       "headSha": "50ffbfcc01e579d4a6426f68b8dcb3867622d44c",
       "updatedAt": "2026-12-16T22:40:07Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 514,
-      "title": "feat(mcpwork): 00\u201310 capability production module (#235)",
+      "title": "feat(mcpwork): 00–10 capability production module (#235)",
       "state": "open",
       "headSha": "1368c1399476324595a030bc794f88009eca24de",
       "updatedAt": "2026-12-16T20:13:33Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 513,
@@ -50,7 +54,8 @@
       "state": "open",
       "headSha": "0d77abcb5463873dfa1cf844871dc68544265046",
       "updatedAt": "2026-12-16T20:05:19Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 510,
@@ -58,7 +63,8 @@
       "state": "open",
       "headSha": "157cb5e87fcf82137939115908b1b037af36dfa3",
       "updatedAt": "2026-12-17T00:20:39Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 457,
@@ -66,7 +72,8 @@
       "state": "open",
       "headSha": "65bddfc8f6da727654deac93253fb116f55ee89f",
       "updatedAt": "2026-11-24T03:02:15Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 456,
@@ -74,7 +81,8 @@
       "state": "open",
       "headSha": "646cefc46e1a03abfdaeca9f0eda9d327cd254b9",
       "updatedAt": "2026-11-24T03:02:13Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 455,
@@ -82,7 +90,8 @@
       "state": "open",
       "headSha": "7314622ca4bc6619aa961bf256905354d20616d3",
       "updatedAt": "2026-11-24T03:02:12Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 454,
@@ -90,7 +99,8 @@
       "state": "open",
       "headSha": "b702910106440db43531e7e32d449a56fd554f30",
       "updatedAt": "2026-11-24T03:02:09Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 450,
@@ -98,7 +108,8 @@
       "state": "open",
       "headSha": "cbdc77f3756dfabead9eea90ee29f15510a4a820",
       "updatedAt": "2026-11-22T13:25:35Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 438,
@@ -106,7 +117,8 @@
       "state": "open",
       "headSha": "977ce3e999bc3364e7f45a778d9d2697e046eb3e",
       "updatedAt": "2026-11-21T20:42:49Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 437,
@@ -114,15 +126,17 @@
       "state": "open",
       "headSha": "9489f8bcdc10801707a6fbb921ddab996a47973c",
       "updatedAt": "2026-11-21T20:42:46Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 436,
-      "title": "feat(registry): scoped GitHub Insights observation contract (RG-036\u2013RG-039)",
+      "title": "feat(registry): scoped GitHub Insights observation contract (RG-036–RG-039)",
       "state": "open",
       "headSha": "4f8799d632ac4d0a8cf034b70d7d595703a05c4c",
       "updatedAt": "2026-11-21T22:40:02Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 435,
@@ -130,7 +144,8 @@
       "state": "open",
       "headSha": "024c7a5020bda1f870ceba90d870b0396f1e4b50",
       "updatedAt": "2026-11-21T19:42:53Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 433,
@@ -138,47 +153,53 @@
       "state": "open",
       "headSha": "fdd073effadf8a60822e4213b4f3875ca0c389d9",
       "updatedAt": "2026-11-21T19:24:09Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 432,
-      "title": "feat(registry-cockpit): protected live GitRegistry + Task Queue browser (RG-025\u2013RG-028)",
+      "title": "feat(registry-cockpit): protected live GitRegistry + Task Queue browser (RG-025–RG-028)",
       "state": "open",
       "headSha": "43252967d009640358f2d02316825f61d65a8616",
       "updatedAt": "2026-11-24T11:58:18Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 420,
-      "title": "feat(cug): v\u00e9rifier la couverture r\u00e9elle des installations \u2014 B2",
+      "title": "feat(cug): vérifier la couverture réelle des installations — B2",
       "state": "open",
       "headSha": "be62773ff455fa80c7fb1edeffbde11246b2976d",
       "updatedAt": "2026-11-20T17:12:22Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 413,
-      "title": "docs(cug): dossier de continuit\u00e9 propre au chantier",
+      "title": "docs(cug): dossier de continuité propre au chantier",
       "state": "open",
       "headSha": "a5cb12995d6ed3bd3e64e75e2d0a7db5b35e6099",
       "updatedAt": "2026-11-20T08:24:15Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 395,
-      "title": "feat(governance): s\u00e9lection des sessions et transport MCP, pr\u00e9flights S2, sauvegarde Git priv\u00e9e",
+      "title": "feat(governance): sélection des sessions et transport MCP, préflights S2, sauvegarde Git privée",
       "state": "open",
       "headSha": "d15fb8762f22d6bab46c251e1bb1b159589dbee4",
       "updatedAt": "2026-11-24T11:58:19Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 390,
-      "title": "docs(migration): audit r\u00e9el S1/S2, saturation 96 %, matrice de nettoyage gouvern\u00e9e",
+      "title": "docs(migration): audit réel S1/S2, saturation 96 %, matrice de nettoyage gouvernée",
       "state": "open",
       "headSha": "54536f21ac19293e89639550e0d897f90145df8a",
       "updatedAt": "2026-11-10T07:33:59Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 389,
@@ -186,31 +207,35 @@
       "state": "open",
       "headSha": "23337610a33300e395bd869388c3bbb0f1a1e37c",
       "updatedAt": "2026-11-14T02:39:41Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 379,
-      "title": "docs(governance): index provisoire des documents et p\u00e9rim\u00e8tres MCP",
+      "title": "docs(governance): index provisoire des documents et périmètres MCP",
       "state": "open",
       "headSha": "b7b07daae5b0daa558832bd344d1e48826465b52",
       "updatedAt": "2026-11-07T13:48:04Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 378,
-      "title": "docs(architecture): registre versionn\u00e9 des 189 branches et fichiers de main",
+      "title": "docs(architecture): registre versionné des 189 branches et fichiers de main",
       "state": "open",
       "headSha": "9221acf071b9a1fd697fdfccc29f76d0b87b0a69",
       "updatedAt": "2026-11-07T08:43:10Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 374,
-      "title": "docs(global-work): index GWC, UAC et Program Backlog V2 sans autorit\u00e9 parall\u00e8le",
+      "title": "docs(global-work): index GWC, UAC et Program Backlog V2 sans autorité parallèle",
       "state": "open",
       "headSha": "95c5c0562bfeb23a60d78971392322113c4fc5b8",
       "updatedAt": "2026-11-05T05:03:10Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 373,
@@ -218,7 +243,8 @@
       "state": "open",
       "headSha": "7e5b6a2c623684cdecdd7a917d6c4b7871f97674",
       "updatedAt": "2026-11-05T05:03:04Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 372,
@@ -226,7 +252,8 @@
       "state": "open",
       "headSha": "6516b4ab6d320739016f0229e75afbf51de324c5",
       "updatedAt": "2026-11-05T05:05:00Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 371,
@@ -234,7 +261,8 @@
       "state": "open",
       "headSha": "dbe022d545fc1afa2e18c2695de83159d7d08db1",
       "updatedAt": "2026-11-03T07:09:08Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 369,
@@ -242,7 +270,8 @@
       "state": "open",
       "headSha": "f418e06f3a8ffa293d6670c7e5cf1fe528ad60af",
       "updatedAt": "2026-11-05T12:50:09Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 364,
@@ -250,7 +279,8 @@
       "state": "open",
       "headSha": "2aee2c6af929ad77783776ddcbb6d800ba1ff75e",
       "updatedAt": "2026-10-30T17:44:16Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 362,
@@ -258,23 +288,26 @@
       "state": "open",
       "headSha": "1124494cc06f13b278633c261e0942c6ac2667b7",
       "updatedAt": "2026-10-30T06:56:09Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 356,
-      "title": "docs(history): dossier historique int\u00e9gral Governed Deploy / provisioning universel \u2014 premi\u00e8re collecte v\u00e9rifiable",
+      "title": "docs(history): dossier historique intégral Governed Deploy / provisioning universel — première collecte vérifiable",
       "state": "open",
       "headSha": "c7d7b44b1fedf1954e63b0d921f992362daae4b3",
       "updatedAt": "2026-10-30T17:40:11Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 354,
-      "title": "GWC PRECODE candidate build \u2014 phase F happy path and beyond",
+      "title": "GWC PRECODE candidate build — phase F happy path and beyond",
       "state": "open",
       "headSha": "c4bd277495176de8adfb7c436a54f4b009968e68",
       "updatedAt": "2026-10-29T22:00:40Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 353,
@@ -282,7 +315,8 @@
       "state": "open",
       "headSha": "0234a2ae3708d92993a2dc9b798b0ac95633ced1",
       "updatedAt": "2026-10-30T06:52:51Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 352,
@@ -290,7 +324,8 @@
       "state": "open",
       "headSha": "ed8bc5f0463a52b87b3b7e90e9fc2f5548894760",
       "updatedAt": "2026-10-30T06:52:49Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 351,
@@ -298,7 +333,8 @@
       "state": "open",
       "headSha": "58bcf5764e79f16c69301ec923b691e2a844953e",
       "updatedAt": "2026-10-30T01:25:25Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 348,
@@ -306,7 +342,8 @@
       "state": "open",
       "headSha": "4b440785e0a02024ee614d68c6ab68f0200d19fe",
       "updatedAt": "2026-10-23T01:25:14Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 330,
@@ -314,7 +351,8 @@
       "state": "open",
       "headSha": "cccbece4f3af3dd12cb7d1f7004f9a381538f381",
       "updatedAt": "2026-10-22T18:15:38Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 321,
@@ -322,7 +360,8 @@
       "state": "open",
       "headSha": "4e81a6482d1d304f536f25095a97a3e385cbb2ee",
       "updatedAt": "2026-10-21T19:05:26Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 320,
@@ -330,7 +369,8 @@
       "state": "open",
       "headSha": "05db818aa8d785c57e968ebe39d3d9e44bf7959c",
       "updatedAt": "2026-12-10T08:14:45Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 319,
@@ -338,7 +378,8 @@
       "state": "open",
       "headSha": "2cadba36a5e9271d155deb83b0aa021e3347c569",
       "updatedAt": "2026-10-28T04:55:54Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 305,
@@ -346,7 +387,8 @@
       "state": "open",
       "headSha": "0d4b0d513e05ceb89b3b5eeb3e701bf9acde28e4",
       "updatedAt": "2026-10-16T16:04:52Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 207,
@@ -354,7 +396,8 @@
       "state": "open",
       "headSha": "2640e48fec1f54781e1d54b081e877d19d561eea",
       "updatedAt": "2026-12-18T21:06:29Z",
-      "base": "main"
+      "base": "main",
+      "draft": false
     },
     {
       "number": 90,
@@ -362,7 +405,8 @@
       "state": "open",
       "headSha": "b18f419a7b00ee5ccdd7688a6654ed9ac4330478",
       "updatedAt": "2026-09-15T02:11:52Z",
-      "base": "mcp/git-github-control-plane-foundation-20260915"
+      "base": "mcp/git-github-control-plane-foundation-20260915",
+      "draft": true
     },
     {
       "number": 89,
@@ -370,7 +414,8 @@
       "state": "open",
       "headSha": "5bc82c175311a76c2b70ec1b55ecc659ac692549",
       "updatedAt": "2026-10-16T16:04:56Z",
-      "base": "mcp/github-admin-repository-create-20260915"
+      "base": "mcp/github-admin-repository-create-20260915",
+      "draft": true
     },
     {
       "number": 88,
@@ -378,7 +423,8 @@
       "state": "open",
       "headSha": "d5eb87c46b458f0c061d2b4dc3af0e7ba2d51993",
       "updatedAt": "2026-09-15T01:41:35Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 86,
@@ -386,7 +432,8 @@
       "state": "open",
       "headSha": "5f54b78c87ae3a5e8a402ac80af42355a7f4ec08",
       "updatedAt": "2026-09-14T23:17:34Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     },
     {
       "number": 85,
@@ -394,7 +441,8 @@
       "state": "open",
       "headSha": "490d58597e4df0b133effd1825ababaa92f6463a",
       "updatedAt": "2026-09-14T20:41:49Z",
-      "base": "main"
+      "base": "main",
+      "draft": true
     }
   ]
 }
