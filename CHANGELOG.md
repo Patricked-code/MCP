@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-02 — Candidat : six outils d'analyse des dépendances (#235)
+
+- Ajoute les lectures `mcp_get_task_dependency_graph`, `mcp_analyze_task_dependencies`, `mcp_detect_dependency_cycles`, `mcp_get_critical_path`, `mcp_get_task_dependencies`, `mcp_get_blocked_work` via la Task Queue existante. Cartographie standalone candidate 169 outils, runtime HTTP attendu 170. Aucun changement de comportement des mutations existantes.
+
 ## 2026-12-02 — Candidat CAT : huit projections de lecture
 
 Recherche, decouverte GD-U, version, comparaison de contrat/schema, couverture, diagnostic et correspondance release. Aucun nouveau moteur ni changement des droits. Candidat non encore deploye.

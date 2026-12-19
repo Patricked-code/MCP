@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-02 — Réutiliser la file gouvernée pour les dépendances (#235)
+
+**Décision** : six projections read-only d'un snapshot unique de la Task Queue (révision incluse), sans moteur de claim parallèle. Cycles par composantes fortement connexes itératives, chaîne la plus longue sans durée estimée ; refuser le calcul critique si cycle ou dépendance absente. La lecture ne prouve ni disponibilité client ni autorisation de mutation. Respect du profil externe GitHub-first et des périmètres concurrents.
+
 ## 2026-12-02 — Mutualiser les projections CAT
 
 Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.

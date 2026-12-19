@@ -1,5 +1,11 @@
 # SUIVI.md
 
+## 2026-12-02 — Lot candidat de six capacités de dépendances (#235)
+
+- MCP-CAP-0015/0016/0017/0020/0209/0210 : six lectures natives de la Governed Task Queue existante via `projectTaskDependencies`, sans nouveau stockage ni autorité. Graphe, analyse, cycles exacts, chaîne critique structurelle, dépendances directes et travaux bloqués ; résultats paginés et révision de source. Aucun claim ou droit déduit.
+- Preuve locale Node 22 : RED 8/8 (module absent), GREEN 8/8, typecheck strict du module réussi, blobs Git vérifiés. CI complète, fusion et certification serveur/client restent à obtenir au SHA exact. Préflight V1715 FULLY_ALIGNED ; 43 PR ouvertes examinées, aucun chevauchement sur quatre fichiers de code/tests ; documents et cartographie partagés à réconcilier.
+- **NEXT_ACTION** : contrôler CI, fusion protégée et Governed Deploy puis poursuivre les lots indépendants du catalogue commun.
+
 ## 2026-12-02 — Lot CAT groupe (#235)
 
 Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.

@@ -75,11 +75,17 @@ function capture(overrides: Record<string, unknown> = {}) {
   return { handlers, mutationCount: () => mutationCount, readyCount: () => readyCount };
 }
 
-test('registers queue reads plus four operational mutations', () => {
+test('registers queue and dependency reads plus four operational mutations', () => {
   const { handlers } = capture();
   assert.deepEqual([...handlers.keys()].sort(), [
+    'mcp_analyze_task_dependencies',
     'mcp_claim_next_governed_task',
+    'mcp_detect_dependency_cycles',
+    'mcp_get_blocked_work',
+    'mcp_get_critical_path',
     'mcp_get_governed_task',
+    'mcp_get_task_dependencies',
+    'mcp_get_task_dependency_graph',
     'mcp_get_work_queue',
     'mcp_materialize_program_blueprint',
     'mcp_reconcile_agent_intent',
@@ -301,4 +307,42 @@ test('exact task claim fails closed on queue CAS, ownership, scope or lock error
     assert.equal(calls.exact.length, 1);
     assert.equal(calls.next, 0);
   }
+});
+
+
+test('all six dependency tools use the visible revisioned queue without initialization or mutation', async () => {
+  const first = 'TASK-20261202-001';
+  const second = 'TASK-20261202-002';
+  const missing = 'TASK-20261202-099';
+  let reads = 0;
+  const { handlers, readyCount, mutationCount } = capture({
+    queue: { async listVisibleTasks() {
+      reads++;
+      return { storeRevision: 42, tasks: [
+        { taskId: first, status: 'DONE', dependencies: [] },
+        { taskId: second, status: 'READY', dependencies: [first, missing] }
+      ] };
+    } }
+  });
+  const call = async (name: string, input: unknown = {}) => {
+    const result = await handlers.get(name)!(input, EXTRA);
+    assert.equal(result.isError, undefined);
+    const body = JSON.parse(result.content[0].text).result;
+    assert.equal(body.storeRevision, 42);
+    assert.equal(body.authorizationInferred, false);
+    assert.equal(body.mutationPerformed, false);
+    return body;
+  };
+  assert.equal((await call('mcp_get_task_dependency_graph', { limit: 1 })).nextOffset, 1);
+  assert.equal((await call('mcp_analyze_task_dependencies')).missingDependencyEdgeCount, 1);
+  assert.deepEqual((await call('mcp_detect_dependency_cycles')).cycleTaskIds, []);
+  assert.equal((await call('mcp_get_critical_path')).status, 'UNAVAILABLE');
+  assert.equal((await call('mcp_get_task_dependencies', { taskId: second })).dependenciesSatisfied, false);
+  assert.equal((await call('mcp_get_blocked_work')).tasks[0].taskId, second);
+  const absent = await handlers.get('mcp_get_task_dependencies')!({ taskId: missing }, EXTRA);
+  assert.equal(absent.isError, true);
+  assert.equal(JSON.parse(absent.content[0].text).error.code, 'TASK_NOT_FOUND');
+  assert.equal(reads, 7);
+  assert.equal(readyCount(), 0);
+  assert.equal(mutationCount(), 0);
 });
