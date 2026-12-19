@@ -470,16 +470,36 @@
       "updatedAt": "2026-12-10T18:59:59Z",
       "base": "main",
       "draft": false
+    },
+    {
+      "number": 551,
+      "title": "docs(mcp): réconcilier l’état de production a4534baf8cb0",
+      "state": "open",
+      "head": "mcp/docs-reconcile-a4534baf8cb00819ea81b36b7abcfdf50b7e018f",
+      "headSha": "bc36eaabf085c9bf4d680dc8af6c999b9f113fba",
+      "updatedAt": "2026-12-19T22:00:34Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 552,
+      "title": "fix(publisher): regenerate OSINT_RELATIONS.mmd during publication",
+      "state": "open",
+      "head": "claude/great-ptolemy-evwq1b",
+      "headSha": "8e415fe233b72f067adfacd16d53fd6c32f08224",
+      "updatedAt": "2026-12-19T22:03:59Z",
+      "base": "main",
+      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 28,
+    "draftCount": 29,
     "observedAt": "2026-12-19T21:56:15Z"
   }
 }

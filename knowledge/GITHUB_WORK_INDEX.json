@@ -3618,6 +3618,24 @@
       "updatedAt": "2026-12-19T21:56:16Z",
       "head": "3c2dea59ac4d6981c98151a9c56a800e2f90315f",
       "url": "https://github.com/Patricked-code/MCP/pull/550"
+    },
+    {
+      "number": 551,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-19T22:00:34Z",
+      "head": "bc36eaabf085c9bf4d680dc8af6c999b9f113fba",
+      "url": "https://github.com/Patricked-code/MCP/pull/551"
+    },
+    {
+      "number": 552,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-19T22:03:59Z",
+      "head": "8e415fe233b72f067adfacd16d53fd6c32f08224",
+      "url": "https://github.com/Patricked-code/MCP/pull/552"
     }
   ],
   "issues": [
@@ -4612,7 +4630,7 @@
       "number": 529,
       "state": "closed",
       "closedAt": "2026-12-19T21:36:44Z",
-      "updatedAt": "2026-12-19T21:53:40Z",
+      "updatedAt": "2026-12-19T22:03:32Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4686,7 +4704,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "3c2dea59ac4d6981c98151a9c56a800e2f90315f",
+      "sha": "8e415fe233b72f067adfacd16d53fd6c32f08224",
       "protected": false
     },
     {
@@ -5377,6 +5395,11 @@
     {
       "name": "mcp/docs-reconcile-a24a4beb1ddb893b3b97d55ddd5b27c9718b661d",
       "sha": "62a06d2ab7567bac2d0b04f802a50440512f4cb1",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-a4534baf8cb00819ea81b36b7abcfdf50b7e018f",
+      "sha": "bc36eaabf085c9bf4d680dc8af6c999b9f113fba",
       "protected": false
     },
     {
