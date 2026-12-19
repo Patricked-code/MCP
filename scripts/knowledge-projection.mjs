@@ -10,7 +10,7 @@ const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
 const digest=s=>createHash('sha256').update(s).digest('hex');
-const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','SOURCE_INDEX.json','START_HERE.md'];
+const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','SOURCE_INDEX.json','START_HERE.md','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
 export const safePath=p=>typeof p==='string'&&p.length<=512&&/^[A-Za-z0-9_./ -]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)(?:\.env(?:\.|$)|secrets?|credentials?)(?:\/|$)/i.test(p);
 export function parseTree(raw){
@@ -69,6 +69,10 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
   const prIndex=sortRecords(prs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'PR_INVALID');return {number:p.number,state:state(p.state),draft:p.draft===true,mergedAt:timeOrNull(p.merged_at),updatedAt:timeOrNull(p.updated_at),head:p.head.sha,url:'https://github.com/'+REPO+'/pull/'+p.number};}));
   const issueIndex=sortRecords(issues.filter(i=>!i.pull_request).map(i=>{check(validNumber(i.number),'ISSUE_INVALID');return {number:i.number,state:state(i.state),closedAt:timeOrNull(i.closed_at),updatedAt:timeOrNull(i.updated_at),url:'https://github.com/'+REPO+'/issues/'+i.number};}));
   const branchIndex=branches.filter(b=>typeof b.name==='string'&&/^[A-Za-z0-9._/-]{1,240}$/.test(b.name)&&b.name!==BRANCH).map(b=>{check(SHA.test(b.commit?.sha),'BRANCH_INVALID');return {name:b.name,sha:b.commit.sha,protected:b.protected===true};}).sort((a,b)=>cmp(a.name,b.name));
+  const openPrs=prs.filter(p=>p.state==='open');
+  const workPullRequests=openPrs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'WORK_PR_INVALID');return {number:p.number,title:typeof p.title==='string'?p.title:'',state:'open',headSha:p.head.sha,updatedAt:timeOrNull(p.updated_at),base:typeof p.base?.ref==='string'?p.base.ref:'unknown',draft:p.draft===true};}).sort((a,b)=>a.number-b.number);
+  const targetBranches=[...new Set(workPullRequests.map(p=>p.base))].sort(cmp);
+  const workContext={sourceCommit:head,pullRequests:workPullRequests,coverage:{openPullRequests:workPullRequests.length,targetBranches,draftCount:workPullRequests.filter(p=>p.draft).length,observedAt:new Date().toISOString().replace(/\.\d+Z$/,'Z')}};
   check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
   const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
   const authorities=['AGENTS.md','CLAUDE.md','README.md','SUIVI.md','docs/governance/program-backlog-convergence.json','docs/governance/mcp-priority-convergence-map-20261015.json','.mcp/function-cartography.json','.mcp/branch-governance.json','.mcp/github-first-operational-policy.json','scripts/current-state-evidence.mjs','docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md'].filter(p=>paths.has(p));
@@ -79,7 +83,8 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'CAPABILITY_INDEX.json':{sourceCommit:head,profiles},
     'CONTINUITY_INDEX.json':{sourceCommit:head,documents:continuity,coverage:'DOCUMENT_PATHS_ONLY'},
     'GITHUB_WORK_INDEX.json':{sourceCommit:head,prs:prIndex,issues:issueIndex,branches:branchIndex,classification:'PUBLIC_METADATA_NOT_RUNTIME_TASK_AUTHORITY'},
-    'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'}
+    'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'},
+    'discovery/WORK_CONTEXT.json':workContext
   };
   const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
   out['START_HERE.md']=['# MCP — Connaissance globale permanente','','Source main exacte : '+head+'. Cette branche ne doit jamais être déployée.','Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorités',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## Reprise par ID','Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes nécessaires et vérifier l’admission, les collisions et les permissions. Aucun droit de mutation ou de déploiement n’est accordé.','','## Portes d’intervention existantes','Après consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur sélection explicite du propriétaire). L’intervention chirurgicale est une limitation du périmètre et non une troisième admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés. Voir les autorités AGENTS.md et le runbook ci-dessus.',''].join('\n');
@@ -176,12 +181,13 @@ async function generate(root,output,preview=false){
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
   const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history});verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
-  check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out))writeFileSync(resolve(output,k),v,{flag:'wx'});
+  check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
-  for(const k of readdirSync(output)){check([...INDEX,'CURRENT_STATE.json'].includes(k),'UNEXPECTED_ARTIFACT');const p=resolve(output,k),s=lstatSync(p);check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[k]=readFileSync(p,'utf8');}
+  const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
+  readOutputFiles(output);
   const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
   const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
   await main();
