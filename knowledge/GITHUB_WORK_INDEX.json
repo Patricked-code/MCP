@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "5b5c726fdad0efaf60c17aab803a4397344bec6a",
+  "sourceCommit": "afcd8cdeb97e90a0b096f4fdd42559f784e7a9b1",
   "prs": [
     {
       "number": 1,
@@ -3519,6 +3519,24 @@
       "updatedAt": "2026-12-19T02:29:44Z",
       "head": "18463791e76917fed99e214e7b504076d9b9bb28",
       "url": "https://github.com/Patricked-code/MCP/pull/536"
+    },
+    {
+      "number": 537,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T02:38:38Z",
+      "updatedAt": "2026-12-19T02:38:38Z",
+      "head": "f1413c5d1784939e7d099f8e0074046d19adfc53",
+      "url": "https://github.com/Patricked-code/MCP/pull/537"
+    },
+    {
+      "number": 538,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T02:45:48Z",
+      "updatedAt": "2026-12-19T02:45:48Z",
+      "head": "16ea2dea8de8d5b210715d8fd92b5716e9a0c9a5",
+      "url": "https://github.com/Patricked-code/MCP/pull/538"
     }
   ],
   "issues": [
@@ -4457,7 +4475,7 @@
       "number": 359,
       "state": "closed",
       "closedAt": "2026-10-30T06:07:07Z",
-      "updatedAt": "2026-12-17T05:24:40Z",
+      "updatedAt": "2026-12-19T02:51:43Z",
       "url": "https://github.com/Patricked-code/MCP/issues/359"
     },
     {
@@ -4513,7 +4531,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-19T02:30:00Z",
+      "updatedAt": "2026-12-19T02:52:00Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4741,7 +4759,7 @@
     },
     {
       "name": "main",
-      "sha": "5b5c726fdad0efaf60c17aab803a4397344bec6a",
+      "sha": "afcd8cdeb97e90a0b096f4fdd42559f784e7a9b1",
       "protected": true
     },
     {
@@ -5117,6 +5135,11 @@
     {
       "name": "mcp/docs-reconcile-18677def8dcf0aff1a0cc3649b1947eff6d812a7",
       "sha": "08c9e56663f87077c68c78519dc975db0cdc43f9",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-1b819c7cd6f15ab2ad7b8bce63b0a83e63bc0dd7",
+      "sha": "16ea2dea8de8d5b210715d8fd92b5716e9a0c9a5",
       "protected": false
     },
     {
@@ -5782,6 +5805,11 @@
     {
       "name": "mcp/osint-certification-529",
       "sha": "1f9978fca7d82fae93712fa643ac9733bdc20433",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-checkpoint-authority-529",
+      "sha": "f1413c5d1784939e7d099f8e0074046d19adfc53",
       "protected": false
     },
     {

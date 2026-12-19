@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "5b5c726fdad0efaf60c17aab803a4397344bec6a",
+  "sourceCommit": "afcd8cdeb97e90a0b096f4fdd42559f784e7a9b1",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -50726,447 +50726,453 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "seen",
+      "name": "journalIssue",
       "kind": "VariableDeclaration",
       "line": 368
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "seen",
+      "kind": "VariableDeclaration",
+      "line": 369
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "maxPages",
-      "kind": "VariableDeclaration",
-      "line": 370
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "pageSize",
-      "kind": "VariableDeclaration",
-      "line": 370
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "page",
       "kind": "VariableDeclaration",
       "line": 371
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "response",
+      "name": "pageSize",
+      "kind": "VariableDeclaration",
+      "line": 371
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "page",
       "kind": "VariableDeclaration",
       "line": 372
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "response",
+      "kind": "VariableDeclaration",
+      "line": 373
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "raw",
       "kind": "VariableDeclaration",
-      "line": 375
+      "line": 376
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "c",
       "kind": "VariableDeclaration",
-      "line": 376
+      "line": 377
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "u",
       "kind": "VariableDeclaration",
-      "line": 376
+      "line": 377
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "at",
       "kind": "VariableDeclaration",
-      "line": 378
+      "line": 379
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "body",
       "kind": "VariableDeclaration",
-      "line": 378
+      "line": 379
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "id",
       "kind": "VariableDeclaration",
-      "line": 378
+      "line": 379
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "heading",
       "kind": "VariableDeclaration",
-      "line": 383
+      "line": 384
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "headingSelector",
       "kind": "VariableDeclaration",
-      "line": 384
+      "line": 385
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "action",
       "kind": "VariableDeclaration",
-      "line": 386
+      "line": 387
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "versions",
       "kind": "VariableDeclaration",
-      "line": 389
+      "line": 390
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "MissionColdReadResult",
       "kind": "TypeAliasDeclaration",
-      "line": 419
+      "line": 420
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "recoverMissionFromGithub",
       "kind": "FunctionDeclaration",
-      "line": 437
+      "line": 438
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "requestedSelector",
       "kind": "VariableDeclaration",
-      "line": 442
+      "line": 443
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "offset",
       "kind": "VariableDeclaration",
-      "line": 445
+      "line": 446
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "limit",
       "kind": "VariableDeclaration",
-      "line": 446
+      "line": 447
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "observedAt",
       "kind": "VariableDeclaration",
-      "line": 451
+      "line": 452
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "meta",
       "kind": "VariableDeclaration",
-      "line": 453
+      "line": 454
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "ref",
       "kind": "VariableDeclaration",
-      "line": 459
+      "line": 460
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "gitRef",
       "kind": "VariableDeclaration",
-      "line": 460
+      "line": 461
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sha",
       "kind": "VariableDeclaration",
-      "line": 461
+      "line": 462
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "index",
       "kind": "VariableDeclaration",
-      "line": 465
+      "line": 466
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "inventory",
       "kind": "VariableDeclaration",
-      "line": 466
+      "line": 467
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parsed",
       "kind": "VariableDeclaration",
-      "line": 468
+      "line": 469
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "entries",
       "kind": "VariableDeclaration",
-      "line": 469
+      "line": 470
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "found",
       "kind": "VariableDeclaration",
-      "line": 472
+      "line": 473
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "path",
       "kind": "VariableDeclaration",
-      "line": 473
+      "line": 474
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "match",
       "kind": "VariableDeclaration",
-      "line": 475
+      "line": 476
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "notFound",
       "kind": "VariableDeclaration",
-      "line": 478
+      "line": 479
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "projectUids",
       "kind": "VariableDeclaration",
-      "line": 492
+      "line": 493
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parents",
       "kind": "VariableDeclaration",
-      "line": 493
+      "line": 494
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "observations",
       "kind": "VariableDeclaration",
-      "line": 498
+      "line": 499
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "missing",
       "kind": "VariableDeclaration",
-      "line": 499
+      "line": 500
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "item",
       "kind": "VariableDeclaration",
-      "line": 500
+      "line": 501
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "source",
       "kind": "VariableDeclaration",
-      "line": 502
+      "line": 503
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "documentarySelection",
       "kind": "VariableDeclaration",
-      "line": 508
+      "line": 509
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "scope",
       "kind": "VariableDeclaration",
-      "line": 509
+      "line": 510
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "selectedAction",
       "kind": "VariableDeclaration",
-      "line": 510
+      "line": 511
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "continuity",
       "kind": "VariableDeclaration",
-      "line": 513
+      "line": 514
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "match",
       "kind": "VariableDeclaration",
-      "line": 515
+      "line": 516
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "program",
       "kind": "VariableDeclaration",
-      "line": 517
+      "line": 518
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "docs",
       "kind": "VariableDeclaration",
-      "line": 524
+      "line": 525
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "inheritedDocumentationIndex",
       "kind": "VariableDeclaration",
-      "line": 532
+      "line": 533
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "owner",
       "kind": "VariableDeclaration",
-      "line": 534
+      "line": 535
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "type",
       "kind": "VariableDeclaration",
-      "line": 535
+      "line": 536
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "path",
       "kind": "VariableDeclaration",
-      "line": 536
+      "line": 537
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "indexed",
       "kind": "VariableDeclaration",
-      "line": 537
+      "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "file",
       "kind": "VariableDeclaration",
-      "line": 540
+      "line": 541
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "rawEvents",
       "kind": "VariableDeclaration",
-      "line": 547
+      "line": 548
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "projection",
       "kind": "VariableDeclaration",
-      "line": 548
+      "line": 549
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sortedDecisions",
       "kind": "VariableDeclaration",
-      "line": 557
+      "line": 558
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "workPackages",
       "kind": "VariableDeclaration",
-      "line": 558
+      "line": 559
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "selected",
       "kind": "VariableDeclaration",
-      "line": 559
+      "line": 560
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "required",
       "kind": "VariableDeclaration",
-      "line": 561
+      "line": 562
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "item",
       "kind": "VariableDeclaration",
-      "line": 567
+      "line": 568
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "checkpointRead",
       "kind": "VariableDeclaration",
-      "line": 572
+      "line": 573
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "latestVerifiedCheckpoint",
       "kind": "VariableDeclaration",
-      "line": 574
+      "line": 575
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "documentaryNextAction",
       "kind": "VariableDeclaration",
-      "line": 575
+      "line": 576
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "blockers",
       "kind": "VariableDeclaration",
-      "line": 591
+      "line": 592
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "ObservedMissionLiveState",
       "kind": "TypeAliasDeclaration",
-      "line": 619
+      "line": 620
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "applyObservedMissionLiveState",
       "kind": "FunctionDeclaration",
-      "line": 625
+      "line": 626
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "missingAuthorities",
       "kind": "VariableDeclaration",
-      "line": 628
+      "line": 629
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "blockers",
       "kind": "VariableDeclaration",
-      "line": 631
+      "line": 632
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "registerMissionContinuityReadTools",
       "kind": "FunctionDeclaration",
-      "line": 640
+      "line": 641
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "result",
       "kind": "VariableDeclaration",
-      "line": 654
+      "line": 655
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "current",
       "kind": "VariableDeclaration",
-      "line": 657
+      "line": 658
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "liveState",
       "kind": "VariableDeclaration",
-      "line": 658
+      "line": 659
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "merged",
       "kind": "VariableDeclaration",
-      "line": 665
+      "line": 666
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 667
+      "line": 668
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "code",
       "kind": "VariableDeclaration",
-      "line": 668
+      "line": 669
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -83561,6 +83567,48 @@
       "name": "answer",
       "kind": "VariableDeclaration",
       "line": 460
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "id",
+      "kind": "VariableDeclaration",
+      "line": 474
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "docs",
+      "kind": "VariableDeclaration",
+      "line": 475
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "upstream",
+      "kind": "VariableDeclaration",
+      "line": 476
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "checkpoint",
+      "kind": "VariableDeclaration",
+      "line": 477
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "calls",
+      "kind": "VariableDeclaration",
+      "line": 478
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "scoped",
+      "kind": "VariableDeclaration",
+      "line": 479
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 484
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
@@ -177834,102 +177882,97 @@
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "read",
-      "line": 372
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "statusCode",
       "line": 373
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "isArray",
+      "name": "statusCode",
       "line": 374
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "record",
-      "line": 376
+      "name": "isArray",
+      "line": 375
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "record",
-      "line": 376
+      "line": 377
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 377
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "has",
-      "line": 379
+      "line": 380
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "isSafeInteger",
-      "line": 379
+      "line": 380
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "isFinite",
-      "line": 381
+      "line": 382
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 381
+      "line": 382
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 381
+      "line": 382
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 381
+      "line": 382
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "split",
-      "line": 383
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "trimStart",
-      "line": 383
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "startsWith",
       "line": 384
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "slice",
+      "name": "trimStart",
+      "line": 384
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "startsWith",
       "line": 385
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "slice",
+      "line": 386
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "filter",
-      "line": 389
+      "line": 390
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "map",
-      "line": 389
+      "line": 390
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "topLevelMarkdownLines",
-      "line": 389
+      "line": 390
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 390
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "trim",
-      "line": 390
+      "line": 391
     },
     {
       "path": "src/tools/missionContinuity.ts",
@@ -177938,118 +177981,118 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "parse",
+      "name": "trim",
       "line": 392
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 392
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "checkSelectorComment",
       "line": 393
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "selectorAction",
+      "name": "parse",
+      "line": 393
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "checkSelectorComment",
       "line": 394
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "selectorAction",
+      "line": 395
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 397
+      "line": 398
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "includes",
-      "line": 399
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "slice",
-      "line": 399
+      "line": 400
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "slice",
       "line": 400
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "slice",
+      "line": 401
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 400
+      "line": 401
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "find",
-      "line": 401
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "split",
-      "line": 401
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "test",
       "line": 402
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "add",
-      "line": 404
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "String",
-      "line": 405
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 405
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "slice",
-      "line": 408
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "trim",
-      "line": 408
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "Number",
-      "line": 414
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "Number",
-      "line": 414
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "parse",
-      "line": 414
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "parse",
-      "line": 414
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sort",
-      "line": 414
+      "name": "split",
+      "line": 402
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 441
+      "line": 403
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "add",
+      "line": 405
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "String",
+      "line": 406
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 406
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "slice",
+      "line": 409
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "trim",
+      "line": 409
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "Number",
+      "line": 415
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "Number",
+      "line": 415
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "parse",
+      "line": 415
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "parse",
+      "line": 415
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sort",
+      "line": 415
     },
     {
       "path": "src/tools/missionContinuity.ts",
@@ -178058,18 +178101,18 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "split",
+      "name": "test",
       "line": 443
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "test",
+      "name": "split",
       "line": 444
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "isSafeInteger",
-      "line": 447
+      "name": "test",
+      "line": 445
     },
     {
       "path": "src/tools/missionContinuity.ts",
@@ -178078,92 +178121,92 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "isSafeInteger",
+      "line": 449
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "toISOString",
-      "line": 451
+      "line": 452
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "isFinite",
-      "line": 452
+      "line": 453
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 452
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "fetchJson",
       "line": 453
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "fetchJson",
-      "line": 459
+      "line": 454
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "record",
+      "name": "fetchJson",
       "line": 460
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 461
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 462
+      "line": 463
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "fetchText",
-      "line": 465
+      "line": 466
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 467
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "record",
       "line": 468
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 469
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "isArray",
-      "line": 470
+      "line": 471
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "flatMap",
-      "line": 472
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sort",
-      "line": 472
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "record",
       "line": 473
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "sort",
+      "line": 473
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 474
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "missionPath",
-      "line": 475
+      "line": 476
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "localeCompare",
-      "line": 477
+      "line": 478
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "notFound",
-      "line": 491
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
       "line": 492
     },
     {
@@ -178173,303 +178216,308 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "fetchText",
-      "line": 502
+      "name": "map",
+      "line": 494
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "push",
+      "name": "fetchText",
       "line": 503
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "push",
-      "line": 505
+      "line": 504
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 506
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "find",
-      "line": 513
+      "line": 514
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "readSelectorDeclaration",
-      "line": 515
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "notFound",
       "line": 516
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "readSelectorProgram",
+      "name": "notFound",
       "line": 517
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "sourceUrl",
+      "name": "readSelectorProgram",
       "line": 518
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "sourceUrl",
+      "line": 519
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "map",
-      "line": 524
+      "line": 525
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sourceUrl",
-      "line": 527
+      "line": 528
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "Boolean",
-      "line": 537
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "missionPath",
-      "line": 537
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "record",
-      "line": 537
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "some",
-      "line": 537
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
       "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "fetchText",
-      "line": 540
+      "name": "missionPath",
+      "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 541
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sourceUrl",
-      "line": 541
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 544
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "decisionReferences",
-      "line": 547
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "buildMissionContinuityReadProjection",
-      "line": 548
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "decisionIndex",
-      "line": 557
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "documentedWork",
-      "line": 558
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "slice",
-      "line": 559
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 568
+      "name": "record",
+      "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "some",
-      "line": 568
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "readCanonicalCheckpoints",
-      "line": 573
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "at",
-      "line": 574
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "findCurrentAction",
-      "line": 577
+      "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "push",
-      "line": 589
+      "line": 539
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "sort",
-      "line": 591
+      "name": "fetchText",
+      "line": 541
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 592
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 602
+      "name": "push",
+      "line": 542
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sourceUrl",
-      "line": 603
+      "line": 542
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 611
+      "name": "push",
+      "line": 545
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 613
+      "name": "decisionReferences",
+      "line": 548
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 629
+      "name": "buildMissionContinuityReadProjection",
+      "line": 549
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 632
+      "name": "decisionIndex",
+      "line": 558
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "documentedWork",
+      "line": 559
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "slice",
+      "line": 560
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 569
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "some",
+      "line": 569
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "readCanonicalCheckpoints",
+      "line": 574
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "at",
+      "line": 575
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "findCurrentAction",
+      "line": 578
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 590
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sort",
-      "line": 632
+      "line": 592
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 593
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 603
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sourceUrl",
+      "line": 604
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 612
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 614
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 630
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 633
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sort",
+      "line": 633
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "registerTool",
-      "line": 643
+      "line": 644
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "max",
-      "line": 647
+      "line": 648
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "min",
-      "line": 647
+      "line": 648
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "regex",
-      "line": 647
+      "line": 648
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "string",
-      "line": 647
+      "line": 648
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "int",
-      "line": 648
+      "line": 649
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "nonnegative",
-      "line": 648
+      "line": 649
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "number",
-      "line": 648
+      "line": 649
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "optional",
-      "line": 648
+      "line": 649
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "int",
-      "line": 649
+      "line": 650
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "max",
-      "line": 649
+      "line": 650
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "min",
-      "line": 649
+      "line": 650
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "number",
-      "line": 649
+      "line": 650
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "optional",
-      "line": 649
+      "line": 650
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "recoverMissionFromGithub",
-      "line": 654
+      "line": 655
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "catch",
-      "line": 657
+      "line": 658
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "getCurrent",
-      "line": 657
+      "line": 658
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "applyObservedMissionLiveState",
-      "line": 665
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "stringify",
       "line": 666
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "stringify",
+      "line": 667
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 668
+      "line": 669
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "stringify",
-      "line": 670
+      "line": 671
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -267270,6 +267318,86 @@
       "path": "tests/missionContinuityTool.test.ts",
       "name": "close",
       "line": 468
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 473
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 476
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "push",
+      "line": 480
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "startsWith",
+      "line": 481
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "upstream",
+      "line": 482
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 484
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 485
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 486
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 487
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 488
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "includes",
+      "line": 489
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 489
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "includes",
+      "line": 490
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 490
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "some",
+      "line": 490
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 491
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
