@@ -186,6 +186,64 @@ async function generate(root,output,preview=false){
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
+export function renderOsintMermaid(experienceJson){
+  if(!experienceJson)return {status:'NO_DATA'};
+  let exp;try{exp=typeof experienceJson==='string'?JSON.parse(experienceJson):experienceJson;}catch(e){return {status:'FAILED',reason:'PARSE_ERROR'};}
+  const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
+  if(!g||f.authorityIssue!==529||exp.permissionsGranted!==false)return {status:'FAILED',reason:'RELATIONAL_MODEL_INVALID'};
+  const nodes=new Map(),edges=new Map(),root=f.continuityId;
+  const add=(id,kind,label,status="")=>{if(typeof id!=="string"||!id)return null;if(!nodes.has(id))nodes.set(id,{id,kind,label:String(label),status:String(status??"")});return id};
+  const edge=(from,to,relation)=>{if(!nodes.has(from)||!nodes.has(to))return;edges.set(JSON.stringify([from,to,relation]),{from,to,relation})};
+  const issue=n=>"ISSUE-"+n,pr=n=>"PR-"+n,source=p=>"SOURCE:"+p,entry=p=>"ENTRY:"+p,method=m=>"METHOD:"+m,ev=u=>"EVIDENCE:"+u,commit=s=>"COMMIT:"+s,prompt=root+"-PROMPT";
+  try{
+    add(f.projectId,"project","Projet MCP","DOCUMENTARY_CANDIDATE");add(root,"chantier",f.name,f.classification);edge(f.projectId,root,"parent_direct");
+    for(const i of exp.issues)add(issue(i.number),"issue","#"+i.number+" "+i.title,i.state);
+    edge(root,issue(529),"autorite_propre");edge(root,issue(441),"origine_historique_non_parent");
+    for(const m of exp.methods)for(const n of m.prNumbers)add(pr(n),"pr","PR #"+n,"HISTORICAL_REFERENCE");
+    for(const a of r.relatedAuthorityRefs)if(a.pr)add(pr(a.pr),"pr","PR #"+a.pr,a.observedState??a.observedGitHubState??"REFERENCE");
+    for(const i of exp.issues)for(const ref of i.explicitReferences??[]){const match=/^(issue|pr):(\d+)$/.exec(ref);if(match){const n=Number(match[2]),target=match[1]==="issue"?issue(n):pr(n);if(!nodes.has(target))add(target,match[1],"#"+n+" "+match[1],"UNRESOLVED_REFERENCE");edge(issue(i.number),target,"reference_explicite_non_semantique");}}
+    for(const a of r.relatedAuthorityRefs){if(a.issue&&nodes.has(issue(a.issue)))edge(root,issue(a.issue),a.type.toLowerCase());if(a.pr)edge(root,pr(a.pr),a.type.toLowerCase());}
+    for(const s of [...f.sources,...r.sourceAuthorities])add(source(s.path),"source",s.path,"PINNED_SOURCE_BLOB");
+    for(const p of r.entryPoints)add(entry(p.path),"entry",p.path,"EXPOSURE_REFERENCE");
+    for(const x of r.logicalSubworkstreams){add(x.id,"axis",x.alias+" "+x.title);edge(root,x.id,"axe");}
+    for(const l of r.logicalLots){add(l.id,"lot",l.alias+" "+l.title,l.status);edge(l.parentId,l.id,"lot");}
+    for(const s of r.logicalStates){add(s.id,"state",s.alias+" "+s.name,s.coverage);edge(root,s.id,"dimension");}
+    for(const fam of r.interventionTaxonomy.families){add(fam.id,"family",fam.id+" "+fam.name,"PROPOSED_OPEN_TAXONOMY");edge(root,fam.id,"famille");}
+    for(const o of g.objectives){add(o.id,"objective",o.title,o.status);edge(root,o.id,"objectif");for(const l of o.lotIds)edge(o.id,l,"mobilise");for(const s of o.stateIds)edge(o.id,s,"couvre");}
+    for(const d of g.decisions)add(d.id,"decision",d.title,d.status);
+    for(const d of g.directions){add(d.id,"direction",d.title,d.status);edge(d.objectiveId,d.id,"orientation");for(const x of d.decisionIds)edge(d.id,x,"decision");}
+    const evidence=(from,url)=>{if(!url)return;add(ev(url),"evidence",url,"REFERENCE_NOT_CURRENT_VERDICT");edge(from,ev(url),"preuve_ou_provenance")};
+    for(const d of g.decisions){if(d.supersedes)edge(d.id,d.supersedes,"remplace_sans_effacer");evidence(d.id,d.evidence);}
+    for(const i of g.instructions){add(i.id,"instruction",i.title,i.status);edge(i.decisionId,i.id,"instruction");edge(i.id,i.lotId,"applique_au_lot");}
+    for(const m of g.messages){add(m.id,"message",m.summary,m.status);edge(root,m.id,"demande_paraphrasee");if(m.previous)edge(m.previous,m.id,"chronologie");edge(m.id,m.decisionId,"cadrage");evidence(m.id,m.evidence);}
+    for(const c of f.continuity.initialCheckpoints){add(c.id,"checkpoint",c.id.slice(root.length+1)+" "+c.event,"HISTORICAL_CHECKPOINT");edge(root,c.id,"checkpoint");evidence(c.id,c.evidence);}
+    for(const c of f.continuity.initialCheckpoints)if(c.previous)edge(c.previous,c.id,"suite_chronologique");
+    for(const group of r.checkpointCommitGroups)for(const c of group.commits){add(commit(c.sha),"commit",c.sha,"COMMIT_REFERENCE");edge(group.checkpointId,commit(c.sha),"commit");}
+    for(const p of g.lotPlans){add(p.id,"plan",p.action,p.status);edge(p.lotId,p.id,"plan");for(const o of p.objectiveIds)edge(o,p.id,"contribue");}
+    const ordered=g.lotPlans.filter(p=>p.executionOrder!==undefined);
+    if(ordered.length){
+      const byLot=new Map(g.lotPlans.map(p=>[p.lotId,p]));
+      if(ordered.length!==g.lotPlans.length||byLot.size!==g.lotPlans.length||new Set(ordered.map(p=>p.executionOrder)).size!==ordered.length)return {status:'FAILED',reason:'PLAN_ORDER_INCOMPLETE_OR_DUPLICATE'};
+      for(const p of ordered){
+        if(!Number.isSafeInteger(p.executionOrder)||p.executionOrder<1||p.executionOrder>ordered.length||!Array.isArray(p.prerequisiteLotIds)||!Array.isArray(p.evidenceRefs)||new Set(p.prerequisiteLotIds).size!==p.prerequisiteLotIds.length)return {status:'FAILED',reason:'PLAN_ORDER_INVALID'};
+        for(const lotId of p.prerequisiteLotIds){const prerequisite=byLot.get(lotId);if(!prerequisite||prerequisite.executionOrder>=p.executionOrder)return {status:'FAILED',reason:'PLAN_PREREQUISITE_INVALID'};}
+        for(const ref of p.evidenceRefs){if(typeof ref!=="string"||!/^https:\/\/github\.com\/Patricked-code\/MCP\/issues\/(441|529)#issuecomment-\d+$/.test(ref))return {status:'FAILED',reason:'PLAN_EVIDENCE_INVALID'};evidence(p.id,ref);}
+      }
+    }
+    for(const w of g.work){add(w.id,"work",w.title,w.status);edge(w.lotId,w.id,"travail");if(w.checkpointId)edge(w.id,w.checkpointId,"trace");}
+    for(const d of g.deliverables){add(d.id,"deliverable",d.title,d.status);edge(d.workId,d.id,"livrable");if(d.checkpointId)edge(d.id,d.checkpointId,"trace");if(d.reference&&nodes.has(entry(d.reference)))edge(d.id,entry(d.reference),"expose");else if(d.reference?.startsWith("https://"))evidence(d.id,d.reference);}
+    for(const v of g.validationRecords){add(v.id,"validation",v.title,v.status);edge(root,v.id,"validation");if(v.checkpointId)edge(v.id,v.checkpointId,"trace");}
+    for(const v of g.risks){add(v.id,"risk",v.title,v.status);edge(v.lotId,v.id,"risque");}
+    for(const m of exp.methods){add(method(m.id),"method",m.title,m.status);edge(root,method(m.id),"methode_capitalisee");for(const n of m.issueNumbers)edge(method(m.id),issue(n),"source_issue");for(const n of m.prNumbers)edge(method(m.id),pr(n),"source_pr");for(const u of m.provenance)evidence(method(m.id),u);for(const p of m.paths){add(source(p),"source",p,"STATIC_PATH_CANDIDATE");edge(method(m.id),source(p),"positionnement_candidat");}}
+    for(const m of g.methodRelations){for(const l of m.lotIds)edge(l,method(m.methodId),"methode_candidate");for(const s of m.stateIds)edge(s,method(m.methodId),"methode_candidate");for(const fam of m.familyIds)edge(fam,method(m.methodId),"methode_candidate");}
+    for(const n of nodes.values()){if(n.kind==="source")edge(root,n.id,"source_referencee");if(n.kind==="entry")edge(root,n.id,"point_entree");if(n.kind==="issue"&&n.id!==issue(529)&&n.id!==issue(441))edge(root,n.id,"issue_observee_ou_reference");if(n.kind==="pr")edge(root,n.id,"pr_referencee");}
+    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan","CP-004 recette et enrichissement","TO_DO");edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
+    const allNodes=[...nodes.values()],allEdges=[...edges.values()];
+    const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
+    const mermaidFmt=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};
+    return {status:'OK',mermaid:mermaidFmt(allNodes,allEdges),nodeCount:allNodes.length,edgeCount:allEdges.length};
+  }catch(e){return {status:'FAILED',reason:e.message||'UNKNOWN'};}
+}
 export function enrichExperienceLots(exp){
   if(!exp?.framework?.identityAndTracking?.logicalLots)return exp;
   const lots=exp.framework.identityAndTracking.logicalLots;
@@ -211,9 +269,10 @@ async function publish(output){
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  let enrichedExperience=null;
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);enrichedExperience=enriched;}else{enrichedExperience=parsed;}}}catch(e){/* preserve existing on parse error */}}
-  if(enrichedExperience){try{const qBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/query.mjs');if(qBlob&&SHA.test(qBlob.sha)){const {tmpdir}=await import('node:os');const {join}=await import('node:path');const tmpd=join(tmpdir(),'kp-mermaid-'+process.pid);mkdirSync(tmpd,{recursive:true});mkdirSync(join(tmpd,'discovery'),{recursive:true});const qRaw=await api('/git/blobs/'+qBlob.sha);const qCode=Buffer.from(qRaw.content,'base64').toString('utf8');writeFileSync(join(tmpd,'discovery','query.mjs'),qCode);writeFileSync(join(tmpd,'discovery','EXPERIENCE_PATHS.json'),out['discovery/EXPERIENCE_PATHS.json']||json(enrichedExperience));for(const [k,v] of Object.entries(out)){if(!k.startsWith('discovery/')){const dest=join(tmpd,k);mkdirSync(join(tmpd,k.split('/').slice(0,-1).join('/')||'.'),{recursive:true});writeFileSync(dest,v);}}for(const entry of prevTree.tree||[]){if(entry.path.startsWith('knowledge/')&&entry.type==='blob'&&!entry.path.includes('..')){const rel=entry.path.slice('knowledge/'.length);if(!out[rel]){try{const eBlob=await api('/git/blobs/'+entry.sha);if(eBlob.content){const dest=join(tmpd,rel);mkdirSync(join(tmpd,rel.split('/').slice(0,-1).join('/')||'.'),{recursive:true});writeFileSync(dest,Buffer.from(eBlob.content,'base64').toString('utf8'));}}catch{}}}}const mod=await import(pathToFileURL(join(tmpd,'discovery','query.mjs')).href);if(typeof mod.osintRelations==='function'){const result=mod.osintRelations(enrichedExperience);if(result?.mermaid)out['discovery/OSINT_RELATIONS.mmd']=result.mermaid;}try{const {rmSync}=await import('node:fs');rmSync(tmpd,{recursive:true,force:true});}catch{}}}catch(e){/* mermaid regeneration is best-effort */}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}}}catch(e){/* preserve existing on parse error */}}
+  const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
+  if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
+  else if(mermaidResult.status!=='NO_DATA')console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:''));
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');

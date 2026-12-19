@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -109,4 +109,52 @@ test('enrichExperienceLots does not overwrite existing criteria',()=>{
 test('enrichExperienceLots handles missing framework gracefully',()=>{
   assert.deepEqual(enrichExperienceLots({}),{});
   assert.deepEqual(enrichExperienceLots(null),null);
+});
+
+test('renderOsintMermaid returns NO_DATA for falsy input',()=>{
+  assert.equal(renderOsintMermaid(null).status,'NO_DATA');
+  assert.equal(renderOsintMermaid(undefined).status,'NO_DATA');
+  assert.equal(renderOsintMermaid('').status,'NO_DATA');
+});
+
+test('renderOsintMermaid returns PARSE_ERROR for invalid JSON string',()=>{
+  const r=renderOsintMermaid('{not valid json');
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PARSE_ERROR');
+});
+
+test('renderOsintMermaid returns RELATIONAL_MODEL_INVALID for inadmissible source',()=>{
+  const r1=renderOsintMermaid({framework:{authorityIssue:999,identityAndTracking:{relationalModel:{}}},permissionsGranted:false});
+  assert.equal(r1.status,'FAILED');
+  assert.equal(r1.reason,'RELATIONAL_MODEL_INVALID');
+  const r2=renderOsintMermaid({framework:{authorityIssue:529,identityAndTracking:{relationalModel:{}}},permissionsGranted:true});
+  assert.equal(r2.status,'FAILED');
+  assert.equal(r2.reason,'RELATIONAL_MODEL_INVALID');
+  const r3=renderOsintMermaid({framework:{authorityIssue:529,identityAndTracking:{}},permissionsGranted:false});
+  assert.equal(r3.status,'FAILED');
+  assert.equal(r3.reason,'RELATIONAL_MODEL_INVALID');
+});
+
+test('renderOsintMermaid returns OK with valid minimal experience and produces deterministic Mermaid',()=>{
+  const exp={
+    framework:{projectId:'WT-PROJECT-MCP-001',name:'Test',classification:'TEST',continuityId:'ROOT',authorityIssue:529,
+      sources:[{path:'src/a.ts'}],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],lotPlans:[],work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'ROOT-CP-001',nextTechnicalCheckpoint:'ROOT-CP-002'}
+      }},
+    issues:[{number:529,title:'Authority',state:'open',explicitReferences:[]},{number:441,title:'Origin',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r1=renderOsintMermaid(exp);
+  assert.equal(r1.status,'OK');
+  assert.ok(r1.mermaid.startsWith('flowchart TD\n'));
+  assert.ok(r1.nodeCount>0);
+  assert.ok(r1.edgeCount>0);
+  const r2=renderOsintMermaid(JSON.parse(JSON.stringify(exp)));
+  assert.equal(r1.mermaid,r2.mermaid,'Mermaid output must be deterministic');
+  assert.equal(r1.nodeCount,r2.nodeCount);
+  assert.equal(r1.edgeCount,r2.edgeCount);
 });
