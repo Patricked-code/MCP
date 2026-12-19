@@ -15,6 +15,30 @@ test('HTTP profile not fabricated',()=>{const f=fixture();assert.equal(verifyBun
 test('generated branch excluded from work metadata to avoid recursive refresh',()=>{const f=fixture();f.branches=[{name:'main',commit:{sha:h},protected:true},{name:'mcp/state/current',commit:{sha:h}}];assert.deepEqual(JSON.parse(buildBundle(f)['GITHUB_WORK_INDEX.json']).branches.map(x=>x.name),['main']);});
 
 
+test('WORK_CONTEXT generated from PR data with correct fields and coverage',()=>{
+  const f=fixture();
+  f.prs=[
+    {number:1,state:'open',draft:true,head:{sha:h},base:{ref:'main'},title:'Draft PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null},
+    {number:2,state:'open',draft:false,head:{sha:h},base:{ref:'main'},title:'Ready PR',updated_at:'2026-12-19T11:00:00Z',merged_at:null},
+    {number:3,state:'closed',draft:false,head:{sha:h},base:{ref:'main'},title:'Closed PR',updated_at:'2026-12-19T09:00:00Z',merged_at:'2026-12-19T09:30:00Z'},
+  ];
+  const b=buildBundle(f);
+  const wc=JSON.parse(b['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.sourceCommit,h);
+  assert.equal(wc.pullRequests.length,2);
+  assert.deepEqual(wc.pullRequests.map(p=>p.number),[1,2]);
+  assert.equal(wc.pullRequests[0].draft,true);
+  assert.equal(wc.pullRequests[1].draft,false);
+  assert.equal(wc.pullRequests[0].headSha,h);
+  assert.equal(wc.pullRequests[0].base,'main');
+  assert.equal(wc.pullRequests[0].state,'open');
+  assert.equal(wc.coverage.openPullRequests,2);
+  assert.equal(wc.coverage.draftCount,1);
+  assert.deepEqual(wc.coverage.targetBranches,['main']);
+  assert.ok(wc.coverage.observedAt);
+  verifyBundle(b);
+});
+
 const ruleFixture=()=>({id:1,name:'protect-mcp-knowledge-history',source_type:'Repository',source:'Patricked-code/MCP',target:'branch',enforcement:'active',updated_at:'2026-12-17T01:35:50.440+01:00',conditions:{ref_name:{include:['refs/heads/mcp/state/current'],exclude:[]}},rules:[{type:'non_fast_forward'},{type:'deletion'}],bypass_actors:[],current_user_can_bypass:'never'});
 const attest={rulesetId:1,rulesetName:'protect-mcp-knowledge-history',updatedAt:'2026-12-17T00:35:50.440Z',noBypass:true};
 test('exact dedicated active ruleset accepts equivalent timezone representations',()=>{assert.equal(protectionVerified(ruleFixture(),attest),true);});
