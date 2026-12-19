@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c47265566e151e5e964df7d52bd277b782e5e54c",
+  "sourceCommit": "5b4b60657b711f23c4a1bc16a428829eec76a6e3",
   "pullRequests": [
     {
       "number": 85,
@@ -423,26 +423,16 @@
       "updatedAt": "2026-12-10T18:59:59Z",
       "base": "main",
       "draft": false
-    },
-    {
-      "number": 539,
-      "title": "fix(knowledge): refresh WORK_CONTEXT.json to match main afcd8cd",
-      "state": "open",
-      "headSha": "0063337bfebfbee07857cfe8f8c73b650bfbfcfa",
-      "updatedAt": "2026-12-19T17:59:32Z",
-      "base": "mcp/state/current",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
-      "mcp/github-admin-repository-create-20260915",
-      "mcp/state/current"
+      "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-19T18:11:01Z"
+    "draftCount": 28,
+    "observedAt": "2026-12-19T18:17:45Z"
   }
 }
