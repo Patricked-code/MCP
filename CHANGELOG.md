@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-02 — Candidat CAT tranche 02 : quatre projections de lecture
+
+Évaluation de disponibilité, santé, autorisation native et résolution bornée de capacité de tâche. Service partagé, refus conservateurs, aucun nouveau moteur, aucun droit implicite. Enregistrement candidat, non déployé.
+
 ## 2026-12-02 — Candidat CAT : huit projections de lecture
 
 Recherche, decouverte GD-U, version, comparaison de contrat/schema, couverture, diagnostic et correspondance release. Aucun nouveau moteur ni changement des droits. Candidat non encore deploye.

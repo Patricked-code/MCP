@@ -96,3 +96,32 @@ test('CAT grouped read tools reuse catalogue and reject invalid digests', async 
     assert.equal(configs.get(tool).annotations.destructiveHint, false);
   }
 });
+
+test('CAT assessment tools are wired into the central registration and refuse missing transport', async () => {
+  const handlers = new Map<string, (input: any, extra: any) => Promise<any>>();
+  const configs = new Map<string, any>();
+  const server = {
+    registerResource() {},
+    registerTool(name: string, config: unknown, handler: (input: any, extra: any) => Promise<any>) {
+      assert.equal(handlers.has(name), false, name);
+      handlers.set(name, handler);
+      configs.set(name, config);
+    }
+  } as unknown as McpServer;
+  const catalogue = { catalogueDigest: 'b'.repeat(64), tools: contracts } as CurrentToolCatalog;
+  let loads = 0;
+  registerCurrentStateTools(server, { async getInventory() { loads++; throw Error('inventory not needed'); } }, () => catalogue);
+  for (const [tool, input] of [
+    ['mcp_check_capability_readiness', { name: 'a_tool' }],
+    ['mcp_get_capability_health', { name: 'a_tool' }],
+    ['mcp_get_capability_permissions', { name: 'a_tool' }],
+    ['mcp_resolve_capabilities_for_task', { taskId: 'TASK-20261202-001', expectedTaskRevision: 7 }]
+  ] as const) {
+    assert.equal(configs.get(tool).annotations.readOnlyHint, true);
+    assert.equal(configs.get(tool).annotations.destructiveHint, false);
+    const result = await handlers.get(tool)!(input, {});
+    assert.equal(result.isError, true);
+    assert.equal(JSON.parse(result.content[0].text).error.code, 'TRANSPORT_SESSION_REQUIRED');
+  }
+  assert.equal(loads, 0);
+});
