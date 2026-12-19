@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+  "sourceCommit": "5b5c726fdad0efaf60c17aab803a4397344bec6a",
   "prs": [
     {
       "number": 1,
@@ -3504,12 +3504,21 @@
     },
     {
       "number": 532,
-      "state": "open",
+      "state": "closed",
       "draft": false,
-      "mergedAt": null,
-      "updatedAt": "2026-12-17T07:46:52Z",
+      "mergedAt": "2026-12-19T02:25:57Z",
+      "updatedAt": "2026-12-19T02:25:57Z",
       "head": "1f9978fca7d82fae93712fa643ac9733bdc20433",
       "url": "https://github.com/Patricked-code/MCP/pull/532"
+    },
+    {
+      "number": 536,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-19T02:29:44Z",
+      "updatedAt": "2026-12-19T02:29:44Z",
+      "head": "18463791e76917fed99e214e7b504076d9b9bb28",
+      "url": "https://github.com/Patricked-code/MCP/pull/536"
     }
   ],
   "issues": [
@@ -4504,7 +4513,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-17T07:47:36Z",
+      "updatedAt": "2026-12-19T02:30:00Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4553,6 +4562,11 @@
     {
       "name": "claude/ecstatic-edison-v1dyt1",
       "sha": "c4bd277495176de8adfb7c436a54f4b009968e68",
+      "protected": false
+    },
+    {
+      "name": "claude/great-ptolemy-evwq1b",
+      "sha": "18463791e76917fed99e214e7b504076d9b9bb28",
       "protected": false
     },
     {
@@ -4727,7 +4741,7 @@
     },
     {
       "name": "main",
-      "sha": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+      "sha": "5b5c726fdad0efaf60c17aab803a4397344bec6a",
       "protected": true
     },
     {
