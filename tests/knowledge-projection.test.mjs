@@ -73,10 +73,13 @@ test('wrong scope, missing rule or inactive ruleset refuses publication',()=>{co
 test('overlapping pages restart the complete observation without duplicates',async()=>{let attempt=0;const rows=await collectPages(async(page)=>{if(page===1){attempt++;return [{id:1},{id:2}];}return attempt===1?[{id:2},{id:3}]:[{id:3}];},r=>r.id,{pageSize:2,maxPages:4,attempts:2});assert.deepEqual(rows.map(r=>r.id),[1,2,3]);assert.equal(attempt,2);});
 test('persistent page overlap or pagination overflow fails closed',async()=>{await assert.rejects(collectPages(async()=>[{id:1}],r=>r.id,{pageSize:1,maxPages:3,attempts:2}),/GITHUB_PAGINATION_UNSTABLE/);await assert.rejects(collectPages(async(p)=>[{id:p}],r=>r.id,{pageSize:1,maxPages:2,attempts:2}),/PAGINATION_LIMIT/);});
 
-test('enrichExperienceLots adds criteria to LOTs 4-13 and 17-19',()=>{
+test('enrichExperienceLots adds criteria to LOTs 4-16 and 17-19',()=>{
   const exp={framework:{identityAndTracking:{logicalLots:[
     {id:'X-LOT-04',alias:'OSINT-04',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
     {id:'X-LOT-05',alias:'OSINT-05',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-14',alias:'OSINT-14',status:'INITIAL_IMPLEMENTATION',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-15',alias:'OSINT-15',status:'IMPLEMENTED_UNCERTIFIED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-16',alias:'OSINT-16',status:'INITIAL_IMPLEMENTATION',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
     {id:'X-LOT-17',alias:'OSINT-17',status:'NOT_AUTOMATICALLY_REFRESHED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
     {id:'X-LOT-00',alias:'OSINT-00',status:'IDENTITY_RECORDED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
   ]}}};
@@ -84,9 +87,13 @@ test('enrichExperienceLots adds criteria to LOTs 4-13 and 17-19',()=>{
   assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'COVERAGE_DEMONSTRATED');
   assert.equal(result.framework.identityAndTracking.logicalLots[0].certificationCriteria.length,4);
   assert.equal(result.framework.identityAndTracking.logicalLots[1].status,'COVERAGE_DEMONSTRATED');
-  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'AUTO_REFRESH_PROVEN');
-  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'IDENTITY_RECORDED');
-  assert.equal(result.framework.identityAndTracking.logicalLots[3].certificationCriteria,undefined);
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].certificationCriteria.length,3);
+  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[4].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[5].status,'AUTO_REFRESH_PROVEN');
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].status,'IDENTITY_RECORDED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria,undefined);
   assert.equal(result.framework.identityAndTracking.lotEnrichmentPerformed,true);
 });
 
