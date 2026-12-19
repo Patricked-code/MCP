@@ -142,7 +142,7 @@ Relire le dernier checkpoint #529, vérifier le HEAD et la fraîcheur des autori
 
 ### Maillage technique continu multi-échelle
 
-Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 199 nœuds, 66 597 relations et 128 797 lignes Mermaid générables. Le graphe de pilotage publié contient 696 nœuds et 1 412 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
+Le mode `mesh` relie le registre de pilotage aux index canoniques existants : 62 200 nœuds, 66 600 relations et 128 802 lignes Mermaid générables. Le graphe de pilotage publié contient 697 nœuds et 1 414 relations. Voir [guide, modèle ER et vues ciblées](OSINT_RELATIONS.md). La provenance, la révision et le type de chaque relation sont conservés. Les occurrences statiques ne constituent pas une preuve de comportement.
 
 ```sh
 node knowledge/discovery/query.mjs mesh --summary

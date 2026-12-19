@@ -197,3 +197,32 @@ test("OSINT cold start CLI restores canonical identity without prior conversatio
  assert.equal(result.frameworkContinuity.continuityId,experience.framework.continuityId);assert.equal(result.frameworkContinuity.authorityIssue,529);assert.equal(result.frameworkContinuity.identityAndTracking.logicalStates.length,24);assert.equal(result.permissionsGranted,false);
  assert.equal(result.intentResolution.automaticAcquisitionOrMutation,false);
 });
+
+import {resolveKnowledgeDimension} from "./query.mjs";
+test("OSINT direct lookup resolves all existing 24 dimensions and 40 families without grants",()=>{
+ const i=experience.framework.identityAndTracking;
+ for(const s of i.logicalStates)for(const query of [s.id,s.alias,s.name]){
+  const x=resolveKnowledgeDimension(experience,query);assert.equal(x.status,"DIRECT_KNOWLEDGE_REFERENCE");assert.ok(x.states.some(y=>y.id===s.id));assert.equal(x.permissionsGranted,false);assert.equal(x.requiresTargetedVerification,true);
+ }
+ for(const f of i.interventionTaxonomy.families)for(const query of [f.id,f.name]){
+  const x=resolveKnowledgeDimension(experience,query);assert.equal(x.status,"DIRECT_KNOWLEDGE_REFERENCE");assert.ok(x.families.some(y=>y.id===f.id));assert.equal(x.permissionsGranted,false);
+ }
+ assert.equal(resolveKnowledgeDimension(experience,"STATE-999").status,"NO_DIRECT_REFERENCE");
+ assert.equal(resolveKnowledgeDimension({...experience,permissionsGranted:true},"STATE-14").status,"MISSING_OR_INVALID");
+});
+test("OSINT prepare exposes direct knowledge references, not invented methods or permissions",()=>{
+ for(const term of ["understanding","positioning","intervention chirurgicale","STATE-16"]){
+  const p=prepare(b,term,null,null,null,experience);
+  assert.equal(p.intentResolution.status,"DIRECT_KNOWLEDGE_REFERENCE");assert.equal(p.permissionsGranted,false);assert.equal(p.intentResolution.automaticAcquisitionOrMutation,false);
+ }
+ const u=prepare(b,"STATE-14",null,null,null,experience).intentResolution.knowledgeReference;
+ assert.equal(u.states[0].methodIds.length,0);
+ assert.equal(u.states[0].relationStatus,"CURATED_LINKS_NOT_SEMANTIC_PROOF");
+ const f=prepare(b,"FAMILY-05",null,null,null,experience).intentResolution.knowledgeReference;
+ assert.ok(f.families[0].methodIds.includes("E2-RECOVERY"));
+});
+
+test("OSINT published relational Mermaid matches current derived registry",()=>{
+ const published=readFileSync(new URL("OSINT_RELATIONS.mmd",import.meta.url),"utf8");
+ assert.equal(published.trimEnd(),osintRelations(experience).mermaid.trimEnd());
+});
