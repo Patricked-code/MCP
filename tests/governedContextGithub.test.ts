@@ -743,3 +743,42 @@ test('AF-22/AF-30 bind review evidence to the exact PR head and expose stale rev
   assert.equal(reviews.exactHead, false);
   assert.ok(result.reasonCodes.includes('GITHUB_HEAD_MISMATCH'));
 });
+
+test('IAM-15 governed context uses exact policy credential observation, not the first account match',async()=>{
+  const ref='WT-CRED-FIXTURE-ALTERNATE';
+  const policy={...IDENTITY_POLICY,githubPrincipalBindings:IDENTITY_POLICY.githubPrincipalBindings.map(b=>({
+    ...b,connectionSelector:{...b.connectionSelector,credentialRef:ref}}))};
+  const contexts:string[]=[];
+  const collector=createGithubOperationalContextCollector({
+    fetchImpl:async input=>{const url=String(input);if(url.endsWith('/commits/main'))return json({sha:SHA});
+      if(url.includes('/rulesets?'))return json([]);return json({message:'unexpected endpoint'},500);},
+    readToken:async()=> 'fixture-work-state',apiBase:'https://api.github.test',allowedHosts:'api.github.test',
+    now:()=>new Date('2026-09-07T21:00:00.000Z'),
+    loadIdentityPolicy:async()=>({parse:{ok:true as const,policy},digest:'policy-digest'}),
+    collectObservationBatch:async()=>({identityObservations:[
+      identityConnection(),{...identityConnection(),credentialRef:ref,authenticationContextId:'authentication-context-alternate'}],
+      observeRepository:async id=>{contexts.push(id);return repositoryApiProof();}}),
+    readRepositoryRegistry:async()=>({available:true,schemaVersion:1 as const,mappings:[],digest:'registry-digest'})
+  });
+  const result=await collector.reconcileExplicit(null,IDENTITY_SCOPE);
+  assert.equal(result.identity?.selectedAccountContext?.credentialRef,ref);
+  assert.equal(result.repositoryResolution?.status,'RESOLVED');
+  assert.deepEqual(contexts,['authentication-context-alternate']);
+});
+test('IAM-15 governed context does not probe a legacy slot when exact policy credential is absent',async()=>{
+  const policy={...IDENTITY_POLICY,githubPrincipalBindings:IDENTITY_POLICY.githubPrincipalBindings.map(b=>({
+    ...b,connectionSelector:{...b.connectionSelector,credentialRef:'WT-CRED-FIXTURE-ABSENT'}}))};
+  let probes=0;
+  const collector=createGithubOperationalContextCollector({
+    fetchImpl:async input=>{const url=String(input);if(url.endsWith('/commits/main'))return json({sha:SHA});
+      if(url.includes('/rulesets?'))return json([]);return json({message:'unexpected endpoint'},500);},
+    readToken:async()=> 'fixture-work-state',apiBase:'https://api.github.test',allowedHosts:'api.github.test',
+    now:()=>new Date('2026-09-07T21:00:00.000Z'),
+    loadIdentityPolicy:async()=>({parse:{ok:true as const,policy},digest:'policy-digest'}),
+    collectObservationBatch:async()=>({identityObservations:[identityConnection()],
+      observeRepository:async()=>{probes++;return repositoryApiProof();}}),
+    readRepositoryRegistry:async()=>({available:true,schemaVersion:1 as const,mappings:[],digest:'registry-digest'})
+  });
+  const result=await collector.reconcileExplicit(null,IDENTITY_SCOPE);
+  assert.equal(result.identity?.status,'UNVERIFIED');assert.equal(probes,0);
+});

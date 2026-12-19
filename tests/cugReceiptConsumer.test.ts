@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
-import { chmod, lstat, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { chmod, lstat, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { CUG_PILOT_REPOSITORY_ID, makeCugRegisterRecord } from '../src/cug/discoveryRegister.js';
 import type { CugPilotInventory } from '../src/cug/pilotInventory.js';
-import { configureCugPilotReceiptConsumer, createCugPilotReceiptConsumer, startCugPilotReceiptPolling } from '../src/cug/receiptConsumer.js';
+import { readCugPilotReceiptInventory, configureCugPilotReceiptConsumer, createCugPilotReceiptConsumer, startCugPilotReceiptPolling } from '../src/cug/receiptConsumer.js';
 import { createCugWebhookReceiptStore } from '../src/cug/webhook.js';
+import { projectGithubCugInstallationEvidence } from '../src/github/credentialAccessProjection.js';
 
 const installationId = 173915815;
 const deliveryId = (prefix: string) => `${prefix}fa8dc2-e47f-11f1-92bf-fd9772b274a6`;
@@ -121,4 +122,84 @@ test('starts polling without manual action only when both flags and an installat
   assert.equal(configureCugPilotReceiptConsumer(scope, start), 'started');
   await cycle;
   assert.equal(starts, 1);
+});
+
+// Exercise the real existing receipt writer/reader with temporary synthetic data.
+const iamTarget={appId:5417646,installationId,githubRepositoryId:CUG_PILOT_REPOSITORY_ID,
+  githubOwnerId:299685687,ownerLogin:'chainsolutions-wealthtech',name:'universal-agent-engineering-system'};
+test('IAM-10 CUG explicit receipt reader reuses persisted outcome without collecting or rewriting',async(t)=>{
+  const f=await fixture(t);const id=deliveryId('ac');await f.put(id);
+  let calls=0;
+  assert.equal((await createCugPilotReceiptConsumer({...f,collect:async()=>{calls++;return inventory;}}).run()).stored,1);
+  const path=join(f.inventoryDirectory,id+'.json');const before=await readFile(path);
+  const receipt=await readCugPilotReceiptInventory({...f,deliveryId:id});
+  assert.equal(receipt?.deliveryId,id);assert.match(receipt?.inventoryDigest??'',/^[0-9a-f]{64}$/);
+  assert.deepEqual(receipt?.inventory,inventory);
+  const r=projectGithubCugInstallationEvidence(iamTarget,receipt?.inventory,observedAt);
+  assert.equal(r.status,'OBSERVED');assert.equal(r.grantsPermission,false);assert.equal(r.selectedCredentialRef,null);
+  assert.deepEqual(await readFile(path),before);assert.equal(calls,1);
+});
+test('IAM-10 CUG missing receipt or outcome does not create a directory or trigger collection',async(t)=>{
+  const f=await fixture(t);const id=deliveryId('ad');
+  assert.equal(await readCugPilotReceiptInventory({...f,deliveryId:id}),null);
+  await f.put(id);
+  assert.equal(await readCugPilotReceiptInventory({...f,deliveryId:id}),null);
+  await assert.rejects(lstat(f.inventoryDirectory),{code:'ENOENT'});
+});
+test('IAM-10 CUG reader rejects wrong installation and malformed delivery identity',async(t)=>{
+  const f=await fixture(t);const id=deliveryId('ae');await f.put(id);
+  await createCugPilotReceiptConsumer({...f,collect:async()=>inventory}).run();
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id,installationId:installationId+1}),/IDENTITY_MISMATCH/);
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:'../wrong'}),/SCOPE_INVALID/);
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id.toUpperCase()}),/SCOPE_INVALID/);
+});
+test('IAM-10 CUG receipt reader fails closed on tampered digest and insecure file mode',async(t)=>{
+  const f=await fixture(t);const id=deliveryId('af');await f.put(id);
+  await createCugPilotReceiptConsumer({...f,collect:async()=>inventory}).run();
+  const path=join(f.inventoryDirectory,id+'.json');const original=await readFile(path,'utf8');
+  const changed=JSON.parse(original);changed.inventory.observedAt='2026-11-20T01:20:01.000Z';
+  await writeFile(path,JSON.stringify(changed)+'\n');
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id}),/INVENTORY_CONFLICT/);
+  await writeFile(path,original);await chmod(path,0o644);
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id}),/INVENTORY_UNAVAILABLE/);
+});
+test('IAM-10 CUG reader refuses symlink outcome and invalid directory protection',async(t)=>{
+  const f=await fixture(t);const id=deliveryId('ba');await f.put(id);
+  await createCugPilotReceiptConsumer({...f,collect:async()=>inventory}).run();
+  const path=join(f.inventoryDirectory,id+'.json');const other=join(f.inventoryDirectory,'other.json');
+  await writeFile(other,await readFile(path),{mode:0o600});await rm(path);await symlink(other,path);
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id}));
+  await chmod(f.inventoryDirectory,0o755);
+  await assert.rejects(readCugPilotReceiptInventory({...f,deliveryId:id}),/DIRECTORY_UNAVAILABLE/);
+});
+test('IAM-10 CUG aggregate only reads explicit scoped evidence and never promotes stale or conflicting data',async(t)=>{
+  process.env.MCP_AUTH_TOKEN ??= 'mcp-unit-test-value-20260805-abcdef';
+  process.env.S1_HOST ??= '127.0.0.1';
+  process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
+  process.env.S2_HOST ??= '127.0.0.1';
+  process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
+  const {collectDurableGithubCredentialRegistryProjection}=await import('../src/tools/durableAccounts.js');
+  const f=await fixture(t);const id=deliveryId('bc');await f.put(id);let calls=0;
+  await createCugPilotReceiptConsumer({...f,collect:async()=>{calls++;return inventory;}}).run();
+  const lookup={...f,target:iamTarget,deliveryId:id};
+  const deps={now:()=>new Date(observedAt),readToken:async()=>{throw Error('unexpected token read');}};
+  const absent=await collectDurableGithubCredentialRegistryProjection([],null,deps);
+  assert.equal(absent.cugReceiptEvidence.receiptStatus,'NOT_REQUESTED');
+  const result=await collectDurableGithubCredentialRegistryProjection([],null,deps,lookup);
+  assert.equal(result.cugReceiptEvidence.receiptStatus,'VERIFIED_RECEIPT');
+  assert.equal(result.cugReceiptEvidence.installation?.status,'OBSERVED');
+  assert.equal(result.cugReceiptEvidence.grantsPermission,false);
+  const stale=await collectDurableGithubCredentialRegistryProjection([],null,{...deps,now:()=>new Date('2026-11-20T01:30:00.000Z')},lookup);
+  assert.equal(stale.cugReceiptEvidence.receiptStatus,'VERIFIED_RECEIPT');
+  assert.equal(stale.cugReceiptEvidence.installation?.reason,'STALE_OR_INVALID_OBSERVATION');
+  const conflict=await collectDurableGithubCredentialRegistryProjection([],null,deps,{...lookup,target:{...iamTarget,githubOwnerId:1}});
+  assert.equal(conflict.cugReceiptEvidence.installation?.status,'CONFLICT');
+  assert.equal(conflict.cugReceiptEvidence.installation?.row,null);
+  const wrong=await collectDurableGithubCredentialRegistryProjection([],null,deps,{...lookup,target:{...iamTarget,appId:1}});
+  assert.equal(wrong.cugReceiptEvidence.reason,'SCOPE_UNAVAILABLE');
+  assert.equal(wrong.cugReceiptEvidence.evidenceRef,null);
+  const malformed=await collectDurableGithubCredentialRegistryProjection([],null,deps,{...lookup,deliveryId:'invalid'});
+  assert.equal(malformed.cugReceiptEvidence.reason,'RECEIPT_UNAVAILABLE_OR_CONFLICT');
+  assert.equal(calls,1);
+  assert.doesNotMatch(JSON.stringify(result.cugReceiptEvidence),/receiptDirectory|inventoryDirectory|registryCandidate|provisioningAuthorized|htmlUrl/);
 });
