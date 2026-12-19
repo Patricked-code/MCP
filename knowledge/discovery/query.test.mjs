@@ -182,6 +182,61 @@ test("OSINT work context qualifies exact metadata drift without treating source 
  assert.equal(qualifyWorkContext({...g,prs:[...g.prs,g.prs[0]]},fixed,h).status,"INVALID_OR_DUPLICATE_PR");
  assert.deepEqual(qualifyWorkContext(g,{...fixed,pullRequests:fixed.pullRequests.map(x=>x.number===1?{...x,updatedAt:"2026-12-17T01:00:00Z"}:x)},h).changed,[1]);
 });
+test("OSINT qualifyWorkContext comprehensive field and edge-case coverage",()=>{
+ const h=a.sourceCommit,head="a".repeat(40),updatedAt="2026-12-17T00:00:00Z";
+ const mkIndex=(...prs)=>({sourceCommit:h,prs:prs.map(p=>({number:p.n,state:p.state??"open",head:p.head??head,draft:p.draft??false,updatedAt:p.updatedAt??updatedAt,...(p.mergedAt?{mergedAt:p.mergedAt}:{})}))});
+ const mkWork=(...prs)=>({sourceCommit:h,pullRequests:prs.map(p=>({number:p.n,headSha:p.headSha??head,draft:p.draft??false,updatedAt:p.updatedAt??updatedAt}))});
+ // 1. Perfect match — all fields aligned
+ const perfect=qualifyWorkContext(mkIndex({n:1},{n:2},{n:3}),mkWork({n:1},{n:2},{n:3}),h);
+ assert.equal(perfect.status,"SNAPSHOT_MATCH_NOT_LIVE");assert.equal(perfect.matching.length,3);assert.equal(perfect.changed.length,0);
+ // 2. Missing draft field → changed
+ const noDraft=qualifyWorkContext(mkIndex({n:1,draft:false}),{sourceCommit:h,pullRequests:[{number:1,headSha:head,updatedAt}]},h);
+ assert.deepEqual(noDraft.changed,[1]);assert.equal(noDraft.matching.length,0);
+ // 3. Draft mismatch only
+ const draftDiff=qualifyWorkContext(mkIndex({n:1,draft:true}),mkWork({n:1,draft:false}),h);
+ assert.deepEqual(draftDiff.changed,[1]);
+ // 4. updatedAt mismatch only
+ const updDiff=qualifyWorkContext(mkIndex({n:1}),mkWork({n:1,updatedAt:"2026-12-18T00:00:00Z"}),h);
+ assert.deepEqual(updDiff.changed,[1]);
+ // 5. headSha mismatch only
+ const headDiff=qualifyWorkContext(mkIndex({n:1}),mkWork({n:1,headSha:"b".repeat(40)}),h);
+ assert.deepEqual(headDiff.changed,[1]);
+ // 6. PR missing from work context
+ const prMissing=qualifyWorkContext(mkIndex({n:1},{n:2}),mkWork({n:1}),h);
+ assert.deepEqual(prMissing.missing,[2]);assert.equal(prMissing.matching.length,1);
+ // 7. PR in work but closed in index → noLongerOpen
+ const closed=qualifyWorkContext(mkIndex({n:1},{n:2,state:"closed"}),mkWork({n:1},{n:2}),h);
+ assert.deepEqual(closed.noLongerOpen,[2]);assert.equal(closed.matching.length,1);
+ // 8. New PR in work not in index at all → noLongerOpen (index has no entry)
+ const extra=qualifyWorkContext(mkIndex({n:1}),mkWork({n:1},{n:99}),h);
+ assert.deepEqual(extra.noLongerOpen,[99]);
+ // 9. Empty index and empty work → match
+ const empty=qualifyWorkContext({sourceCommit:h,prs:[]},{sourceCommit:h,pullRequests:[]},h);
+ assert.equal(empty.status,"SNAPSHOT_MATCH_NOT_LIVE");assert.equal(empty.matching.length,0);
+ // 10. Invalid head SHA format → changed
+ const badHead=qualifyWorkContext({sourceCommit:h,prs:[{number:1,state:"open",head:"short",draft:false,updatedAt}]},mkWork({n:1}),h);
+ assert.deepEqual(badHead.changed,[1]);
+ // 11. Null/missing inputs → STALE_OR_MISSING
+ assert.equal(qualifyWorkContext(null,mkWork({n:1}),h).status,"STALE_OR_MISSING");
+ assert.equal(qualifyWorkContext(mkIndex({n:1}),null,h).status,"STALE_OR_MISSING");
+ // 12. Mixed: some matching, some changed, some missing
+ const mixed=qualifyWorkContext(mkIndex({n:1},{n:2,head:"b".repeat(40)},{n:3}),mkWork({n:1},{n:2,headSha:head}),h);
+ assert.equal(mixed.matching.length,1);assert.deepEqual(mixed.changed,[2]);assert.deepEqual(mixed.missing,[3]);
+ // 13. Duplicate in work pullRequests → INVALID_OR_DUPLICATE_PR
+ assert.equal(qualifyWorkContext(mkIndex({n:1}),{sourceCommit:h,pullRequests:[{number:1,headSha:head,draft:false,updatedAt},{number:1,headSha:head,draft:false,updatedAt}]},h).status,"INVALID_OR_DUPLICATE_PR");
+ // 14. permissionsGranted always false
+ const allResults=[perfect,noDraft,draftDiff,updDiff,headDiff,prMissing,closed,extra,empty,badHead,mixed];
+ assert.ok(allResults.every(r=>r.permissionsGranted===false));
+});
+test("OSINT qualifyWorkContext with real published data produces valid qualification",()=>{
+ const work=JSON.parse(readFileSync(new URL("WORK_CONTEXT.json",import.meta.url),"utf8")),g=b["GITHUB_WORK_INDEX.json"];
+ const q=qualifyWorkContext(g,work,g.sourceCommit);
+ assert.ok(["SNAPSHOT_MATCH_NOT_LIVE","METADATA_DRIFT"].includes(q.status));
+ assert.ok(q.matching.length+q.changed.length+q.missing.length>=1);
+ assert.equal(q.permissionsGranted,false);
+ assert.ok(q.matching.every(m=>typeof m.number==="number"&&typeof m.headSha==="string"&&typeof m.draft==="boolean"));
+ for(const m of q.matching){const idx=g.prs.find(p=>p.number===m.number);assert.ok(idx);assert.equal(idx.head,m.headSha);assert.equal(idx.updatedAt,m.updatedAt);assert.equal(idx.draft,m.draft);}
+});
 test("OSINT prepare and mesh reject stale work metadata while preserving matching references",()=>{
  const work=JSON.parse(readFileSync(new URL("WORK_CONTEXT.json",import.meta.url),"utf8")),g=b["GITHUB_WORK_INDEX.json"],open=g.prs.find(x=>x.state==="open"&&work.pullRequests.some(y=>y.number===x.number));assert.ok(open);
  const altered={...work,pullRequests:work.pullRequests.map(x=>x.number===open.number?{...x,headSha:"0".repeat(40)}:x)};
