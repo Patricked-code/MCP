@@ -468,3 +468,25 @@ test('actual registered MCP tool accepts the exact documentary selector via SDK 
     await server.close();
   }
 });
+
+
+test('OSINT exact root reads #529 only and preserves declared claims and no grants',async()=>{
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__MISSION.md',content:'# OSINT'}];
+  const upstream=reader(docs);
+  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\n**NEXT_ACTION_CURRENT** : certify publisher'};
+  const calls:string[]=[];
+  const scoped:GithubContinuityReader=async endpoint=>{
+    calls.push(endpoint);
+    if(endpoint.startsWith('/repos/Patricked-code/MCP/issues/529/comments?'))return {ok:true,status:200,json:[checkpoint,{...checkpoint,id:7859286577,user:{login:'unknown-user'}}]};
+    return upstream(endpoint);
+  };
+  const result=await recoverMissionFromGithub(id,scoped,{observedAt:'2026-12-19T03:00:00Z'});
+  assert.equal(result.latestVerifiedCheckpoint?.id,'7859286576');
+  assert.equal(result.checkpointHistory.length,1);
+  assert.match(result.latestVerifiedCheckpoint?.source??'',/issues\/529#issuecomment-/);
+  assert.equal(result.latestVerifiedCheckpoint?.claimsVerification,'DECLARED');
+  assert.ok(!result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'));
+  assert.ok(!calls.some(x=>x.includes('/issues/430/comments?')));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
