@@ -21,9 +21,9 @@
     "tests": 271,
     "tools": 171,
     "httpTools": 172,
-    "pr": 393,
+    "pr": 395,
     "issues": 145,
-    "branches": 337,
+    "branches": 338,
     "symbols": 15830,
     "callCandidates": 42324,
     "testImports": 334
@@ -86,7 +86,7 @@
     "ARCHITECTURE_INDEX.json": "210fc0e42f65bbbb63d31b3d4e3aa2d5c9e26b4d9d31e48766efb0e000e7ae5a",
     "CAPABILITY_INDEX.json": "b8ba78a52a816e63922da9649f5d3b36f9913bb15e1fb9c48530d232444f1625",
     "CONTINUITY_INDEX.json": "cf63bbac8c547f25628d90a294792d185beeb46ceebe9c248e064c2d185290ab",
-    "GITHUB_WORK_INDEX.json": "aeeb9076ab532e0cd842ab3d8d88938c9e43ba70e4670bde8ac459bafed52dd4",
+    "GITHUB_WORK_INDEX.json": "bbba9ea5094d2fabd273ad8e9caa665c1ffa86ed82be605cf0ef10cd9faac931",
     "HISTORY_INDEX.json": "3fb39fdf5847c223e24fcffab4d7bfed2e7b6499f2da46e5b181b6127d9ed84e",
     "SOURCE_INDEX.json": "322caa9c31dd50c660cbfc431b827c51039fed31c28fb37604e98f37dfdc21ef",
     "START_HERE.md": "7d12b3371ea77f2503ae2cbcc6c7637c1e6385322fbc1cfab7d69b5a2937edb2"
@@ -98,5 +98,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "3588a9f028787bf8a2081c06e238f6034d43fc544cd894a0777d6cc6b09ca19d"
+  "projectionDigest": "2cf5695124870e7561da69c2f2a2bbaf0b8a338636b8d3d8a2879f3529160f0b"
 }

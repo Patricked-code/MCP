@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-18T22:00:13Z",
+      "updatedAt": "2026-12-19T08:13:55Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3537,6 +3537,24 @@
       "updatedAt": "2026-12-19T02:45:48Z",
       "head": "16ea2dea8de8d5b210715d8fd92b5716e9a0c9a5",
       "url": "https://github.com/Patricked-code/MCP/pull/538"
+    },
+    {
+      "number": 539,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-19T03:57:18Z",
+      "head": "0063337bfebfbee07857cfe8f8c73b650bfbfcfa",
+      "url": "https://github.com/Patricked-code/MCP/pull/539"
+    },
+    {
+      "number": 540,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-19T04:29:32Z",
+      "head": "f16f6cabab6d6ad46a776af9c02691712fa67996",
+      "url": "https://github.com/Patricked-code/MCP/pull/540"
     }
   ],
   "issues": [
@@ -4531,7 +4549,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-19T02:52:00Z",
+      "updatedAt": "2026-12-19T04:29:10Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4584,7 +4602,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "18463791e76917fed99e214e7b504076d9b9bb28",
+      "sha": "f16f6cabab6d6ad46a776af9c02691712fa67996",
       "protected": false
     },
     {
@@ -5810,6 +5828,11 @@
     {
       "name": "mcp/osint-checkpoint-authority-529",
       "sha": "f1413c5d1784939e7d099f8e0074046d19adfc53",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-work-context-refresh-529",
+      "sha": "0063337bfebfbee07857cfe8f8c73b650bfbfcfa",
       "protected": false
     },
     {
