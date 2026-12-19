@@ -365,11 +365,12 @@ async function readCanonicalCheckpoints(
   scope?:SelectorCheckpointScope
 ):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
   const items:EvidencedCheckpoint[]=[];
+  const journalIssue = !scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430;
   const seen=new Set<number>();
   try{
     const pageSize=scope?25:100,maxPages=400/pageSize;
     for(let page=1;page<=maxPages;page++){
-      const response=await read(BASE+'/issues/430/comments?per_page='+pageSize+'&page='+page);
+      const response=await read(BASE+'/issues/'+journalIssue+'/comments?per_page='+pageSize+'&page='+page);
       if(!response.ok)return {items,error:'CHECKPOINT_SOURCE_'+statusCode(response.status)};
       if(!Array.isArray(response.json))return {items,error:'CHECKPOINT_SOURCE_INVALID'};
       for(const raw of response.json){
@@ -403,7 +404,7 @@ async function readCanonicalCheckpoints(
         }
         seen.add(id);
         items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
-          '/pull/430#issuecomment-'+id,createdAt:at,author:'Patricked-code',
+          (journalIssue===529?'/issues/529':'/pull/430')+'#issuecomment-'+id,createdAt:at,author:'Patricked-code',
           sourceVerification:'VERIFIED',claimsVerification:'DECLARED',
           documentaryNextAction:action?action.trim().slice(0,1000):null});
       }
