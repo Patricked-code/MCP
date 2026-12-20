@@ -263,28 +263,55 @@ test('renderOsintMermaid generates prerequis_planifie edges from lotPlans',()=>{
   assert.equal(prereqEdges,1,'one prerequis_planifie edge expected from L1 to P2');
 });
 
-test('renderOsintMermaid comparative: canonical EXPERIENCE_PATHS produces deterministic output matching published dimensions',async()=>{
+test('renderOsintMermaid comparative: pinned SHA, content parity, determinism and conservation',async()=>{
   const {execSync}=await import('node:child_process');
-  const raw=execSync('git show origin/mcp/state/current:knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
-  const exp=JSON.parse(raw);
-  const r1=renderOsintMermaid(raw);
-  const r2=renderOsintMermaid(raw);
-  assert.equal(r1.status,'OK','first render must succeed');
-  assert.equal(r2.status,'OK','second render must succeed');
-  assert.equal(r1.mermaid,r2.mermaid,'output must be deterministic across runs');
-  assert.equal(r1.nodeCount,r2.nodeCount);
-  assert.equal(r1.edgeCount,r2.edgeCount);
-  assert.ok(r1.nodeCount>100,'canonical experience must produce >100 nodes (got '+r1.nodeCount+')');
-  assert.ok(r1.edgeCount>100,'canonical experience must produce >100 edges (got '+r1.edgeCount+')');
-  assert.ok(r1.mermaid.startsWith('flowchart TD\n'),'must start with flowchart TD');
-  const pubMmd=execSync('git show origin/mcp/state/current:knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
-  const pubNodes=(pubMmd.match(/^\s+N\d+\["/gm)||[]).length;
-  const pubEdges=(pubMmd.match(/ -->\|/gm)||[]).length;
-  assert.equal(r1.nodeCount,pubNodes,'node count must match published .mmd (renderOsintMermaid='+r1.nodeCount+' vs published='+pubNodes+')');
-  assert.equal(r1.edgeCount,pubEdges,'edge count must match published .mmd exactly (renderOsintMermaid='+r1.edgeCount+' vs published='+pubEdges+')');
-  const lines=r1.mermaid.split('\n');
-  const renderedNodes=lines.filter(l=>/^\s+N\d+\["/.test(l)).length;
-  const renderedEdges=lines.filter(l=>/ -->\|/.test(l)).length;
-  assert.equal(renderedNodes,r1.nodeCount,'rendered node lines must match reported nodeCount');
-  assert.equal(renderedEdges,r1.edgeCount,'rendered edge lines must match reported edgeCount');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const pubMmd=execSync('git show '+pinnedSha+':knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const r1=renderOsintMermaid(exp);
+  assert.equal(r1.status,'OK','render must succeed on pinned '+pinnedSha.slice(0,8));
+  assert.ok(r1.nodeCount>100,'must produce >100 nodes (got '+r1.nodeCount+')');
+  assert.ok(r1.edgeCount>100,'must produce >100 edges (got '+r1.edgeCount+')');
+  const parseEdges=mmd=>(mmd.match(/^\s+N\d+ -->\|[^|]+\| N\d+$/gm)||[]).map(l=>{const m=l.match(/^\s+(N\d+) -->\|([^|]+)\| (N\d+)$/);return m?m[1]+'->'+m[3]+'|'+m[2].trim():null}).filter(Boolean).sort();
+  const parseNodeIds=mmd=>(mmd.match(/^\s+(N\d+)\["/gm)||[]).map(l=>l.trim().replace(/\["$/,'')).sort();
+  const renderedEdges=parseEdges(r1.mermaid);
+  const publishedEdges=parseEdges(pubMmd);
+  const renderedNodeIds=parseNodeIds(r1.mermaid);
+  const publishedNodeIds=parseNodeIds(pubMmd);
+  assert.equal(renderedNodeIds.length,publishedNodeIds.length,'node count: rendered='+renderedNodeIds.length+' vs published='+publishedNodeIds.length+' at '+pinnedSha.slice(0,8));
+  assert.deepEqual(renderedNodeIds,publishedNodeIds,'node IDs must be identical (same nodes, same order)');
+  const missingEdges=publishedEdges.filter(e=>!renderedEdges.includes(e));
+  const extraEdges=renderedEdges.filter(e=>!publishedEdges.includes(e));
+  assert.equal(missingEdges.length+extraEdges.length,0,
+    'edge set must match exactly at pinned SHA; missing='+missingEdges.length+' extra='+extraEdges.length+
+    (missingEdges.length?' first missing: '+missingEdges[0]:'')+
+    (extraEdges.length?' first extra: '+extraEdges[0]:''));
+  const exp2=JSON.parse(raw);enrichExperienceLots(exp2);
+  const r2=renderOsintMermaid(exp2);
+  assert.equal(r1.mermaid,r2.mermaid,'conservation: identical enriched input must produce byte-identical output');
+  const r3=renderOsintMermaid(JSON.stringify(exp2));
+  assert.equal(r1.mermaid,r3.mermaid,'conservation: object vs JSON string of same enriched data must match');
+});
+
+test('renderOsintMermaid silently drops edges referencing non-existent nodes',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[],work:[{id:'W1',lotId:'MISSING_LOT',title:'orphan',status:'TODO',checkpointId:null}],
+          deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[],logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'OK');
+  const travailEdges=(r.mermaid.match(/travail/g)||[]).length;
+  assert.equal(travailEdges,0,'edge from non-existent lot to work node must be silently dropped');
+  assert.ok(r.mermaid.includes('W1'),'work node W1 must still exist');
 });
