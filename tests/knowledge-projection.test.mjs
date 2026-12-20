@@ -94,7 +94,8 @@ test('enrichExperienceLots adds criteria to LOTs 4-16 and 17-19',()=>{
   assert.equal(result.framework.identityAndTracking.logicalLots[4].status,'INITIAL_IMPLEMENTATION');
   assert.equal(result.framework.identityAndTracking.logicalLots[5].status,'AUTO_REFRESH_PROVEN');
   assert.equal(result.framework.identityAndTracking.logicalLots[6].status,'IDENTITY_RECORDED');
-  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria,undefined);
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria.length,3);
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria[0].status,'DOCUMENTED');
   assert.equal(result.framework.identityAndTracking.lotEnrichmentPerformed,true);
 });
 
