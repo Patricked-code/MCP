@@ -87,10 +87,11 @@ test('enrichExperienceLots adds criteria to LOTs 4-16 and 17-19',()=>{
   assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'COVERAGE_DEMONSTRATED');
   assert.equal(result.framework.identityAndTracking.logicalLots[0].certificationCriteria.length,4);
   assert.equal(result.framework.identityAndTracking.logicalLots[1].status,'COVERAGE_DEMONSTRATED');
-  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'INITIAL_IMPLEMENTATION');
   assert.equal(result.framework.identityAndTracking.logicalLots[2].certificationCriteria.length,3);
-  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'COVERAGE_DEMONSTRATED');
-  assert.equal(result.framework.identityAndTracking.logicalLots[4].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].certificationCriteria[0].status,'DOCUMENTED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'IMPLEMENTED_UNCERTIFIED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[4].status,'INITIAL_IMPLEMENTATION');
   assert.equal(result.framework.identityAndTracking.logicalLots[5].status,'AUTO_REFRESH_PROVEN');
   assert.equal(result.framework.identityAndTracking.logicalLots[6].status,'IDENTITY_RECORDED');
   assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria,undefined);
@@ -157,4 +158,84 @@ test('renderOsintMermaid returns OK with valid minimal experience and produces d
   assert.equal(r1.mermaid,r2.mermaid,'Mermaid output must be deterministic');
   assert.equal(r1.nodeCount,r2.nodeCount);
   assert.equal(r1.edgeCount,r2.edgeCount);
+});
+
+test('renderOsintMermaid rejects PLAN_ORDER_INCOMPLETE_OR_DUPLICATE',()=>{
+  const base=()=>({
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  });
+  const r=renderOsintMermaid(base());
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_ORDER_INCOMPLETE_OR_DUPLICATE');
+});
+
+test('renderOsintMermaid rejects PLAN_ORDER_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:-1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_ORDER_INVALID');
+});
+
+test('renderOsintMermaid rejects PLAN_PREREQUISITE_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:['L2'],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_PREREQUISITE_INVALID');
+});
+
+test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://example.com/bad'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_EVIDENCE_INVALID');
 });
