@@ -192,8 +192,8 @@ export function renderOsintMermaid(experienceJson){
   const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
   if(!g||f.authorityIssue!==529||exp.permissionsGranted!==false)return {status:'FAILED',reason:'RELATIONAL_MODEL_INVALID'};
   const nodes=new Map(),edges=new Map(),root=f.continuityId;
-  const add=(id,kind,label,status="")=>{if(typeof id!=="string"||!id)return null;if(!nodes.has(id))nodes.set(id,{id,kind,label:String(label),status:String(status??"")});return id};
-  const edge=(from,to,relation)=>{if(!nodes.has(from)||!nodes.has(to))return;edges.set(JSON.stringify([from,to,relation]),{from,to,relation})};
+  const add=(id,kind,label,status="")=>{if(typeof id!=="string"||!id)throw Error("INVALID_NODE");if(!nodes.has(id))nodes.set(id,{id,kind,label:String(label),status:String(status??"")});return id};
+  const edge=(from,to,relation)=>{if(!nodes.has(from)||!nodes.has(to))throw Error("UNRESOLVED_EDGE "+from+" "+to);edges.set(JSON.stringify([from,to,relation]),{from,to,relation})};
   const issue=n=>"ISSUE-"+n,pr=n=>"PR-"+n,source=p=>"SOURCE:"+p,entry=p=>"ENTRY:"+p,method=m=>"METHOD:"+m,ev=u=>"EVIDENCE:"+u,commit=s=>"COMMIT:"+s,prompt=root+"-PROMPT";
   try{
     add(f.projectId,"project","Projet MCP","DOCUMENTARY_CANDIDATE");add(root,"chantier",f.name,f.classification);edge(f.projectId,root,"parent_direct");
@@ -273,7 +273,7 @@ async function publish(output){
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
-  else{console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:''));}
+  else{delete out['discovery/EXPERIENCE_PATHS.json'];console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:'')+' — enriched JSON reverted to preserve atomic pair');}
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');

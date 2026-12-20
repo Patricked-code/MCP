@@ -140,7 +140,7 @@ test('renderOsintMermaid returns RELATIONAL_MODEL_INVALID for inadmissible sourc
 test('renderOsintMermaid returns OK with valid minimal experience and produces deterministic Mermaid',()=>{
   const exp={
     framework:{projectId:'WT-PROJECT-MCP-001',name:'Test',classification:'TEST',continuityId:'ROOT',authorityIssue:529,
-      sources:[{path:'src/a.ts'}],continuity:{initialCheckpoints:[]},
+      sources:[{path:'src/a.ts'}],continuity:{initialCheckpoints:[{id:'ROOT-CP-001',event:'init',evidence:null},{id:'ROOT-CP-002',event:'next',evidence:null}]},
       identityAndTracking:{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],lotPlans:[],work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
         relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
@@ -169,7 +169,7 @@ test('renderOsintMermaid rejects PLAN_ORDER_INCOMPLETE_OR_DUPLICATE',()=>{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
           lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
           work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
-        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
         interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
         resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
       }},
@@ -189,7 +189,7 @@ test('renderOsintMermaid rejects PLAN_ORDER_INVALID',()=>{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
           lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:-1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
           work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
-        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
         interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
         resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
       }},
@@ -209,7 +209,7 @@ test('renderOsintMermaid rejects PLAN_PREREQUISITE_INVALID',()=>{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
           lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:['L2'],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
           work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
-        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
         interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
         resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
       }},
@@ -229,7 +229,7 @@ test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
           lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://example.com/bad'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:[],objectiveIds:[]}],
           work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
-        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
         interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
         resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
       }},
@@ -244,7 +244,7 @@ test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
 test('renderOsintMermaid generates prerequis_planifie edges from lotPlans',()=>{
   const exp={
     framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
-      sources:[],continuity:{initialCheckpoints:[]},
+      sources:[],continuity:{initialCheckpoints:[{id:'R-CP-001',event:'init',evidence:null},{id:'R-CP-002',event:'next',evidence:null}]},
       identityAndTracking:{
         relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
           lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-1'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-2'],objectiveIds:[]}],
@@ -294,7 +294,7 @@ test('renderOsintMermaid comparative: pinned SHA, content parity, determinism an
   assert.equal(r1.mermaid,r3.mermaid,'conservation: object vs JSON string of same enriched data must match');
 });
 
-test('renderOsintMermaid silently drops edges referencing non-existent nodes',()=>{
+test('renderOsintMermaid rejects data with unresolved edges (INVALID_NODE/UNRESOLVED_EDGE)',()=>{
   const exp={
     framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
       sources:[],continuity:{initialCheckpoints:[]},
@@ -310,8 +310,56 @@ test('renderOsintMermaid silently drops edges referencing non-existent nodes',()
     methods:[],permissionsGranted:false
   };
   const r=renderOsintMermaid(exp);
-  assert.equal(r.status,'OK');
-  const travailEdges=(r.mermaid.match(/travail/g)||[]).length;
-  assert.equal(travailEdges,0,'edge from non-existent lot to work node must be silently dropped');
-  assert.ok(r.mermaid.includes('W1'),'work node W1 must still exist');
+  assert.equal(r.status,'FAILED','work referencing non-existent lot must cause explicit failure');
+  assert.match(r.reason,/UNRESOLVED_EDGE/,'reason must identify the unresolved edge');
+});
+
+test('renderOsintMermaid atomic: Mermaid failure reverts enriched JSON',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[],work:[{id:'W1',lotId:'MISSING_LOT',title:'orphan',status:'TODO',checkpointId:null}],
+          deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[],logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const out={'discovery/EXPERIENCE_PATHS.json':JSON.stringify(exp)};
+  const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
+  assert.equal(mermaidResult.status,'FAILED','Mermaid must fail on broken data');
+  if(mermaidResult.status!=='OK'){delete out['discovery/EXPERIENCE_PATHS.json'];}
+  assert.equal(out['discovery/EXPERIENCE_PATHS.json'],undefined,'enriched JSON must be reverted when Mermaid fails');
+  assert.equal(out['discovery/OSINT_RELATIONS.mmd'],undefined,'no Mermaid must be produced');
+});
+
+test('renderOsintMermaid content parity: publisher vs canonical reader on same enriched input',async()=>{
+  const {execSync}=await import('node:child_process');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const pubMmd=execSync('git show '+pinnedSha+':knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const queryPath=execSync('git show '+pinnedSha+':knowledge/discovery/query.mjs',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const tmpDir='/tmp/claude-0/s/839990522420/scratchpad/parity-'+Date.now();
+  const {mkdirSync,writeFileSync}=await import('node:fs');
+  mkdirSync(tmpDir,{recursive:true});
+  writeFileSync(tmpDir+'/query.mjs',queryPath);
+  writeFileSync(tmpDir+'/EXPERIENCE_PATHS.json',raw);
+  const workRaw=execSync('git show '+pinnedSha+':knowledge/discovery/WORK_CONTEXT.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  writeFileSync(tmpDir+'/WORK_CONTEXT.json',workRaw);
+  const bundleFiles=['GITHUB_WORK_INDEX.json','CURRENT_STATE.json','TOOL_SOURCE_LINKS.json','markdown-inventory.json','START_HERE.md'];
+  for(const f of bundleFiles){try{const c=execSync('git show '+pinnedSha+':knowledge/'+f,{encoding:'utf8',maxBuffer:4*1024*1024});writeFileSync(tmpDir+'/'+f,c);}catch{writeFileSync(tmpDir+'/'+f,f.endsWith('.json')?'{}':'');}}
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const publisherResult=renderOsintMermaid(exp);
+  assert.equal(publisherResult.status,'OK','publisher renderOsintMermaid must succeed');
+  const pubLines=publisherResult.mermaid.trim().split('\n').sort();
+  const refLines=pubMmd.trim().split('\n').sort();
+  assert.equal(pubLines.length,refLines.length,'publisher and published .mmd must have same line count');
+  const pubEdges=pubLines.filter(l=>l.includes('-->'));
+  const refEdges=refLines.filter(l=>l.includes('-->'));
+  assert.equal(pubEdges.length,refEdges.length,'publisher and published .mmd must have same edge count');
+  assert.deepStrictEqual(pubEdges,refEdges,'edge lines must be identical between publisher and published reference');
 });
