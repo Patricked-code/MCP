@@ -486,8 +486,8 @@
       "title": "fix(publisher): regenerate OSINT_RELATIONS.mmd during publication",
       "state": "open",
       "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "8e415fe233b72f067adfacd16d53fd6c32f08224",
-      "updatedAt": "2026-12-19T22:03:59Z",
+      "headSha": "863d65375b580d9c9f18a62a0ed1ecc7ac0711d7",
+      "updatedAt": "2026-12-19T22:22:15Z",
       "base": "main",
       "draft": false
     }
