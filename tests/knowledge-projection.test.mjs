@@ -239,3 +239,29 @@ test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
   assert.equal(r.status,'FAILED');
   assert.equal(r.reason,'PLAN_EVIDENCE_INVALID');
 });
+
+test('renderOsintMermaid comparative: canonical EXPERIENCE_PATHS produces deterministic output matching published dimensions',async()=>{
+  const {execSync}=await import('node:child_process');
+  const raw=execSync('git show origin/mcp/state/current:knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const exp=JSON.parse(raw);
+  const r1=renderOsintMermaid(raw);
+  const r2=renderOsintMermaid(raw);
+  assert.equal(r1.status,'OK','first render must succeed');
+  assert.equal(r2.status,'OK','second render must succeed');
+  assert.equal(r1.mermaid,r2.mermaid,'output must be deterministic across runs');
+  assert.equal(r1.nodeCount,r2.nodeCount);
+  assert.equal(r1.edgeCount,r2.edgeCount);
+  assert.ok(r1.nodeCount>100,'canonical experience must produce >100 nodes (got '+r1.nodeCount+')');
+  assert.ok(r1.edgeCount>100,'canonical experience must produce >100 edges (got '+r1.edgeCount+')');
+  assert.ok(r1.mermaid.startsWith('flowchart TD\n'),'must start with flowchart TD');
+  const pubMmd=execSync('git show origin/mcp/state/current:knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const pubNodes=(pubMmd.match(/^\s+N\d+\["/gm)||[]).length;
+  const pubEdges=(pubMmd.match(/ -->\|/gm)||[]).length;
+  assert.equal(r1.nodeCount,pubNodes,'node count must match published .mmd (renderOsintMermaid='+r1.nodeCount+' vs published='+pubNodes+')');
+  assert.ok(Math.abs(r1.edgeCount-pubEdges)/pubEdges<0.1,'edge count must be within 10% of published .mmd (renderOsintMermaid='+r1.edgeCount+' vs published='+pubEdges+')');
+  const lines=r1.mermaid.split('\n');
+  const renderedNodes=lines.filter(l=>/^\s+N\d+\["/.test(l)).length;
+  const renderedEdges=lines.filter(l=>/ -->\|/.test(l)).length;
+  assert.equal(renderedNodes,r1.nodeCount,'rendered node lines must match reported nodeCount');
+  assert.equal(renderedEdges,r1.edgeCount,'rendered edge lines must match reported edgeCount');
+});
