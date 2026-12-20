@@ -226,7 +226,7 @@ export function renderOsintMermaid(experienceJson){
       if(ordered.length!==g.lotPlans.length||byLot.size!==g.lotPlans.length||new Set(ordered.map(p=>p.executionOrder)).size!==ordered.length)return {status:'FAILED',reason:'PLAN_ORDER_INCOMPLETE_OR_DUPLICATE'};
       for(const p of ordered){
         if(!Number.isSafeInteger(p.executionOrder)||p.executionOrder<1||p.executionOrder>ordered.length||!Array.isArray(p.prerequisiteLotIds)||!Array.isArray(p.evidenceRefs)||new Set(p.prerequisiteLotIds).size!==p.prerequisiteLotIds.length)return {status:'FAILED',reason:'PLAN_ORDER_INVALID'};
-        for(const lotId of p.prerequisiteLotIds){const prerequisite=byLot.get(lotId);if(!prerequisite||prerequisite.executionOrder>=p.executionOrder)return {status:'FAILED',reason:'PLAN_PREREQUISITE_INVALID'};}
+        for(const lotId of p.prerequisiteLotIds){const prerequisite=byLot.get(lotId);if(!prerequisite||prerequisite.executionOrder>=p.executionOrder)return {status:'FAILED',reason:'PLAN_PREREQUISITE_INVALID'};edge(lotId,p.id,"prerequis_planifie");}
         for(const ref of p.evidenceRefs){if(typeof ref!=="string"||!/^https:\/\/github\.com\/Patricked-code\/MCP\/issues\/(441|529)#issuecomment-\d+$/.test(ref))return {status:'FAILED',reason:'PLAN_EVIDENCE_INVALID'};evidence(p.id,ref);}
       }
     }

@@ -241,6 +241,28 @@ test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
   assert.equal(r.reason,'PLAN_EVIDENCE_INVALID');
 });
 
+test('renderOsintMermaid generates prerequis_planifie edges from lotPlans',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-1'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-2'],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[{id:'L1',alias:'LOT-00',title:'Id',status:'DONE',parentId:'R'},{id:'L2',alias:'LOT-01',title:'Struct',status:'DONE',parentId:'R'}],
+        logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'OK');
+  const prereqEdges=(r.mermaid.match(/prerequis_planifie/g)||[]).length;
+  assert.equal(prereqEdges,1,'one prerequis_planifie edge expected from L1 to P2');
+});
+
 test('renderOsintMermaid comparative: canonical EXPERIENCE_PATHS produces deterministic output matching published dimensions',async()=>{
   const {execSync}=await import('node:child_process');
   const raw=execSync('git show origin/mcp/state/current:knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
@@ -259,7 +281,7 @@ test('renderOsintMermaid comparative: canonical EXPERIENCE_PATHS produces determ
   const pubNodes=(pubMmd.match(/^\s+N\d+\["/gm)||[]).length;
   const pubEdges=(pubMmd.match(/ -->\|/gm)||[]).length;
   assert.equal(r1.nodeCount,pubNodes,'node count must match published .mmd (renderOsintMermaid='+r1.nodeCount+' vs published='+pubNodes+')');
-  assert.ok(Math.abs(r1.edgeCount-pubEdges)/pubEdges<0.1,'edge count must be within 10% of published .mmd (renderOsintMermaid='+r1.edgeCount+' vs published='+pubEdges+')');
+  assert.equal(r1.edgeCount,pubEdges,'edge count must match published .mmd exactly (renderOsintMermaid='+r1.edgeCount+' vs published='+pubEdges+')');
   const lines=r1.mermaid.split('\n');
   const renderedNodes=lines.filter(l=>/^\s+N\d+\["/.test(l)).length;
   const renderedEdges=lines.filter(l=>/ -->\|/.test(l)).length;
