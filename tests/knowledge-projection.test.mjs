@@ -397,19 +397,22 @@ test('MARKDOWN_INVENTORY idempotent',()=>{
   assert.deepEqual(a,b);
 });
 
-test('LOT-18 certification reflects 34/35 PASS with TC-12 corrected',()=>{
+test('LOT-18 certification reflects 33/35 PASS with TC-20 PARTIAL and TC-35 PENDING',()=>{
   const exp={framework:{identityAndTracking:{logicalLots:[
     {id:'LOT-00',name:'Identity'},{id:'LOT-12',name:'Families'},
     {id:'LOT-18',name:'Certification'},{id:'LOT-19',name:'Maintenance'}
   ]}}};
   enrichExperienceLots(exp);
   const lot18=exp.framework.identityAndTracking.logicalLots.find(l=>l.id==='LOT-18');
-  assert.equal(lot18.status,'CERTIFICATION_34_OF_35');
-  assert.equal(lot18.certificationCriteria.length,3);
-  assert.equal(lot18.certificationCriteria[0].description,'34/35 framework criteria PASS');
+  assert.equal(lot18.status,'CERTIFICATION_33_PASS_1_PARTIAL');
+  assert.equal(lot18.certificationCriteria.length,4);
+  assert.equal(lot18.certificationCriteria[0].description,'33/35 framework criteria PASS');
   assert.equal(lot18.certificationCriteria[0].status,'PASS');
   assert.equal(lot18.certificationCriteria[1].status,'PARTIAL');
   assert.ok(lot18.certificationCriteria[1].description.includes('TC-20'));
+  assert.equal(lot18.certificationCriteria[2].status,'PENDING');
+  assert.ok(lot18.certificationCriteria[2].description.includes('TC-35'));
+  assert.equal(lot18.certificationCriteria[3].status,'PASS');
 });
 
 test('enrichExperienceLots covers all 20 LOTs with criteria',()=>{
