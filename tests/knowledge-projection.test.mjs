@@ -396,3 +396,33 @@ test('MARKDOWN_INVENTORY idempotent',()=>{
   const a=buildBundle(f),b=buildBundle(f);
   assert.deepEqual(a,b);
 });
+
+test('LOT-18 certification reflects 34/35 PASS with TC-12 corrected',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'LOT-00',name:'Identity'},{id:'LOT-12',name:'Families'},
+    {id:'LOT-18',name:'Certification'},{id:'LOT-19',name:'Maintenance'}
+  ]}}};
+  enrichExperienceLots(exp);
+  const lot18=exp.framework.identityAndTracking.logicalLots.find(l=>l.id==='LOT-18');
+  assert.equal(lot18.status,'CERTIFICATION_34_OF_35');
+  assert.equal(lot18.certificationCriteria.length,3);
+  assert.equal(lot18.certificationCriteria[0].description,'34/35 framework criteria PASS');
+  assert.equal(lot18.certificationCriteria[0].status,'PASS');
+  assert.equal(lot18.certificationCriteria[1].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[1].description.includes('TC-20'));
+});
+
+test('enrichExperienceLots covers all 20 LOTs with criteria',()=>{
+  const lots=[];
+  for(let i=0;i<20;i++) lots.push({id:'LOT-'+String(i).padStart(2,'0'),name:'Test '+i});
+  const exp={framework:{identityAndTracking:{logicalLots:lots}}};
+  enrichExperienceLots(exp);
+  for(const lot of lots){
+    assert.ok(lot.certificationCriteria,'LOT '+lot.id+' missing criteria');
+    assert.ok(lot.certificationCriteria.length>=3,'LOT '+lot.id+' has <3 criteria');
+    for(const c of lot.certificationCriteria){
+      assert.ok(c.id&&c.description&&c.status,'LOT '+lot.id+' incomplete criterion');
+    }
+  }
+  assert.equal(exp.framework.identityAndTracking.lotEnrichmentPerformed,true);
+});
