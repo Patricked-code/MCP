@@ -426,3 +426,30 @@ test('enrichExperienceLots covers all 20 LOTs with criteria',()=>{
   }
   assert.equal(exp.framework.identityAndTracking.lotEnrichmentPerformed,true);
 });
+
+test('enrichExperienceLots refreshes resume section based on LOT certification state',()=>{
+  const lots=[];
+  for(let i=0;i<20;i++) lots.push({id:'LOT-'+String(i).padStart(2,'0'),name:'Test '+i});
+  const exp={framework:{identityAndTracking:{
+    logicalLots:lots,
+    resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'CP-004',nextTechnicalCheckpoint:'CP-004',nextAction:'stale action'}
+  }}};
+  enrichExperienceLots(exp);
+  const r=exp.framework.identityAndTracking.resume;
+  assert.equal(r.nextTechnicalCheckpoint,'TC-35-TERMINAL-CERTIFICATION');
+  assert.ok(r.nextAction.includes('20/20'),'nextAction must reflect all LOTs certified');
+  assert.ok(r.nextAction.includes('#529'),'nextAction must reference authority issue');
+  assert.equal(r.latestVerifiedBeforeThisUpdate,'CP-004','latestVerified must not be overwritten');
+});
+
+test('enrichExperienceLots resume partial certification',()=>{
+  const lots=[{id:'LOT-00',name:'Identity'},{id:'LOT-99',name:'Unknown'}];
+  const exp={framework:{identityAndTracking:{
+    logicalLots:lots,
+    resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'CP-004',nextTechnicalCheckpoint:'CP-004',nextAction:'stale'}
+  }}};
+  enrichExperienceLots(exp);
+  const r=exp.framework.identityAndTracking.resume;
+  assert.ok(r.nextAction.includes('1/2'),'partial cert must reflect count');
+  assert.equal(r.nextTechnicalCheckpoint,'CP-004','partial cert must keep existing checkpoint');
+});

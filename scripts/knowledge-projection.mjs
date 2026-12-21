@@ -262,6 +262,17 @@ export function enrichExperienceLots(exp){
   let updated=0;
   for(const lot of lots){const k=lot.id.replace(/.*LOT-/,'LOT-'),d=defs[k];if(d&&!lot.certificationCriteria){if(d.status!==null)lot.status=d.status;lot.certificationCriteria=d.criteria;updated++;}}
   if(updated)exp.framework.identityAndTracking.lotEnrichmentPerformed=true;
+  const resume=exp.framework?.identityAndTracking?.resume;
+  if(resume){
+    const certified=lots.filter(l=>l.certificationCriteria?.length>0).length;
+    const total=lots.length;
+    if(certified===total){
+      resume.nextAction='Tous les '+total+' LOTs certifiés ('+certified+'/'+total+'), certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.';
+      resume.nextTechnicalCheckpoint='TC-35-TERMINAL-CERTIFICATION';
+    }else if(certified>0){
+      resume.nextAction=certified+'/'+total+' LOTs certifiés; consulter le dernier checkpoint dans #529 pour les travaux restants.';
+    }
+  }
   return exp;
 }
 async function publish(output){
