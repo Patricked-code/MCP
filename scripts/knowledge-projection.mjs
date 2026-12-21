@@ -10,7 +10,7 @@ const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
 const digest=s=>createHash('sha256').update(s).digest('hex');
-const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/WORK_CONTEXT.json'];
+const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/TOOL_SOURCE_LINKS.json','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
 export const safePath=p=>typeof p==='string'&&p.length<=512&&/^[A-Za-z0-9_./ -]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)(?:\.env(?:\.|$)|secrets?|credentials?)(?:\/|$)/i.test(p);
 export function parseTree(raw){
@@ -47,6 +47,18 @@ export function indexSyntax(ts,path,source,paths){
   }
   walk(sf);return {symbols,calls,testImports};
 }
+export function extractToolLinks(srcEntries,readFile){
+  const tools=new Map();
+  for(const e of srcEntries){
+    const src=readFile(e.path);if(!src)continue;
+    const lines=src.split('\n');
+    for(let i=0;i<lines.length;i++){
+      const m=lines[i].match(/\.tool\s*\(\s*['"]([a-z_][a-z0-9_]{0,159})['"]/);
+      if(m){const name=m[1];if(!tools.has(name))tools.set(name,[]);tools.get(name).push({path:e.path,line:i+1});}
+    }
+  }
+  return [...tools.entries()].map(([name,locations])=>({name,locations:locations.sort((a,b)=>cmp(a.path,b.path)||a.line-b.line)})).sort((a,b)=>cmp(a.name,b.name));
+}
 const validNumber=x=>Number.isSafeInteger(x)&&x>0;
 const timeOrNull=x=>{check(x==null||typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x),'INVALID_TIMESTAMP');return x??null;};
 const state=x=>{check(x==='open'||x==='closed','STATE_INVALID');return x;};
@@ -59,7 +71,7 @@ function buildMarkdownInventory(head,raw){
   const categories={};for(const e of entries)categories[e.category]=(categories[e.category]||0)+1;
   return {sourceCommit:head,trackedCount:entries.length,categories,entries,generatedBy:inv.generatedBy??null};
 }
-export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null,markdownInventory=null}){
+export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null,markdownInventory=null,toolLinks=[]}){
   check(SHA.test(head)&&SHA.test(treeSha)&&evidence?.evidenceHead===head&&DIGEST.test(evidence.sourceDigest),'EVIDENCE_HEAD_MISMATCH');
   check(Array.isArray(evidence.contradictions)&&!evidence.contradictions.length,'EVIDENCE_CONTRADICTIONS');
   check(Array.isArray(tree)&&tree.length<=5000&&new Set(tree.map(e=>e.path)).size===tree.length,'TREE_INVALID');
@@ -94,6 +106,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'GITHUB_WORK_INDEX.json':{sourceCommit:head,prs:prIndex,issues:issueIndex,branches:branchIndex,classification:'PUBLIC_METADATA_NOT_RUNTIME_TASK_AUTHORITY'},
     'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'},
     'MARKDOWN_INVENTORY.json':buildMarkdownInventory(head,markdownInventory),
+    'discovery/TOOL_SOURCE_LINKS.json':{sourceCommit:head,tools:toolLinks},
     'discovery/WORK_CONTEXT.json':workContext
   };
   const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
@@ -192,7 +205,9 @@ async function generate(root,output,preview=false){
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
   const mdInvPath='docs/governance/markdown-inventory.json';
   const markdownInventory=paths.has(mdInvPath)?git(['show',head+':'+mdInvPath]):null;
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory});verifyBundle(out);
+  const srcEntries=tree.filter(e=>paths.has(e.path)&&/^src\/.*\.ts$/.test(e.path));
+  const toolLinks=extractToolLinks(srcEntries,p=>git(['show',head+':'+p]));
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks});verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);

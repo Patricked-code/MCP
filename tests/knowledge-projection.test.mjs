@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid,extractToolLinks} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -452,4 +452,48 @@ test('enrichExperienceLots resume partial certification',()=>{
   const r=exp.framework.identityAndTracking.resume;
   assert.ok(r.nextAction.includes('1/2'),'partial cert must reflect count');
   assert.equal(r.nextTechnicalCheckpoint,'CP-004','partial cert must keep existing checkpoint');
+});
+
+test('extractToolLinks scans .tool() registrations from source',()=>{
+  const entries=[{path:'src/a.ts'},{path:'src/b.ts'}];
+  const files={'src/a.ts':"server.tool('ping', async ()=>{});\nserver.tool('status', async ()=>{});",'src/b.ts':"server.tool('ping', async ()=>{});\nserver.tool('health_check', async ()=>{});"};
+  const result=extractToolLinks(entries,p=>files[p]);
+  assert.equal(result.length,3);
+  assert.equal(result[0].name,'health_check');
+  assert.equal(result[1].name,'ping');
+  assert.equal(result[1].locations.length,2);
+  assert.equal(result[1].locations[0].path,'src/a.ts');
+  assert.equal(result[1].locations[0].line,1);
+  assert.equal(result[1].locations[1].path,'src/b.ts');
+  assert.equal(result[2].name,'status');
+});
+
+test('extractToolLinks returns empty array for no matches',()=>{
+  const result=extractToolLinks([{path:'src/x.ts'}],()=>'const x = 1;');
+  assert.deepEqual(result,[]);
+});
+
+test('extractToolLinks skips unreadable files',()=>{
+  const result=extractToolLinks([{path:'src/x.ts'}],()=>null);
+  assert.deepEqual(result,[]);
+});
+
+test('buildBundle includes TOOL_SOURCE_LINKS with sourceCommit and tools',()=>{
+  const f=fixture();
+  f.toolLinks=[{name:'ping',locations:[{path:'src/a.ts',line:5}]}];
+  const out=buildBundle(f);
+  const links=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);
+  assert.equal(links.sourceCommit,h);
+  assert.equal(links.tools.length,1);
+  assert.equal(links.tools[0].name,'ping');
+  assert.equal(links.tools[0].locations[0].line,5);
+  verifyBundle(out);
+});
+
+test('buildBundle TOOL_SOURCE_LINKS defaults to empty tools',()=>{
+  const out=buildBundle(fixture());
+  const links=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);
+  assert.equal(links.sourceCommit,h);
+  assert.deepEqual(links.tools,[]);
+  verifyBundle(out);
 });
