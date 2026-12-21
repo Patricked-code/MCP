@@ -10,7 +10,7 @@ const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
 const digest=s=>createHash('sha256').update(s).digest('hex');
-const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','SOURCE_INDEX.json','START_HERE.md','discovery/WORK_CONTEXT.json'];
+const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
 export const safePath=p=>typeof p==='string'&&p.length<=512&&/^[A-Za-z0-9_./ -]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)(?:\.env(?:\.|$)|secrets?|credentials?)(?:\/|$)/i.test(p);
 export function parseTree(raw){
@@ -51,7 +51,15 @@ const validNumber=x=>Number.isSafeInteger(x)&&x>0;
 const timeOrNull=x=>{check(x==null||typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x),'INVALID_TIMESTAMP');return x??null;};
 const state=x=>{check(x==='open'||x==='closed','STATE_INVALID');return x;};
 const sortRecords=a=>{check(new Set(a.map(x=>x.number)).size===a.length,'DUPLICATE_GITHUB_RECORD');return a.sort((a,b)=>a.number-b.number);};
-export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null}){
+function buildMarkdownInventory(head,raw){
+  if(!raw)return {sourceCommit:head,trackedCount:0,categories:{},entries:[],coverage:'SOURCE_ABSENT'};
+  const inv=typeof raw==='string'?JSON.parse(raw):raw;
+  check(inv.schemaVersion===1&&typeof inv.trackedCount==='number'&&Array.isArray(inv.entries),'MARKDOWN_INVENTORY_INVALID');
+  const entries=inv.entries.filter(e=>typeof e.path==='string'&&safePath(e.path)&&typeof e.category==='string').map(e=>({path:e.path,category:e.category})).sort((a,b)=>cmp(a.path,b.path));
+  const categories={};for(const e of entries)categories[e.category]=(categories[e.category]||0)+1;
+  return {sourceCommit:head,trackedCount:entries.length,categories,entries,generatedBy:inv.generatedBy??null};
+}
+export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null,markdownInventory=null}){
   check(SHA.test(head)&&SHA.test(treeSha)&&evidence?.evidenceHead===head&&DIGEST.test(evidence.sourceDigest),'EVIDENCE_HEAD_MISMATCH');
   check(Array.isArray(evidence.contradictions)&&!evidence.contradictions.length,'EVIDENCE_CONTRADICTIONS');
   check(Array.isArray(tree)&&tree.length<=5000&&new Set(tree.map(e=>e.path)).size===tree.length,'TREE_INVALID');
@@ -85,6 +93,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'CONTINUITY_INDEX.json':{sourceCommit:head,documents:continuity,coverage:'DOCUMENT_PATHS_ONLY'},
     'GITHUB_WORK_INDEX.json':{sourceCommit:head,prs:prIndex,issues:issueIndex,branches:branchIndex,classification:'PUBLIC_METADATA_NOT_RUNTIME_TASK_AUTHORITY'},
     'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'},
+    'MARKDOWN_INVENTORY.json':buildMarkdownInventory(head,markdownInventory),
     'discovery/WORK_CONTEXT.json':workContext
   };
   const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
@@ -181,7 +190,9 @@ async function generate(root,output,preview=false){
   const history=git(['log','--first-parent','--format=%H','--max-count=10000',head]).trim().split('\n').filter(Boolean);
   const commitDate=git(['log','-1','--format=%cI',head]).trim();
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate});verifyBundle(out);
+  const mdInvPath='docs/governance/markdown-inventory.json';
+  const markdownInventory=paths.has(mdInvPath)?git(['show',head+':'+mdInvPath]):null;
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory});verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);

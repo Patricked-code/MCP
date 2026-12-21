@@ -363,3 +363,36 @@ test('renderOsintMermaid content parity: publisher vs canonical reader on same e
   assert.equal(pubEdges.length,refEdges.length,'publisher and published .mmd must have same edge count');
   assert.deepStrictEqual(pubEdges,refEdges,'edge lines must be identical between publisher and published reference');
 });
+test('MARKDOWN_INVENTORY published when source present',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:1,trackedCount:3,generatedBy:"git ls-files '*.md'",categories:{docs:2,root:1},entries:[{path:'README.md',category:'root'},{path:'docs/a.md',category:'docs'},{path:'docs/b.md',category:'docs'}]});
+  const b=buildBundle(f);
+  const inv=JSON.parse(b['MARKDOWN_INVENTORY.json']);
+  assert.equal(inv.sourceCommit,h);
+  assert.equal(inv.trackedCount,3);
+  assert.equal(inv.entries.length,3);
+  assert.deepEqual(inv.categories,{docs:2,root:1});
+  assert.equal(inv.generatedBy,"git ls-files '*.md'");
+  verifyBundle(b);
+});
+test('MARKDOWN_INVENTORY absent source yields empty with SOURCE_ABSENT',()=>{
+  const f=fixture();
+  const b=buildBundle(f);
+  const inv=JSON.parse(b['MARKDOWN_INVENTORY.json']);
+  assert.equal(inv.sourceCommit,h);
+  assert.equal(inv.trackedCount,0);
+  assert.equal(inv.coverage,'SOURCE_ABSENT');
+  assert.deepEqual(inv.entries,[]);
+  verifyBundle(b);
+});
+test('MARKDOWN_INVENTORY rejects invalid schema',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:2,trackedCount:0,entries:[]});
+  assert.throws(()=>buildBundle(f),/MARKDOWN_INVENTORY_INVALID/);
+});
+test('MARKDOWN_INVENTORY idempotent',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:1,trackedCount:1,entries:[{path:'a.md',category:'root'}]});
+  const a=buildBundle(f),b=buildBundle(f);
+  assert.deepEqual(a,b);
+});
