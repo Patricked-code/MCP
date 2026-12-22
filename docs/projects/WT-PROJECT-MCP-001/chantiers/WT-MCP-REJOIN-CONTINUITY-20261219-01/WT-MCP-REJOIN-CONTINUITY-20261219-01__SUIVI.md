@@ -64,7 +64,7 @@
 | 23 | Rétrocompatibilité | A | A | T | SC-23 test PASS, schemaVersion backward compat |
 | 24 | Nouveaux ID | A | A | T | SC-24 test PASS, concurrent IDs resolution |
 | 25 | Profondeur tests | A | P | T | SC-25 test PASS, 125/125 total tests |
-| 26 | Markdown tests | A | A | P | Tests couvrent fixtures, pas vrais fichiers MD |
+| 26 | Markdown tests | A | A | T | 8 tests vrais fichiers MD (rejoinRealMarkdown.test.ts, 693416c3) |
 | 27 | Clients | A | A | T | SC-27 test PASS, JSON serialization round trip |
 | 28 | CI | A | P | T | SC-28 test PASS, CI SUCCESS sur PR #559 |
 | 29 | Déploiement gouverné | A | A | A | Requires merge + Governed Deploy |
@@ -72,7 +72,7 @@
 | 31 | Auto-rejoin | E | P | T | SC-31 test PASS, full cold restart pipeline |
 | 32 | Clôture | A | A | A | Requires Governed Deploy |
 
-**Synthèse CP-011 :** 28 Terminé, 2 Partiel, 2 À engager (était 2T/11PE/19A)
+**Synthèse CP-013 :** 29 Terminé, 1 Partiel (02 admission), 2 À engager (29 deploy, 32 clôture)
 
 ### 2026-12-22 — Reprise session Cloud (après CP-012)
 
@@ -106,10 +106,10 @@
 - **Phase :** Certification renforcée, supervision adressée
 - **Branche de travail :** claude/great-ptolemy-evwq1b
 - **PR :** #559 draft, merge pending (autorisation propriétaire)
-- **Tests :** 133/133 PASS (38 mission + 38 rejoin cert + 57 knowledge)
+- **Tests :** 141/141 PASS (38 mission + 38 rejoin cert + 8 real MD + 57 knowledge)
 - **Canal :** PR #430 actif (FLOW_ID: WT-MCP-REJOIN-CONTINUITY-20261219-01-COMMUNICATION)
 - **Documents :** 14/14 types créés et indexés (324 entrées inventory)
-- **Réalisations :** 28/32 Terminé, 2 Partiel, 2 À engager
+- **Réalisations :** 29/32 Terminé, 1 Partiel (02), 2 À engager (29, 32)
 - **MCP live :** bridge healthy, Rejoin NOT_FOUND (pré-merge attendu), OSINT PARTIAL (14 docs)
 
 ## NEXT_ACTION
