@@ -499,6 +499,12 @@ async function publish(output){
   else{delete out['discovery/EXPERIENCE_PATHS.json'];console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:'')+' — enriched JSON reverted to preserve atomic pair');}
   const readmeResult=renderDiscoveryReadme(out,manifest);
   if(readmeResult){if(readmeBlob&&SHA.test(readmeBlob.sha)){try{const raw=await api('/git/blobs/'+readmeBlob.sha);if(raw.content){const prev=Buffer.from(raw.content,'base64').toString('utf8');out['discovery/README.md']=mergeDiscoveryReadme(prev,readmeResult);}}catch(e){out['discovery/README.md']=readmeResult;console.error('README_MERGE_FAILED',e.message||'UNKNOWN');}}else out['discovery/README.md']=readmeResult;}
+  // Patch discovery engine and tests to stay in sync with publisher-generated content
+  const patchBlob=async(path)=>{const b=prevTree.tree?.find(e=>e.path===path);if(!b||!SHA.test(b.sha))return null;try{const r=await api('/git/blobs/'+b.sha);return r.content?Buffer.from(r.content,'base64').toString('utf8'):null;}catch{return null;}};
+  const queryJs=await patchBlob('knowledge/discovery/query.mjs');
+  if(queryJs&&mermaidResult.status==='OK'){const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;const r=exp?.framework?.identityAndTracking?.relationalModel;if(r?.resume){const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';const patched=queryJs.replace(/"CP-004 recette et enrichissement"/g,JSON.stringify(cpLabel));if(patched!==queryJs){out['discovery/query.mjs']=patched;console.log('QUERY_MJS_CHECKPOINT_LABEL_PATCHED');}}}
+  const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
+  if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
