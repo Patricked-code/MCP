@@ -6,24 +6,24 @@
 > Journal opérationnel : PR #430 (fermée, utilisée comme canal de communication).
 > Profil : EXTERNAL_GOVERNED_RECOVERY.
 
-<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"WT-MCP-REJOIN-CONTINUITY-20261219-01::COMMUNICATION","programCommentId":7874351288,"currentCommentId":7878630203} -->
+<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"WT-MCP-REJOIN-CONTINUITY-20261219-01::COMMUNICATION","programCommentId":7874351288,"currentCommentId":7945183680} -->
 
 ## Objectif
 
 Finaliser le raccordement de la résolution de continuité MCP (mcp_rejoin_continuity) pour que tout identifiant de chantier enregistré puisse être retrouvé, qualifié et repris par n'importe quel agent autorisé, sans dépendance à une conversation antérieure.
 
-## État au point de reprise REJOIN-CP-008
+## État au point de reprise REJOIN-CP-009
 
 - **Derniers HEAD observés :**
-  - main : a4534baf8cb00819ea81b36b7abcfdf50b7e018f (observé 20/12/2026)
-  - mcp/state/current : 5ba3d050930c7e8862b2b2fb16db431d3d32399d (observé 20/12/2026)
-- **Rejoin ID propre :** NOT_FOUND — CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY
+  - main : a1f45e4c1b33825915f7a079d7f44aec2b83c45a (observé 22/12/2026)
+  - mcp/state/current : 673f0d54696be8ccee587a587ab8b6dfd04cc5ce (observé 22/12/2026)
+- **Rejoin ID propre :** PARTIAL — structure documentaire créée, indexée (PR #559 draft, CI SUCCESS)
 - **PROJECT_BINDING :** NOT_ATTESTED
 - **automaticExecutionAuthorized :** false
-- **Cause du NOT_FOUND :** absence du répertoire documentaire dans docs/projects et de l'entrée correspondante dans markdown-inventory.json
-- **E2 activation :** BLOCKED, E2_CONTINUITY_ID_NOT_INDEXED (CP-004, comment 7874614443)
-- **32 réalisations antérieures :** 0 Terminé, 9 Partiel/Engagé, 23 À engager (CP-002)
-- **Canal de communication :** PR #430 (bidirectionnel Claude/ChatGPT vérifié, ACK 7944210101)
+- **Cause historique du NOT_FOUND :** absence du répertoire documentaire (résolu par PR #559)
+- **E2 activation :** EN COURS — résolution documentaire PARTIAL, admission E2 pending après merge #559
+- **32 réalisations antérieures :** 1 Terminé (raccordement documentaire), 9 Partiel/Engagé, 22 À engager
+- **Canal de communication :** PR #430 (bidirectionnel Claude/ChatGPT, ACK REJOIN-ENV-ROUNDTRIP-20261222-01, comment 7945183680)
 
 ## Réalisations acquises (CP-002)
 
@@ -41,15 +41,16 @@ Les 32 réalisations documentées dans CP-002 (comment 7874416800) sont préserv
 - **PR #207 :** scope OAuth, propriétaire distinct — ne pas modifier
 - **Issue #529 :** scope OSINT, construction terminée (TC-35 PASS) — ne pas modifier
 - **Issue #313 :** scope Agent Bus — ne pas prendre en charge
-- **PR #552 :** canal de supervision OSINT — préservé, ne pas fusionner sans autorisation
+- **PR #552 :** canal de supervision OSINT — fusionnée le 21/12/2026 (SHA fa82fe09), reste ouverte comme canal de supervision par décision propriétaire
 
 ## NEXT_ACTION
 
-1. Créer la structure documentaire minimale (CONTINUITY + SUIVI + entrées inventory)
-2. Vérifier la résolution du Rejoin ID après indexation
-3. Qualifier le Project Binding et l'admission E2
-4. Corriger les écarts démontrés dans la résolution (aliases, composites, hiérarchie, références)
-5. Exécuter les 30 scénarios de certification originaux
+1. ~~Créer la structure documentaire minimale~~ — DONE (PR #559, CI SUCCESS)
+2. Fusionner PR #559 dans main (autorisation propriétaire requise)
+3. Vérifier la résolution du Rejoin ID après merge via `mcp_rejoin_continuity`
+4. Qualifier le Project Binding et l'admission E2
+5. Corriger les écarts démontrés dans la résolution (aliases, composites, hiérarchie, références)
+6. Exécuter les 30 scénarios de certification originaux
 
 ## STOP CONDITIONS
 
