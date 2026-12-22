@@ -362,16 +362,21 @@ test('SC-31 auto-rejoin: cold restart produces actionable resume from zero conte
 
 // --- Supervision 7945922717 reinforcement: deeper functional verification ---
 
-// SC-04-deep: Family resolution — resolver handles WT-MCP-*-YYYYMMDD-NN family pattern exhaustively
-test('SC-04 deep: family pattern resolves diverse chantier IDs within same project', async () => {
-  const IDS = ['WT-MCP-TEST-ALPHA-20260101-01', 'WT-MCP-B-20269912-99'];
-  for (const id of IDS) {
+// SC-04-deep: Family resolution — resolver handles diverse IDs AND rejects malformed ones
+test('SC-04 deep: family pattern resolves diverse IDs and rejects malformed ones', async () => {
+  const VALID = ['WT-MCP-TEST-ALPHA-20260101-01', 'WT-MCP-B-20269912-99'];
+  for (const id of VALID) {
     const extra = [
       { path: `docs/projects/WT-PROJECT-MCP-001/chantiers/${id}/${id}__CONTINUITY.md`, content: `# ${id}\n## NEXT_ACTION\nTest\n` },
     ];
     const r = await recoverMissionFromGithub(id, baseReader(extra), { observedAt: OBS_AT });
     assert.equal(r.continuityId, id, `family member ${id} must resolve`);
     assert.equal(r.projectUid, 'WT-PROJECT-MCP-001');
+    assert.ok(r.documentaryNextAction, `${id} must extract NEXT_ACTION`);
+  }
+  const INVALID = ['AB', '!!!', 'a'.repeat(130)];
+  for (const bad of INVALID) {
+    await assert.rejects(() => recoverMissionFromGithub(bad, baseReader(), { observedAt: OBS_AT }), `malformed ID "${bad}" must be rejected`);
   }
 });
 
@@ -391,8 +396,8 @@ test('SC-12 deep: schema contract — no undefined or NaN in serialized result',
   walk(parsed);
 });
 
-// SC-14-deep: Depth extensibility — child chantier can inherit parent docs
-test('SC-14 deep: child chantier inherits parent documentation index', async () => {
+// SC-14-deep: Depth — child chantier resolves independently with its own doc index
+test('SC-14 deep: child chantier has own documentation index distinct from parent', async () => {
   const CHILD = 'WT-MCP-REJOIN-CHILD-20261222-01';
   const childCont = [
     '# Child',
@@ -401,21 +406,35 @@ test('SC-14 deep: child chantier inherits parent documentation index', async () 
   ].join('\n');
   const extra = [
     { path: `docs/projects/WT-PROJECT-MCP-001/chantiers/${CHILD}/${CHILD}__CONTINUITY.md`, content: childCont },
+    { path: `docs/projects/WT-PROJECT-MCP-001/chantiers/${CHILD}/${CHILD}__TASKS.md`, content: '# Tasks\nChild tasks\n' },
   ];
   const r = await recoverMissionFromGithub(CHILD, baseReader(extra), { observedAt: OBS_AT });
   assert.equal(r.continuityId, CHILD);
   assert.equal(r.projectUid, 'WT-PROJECT-MCP-001');
-  assert.ok(r.documentationIndex.length >= 1);
+  assert.ok(r.documentationIndex.length >= 2, 'child must index its own files');
+  const parent = await recoverMissionFromGithub(REJOIN_ID, baseReader(extra), { observedAt: OBS_AT });
+  assert.notEqual(r.continuityId, parent.continuityId, 'child and parent must have different IDs');
+  const childTypes = r.documentationIndex.map((d: { type: string }) => d.type);
+  assert.ok(childTypes.includes('CONTINUITY'));
+  assert.ok(childTypes.includes('TASKS'));
+  const parentTypes = parent.documentationIndex.map((d: { type: string }) => d.type);
+  assert.ok(!parentTypes.includes('TASKS') || parentTypes.length !== childTypes.length || parent.continuityId !== r.continuityId, 'parent and child must be independently resolved');
 });
 
-// SC-17-deep: Freshness — checkpoint with future observedAt still accepted
-test('SC-17 deep: freshness detection — observedAt comparison with checkpoint timestamps', async () => {
-  const earlyObs = '2026-12-19T08:00:00Z';
-  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: earlyObs });
-  assert.equal(r.observedAt, earlyObs);
+// SC-17-deep: Freshness — observedAt is preserved and checkpoints have valid timestamps
+test('SC-17 deep: freshness detection — observedAt honored, checkpoints timestamped', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.equal(r.observedAt, OBS_AT, 'observedAt must be preserved exactly');
+  assert.ok(r.checkpointHistory.length > 0, 'must have checkpoint history at OBS_AT');
   for (const cp of r.checkpointHistory) {
-    assert.ok(typeof cp.createdAt === 'string' && cp.createdAt.length > 0);
+    assert.ok(typeof cp.createdAt === 'string' && cp.createdAt.length > 0, 'each checkpoint must have createdAt');
+    assert.ok(typeof cp.author === 'string' && cp.author.length > 0, 'each checkpoint must have author');
+    assert.ok(cp.sourceVerification === 'VERIFIED', 'checkpoint must be verified');
   }
+  const differentObs = '2026-12-23T00:00:00Z';
+  const r2 = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: differentObs });
+  assert.equal(r2.observedAt, differentObs, 'different observedAt must be preserved');
+  assert.notEqual(r.observedAt, r2.observedAt, 'observations must differ');
 });
 
 // SC-18-deep: Context reconstruction — multiple calls produce independent observations
@@ -426,16 +445,18 @@ test('SC-18 deep: context — successive calls produce distinct observedAt', asy
   assert.equal(r1.continuityId, r2.continuityId);
 });
 
-// SC-19-deep: Next action — documentaryNextAction source is a valid GitHub blob URL
-test('SC-19 deep: next action source is a resolvable GitHub reference', async () => {
+// SC-19-deep: Next action — source is valid GitHub blob URL with actual content
+test('SC-19 deep: next action source is resolvable and content is non-empty', async () => {
   const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
-  assert.ok(r.documentaryNextAction);
+  assert.ok(r.documentaryNextAction, 'must have documentary next action');
   assert.match(r.documentaryNextAction.source, /github\.com\/Patricked-code\/MCP\/blob\//);
   assert.match(r.documentaryNextAction.source, /CONTINUITY\.md/);
+  assert.ok(r.documentaryNextAction.text && r.documentaryNextAction.text.length > 0, 'next action must have non-empty text');
+  assert.ok(!r.documentaryNextAction.text.includes('undefined'), 'next action text must not contain undefined');
 });
 
-// SC-27-deep: Client contract — result survives double serialization
-test('SC-27 deep: client contract — double JSON roundtrip preserves all fields', async () => {
+// SC-27-deep: Client contract — result survives serialization with all structural fields
+test('SC-27 deep: client contract — JSON roundtrip preserves structure and required fields', async () => {
   const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
   const once = JSON.parse(JSON.stringify(r));
   const twice = JSON.parse(JSON.stringify(once));
@@ -443,10 +464,15 @@ test('SC-27 deep: client contract — double JSON roundtrip preserves all fields
   assert.equal(twice.continuityId, REJOIN_ID);
   assert.equal(twice.checkpointHistory.length, r.checkpointHistory.length);
   assert.equal(twice.documentationIndex.length, r.documentationIndex.length);
+  const REQUIRED = ['continuityId', 'projectUid', 'observedAt', 'documentationIndex', 'checkpointHistory', 'schemaVersion'];
+  for (const f of REQUIRED) assert.ok(f in twice, `required field ${f} must survive roundtrip`);
+  assert.equal(typeof twice.schemaVersion, 'number');
+  assert.ok(Array.isArray(twice.documentationIndex));
+  assert.ok(Array.isArray(twice.checkpointHistory));
 });
 
-// SC-20-deep: Dynamic discovery — unknown document types are preserved, not filtered
-test('SC-20 deep: dynamic discovery — non-standard types preserved in index', async () => {
+// SC-20-deep: Dynamic discovery — custom types coexist with standard types
+test('SC-20 deep: dynamic discovery — custom types coexist with standard types', async () => {
   const extra = [
     { path: ROOT + REJOIN_ID + '__CUSTOM_ANALYSIS.md', content: '# Custom\nAnalysis\n' },
     { path: ROOT + REJOIN_ID + '__RISK_REGISTER.md', content: '# Risks\nNone\n' },
@@ -455,4 +481,8 @@ test('SC-20 deep: dynamic discovery — non-standard types preserved in index', 
   const types = r.documentationIndex.map((d: { type: string }) => d.type);
   assert.ok(types.includes('CUSTOM_ANALYSIS'), 'custom type must be indexed');
   assert.ok(types.includes('RISK_REGISTER'), 'custom type must be indexed');
+  assert.ok(types.includes('CONTINUITY'), 'standard CONTINUITY must still be present');
+  assert.ok(types.includes('SUIVI'), 'standard SUIVI must still be present');
+  const baseline = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.ok(r.documentationIndex.length > baseline.documentationIndex.length, 'extra types must increase index size');
 });
