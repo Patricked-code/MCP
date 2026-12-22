@@ -263,7 +263,7 @@ export function renderOsintMermaid(experienceJson){
     for(const m of exp.methods){add(method(m.id),"method",m.title,m.status);edge(root,method(m.id),"methode_capitalisee");for(const n of m.issueNumbers)edge(method(m.id),issue(n),"source_issue");for(const n of m.prNumbers)edge(method(m.id),pr(n),"source_pr");for(const u of m.provenance)evidence(method(m.id),u);for(const p of m.paths){add(source(p),"source",p,"STATIC_PATH_CANDIDATE");edge(method(m.id),source(p),"positionnement_candidat");}}
     for(const m of g.methodRelations){for(const l of m.lotIds)edge(l,method(m.methodId),"methode_candidate");for(const s of m.stateIds)edge(s,method(m.methodId),"methode_candidate");for(const fam of m.familyIds)edge(fam,method(m.methodId),"methode_candidate");}
     for(const n of nodes.values()){if(n.kind==="source")edge(root,n.id,"source_referencee");if(n.kind==="entry")edge(root,n.id,"point_entree");if(n.kind==="issue"&&n.id!==issue(529)&&n.id!==issue(441))edge(root,n.id,"issue_observee_ou_reference");if(n.kind==="pr")edge(root,n.id,"pr_referencee");}
-    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan","CP-004 recette et enrichissement","TO_DO");edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
+    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",cpLabel,r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO');edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
     const allNodes=[...nodes.values()],allEdges=[...edges.values()];
     const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
     const mermaidFmt=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};
@@ -281,8 +281,10 @@ export function enrichExperienceLots(exp){
   if(resume){
     const certified=lots.filter(l=>l.certificationCriteria?.length>0).length;
     const total=lots.length;
+    const passCount=lots.reduce((n,l)=>n+(l.certificationCriteria?.every(c=>c.status==='PASS')?1:0),0);
+    const partialCount=lots.reduce((n,l)=>n+(l.certificationCriteria?.some(c=>c.status==='PARTIAL')?1:0),0);
     if(certified===total){
-      resume.nextAction='Tous les '+total+' LOTs certifiés ('+certified+'/'+total+'), certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.';
+      resume.nextAction=passCount+'/'+total+' LOTs PASS'+(partialCount?' ('+partialCount+' PARTIAL)':'')+', certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.';
       resume.nextTechnicalCheckpoint='TC-35-TERMINAL-CERTIFICATION';
     }else if(certified>0){
       resume.nextAction=certified+'/'+total+' LOTs certifiés; consulter le dernier checkpoint dans #529 pour les travaux restants.';

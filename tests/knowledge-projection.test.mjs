@@ -363,6 +363,18 @@ test('renderOsintMermaid content parity: publisher vs canonical reader on same e
   assert.equal(pubEdges.length,refEdges.length,'publisher and published .mmd must have same edge count');
   assert.deepStrictEqual(pubEdges,refEdges,'edge lines must be identical between publisher and published reference');
 });
+test('renderOsintMermaid checkpoint label uses dynamic resume instead of hardcoded CP-004',async()=>{
+  const {execSync}=await import('node:child_process');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'OK');
+  const cpNode=r.mermaid.split('\n').find(l=>l.includes('TC-35-TERMINAL-CERTIFICATION'));
+  assert.ok(cpNode,'Mermaid must have TC-35 checkpoint node after enrichment');
+  assert.ok(!cpNode.includes('CP-004 recette'),'checkpoint label must not use hardcoded CP-004');
+  assert.ok(cpNode.includes('LOTs'),'checkpoint label must derive from resume nextAction');
+});
 test('MARKDOWN_INVENTORY published when source present',()=>{
   const f=fixture();
   f.markdownInventory=JSON.stringify({schemaVersion:1,trackedCount:3,generatedBy:"git ls-files '*.md'",categories:{docs:2,root:1},entries:[{path:'README.md',category:'root'},{path:'docs/a.md',category:'docs'},{path:'docs/b.md',category:'docs'}]});
@@ -440,7 +452,8 @@ test('enrichExperienceLots refreshes resume section based on LOT certification s
   enrichExperienceLots(exp);
   const r=exp.framework.identityAndTracking.resume;
   assert.equal(r.nextTechnicalCheckpoint,'TC-35-TERMINAL-CERTIFICATION');
-  assert.ok(r.nextAction.includes('20/20'),'nextAction must reflect all LOTs certified');
+  assert.ok(r.nextAction.includes('19/20'),'nextAction must reflect LOTs PASS count (19/20 since LOT-18 has PARTIAL)');
+  assert.ok(r.nextAction.includes('1 PARTIAL'),'nextAction must note partial LOTs');
   assert.ok(r.nextAction.includes('#529'),'nextAction must reference authority issue');
   assert.equal(r.latestVerifiedBeforeThisUpdate,'CP-004','latestVerified must not be overwritten');
 });
