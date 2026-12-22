@@ -298,6 +298,8 @@ export function enrichExperienceLots(exp){
 }
 export function enrichMethodPaths(exp,sourceIndex){
   if(!exp?.methods||!sourceIndex?.files)return exp;
+  const methodNames={'CAPABILITY-ADDITIVE':'Ajout additif de capacité','CAPABILITY-QUEUE':'File d\'attente gouvernée','S1-RECOVERY':'Restauration serveur S1','PROTECTED-DELIVERY':'Livraison protégée','GITHUB-EXPOSURE':'Exposition GitHub-first','SSH-OIDC':'Authentification SSH/OIDC','TLS-RECOVERY':'Restauration TLS/certificats','TARGET-BINDING':'Liaison cible gouvernée','AUTOCONTINUE':'Continuation autonome','DISPATCH':'Dispatch multi-agent','COCKPIT':'Cockpit super admin','PROVISIONING-AUDIT':'Audit de provisionnement','AGENT-BUS':'Bus inter-agents','OAUTH-CONTINUITY':'Continuité OAuth','E2-RECOVERY':'Reprise externe gouvernée','GD-U':'Déploiement gouverné universel','LOOP-MEMORY':'Boucle mémoire','AILM':'Infrastructure et maintenance','KNOWLEDGE-RECONCILIATION':'Réconciliation de connaissance'};
+  for(const m of exp.methods){if(!m.name&&methodNames[m.id])m.name=methodNames[m.id];}
   const known=new Set(sourceIndex.files.map(f=>f.path));
   const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   let enriched=0;

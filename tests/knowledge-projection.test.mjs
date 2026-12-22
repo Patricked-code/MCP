@@ -609,3 +609,12 @@ test('enrichMethodPaths is idempotent for methods with existing paths',()=>{
   assert.deepEqual(exp.methods[0].paths,['src/existing.ts'],'must not overwrite existing paths');
   assert.ok(!exp.methodPathEnrichmentPerformed,'no enrichment marker when nothing changed');
 });
+
+test('enrichMethodPaths adds canonical names to methods',()=>{
+  const exp={methods:[{id:'S1-RECOVERY',terms:['recovery'],paths:[]},{id:'OAUTH-CONTINUITY',terms:['oauth'],paths:[]},{id:'UNKNOWN-METHOD',terms:['test'],paths:[]}]};
+  const si={files:[{path:'src/recovery.ts'},{path:'src/oauth.ts'}]};
+  enrichMethodPaths(exp,si);
+  assert.equal(exp.methods[0].name,'Restauration serveur S1');
+  assert.equal(exp.methods[1].name,'Continuité OAuth');
+  assert.equal(exp.methods[2].name,undefined,'unknown method should not get a name');
+});
