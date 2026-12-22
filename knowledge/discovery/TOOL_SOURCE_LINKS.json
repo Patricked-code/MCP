@@ -1,8 +1,12 @@
 {
-  "sourceCommit": "63b4dcbcda83471a1e1a0d036734194dc72acb13",
+  "sourceCommit": "f1aaf2a6f4310124e5563d1f2645be4d51587c5d",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
-  "scannedFiles": 45,
+  "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
+  "scannedFiles": 231,
   "unreadableFiles": [],
+  "additionalResolvedConstantFiles": [
+    "src/infrastructureLifecycle/service.ts"
+  ],
   "tools": [
     {
       "name": "amf_registry_native_chunk",
@@ -10,12 +14,9 @@
         {
           "path": "src/tools/amfRegistry.ts",
           "line": 40
-        },
-        {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 12
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "amf_registry_native_export",
@@ -23,20 +24,9 @@
         {
           "path": "src/tools/amfRegistry.ts",
           "line": 30
-        },
-        {
-          "path": "src/tools/amfRegistry.ts",
-          "line": 33
-        },
-        {
-          "path": "src/tools/amfRegistry.ts",
-          "line": 34
-        },
-        {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 13
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "amf_registry_native_info",
@@ -44,12 +34,9 @@
         {
           "path": "src/tools/amfRegistry.ts",
           "line": 37
-        },
-        {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 14
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "amf_registry_publish_download",
@@ -57,20 +44,9 @@
         {
           "path": "src/tools/amfRegistry.ts",
           "line": 45
-        },
-        {
-          "path": "src/tools/amfRegistry.ts",
-          "line": 48
-        },
-        {
-          "path": "src/tools/amfRegistry.ts",
-          "line": 60
-        },
-        {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 15
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "brvm_container_logs_s2",
@@ -87,7 +63,8 @@
           "path": "src/tools/writeScoped.ts",
           "line": 388
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "brvm_run_sql_readonly_s2",
@@ -104,20 +81,18 @@
           "path": "src/tools/writeScoped.ts",
           "line": 345
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "check_disk_s1",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 38
-        },
-        {
           "path": "src/tools/readOnly.ts",
           "line": 85
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "check_disk_s2",
@@ -126,7 +101,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 86
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "cleanup_cache_preflight_funds_s2",
@@ -135,7 +111,8 @@
           "path": "src/tools/cleanupCacheFunds.ts",
           "line": 150
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "cleanup_plan_s1",
@@ -144,7 +121,8 @@
           "path": "src/tools/cleanupPlan.ts",
           "line": 138
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "cleanup_plan_s2",
@@ -153,7 +131,8 @@
           "path": "src/tools/cleanupPlan.ts",
           "line": 144
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "cleanup_s2_leaf_preflight",
@@ -162,24 +141,18 @@
           "path": "src/tools/s2LeafCleanup.ts",
           "line": 297
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "cleanup_s2_leaf_quarantine",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 18
-        },
-        {
           "path": "src/tools/s2LeafCleanup.ts",
           "line": 302
-        },
-        {
-          "path": "src/tools/s2LeafCleanup.ts",
-          "line": 313
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "curl_domain",
@@ -188,37 +161,28 @@
           "path": "src/tools/readOnly.ts",
           "line": 103
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "deploy_brvm_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 19
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 435
-        },
-        {
-          "path": "src/tools/writeScoped.ts",
-          "line": 437
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "deploy_project_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 20
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 428
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "deploy_sadiaaf_s1",
@@ -235,20 +199,18 @@
           "path": "src/tools/sadiaafDeploy.ts",
           "line": 91
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "docker_status_s1",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 39
-        },
-        {
           "path": "src/tools/readOnly.ts",
           "line": 91
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "docker_status_s2",
@@ -257,20 +219,18 @@
           "path": "src/tools/readOnly.ts",
           "line": 92
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "exec_repo_script_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 21
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 394
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "get_project_context",
@@ -279,46 +239,38 @@
           "path": "src/tools/readOnly.ts",
           "line": 44
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "get_write_tools_context",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 2
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 295
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "git_pull_project_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 22
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 421
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "git_status_project_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 5
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 313
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_account_inventory",
@@ -327,20 +279,18 @@
           "path": "src/tools/githubInventory.ts",
           "line": 28
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_compare_refs",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 29
-        },
-        {
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 222
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_create_branch",
@@ -357,7 +307,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 23
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_create_commit",
@@ -374,7 +325,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 24
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_create_or_update_file",
@@ -391,7 +343,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 25
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_create_pull_request",
@@ -408,7 +361,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 26
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_durable_accounts_inventory",
@@ -417,7 +371,8 @@
           "path": "src/tools/durableAccounts.ts",
           "line": 482
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_durable_accounts_status",
@@ -426,7 +381,8 @@
           "path": "src/tools/durableAccounts.ts",
           "line": 475
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_get_branch_state",
@@ -435,7 +391,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 204
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_commit_checks",
@@ -444,7 +401,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 259
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_commit_state",
@@ -453,7 +411,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 213
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_commits",
@@ -462,7 +421,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 281
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_deployments",
@@ -471,7 +431,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 527
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_pull_request_reviews",
@@ -480,7 +441,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 241
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_pull_request_state",
@@ -489,7 +451,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 233
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_releases",
@@ -498,20 +461,18 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 509
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_repository_state",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 28
-        },
-        {
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 199
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_required_checks",
@@ -520,7 +481,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 390
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_review_threads",
@@ -529,7 +491,8 @@
           "path": "src/tools/githubLifecycle.ts",
           "line": 360
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_get_rulesets",
@@ -538,7 +501,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 475
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_tree",
@@ -547,7 +511,8 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 335
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_webhooks",
@@ -556,20 +521,18 @@
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 493
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_get_workflow_runs",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 35
-        },
-        {
           "path": "src/tools/githubControlPlaneRead.ts",
           "line": 449
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "github_mark_pr_ready",
@@ -582,7 +545,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 27
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_merge_pull_request",
@@ -599,7 +563,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 28
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_org_inventory",
@@ -608,7 +573,8 @@
           "path": "src/tools/githubInventory.ts",
           "line": 10
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_pr_authorization_diagnostic",
@@ -617,7 +583,8 @@
           "path": "src/tools/githubAuthorization.ts",
           "line": 12
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_project_access_preflight",
@@ -646,7 +613,8 @@
           "path": "src/tools/githubProjectWorkflows.ts",
           "line": 193
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_project_v2_inventory",
@@ -671,7 +639,8 @@
           "path": "src/tools/githubProjectWorkflows.ts",
           "line": 201
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_project_v2_workflow_catalogue",
@@ -684,7 +653,8 @@
           "path": "src/tools/githubProjectWorkflows.ts",
           "line": 194
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_project_v2_workflow_preflight",
@@ -697,7 +667,8 @@
           "path": "src/tools/githubProjectWorkflows.ts",
           "line": 208
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_project_v2_workflow_run_readonly",
@@ -710,7 +681,8 @@
           "path": "src/tools/githubProjectWorkflows.ts",
           "line": 223
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_registry_v2_dry_run",
@@ -719,7 +691,8 @@
           "path": "src/tools/githubRegistryV2.ts",
           "line": 11
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_reply_review_thread",
@@ -732,7 +705,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 29
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "github_resolve_review_thread",
@@ -745,7 +719,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 30
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "inspect_sadiaaf_s1",
@@ -754,7 +729,8 @@
           "path": "src/tools/sadiaafDeploy.ts",
           "line": 56
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_funds_api_status_s2",
@@ -762,12 +738,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 109
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 109
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "legacy_funds_api_test_s2",
@@ -775,16 +748,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 115
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 116
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 117
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "legacy_funds_frontend_build_s2",
@@ -792,16 +758,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 111
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 112
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 113
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "legacy_funds_frontend_status_s2",
@@ -809,12 +768,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 108
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 108
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "legacy_vhost_commit_push_s1",
@@ -827,7 +783,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 31
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_delete_path_s1",
@@ -840,7 +797,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 32
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_deploy_s1",
@@ -853,7 +811,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 33
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_git_init_s1",
@@ -866,7 +825,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 34
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_git_status_s1",
@@ -879,7 +839,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 35
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_inventory_s1",
@@ -892,7 +853,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 36
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_purge_s1",
@@ -905,7 +867,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 37
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_quality_s1",
@@ -918,7 +881,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 38
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_read_file_s1",
@@ -931,7 +895,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 39
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_search_s1",
@@ -944,7 +909,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 40
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhost_write_file_s1",
@@ -957,7 +923,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 41
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "legacy_vhosts_context_s1",
@@ -970,7 +937,8 @@
           "path": "src/tools/registrationPolicy.ts",
           "line": 42
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "list_backups_s1",
@@ -979,7 +947,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 100
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_backups_s2",
@@ -988,20 +957,18 @@
           "path": "src/tools/readOnly.ts",
           "line": 101
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_domains_s1",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 37
-        },
-        {
           "path": "src/tools/readOnly.ts",
           "line": 94
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_domains_s2",
@@ -1010,7 +977,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 95
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_large_files_s1",
@@ -1019,7 +987,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 97
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_large_files_s2",
@@ -1028,7 +997,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 98
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "list_mcp_code_files_s1",
@@ -1037,7 +1007,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 149
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "logs_legacy_funds_api_s2",
@@ -1045,12 +1016,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 132
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 133
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "logs_legacy_funds_frontend_s2",
@@ -1058,12 +1026,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 129
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 130
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_acknowledge_governed_context",
@@ -1072,7 +1037,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 262
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_acquire_governed_lock",
@@ -1081,7 +1047,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 340
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_attest_client_tool_surface",
@@ -1090,41 +1057,28 @@
           "path": "src/tools/governedSessions.ts",
           "line": 414
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_bridge",
       "locations": [
         {
           "path": "src/tools/selfManagement.ts",
-          "line": 12
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
           "line": 115
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_build_s1",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 43
-        },
-        {
           "path": "src/tools/selfManagement.ts",
           "line": 284
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 288
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 291
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_claim_next_governed_task",
@@ -1133,7 +1087,8 @@
           "path": "src/tools/governedTasks.ts",
           "line": 234
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_close_governed_session",
@@ -1146,7 +1101,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 315
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_container_logs_s1",
@@ -1155,7 +1111,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 186
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_create_governed_checkpoint",
@@ -1164,7 +1121,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 276
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_diagnose_missing_capability",
@@ -1173,7 +1131,8 @@
           "path": "src/tools/currentState.ts",
           "line": 190
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_discover_capabilities",
@@ -1182,7 +1141,8 @@
           "path": "src/tools/currentState.ts",
           "line": 151
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_e2_activate",
@@ -1199,7 +1159,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 64
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_e2_list_continuities",
@@ -1208,7 +1169,8 @@
           "path": "src/tools/e2OwnerTools.ts",
           "line": 76
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_e2_reconcile_preflight",
@@ -1217,7 +1179,8 @@
           "path": "src/tools/e2Entry.ts",
           "line": 16
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_e2_recover_continuity",
@@ -1226,7 +1189,8 @@
           "path": "src/tools/e2OwnerTools.ts",
           "line": 139
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_e2_select_chantier",
@@ -1235,7 +1199,8 @@
           "path": "src/tools/e2OwnerTools.ts",
           "line": 18
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_capability_catalogue",
@@ -1244,7 +1209,8 @@
           "path": "src/tools/currentState.ts",
           "line": 89
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_capability_contract",
@@ -1253,7 +1219,8 @@
           "path": "src/tools/currentState.ts",
           "line": 106
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_capability_coverage",
@@ -1262,7 +1229,8 @@
           "path": "src/tools/currentState.ts",
           "line": 182
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_capability_version",
@@ -1271,7 +1239,8 @@
           "path": "src/tools/currentState.ts",
           "line": 160
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_current_state_inventory",
@@ -1284,7 +1253,8 @@
           "path": "src/tools/currentState.ts",
           "line": 71
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_governed_context",
@@ -1293,7 +1263,8 @@
           "path": "src/tools/governedContext.ts",
           "line": 176
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_governed_session",
@@ -1302,7 +1273,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 330
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_governed_task",
@@ -1311,7 +1283,8 @@
           "path": "src/tools/governedTasks.ts",
           "line": 160
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_live_state",
@@ -1320,7 +1293,8 @@
           "path": "src/tools/liveState.ts",
           "line": 44
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_tool_schema",
@@ -1329,7 +1303,8 @@
           "path": "src/tools/currentState.ts",
           "line": 119
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_get_work_queue",
@@ -1338,7 +1313,8 @@
           "path": "src/tools/governedTasks.ts",
           "line": 155
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_git_diff_s1",
@@ -1347,7 +1323,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 145
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_git_status_s1",
@@ -1356,7 +1333,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 133
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_governed_session_heartbeat",
@@ -1365,7 +1343,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 249
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_infrastructure_lifecycle",
@@ -1380,7 +1359,8 @@
           "line": 7,
           "kind": "STATIC_REGISTRATION_CONSTANT_REFERENCE"
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_issue_plesk_web_pairing_proof",
@@ -1389,7 +1369,8 @@
           "path": "src/provisioning/pleskMcpPairingTool.ts",
           "line": 15
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_list_governed_sessions",
@@ -1398,7 +1379,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 321
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_materialize_program_blueprint",
@@ -1407,7 +1389,8 @@
           "path": "src/tools/governedTasks.ts",
           "line": 209
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_open_governed_session",
@@ -1416,7 +1399,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 214
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_pause_governed_session",
@@ -1429,7 +1413,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 310
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_read_governed_request_checkpoint",
@@ -1438,7 +1423,8 @@
           "path": "src/cug/admission.ts",
           "line": 297
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_reconcile_agent_intent",
@@ -1447,7 +1433,8 @@
           "path": "src/tools/governedTasks.ts",
           "line": 172
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_reconcile_governed_context",
@@ -1456,7 +1443,8 @@
           "path": "src/tools/governedContext.ts",
           "line": 188
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_reconcile_live_state",
@@ -1469,7 +1457,8 @@
           "path": "src/tools/liveState.ts",
           "line": 51
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_reconcile_s1_approved_registry_to_main",
@@ -1490,7 +1479,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 237
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_reconcile_s1_to_main",
@@ -1511,7 +1501,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 215
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_rejoin_continuity",
@@ -1520,7 +1511,8 @@
           "path": "src/tools/missionContinuity.ts",
           "line": 643
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_release_governed_lock",
@@ -1529,7 +1521,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 400
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_resume_governed_session",
@@ -1538,7 +1531,8 @@
           "path": "src/tools/governedSessions.ts",
           "line": 232
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_resume_grt_repository_creation",
@@ -1547,7 +1541,8 @@
           "path": "src/cug/grtResumeTool.ts",
           "line": 169
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_runtime_image_attestation_s1",
@@ -1556,7 +1551,8 @@
           "path": "src/tools/runtimeAttestation.ts",
           "line": 53
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_search_capabilities",
@@ -1565,7 +1561,8 @@
           "path": "src/tools/currentState.ts",
           "line": 144
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_start_governed_request_auth",
@@ -1574,28 +1571,18 @@
           "path": "src/cug/admission.ts",
           "line": 283
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_sync_from_github_s1",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 46
-        },
-        {
           "path": "src/tools/selfManagement.ts",
           "line": 192
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 196
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 197
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_transition_governed_task",
@@ -1604,28 +1591,18 @@
           "path": "src/tools/governedTasks.ts",
           "line": 276
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_typecheck_s1",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 47
-        },
-        {
           "path": "src/tools/selfManagement.ts",
           "line": 274
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 278
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 281
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "mcp_validate_capability_contract",
@@ -1634,7 +1611,8 @@
           "path": "src/tools/currentState.ts",
           "line": 168
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_validate_tool_schema",
@@ -1643,7 +1621,8 @@
           "path": "src/tools/currentState.ts",
           "line": 175
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "mcp_verify_capability_release",
@@ -1652,7 +1631,8 @@
           "path": "src/tools/currentState.ts",
           "line": 198
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "nigeria_bootstrap_s2",
@@ -1660,16 +1640,9 @@
         {
           "path": "src/tools/nigeriaScoped.ts",
           "line": 44
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 48
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 69
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "nigeria_commit_push_s2",
@@ -1677,16 +1650,9 @@
         {
           "path": "src/tools/nigeriaScoped.ts",
           "line": 91
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 96
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 110
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "nigeria_deploy_s2",
@@ -1694,16 +1660,9 @@
         {
           "path": "src/tools/nigeriaScoped.ts",
           "line": 113
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 117
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 130
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "nigeria_patch_file_s2",
@@ -1711,12 +1670,9 @@
         {
           "path": "src/tools/nigeriaScoped.ts",
           "line": 72
-        },
-        {
-          "path": "src/tools/nigeriaScoped.ts",
-          "line": 77
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "nigeria_project_status_s2",
@@ -1725,28 +1681,18 @@
           "path": "src/tools/nigeriaScoped.ts",
           "line": 31
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "patch_mcp_code_file_s1",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 48
-        },
-        {
           "path": "src/tools/selfManagement.ts",
           "line": 243
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 249
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 271
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "ping",
@@ -1755,24 +1701,18 @@
           "path": "src/tools/readOnly.ts",
           "line": 42
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "plesk_subdomain_preview_s1s2",
       "locations": [
         {
-          "path": "src/provisioning/universalExecutableBindings.ts",
-          "line": 36
-        },
-        {
           "path": "src/tools/pleskProvisioning.ts",
           "line": 65
-        },
-        {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 3
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "pm2_status_s1",
@@ -1781,7 +1721,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 88
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "pm2_status_s2",
@@ -1790,7 +1731,8 @@
           "path": "src/tools/readOnly.ts",
           "line": 89
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "read_mcp_code_file_s1",
@@ -1799,7 +1741,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 164
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "restart_legacy_funds_api_s2",
@@ -1807,16 +1750,9 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 124
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 125
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 126
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "restart_legacy_funds_frontend_s2",
@@ -1824,37 +1760,19 @@
         {
           "path": "src/tools/legacyFundsScoped.ts",
           "line": 120
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 121
-        },
-        {
-          "path": "src/tools/legacyFundsScoped.ts",
-          "line": 122
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "restart_mcp_bridge_s1",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 49
-        },
-        {
           "path": "src/tools/selfManagement.ts",
           "line": 294
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 298
-        },
-        {
-          "path": "src/tools/selfManagement.ts",
-          "line": 299
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "rollback_sadiaaf_s1",
@@ -1871,24 +1789,18 @@
           "path": "src/tools/sadiaafDeploy.ts",
           "line": 112
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "run_sql_readonly_s2",
       "locations": [
         {
-          "path": "src/tools/registrationPolicy.ts",
-          "line": 4
-        },
-        {
           "path": "src/tools/writeScoped.ts",
           "line": 304
-        },
-        {
-          "path": "src/tools/writeScoped.ts",
-          "line": 310
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "sadiaaf_commit_push_s1",
@@ -1901,7 +1813,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 634
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_deploy_s1",
@@ -1914,7 +1827,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 720
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_git_diff_s1",
@@ -1927,7 +1841,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 412
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_git_status_s1",
@@ -1940,7 +1855,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 249
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_list_files_s1",
@@ -1953,7 +1869,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 292
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_patch_file_s1",
@@ -1966,7 +1883,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 443
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_prepare_branch_s1",
@@ -1979,7 +1897,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 586
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_projects_context_s1",
@@ -1992,7 +1911,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 227
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_quality_s1",
@@ -2005,7 +1925,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 543
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_quarantine_contents_s1",
@@ -2018,7 +1939,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 780
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_read_file_s1",
@@ -2031,7 +1953,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 334
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_restore_quarantine_s1",
@@ -2044,7 +1967,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 862
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_search_code_s1",
@@ -2057,7 +1981,8 @@
           "path": "src/tools/sadiaafScoped.ts",
           "line": 370
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "sadiaaf_status_s1",
@@ -2066,7 +1991,8 @@
           "path": "src/tools/sadiaafDeploy.ts",
           "line": 117
         }
-      ]
+      ],
+      "refreshed": false
     },
     {
       "name": "scan_mcp_secrets_s1",
@@ -2075,7 +2001,8 @@
           "path": "src/tools/selfManagement.ts",
           "line": 174
         }
-      ]
+      ],
+      "refreshed": true
     },
     {
       "name": "search_mcp_code_s1",
@@ -2084,10 +2011,13 @@
           "path": "src/tools/selfManagement.ts",
           "line": 168
         }
-      ]
+      ],
+      "refreshed": true
     }
   ],
-  "additionalResolvedConstantFiles": [
-    "src/infrastructureLifecycle/service.ts"
-  ]
+  "toolCounts": {
+    "total": 172,
+    "refreshedByPublisher": 71,
+    "preservedFromPrevious": 101
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "a4534baf8cb00819ea81b36b7abcfdf50b7e018f",
-  "sourceTree": "c606f6c242f4b6f0909cbba4ef76bcc12a6c827e",
+  "sourceCommit": "f1aaf2a6f4310124e5563d1f2645be4d51587c5d",
+  "sourceTree": "90db33fabf544cf2d2a117006f3cb8572b0d4561",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3094,9 +3094,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "91f098ea490d3378b6b7826f575d85beff8fd22c",
+      "sha": "6a62926187e97b03cc7c445821cdbd956249b581",
       "mode": "100644",
-      "size": 27677
+      "size": 57595
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -4983,6 +4983,12 @@
       "size": 8922
     },
     {
+      "path": "tests/exploitation-recipes.test.mjs",
+      "sha": "22464acaf1682bcc54698abd438164e95fe41734",
+      "mode": "100644",
+      "size": 50548
+    },
+    {
       "path": "tests/externalGovernedRecoveryProfile.test.ts",
       "sha": "a61a74b67f34524e0af17e7c41b4f8539e59773b",
       "mode": "100644",
@@ -5578,9 +5584,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "a9e7585124baf45c46f8f3237a0da6840a60b4fb",
+      "sha": "11d7d1f6f4df350d67f07ed836b206605e0ff58d",
       "mode": "100644",
-      "size": 10094
+      "size": 46478
     },
     {
       "path": "tests/liveStateCollectors.test.ts",

@@ -4,12 +4,12 @@ Cette extension indépendante de `mcp/state/current` ne construit ni ne déploie
 
 ## Accès direct
 
-- [Architecture GitHub : domaines, modules et imports (Mermaid)](GITHUB_CODE_ARCHITECTURE.md)
-- [Outils MCP : profils et contrats (Mermaid)](MCP_SOURCE_TOOLS.md)
 - [Entrée canonique](../START_HERE.md) · [Manifeste](../CURRENT_STATE.json)
 - [Tous les fichiers](../SOURCE_INDEX.json) · [Symboles, appels candidats, tests](../ARCHITECTURE_INDEX.json)
 - [Capacités](../CAPABILITY_INDEX.json) · [Continuité](../CONTINUITY_INDEX.json)
 - [PR, issues, branches](../GITHUB_WORK_INDEX.json) · [Historique](../HISTORY_INDEX.json)
+- [Raccordement outils → sources](TOOL_SOURCE_LINKS.json) · [Travaux en cours](WORK_CONTEXT.json)
+- [Diagramme Mermaid](OSINT_RELATIONS.mmd) · [Framework et méthodes](EXPERIENCE_PATHS.json)
 
 ## Interroger la connaissance sans rescanner le repository
 
@@ -21,8 +21,6 @@ node knowledge/discovery/query.mjs impact src/index.ts
 node knowledge/discovery/query.mjs views
 node --test knowledge/discovery/query.test.mjs
 ```
-
-Utiliser le chemin exact renvoyé par search pour impact. La commande vérifie le manifeste et les empreintes des index avant chaque consultation. Elle retourne les sources exact-SHA, symboles et lignes, imports, appels candidats, tests et contrats. Les résultats restent des candidats à confirmer ; les correspondances sémantiques et les appels dynamiques ne sont pas prouvés.
 
 ## Application déployée et Mermaid réel
 
@@ -38,11 +36,23 @@ Le résultat compare les noms et empreintes des contrats du profil HTTP, le SHA 
 
 ## Préparer une intervention
 
-Chercher le sujet, identifier les mécanismes réutilisables, sélectionner les modules, calculer les impacts et les tests, rapprocher la réalité du serveur, puis suivre les autorités et les deux admissions existantes. Aucune mutation du MCP depuis cette branche.
+```sh
+node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalité github_create_commit"
+node knowledge/discovery/query.mjs prepare "diagnostic OAuth"
+node knowledge/discovery/query.mjs prepare "reprise chantier #529"
+```
+
+La commande rassemble les candidats de code, liens exact-SHA, outils et contrats, dépendances, tests,
+PR et branches pertinentes, documents de continuité, autorités de gouvernance. Elle ne modifie aucun
+fichier ni serveur et n'accorde aucun droit.
 
 ## Actualisation
 
-Le workflow existant MCP Knowledge Publication continue d'actualiser les huit fichiers canoniques. Les commandes lisent les index de la branche au moment de l'exécution ; les pages Mermaid statiques sont des instantanés datés et ne sont pas automatiquement régénérées par ce workflow. `views` produit les graphes courants sans rescanner le code. L'automatisation de la régénération des pages rendues reste à raccorder sans modifier le cycle de déploiement.
+Le workflow MCP Knowledge Publication actualise automatiquement les index canoniques,
+WORK_CONTEXT.json, TOOL_SOURCE_LINKS.json, EXPERIENCE_PATHS.json (enrichissement LOT),
+OSINT_RELATIONS.mmd et ce README à chaque push sur main.
+Les fichiers découverte (query.mjs, query.test.mjs, EXPERIENCE_PATHS.json) sont
+préservés par le publisher via base_tree.
 
 ## Dossier d'intervention OSINT
 
@@ -162,3 +172,53 @@ La comparaison différentielle n'applique aucune modification et distingue non-o
 ### Qualification des intentions et des inconnues — LOT-15
 
 `prepare` expose `intentResolution` : références explicites observées dans le snapshot, seulement historiques ou non observées, candidats à qualifier, absence de candidat, fraîcheur des suppléments et prochaine acquisition minimale. Les références explicites ne servent pas de mots génériques de classement; une non-observation n'est pas une preuve d'inexistence. Aucun droit ni collecte/mutation automatique n'est accordé. Les cas synthétiques et réels ont été contrôlés par banc JS adapté; la recette Node originale et la capitalisation automatique restent à certifier. [Preuve #529](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714).
+
+## Maillage technique multi-échelle
+
+```sh
+node knowledge/discovery/query.mjs mesh --summary
+node knowledge/discovery/query.mjs mesh --focus 'METHOD:CAPABILITY-ADDITIVE' --depth 2 --limit 120 --mermaid
+node knowledge/discovery/query.mjs mesh-delta < /tmp/mcp-osint-previous.json
+```
+
+La comparaison différentielle distingue ajout, modification, non-observation et inchangé.
+
+## Application déployée et observation live
+
+```sh
+node knowledge/discovery/query.mjs runtime < /chemin/prive/inventory.json
+```
+
+Le résultat compare les noms et empreintes des contrats, le SHA et la fraîcheur.
+Ce résultat n'accorde aucun droit. Ne pas enregistrer de données live dans ce dépôt public.
+
+## Registre intégré dans EXPERIENCE_PATHS.json
+
+- 40 familles d'intervention (FAMILY-01..40)
+- 12 axes logiques
+- 20 lots avec critères de certification (19/20 PASS / 1 PARTIAL, 20/20 certifiés)
+- 24 dimensions de connaissance
+- 19 méthodes capitalisées
+- 48 PR ouvertes observées
+- 171 outils MCP référencés
+- 1053 fichiers indexés
+
+## Reprise par ID
+
+```sh
+node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"
+```
+
+Lire le dernier checkpoint dans #529, vérifier le HEAD et la fraîcheur des preuves, reprendre depuis NEXT_ACTION.
+
+## Portes d'intervention
+
+Choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY
+(GitHub-first sur sélection explicite du propriétaire). Les deux portes conservent leur cycle
+commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés.
+
+## Connexion MCP autorisée
+
+ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, mcp_rejoin_continuity.
+Vérifier les autorités, l'historique, les dépendances, les preuves et NEXT_ACTION.
+Les données privées restent dans les services existants. Aucun droit de mutation.

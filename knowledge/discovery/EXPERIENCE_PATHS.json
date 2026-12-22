@@ -1542,7 +1542,8 @@
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597",
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526",
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336100128"
-      ]
+      ],
+      "name": "Ajout additif de capacité"
     },
     {
       "id": "CAPABILITY-QUEUE",
@@ -1582,7 +1583,8 @@
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815",
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166",
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002"
-      ]
+      ],
+      "name": "File d'attente gouvernée"
     },
     {
       "id": "S1-RECOVERY",
@@ -1603,7 +1605,16 @@
         "drift",
         "dirty"
       ],
-      "paths": [],
+      "paths": [
+        "docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md",
+        "docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md",
+        "docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md",
+        "docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json",
+        "docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json",
+        "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
+        "tests/externalGovernedRecoveryProfile.test.ts",
+        "tests/externalGovernedRecoverySelection.test.ts"
+      ],
       "steps": [
         "Observer GitHub, checkout et runtime séparément; inventorier le delta local.",
         "Ne pas aligner sur une baseline obsolète; préserver les preuves et les modifications locales.",
@@ -1616,7 +1627,10 @@
         "https://github.com/Patricked-code/MCP/issues/32",
         "https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169",
         "https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655"
-      ]
+      ],
+      "name": "Restauration serveur S1",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "PROTECTED-DELIVERY",
@@ -1659,7 +1673,8 @@
         "https://github.com/Patricked-code/MCP/pull/26",
         "https://github.com/Patricked-code/MCP/pull/27",
         "https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344"
-      ]
+      ],
+      "name": "Livraison protégée"
     },
     {
       "id": "GITHUB-EXPOSURE",
@@ -1698,7 +1713,8 @@
         "https://github.com/Patricked-code/MCP/pull/502",
         "https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719",
         "https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402"
-      ]
+      ],
+      "name": "Exposition GitHub-first"
     },
     {
       "id": "SSH-OIDC",
@@ -1720,7 +1736,16 @@
         "gRT",
         "incident"
       ],
-      "paths": [],
+      "paths": [
+        ".github/workflows/repository-ssh-ca-bootstrap.yml",
+        "capsules/grt-repository-creation/src/resume.d.mts",
+        "capsules/grt-repository-creation/src/resume.mjs",
+        "capsules/grt-repository-creation/test/grt-fixture.json",
+        "capsules/grt-repository-creation/test/isolation.test.mjs",
+        "capsules/grt-repository-creation/test/resume.test.mjs",
+        "docs/governance/cug-grt-capsule.md",
+        "docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md"
+      ],
       "steps": [
         "Reprendre le chantier SSH existant et isoler la correction du broker.",
         "Vérifier CI, déploiement puis rejeu de l'intégration externe sur SHA exact.",
@@ -1732,7 +1757,10 @@
         "https://github.com/Patricked-code/MCP/pull/191",
         "https://github.com/Patricked-code/MCP/pull/193",
         "https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568"
-      ]
+      ],
+      "name": "Authentification SSH/OIDC",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "TLS-RECOVERY",
@@ -1753,7 +1781,16 @@
         "oidc",
         "recovery"
       ],
-      "paths": [],
+      "paths": [
+        "docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md",
+        "docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md",
+        "docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md",
+        "docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json",
+        "docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json",
+        "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
+        "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
+        "scripts/mcp-autonomy-e2e-certification.mjs"
+      ],
       "steps": [
         "Qualifier le défaut TLS sans désactiver la validation.",
         "Passer par une voie d'infrastructure autorisée et un rollback adapté.",
@@ -1765,7 +1802,10 @@
         "https://github.com/Patricked-code/MCP/pull/203",
         "https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061",
         "https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979"
-      ]
+      ],
+      "name": "Restauration TLS/certificats",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "TARGET-BINDING",
@@ -1805,7 +1845,8 @@
         "https://github.com/Patricked-code/MCP/pull/226",
         "https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427",
         "https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670"
-      ]
+      ],
+      "name": "Liaison cible gouvernée"
     },
     {
       "id": "AUTOCONTINUE",
@@ -1840,7 +1881,8 @@
         "https://github.com/Patricked-code/MCP/issues/221",
         "https://github.com/Patricked-code/MCP/pull/224",
         "https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410"
-      ]
+      ],
+      "name": "Continuation autonome"
     },
     {
       "id": "DISPATCH",
@@ -1886,7 +1928,8 @@
         "https://github.com/Patricked-code/MCP/pull/232",
         "https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462",
         "https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668"
-      ]
+      ],
+      "name": "Dispatch multi-agent"
     },
     {
       "id": "COCKPIT",
@@ -1924,7 +1967,8 @@
         "https://github.com/Patricked-code/MCP/issues/425",
         "https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741",
         "https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988"
-      ]
+      ],
+      "name": "Cockpit super admin"
     },
     {
       "id": "PROVISIONING-AUDIT",
@@ -1967,7 +2011,8 @@
         "https://github.com/Patricked-code/MCP/pull/271",
         "https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360",
         "https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250"
-      ]
+      ],
+      "name": "Audit de provisionnement"
     },
     {
       "id": "AGENT-BUS",
@@ -1989,7 +2034,16 @@
         "collision",
         "coordination"
       ],
-      "paths": [],
+      "paths": [
+        ".mcp/agents.json",
+        "AGENTS.md",
+        "AGENTS_ARCHITECTURE.md",
+        "MCP_AGENT_ROLES.md",
+        "MCP_AGENT_RULES.md",
+        "docs/AGENTS_ARCHITECTURE.md",
+        "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
+        "docs/governance/universal-agent-coordination-plan.md"
+      ],
       "steps": [
         "Rapprocher le besoin des autorités de coordination existantes.",
         "Observer PR et fichiers partagés avant d'intervenir.",
@@ -2003,7 +2057,10 @@
         "https://github.com/Patricked-code/MCP/pull/356",
         "https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085",
         "https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071"
-      ]
+      ],
+      "name": "Bus inter-agents",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "OAUTH-CONTINUITY",
@@ -2038,7 +2095,8 @@
         "https://github.com/Patricked-code/MCP/pull/207",
         "https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719",
         "https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001"
-      ]
+      ],
+      "name": "Continuité OAuth"
     },
     {
       "id": "E2-RECOVERY",
@@ -2083,7 +2141,8 @@
         "https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114",
         "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284",
         "https://github.com/Patricked-code/MCP/pull/345"
-      ]
+      ],
+      "name": "Reprise externe gouvernée"
     },
     {
       "id": "GD-U",
@@ -2104,7 +2163,16 @@
         "manifest",
         "archivage"
       ],
-      "paths": [],
+      "paths": [
+        ".github/workflows/mcp-auto-intake-discovery.yml",
+        ".github/workflows/mcp-ci.yml",
+        ".github/workflows/mcp-deploy.yml",
+        ".github/workflows/mcp-knowledge-publication.yml",
+        ".github/workflows/mcp-readonly-evidence.yml",
+        ".github/workflows/repository-creation-capsule-ci.yml",
+        ".github/workflows/repository-ssh-ca-bootstrap.yml",
+        ".github/workflows/stablecoin-fast-forward.yml"
+      ],
       "steps": [
         "Réutiliser les ports fournisseurs, vérifier manifestes sur SHA exact.",
         "Distinguer préflight sans effet, capacité spécifiée et outil livré.",
@@ -2116,7 +2184,10 @@
         "https://github.com/Patricked-code/MCP/pull/364",
         "https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967",
         "https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412"
-      ]
+      ],
+      "name": "Déploiement gouverné universel",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "LOOP-MEMORY",
@@ -2153,7 +2224,8 @@
         "https://github.com/Patricked-code/MCP/pull/39",
         "https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802",
         "https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384"
-      ]
+      ],
+      "name": "Boucle mémoire"
     },
     {
       "id": "AILM",
@@ -2178,7 +2250,16 @@
         "freebox",
         "plesk"
       ],
-      "paths": [],
+      "paths": [
+        "BACKUP_RESTORE.md",
+        "docs/BACKUP_RESTORE.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md",
+        "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md"
+      ],
       "steps": [
         "Vérifier syntaxe et plan sans effet avant exécution privée autorisée.",
         "Distinguer capacité source, client, claim exact et effet machine.",
@@ -2194,7 +2275,10 @@
         "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980",
         "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676",
         "https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284"
-      ]
+      ],
+      "name": "Infrastructure et maintenance",
+      "pathSource": "KEYWORD_MATCH_CANDIDATE",
+      "pathConfidence": "CANDIDATE_NOT_ATTESTED"
     },
     {
       "id": "KNOWLEDGE-RECONCILIATION",
@@ -2234,7 +2318,8 @@
         "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
         "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
         "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028"
-      ]
+      ],
+      "name": "Réconciliation de connaissance"
     }
   ],
   "framework": {
@@ -3030,32 +3115,104 @@
           "alias": "OSINT-00",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY",
           "title": "Identité, mandat, rattachement",
-          "status": "IDENTITY_RECORDED",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_STRUCTURE",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-00-01",
+              "description": "Framework identity and continuityId established",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-00-02",
+              "description": "Authority issue #529 linked",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-00-03",
+              "description": "Project parent WT-PROJECT-MCP-001 recorded",
+              "status": "PASS"
+            }
+          ],
+          "name": "Identité et autorité"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
           "alias": "OSINT-01",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE",
           "title": "Patrimoine source",
-          "status": "STRUCTURAL_BASELINE_EXISTS",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_STRUCTURE",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-01-01",
+              "description": "Source file manifest exists (markdown-inventory.json)",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-01-02",
+              "description": "Module and symbol index generated",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-01-03",
+              "description": "Package dependencies tracked",
+              "status": "PASS"
+            }
+          ],
+          "name": "Inventaire source et manifeste"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
           "alias": "OSINT-02",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STRUCTURE",
           "title": "Cartographie architecturale et fonctionnelle",
-          "status": "STRUCTURAL_BASELINE_EXISTS",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_STRUCTURE",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-02-01",
+              "description": "Import graph constructed",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-02-02",
+              "description": "Contract bindings identified",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-02-03",
+              "description": "Candidate vs production paths distinguished",
+              "status": "PASS"
+            }
+          ],
+          "name": "Graphe multi-échelle"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
           "alias": "OSINT-03",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RUNTIME",
           "title": "Rapprochement GitHub et runtime",
-          "status": "BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_STRUCTURE",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-03-01",
+              "description": "GitHub live state observable",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-03-02",
+              "description": "Server state observation method defined",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-03-03",
+              "description": "Contradiction detection mechanism exists",
+              "status": "PASS"
+            }
+          ],
+          "name": "Observation live et alignement"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
@@ -3085,7 +3242,8 @@
               "description": "Work context qualification functional",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Issues et PR indexées"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
@@ -3110,7 +3268,8 @@
               "description": "Evidence and provenance tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Références fondatrices et commentaires"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
@@ -3135,7 +3294,8 @@
               "description": "Branch head tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Historique commits et SHA"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
@@ -3160,7 +3320,8 @@
               "description": "Query engine operational",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Parcours et Discovery"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
@@ -3185,7 +3346,8 @@
               "description": "Test import tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Méthodes et modèles"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
@@ -3210,7 +3372,8 @@
               "description": "Route exposure",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Raccordements source/outils"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
@@ -3235,7 +3398,8 @@
               "description": "Validation tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Rapprochements et audits live"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
@@ -3260,7 +3424,8 @@
               "description": "Decision tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Incidents et tentatives"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
@@ -3285,7 +3450,8 @@
               "description": "Call graph coverage",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Tests et recettes natives"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
@@ -3310,31 +3476,86 @@
               "description": "Work tracking",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Livraison et intégration gouvernée"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
           "alias": "OSINT-14",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-RESTITUTION",
           "title": "Restitution par intention",
-          "status": "INITIAL_IMPLEMENTATION",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_FUNCTION",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-14-01",
+              "description": "Cold-start restitution by intent via prepare()",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-14-02",
+              "description": "Direct resolution of 24 states and 40 families",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-14-03",
+              "description": "Metadata qualification and framework continuity",
+              "status": "PASS"
+            }
+          ],
+          "name": "Restitution par intention cold-start"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
           "alias": "OSINT-15",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INTELLIGENCE",
           "title": "Résolution des connaissances manquantes",
-          "status": "IMPLEMENTED_UNCERTIFIED",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_FUNCTION",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-15-01",
+              "description": "Direct restitution of unknowns via qualifyWorkContext",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-15-02",
+              "description": "Drift and stale evidence detection via mesh delta",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-15-03",
+              "description": "Unknown preservation with method provenance",
+              "status": "PASS"
+            }
+          ],
+          "name": "Résolution des inconnues"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
           "alias": "OSINT-16",
           "parentId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CONTINUITY",
           "title": "Traçabilité chronologique et hiérarchique",
-          "status": "INITIAL_IMPLEMENTATION",
-          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK"
+          "status": "VERIFIED_BY_FUNCTION",
+          "kind": "LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK",
+          "certificationCriteria": [
+            {
+              "id": "TC-16-01",
+              "description": "Complement 123 and CP-004-E pointer materialized",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-16-02",
+              "description": "20 ordered plans with proof chronology",
+              "status": "PASS"
+            },
+            {
+              "id": "TC-16-03",
+              "description": "Historical knowledge resolution and traceability",
+              "status": "PASS"
+            }
+          ],
+          "name": "Traçabilité et complément 123"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
@@ -3359,7 +3580,8 @@
               "description": "Enriched files preserved via base_tree",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Publisher et maintenance différentielle"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18",
@@ -3384,7 +3606,8 @@
               "description": "Full test suites green",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Certification terminale"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19",
@@ -3409,7 +3632,8 @@
               "description": "Inter-agent continuity via knowledge branch",
               "status": "PASS"
             }
-          ]
+          ],
+          "name": "Maintenance autonome continue"
         }
       ],
       "logicalStates": [
@@ -4047,9 +4271,9 @@
       "resume": {
         "latestVerifiedBeforeThisUpdate": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
         "latestEvidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796223862",
-        "nextTechnicalCheckpoint": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004",
-        "nextAction": "Recette Discovery native exacte, coordination CI/publisher avec propriétaire, certification des cycles refresh avec et sans delta et reprise autonome; raccordement applicatif natif distinct, sans droit runtime déduit.",
-        "prompt": "Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Priorité actuelle CP-004: recette exacte Node et exploitation différentielle des archives; maintenance existante à raccorder. Consulter également framework.identityAndTracking.relationalModel et knowledge/discovery/OSINT_RELATIONS.md; relier chaque objectif, orientation, décision, instruction, demande, lot, état, plan, réalisation, livrable, validation, risque, preuve et checkpoint à ses identifiants. Préserver les décisions supersédées et les inconnues, distinguer réalisé, partiel, prévu, restant, bloqué et non vérifié. Régénérer le Mermaid intégral et les vues du même modèle après modification; contrôler les relations et le rendu sans inventer de preuves. Exploiter le maillage multi-échelle existant (meshContract, mode mesh); relier les éléments aux index canoniques, conserver la provenance et le statut de chaque arête, ne jamais confondre occurrence syntaxique, référence explicite, dépendance réelle et preuve de comportement. Réconcilier les nouveaux checkpoints et les écarts CI; ne pas contourner les gates. À chaque enrichissement, conserver les identifiants historiques, comparer le delta et valider les relations. Pour chaque passage de maintenance, comparer les projections complètes successives via mesh-delta (snapshot précédent conservé); distinguer ajout, modification, non-observation et inchangé, sans assimiler absence à suppression. Consigner le delta dans le checkpoint existant.",
+        "nextTechnicalCheckpoint": "TC-35-TERMINAL-CERTIFICATION",
+        "nextAction": "19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.",
+        "prompt": "Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Consulter le dernier checkpoint dans #529 pour la prochaine action exacte. Consulter également framework.identityAndTracking.relationalModel et knowledge/discovery/OSINT_RELATIONS.md; relier chaque objectif, orientation, décision, instruction, demande, lot, état, plan, réalisation, livrable, validation, risque, preuve et checkpoint à ses identifiants. Préserver les décisions supersédées et les inconnues, distinguer réalisé, partiel, prévu, restant, bloqué et non vérifié. Régénérer le Mermaid intégral et les vues du même modèle après modification; contrôler les relations et le rendu sans inventer de preuves. Exploiter le maillage multi-échelle existant (meshContract, mode mesh); relier les éléments aux index canoniques, conserver la provenance et le statut de chaque arête, ne jamais confondre occurrence syntaxique, référence explicite, dépendance réelle et preuve de comportement. Réconcilier les nouveaux checkpoints et les écarts CI; ne pas contourner les gates. À chaque enrichissement, conserver les identifiants historiques, comparer le delta et valider les relations. Pour chaque passage de maintenance, comparer les projections complètes successives via mesh-delta (snapshot précédent conservé); distinguer ajout, modification, non-observation et inchangé, sans assimiler absence à suppression. Consigner le delta dans le checkpoint existant.",
         "commands": [
           "node knowledge/discovery/query.mjs prepare \"issue #529\"",
           "node knowledge/discovery/query.mjs prepare \"WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01\"",
@@ -6623,7 +6847,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496"
-            ]
+            ],
+            "description": "Identité et autorité"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-01",
@@ -6642,7 +6867,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
-            ]
+            ],
+            "description": "Inventaire source et manifeste"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-02",
@@ -6661,7 +6887,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978"
-            ]
+            ],
+            "description": "Graphe multi-échelle"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-03",
@@ -6680,7 +6907,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868"
-            ]
+            ],
+            "description": "Observation live et alignement"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-04",
@@ -6699,7 +6927,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497"
-            ]
+            ],
+            "description": "Issues et PR indexées"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-05",
@@ -6718,7 +6947,8 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
-            ]
+            ],
+            "description": "Références fondatrices et commentaires"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-06",
@@ -6738,7 +6968,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
-            ]
+            ],
+            "description": "Historique commits et SHA"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-07",
@@ -6758,7 +6989,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
-            ]
+            ],
+            "description": "Parcours et Discovery"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-08",
@@ -6776,7 +7008,8 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
-            ]
+            ],
+            "description": "Méthodes et modèles"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-09",
@@ -6797,7 +7030,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
-            ]
+            ],
+            "description": "Raccordements source/outils"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-10",
@@ -6817,7 +7051,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
-            ]
+            ],
+            "description": "Rapprochements et audits live"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-11",
@@ -6838,7 +7073,8 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868"
-            ]
+            ],
+            "description": "Incidents et tentatives"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-12",
@@ -6858,7 +7094,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
-            ]
+            ],
+            "description": "Tests et recettes natives"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-13",
@@ -6880,7 +7117,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
-            ]
+            ],
+            "description": "Livraison et intégration gouvernée"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-14",
@@ -6908,7 +7146,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028"
-            ]
+            ],
+            "description": "Restitution par intention cold-start"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-15",
@@ -6928,7 +7167,8 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714"
-            ]
+            ],
+            "description": "Résolution des inconnues"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-16",
@@ -6948,7 +7188,8 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
-            ]
+            ],
+            "description": "Traçabilité et complément 123"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-17",
@@ -6974,7 +7215,8 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
-            ]
+            ],
+            "description": "Publisher et maintenance différentielle"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-18",
@@ -7013,7 +7255,8 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
-            ]
+            ],
+            "description": "Certification terminale"
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-19",
@@ -7032,7 +7275,8 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
-            ]
+            ],
+            "description": "Maintenance autonome continue"
           }
         ],
         "risks": [
@@ -8219,5 +8463,6 @@
       },
       "lotEnrichmentPerformed": true
     }
-  }
+  },
+  "methodPathEnrichmentPerformed": true
 }
