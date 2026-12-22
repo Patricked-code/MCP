@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "764c443bf96a8972a0e4c7e1929222df60e7af1e",
+  "sourceCommit": "77fd338a70ffe61715d301ed38345f564ae45df1",
   "prs": [
     {
       "number": 1,
@@ -3654,6 +3654,15 @@
       "updatedAt": "2026-12-22T07:48:19Z",
       "head": "0197e12ac8f0cd1bd7cd90527d0c6ded97a91bbe",
       "url": "https://github.com/Patricked-code/MCP/pull/556"
+    },
+    {
+      "number": 557,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-22T07:57:52Z",
+      "updatedAt": "2026-12-22T07:57:52Z",
+      "head": "8c8e7018277a7f4d8906f1c4b9fa9dd27b152925",
+      "url": "https://github.com/Patricked-code/MCP/pull/557"
     }
   ],
   "issues": [
@@ -4647,8 +4656,8 @@
     {
       "number": 529,
       "state": "closed",
-      "closedAt": "2026-12-22T07:36:18Z",
-      "updatedAt": "2026-12-22T07:44:13Z",
+      "closedAt": "2026-12-22T07:57:53Z",
+      "updatedAt": "2026-12-22T07:57:53Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4697,7 +4706,7 @@
       "number": 555,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-22T07:49:27Z",
+      "updatedAt": "2026-12-22T07:58:03Z",
       "url": "https://github.com/Patricked-code/MCP/issues/555"
     }
   ],
@@ -4729,7 +4738,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "0197e12ac8f0cd1bd7cd90527d0c6ded97a91bbe",
+      "sha": "8c8e7018277a7f4d8906f1c4b9fa9dd27b152925",
       "protected": false
     },
     {
@@ -4904,7 +4913,7 @@
     },
     {
       "name": "main",
-      "sha": "764c443bf96a8972a0e4c7e1929222df60e7af1e",
+      "sha": "77fd338a70ffe61715d301ed38345f564ae45df1",
       "protected": true
     },
     {
