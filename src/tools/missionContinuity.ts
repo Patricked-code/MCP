@@ -362,10 +362,10 @@ function findCurrentAction(
 
 async function readCanonicalCheckpoints(
   read:GithubContinuityReader,continuityId:string,observedAt:string,
-  scope?:SelectorCheckpointScope
+  scope?:SelectorCheckpointScope,journalOverride?:number
 ):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
   const items:EvidencedCheckpoint[]=[];
-  const journalIssue = !scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430;
+  const journalIssue = journalOverride ?? (!scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430);
   const seen=new Set<number>();
   try{
     const pageSize=scope?25:100,maxPages=400/pageSize;
@@ -437,8 +437,9 @@ export type MissionColdReadResult=Readonly<{
 
 export async function recoverMissionFromGithub(
   continuityId: string, read: GithubContinuityReader,
-  options: {historyOffset?: number; historyLimit?: number; observedAt?: string} = {}
+  options: {historyOffset?: number; historyLimit?: number; observedAt?: string; _aliasDepth?: number} = {}
 ): Promise<MissionColdReadResult> {
+  if((options._aliasDepth??0)>1)throw new Error('CONTINUITY_ALIAS_CYCLE_DETECTED');
   if (!INPUT_ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
   const requestedSelector=SELECTOR_ID.test(continuityId)?continuityId:null;
   if(requestedSelector)continuityId=requestedSelector.split('::')[0]!;
@@ -489,7 +490,41 @@ export async function recoverMissionFromGithub(
     blockers: ['PROJECT_BINDING_NOT_ATTESTED'], suggestedNextRead: [],
     automaticExecutionAuthorized: false
   });
-  if (!found.length)return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
+  if (!found.length){
+    // Alias resolution: scan CONTINUITY docs for an aliases marker matching the queried ID.
+    const ALIAS_RE=new RegExp('^<!--\\s*MCP_CONTINUITY_ALIAS_V1\\s+(.+?)\\s*-->','m');
+    const ALIAS_BUDGET=50;
+    const candidates:Array<{canonical:string;source:string}>=[];
+    let scanned=0,fetchErrors=0;
+    for(const entry of entries){
+      if(scanned>=ALIAS_BUDGET)break;
+      const epath=record(entry)?.path;
+      if(typeof epath!=='string'||!epath.endsWith('__CONTINUITY.md'))continue;
+      scanned++;
+      let text:string;
+      try{text=(await fetchText(read,epath,sha)).text;}catch{fetchErrors++;continue;}
+      const am=ALIAS_RE.exec(text);
+      if(!am)continue;
+      let parsed:unknown;
+      try{parsed=JSON.parse(am[1]!);}catch{continue;}
+      const aliases=record(parsed)?.aliases;
+      if(!Array.isArray(aliases)||!aliases.includes(continuityId))continue;
+      const canonical=record(parsed)?.canonical;
+      if(typeof canonical!=='string'||!ID.test(canonical))continue;
+      if(canonical===continuityId)continue; // self-alias cycle guard
+      candidates.push({canonical,source:epath});
+    }
+    if(candidates.length===1){
+      return recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+    }
+    if(candidates.length>1){
+      return notFound('CONTINUITY_ALIAS_AMBIGUOUS:'+candidates.map(c=>c.canonical).join(','));
+    }
+    if(fetchErrors>0&&scanned===fetchErrors){
+      return notFound('CONTINUITY_ALIAS_SOURCE_UNAVAILABLE');
+    }
+    return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
+  }
   const projectUids = [...new Set(found.map(x => x.projectUid))];
   const parents = [...new Set(found.map(x=>x.parentContinuityId ?? ''))];
   if (projectUids.length !== 1 || parents.length !== 1 || found.length > MAX_FILES) {
@@ -568,10 +603,17 @@ export async function recoverMissionFromGithub(
   for(const item of required){
     if(!observations.some(x=>x.type===item))missing.push('DOCUMENT_MISSING:'+item);
   }
+  // Extract journal issue from CONTINUITY doc if declared.
+  let journalOverride:number|undefined;
+  const continuityDoc=observations.find(x=>x.type==='CONTINUITY');
+  if(continuityDoc){
+    const jm=/<!--\s*MCP_CONTINUITY_JOURNAL_V1\s+(\{.+?\})\s*-->/.exec(continuityDoc.text);
+    if(jm){try{const j=JSON.parse(jm[1]!);if(typeof j?.issue==='number'&&Number.isSafeInteger(j.issue)&&j.issue>0)journalOverride=j.issue;}catch{}}
+  }
   // GitHub verifies existence/author/date, not claims within comments.
   // The parent journal is not a checkpoint authority for the child.
   const checkpointRead=parents[0]?{items:[] as EvidencedCheckpoint[],error:null}
-    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope);
+    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope,journalOverride);
   const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
   let documentaryNextAction=requestedSelector
     ?(checkpointRead.error?null:selectedAction)
