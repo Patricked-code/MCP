@@ -362,10 +362,10 @@ function findCurrentAction(
 
 async function readCanonicalCheckpoints(
   read:GithubContinuityReader,continuityId:string,observedAt:string,
-  scope?:SelectorCheckpointScope
+  scope?:SelectorCheckpointScope,journalOverride?:number
 ):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
   const items:EvidencedCheckpoint[]=[];
-  const journalIssue = !scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430;
+  const journalIssue = journalOverride ?? (!scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430);
   const seen=new Set<number>();
   try{
     const pageSize=scope?25:100,maxPages=400/pageSize;
@@ -587,10 +587,17 @@ export async function recoverMissionFromGithub(
   for(const item of required){
     if(!observations.some(x=>x.type===item))missing.push('DOCUMENT_MISSING:'+item);
   }
+  // Extract journal issue from CONTINUITY doc if declared.
+  let journalOverride:number|undefined;
+  const continuityDoc=observations.find(x=>x.type==='CONTINUITY');
+  if(continuityDoc){
+    const jm=/<!--\s*MCP_CONTINUITY_JOURNAL_V1\s+(\{.+?\})\s*-->/.exec(continuityDoc.text);
+    if(jm){try{const j=JSON.parse(jm[1]!);if(typeof j?.issue==='number'&&Number.isSafeInteger(j.issue)&&j.issue>0)journalOverride=j.issue;}catch{}}
+  }
   // GitHub verifies existence/author/date, not claims within comments.
   // The parent journal is not a checkpoint authority for the child.
   const checkpointRead=parents[0]?{items:[] as EvidencedCheckpoint[],error:null}
-    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope);
+    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope,journalOverride);
   const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
   let documentaryNextAction=requestedSelector
     ?(checkpointRead.error?null:selectedAction)

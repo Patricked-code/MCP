@@ -555,3 +555,37 @@ test('unknown alias returns NOT_FOUND', async () => {
   const result = await recoverMissionFromGithub('UNKNOWN-ALIAS-99', reader(), { observedAt: '2026-12-22T10:00:00Z' });
   assert.equal(result.status, 'NOT_FOUND');
 });
+
+test('journal override from MCP_CONTINUITY_JOURNAL_V1 routes checkpoint reads to declared issue', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->\n## NEXT_ACTION\nJournal test\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const journalComments = [{
+    id: 9999001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:00:00Z', updated_at: '2026-12-22T08:00:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: journal override verified'
+  }];
+  let journalIssueHit = false;
+  const journalReader: GithubContinuityReader = async endpoint => {
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      journalIssueHit = true;
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? journalComments : [] };
+    }
+    return reader(rejoinFiles)(endpoint);
+  };
+  const result = await recoverMissionFromGithub(REJOIN_ID, journalReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.ok(journalIssueHit, 'should read checkpoints from issue 430');
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.checkpointHistory.length, 1);
+  assert.match(result.checkpointHistory[0]!.documentaryNextAction ?? '', /journal override verified/);
+});
