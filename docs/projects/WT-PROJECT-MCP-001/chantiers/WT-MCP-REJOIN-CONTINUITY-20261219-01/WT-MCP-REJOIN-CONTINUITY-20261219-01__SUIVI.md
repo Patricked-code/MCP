@@ -101,22 +101,39 @@
 - SC-30: fixtures vs recettes historiques → 30 scénarios fonctionnels fixtures, recette live post-merge
 - SC-31: cold restart fixture vs réel → test live mcp_rejoin_continuity validé (NOT_FOUND attendu pré-merge)
 
+### 2026-12-22 — Pagination fix, ACK, depth test strengthening
+
+- Pagination #430 corrigée : `--paginate` manquant (page 2/2 = 40 commentaires manqués)
+- 5 messages supervision lus : 7959377421, 7959462404, 7960047812, 7960101330, 7960219817
+- Autorisation merge propriétaire : 7959377421 (fusion gouvernée de toutes PRs Rejoin)
+- ACK corrélé posté : 7960341453 (REJOIN-1811-AUTONOMY)
+- Tests profondeur renforcés per supervision 7959462404 :
+  - SC-04-deep: rejet IDs malformés (vide, trop court, trop long)
+  - SC-14-deep: résolution indépendante enfant/parent par continuityId
+  - SC-17-deep: préservation observedAt, validité champs checkpoint
+  - SC-19-deep: contenu non-vide next action
+  - SC-20-deep: coexistence types custom/standard
+  - SC-27-deep: champs structurels requis survivent roundtrip
+- 38/38 rejoin cert PASS, 141/141 total PASS
+- Commit d8e96f10 poussé, PR #559 marquée ready for review
+- CI en cours sur d8e96f10
+
 ## État courant
 
-- **Phase :** Certification renforcée, supervision adressée
-- **Branche de travail :** claude/great-ptolemy-evwq1b
-- **PR :** #559 draft, merge pending (autorisation propriétaire)
+- **Phase :** Merge autorisé, CI en attente
+- **Branche de travail :** claude/great-ptolemy-evwq1b (HEAD: d8e96f10)
+- **PR :** #559 ready for review, merge autorisé (7959377421)
 - **Tests :** 141/141 PASS (38 mission + 38 rejoin cert + 8 real MD + 57 knowledge)
 - **Canal :** PR #430 actif (FLOW_ID: WT-MCP-REJOIN-CONTINUITY-20261219-01-COMMUNICATION)
 - **Documents :** 14/14 types créés et indexés (324 entrées inventory)
 - **Réalisations :** 29/32 Terminé, 1 Partiel (02), 2 À engager (29, 32)
 - **MCP live :** bridge healthy, Rejoin NOT_FOUND (pré-merge attendu), OSINT PARTIAL (14 docs)
+- **Curseur #430 :** 7960341453
 
 ## NEXT_ACTION
 
-1. Poster ACK corrélé REJOIN-RESUME-20261222-1741 sur #430
-2. Poster CP-013 sur #430 avec preuves supervision adressée
-3. Attendre autorisation merge PR #559
-4. Après merge : vérifier résolution Rejoin ID depuis main via mcp_rejoin_continuity
-5. Réalisation 29 : Governed Deploy après merge
-6. Réalisation 32 : Clôture après Governed Deploy
+1. CI SUCCESS sur d8e96f10 → merge PR #559
+2. Vérifier résolution Rejoin ID depuis main via mcp_rejoin_continuity
+3. Réalisation 29 : Governed Deploy
+4. Réalisation 02 : compléter admission E2 post-merge
+5. Réalisation 32 : Clôture et certification terminale
