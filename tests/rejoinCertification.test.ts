@@ -340,3 +340,22 @@ test('SC-27 clients: result is JSON-serializable', async () => {
   assert.equal(parsed.continuityId, REJOIN_ID);
   assert.equal(parsed.schemaVersion, 1);
 });
+
+// SC-31: Auto-rejoin — full cold restart pipeline round trip
+test('SC-31 auto-rejoin: cold restart produces actionable resume from zero context', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.equal(r.status, 'PARTIAL');
+  assert.equal(r.continuityId, REJOIN_ID);
+  assert.equal(r.sourceRepository, 'Patricked-code/MCP');
+  assert.ok(r.documentaryNextAction, 'must have actionable next step');
+  assert.ok(r.checkpointHistory.length >= 1, 'must have checkpoint history');
+  assert.ok(r.documentationIndex.length >= 2, 'must have documentation');
+  assert.ok(r.missingAuthorities.length > 0, 'must report what is missing');
+  assert.ok(r.suggestedNextRead.length > 0, 'must suggest what to read');
+  assert.equal(r.automaticExecutionAuthorized, false, 'must not auto-execute');
+  const aliased = await recoverMissionFromGithub('WT-REJOIN-2', baseReader(), { observedAt: OBS_AT });
+  assert.equal(aliased.continuityId, r.continuityId, 'alias must resolve same');
+  const selected = await recoverMissionFromGithub(SELECTOR, baseReader(), { observedAt: OBS_AT });
+  assert.equal(selected.continuityId, r.continuityId, 'selector must resolve same');
+  assert.ok(selected.documentarySelection, 'selector must produce selection');
+});
