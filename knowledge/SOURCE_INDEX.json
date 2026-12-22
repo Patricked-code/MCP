@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "a1f45e4c1b33825915f7a079d7f44aec2b83c45a",
-  "sourceTree": "c5d131d7311c17de632e75cf762ed53b965587ce",
+  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
+  "sourceTree": "798461cd9a17d3fa973276214d55102fd2ac9a94",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "docs/governance/markdown-inventory.json",
-      "sha": "26b1a21a868f07fe2abbc8a158d36661c2ac0703",
+      "sha": "a2ce0b71c2259baeaa4bec8c1a4b066b42e3acdb",
       "mode": "100644",
-      "size": 41622
+      "size": 44363
     },
     {
       "path": "docs/governance/mcp-capability-requirements-index-20261202.json",
@@ -2353,6 +2353,90 @@
       "sha": "d9708a187c9e9a84306851f9db9265d89d4a396b",
       "mode": "100644",
       "size": 1603
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__AGENTS.md",
+      "sha": "a543460d7842930a87bac4c45245216ffd09275a",
+      "mode": "100644",
+      "size": 467
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__CONTINUITY.md",
+      "sha": "cccc6c49bcfbe402f914e260ad3b2874ebb3ed82",
+      "mode": "100644",
+      "size": 3973
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DECISIONS.md",
+      "sha": "68d660b90e30734955ef06d0c8cb34185ee37fb7",
+      "mode": "100644",
+      "size": 1095
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DOCUMENT_AUTHORITIES.md",
+      "sha": "f41f4b5206188a7bc506fb6f5c099972f659f428",
+      "mode": "100644",
+      "size": 437
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__EVIDENCE_INDEX.md",
+      "sha": "21a65b4f9f27d054d3c524309da36fb054ae162d",
+      "mode": "100644",
+      "size": 711
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__IMPLEMENTATION_PLAN.md",
+      "sha": "10e2d86224a21ca2899336469d3250cd2fa70ea4",
+      "mode": "100644",
+      "size": 841
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__INTENTIONS.md",
+      "sha": "d55ff0524c5d43b221b46badc3dded1bba25c1f9",
+      "mode": "100644",
+      "size": 488
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__MEMORY.md",
+      "sha": "076e690450471a5ee7989aaeb2448854c82a3118",
+      "mode": "100644",
+      "size": 358
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__MISSION.md",
+      "sha": "60cadcdbb758af144ec2fbd2f97d84c00d61e97d",
+      "mode": "100644",
+      "size": 790
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__ROADMAP.md",
+      "sha": "8db03edb03f32d1cfa0350557dacb74ca3332cf9",
+      "mode": "100644",
+      "size": 809
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__SOURCE_OF_TRUTH.md",
+      "sha": "6e016b86eff320bdf96eeffea1f1302f118dfe29",
+      "mode": "100644",
+      "size": 633
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__SUIVI.md",
+      "sha": "25b7619e8c71479c22c8af32144f9de63dcb3c6e",
+      "mode": "100644",
+      "size": 9312
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__TASKS.md",
+      "sha": "a4e1b7f0d299152ba2ef43ff2aa9f4660d43871d",
+      "mode": "100644",
+      "size": 507
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__TODO.md",
+      "sha": "ff7845e38034cda3820cefa8743fa0ffba7fe595",
+      "mode": "100644",
+      "size": 326
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__AGENTS.md",
@@ -4480,9 +4564,9 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "sha": "1740f3721da4c50e5807cbdc48c84b3f8387247a",
+      "sha": "7329a0accb59c0e06145d066fd6e67553bc21d56",
       "mode": "100644",
-      "size": 33708
+      "size": 35882
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -5740,9 +5824,9 @@
     },
     {
       "path": "tests/missionContinuityTool.test.ts",
-      "sha": "b2bd38a48be1f9dbc0d299a303b4c9dc49048461",
+      "sha": "19e13015ab1698fac3dc0752d9b8f5e36b128834",
       "mode": "100644",
-      "size": 28663
+      "size": 40985
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
@@ -6055,6 +6139,18 @@
       "sha": "4127f7cb71ecfbbadbb101275dc1b0345331357c",
       "mode": "100644",
       "size": 8361
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "sha": "1ec699b08dd54302f603327fac61c1950c5fb393",
+      "mode": "100644",
+      "size": 26036
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "sha": "91cf9dbf5dca99255abef6c806710fbb744cbbd6",
+      "mode": "100644",
+      "size": 3125
     },
     {
       "path": "tests/repositoryPleskHostingRoute.test.ts",

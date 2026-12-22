@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a1f45e4c1b33825915f7a079d7f44aec2b83c45a",
+  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -50836,343 +50836,439 @@
       "path": "src/tools/missionContinuity.ts",
       "name": "requestedSelector",
       "kind": "VariableDeclaration",
-      "line": 443
+      "line": 444
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "offset",
       "kind": "VariableDeclaration",
-      "line": 446
+      "line": 447
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "limit",
       "kind": "VariableDeclaration",
-      "line": 447
+      "line": 448
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "observedAt",
       "kind": "VariableDeclaration",
-      "line": 452
+      "line": 453
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "meta",
       "kind": "VariableDeclaration",
-      "line": 454
+      "line": 455
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "ref",
       "kind": "VariableDeclaration",
-      "line": 460
+      "line": 461
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "gitRef",
       "kind": "VariableDeclaration",
-      "line": 461
+      "line": 462
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sha",
       "kind": "VariableDeclaration",
-      "line": 462
+      "line": 463
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "index",
       "kind": "VariableDeclaration",
-      "line": 466
+      "line": 467
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "inventory",
       "kind": "VariableDeclaration",
-      "line": 467
+      "line": 468
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parsed",
       "kind": "VariableDeclaration",
-      "line": 469
+      "line": 470
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "entries",
       "kind": "VariableDeclaration",
-      "line": 470
+      "line": 471
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "found",
       "kind": "VariableDeclaration",
-      "line": 473
+      "line": 474
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "path",
       "kind": "VariableDeclaration",
-      "line": 474
+      "line": 475
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "match",
       "kind": "VariableDeclaration",
-      "line": 476
+      "line": 477
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "notFound",
       "kind": "VariableDeclaration",
-      "line": 479
+      "line": 480
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "projectUids",
+      "name": "ALIAS_RE",
       "kind": "VariableDeclaration",
-      "line": 493
+      "line": 495
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "parents",
+      "name": "ALIAS_BUDGET",
       "kind": "VariableDeclaration",
-      "line": 494
+      "line": 496
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "observations",
+      "name": "candidates",
+      "kind": "VariableDeclaration",
+      "line": 497
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "fetchErrors",
+      "kind": "VariableDeclaration",
+      "line": 498
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "scanned",
+      "kind": "VariableDeclaration",
+      "line": 498
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "entry",
       "kind": "VariableDeclaration",
       "line": 499
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "missing",
-      "kind": "VariableDeclaration",
-      "line": 500
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "item",
+      "name": "epath",
       "kind": "VariableDeclaration",
       "line": 501
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "source",
+      "name": "text",
       "kind": "VariableDeclaration",
-      "line": 503
+      "line": 504
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "documentarySelection",
+      "name": "am",
       "kind": "VariableDeclaration",
-      "line": 509
+      "line": 506
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "scope",
+      "name": "parsed",
+      "kind": "VariableDeclaration",
+      "line": 508
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "aliases",
       "kind": "VariableDeclaration",
       "line": 510
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "selectedAction",
+      "name": "canonical",
       "kind": "VariableDeclaration",
-      "line": 511
+      "line": 512
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "continuity",
+      "name": "projectUids",
       "kind": "VariableDeclaration",
-      "line": 514
+      "line": 528
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "match",
+      "name": "parents",
       "kind": "VariableDeclaration",
-      "line": 516
+      "line": 529
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "program",
+      "name": "observations",
       "kind": "VariableDeclaration",
-      "line": 518
+      "line": 534
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "docs",
-      "kind": "VariableDeclaration",
-      "line": 525
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "inheritedDocumentationIndex",
-      "kind": "VariableDeclaration",
-      "line": 533
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "owner",
+      "name": "missing",
       "kind": "VariableDeclaration",
       "line": 535
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "type",
+      "name": "item",
       "kind": "VariableDeclaration",
       "line": 536
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "path",
-      "kind": "VariableDeclaration",
-      "line": 537
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "indexed",
+      "name": "source",
       "kind": "VariableDeclaration",
       "line": 538
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "file",
+      "name": "documentarySelection",
       "kind": "VariableDeclaration",
-      "line": 541
+      "line": 544
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "rawEvents",
+      "name": "scope",
       "kind": "VariableDeclaration",
-      "line": 548
+      "line": 545
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "projection",
+      "name": "selectedAction",
+      "kind": "VariableDeclaration",
+      "line": 546
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "continuity",
       "kind": "VariableDeclaration",
       "line": 549
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "sortedDecisions",
+      "name": "match",
       "kind": "VariableDeclaration",
-      "line": 558
+      "line": 551
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "workPackages",
+      "name": "program",
       "kind": "VariableDeclaration",
-      "line": 559
+      "line": 553
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "selected",
+      "name": "docs",
       "kind": "VariableDeclaration",
       "line": 560
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "required",
-      "kind": "VariableDeclaration",
-      "line": 562
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "item",
+      "name": "inheritedDocumentationIndex",
       "kind": "VariableDeclaration",
       "line": 568
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "checkpointRead",
+      "name": "owner",
+      "kind": "VariableDeclaration",
+      "line": 570
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "type",
+      "kind": "VariableDeclaration",
+      "line": 571
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "path",
+      "kind": "VariableDeclaration",
+      "line": 572
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "indexed",
       "kind": "VariableDeclaration",
       "line": 573
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "latestVerifiedCheckpoint",
-      "kind": "VariableDeclaration",
-      "line": 575
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "documentaryNextAction",
+      "name": "file",
       "kind": "VariableDeclaration",
       "line": 576
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "rawEvents",
+      "kind": "VariableDeclaration",
+      "line": 583
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "projection",
+      "kind": "VariableDeclaration",
+      "line": 584
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sortedDecisions",
+      "kind": "VariableDeclaration",
+      "line": 593
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "workPackages",
+      "kind": "VariableDeclaration",
+      "line": 594
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "selected",
+      "kind": "VariableDeclaration",
+      "line": 595
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "required",
+      "kind": "VariableDeclaration",
+      "line": 597
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "item",
+      "kind": "VariableDeclaration",
+      "line": 603
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "journalOverride",
+      "kind": "VariableDeclaration",
+      "line": 607
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "continuityDoc",
+      "kind": "VariableDeclaration",
+      "line": 608
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "jm",
+      "kind": "VariableDeclaration",
+      "line": 610
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "j",
+      "kind": "VariableDeclaration",
+      "line": 611
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "checkpointRead",
+      "kind": "VariableDeclaration",
+      "line": 615
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "latestVerifiedCheckpoint",
+      "kind": "VariableDeclaration",
+      "line": 617
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "documentaryNextAction",
+      "kind": "VariableDeclaration",
+      "line": 618
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "blockers",
       "kind": "VariableDeclaration",
-      "line": 592
+      "line": 634
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "ObservedMissionLiveState",
       "kind": "TypeAliasDeclaration",
-      "line": 620
+      "line": 662
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "applyObservedMissionLiveState",
       "kind": "FunctionDeclaration",
-      "line": 626
+      "line": 668
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "missingAuthorities",
       "kind": "VariableDeclaration",
-      "line": 629
+      "line": 671
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "blockers",
       "kind": "VariableDeclaration",
-      "line": 632
+      "line": 674
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "registerMissionContinuityReadTools",
       "kind": "FunctionDeclaration",
-      "line": 641
+      "line": 683
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "result",
       "kind": "VariableDeclaration",
-      "line": 655
+      "line": 697
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "current",
       "kind": "VariableDeclaration",
-      "line": 658
+      "line": 700
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "liveState",
       "kind": "VariableDeclaration",
-      "line": 659
+      "line": 701
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "merged",
       "kind": "VariableDeclaration",
-      "line": 666
+      "line": 708
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 668
+      "line": 710
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "code",
       "kind": "VariableDeclaration",
-      "line": 669
+      "line": 711
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -83611,6 +83707,294 @@
       "line": 484
     },
     {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 494
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "REJOIN_DIR",
+      "kind": "VariableDeclaration",
+      "line": 495
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejoinFiles",
+      "kind": "VariableDeclaration",
+      "line": 496
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 501
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "selectorToken",
+      "kind": "VariableDeclaration",
+      "line": 513
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "baseReader",
+      "kind": "VariableDeclaration",
+      "line": 514
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "selectorReader",
+      "kind": "VariableDeclaration",
+      "line": 515
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 526
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 533
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ALIAS",
+      "kind": "VariableDeclaration",
+      "line": 534
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejoinRoot",
+      "kind": "VariableDeclaration",
+      "line": 535
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejoinFiles",
+      "kind": "VariableDeclaration",
+      "line": 536
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "aliasReader",
+      "kind": "VariableDeclaration",
+      "line": 546
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 547
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 555
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "cycleRoot",
+      "kind": "VariableDeclaration",
+      "line": 560
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "cycleFiles",
+      "kind": "VariableDeclaration",
+      "line": 561
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 567
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "root1",
+      "kind": "VariableDeclaration",
+      "line": 572
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "root2",
+      "kind": "VariableDeclaration",
+      "line": 573
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ambiguousFiles",
+      "kind": "VariableDeclaration",
+      "line": 574
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 592
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rootA",
+      "kind": "VariableDeclaration",
+      "line": 600
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rootB",
+      "kind": "VariableDeclaration",
+      "line": 601
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "chainFiles",
+      "kind": "VariableDeclaration",
+      "line": 602
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 619
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejoinRoot",
+      "kind": "VariableDeclaration",
+      "line": 620
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejoinFiles",
+      "kind": "VariableDeclaration",
+      "line": 621
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "journalComments",
+      "kind": "VariableDeclaration",
+      "line": 631
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "journalIssueHit",
+      "kind": "VariableDeclaration",
+      "line": 636
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "journalReader",
+      "kind": "VariableDeclaration",
+      "line": 637
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "page",
+      "kind": "VariableDeclaration",
+      "line": 640
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "result",
+      "kind": "VariableDeclaration",
+      "line": 645
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 653
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "SELECTOR",
+      "kind": "VariableDeclaration",
+      "line": 654
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "root",
+      "kind": "VariableDeclaration",
+      "line": 655
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "files",
+      "kind": "VariableDeclaration",
+      "line": 656
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "programComment",
+      "kind": "VariableDeclaration",
+      "line": 673
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "currentComment",
+      "kind": "VariableDeclaration",
+      "line": 679
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rootCheckpoint",
+      "kind": "VariableDeclaration",
+      "line": 685
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "commentById",
+      "kind": "VariableDeclaration",
+      "line": 690
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "coldReader",
+      "kind": "VariableDeclaration",
+      "line": 691
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "singleMatch",
+      "kind": "VariableDeclaration",
+      "line": 692
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "c",
+      "kind": "VariableDeclaration",
+      "line": 694
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "page",
+      "kind": "VariableDeclaration",
+      "line": 698
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "direct",
+      "kind": "VariableDeclaration",
+      "line": 705
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "aliased",
+      "kind": "VariableDeclaration",
+      "line": 713
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "selected",
+      "kind": "VariableDeclaration",
+      "line": 718
+    },
+    {
       "path": "tests/missionIdentityCrosswalk.test.ts",
       "name": "SHA",
       "kind": "VariableDeclaration",
@@ -93959,6 +94343,666 @@
       "name": "value",
       "kind": "VariableDeclaration",
       "line": 160
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 13
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "SELECTOR",
+      "kind": "VariableDeclaration",
+      "line": 14
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ROOT",
+      "kind": "VariableDeclaration",
+      "line": 15
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "continuityContent",
+      "kind": "VariableDeclaration",
+      "line": 17
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "suiviContent",
+      "kind": "VariableDeclaration",
+      "line": 26
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "files",
+      "kind": "VariableDeclaration",
+      "line": 28
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "programComment",
+      "kind": "VariableDeclaration",
+      "line": 33
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "currentComment",
+      "kind": "VariableDeclaration",
+      "line": 39
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "rootCheckpoint",
+      "kind": "VariableDeclaration",
+      "line": 45
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "commentById",
+      "kind": "VariableDeclaration",
+      "line": 50
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "kind": "FunctionDeclaration",
+      "line": 52
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "allFiles",
+      "kind": "VariableDeclaration",
+      "line": 53
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "singleMatch",
+      "kind": "VariableDeclaration",
+      "line": 55
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "c",
+      "kind": "VariableDeclaration",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "page",
+      "kind": "VariableDeclaration",
+      "line": 67
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "prefix",
+      "kind": "VariableDeclaration",
+      "line": 70
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "path",
+      "kind": "VariableDeclaration",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "content",
+      "kind": "VariableDeclaration",
+      "line": 73
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "bytes",
+      "kind": "VariableDeclaration",
+      "line": 77
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "OBS_AT",
+      "kind": "VariableDeclaration",
+      "line": 84
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 88
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 96
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 104
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 110
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 118
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 126
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 132
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 138
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 145
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 151
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 161
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 169
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "privateReader",
+      "kind": "VariableDeclaration",
+      "line": 184
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 198
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "OTHER_ID",
+      "kind": "VariableDeclaration",
+      "line": 204
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "otherFiles",
+      "kind": "VariableDeclaration",
+      "line": 205
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 209
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 216
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "types",
+      "kind": "VariableDeclaration",
+      "line": 218
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 226
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 232
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 255
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "doc",
+      "kind": "VariableDeclaration",
+      "line": 256
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 265
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 272
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "cont",
+      "kind": "VariableDeclaration",
+      "line": 273
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 280
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 290
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 297
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 303
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "i",
+      "kind": "VariableDeclaration",
+      "line": 304
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "before",
+      "kind": "VariableDeclaration",
+      "line": 314
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 315
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "after",
+      "kind": "VariableDeclaration",
+      "line": 316
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "extra",
+      "kind": "VariableDeclaration",
+      "line": 323
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 327
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "types",
+      "kind": "VariableDeclaration",
+      "line": 330
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 337
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "json",
+      "kind": "VariableDeclaration",
+      "line": 338
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parsed",
+      "kind": "VariableDeclaration",
+      "line": 339
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 346
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "aliased",
+      "kind": "VariableDeclaration",
+      "line": 356
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "selected",
+      "kind": "VariableDeclaration",
+      "line": 358
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "VALID",
+      "kind": "VariableDeclaration",
+      "line": 367
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "id",
+      "kind": "VariableDeclaration",
+      "line": 368
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "extra",
+      "kind": "VariableDeclaration",
+      "line": 369
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 372
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "INVALID",
+      "kind": "VariableDeclaration",
+      "line": 377
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "bad",
+      "kind": "VariableDeclaration",
+      "line": 378
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 385
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "json",
+      "kind": "VariableDeclaration",
+      "line": 386
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parsed",
+      "kind": "VariableDeclaration",
+      "line": 388
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "walk",
+      "kind": "VariableDeclaration",
+      "line": 389
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "CHILD",
+      "kind": "VariableDeclaration",
+      "line": 401
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "childCont",
+      "kind": "VariableDeclaration",
+      "line": 402
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "extra",
+      "kind": "VariableDeclaration",
+      "line": 407
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 411
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parent",
+      "kind": "VariableDeclaration",
+      "line": 415
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "childTypes",
+      "kind": "VariableDeclaration",
+      "line": 417
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parentTypes",
+      "kind": "VariableDeclaration",
+      "line": 420
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 426
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "cp",
+      "kind": "VariableDeclaration",
+      "line": 429
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "differentObs",
+      "kind": "VariableDeclaration",
+      "line": 434
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r2",
+      "kind": "VariableDeclaration",
+      "line": 435
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r1",
+      "kind": "VariableDeclaration",
+      "line": 442
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r2",
+      "kind": "VariableDeclaration",
+      "line": 443
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 450
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 460
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "once",
+      "kind": "VariableDeclaration",
+      "line": 461
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "twice",
+      "kind": "VariableDeclaration",
+      "line": 462
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "REQUIRED",
+      "kind": "VariableDeclaration",
+      "line": 467
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "f",
+      "kind": "VariableDeclaration",
+      "line": 468
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "extra",
+      "kind": "VariableDeclaration",
+      "line": 476
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 480
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "types",
+      "kind": "VariableDeclaration",
+      "line": 481
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseline",
+      "kind": "VariableDeclaration",
+      "line": 486
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "REJOIN_ID",
+      "kind": "VariableDeclaration",
+      "line": 6
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "CHANTIER_DIR",
+      "kind": "VariableDeclaration",
+      "line": 7
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "REQUIRED_DOC_TYPES",
+      "kind": "VariableDeclaration",
+      "line": 13
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "files",
+      "kind": "VariableDeclaration",
+      "line": 20
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "type",
+      "kind": "VariableDeclaration",
+      "line": 27
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "expected",
+      "kind": "VariableDeclaration",
+      "line": 28
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "f",
+      "kind": "VariableDeclaration",
+      "line": 34
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "content",
+      "kind": "VariableDeclaration",
+      "line": 35
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "content",
+      "kind": "VariableDeclaration",
+      "line": 42
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "content",
+      "kind": "VariableDeclaration",
+      "line": 50
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "indexed",
+      "kind": "VariableDeclaration",
+      "line": 58
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "f",
+      "kind": "VariableDeclaration",
+      "line": 63
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "content",
+      "kind": "VariableDeclaration",
+      "line": 69
     },
     {
       "path": "tests/repositoryPleskHostingRoute.test.ts",
@@ -178097,27 +179141,22 @@
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 442
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "test",
       "line": 443
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "split",
+      "name": "test",
       "line": 444
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "test",
+      "name": "split",
       "line": 445
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "isSafeInteger",
-      "line": 448
+      "name": "test",
+      "line": 446
     },
     {
       "path": "src/tools/missionContinuity.ts",
@@ -178126,167 +179165,187 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "isSafeInteger",
+      "line": 450
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "toISOString",
-      "line": 452
+      "line": 453
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "isFinite",
-      "line": 453
+      "line": 454
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 453
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "fetchJson",
       "line": 454
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "fetchJson",
-      "line": 460
+      "line": 455
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "record",
+      "name": "fetchJson",
       "line": 461
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 462
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 463
+      "line": 464
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "fetchText",
-      "line": 466
+      "line": 467
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "parse",
-      "line": 468
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "record",
       "line": 469
     },
     {
       "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 470
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
       "name": "isArray",
-      "line": 471
+      "line": 472
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "flatMap",
-      "line": 473
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sort",
-      "line": 473
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "record",
       "line": 474
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "missionPath",
-      "line": 476
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "localeCompare",
-      "line": 478
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "notFound",
-      "line": 492
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 493
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 494
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "fetchText",
-      "line": 503
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 504
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 506
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "find",
-      "line": 514
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "readSelectorDeclaration",
-      "line": 516
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "notFound",
-      "line": 517
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "readSelectorProgram",
-      "line": 518
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sourceUrl",
-      "line": 519
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 525
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sourceUrl",
-      "line": 528
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "Boolean",
-      "line": 538
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "missionPath",
-      "line": 538
+      "name": "sort",
+      "line": 474
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "record",
-      "line": 538
+      "line": 475
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "some",
+      "name": "missionPath",
+      "line": 477
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "localeCompare",
+      "line": 479
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 501
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "endsWith",
+      "line": 502
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "fetchText",
+      "line": 505
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "exec",
+      "line": 506
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "parse",
+      "line": 509
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 510
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "includes",
+      "line": 511
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "isArray",
+      "line": 511
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 512
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "test",
+      "line": 513
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 515
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 518
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "join",
+      "line": 521
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 521
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "notFound",
+      "line": 521
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "notFound",
+      "line": 524
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "notFound",
+      "line": 526
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 528
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 529
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "fetchText",
       "line": 538
     },
     {
@@ -178296,228 +179355,313 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "fetchText",
+      "name": "push",
       "line": 541
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 542
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sourceUrl",
-      "line": 542
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 545
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "decisionReferences",
-      "line": 548
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "buildMissionContinuityReadProjection",
+      "name": "find",
       "line": 549
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "decisionIndex",
-      "line": 558
+      "name": "readSelectorDeclaration",
+      "line": 551
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "documentedWork",
-      "line": 559
+      "name": "notFound",
+      "line": 552
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "slice",
-      "line": 560
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 569
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "some",
-      "line": 569
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "readCanonicalCheckpoints",
-      "line": 574
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "at",
-      "line": 575
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "findCurrentAction",
-      "line": 578
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "push",
-      "line": 590
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "sort",
-      "line": 592
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 593
-    },
-    {
-      "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 603
+      "name": "readSelectorProgram",
+      "line": 553
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sourceUrl",
+      "line": 554
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 560
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sourceUrl",
+      "line": 563
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "Boolean",
+      "line": 573
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "missionPath",
+      "line": 573
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "record",
+      "line": 573
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "some",
+      "line": 573
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 574
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "fetchText",
+      "line": 576
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 577
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sourceUrl",
+      "line": 577
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 580
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "decisionReferences",
+      "line": 583
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "buildMissionContinuityReadProjection",
+      "line": 584
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "decisionIndex",
+      "line": 593
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "documentedWork",
+      "line": 594
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "slice",
+      "line": 595
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
       "line": 604
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 612
+      "name": "some",
+      "line": 604
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "map",
-      "line": 614
+      "name": "find",
+      "line": 608
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 630
+      "name": "exec",
+      "line": 610
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "name": "filter",
-      "line": 633
+      "name": "isSafeInteger",
+      "line": 611
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "parse",
+      "line": 611
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "readCanonicalCheckpoints",
+      "line": 616
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "at",
+      "line": 617
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "findCurrentAction",
+      "line": 620
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "push",
+      "line": 632
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "sort",
-      "line": 633
+      "line": 634
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 635
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 645
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sourceUrl",
+      "line": 646
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 654
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "map",
+      "line": 656
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 672
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "filter",
+      "line": 675
+    },
+    {
+      "path": "src/tools/missionContinuity.ts",
+      "name": "sort",
+      "line": 675
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "registerTool",
-      "line": 644
+      "line": 686
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "max",
-      "line": 648
+      "line": 690
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "min",
-      "line": 648
+      "line": 690
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "regex",
-      "line": 648
+      "line": 690
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "string",
-      "line": 648
+      "line": 690
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "int",
-      "line": 649
+      "line": 691
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "nonnegative",
-      "line": 649
+      "line": 691
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "number",
-      "line": 649
+      "line": 691
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "optional",
-      "line": 649
+      "line": 691
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "int",
-      "line": 650
+      "line": 692
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "max",
-      "line": 650
+      "line": 692
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "min",
-      "line": 650
+      "line": 692
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "number",
-      "line": 650
+      "line": 692
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "optional",
-      "line": 650
+      "line": 692
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "recoverMissionFromGithub",
-      "line": 655
+      "line": 697
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "catch",
-      "line": 658
+      "line": 700
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "getCurrent",
-      "line": 658
+      "line": 700
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "applyObservedMissionLiveState",
-      "line": 666
+      "line": 708
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "stringify",
-      "line": 667
+      "line": 709
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "test",
-      "line": 669
+      "line": 711
     },
     {
       "path": "src/tools/missionContinuity.ts",
       "name": "stringify",
-      "line": 671
+      "line": 713
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -267400,6 +268544,396 @@
       "line": 491
     },
     {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 500
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 501
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 501
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 502
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 503
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 504
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 505
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 506
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 507
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "some",
+      "line": 507
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 508
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "some",
+      "line": 508
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 509
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 510
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 512
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 514
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "baseReader",
+      "line": 524
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 526
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 527
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 528
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 529
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 532
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 546
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 547
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 548
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 549
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 550
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 551
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 554
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 555
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 555
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 556
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 559
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 567
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 567
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 568
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 571
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 592
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 592
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 593
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "includes",
+      "line": 594
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 594
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "some",
+      "line": 594
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 597
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "rejects",
+      "line": 612
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 613
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 613
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 618
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "startsWith",
+      "line": 638
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "Number",
+      "line": 640
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "get",
+      "line": 640
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 643
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 645
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 646
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 647
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 648
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 649
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "test",
+      "line": 652
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "join",
+      "line": 659
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 692
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "Number",
+      "line": 694
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "startsWith",
+      "line": 697
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "Number",
+      "line": 698
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "get",
+      "line": 698
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "reader",
+      "line": 701
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 705
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 706
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 707
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 708
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "ok",
+      "line": 709
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 710
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 713
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 714
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 715
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 718
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 719
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "equal",
+      "line": 720
+    },
+    {
+      "path": "tests/missionContinuityTool.test.ts",
+      "name": "match",
+      "line": 721
+    },
+    {
       "path": "tests/missionIdentityCrosswalk.test.ts",
       "name": "test",
       "line": 54
@@ -297490,6 +299024,1936 @@
       "line": 162
     },
     {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "join",
+      "line": 17
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 55
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "Number",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "startsWith",
+      "line": 66
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "Number",
+      "line": 67
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "get",
+      "line": 67
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "startsWith",
+      "line": 71
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "join",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "slice",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "split",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "split",
+      "line": 72
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 74
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "stringify",
+      "line": 74
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "find",
+      "line": 75
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "from",
+      "line": 77
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "toString",
+      "line": 78
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 87
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 88
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 88
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 89
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 90
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 91
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 95
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 96
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 96
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 97
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "some",
+      "line": 97
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "startsWith",
+      "line": 97
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 98
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 102
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 103
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 104
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 104
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 105
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 109
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 110
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 110
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 111
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 112
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 113
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 117
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 118
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 118
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 119
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 120
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 121
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 125
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 126
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 126
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 127
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 131
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 132
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 132
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 133
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 134
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 137
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 138
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 138
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 139
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 140
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 144
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 145
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 145
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 146
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 150
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 151
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 151
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 152
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 153
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 154
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 155
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 156
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 160
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 161
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 161
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 162
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 163
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 164
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 168
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 169
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 169
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 170
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 171
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 171
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 175
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "rejects",
+      "line": 176
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 177
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 177
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 183
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 188
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "rejects",
+      "line": 190
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 191
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 197
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 198
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 198
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 199
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 203
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 209
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 209
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 210
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "notEqual",
+      "line": 211
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 215
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 216
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 216
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 217
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 218
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 219
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 219
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 220
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 220
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 221
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "forEach",
+      "line": 221
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 225
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 226
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 226
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 227
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 231
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 232
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 232
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 233
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 234
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 235
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 236
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 237
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 238
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 239
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 239
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 240
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 240
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 241
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 241
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 242
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 242
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 243
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 243
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 244
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 244
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 245
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 245
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 246
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 246
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 247
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 247
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 248
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 249
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 250
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 254
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 255
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 255
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 257
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 258
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "startsWith",
+      "line": 258
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 259
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 264
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 265
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 265
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isFinite",
+      "line": 266
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 266
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 266
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 267
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 271
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 272
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 272
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "find",
+      "line": 273
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 274
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 275
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 279
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 280
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 280
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 281
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 282
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 283
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 284
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 285
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 285
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 289
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 290
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 290
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 291
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 292
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 296
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 297
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 297
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 298
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 302
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 303
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 303
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 305
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 306
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 306
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 313
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "toISOString",
+      "line": 314
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 315
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 315
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "toISOString",
+      "line": 316
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 317
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 318
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 322
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 327
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 327
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 328
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 329
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 330
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 331
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 331
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 332
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 332
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 336
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 337
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 337
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "stringify",
+      "line": 338
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 339
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 340
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 341
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 345
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 346
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 346
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 347
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 348
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 349
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 350
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 351
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 352
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 353
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 354
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 355
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 356
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 356
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 357
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 358
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 358
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 359
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 360
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 366
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 372
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 372
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 373
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 374
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 375
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "repeat",
+      "line": 377
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 379
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 379
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "rejects",
+      "line": 379
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 384
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 385
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 385
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "stringify",
+      "line": 386
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 387
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 387
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 388
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isFinite",
+      "line": 391
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 391
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "entries",
+      "line": 394
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "walk",
+      "line": 394
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "walk",
+      "line": 396
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 400
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "join",
+      "line": 402
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 411
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 411
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 412
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 413
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 414
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 415
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 415
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "notEqual",
+      "line": 416
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 417
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 418
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 418
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 419
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 419
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 420
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 421
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 421
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 425
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 426
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 426
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 427
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 428
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 430
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 431
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 432
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 435
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 435
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 436
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "notEqual",
+      "line": 437
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 441
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 442
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 442
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 443
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 443
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "notEqual",
+      "line": 444
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 445
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 449
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 450
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 450
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 451
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 452
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "match",
+      "line": 453
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 454
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 455
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 455
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 459
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 460
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 460
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 461
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "stringify",
+      "line": 461
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "parse",
+      "line": 462
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "stringify",
+      "line": 462
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "deepEqual",
+      "line": 463
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 464
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 465
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 466
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 468
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "equal",
+      "line": 469
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 470
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 470
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "isArray",
+      "line": 471
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 471
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "test",
+      "line": 475
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 480
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 480
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "map",
+      "line": 481
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 482
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 482
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 483
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 483
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 484
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 484
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "includes",
+      "line": 485
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 485
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "baseReader",
+      "line": 486
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "recoverMissionFromGithub",
+      "line": 486
+    },
+    {
+      "path": "tests/rejoinCertification.test.ts",
+      "name": "ok",
+      "line": 487
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 7
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "cwd",
+      "line": 8
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "endsWith",
+      "line": 20
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "filter",
+      "line": 20
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readdirSync",
+      "line": 20
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 22
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "equal",
+      "line": 23
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 26
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 29
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 29
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 33
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 35
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readFileSync",
+      "line": 35
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 36
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "match",
+      "line": 37
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "trimStart",
+      "line": 37
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 41
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 42
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readFileSync",
+      "line": 42
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 43
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 43
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 44
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 44
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 45
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 45
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 46
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 46
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 49
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 50
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readFileSync",
+      "line": 50
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 51
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 51
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 52
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 52
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 53
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 53
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 56
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "cwd",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "parse",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readFileSync",
+      "line": 57
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "filter",
+      "line": 58
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 58
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "equal",
+      "line": 59
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 62
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "match",
+      "line": 64
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "test",
+      "line": 68
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "join",
+      "line": 69
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "readFileSync",
+      "line": 69
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "includes",
+      "line": 70
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 70
+    },
+    {
+      "path": "tests/rejoinRealMarkdown.test.ts",
+      "name": "ok",
+      "line": 71
+    },
+    {
       "path": "tests/repositoryPleskHostingRoute.test.ts",
       "name": "test",
       "line": 24
@@ -311121,6 +314585,10 @@
     {
       "test": "tests/registryFederationProjection.test.ts",
       "source": "src/registryFederation/projection.ts"
+    },
+    {
+      "test": "tests/rejoinCertification.test.ts",
+      "source": "src/tools/missionContinuity.ts"
     },
     {
       "test": "tests/repositoryPleskHostingRoute.test.ts",

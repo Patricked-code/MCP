@@ -1,6 +1,6 @@
 # MCP — Connaissance globale permanente
 
-Source main exacte : `a1f45e4c1b33825915f7a079d7f44aec2b83c45a`. Cette branche ne doit jamais être déployée.
+Source main exacte : `7a41c4f6a1e688c010328042d40bc7184d62e092`. Cette branche ne doit jamais être déployée.
 Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.
 
 ## Index
@@ -15,17 +15,17 @@ Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remp
 - [discovery/WORK_CONTEXT.json](discovery/WORK_CONTEXT.json)
 
 ## Autorités
-- [AGENTS.md](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/AGENTS.md)
-- [CLAUDE.md](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/CLAUDE.md)
-- [README.md](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/README.md)
-- [SUIVI.md](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/SUIVI.md)
-- [docs/governance/program-backlog-convergence.json](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/docs/governance/program-backlog-convergence.json)
-- [docs/governance/mcp-priority-convergence-map-20261015.json](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/docs/governance/mcp-priority-convergence-map-20261015.json)
-- [.mcp/function-cartography.json](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/.mcp/function-cartography.json)
-- [.mcp/branch-governance.json](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/.mcp/branch-governance.json)
-- [.mcp/github-first-operational-policy.json](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/.mcp/github-first-operational-policy.json)
-- [scripts/current-state-evidence.mjs](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/scripts/current-state-evidence.mjs)
-- [docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md](https://github.com/Patricked-code/MCP/blob/a1f45e4c1b33825915f7a079d7f44aec2b83c45a/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md)
+- [AGENTS.md](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/AGENTS.md)
+- [CLAUDE.md](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/CLAUDE.md)
+- [README.md](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/README.md)
+- [SUIVI.md](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/SUIVI.md)
+- [docs/governance/program-backlog-convergence.json](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/docs/governance/program-backlog-convergence.json)
+- [docs/governance/mcp-priority-convergence-map-20261015.json](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/docs/governance/mcp-priority-convergence-map-20261015.json)
+- [.mcp/function-cartography.json](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/.mcp/function-cartography.json)
+- [.mcp/branch-governance.json](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/.mcp/branch-governance.json)
+- [.mcp/github-first-operational-policy.json](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/.mcp/github-first-operational-policy.json)
+- [scripts/current-state-evidence.mjs](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/scripts/current-state-evidence.mjs)
+- [docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md](https://github.com/Patricked-code/MCP/blob/7a41c4f6a1e688c010328042d40bc7184d62e092/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md)
 
 ## Découverte et interrogation
 

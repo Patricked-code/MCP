@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "a1f45e4c1b33825915f7a079d7f44aec2b83c45a",
-  "trackedCount": 310,
+  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
+  "trackedCount": 324,
   "categories": {
     "root-documentation": 50,
     "canonical": 7,
     "migration-history": 7,
-    "documentation": 159,
+    "documentation": 173,
     "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
@@ -811,6 +811,62 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__TODO.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__AGENTS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DECISIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DOCUMENT_AUTHORITIES.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__EVIDENCE_INDEX.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__IMPLEMENTATION_PLAN.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__INTENTIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__MEMORY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__MISSION.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__ROADMAP.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__SOURCE_OF_TRUTH.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__SUIVI.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__TASKS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__TODO.md",
       "category": "documentation"
     },
     {

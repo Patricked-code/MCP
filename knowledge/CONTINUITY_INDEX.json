@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a1f45e4c1b33825915f7a079d7f44aec2b83c45a",
+  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -108,6 +108,36 @@
       "kind": "ROADMAP",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/subchantiers/WT-MCP-GLOBAL-RECONCILIATION-20261121-01/WT-MCP-GLOBAL-RECONCILIATION-20261121-01__ROADMAP.md",
       "sha": "106e9149becd28dfca4075a7b7535c56d8eea4e1"
+    },
+    {
+      "id": "WT-MCP-REJOIN-CONTINUITY-20261219-01",
+      "kind": "CONTINUITY",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__CONTINUITY.md",
+      "sha": "cccc6c49bcfbe402f914e260ad3b2874ebb3ed82"
+    },
+    {
+      "id": "WT-MCP-REJOIN-CONTINUITY-20261219-01",
+      "kind": "DOCUMENT_AUTHORITIES",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DOCUMENT_AUTHORITIES.md",
+      "sha": "f41f4b5206188a7bc506fb6f5c099972f659f428"
+    },
+    {
+      "id": "WT-MCP-REJOIN-CONTINUITY-20261219-01",
+      "kind": "IMPLEMENTATION_PLAN",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__IMPLEMENTATION_PLAN.md",
+      "sha": "10e2d86224a21ca2899336469d3250cd2fa70ea4"
+    },
+    {
+      "id": "WT-MCP-REJOIN-CONTINUITY-20261219-01",
+      "kind": "MISSION",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__MISSION.md",
+      "sha": "60cadcdbb758af144ec2fbd2f97d84c00d61e97d"
+    },
+    {
+      "id": "WT-MCP-REJOIN-CONTINUITY-20261219-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__ROADMAP.md",
+      "sha": "8db03edb03f32d1cfa0350557dacb74ca3332cf9"
     },
     {
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
