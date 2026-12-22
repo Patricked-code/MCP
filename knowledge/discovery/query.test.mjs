@@ -101,7 +101,7 @@ test("OSINT identity registry is directly discoverable with linked logical work 
  assert.equal(r.interventionTaxonomy.families.length,40);
  assert.equal(new Set(r.logicalSubworkstreams.flatMap(x=>x.lotIds)).size,20);
  assert.ok(r.logicalLots.every(l=>r.logicalSubworkstreams.find(x=>x.id===l.parentId)?.lotIds.includes(l.id)));
- assert.ok(r.resume.prompt.includes("CP-004"));
+ assert.ok(r.resume.prompt.includes("#529"));
  assert.ok(f.checkpoints.some(x=>x.id===f.continuityId+"-CP-003-B"));
  assert.equal(f.permissionsGranted,false);
  assert.equal(frameworkContinuity(b,"diagnostic OAuth",experience).identityAndTracking,null);
