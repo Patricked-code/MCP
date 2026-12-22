@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "b96306c8a4e11128d7c7cb9449e3bd258cc1d8ce",
-  "sourceTree": "6b57bc4d42f8ca2f822496fe2441a210aa5363dc",
+  "sourceCommit": "764c443bf96a8972a0e4c7e1929222df60e7af1e",
+  "sourceTree": "572db5992f2e6683055cc05c9be490260c13d9bc",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3094,9 +3094,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "f2d15985a2734639aec5d758ef5489a906d87f8f",
+      "sha": "69b567b672909b76ce52924ba1b03eba0bd93e38",
       "mode": "100644",
-      "size": 58820
+      "size": 58803
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
