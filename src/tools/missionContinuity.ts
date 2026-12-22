@@ -437,8 +437,9 @@ export type MissionColdReadResult=Readonly<{
 
 export async function recoverMissionFromGithub(
   continuityId: string, read: GithubContinuityReader,
-  options: {historyOffset?: number; historyLimit?: number; observedAt?: string} = {}
+  options: {historyOffset?: number; historyLimit?: number; observedAt?: string; _aliasDepth?: number} = {}
 ): Promise<MissionColdReadResult> {
+  if((options._aliasDepth??0)>1)throw new Error('CONTINUITY_ALIAS_CYCLE_DETECTED');
   if (!INPUT_ID.test(continuityId)) throw new Error('CONTINUITY_ID_INVALID');
   const requestedSelector=SELECTOR_ID.test(continuityId)?continuityId:null;
   if(requestedSelector)continuityId=requestedSelector.split('::')[0]!;
@@ -492,11 +493,16 @@ export async function recoverMissionFromGithub(
   if (!found.length){
     // Alias resolution: scan CONTINUITY docs for an aliases marker matching the queried ID.
     const ALIAS_RE=new RegExp('^<!--\\s*MCP_CONTINUITY_ALIAS_V1\\s+(.+?)\\s*-->','m');
+    const ALIAS_BUDGET=50;
+    const candidates:Array<{canonical:string;source:string}>=[];
+    let scanned=0,fetchErrors=0;
     for(const entry of entries){
+      if(scanned>=ALIAS_BUDGET)break;
       const epath=record(entry)?.path;
       if(typeof epath!=='string'||!epath.endsWith('__CONTINUITY.md'))continue;
+      scanned++;
       let text:string;
-      try{text=(await fetchText(read,epath,sha)).text;}catch{continue;}
+      try{text=(await fetchText(read,epath,sha)).text;}catch{fetchErrors++;continue;}
       const am=ALIAS_RE.exec(text);
       if(!am)continue;
       let parsed:unknown;
@@ -505,7 +511,17 @@ export async function recoverMissionFromGithub(
       if(!Array.isArray(aliases)||!aliases.includes(continuityId))continue;
       const canonical=record(parsed)?.canonical;
       if(typeof canonical!=='string'||!ID.test(canonical))continue;
-      return recoverMissionFromGithub(canonical,read,{historyOffset:offset,historyLimit:limit,observedAt});
+      if(canonical===continuityId)continue; // self-alias cycle guard
+      candidates.push({canonical,source:epath});
+    }
+    if(candidates.length===1){
+      return recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+    }
+    if(candidates.length>1){
+      return notFound('CONTINUITY_ALIAS_AMBIGUOUS:'+candidates.map(c=>c.canonical).join(','));
+    }
+    if(fetchErrors>0&&scanned===fetchErrors){
+      return notFound('CONTINUITY_ALIAS_SOURCE_UNAVAILABLE');
     }
     return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
   }

@@ -556,6 +556,65 @@ test('unknown alias returns NOT_FOUND', async () => {
   assert.equal(result.status, 'NOT_FOUND');
 });
 
+test('self-alias cycle guard prevents infinite recursion', async () => {
+  const cycleRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CYCLE-TEST-20261222-01/';
+  const cycleFiles = [
+    {
+      path: cycleRoot + 'WT-CYCLE-TEST-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"SELF-LOOP-ALIAS","aliases":["SELF-LOOP-ALIAS"]} -->\n# Continuity\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('SELF-LOOP-ALIAS', reader(cycleFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+});
+
+test('ambiguous alias with multiple targets returns NOT_FOUND with AMBIGUOUS reason', async () => {
+  const root1 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-A-20261222-01/';
+  const root2 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-B-20261222-01/';
+  const ambiguousFiles = [
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-A-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-B-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__SUIVI.md',
+      content: '# Suivi A\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__SUIVI.md',
+      content: '# Suivi B\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('AMBIG-ALIAS', reader(ambiguousFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+  assert.ok(r.missingAuthorities.some(a => a.includes('AMBIGUOUS')));
+});
+
+test('alias recursion depth limited to 1', async () => {
+  // A→B: CHAIN-START aliases to PHANTOM-TARGET-A which doesn't exist as a path
+  // PHANTOM-TARGET-A aliases to PHANTOM-TARGET-B — depth would be 2, triggering cycle guard
+  const rootA = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-A-20261222-01/';
+  const rootB = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-B-20261222-01/';
+  const chainFiles = [
+    {
+      path: rootA + 'WT-CHAIN-HOST-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-A-20261222","aliases":["CHAIN-START-TEST"]} -->\n# Continuity\n'
+    },
+    {
+      path: rootB + 'WT-CHAIN-HOST-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-B-20261222","aliases":["PHANTOM-TARGET-A-20261222"]} -->\n# Continuity\n'
+    }
+  ];
+  await assert.rejects(
+    () => recoverMissionFromGithub('CHAIN-START-TEST', reader(chainFiles), { observedAt: '2026-12-22T10:00:00Z' }),
+    { message: 'CONTINUITY_ALIAS_CYCLE_DETECTED' }
+  );
+});
+
 test('journal override from MCP_CONTINUITY_JOURNAL_V1 routes checkpoint reads to declared issue', async () => {
   const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
   const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
