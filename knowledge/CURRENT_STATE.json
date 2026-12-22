@@ -21,7 +21,7 @@
     "tests": 272,
     "tools": 171,
     "httpTools": 172,
-    "pr": 408,
+    "pr": 409,
     "issues": 149,
     "branches": 343,
     "symbols": 15830,
@@ -89,13 +89,13 @@
     "ARCHITECTURE_INDEX.json": "9395ecaf5432d34b148b05b3f7cb8f44dfa3ad3fd2735ff828d8689a7df6b24f",
     "CAPABILITY_INDEX.json": "6ed1acf47d37510c7600d6f0d7221bea13893f4d92b7a4cacd7ab44e10736887",
     "CONTINUITY_INDEX.json": "273074d14dd4e0178b068e10a0bae350ec94bcbb20224d00a94203604da87684",
-    "GITHUB_WORK_INDEX.json": "da3bf9777b989fdb840e8237872dcc0f1d0ca302396d1f1237a49087ff011c6d",
+    "GITHUB_WORK_INDEX.json": "af7adad99a23fa1e0646178688ad65d3bdc54987dadf37b74ac5d86c9da85ae1",
     "HISTORY_INDEX.json": "46aaefc82b2293aa350589e439d749d8c783bd07ead289cbe93144ef3ac1308c",
     "MARKDOWN_INVENTORY.json": "dcd698c13da293afe166d0ff534921aab82f6c7e01567f6d65c154c326bd1d5d",
     "SOURCE_INDEX.json": "49d67ce28cdee3310cc4089d55251d572fe2b7b459aa05de3f8458c9ff3f6a31",
     "START_HERE.md": "5f32b6595abaa67dbc633632de0a61dd7a8fe192e6302603b3660032643b6d63",
     "discovery/TOOL_SOURCE_LINKS.json": "1c24c025de81709d937a83bdd93232aee92f3fd4bfc4c2cf950e3677e74266fa",
-    "discovery/WORK_CONTEXT.json": "8551d3e8516e04acee807f8ff1323af635d242153f25909dc202014db6234e47"
+    "discovery/WORK_CONTEXT.json": "b3c94ca54d781f58917ee13444e1e90c82df685b4dfe76bc3b25bbae9f54f8de"
   },
   "liveReadOrder": [
     "ping",
@@ -104,5 +104,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "113d47ae497c72d0a8a18541910cbefc67ed8787d7d37c9db15d5a65dfe59bef"
+  "projectionDigest": "b7cd0c5874c98f13cf1b11e9ac265201ec026b29a434b3f4ff6ffbfbb59b83f6"
 }
