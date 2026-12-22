@@ -249,3 +249,94 @@ test('SC-30 certification: result contains all required structural fields', asyn
   assert.equal(r.projectId, null);
   assert.equal(r.automaticExecutionAuthorized, false);
 });
+
+// SC-03: Audit — document paths follow naming convention
+test('SC-03 audit: document paths match chantier ID naming convention', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  for (const doc of r.documentationIndex) {
+    assert.match(doc.path, new RegExp(REJOIN_ID + '__'));
+    assert.ok(doc.url.startsWith('https://'));
+    assert.ok(doc.blobSha.length > 0);
+  }
+});
+
+// SC-07: Conventions — observedAt is ISO 8601
+test('SC-07 conventions: observedAt is ISO 8601 timestamp', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.ok(Number.isFinite(Date.parse(r.observedAt)));
+  assert.match(r.observedAt, /^\d{4}-\d{2}-\d{2}T/);
+});
+
+// SC-09: Markdown — CONTINUITY document indexed with correct type
+test('SC-09 markdown: CONTINUITY document detected with correct type', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  const cont = r.documentationIndex.find(d => d.type === 'CONTINUITY');
+  assert.ok(cont, 'CONTINUITY type must be in index');
+  assert.match(cont.path, /__CONTINUITY\.md$/);
+});
+
+// SC-12: Schéma — result schema version matches expected structure
+test('SC-12 schema: result type invariants hold', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.equal(r.schemaVersion, 1);
+  assert.equal(r.automaticExecutionAuthorized, false);
+  assert.equal(r.liveState, null);
+  assert.equal(r.projectId, null);
+  assert.ok(['PARTIAL', 'UNVERIFIED', 'NOT_FOUND', 'BLOCKED'].includes(r.status));
+});
+
+// SC-14: Profondeur — inherited documentation empty for root chantier
+test('SC-14 depth: root chantier has no inherited documentation', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.equal(r.inheritedDocumentationIndex.length, 0, 'root has no parent to inherit from');
+  assert.equal(r.parentContinuityId, null);
+});
+
+// SC-15: Références — suggested next read populated
+test('SC-15 references: suggestedNextRead populated for incomplete state', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  assert.ok(r.suggestedNextRead.length > 0, 'should suggest documents to read');
+});
+
+// SC-17: Fraîcheur — checkpoint timestamps ordered
+test('SC-17 freshness: checkpoint timestamps are chronologically ordered', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  for (let i = 1; i < r.checkpointHistory.length; i++) {
+    assert.ok(
+      Date.parse(r.checkpointHistory[i - 1]!.createdAt) <= Date.parse(r.checkpointHistory[i]!.createdAt),
+      'checkpoints must be chronologically ordered'
+    );
+  }
+});
+
+// SC-18: Contexte — observedAt defaults to now when not specified
+test('SC-18 context: observedAt defaults to current time when omitted', async () => {
+  const before = new Date().toISOString();
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader());
+  const after = new Date().toISOString();
+  assert.ok(r.observedAt >= before);
+  assert.ok(r.observedAt <= after);
+});
+
+// SC-20: Futures créations — new document types addable without breaking
+test('SC-20 future: extra document types do not break resolver', async () => {
+  const extra = [
+    { path: ROOT + REJOIN_ID + '__MISSION.md', content: '# Mission\nTest\n' },
+    { path: ROOT + REJOIN_ID + '__ROADMAP.md', content: '# Roadmap\nTest\n' },
+  ];
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(extra), { observedAt: OBS_AT });
+  assert.equal(r.status, 'PARTIAL');
+  assert.ok(r.documentationIndex.length >= 4, 'should index CONTINUITY + SUIVI + MISSION + ROADMAP');
+  const types = r.documentationIndex.map(d => d.type);
+  assert.ok(types.includes('MISSION'));
+  assert.ok(types.includes('ROADMAP'));
+});
+
+// SC-27: Clients — result serializable to JSON
+test('SC-27 clients: result is JSON-serializable', async () => {
+  const r = await recoverMissionFromGithub(REJOIN_ID, baseReader(), { observedAt: OBS_AT });
+  const json = JSON.stringify(r);
+  const parsed = JSON.parse(json);
+  assert.equal(parsed.continuityId, REJOIN_ID);
+  assert.equal(parsed.schemaVersion, 1);
+});
