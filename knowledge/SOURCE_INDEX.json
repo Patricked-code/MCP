@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "77fd338a70ffe61715d301ed38345f564ae45df1",
-  "sourceTree": "e6ba61dea15ff06d6f8886d28a8fdd71d53d98c5",
+  "sourceCommit": "a1f45e4c1b33825915f7a079d7f44aec2b83c45a",
+  "sourceTree": "c5d131d7311c17de632e75cf762ed53b965587ce",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3094,7 +3094,7 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "ee6e7968442b98a9178dd3462ab82bd2ad0c6139",
+      "sha": "8535a4d48e26e4a1921d095adca0b7b92864dc35",
       "mode": "100644",
       "size": 59054
     },
