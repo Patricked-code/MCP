@@ -489,7 +489,26 @@ export async function recoverMissionFromGithub(
     blockers: ['PROJECT_BINDING_NOT_ATTESTED'], suggestedNextRead: [],
     automaticExecutionAuthorized: false
   });
-  if (!found.length)return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
+  if (!found.length){
+    // Alias resolution: scan CONTINUITY docs for an aliases marker matching the queried ID.
+    const ALIAS_RE=new RegExp('^<!--\\s*MCP_CONTINUITY_ALIAS_V1\\s+(.+?)\\s*-->','m');
+    for(const entry of entries){
+      const epath=record(entry)?.path;
+      if(typeof epath!=='string'||!epath.endsWith('__CONTINUITY.md'))continue;
+      let text:string;
+      try{text=(await fetchText(read,epath,sha)).text;}catch{continue;}
+      const am=ALIAS_RE.exec(text);
+      if(!am)continue;
+      let parsed:unknown;
+      try{parsed=JSON.parse(am[1]!);}catch{continue;}
+      const aliases=record(parsed)?.aliases;
+      if(!Array.isArray(aliases)||!aliases.includes(continuityId))continue;
+      const canonical=record(parsed)?.canonical;
+      if(typeof canonical!=='string'||!ID.test(canonical))continue;
+      return recoverMissionFromGithub(canonical,read,{historyOffset:offset,historyLimit:limit,observedAt});
+    }
+    return notFound('CONTINUITY_ID_NOT_INDEXED_IN_CANONICAL_REPOSITORY');
+  }
   const projectUids = [...new Set(found.map(x => x.projectUid))];
   const parents = [...new Set(found.map(x=>x.parentContinuityId ?? ''))];
   if (projectUids.length !== 1 || parents.length !== 1 || found.length > MAX_FILES) {

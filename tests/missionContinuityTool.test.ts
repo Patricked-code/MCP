@@ -528,3 +528,30 @@ test('Rejoin selector ::COMMUNICATION resolves from CONTINUITY doc',async()=>{
   assert.equal(result.continuityId,REJOIN_ID);
   assert.ok(result.documentationIndex.length>=1);
 });
+
+test('alias resolution redirects short ID to canonical continuity ID', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const ALIAS = 'REJOIN-CONTINUITY-2';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->\n## NEXT_ACTION\nAlias test action\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const aliasReader = reader(rejoinFiles);
+  const result = await recoverMissionFromGithub(ALIAS, aliasReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.continuityId, REJOIN_ID);
+  assert.ok(result.documentationIndex.length >= 1);
+  assert.match(result.documentaryNextAction?.text ?? '', /Alias test action/);
+});
+
+test('unknown alias returns NOT_FOUND', async () => {
+  const result = await recoverMissionFromGithub('UNKNOWN-ALIAS-99', reader(), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'NOT_FOUND');
+});
