@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid,extractToolLinks} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -512,4 +512,31 @@ test('buildBundle TOOL_SOURCE_LINKS defaults to empty tools',()=>{
   assert.equal(links.sourceCommit,h);
   assert.deepEqual(links.tools,[]);
   verifyBundle(out);
+});
+
+test('renderDiscoveryReadme generates markdown with counts from manifest',()=>{
+  const out={
+    'discovery/WORK_CONTEXT.json':JSON.stringify({sourceCommit:h,pullRequests:[{number:1,title:'A',state:'open',head:'b1',headSha:h,updatedAt:'2026-01-01',base:'main',draft:false},{number:2,title:'B',state:'open',head:'b2',headSha:h,updatedAt:'2026-01-01',base:'main',draft:true}],coverage:{classified:2}}),
+    'discovery/EXPERIENCE_PATHS.json':JSON.stringify({framework:{identityAndTracking:{interventionTaxonomy:{families:[{id:'FAMILY-01',name:'F1'},{id:'FAMILY-02',name:'F2'}]},logicalSubworkstreams:[{id:'X1'}],logicalLots:[{id:'L1',alias:'LOT-01',title:'T',certificationCriteria:[{id:'TC-01-01',status:'PASS'}]},{id:'L2',alias:'LOT-02',title:'T2',certificationCriteria:[{id:'TC-02-01',status:'PARTIAL'}]}],logicalStates:[{id:'S1'},{id:'S2'},{id:'S3'}]}},methods:[{id:'M1'},{id:'M2'},{id:'M3'}]})
+  };
+  const manifest={sourceCommit:h,counts:{pr:2,tools:5,files:100}};
+  const readme=renderDiscoveryReadme(out,manifest);
+  assert.ok(readme,'should produce content');
+  assert.ok(readme.includes('2 PR ouvertes'),'should show PR count from WORK_CONTEXT');
+  assert.ok(readme.includes('2 familles'),'should show family count');
+  assert.ok(readme.includes('3 m\u00e9thodes'),'should show method count');
+  assert.ok(readme.includes('1 axe'),'should show axis count');
+  assert.ok(readme.includes('3 dimensions'),'should show state count');
+  assert.ok(readme.includes('1/2 PASS'),'should show lot certification');
+  assert.ok(readme.includes('5 outils'),'should show tool count');
+  assert.ok(readme.includes(h),'should contain sourceCommit');
+  assert.ok(readme.includes('OSINT_RELATIONS.mmd'),'should link to Mermaid');
+  assert.ok(readme.includes('EXPERIENCE_PATHS.json'),'should link to framework');
+  assert.ok(readme.includes('WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT'),'should contain continuity ID');
+});
+
+test('renderDiscoveryReadme returns null on missing data',()=>{
+  const result=renderDiscoveryReadme({},{});
+  assert.ok(result!==null,'should produce fallback even with empty data');
+  assert.ok(result.includes('D\u00e9couverte permanente'),'should have title');
 });

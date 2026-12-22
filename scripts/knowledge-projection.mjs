@@ -293,6 +293,133 @@ export function enrichExperienceLots(exp){
   }
   return exp;
 }
+export function renderDiscoveryReadme(out,manifest){
+  try{
+    const sh='`'+'`'+'`sh',end='`'+'`'+'`';
+    const head=manifest.sourceCommit;
+    const counts=manifest.counts||{};
+    const wc=out['discovery/WORK_CONTEXT.json']?JSON.parse(out['discovery/WORK_CONTEXT.json']):null;
+    const prCount=wc?.pullRequests?.length??counts.pr??0;
+    const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;
+    const r=exp?.framework?.identityAndTracking;
+    const familyCount=r?.interventionTaxonomy?.families?.length??0;
+    const methodCount=exp?.methods?.length??0;
+    const lotCount=r?.logicalLots?.length??0;
+    const stateCount=r?.logicalStates?.length??0;
+    const axisCount=r?.logicalSubworkstreams?.length??0;
+    const lots=r?.logicalLots??[];
+    const passLots=lots.filter(l=>l.certificationCriteria?.every(c=>c.status==='PASS')).length;
+    const partialLots=lots.filter(l=>l.certificationCriteria?.some(c=>c.status==='PARTIAL')).length;
+    const certifiedLots=lots.filter(l=>l.certificationCriteria?.length>0).length;
+    const lines=[
+      '# D\u00e9couverte permanente du MCP \u2014 navigation et interrogation',
+      '',
+      'Source main exacte : `'+head+'`. G\u00e9n\u00e9r\u00e9 automatiquement par le publisher.',
+      'Cette extension ind\u00e9pendante de `mcp/state/current` ne construit ni ne d\u00e9ploie l\'application.',
+      'Elle consomme les index canoniques existants, sans nouveau registre ni modification de leurs empreintes.',
+      '',
+      '## Acc\u00e8s direct',
+      '',
+      '- [Entr\u00e9e canonique](../START_HERE.md) \u00b7 [Manifeste](../CURRENT_STATE.json)',
+      '- [Tous les fichiers](../SOURCE_INDEX.json) \u00b7 [Symboles, appels candidats, tests](../ARCHITECTURE_INDEX.json)',
+      '- [Capacit\u00e9s](../CAPABILITY_INDEX.json) \u00b7 [Continuit\u00e9](../CONTINUITY_INDEX.json)',
+      '- [PR, issues, branches](../GITHUB_WORK_INDEX.json) \u00b7 [Historique](../HISTORY_INDEX.json)',
+      '- [Raccordement outils \u2192 sources](TOOL_SOURCE_LINKS.json) \u00b7 [Travaux en cours](WORK_CONTEXT.json)',
+      '- [Diagramme Mermaid](OSINT_RELATIONS.mmd) \u00b7 [Framework et m\u00e9thodes](EXPERIENCE_PATHS.json)',
+      '',
+      '## Interroger la connaissance sans rescanner le repository',
+      '',
+      'Depuis un checkout de la branche, Node.js 20+ (aucune d\u00e9pendance externe) :',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs search "ping"',
+      'node knowledge/discovery/query.mjs impact src/index.ts',
+      'node knowledge/discovery/query.mjs views',
+      'node --test knowledge/discovery/query.test.mjs',
+      end,
+      '',
+      '## Pr\u00e9parer une intervention',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalit\u00e9 github_create_commit"',
+      'node knowledge/discovery/query.mjs prepare "diagnostic OAuth"',
+      'node knowledge/discovery/query.mjs prepare "reprise chantier #529"',
+      end,
+      '',
+      'La commande rassemble les candidats de code, liens exact-SHA, outils et contrats, d\u00e9pendances, tests,',
+      'PR et branches pertinentes, documents de continuit\u00e9, autorit\u00e9s de gouvernance. Elle ne modifie aucun',
+      'fichier ni serveur et n\'accorde aucun droit.',
+      '',
+      '## Maillage technique multi-\u00e9chelle',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs mesh --summary',
+      'node knowledge/discovery/query.mjs mesh --focus \'METHOD:CAPABILITY-ADDITIVE\' --depth 2 --limit 120 --mermaid',
+      'node knowledge/discovery/query.mjs mesh-delta < /tmp/mcp-osint-previous.json',
+      end,
+      '',
+      'La comparaison diff\u00e9rentielle distingue ajout, modification, non-observation et inchang\u00e9.',
+      '',
+      '## Application d\u00e9ploy\u00e9e et observation live',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs runtime < /chemin/prive/inventory.json',
+      end,
+      '',
+      'Le r\u00e9sultat compare les noms et empreintes des contrats, le SHA et la fra\u00eecheur.',
+      'Ce r\u00e9sultat n\'accorde aucun droit. Ne pas enregistrer de donn\u00e9es live dans ce d\u00e9p\u00f4t public.',
+      '',
+      '## MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK',
+      '',
+      'Continuity ID : **WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01**',
+      'Projet parent : WT-PROJECT-MCP-001',
+      'Autorit\u00e9 : [issue #529](https://github.com/Patricked-code/MCP/issues/529)',
+      'Origine historique : #441 (source, pas un parent).',
+      'Exposition : cette branche uniquement, ne jamais d\u00e9ployer.',
+      '',
+      '## Registre int\u00e9gr\u00e9 dans EXPERIENCE_PATHS.json',
+      '',
+      '- '+familyCount+' familles d\'intervention (FAMILY-01..'+familyCount+')',
+      '- '+axisCount+' axes logiques',
+      '- '+lotCount+' lots avec crit\u00e8res de certification ('+passLots+'/'+lotCount+' PASS'+(partialLots?' / '+partialLots+' PARTIAL':'')+', '+certifiedLots+'/'+lotCount+' certifi\u00e9s)',
+      '- '+stateCount+' dimensions de connaissance',
+      '- '+methodCount+' m\u00e9thodes capitalis\u00e9es',
+      '- '+prCount+' PR ouvertes observ\u00e9es',
+      '- '+counts.tools+' outils MCP r\u00e9f\u00e9renc\u00e9s',
+      '- '+(counts.files??0)+' fichiers index\u00e9s',
+      '',
+      '## Reprise par ID',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"',
+      end,
+      '',
+      'Lire le dernier checkpoint dans #529, v\u00e9rifier le HEAD et la fra\u00eecheur des preuves, reprendre depuis NEXT_ACTION.',
+      '',
+      '## Portes d\'intervention',
+      '',
+      'Choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY',
+      '(GitHub-first sur s\u00e9lection explicite du propri\u00e9taire). Les deux portes conservent leur cycle',
+      'commun : ownership, SHA, tests, CI, revue, fusion et d\u00e9ploiement gouvern\u00e9s.',
+      '',
+      '## Connexion MCP autoris\u00e9e',
+      '',
+      'ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, mcp_rejoin_continuity.',
+      'V\u00e9rifier les autorit\u00e9s, l\'historique, les d\u00e9pendances, les preuves et NEXT_ACTION.',
+      'Les donn\u00e9es priv\u00e9es restent dans les services existants. Aucun droit de mutation.',
+      '',
+      '## Actualisation',
+      '',
+      'Le workflow MCP Knowledge Publication actualise automatiquement les index canoniques,',
+      'WORK_CONTEXT.json, TOOL_SOURCE_LINKS.json, EXPERIENCE_PATHS.json (enrichissement LOT),',
+      'OSINT_RELATIONS.mmd et ce README \u00e0 chaque push sur main.',
+      'Les fichiers d\u00e9couverte (query.mjs, query.test.mjs, EXPERIENCE_PATHS.json) sont',
+      'pr\u00e9serv\u00e9s par le publisher via base_tree.',
+      '',
+    ];
+    return lines.join('\n');
+  }catch(e){console.error('DISCOVERY_README_FAILED',e.message||'UNKNOWN');return null;}
+}
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
   const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
@@ -314,6 +441,8 @@ async function publish(output){
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
   else{delete out['discovery/EXPERIENCE_PATHS.json'];console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:'')+' — enriched JSON reverted to preserve atomic pair');}
+  const readmeResult=renderDiscoveryReadme(out,manifest);
+  if(readmeResult)out['discovery/README.md']=readmeResult;
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
