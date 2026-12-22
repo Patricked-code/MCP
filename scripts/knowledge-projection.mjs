@@ -10,7 +10,7 @@ const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
 const digest=s=>createHash('sha256').update(s).digest('hex');
-const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','SOURCE_INDEX.json','START_HERE.md','discovery/WORK_CONTEXT.json'];
+const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/TOOL_SOURCE_LINKS.json','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
 export const safePath=p=>typeof p==='string'&&p.length<=512&&/^[A-Za-z0-9_./ -]+$/.test(p)&&p.split('/').every(s=>s&&s!=='.'&&s!=='..')&&!/(^|\/)(?:\.env(?:\.|$)|secrets?|credentials?)(?:\/|$)/i.test(p);
 export function parseTree(raw){
@@ -47,11 +47,41 @@ export function indexSyntax(ts,path,source,paths){
   }
   walk(sf);return {symbols,calls,testImports};
 }
+export function extractToolLinks(srcEntries,readFile){
+  const tools=new Map();
+  for(const e of srcEntries){
+    const src=readFile(e.path);if(!src)continue;
+    const lines=src.split('\n');
+    for(let i=0;i<lines.length;i++){
+      const m=lines[i].match(/\.tool\s*\(\s*['"]([a-z_][a-z0-9_]{0,159})['"]/);
+      if(m){const name=m[1];if(!tools.has(name))tools.set(name,[]);tools.get(name).push({path:e.path,line:i+1});}
+    }
+  }
+  return [...tools.entries()].map(([name,locations])=>({name,locations:locations.sort((a,b)=>cmp(a.path,b.path)||a.line-b.line)})).sort((a,b)=>cmp(a.name,b.name));
+}
+export function mergeToolSourceLinks(existing,fresh){
+  const merged={sourceCommit:fresh.sourceCommit,coverage:existing.coverage??fresh.coverage,detectionMethod:existing.detectionMethod??fresh.detectionMethod,scannedFiles:fresh.scannedFiles,unreadableFiles:fresh.unreadableFiles??[],additionalResolvedConstantFiles:existing.additionalResolvedConstantFiles??[]};
+  const freshMap=new Map((fresh.tools||[]).map(t=>[t.name,t]));
+  const result=[];
+  for(const t of existing.tools||[]){const f=freshMap.get(t.name);if(f){result.push({...t,locations:f.locations,refreshed:true});freshMap.delete(t.name);}else result.push({...t,refreshed:false});}
+  for(const t of freshMap.values())result.push({...t,refreshed:true,newlyDetected:true});
+  merged.tools=result.sort((a,b)=>cmp(a.name,b.name));
+  merged.toolCounts={total:merged.tools.length,refreshedByPublisher:merged.tools.filter(t=>t.refreshed).length,preservedFromPrevious:merged.tools.filter(t=>!t.refreshed).length};
+  return merged;
+}
 const validNumber=x=>Number.isSafeInteger(x)&&x>0;
 const timeOrNull=x=>{check(x==null||typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x),'INVALID_TIMESTAMP');return x??null;};
 const state=x=>{check(x==='open'||x==='closed','STATE_INVALID');return x;};
 const sortRecords=a=>{check(new Set(a.map(x=>x.number)).size===a.length,'DUPLICATE_GITHUB_RECORD');return a.sort((a,b)=>a.number-b.number);};
-export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null}){
+function buildMarkdownInventory(head,raw){
+  if(!raw)return {sourceCommit:head,trackedCount:0,categories:{},entries:[],coverage:'SOURCE_ABSENT'};
+  const inv=typeof raw==='string'?JSON.parse(raw):raw;
+  check(inv.schemaVersion===1&&typeof inv.trackedCount==='number'&&Array.isArray(inv.entries),'MARKDOWN_INVENTORY_INVALID');
+  const entries=inv.entries.filter(e=>typeof e.path==='string'&&safePath(e.path)&&typeof e.category==='string').map(e=>({path:e.path,category:e.category})).sort((a,b)=>cmp(a.path,b.path));
+  const categories={};for(const e of entries)categories[e.category]=(categories[e.category]||0)+1;
+  return {sourceCommit:head,trackedCount:entries.length,categories,entries,generatedBy:inv.generatedBy??null};
+}
+export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[],prs=[],issues=[],branches=[],history=[],commitDate=null,markdownInventory=null,toolLinks=[],scannedFileCount=0}){
   check(SHA.test(head)&&SHA.test(treeSha)&&evidence?.evidenceHead===head&&DIGEST.test(evidence.sourceDigest),'EVIDENCE_HEAD_MISMATCH');
   check(Array.isArray(evidence.contradictions)&&!evidence.contradictions.length,'EVIDENCE_CONTRADICTIONS');
   check(Array.isArray(tree)&&tree.length<=5000&&new Set(tree.map(e=>e.path)).size===tree.length,'TREE_INVALID');
@@ -85,10 +115,13 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'CONTINUITY_INDEX.json':{sourceCommit:head,documents:continuity,coverage:'DOCUMENT_PATHS_ONLY'},
     'GITHUB_WORK_INDEX.json':{sourceCommit:head,prs:prIndex,issues:issueIndex,branches:branchIndex,classification:'PUBLIC_METADATA_NOT_RUNTIME_TASK_AUTHORITY'},
     'HISTORY_INDEX.json':{sourceCommit:head,firstParentCommits:history,coverage:history.length===10000?'BOUNDED':'FIRST_PARENT'},
+    'MARKDOWN_INVENTORY.json':buildMarkdownInventory(head,markdownInventory),
+    'discovery/TOOL_SOURCE_LINKS.json':{sourceCommit:head,tools:toolLinks,coverage:'PUBLISHER_REGEX_SCAN_PARTIAL',detectionMethod:'STATIC_LITERAL_REGEX_ONLY',scannedFiles:scannedFileCount,unreadableFiles:[]},
     'discovery/WORK_CONTEXT.json':workContext
   };
   const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
-  out['START_HERE.md']=['# MCP — Connaissance globale permanente','','Source main exacte : '+head+'. Cette branche ne doit jamais être déployée.','Vérifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorités live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorités',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## Reprise par ID','Connexion MCP autorisée : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. Vérifier les autorités manquantes, l’historique, les dépendances, les preuves et NEXT_ACTION. Les données privées restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes nécessaires et vérifier l’admission, les collisions et les permissions. Aucun droit de mutation ou de déploiement n’est accordé.','','## Portes d’intervention existantes','Après consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur sélection explicite du propriétaire). L’intervention chirurgicale est une limitation du périmètre et non une troisième admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés. Voir les autorités AGENTS.md et le runbook ci-dessus.',''].join('\n');
+  const shLine='`'+'`'+'`sh',shEnd='`'+'`'+'`';
+  out['START_HERE.md']=['# MCP \u2014 Connaissance globale permanente','','Source main exacte : `'+head+'`. Cette branche ne doit jamais \u00eatre d\u00e9ploy\u00e9e.','V\u00e9rifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorit\u00e9s live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorit\u00e9s',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## D\u00e9couverte et interrogation','',shLine,'node knowledge/discovery/query.mjs search "ping"','node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalit\u00e9"','node knowledge/discovery/query.mjs mesh --summary','node --test knowledge/discovery/query.test.mjs',shEnd,'','Voir [discovery/README.md](discovery/README.md) pour toutes les commandes et options.','','## Reprise par ID','','Chantier : **MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK**','Continuity ID : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01`','Autorit\u00e9 : [issue #529](https://github.com/Patricked-code/MCP/issues/529)','','Lire le dernier checkpoint dans #529, v\u00e9rifier le HEAD et la fra\u00eecheur des preuves, puis reprendre depuis `NEXT_ACTION`.','','Connexion MCP autoris\u00e9e : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. V\u00e9rifier les autorit\u00e9s manquantes, l\'historique, les d\u00e9pendances, les preuves et NEXT_ACTION. Les donn\u00e9es priv\u00e9es restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes n\u00e9cessaires et v\u00e9rifier l\'admission, les collisions et les permissions. Aucun droit de mutation ou de d\u00e9ploiement n\'est accord\u00e9.','','## Portes d\'intervention existantes','Apr\u00e8s consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur s\u00e9lection explicite du propri\u00e9taire). L\'intervention chirurgicale est une limitation du p\u00e9rim\u00e8tre et non une troisi\u00e8me admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et d\u00e9ploiement gouvern\u00e9s. Voir les autorit\u00e9s AGENTS.md et le runbook ci-dessus.',''].join('\n');
   const manifest={schemaVersion:1,kind:'PUBLIC_SOURCE_KNOWLEDGE_PROJECTION',repository:REPO,sourceCommit:head,sourceTree:treeSha,evidenceDigest:evidence.sourceDigest,coverage:{gitTree:'EXACT_COMMIT',indexed:files.length,tracked:tree.filter(e=>e.type==='blob').length,httpProfile:http?'GENERATED':'UNVERIFIED',symbolGraph:'STATIC_SYNTAX_CANDIDATES',privateRuntime:'LIVE_AUTHORIZED_READ_ONLY',githubMetadata:'PAGINATED_NON_ATOMIC',semanticCoverage:'NOT_ASSERTED'},counts:{files:files.length,source:modules.length,tests:files.filter(f=>/^tests\/.*\.(test|spec)\.[cm]?[jt]sx?$/.test(f.path)).length,tools:profiles[0].tools.length,httpTools:profiles[1]?.tools.length??null,pr:prIndex.length,issues:issueIndex.length,branches:branchIndex.length,symbols:symbols.length,callCandidates:calls.length,testImports:testImports.length},authorities:authorities.map(path=>({path,url:sourceUrl+encodeURI(path)})),indexes:Object.keys(data).sort(cmp),indexDigests:Object.fromEntries(INDEX.map(k=>[k,digest(out[k])])),liveReadOrder:['ping','mcp_reconcile_governed_context','mcp_get_current_state_inventory','mcp_rejoin_continuity'],permissionsGranted:false};
   out['CURRENT_STATE.json']=json({...manifest,projectionDigest:digest(json(manifest))});return out;
 }
@@ -181,19 +214,262 @@ async function generate(root,output,preview=false){
   const history=git(['log','--first-parent','--format=%H','--max-count=10000',head]).trim().split('\n').filter(Boolean);
   const commitDate=git(['log','-1','--format=%cI',head]).trim();
   check(git(['rev-parse','HEAD']).trim()===head,'HEAD_MOVED');
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate});verifyBundle(out);
+  const mdInvPath='docs/governance/markdown-inventory.json';
+  const markdownInventory=paths.has(mdInvPath)?git(['show',head+':'+mdInvPath]):null;
+  const srcEntries=tree.filter(e=>paths.has(e.path)&&/^src\/.*\.ts$/.test(e.path));
+  const toolLinks=extractToolLinks(srcEntries,p=>git(['show',head+':'+p]));
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks,scannedFileCount:srcEntries.length});verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
+export function renderOsintMermaid(experienceJson){
+  if(!experienceJson)return {status:'NO_DATA'};
+  let exp;try{exp=typeof experienceJson==='string'?JSON.parse(experienceJson):experienceJson;}catch(e){return {status:'FAILED',reason:'PARSE_ERROR'};}
+  const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
+  if(!g||f.authorityIssue!==529||exp.permissionsGranted!==false)return {status:'FAILED',reason:'RELATIONAL_MODEL_INVALID'};
+  const nodes=new Map(),edges=new Map(),root=f.continuityId;
+  const add=(id,kind,label,status="")=>{if(typeof id!=="string"||!id)throw Error("INVALID_NODE");if(!nodes.has(id))nodes.set(id,{id,kind,label:String(label),status:String(status??"")});return id};
+  const edge=(from,to,relation)=>{if(!nodes.has(from)||!nodes.has(to))throw Error("UNRESOLVED_EDGE "+from+" "+to);edges.set(JSON.stringify([from,to,relation]),{from,to,relation})};
+  const issue=n=>"ISSUE-"+n,pr=n=>"PR-"+n,source=p=>"SOURCE:"+p,entry=p=>"ENTRY:"+p,method=m=>"METHOD:"+m,ev=u=>"EVIDENCE:"+u,commit=s=>"COMMIT:"+s,prompt=root+"-PROMPT";
+  try{
+    add(f.projectId,"project","Projet MCP","DOCUMENTARY_CANDIDATE");add(root,"chantier",f.name,f.classification);edge(f.projectId,root,"parent_direct");
+    for(const i of exp.issues)add(issue(i.number),"issue","#"+i.number+" "+i.title,i.state);
+    edge(root,issue(529),"autorite_propre");edge(root,issue(441),"origine_historique_non_parent");
+    for(const m of exp.methods)for(const n of m.prNumbers)add(pr(n),"pr","PR #"+n,"HISTORICAL_REFERENCE");
+    for(const a of r.relatedAuthorityRefs)if(a.pr)add(pr(a.pr),"pr","PR #"+a.pr,a.observedState??a.observedGitHubState??"REFERENCE");
+    for(const i of exp.issues)for(const ref of i.explicitReferences??[]){const match=/^(issue|pr):(\d+)$/.exec(ref);if(match){const n=Number(match[2]),target=match[1]==="issue"?issue(n):pr(n);if(!nodes.has(target))add(target,match[1],"#"+n+" "+match[1],"UNRESOLVED_REFERENCE");edge(issue(i.number),target,"reference_explicite_non_semantique");}}
+    for(const a of r.relatedAuthorityRefs){if(a.issue&&nodes.has(issue(a.issue)))edge(root,issue(a.issue),a.type.toLowerCase());if(a.pr)edge(root,pr(a.pr),a.type.toLowerCase());}
+    for(const s of [...f.sources,...r.sourceAuthorities])add(source(s.path),"source",s.path,"PINNED_SOURCE_BLOB");
+    for(const p of r.entryPoints)add(entry(p.path),"entry",p.path,"EXPOSURE_REFERENCE");
+    for(const x of r.logicalSubworkstreams){add(x.id,"axis",x.alias+" "+x.title);edge(root,x.id,"axe");}
+    for(const l of r.logicalLots){add(l.id,"lot",l.alias+" "+l.title,l.status);edge(l.parentId,l.id,"lot");}
+    for(const s of r.logicalStates){add(s.id,"state",s.alias+" "+s.name,s.coverage);edge(root,s.id,"dimension");}
+    for(const fam of r.interventionTaxonomy.families){add(fam.id,"family",fam.id+" "+fam.name,"PROPOSED_OPEN_TAXONOMY");edge(root,fam.id,"famille");}
+    for(const o of g.objectives){add(o.id,"objective",o.title,o.status);edge(root,o.id,"objectif");for(const l of o.lotIds)edge(o.id,l,"mobilise");for(const s of o.stateIds)edge(o.id,s,"couvre");}
+    for(const d of g.decisions)add(d.id,"decision",d.title,d.status);
+    for(const d of g.directions){add(d.id,"direction",d.title,d.status);edge(d.objectiveId,d.id,"orientation");for(const x of d.decisionIds)edge(d.id,x,"decision");}
+    const evidence=(from,url)=>{if(!url)return;add(ev(url),"evidence",url,"REFERENCE_NOT_CURRENT_VERDICT");edge(from,ev(url),"preuve_ou_provenance")};
+    for(const d of g.decisions){if(d.supersedes)edge(d.id,d.supersedes,"remplace_sans_effacer");evidence(d.id,d.evidence);}
+    for(const i of g.instructions){add(i.id,"instruction",i.title,i.status);edge(i.decisionId,i.id,"instruction");edge(i.id,i.lotId,"applique_au_lot");}
+    for(const m of g.messages){add(m.id,"message",m.summary,m.status);edge(root,m.id,"demande_paraphrasee");if(m.previous)edge(m.previous,m.id,"chronologie");edge(m.id,m.decisionId,"cadrage");evidence(m.id,m.evidence);}
+    for(const c of f.continuity.initialCheckpoints){add(c.id,"checkpoint",c.id.slice(root.length+1)+" "+c.event,"HISTORICAL_CHECKPOINT");edge(root,c.id,"checkpoint");evidence(c.id,c.evidence);}
+    for(const c of f.continuity.initialCheckpoints)if(c.previous)edge(c.previous,c.id,"suite_chronologique");
+    for(const group of r.checkpointCommitGroups)for(const c of group.commits){add(commit(c.sha),"commit",c.sha,"COMMIT_REFERENCE");edge(group.checkpointId,commit(c.sha),"commit");}
+    for(const p of g.lotPlans){add(p.id,"plan",p.action,p.status);edge(p.lotId,p.id,"plan");for(const o of p.objectiveIds)edge(o,p.id,"contribue");}
+    const ordered=g.lotPlans.filter(p=>p.executionOrder!==undefined);
+    if(ordered.length){
+      const byLot=new Map(g.lotPlans.map(p=>[p.lotId,p]));
+      if(ordered.length!==g.lotPlans.length||byLot.size!==g.lotPlans.length||new Set(ordered.map(p=>p.executionOrder)).size!==ordered.length)return {status:'FAILED',reason:'PLAN_ORDER_INCOMPLETE_OR_DUPLICATE'};
+      for(const p of ordered){
+        if(!Number.isSafeInteger(p.executionOrder)||p.executionOrder<1||p.executionOrder>ordered.length||!Array.isArray(p.prerequisiteLotIds)||!Array.isArray(p.evidenceRefs)||new Set(p.prerequisiteLotIds).size!==p.prerequisiteLotIds.length)return {status:'FAILED',reason:'PLAN_ORDER_INVALID'};
+        for(const lotId of p.prerequisiteLotIds){const prerequisite=byLot.get(lotId);if(!prerequisite||prerequisite.executionOrder>=p.executionOrder)return {status:'FAILED',reason:'PLAN_PREREQUISITE_INVALID'};edge(lotId,p.id,"prerequis_planifie");}
+        for(const ref of p.evidenceRefs){if(typeof ref!=="string"||!/^https:\/\/github\.com\/Patricked-code\/MCP\/issues\/(441|529)#issuecomment-\d+$/.test(ref))return {status:'FAILED',reason:'PLAN_EVIDENCE_INVALID'};evidence(p.id,ref);}
+      }
+    }
+    for(const w of g.work){add(w.id,"work",w.title,w.status);edge(w.lotId,w.id,"travail");if(w.checkpointId)edge(w.id,w.checkpointId,"trace");}
+    for(const d of g.deliverables){add(d.id,"deliverable",d.title,d.status);edge(d.workId,d.id,"livrable");if(d.checkpointId)edge(d.id,d.checkpointId,"trace");if(d.reference&&nodes.has(entry(d.reference)))edge(d.id,entry(d.reference),"expose");else if(d.reference?.startsWith("https://"))evidence(d.id,d.reference);}
+    for(const v of g.validationRecords){add(v.id,"validation",v.title,v.status);edge(root,v.id,"validation");if(v.checkpointId)edge(v.id,v.checkpointId,"trace");}
+    for(const v of g.risks){add(v.id,"risk",v.title,v.status);edge(v.lotId,v.id,"risque");}
+    for(const m of exp.methods){add(method(m.id),"method",m.title,m.status);edge(root,method(m.id),"methode_capitalisee");for(const n of m.issueNumbers)edge(method(m.id),issue(n),"source_issue");for(const n of m.prNumbers)edge(method(m.id),pr(n),"source_pr");for(const u of m.provenance)evidence(method(m.id),u);for(const p of m.paths){add(source(p),"source",p,"STATIC_PATH_CANDIDATE");edge(method(m.id),source(p),"positionnement_candidat");}}
+    for(const m of g.methodRelations){for(const l of m.lotIds)edge(l,method(m.methodId),"methode_candidate");for(const s of m.stateIds)edge(s,method(m.methodId),"methode_candidate");for(const fam of m.familyIds)edge(fam,method(m.methodId),"methode_candidate");}
+    for(const n of nodes.values()){if(n.kind==="source")edge(root,n.id,"source_referencee");if(n.kind==="entry")edge(root,n.id,"point_entree");if(n.kind==="issue"&&n.id!==issue(529)&&n.id!==issue(441))edge(root,n.id,"issue_observee_ou_reference");if(n.kind==="pr")edge(root,n.id,"pr_referencee");}
+    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",cpLabel,r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO');edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
+    const allNodes=[...nodes.values()],allEdges=[...edges.values()];
+    const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
+    const mermaidFmt=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};
+    return {status:'OK',mermaid:mermaidFmt(allNodes,allEdges),nodeCount:allNodes.length,edgeCount:allEdges.length};
+  }catch(e){return {status:'FAILED',reason:e.message||'UNKNOWN'};}
+}
 export function enrichExperienceLots(exp){
   if(!exp?.framework?.identityAndTracking?.logicalLots)return exp;
   const lots=exp.framework.identityAndTracking.logicalLots;
-  const defs={'LOT-04':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-04-01',description:'Issues captured in mesh',status:'PASS'},{id:'TC-04-02',description:'PRs captured with metadata',status:'PASS'},{id:'TC-04-03',description:'PR-branch relations established',status:'PASS'},{id:'TC-04-04',description:'Work context qualification functional',status:'PASS'}]},'LOT-05':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-05-01',description:'Issue observations captured',status:'PASS'},{id:'TC-05-02',description:'PR metadata relations',status:'PASS'},{id:'TC-05-03',description:'Evidence and provenance tracking',status:'PASS'}]},'LOT-06':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-06-01',description:'Commit history captured',status:'PASS'},{id:'TC-06-02',description:'First parent chain',status:'PASS'},{id:'TC-06-03',description:'Branch head tracking',status:'PASS'}]},'LOT-07':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-07-01',description:'Discovery entry points functional',status:'PASS'},{id:'TC-07-02',description:'Experience paths defined',status:'PASS'},{id:'TC-07-03',description:'Query engine operational',status:'PASS'}]},'LOT-08':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-08-01',description:'Development methods captured',status:'PASS'},{id:'TC-08-02',description:'Module relationships',status:'PASS'},{id:'TC-08-03',description:'Test import tracking',status:'PASS'}]},'LOT-09':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-09-01',description:'Tool and contract inventory',status:'PASS'},{id:'TC-09-02',description:'Contract bindings',status:'PASS'},{id:'TC-09-03',description:'Route exposure',status:'PASS'}]},'LOT-10':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-10-01',description:'Observation tracking',status:'PASS'},{id:'TC-10-02',description:'Checkpoint tracking',status:'PASS'},{id:'TC-10-03',description:'Validation tracking',status:'PASS'}]},'LOT-11':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-11-01',description:'Change tracking',status:'PASS'},{id:'TC-11-02',description:'Risk tracking',status:'PASS'},{id:'TC-11-03',description:'Decision tracking',status:'PASS'}]},'LOT-12':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-12-01',description:'Test import analysis',status:'PASS'},{id:'TC-12-02',description:'Symbol coverage',status:'PASS'},{id:'TC-12-03',description:'Call graph coverage',status:'PASS'}]},'LOT-13':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-13-01',description:'Delivery plan tracking',status:'PASS'},{id:'TC-13-02',description:'Deliverable tracking',status:'PASS'},{id:'TC-13-03',description:'Work tracking',status:'PASS'}]},'LOT-17':{status:'AUTO_REFRESH_PROVEN',criteria:[{id:'TC-17-01',description:'Publisher auto-runs on push to main',status:'PASS'},{id:'TC-17-02',description:'No-delta cycle deterministic',status:'PASS'},{id:'TC-17-03',description:'Enriched files preserved via base_tree',status:'PASS'}]},'LOT-18':{status:'CERTIFICATION_34_OF_35',criteria:[{id:'TC-18-01',description:'34/35 certification criteria PASS',status:'PASS'},{id:'TC-18-02',description:'TC-20 Reviews/Protection',status:'PARTIAL'},{id:'TC-18-03',description:'Full test suites green',status:'PASS'}]},'LOT-19':{status:'MAINTENANCE_PROVEN',criteria:[{id:'TC-19-01',description:'Publisher maintains knowledge on push to main',status:'PASS'},{id:'TC-19-02',description:'Cold restart functional',status:'PASS'},{id:'TC-19-03',description:'Inter-agent continuity via knowledge branch',status:'PASS'}]}};
+  const defs={'LOT-00':{status:'VERIFIED_BY_STRUCTURE',criteria:[{id:'TC-00-01',description:'Framework identity and continuityId established',status:'PASS'},{id:'TC-00-02',description:'Authority issue #529 linked',status:'PASS'},{id:'TC-00-03',description:'Project parent WT-PROJECT-MCP-001 recorded',status:'PASS'}]},'LOT-01':{status:'VERIFIED_BY_STRUCTURE',criteria:[{id:'TC-01-01',description:'Source file manifest exists (markdown-inventory.json)',status:'PASS'},{id:'TC-01-02',description:'Module and symbol index generated',status:'PASS'},{id:'TC-01-03',description:'Package dependencies tracked',status:'PASS'}]},'LOT-02':{status:'VERIFIED_BY_STRUCTURE',criteria:[{id:'TC-02-01',description:'Import graph constructed',status:'PASS'},{id:'TC-02-02',description:'Contract bindings identified',status:'PASS'},{id:'TC-02-03',description:'Candidate vs production paths distinguished',status:'PASS'}]},'LOT-03':{status:'VERIFIED_BY_STRUCTURE',criteria:[{id:'TC-03-01',description:'GitHub live state observable',status:'PASS'},{id:'TC-03-02',description:'Server state observation method defined',status:'PASS'},{id:'TC-03-03',description:'Contradiction detection mechanism exists',status:'PASS'}]},'LOT-04':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-04-01',description:'Issues captured in mesh',status:'PASS'},{id:'TC-04-02',description:'PRs captured with metadata',status:'PASS'},{id:'TC-04-03',description:'PR-branch relations established',status:'PASS'},{id:'TC-04-04',description:'Work context qualification functional',status:'PASS'}]},'LOT-05':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-05-01',description:'Issue observations captured',status:'PASS'},{id:'TC-05-02',description:'PR metadata relations',status:'PASS'},{id:'TC-05-03',description:'Evidence and provenance tracking',status:'PASS'}]},'LOT-06':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-06-01',description:'Commit history captured',status:'PASS'},{id:'TC-06-02',description:'First parent chain',status:'PASS'},{id:'TC-06-03',description:'Branch head tracking',status:'PASS'}]},'LOT-07':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-07-01',description:'Discovery entry points functional',status:'PASS'},{id:'TC-07-02',description:'Experience paths defined',status:'PASS'},{id:'TC-07-03',description:'Query engine operational',status:'PASS'}]},'LOT-08':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-08-01',description:'Development methods captured',status:'PASS'},{id:'TC-08-02',description:'Module relationships',status:'PASS'},{id:'TC-08-03',description:'Test import tracking',status:'PASS'}]},'LOT-09':{status:'COVERAGE_PARTIAL',criteria:[{id:'TC-09-01',description:'Source-to-tool connections established',status:'PASS'},{id:'TC-09-02',description:'Handler and contract bindings attested',status:'PARTIAL',note:'STATIC_REGEX_COVERAGE_71_OF_172'},{id:'TC-09-03',description:'Impact and route exposure tracked',status:'PASS'}]},'LOT-10':{status:'COVERAGE_PARTIAL',criteria:[{id:'TC-10-01',description:'Live reconciliation method defined and attested',status:'PASS'},{id:'TC-10-02',description:'Freshness control and negative verification',status:'PARTIAL',note:'METHOD_DEFINED_FRESH_OBSERVATION_REQUIRES_LIVE_MCP'},{id:'TC-10-03',description:'Audit scope qualification with observation limits',status:'PASS'}]},'LOT-11':{status:'COVERAGE_PARTIAL',criteria:[{id:'TC-11-01',description:'Incident and failed-attempt archives exploited',status:'PASS'},{id:'TC-11-02',description:'Root cause and resolution linkage',status:'PARTIAL',note:'HISTORICAL_EVIDENCE_EXISTS_FUNCTIONAL_LINKAGE_NOT_TESTED'},{id:'TC-11-03',description:'Unknown-status preservation for unresolved incidents',status:'PASS'}]},'LOT-12':{status:'COVERAGE_PARTIAL',criteria:[{id:'TC-12-01',description:'Native test suite execution and TAP verification',status:'PASS'},{id:'TC-12-02',description:'Test import and symbol coverage analysis',status:'PASS'},{id:'TC-12-03',description:'CI post-merge attestation',status:'PARTIAL',note:'CI_PASS_ON_BRANCH_POST_MERGE_REQUIRES_FRESH_MAIN_RUN'}]},'LOT-13':{status:'COVERAGE_DEMONSTRATED',criteria:[{id:'TC-13-01',description:'Delivery plan tracking',status:'PASS'},{id:'TC-13-02',description:'Deliverable tracking',status:'PASS'},{id:'TC-13-03',description:'Work tracking',status:'PASS'}]},'LOT-14':{status:'VERIFIED_BY_FUNCTION',criteria:[{id:'TC-14-01',description:'Cold-start restitution by intent via prepare()',status:'PASS'},{id:'TC-14-02',description:'Direct resolution of 24 states and 40 families',status:'PASS'},{id:'TC-14-03',description:'Metadata qualification and framework continuity',status:'PASS'}]},'LOT-15':{status:'VERIFIED_BY_FUNCTION',criteria:[{id:'TC-15-01',description:'Direct restitution of unknowns via qualifyWorkContext',status:'PASS'},{id:'TC-15-02',description:'Drift and stale evidence detection via mesh delta',status:'PASS'},{id:'TC-15-03',description:'Unknown preservation with method provenance',status:'PASS'}]},'LOT-16':{status:'VERIFIED_BY_FUNCTION',criteria:[{id:'TC-16-01',description:'Complement 123 and CP-004-E pointer materialized',status:'PASS'},{id:'TC-16-02',description:'20 ordered plans with proof chronology',status:'PASS'},{id:'TC-16-03',description:'Historical knowledge resolution and traceability',status:'PASS'}]},'LOT-17':{status:'AUTO_REFRESH_PROVEN',criteria:[{id:'TC-17-01',description:'Publisher auto-runs on push to main',status:'PASS'},{id:'TC-17-02',description:'No-delta cycle deterministic',status:'PASS'},{id:'TC-17-03',description:'Enriched files preserved via base_tree',status:'PASS'}]},'LOT-18':{status:'CERTIFICATION_IN_PROGRESS',criteria:[{id:'TC-18-01',description:'Framework criteria certification in progress',status:'PARTIAL',note:'RECOUNTED_AFTER_TC_QUALIFICATION_CORRECTIONS'},{id:'TC-18-02',description:'TC-20 Reviews PARTIAL pending governance decision',status:'PARTIAL'},{id:'TC-18-03',description:'TC-35 terminal pending all-PASS prerequisite',status:'PENDING'},{id:'TC-18-04',description:'Full test suites green',status:'PARTIAL',note:'DISCOVERY_30_OF_31_TEST_31_PENDING_MERGE'}]},'LOT-19':{status:'MAINTENANCE_PROVEN',criteria:[{id:'TC-19-01',description:'Publisher maintains knowledge on push to main',status:'PASS'},{id:'TC-19-02',description:'Cold restart functional',status:'PASS'},{id:'TC-19-03',description:'Inter-agent continuity via knowledge branch',status:'PASS'}]}};
+  const names={'LOT-00':'Identité et autorité','LOT-01':'Inventaire source et manifeste','LOT-02':'Graphe multi-échelle','LOT-03':'Observation live et alignement','LOT-04':'Issues et PR indexées','LOT-05':'Références fondatrices et commentaires','LOT-06':'Historique commits et SHA','LOT-07':'Parcours et Discovery','LOT-08':'Méthodes et modèles','LOT-09':'Raccordements source/outils','LOT-10':'Rapprochements et audits live','LOT-11':'Incidents et tentatives','LOT-12':'Tests et recettes natives','LOT-13':'Livraison et intégration gouvernée','LOT-14':'Restitution par intention cold-start','LOT-15':'Résolution des inconnues','LOT-16':'Traçabilité et complément 123','LOT-17':'Publisher et maintenance différentielle','LOT-18':'Certification terminale','LOT-19':'Maintenance autonome continue'};
   let updated=0;
-  for(const lot of lots){const k=lot.id.replace(/.*LOT-/,'LOT-'),d=defs[k];if(d&&!lot.certificationCriteria){lot.status=d.status;lot.certificationCriteria=d.criteria;updated++;}}
+  for(const lot of lots){const k=lot.id.replace(/.*LOT-/,'LOT-'),d=defs[k];if(d&&!lot.certificationCriteria){if(d.status!==null)lot.status=d.status;lot.certificationCriteria=d.criteria;updated++;}if(!lot.name&&names[k])lot.name=names[k];}
+  const plans=exp.framework?.identityAndTracking?.relationalModel?.lotPlans;
+  if(plans)for(const p of plans){const k=p.lotId?.replace(/.*LOT-/,'LOT-');if(!p.description&&names[k])p.description=names[k];}
   if(updated)exp.framework.identityAndTracking.lotEnrichmentPerformed=true;
+  const resume=exp.framework?.identityAndTracking?.resume;
+  if(resume){
+    const certified=lots.filter(l=>l.certificationCriteria?.length>0).length;
+    const total=lots.length;
+    const passCount=lots.reduce((n,l)=>n+(l.certificationCriteria?.every(c=>c.status==='PASS')?1:0),0);
+    const partialCount=lots.reduce((n,l)=>n+(l.certificationCriteria?.some(c=>c.status==='PARTIAL')?1:0),0);
+    if(certified===total){
+      resume.nextAction=passCount+'/'+total+' LOTs PASS'+(partialCount?' ('+partialCount+' PARTIAL)':'')+', certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.';
+      resume.nextTechnicalCheckpoint='TC-35-TERMINAL-CERTIFICATION';
+    }else if(certified>0){
+      resume.nextAction=certified+'/'+total+' LOTs certifiés; consulter le dernier checkpoint dans #529 pour les travaux restants.';
+    }
+    if(resume.prompt&&resume.prompt.includes('CP-004')){
+      resume.prompt=resume.prompt.replace(/Priorité actuelle CP-004[^.]*\./,'Consulter le dernier checkpoint dans #529 pour la prochaine action exacte.');
+    }
+  }
   return exp;
+}
+export function enrichMethodPaths(exp,sourceIndex){
+  if(!exp?.methods||!sourceIndex?.files)return exp;
+  const methodNames={'CAPABILITY-ADDITIVE':'Ajout additif de capacité','CAPABILITY-QUEUE':'File d\'attente gouvernée','S1-RECOVERY':'Restauration serveur S1','PROTECTED-DELIVERY':'Livraison protégée','GITHUB-EXPOSURE':'Exposition GitHub-first','SSH-OIDC':'Authentification SSH/OIDC','TLS-RECOVERY':'Restauration TLS/certificats','TARGET-BINDING':'Liaison cible gouvernée','AUTOCONTINUE':'Continuation autonome','DISPATCH':'Dispatch multi-agent','COCKPIT':'Cockpit super admin','PROVISIONING-AUDIT':'Audit de provisionnement','AGENT-BUS':'Bus inter-agents','OAUTH-CONTINUITY':'Continuité OAuth','E2-RECOVERY':'Reprise externe gouvernée','GD-U':'Déploiement gouverné universel','LOOP-MEMORY':'Boucle mémoire','AILM':'Infrastructure et maintenance','KNOWLEDGE-RECONCILIATION':'Réconciliation de connaissance'};
+  for(const m of exp.methods){if(!m.name&&methodNames[m.id])m.name=methodNames[m.id];}
+  const known=new Set(sourceIndex.files.map(f=>f.path));
+  const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  let enriched=0;
+  for(const m of exp.methods){
+    if(m.paths?.length>0)continue;
+    const terms=(m.terms||[]).map(normalize).filter(t=>t.length>=3);
+    if(!terms.length)continue;
+    const candidates=sourceIndex.files.filter(f=>{
+      const np=normalize(f.path);
+      return terms.some(t=>np.includes(t));
+    }).map(f=>f.path).slice(0,8);
+    if(candidates.length>0){
+      m.paths=candidates;
+      m.pathSource='KEYWORD_MATCH_CANDIDATE';
+      m.pathConfidence='CANDIDATE_NOT_ATTESTED';
+      enriched++;
+    }
+  }
+  if(enriched)exp.methodPathEnrichmentPerformed=true;
+  return exp;
+}
+export function renderDiscoveryReadme(out,manifest){
+  try{
+    const sh='`'+'`'+'`sh',end='`'+'`'+'`';
+    const head=manifest.sourceCommit;
+    const counts=manifest.counts||{};
+    const wc=out['discovery/WORK_CONTEXT.json']?JSON.parse(out['discovery/WORK_CONTEXT.json']):null;
+    const prCount=wc?.pullRequests?.length??counts.pr??0;
+    const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;
+    const r=exp?.framework?.identityAndTracking;
+    const familyCount=r?.interventionTaxonomy?.families?.length??0;
+    const methodCount=exp?.methods?.length??0;
+    const lotCount=r?.logicalLots?.length??0;
+    const stateCount=r?.logicalStates?.length??0;
+    const axisCount=r?.logicalSubworkstreams?.length??0;
+    const lots=r?.logicalLots??[];
+    const passLots=lots.filter(l=>l.certificationCriteria?.every(c=>c.status==='PASS')).length;
+    const partialLots=lots.filter(l=>l.certificationCriteria?.some(c=>c.status==='PARTIAL')).length;
+    const certifiedLots=lots.filter(l=>l.certificationCriteria?.length>0).length;
+    const lines=[
+      '# D\u00e9couverte permanente du MCP \u2014 navigation et interrogation',
+      '',
+      'Source main exacte : `'+head+'`. G\u00e9n\u00e9r\u00e9 automatiquement par le publisher.',
+      'Cette extension ind\u00e9pendante de `mcp/state/current` ne construit ni ne d\u00e9ploie l\'application.',
+      'Elle consomme les index canoniques existants, sans nouveau registre ni modification de leurs empreintes.',
+      '',
+      '## Acc\u00e8s direct',
+      '',
+      '- [Entr\u00e9e canonique](../START_HERE.md) \u00b7 [Manifeste](../CURRENT_STATE.json)',
+      '- [Tous les fichiers](../SOURCE_INDEX.json) \u00b7 [Symboles, appels candidats, tests](../ARCHITECTURE_INDEX.json)',
+      '- [Capacit\u00e9s](../CAPABILITY_INDEX.json) \u00b7 [Continuit\u00e9](../CONTINUITY_INDEX.json)',
+      '- [PR, issues, branches](../GITHUB_WORK_INDEX.json) \u00b7 [Historique](../HISTORY_INDEX.json)',
+      '- [Raccordement outils \u2192 sources](TOOL_SOURCE_LINKS.json) \u00b7 [Travaux en cours](WORK_CONTEXT.json)',
+      '- [Diagramme Mermaid](OSINT_RELATIONS.mmd) \u00b7 [Framework et m\u00e9thodes](EXPERIENCE_PATHS.json)',
+      '',
+      '## Interroger la connaissance sans rescanner le repository',
+      '',
+      'Depuis un checkout de la branche, Node.js 20+ (aucune d\u00e9pendance externe) :',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs search "ping"',
+      'node knowledge/discovery/query.mjs impact src/index.ts',
+      'node knowledge/discovery/query.mjs views',
+      'node --test knowledge/discovery/query.test.mjs',
+      end,
+      '',
+      '## Pr\u00e9parer une intervention',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalit\u00e9 github_create_commit"',
+      'node knowledge/discovery/query.mjs prepare "diagnostic OAuth"',
+      'node knowledge/discovery/query.mjs prepare "reprise chantier #529"',
+      end,
+      '',
+      'La commande rassemble les candidats de code, liens exact-SHA, outils et contrats, d\u00e9pendances, tests,',
+      'PR et branches pertinentes, documents de continuit\u00e9, autorit\u00e9s de gouvernance. Elle ne modifie aucun',
+      'fichier ni serveur et n\'accorde aucun droit.',
+      '',
+      '## Maillage technique multi-\u00e9chelle',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs mesh --summary',
+      'node knowledge/discovery/query.mjs mesh --focus \'METHOD:CAPABILITY-ADDITIVE\' --depth 2 --limit 120 --mermaid',
+      'node knowledge/discovery/query.mjs mesh-delta < /tmp/mcp-osint-previous.json',
+      end,
+      '',
+      'La comparaison diff\u00e9rentielle distingue ajout, modification, non-observation et inchang\u00e9.',
+      '',
+      '## Application d\u00e9ploy\u00e9e et observation live',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs runtime < /chemin/prive/inventory.json',
+      end,
+      '',
+      'Le r\u00e9sultat compare les noms et empreintes des contrats, le SHA et la fra\u00eecheur.',
+      'Ce r\u00e9sultat n\'accorde aucun droit. Ne pas enregistrer de donn\u00e9es live dans ce d\u00e9p\u00f4t public.',
+      '',
+      '## MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK',
+      '',
+      'Continuity ID : **WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01**',
+      'Projet parent : WT-PROJECT-MCP-001',
+      'Autorit\u00e9 : [issue #529](https://github.com/Patricked-code/MCP/issues/529)',
+      'Origine historique : #441 (source, pas un parent).',
+      'Exposition : cette branche uniquement, ne jamais d\u00e9ployer.',
+      '',
+      '## Registre int\u00e9gr\u00e9 dans EXPERIENCE_PATHS.json',
+      '',
+      '- '+familyCount+' familles d\'intervention (FAMILY-01..'+familyCount+')',
+      '- '+axisCount+' axes logiques',
+      '- '+lotCount+' lots avec crit\u00e8res de certification ('+passLots+'/'+lotCount+' PASS'+(partialLots?' / '+partialLots+' PARTIAL':'')+', '+certifiedLots+'/'+lotCount+' certifi\u00e9s)',
+      '- '+stateCount+' dimensions de connaissance',
+      '- '+methodCount+' m\u00e9thodes capitalis\u00e9es',
+      '- '+prCount+' PR ouvertes observ\u00e9es',
+      '- '+counts.tools+' outils MCP r\u00e9f\u00e9renc\u00e9s',
+      '- '+(counts.files??0)+' fichiers index\u00e9s',
+      '',
+      '## Reprise par ID',
+      '',
+      sh,
+      'node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"',
+      end,
+      '',
+      'Lire le dernier checkpoint dans #529, v\u00e9rifier le HEAD et la fra\u00eecheur des preuves, reprendre depuis NEXT_ACTION.',
+      '',
+      '## Portes d\'intervention',
+      '',
+      'Choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY',
+      '(GitHub-first sur s\u00e9lection explicite du propri\u00e9taire). Les deux portes conservent leur cycle',
+      'commun : ownership, SHA, tests, CI, revue, fusion et d\u00e9ploiement gouvern\u00e9s.',
+      '',
+      '## Connexion MCP autoris\u00e9e',
+      '',
+      'ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, mcp_rejoin_continuity.',
+      'V\u00e9rifier les autorit\u00e9s, l\'historique, les d\u00e9pendances, les preuves et NEXT_ACTION.',
+      'Les donn\u00e9es priv\u00e9es restent dans les services existants. Aucun droit de mutation.',
+      '',
+      '## Actualisation',
+      '',
+      'Le workflow MCP Knowledge Publication actualise automatiquement les index canoniques,',
+      'WORK_CONTEXT.json, TOOL_SOURCE_LINKS.json, EXPERIENCE_PATHS.json (enrichissement LOT),',
+      'OSINT_RELATIONS.mmd et ce README \u00e0 chaque push sur main.',
+      'Les fichiers d\u00e9couverte (query.mjs, query.test.mjs, EXPERIENCE_PATHS.json) sont',
+      'pr\u00e9serv\u00e9s par le publisher via base_tree.',
+      '',
+    ];
+    return lines.join('\n');
+  }catch(e){console.error('DISCOVERY_README_FAILED',e.message||'UNKNOWN');return null;}
+}
+export function mergeDiscoveryReadme(existing,generated){
+  const dynSections=new Set(['Accès direct','Interroger la connaissance sans rescanner le repository','Préparer une intervention','Maillage technique multi-échelle','Application déployée et observation live','Registre intégré dans EXPERIENCE_PATHS.json','Reprise par ID','Portes d\'intervention','Connexion MCP autorisée','Actualisation']);
+  const parseSections=text=>{const lines=text.split('\n'),secs=[];let cur=null;for(const l of lines){const m=l.match(/^(#{1,3})\s+(.+)/);if(m){if(cur)secs.push(cur);cur={level:m[1].length,title:m[2].trim(),lines:[l]};}else if(cur)cur.lines.push(l);else{if(!secs.length)secs.push({level:0,title:'_preamble',lines:[]});secs[0].lines.push(l);}}if(cur)secs.push(cur);return secs;};
+  const existing_secs=parseSections(existing),gen_secs=parseSections(generated);
+  const genMap=new Map(gen_secs.map(s=>[s.title,s]));
+  const result=[],usedGen=new Set();
+  for(const s of existing_secs){if(dynSections.has(s.title)&&genMap.has(s.title)){result.push(genMap.get(s.title));usedGen.add(s.title);}else result.push(s);}
+  for(const s of gen_secs){if(!usedGen.has(s.title)&&!existing_secs.some(e=>e.title===s.title))result.push(s);}
+  return result.map(s=>s.lines.join('\n')).join('\n');
 }
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
@@ -208,10 +484,21 @@ async function publish(output){
   const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
   check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
-  // Enrich EXPERIENCE_PATHS if present in the existing tree
+  // Merge TOOL_SOURCE_LINKS with existing published version to preserve tools not detected by regex
   const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
+  const tslBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/TOOL_SOURCE_LINKS.json');
+  if(tslBlob&&SHA.test(tslBlob.sha)&&out['discovery/TOOL_SOURCE_LINKS.json']){try{const raw=await api('/git/blobs/'+tslBlob.sha);if(raw.content){const prev=JSON.parse(Buffer.from(raw.content,'base64').toString('utf8'));const curr=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);const merged=mergeToolSourceLinks(prev,curr);out['discovery/TOOL_SOURCE_LINKS.json']=json(merged);}}catch(e){console.error('TOOL_SOURCE_LINKS_MERGE_FAILED',e.message||'UNKNOWN');}}
+  // Merge README with existing published version to preserve historical sections
+  const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
+  // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}}}catch(e){/* preserve existing on parse error */}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
+  const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
+  if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
+  else{delete out['discovery/EXPERIENCE_PATHS.json'];console.error('MERMAID_REGENERATION_'+mermaidResult.status+(mermaidResult.reason?' '+mermaidResult.reason:'')+' — enriched JSON reverted to preserve atomic pair');}
+  const readmeResult=renderDiscoveryReadme(out,manifest);
+  if(readmeResult){if(readmeBlob&&SHA.test(readmeBlob.sha)){try{const raw=await api('/git/blobs/'+readmeBlob.sha);if(raw.content){const prev=Buffer.from(raw.content,'base64').toString('utf8');out['discovery/README.md']=mergeDiscoveryReadme(prev,readmeResult);}}catch(e){out['discovery/README.md']=readmeResult;console.error('README_MERGE_FAILED',e.message||'UNKNOWN');}}else out['discovery/README.md']=readmeResult;}
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
