@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -113,7 +113,7 @@ test('enrichExperienceLots handles missing framework gracefully',()=>{
   assert.deepEqual(enrichExperienceLots(null),null);
 });
 
-test('LOT certification matrix: 20 LOTs, 62 criteria, 60 PASS / 1 PARTIAL / 1 PENDING',()=>{
+test('LOT certification matrix: 20 LOTs, 62 criteria, 54 PASS / 7 PARTIAL / 1 PENDING',()=>{
   const allLots=Array.from({length:20},(_,i)=>({id:'X-LOT-'+String(i).padStart(2,'0'),status:'INITIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'}));
   const exp={framework:{identityAndTracking:{logicalLots:allLots}}};
   enrichExperienceLots(exp);
@@ -130,8 +130,8 @@ test('LOT certification matrix: 20 LOTs, 62 criteria, 60 PASS / 1 PARTIAL / 1 PE
     }
   }
   assert.equal(total,62,'must have 62 total LOT-level criteria');
-  assert.equal(pass,60,'must have 60 PASS');
-  assert.equal(partial,1,'must have 1 PARTIAL (TC-18-02)');
+  assert.equal(pass,54,'must have 54 PASS');
+  assert.equal(partial,7,'must have 7 PARTIAL (TC-09-02, TC-10-02, TC-11-02, TC-12-03, TC-18-01, TC-18-02/TC-20, TC-18-04)');
   assert.equal(pending,1,'must have 1 PENDING (TC-18-03)');
   assert.equal(lots[4].certificationCriteria.length,4,'LOT-04 has 4 criteria');
   assert.equal(lots[18].certificationCriteria.length,4,'LOT-18 has 4 criteria');
@@ -451,22 +451,23 @@ test('MARKDOWN_INVENTORY idempotent',()=>{
   assert.deepEqual(a,b);
 });
 
-test('LOT-18 certification reflects 33/35 PASS with TC-20 PARTIAL and TC-35 PENDING',()=>{
+test('LOT-18 certification reflects PARTIAL and PENDING statuses correctly',()=>{
   const exp={framework:{identityAndTracking:{logicalLots:[
     {id:'LOT-00',name:'Identity'},{id:'LOT-12',name:'Families'},
     {id:'LOT-18',name:'Certification'},{id:'LOT-19',name:'Maintenance'}
   ]}}};
   enrichExperienceLots(exp);
   const lot18=exp.framework.identityAndTracking.logicalLots.find(l=>l.id==='LOT-18');
-  assert.equal(lot18.status,'CERTIFICATION_33_PASS_1_PARTIAL');
+  assert.equal(lot18.status,'CERTIFICATION_IN_PROGRESS');
   assert.equal(lot18.certificationCriteria.length,4);
-  assert.equal(lot18.certificationCriteria[0].description,'33/35 framework criteria PASS');
-  assert.equal(lot18.certificationCriteria[0].status,'PASS');
+  assert.equal(lot18.certificationCriteria[0].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[0].note);
   assert.equal(lot18.certificationCriteria[1].status,'PARTIAL');
   assert.ok(lot18.certificationCriteria[1].description.includes('TC-20'));
   assert.equal(lot18.certificationCriteria[2].status,'PENDING');
   assert.ok(lot18.certificationCriteria[2].description.includes('TC-35'));
-  assert.equal(lot18.certificationCriteria[3].status,'PASS');
+  assert.equal(lot18.certificationCriteria[3].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[3].note);
 });
 
 test('enrichExperienceLots covers all 20 LOTs with criteria',()=>{
@@ -494,8 +495,8 @@ test('enrichExperienceLots refreshes resume section based on LOT certification s
   enrichExperienceLots(exp);
   const r=exp.framework.identityAndTracking.resume;
   assert.equal(r.nextTechnicalCheckpoint,'TC-35-TERMINAL-CERTIFICATION');
-  assert.ok(r.nextAction.includes('19/20'),'nextAction must reflect LOTs PASS count (19/20 since LOT-18 has PARTIAL)');
-  assert.ok(r.nextAction.includes('1 PARTIAL'),'nextAction must note partial LOTs');
+  assert.ok(r.nextAction.includes('15/20'),'nextAction must reflect LOTs PASS count (15/20 after TC qualification corrections)');
+  assert.ok(r.nextAction.includes('PARTIAL'),'nextAction must note partial LOTs');
   assert.ok(r.nextAction.includes('#529'),'nextAction must reference authority issue');
   assert.equal(r.latestVerifiedBeforeThisUpdate,'CP-004','latestVerified must not be overwritten');
 });
@@ -536,7 +537,7 @@ test('extractToolLinks skips unreadable files',()=>{
   assert.deepEqual(result,[]);
 });
 
-test('buildBundle includes TOOL_SOURCE_LINKS with sourceCommit and tools',()=>{
+test('buildBundle includes TOOL_SOURCE_LINKS with sourceCommit, tools and coverage metadata',()=>{
   const f=fixture();
   f.toolLinks=[{name:'ping',locations:[{path:'src/a.ts',line:5}]}];
   const out=buildBundle(f);
@@ -545,14 +546,19 @@ test('buildBundle includes TOOL_SOURCE_LINKS with sourceCommit and tools',()=>{
   assert.equal(links.tools.length,1);
   assert.equal(links.tools[0].name,'ping');
   assert.equal(links.tools[0].locations[0].line,5);
+  assert.equal(links.coverage,'PUBLISHER_REGEX_SCAN_PARTIAL');
+  assert.equal(links.detectionMethod,'STATIC_LITERAL_REGEX_ONLY');
+  assert.ok(typeof links.scannedFiles==='number');
+  assert.ok(Array.isArray(links.unreadableFiles));
   verifyBundle(out);
 });
 
-test('buildBundle TOOL_SOURCE_LINKS defaults to empty tools',()=>{
+test('buildBundle TOOL_SOURCE_LINKS defaults to empty tools with coverage metadata',()=>{
   const out=buildBundle(fixture());
   const links=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);
   assert.equal(links.sourceCommit,h);
   assert.deepEqual(links.tools,[]);
+  assert.equal(links.coverage,'PUBLISHER_REGEX_SCAN_PARTIAL');
   verifyBundle(out);
 });
 
@@ -596,7 +602,8 @@ test('enrichMethodPaths discovers paths for methods without any',()=>{
   assert.ok(exp.methods[0].paths.length>0,'SSH-OIDC must get auto-discovered paths');
   assert.ok(exp.methods[0].paths.includes('src/ssh-bridge.ts'),'must find ssh-bridge');
   assert.ok(exp.methods[0].paths.includes('src/oidc-handler.ts'),'must find oidc-handler');
-  assert.equal(exp.methods[0].pathSource,'PUBLISHER_AUTO_DISCOVERY');
+  assert.equal(exp.methods[0].pathSource,'KEYWORD_MATCH_CANDIDATE');
+  assert.equal(exp.methods[0].pathConfidence,'CANDIDATE_NOT_ATTESTED');
   assert.deepEqual(exp.methods[1].paths,['src/dispatch.ts'],'DISPATCH must keep original paths');
   assert.equal(exp.methods[2].paths.length,0,'NO-TERMS must stay empty');
   assert.ok(exp.methodPathEnrichmentPerformed,'must mark enrichment');
@@ -617,4 +624,50 @@ test('enrichMethodPaths adds canonical names to methods',()=>{
   assert.equal(exp.methods[0].name,'Restauration serveur S1');
   assert.equal(exp.methods[1].name,'Continuité OAuth');
   assert.equal(exp.methods[2].name,undefined,'unknown method should not get a name');
+});
+
+test('mergeToolSourceLinks preserves existing tools and schema fields',()=>{
+  const existing={sourceCommit:'old',coverage:'STATIC_LITERAL_OCCURRENCES',scannedFiles:45,unreadableFiles:[],additionalResolvedConstantFiles:['src/service.ts'],tools:[
+    {name:'ping',locations:[{path:'src/a.ts',line:1}],contractDigest:'d1'},
+    {name:'legacy_tool',locations:[{path:'src/b.ts',line:5}]}
+  ]};
+  const fresh={sourceCommit:'new',tools:[{name:'ping',locations:[{path:'src/a.ts',line:2}]}],scannedFiles:30,unreadableFiles:[]};
+  const m=mergeToolSourceLinks(existing,fresh);
+  assert.equal(m.sourceCommit,'new');
+  assert.equal(m.coverage,'STATIC_LITERAL_OCCURRENCES');
+  assert.ok(m.additionalResolvedConstantFiles.includes('src/service.ts'));
+  assert.equal(m.tools.length,2);
+  const legacy=m.tools.find(t=>t.name==='legacy_tool');
+  assert.ok(legacy,'must preserve legacy_tool');
+  assert.equal(legacy.refreshed,false);
+  const ping=m.tools.find(t=>t.name==='ping');
+  assert.equal(ping.refreshed,true);
+  assert.equal(ping.locations[0].line,2,'must use fresh locations');
+  assert.equal(ping.contractDigest,'d1','must preserve existing extra fields');
+  assert.equal(m.toolCounts.total,2);
+  assert.equal(m.toolCounts.refreshedByPublisher,1);
+  assert.equal(m.toolCounts.preservedFromPrevious,1);
+});
+
+test('mergeToolSourceLinks adds newly detected tools',()=>{
+  const existing={sourceCommit:'old',tools:[{name:'a',locations:[]}]};
+  const fresh={sourceCommit:'new',tools:[{name:'a',locations:[]},{name:'b',locations:[{path:'src/x.ts',line:1}]}],scannedFiles:10,unreadableFiles:[]};
+  const m=mergeToolSourceLinks(existing,fresh);
+  assert.equal(m.tools.length,2);
+  const b=m.tools.find(t=>t.name==='b');
+  assert.ok(b.newlyDetected);
+  assert.ok(b.refreshed);
+});
+
+test('mergeDiscoveryReadme preserves historical sections and updates dynamic ones',()=>{
+  const existing='# Title\n\nHistorical content.\n\n## Dossier historique\n\nImportant history.\n\n## Accès direct\n\nOld access info.\n\n## Capitalisation\n\nLesson learned.';
+  const generated='# New Title\n\nNew intro.\n\n## Accès direct\n\nNew access info.\n\n## Statistiques\n\nNew stats.';
+  const result=mergeDiscoveryReadme(existing,generated);
+  assert.ok(result.includes('Historical content'),'must preserve preamble');
+  assert.ok(result.includes('Dossier historique'),'must preserve historical section');
+  assert.ok(result.includes('Important history'),'must preserve historical content');
+  assert.ok(result.includes('New access info'),'must replace dynamic section');
+  assert.ok(!result.includes('Old access info'),'must not keep old dynamic content');
+  assert.ok(result.includes('Capitalisation'),'must preserve other historical sections');
+  assert.ok(result.includes('Statistiques'),'must append new sections');
 });
