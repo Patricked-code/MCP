@@ -77,7 +77,7 @@
 ## État courant
 
 - **Phase :** Certification avancée, structure documentaire complète
-- **Branche de travail :** claude/great-ptolemy-evwq1b (HEAD: cfe49cbf)
+- **Branche de travail :** claude/great-ptolemy-evwq1b (HEAD: c1bc6ea7)
 - **PR :** #559 draft, merge pending (autorisation propriétaire)
 - **Tests :** 125/125 PASS (38 mission + 30 rejoin cert + 57 knowledge)
 - **Canal :** PR #430 actif (bidirectionnel vérifié, polling 5 min SESSION_BOUND)
