@@ -137,6 +137,24 @@ test('LOT certification matrix: 20 LOTs, 62 criteria, 60 PASS / 1 PARTIAL / 1 PE
   assert.equal(lots[18].certificationCriteria.length,4,'LOT-18 has 4 criteria');
 });
 
+test('enrichExperienceLots adds canonical names to LOTs and lotPlan descriptions',()=>{
+  const allLots=Array.from({length:20},(_,i)=>({id:'X-LOT-'+String(i).padStart(2,'0'),status:'INITIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'}));
+  const plans=Array.from({length:20},(_,i)=>({lotId:'X-LOT-'+String(i).padStart(2,'0')}));
+  const exp={framework:{identityAndTracking:{logicalLots:allLots,relationalModel:{lotPlans:plans}}}};
+  enrichExperienceLots(exp);
+  for(const lot of exp.framework.identityAndTracking.logicalLots){
+    assert.ok(lot.name,'LOT '+lot.id+' must have a name');
+    assert.ok(lot.name.length>3,'name must be meaningful');
+  }
+  assert.equal(exp.framework.identityAndTracking.logicalLots[0].name,'Identité et autorité');
+  assert.equal(exp.framework.identityAndTracking.logicalLots[9].name,'Raccordements source/outils');
+  assert.equal(exp.framework.identityAndTracking.logicalLots[14].name,'Restitution par intention cold-start');
+  for(const plan of exp.framework.identityAndTracking.relationalModel.lotPlans){
+    assert.ok(plan.description,'lotPlan '+plan.lotId+' must have a description');
+  }
+  assert.equal(exp.framework.identityAndTracking.relationalModel.lotPlans[10].description,'Rapprochements et audits live');
+});
+
 test('renderOsintMermaid returns NO_DATA for falsy input',()=>{
   assert.equal(renderOsintMermaid(null).status,'NO_DATA');
   assert.equal(renderOsintMermaid(undefined).status,'NO_DATA');
