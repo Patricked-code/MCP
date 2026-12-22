@@ -1,5 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { registerCapabilityAssessmentTools } from './capabilityAssessmentTools.js';
 import { buildUniversalCapabilityDiscovery } from '../provisioning/universalCapabilityDiscovery.js';
 import { schemaDigest, searchRegisteredCapabilities, compareCapabilityDigest, projectCapabilityCoverage, projectCapabilityDiagnosis, projectCapabilityRelease } from '../currentState/capabilityDiscovery.js';
 import { getCurrentToolCatalog, type CurrentToolCatalog } from '../currentState/toolCatalog.js';
@@ -203,4 +204,6 @@ export function registerCurrentStateTools(server: McpServer, service: CurrentSta
       return evidenceReply(current.catalogue, projectCapabilityRelease(current, name, expectedDigest, expectedRevision));
     } catch (error) { return inventoryError(error); }
   });
+
+  registerCapabilityAssessmentTools(server, inventory, errorCode);
 }
