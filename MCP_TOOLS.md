@@ -224,3 +224,14 @@ Les huit outils suivants reutilisent le catalogue runtime, la decouverte GD-U et
 | `mcp_verify_capability_release` | name, expectedDigest, expectedRevision | Correspondance contrat/runtime/Live State courant, pas de preuve CI ou d'invocation |
 
 Droits : lecture MCP authentifiee ; pour couverture/diagnostic/release, resolution du contexte de transport et de la session par le service existant. Les resultats ne permettent aucune ecriture. `mcp_get_tool_schema` ajoute schemaDigest sans modifier son schema d'entree. Les alias de comparaison restent des exigences a rapprocher de la couverture, sans creation d'un deuxieme comparateur.
+
+## Analyse des dépendances de la file gouvernée
+
+- `mcp_get_task_dependency_graph` : Retourne le graphe pagine des dependances des taches visibles, y compris les references absentes.
+- `mcp_analyze_task_dependencies` : Analyse les dependances, cycles, references absentes et blocages de la file visible.
+- `mcp_detect_dependency_cycles` : Identifie les taches appartenant reellement a un cycle dans la file visible.
+- `mcp_get_critical_path` : Retourne la plus longue chaine structurelle de dependances, sans estimation de duree.
+- `mcp_get_task_dependencies` : Retourne les dependances directes et leurs statuts pour une tache visible.
+- `mcp_get_blocked_work` : Retourne les travaux non terminaux bloques par leur statut ou leurs dependances.
+
+Les six lectures utilisent un instantané de la file visible et sa révision. Pagination (offset, limite 1 à 100, défaut 20) pour graphe, cycles, chemin et travaux bloqués ; chemin critique structurel uniquement, indisponible sur graphe cyclique ou références manquantes. Aucune admission, aucun claim, aucune mutation.
