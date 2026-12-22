@@ -293,6 +293,28 @@ export function enrichExperienceLots(exp){
   }
   return exp;
 }
+export function enrichMethodPaths(exp,sourceIndex){
+  if(!exp?.methods||!sourceIndex?.files)return exp;
+  const known=new Set(sourceIndex.files.map(f=>f.path));
+  const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  let enriched=0;
+  for(const m of exp.methods){
+    if(m.paths?.length>0)continue;
+    const terms=(m.terms||[]).map(normalize).filter(t=>t.length>=3);
+    if(!terms.length)continue;
+    const candidates=sourceIndex.files.filter(f=>{
+      const np=normalize(f.path);
+      return terms.some(t=>np.includes(t));
+    }).map(f=>f.path).slice(0,8);
+    if(candidates.length>0){
+      m.paths=candidates;
+      m.pathSource='PUBLISHER_AUTO_DISCOVERY';
+      enriched++;
+    }
+  }
+  if(enriched)exp.methodPathEnrichmentPerformed=true;
+  return exp;
+}
 export function renderDiscoveryReadme(out,manifest){
   try{
     const sh='`'+'`'+'`sh',end='`'+'`'+'`';
@@ -436,7 +458,7 @@ async function publish(output){
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;

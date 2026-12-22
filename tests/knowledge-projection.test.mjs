@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -539,4 +539,31 @@ test('renderDiscoveryReadme returns null on missing data',()=>{
   const result=renderDiscoveryReadme({},{});
   assert.ok(result!==null,'should produce fallback even with empty data');
   assert.ok(result.includes('D\u00e9couverte permanente'),'should have title');
+});
+
+test('enrichMethodPaths discovers paths for methods without any',()=>{
+  const exp={methods:[
+    {id:'SSH-OIDC',terms:['ssh','oidc','bridge'],paths:[],steps:['s1']},
+    {id:'DISPATCH',terms:['dispatch','task'],paths:['src/dispatch.ts'],steps:['s1']},
+    {id:'NO-TERMS',terms:[],paths:[],steps:['s1']}
+  ]};
+  const si={files:[
+    {path:'src/ssh-bridge.ts'},{path:'src/oauth.ts'},{path:'src/dispatch.ts'},{path:'src/oidc-handler.ts'},{path:'src/index.ts'}
+  ]};
+  enrichMethodPaths(exp,si);
+  assert.ok(exp.methods[0].paths.length>0,'SSH-OIDC must get auto-discovered paths');
+  assert.ok(exp.methods[0].paths.includes('src/ssh-bridge.ts'),'must find ssh-bridge');
+  assert.ok(exp.methods[0].paths.includes('src/oidc-handler.ts'),'must find oidc-handler');
+  assert.equal(exp.methods[0].pathSource,'PUBLISHER_AUTO_DISCOVERY');
+  assert.deepEqual(exp.methods[1].paths,['src/dispatch.ts'],'DISPATCH must keep original paths');
+  assert.equal(exp.methods[2].paths.length,0,'NO-TERMS must stay empty');
+  assert.ok(exp.methodPathEnrichmentPerformed,'must mark enrichment');
+});
+
+test('enrichMethodPaths is idempotent for methods with existing paths',()=>{
+  const exp={methods:[{id:'M1',terms:['oauth'],paths:['src/existing.ts'],steps:['s1']}]};
+  const si={files:[{path:'src/oauth.ts'},{path:'src/existing.ts'}]};
+  enrichMethodPaths(exp,si);
+  assert.deepEqual(exp.methods[0].paths,['src/existing.ts'],'must not overwrite existing paths');
+  assert.ok(!exp.methodPathEnrichmentPerformed,'no enrichment marker when nothing changed');
 });
