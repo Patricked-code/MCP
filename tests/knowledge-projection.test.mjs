@@ -113,6 +113,30 @@ test('enrichExperienceLots handles missing framework gracefully',()=>{
   assert.deepEqual(enrichExperienceLots(null),null);
 });
 
+test('LOT certification matrix: 20 LOTs, 62 criteria, 60 PASS / 1 PARTIAL / 1 PENDING',()=>{
+  const allLots=Array.from({length:20},(_,i)=>({id:'X-LOT-'+String(i).padStart(2,'0'),status:'INITIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'}));
+  const exp={framework:{identityAndTracking:{logicalLots:allLots}}};
+  enrichExperienceLots(exp);
+  const lots=exp.framework.identityAndTracking.logicalLots;
+  assert.equal(lots.length,20);
+  let total=0,pass=0,partial=0,pending=0;
+  for(const lot of lots){
+    assert.ok(lot.certificationCriteria?.length>=3,'LOT '+lot.id+' must have >=3 criteria');
+    for(const c of lot.certificationCriteria){
+      total++;
+      if(c.status==='PASS')pass++;
+      else if(c.status==='PARTIAL')partial++;
+      else if(c.status==='PENDING')pending++;
+    }
+  }
+  assert.equal(total,62,'must have 62 total LOT-level criteria');
+  assert.equal(pass,60,'must have 60 PASS');
+  assert.equal(partial,1,'must have 1 PARTIAL (TC-18-02)');
+  assert.equal(pending,1,'must have 1 PENDING (TC-18-03)');
+  assert.equal(lots[4].certificationCriteria.length,4,'LOT-04 has 4 criteria');
+  assert.equal(lots[18].certificationCriteria.length,4,'LOT-18 has 4 criteria');
+});
+
 test('renderOsintMermaid returns NO_DATA for falsy input',()=>{
   assert.equal(renderOsintMermaid(null).status,'NO_DATA');
   assert.equal(renderOsintMermaid(undefined).status,'NO_DATA');
