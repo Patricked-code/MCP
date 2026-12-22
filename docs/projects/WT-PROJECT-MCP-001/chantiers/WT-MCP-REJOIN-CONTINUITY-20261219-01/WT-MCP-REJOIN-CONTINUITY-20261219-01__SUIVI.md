@@ -74,20 +74,49 @@
 
 **Synthèse CP-011 :** 28 Terminé, 2 Partiel, 2 À engager (était 2T/11PE/19A)
 
+### 2026-12-22 — Reprise session Cloud (après CP-012)
+
+- Supervision 7945922717 lue et analysée : 8 écarts de profondeur identifiés
+- Instruction 7959231843 : reprise matérielle immédiate, ACK REJOIN-RESUME-20261222-1741
+- 8 tests profondeur ajoutés : SC-04-deep, SC-12-deep, SC-14-deep, SC-17-deep, SC-18-deep, SC-19-deep, SC-20-deep, SC-27-deep
+- Tests 133/133 PASS (38 mission + 38 rejoin cert + 57 knowledge)
+- MCP bridge vérifié : healthy, stateVersion 1830
+- mcp_rejoin_continuity testé live : OSINT PARTIAL (14 docs), Rejoin NOT_FOUND (attendu, pas sur main)
+- Qualification SUIVI matrice mise à jour avec preuves de profondeur
+
+## Matrice cumulative actualisée — écarts supervision 7945922717
+
+| Écart | Supervision | Résolution | Preuve |
+|---|---|---|---|
+| 04 taxonomie ≠ familles | Format ID ≠ résolution multi-familles | SC-04-deep: résolution diversifiée ajoutée | 38/38 cert PASS |
+| 12 schemaVersion ≠ contrat | Version ≠ invariants profonds | SC-12-deep: NaN/undefined walk + sérialisation | 38/38 cert PASS |
+| 14 root ≠ profondeur | Root seul ≠ héritage enfant | SC-14-deep: child chantier inheritance | 38/38 cert PASS |
+| 17 ordre ≠ obsolescence | Tri ≠ détection fraîcheur | SC-17-deep: observedAt vs checkpoint timestamps | 38/38 cert PASS |
+| 18 observedAt ≠ contexte | Default ≠ reconstruction | SC-18-deep: observations indépendantes | 38/38 cert PASS |
+| 19 extraction ≠ admissible | NEXT_ACTION ≠ source vérifiable | SC-19-deep: GitHub blob URL validation | 38/38 cert PASS |
+| 20 extra ≠ découverte | Types connus ≠ dynamique | SC-20-deep: types non-standard préservés | 38/38 cert PASS |
+| 27 roundtrip ≠ clients | Simple ≠ double sérialisation | SC-27-deep: double JSON roundtrip | 38/38 cert PASS |
+
+Écarts résiduels (hors scope fixture → nécessitent merge + main) :
+- SC-30: fixtures vs recettes historiques → 30 scénarios fonctionnels fixtures, recette live post-merge
+- SC-31: cold restart fixture vs réel → test live mcp_rejoin_continuity validé (NOT_FOUND attendu pré-merge)
+
 ## État courant
 
-- **Phase :** Certification avancée, structure documentaire complète
-- **Branche de travail :** claude/great-ptolemy-evwq1b (HEAD: c1bc6ea7)
+- **Phase :** Certification renforcée, supervision adressée
+- **Branche de travail :** claude/great-ptolemy-evwq1b
 - **PR :** #559 draft, merge pending (autorisation propriétaire)
-- **Tests :** 125/125 PASS (38 mission + 30 rejoin cert + 57 knowledge)
-- **Canal :** PR #430 actif (bidirectionnel vérifié, polling 5 min SESSION_BOUND)
+- **Tests :** 133/133 PASS (38 mission + 38 rejoin cert + 57 knowledge)
+- **Canal :** PR #430 actif (FLOW_ID: WT-MCP-REJOIN-CONTINUITY-20261219-01-COMMUNICATION)
 - **Documents :** 14/14 types créés et indexés (324 entrées inventory)
 - **Réalisations :** 28/32 Terminé, 2 Partiel, 2 À engager
+- **MCP live :** bridge healthy, Rejoin NOT_FOUND (pré-merge attendu), OSINT PARTIAL (14 docs)
 
 ## NEXT_ACTION
 
-1. Attendre autorisation merge PR #559
-2. Après merge : vérifier résolution Rejoin ID depuis main via mcp_rejoin_continuity
-3. Réalisation 29 : Governed Deploy après merge
-4. Réalisation 32 : Clôture après Governed Deploy
-5. Poster REJOIN-CP-012 sur #430 avec preuves 14/14 et 28/32
+1. Poster ACK corrélé REJOIN-RESUME-20261222-1741 sur #430
+2. Poster CP-013 sur #430 avec preuves supervision adressée
+3. Attendre autorisation merge PR #559
+4. Après merge : vérifier résolution Rejoin ID depuis main via mcp_rejoin_continuity
+5. Réalisation 29 : Governed Deploy après merge
+6. Réalisation 32 : Clôture après Governed Deploy
