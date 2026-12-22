@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-22T17:14:28Z",
+      "updatedAt": "2026-12-22T17:33:31Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4675,7 +4675,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-22T16:50:21Z",
+      "updatedAt": "2026-12-22T17:36:00Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
