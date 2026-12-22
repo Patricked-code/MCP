@@ -293,6 +293,9 @@ export function enrichExperienceLots(exp){
     }else if(certified>0){
       resume.nextAction=certified+'/'+total+' LOTs certifiés; consulter le dernier checkpoint dans #529 pour les travaux restants.';
     }
+    if(resume.prompt&&resume.prompt.includes('CP-004')){
+      resume.prompt=resume.prompt.replace(/Priorité actuelle CP-004[^.]*\./,'Consulter le dernier checkpoint dans #529 pour la prochaine action exacte.');
+    }
   }
   return exp;
 }
