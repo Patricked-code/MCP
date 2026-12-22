@@ -490,3 +490,41 @@ test('OSINT exact root reads #529 only and preserves declared claims and no gran
   assert.ok(!calls.some(x=>x.includes('/issues/430/comments?')));
   assert.equal(result.automaticExecutionAuthorized,false);
 });
+
+const REJOIN_ID='WT-MCP-REJOIN-CONTINUITY-20261219-01';
+const REJOIN_DIR='docs/projects/WT-PROJECT-MCP-001/chantiers/'+REJOIN_ID+'/';
+const rejoinFiles=[
+  {path:REJOIN_DIR+REJOIN_ID+'__CONTINUITY.md',content:'# Continuity\n<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"'+REJOIN_ID+'::COMMUNICATION","programCommentId":7874351288,"currentCommentId":7878630203} -->\n## NEXT_ACTION\nQualify E2 blockage and correct indexation\n'},
+  {path:REJOIN_DIR+REJOIN_ID+'__SUIVI.md',content:'# Suivi\n## 2026-12-19\nCP-000 to CP-004 documented\n'}
+];
+test('Rejoin Continuity ID resolves once indexed in inventory',async()=>{
+  const result=await recoverMissionFromGithub(REJOIN_ID,reader(rejoinFiles),{observedAt:'2026-12-22T09:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.equal(result.projectUid,'WT-PROJECT-MCP-001');
+  assert.equal(result.parentContinuityId,null);
+  assert.equal(result.documentationIndex.length,2);
+  assert.ok(result.documentationIndex.some(x=>x.type==='CONTINUITY'));
+  assert.ok(result.documentationIndex.some(x=>x.type==='SUIVI'));
+  assert.match(result.documentaryNextAction?.text??'',/Qualify E2 blockage/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('Rejoin selector ::COMMUNICATION resolves from CONTINUITY doc',async()=>{
+  const selectorToken=REJOIN_ID+'::COMMUNICATION';
+  const baseReader=reader(rejoinFiles);
+  const selectorReader:GithubContinuityReader=async(endpoint)=>{
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7874351288')
+      return {ok:true,status:200,json:{id:7874351288,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-19T10:00:00Z',updated_at:'2026-12-19T10:00:00Z',
+        body:'CP-000 '+selectorToken+' constitution documentaire\nNEXT_ACTION_CURRENT: initial setup'}};
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7878630203')
+      return {ok:true,status:200,json:{id:7878630203,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-20T10:00:00Z',updated_at:'2026-12-20T10:00:00Z',
+        body:'REJOIN-CP-008 '+selectorToken+' rectification\nNEXT_ACTION_CURRENT: qualify E2 blockage'}};
+    return baseReader(endpoint);
+  };
+  const result=await recoverMissionFromGithub(selectorToken,selectorReader,{observedAt:'2026-12-22T09:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.ok(result.documentationIndex.length>=1);
+});

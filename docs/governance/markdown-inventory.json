@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 310,
+  "trackedCount": 312,
   "categories": {
     "canonical": 7,
     "documentation": 159,
@@ -868,6 +868,14 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__SUIVI.md",
       "category": "documentation"
     },
     {
