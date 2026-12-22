@@ -589,3 +589,75 @@ test('journal override from MCP_CONTINUITY_JOURNAL_V1 routes checkpoint reads to
   assert.equal(result.checkpointHistory.length, 1);
   assert.match(result.checkpointHistory[0]!.documentaryNextAction ?? '', /journal override verified/);
 });
+
+test('cold restart Rejoin Continuity: full pipeline with selector, alias, journal and checkpoint', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const SELECTOR = REJOIN_ID + '::COMMUNICATION';
+  const root = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const files = [
+    {
+      path: root + REJOIN_ID + '__CONTINUITY.md',
+      content: [
+        '# Rejoin Continuity 2 — Canonical Resume',
+        '<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"' + SELECTOR + '","programCommentId":7874351288,"currentCommentId":9900001} -->',
+        '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->',
+        '<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->',
+        '## NEXT_ACTION',
+        'Cold restart: verify selector resolution and checkpoint extraction',
+      ].join('\n')
+    },
+    {
+      path: root + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi Rejoin\n## État courant\n2T/11PE/19A au CP-010\n'
+    }
+  ];
+  const programComment = {
+    id: 7874351288, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-19T10:00:00Z', updated_at: '2026-12-19T10:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 7874351288\nNEXT_ACTION_CURRENT: Initial program setup\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const currentComment = {
+    id: 9900001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T09:00:00Z', updated_at: '2026-12-22T09:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 9900001\nNEXT_ACTION_CURRENT: Resume from CP-010\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const rootCheckpoint = {
+    id: 9900002, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:30:00Z', updated_at: '2026-12-22T08:30:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: Merge PR 559 and verify resolution'
+  };
+  const commentById: Record<number, unknown> = { 7874351288: programComment, 9900001: currentComment };
+  const coldReader: GithubContinuityReader = async endpoint => {
+    const singleMatch = endpoint.match(/\/repos\/Patricked-code\/MCP\/issues\/comments\/(\d+)$/);
+    if (singleMatch) {
+      const c = commentById[Number(singleMatch[1])];
+      return c ? { ok: true, status: 200, json: c } : { ok: false, status: 404, json: null };
+    }
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? [rootCheckpoint, currentComment] : [] };
+    }
+    return reader(files)(endpoint);
+  };
+
+  // 1. Direct resolution by canonical ID
+  const direct = await recoverMissionFromGithub(REJOIN_ID, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(direct.status, 'PARTIAL');
+  assert.equal(direct.continuityId, REJOIN_ID);
+  assert.ok(direct.documentationIndex.length >= 2, 'should index CONTINUITY + SUIVI');
+  assert.ok(direct.checkpointHistory.length >= 1, 'should extract root checkpoint');
+  assert.match(direct.documentaryNextAction?.text ?? '', /Cold restart.*selector/);
+
+  // 2. Alias resolution redirects to canonical
+  const aliased = await recoverMissionFromGithub('REJOIN-CONTINUITY-2', coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(aliased.status, 'PARTIAL');
+  assert.equal(aliased.continuityId, REJOIN_ID);
+
+  // 3. Selector resolution
+  const selected = await recoverMissionFromGithub(SELECTOR, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(selected.status, 'PARTIAL');
+  assert.equal(selected.continuityId, REJOIN_ID);
+  assert.match(selected.documentaryNextAction?.text ?? '', /Resume from CP-010/);
+});
