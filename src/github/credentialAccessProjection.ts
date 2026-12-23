@@ -1632,3 +1632,39 @@ export function projectGithubOidcTechnicalIdentities(observedAt:string):GithubOi
     'DYNAMIC_REPOSITORY_TARGET_NOT_RESOLVED','EFFECTIVE_PERMISSIONS_UNVERIFIED',
     'WORKLOAD_AUTHENTICATION_UNVERIFIED','WORKLOAD_USAGE_UNOBSERVED']};
 }
+/** CAP38/IAM-19: unified IAM health dashboard aggregating all summary projections. */
+export type IamHealthDashboard = {
+  slotInventory:CredentialSlotInventorySummary;
+  scopeRisk:AggregatedScopeRiskSummary;
+  transportHealth:TransportObservabilitySummary;
+  hostReferenceHealth:HostReferenceHealthSummary;
+  consumerDependencies:ConsumerDependencySummary;
+  provisioningReadiness:ProvisioningReadinessSummary;
+  overallHealth:'HEALTHY'|'REVIEW_NEEDED'|'DEGRADED'|'UNVERIFIED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function computeIamHealthDashboard(inputs:{
+  slotInventory:CredentialSlotInventorySummary;
+  scopeRisk:AggregatedScopeRiskSummary;
+  transportHealth:TransportObservabilitySummary;
+  hostReferenceHealth:HostReferenceHealthSummary;
+  consumerDependencies:ConsumerDependencySummary;
+  provisioningReadiness:ProvisioningReadinessSummary;
+}):IamHealthDashboard {
+  const {slotInventory,scopeRisk,transportHealth,hostReferenceHealth,consumerDependencies,provisioningReadiness}=inputs;
+  const signals=[slotInventory.inventoryHealth,scopeRisk.aggregateRisk,
+    transportHealth.transportHealth,hostReferenceHealth.hostHealth,
+    provisioningReadiness.readinessLevel];
+  const allEmpty=signals.every(s=>s==='EMPTY'||s==='UNOBSERVED');
+  const hasDegraded=transportHealth.transportHealth==='DEGRADED'||
+    transportHealth.transportHealth==='REFUSED'||hostReferenceHealth.hostHealth==='DEGRADED';
+  const hasReview=scopeRisk.aggregateRisk==='REVIEW_REQUIRED'||
+    provisioningReadiness.readinessLevel==='REVIEW_NEEDED'||
+    provisioningReadiness.readinessLevel==='OBSERVATION_NEEDED';
+  const allHealthy=!hasDegraded&&!hasReview&&
+    slotInventory.inventoryHealth==='COMPLETE'&&
+    transportHealth.transportHealth==='HEALTHY';
+  const overall=allEmpty?'EMPTY':hasDegraded?'DEGRADED':
+    hasReview?'REVIEW_NEEDED':allHealthy?'HEALTHY':'UNVERIFIED';
+  return {...inputs,overallHealth:overall,grantsPermission:false,writesPerformed:false};
+}
