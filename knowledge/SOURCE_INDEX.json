@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "1d6cce164690f8b0fd1e4cd88b470b6c5cead59e",
-  "sourceTree": "c8556e2918d2d63e4af4fcf77120df350d473dc6",
+  "sourceCommit": "87804be2d767f6de8fb577a696e9124217794d95",
+  "sourceTree": "46f95a39d9ad4b0e22b2372e0ff4856382a8dcaa",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -634,9 +634,9 @@
     },
     {
       "path": "data/github-accounts.json",
-      "sha": "7eff5fe1acc304cc86e483f581719013beda3f04",
+      "sha": "76e03dc409b11a57a47d0f875e6d851900c832a1",
       "mode": "100644",
-      "size": 738
+      "size": 960
     },
     {
       "path": "data/mcp-git-registry.json",
@@ -3052,15 +3052,15 @@
     },
     {
       "path": "package-lock.json",
-      "sha": "2270109eafb50f594648e0f558004c95b3c4b3ca",
+      "sha": "23bd015705909483c20e9d39e7a4424a2aea76cc",
       "mode": "100644",
-      "size": 73187
+      "size": 73188
     },
     {
       "path": "package.json",
-      "sha": "732d082f346a787942b973dbef70edc54eccca5b",
+      "sha": "b724e1480bce97a0403bd07d36791b412400fbe6",
       "mode": "100644",
-      "size": 3229
+      "size": 3230
     },
     {
       "path": "scripts/amf_registry_native_export.txt",
@@ -3358,15 +3358,15 @@
     },
     {
       "path": "src/cug/receiptConsumer.ts",
-      "sha": "8dd66ee2d4db2ed11b99c9edfb585a84df08d2d4",
+      "sha": "04375ea2284c011678547c46da42586ee1dc8640",
       "mode": "100644",
-      "size": 9072
+      "size": 11601
     },
     {
       "path": "src/cug/receiptConsumerWiring.ts",
-      "sha": "d2540b5c68a7fdb4e02d159a93fae62398e01a5a",
+      "sha": "81fbb26c5b9f24af0acef62e486c946dcaa976cd",
       "mode": "100644",
-      "size": 1849
+      "size": 1803
     },
     {
       "path": "src/cug/runPilotInventory.ts",
@@ -3489,6 +3489,12 @@
       "size": 17679
     },
     {
+      "path": "src/github/credentialAccessProjection.ts",
+      "sha": "1ffa4ceea292bbd6b7bfd2ef4228e887ed88197c",
+      "mode": "100644",
+      "size": 114055
+    },
+    {
       "path": "src/github/credentialCompletion.ts",
       "sha": "c1c47c763ac48c20e82e9647fa37eceb87124b86",
       "mode": "100644",
@@ -3496,9 +3502,9 @@
     },
     {
       "path": "src/github/delegatedRepositoryPermissions.ts",
-      "sha": "95f0bd9c0205a21880ebdd4477a07c20ead75c23",
+      "sha": "95a24e392aa553bfea8d9d0d0017a79b02b6e571",
       "mode": "100644",
-      "size": 2803
+      "size": 3501
     },
     {
       "path": "src/github/domainResolution.ts",
@@ -3520,15 +3526,15 @@
     },
     {
       "path": "src/github/identityPolicy.ts",
-      "sha": "344cbd26a815e66968354f7ca450970ac6ea35ee",
+      "sha": "80e15d7b84ecda925ccfc37bb05282e5e50bb510",
       "mode": "100644",
-      "size": 4186
+      "size": 4428
     },
     {
       "path": "src/github/identityResolution.ts",
-      "sha": "a8a1f18566e4f45f835a42eca23034020ce45ea6",
+      "sha": "dc2b7cc9a5d261389e48a22de5980122388e84c0",
       "mode": "100644",
-      "size": 7765
+      "size": 10203
     },
     {
       "path": "src/github/installationCapabilityReadiness.ts",
@@ -3730,9 +3736,9 @@
     },
     {
       "path": "src/governedContext/github.ts",
-      "sha": "f05715a3cf50eae283be6f50aae626005ace2234",
+      "sha": "4f95857efa6573aa2f5b830f157706d19880e653",
       "mode": "100644",
-      "size": 55444
+      "size": 56140
     },
     {
       "path": "src/governedContext/githubFirstOperationalContinuity.ts",
@@ -4450,9 +4456,9 @@
     },
     {
       "path": "src/tools/durableAccounts.ts",
-      "sha": "cd70d22e821bc4d9a89a6e6bc4c68125cb511d60",
+      "sha": "cdaef4a2ff9611b44b68083594004c4925bad1cc",
       "mode": "100644",
-      "size": 17870
+      "size": 50923
     },
     {
       "path": "src/tools/e2Activation.ts",
@@ -4516,9 +4522,9 @@
     },
     {
       "path": "src/tools/githubRegistryV2.ts",
-      "sha": "cf74fed5c5e89fc3a18bf43f5b82c234da890919",
+      "sha": "89fd31caec04a3bce66cdf83fba88d4df0ae5637",
       "mode": "100644",
-      "size": 1102
+      "size": 1665
     },
     {
       "path": "src/tools/governedContext.ts",
@@ -4669,6 +4675,12 @@
       "sha": "c5bdcc3d0c635959eb56d07922f4b3e668a102d2",
       "mode": "100644",
       "size": 5873
+    },
+    {
+      "path": "src/web/iamCredentialRegistry.ts",
+      "sha": "ce5eb331c9d9a6cd5533cd28a4e5eb43d3614ce5",
+      "mode": "100644",
+      "size": 12007
     },
     {
       "path": "src/web/infrastructureLifecycle.ts",
@@ -4900,9 +4912,9 @@
     },
     {
       "path": "tests/cugReceiptConsumer.test.ts",
-      "sha": "cfeacdf94aa33c51a9f6f2d9ace7595a12d1dfbf",
+      "sha": "9642e1901ee7e4b426905f6a5105b0d35ff0a7fc",
       "mode": "100644",
-      "size": 6770
+      "size": 13071
     },
     {
       "path": "tests/cugWebhook.test.ts",
@@ -5259,6 +5271,12 @@
       "size": 8208
     },
     {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "sha": "e40e7b972f9bbfc291e14c4f3954cbfb92a9bcdd",
+      "mode": "100644",
+      "size": 166805
+    },
+    {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
       "sha": "142183ed392a6e99ea47f765eb50e9a6306edeb1",
       "mode": "100644",
@@ -5266,9 +5284,9 @@
     },
     {
       "path": "tests/githubIdentityResolution.test.ts",
-      "sha": "c00b91e33f8d70a3b0f63e0743dc208394cad978",
+      "sha": "a4c4d0636f62b039a9c4289d8f3139ea05570453",
       "mode": "100644",
-      "size": 11714
+      "size": 18054
     },
     {
       "path": "tests/githubInstallationCapabilityReadiness.test.ts",
@@ -5392,9 +5410,9 @@
     },
     {
       "path": "tests/governedContextGithub.test.ts",
-      "sha": "ebdae4bbfa5e85e3e61aa507e09eaa994f168bb9",
+      "sha": "254c9ead7cfb709ccdc01be24ba2c1da1731c91b",
       "mode": "100644",
-      "size": 28308
+      "size": 31183
     },
     {
       "path": "tests/governedContextObserverIntegration.test.ts",
@@ -5605,6 +5623,12 @@
       "sha": "96cc944590df924da27b79a5547fc539f732f8a5",
       "mode": "100644",
       "size": 1898
+    },
+    {
+      "path": "tests/iamCredentialRegistry.test.ts",
+      "sha": "fce53a8fe5ec62b8c499a2ce52e1e69d325bfc83",
+      "mode": "100644",
+      "size": 18861
     },
     {
       "path": "tests/infrastructureLifecycleBackupAutomation.test.ts",
