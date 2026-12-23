@@ -41,13 +41,16 @@ export const GithubPrincipalBindingSchema = z.object({
   provider: z.literal('github'),
   connectionSelector: z.object({
     owner: GithubLoginSchema,
-    type: z.enum(['user', 'organization'])
+    type: z.enum(['user', 'organization']),
+    credentialRef: z.string().regex(/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/).optional()
   }).strict(),
   expectedAuthenticatedLogin: GithubLoginSchema,
   context: z.object({ repository: RepositorySchema.optional() }).strict().optional(),
   effect: z.literal('IDENTITY_ONLY'),
   enabled: z.boolean()
-}).strict();
+}).strict().refine(b => b.connectionSelector.credentialRef===undefined || Boolean(b.context?.repository), {
+  message: 'EXACT_CREDENTIAL_REPOSITORY_CONTEXT_REQUIRED'
+});
 
 export const GithubIdentityPolicyV2Schema = z.object({
   schemaVersion: z.literal(2),

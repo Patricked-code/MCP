@@ -10,6 +10,7 @@ import {
 } from '../github/identityPolicy.js';
 import {
   resolveGithubIdentity,
+  selectGithubIdentityBinding,
   type DurableGithubIdentityObservation,
   type GithubIdentityResolution
 } from '../github/identityResolution.js';
@@ -51,6 +52,7 @@ import {
 import { readServerMapConfiguration } from '../liveState/targetProject.js';
 import {
   loadDurableGithubObservationBatch,
+  loadDurableGithubCredentialObservationBatchForSelector,
   type DurableGithubObservationBatch
 } from '../tools/durableAccounts.js';
 import type {
@@ -1003,6 +1005,10 @@ export function createGithubOperationalContextCollector(
     try { loaded = await loadPolicy(); } catch {
       loaded = { parse: { ok: false, reasonCode: 'GITHUB_IDENTITY_POLICY_INVALID' }, digest: null };
     }
+    const bindingSelection=selectGithubIdentityBinding({oauthPrincipalId:scope.oauthPrincipalId,
+      repositoryContext:scope.repositoryContext,policy:loaded.parse.ok?loaded.parse.policy:null,
+      policyValid:loaded.parse.ok});
+    const selector=bindingSelection.status==='MATCHED'?bindingSelection.binding.connectionSelector:null;
     let batch: DurableGithubObservationBatch;
     try {
       if (options.collectObservationBatch) {
@@ -1020,7 +1026,9 @@ export function createGithubOperationalContextCollector(
           })
         };
       } else {
-        batch = await loadDurableGithubObservationBatch();
+        batch = selector?.credentialRef!==undefined
+          ? await loadDurableGithubCredentialObservationBatchForSelector({owner:selector.owner,type:selector.type,credentialRef:selector.credentialRef})
+          : await loadDurableGithubObservationBatch();
       }
     } catch {
       batch = {
@@ -1052,14 +1060,11 @@ export function createGithubOperationalContextCollector(
       observedAt
     });
     const selected = identity.selectedAccountContext;
-    const authenticationContextId = selected
-      ? connections.find((connection) => (
-          connection.owner.toLowerCase() === selected.owner.toLowerCase()
-          && connection.type === selected.type
-          && connection.accountVerified
-          && Boolean(connection.authenticationContextId)
-        ))?.authenticationContextId ?? null
-      : null;
+    const selectedConnections=selected?connections.filter(connection=>
+      connection.owner.toLowerCase()===selected.owner.toLowerCase()
+      &&connection.type===selected.type&&connection.credentialRef===selected.credentialRef
+      &&connection.accountVerified&&Boolean(connection.authenticationContextId)):[];
+    const authenticationContextId=selectedConnections.length===1?selectedConnections[0]!.authenticationContextId:null;
     const resolutionInput = {
       identity,
       identityAuthenticationContextId: authenticationContextId,

@@ -1,12 +1,19 @@
 import { createAdmissionsRouter } from './web/admissions.js';
 import { consoleNav, consoleStyleTag, viewportTag } from './web/consoleUi.js';
 import express from 'express';
+import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
+import {
+  C26_OAUTH_COOKIE_NAME,
+  C26_OAUTH_COOKIE_PATH,
+  resolveVerifiedOAuthWebSubject,
+  sealC26OAuthSession
+} from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
 import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
 import { createCugRouter, registerCugAdmissionTool } from './cug/admission.js';
@@ -59,7 +66,8 @@ import {
   recordGithubConnection,
   renderGitSettingsPage
 } from './github/registry.js';
-import { deriveRepositoryMappingCompletion, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { deriveRepositoryMappingCompletion, isSafeWebReturnPath, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { createWebRateLimit } from './web/requestRateLimit.js';
 import { decideConnectConsent } from './github/connectConsent.js';
 import { createGithubDeployRouter } from './deploy/routes.js';
 import { projectG1Evidence } from './deploy/g1Documentation.js';
@@ -108,6 +116,7 @@ import {
 } from './tools/governedTasks.js';
 
 const WEB_SESSION_COOKIE = 'mcp_web_session';
+const C26_OAUTH_AUTHORIZE_PATH = '/oauth/authorize';
 const WEB_SESSION_MAX_AGE_SECONDS = Math.max(1, Number.parseInt(process.env.MCP_SESSION_TTL_HOURS || '8', 10)) * 60 * 60;
 
 function mcpAuthSecret(): string {
@@ -117,12 +126,7 @@ function mcpAuthSecret(): string {
 }
 
 function escapeHtml(value: unknown): string {
-  return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+  return escapeHtmlString(String(value ?? ''));
 }
 
 function signSession(expiresAt: number): string {
@@ -194,6 +198,18 @@ function isWebAuthenticated(req: express.Request): boolean {
   return isValidWebSession(parseCookies(req.header('cookie'))[WEB_SESSION_COOKIE]);
 }
 
+/**
+ * C26 cookie is scoped to /oauth and is never accepted by requireWebLogin,
+ * dashboard, git, Plesk, or the historical MCP Bearer middleware.
+ */
+function oauthAuthenticatedSubject(req: express.Request): string | null {
+  return resolveVerifiedOAuthWebSubject(isWebAuthenticated(req), req.header('cookie'));
+}
+
+function isOAuthWebAuthenticated(req: express.Request): boolean {
+  return oauthAuthenticatedSubject(req) !== null;
+}
+
 function requireWebLogin(req: express.Request, res: express.Response, next: express.NextFunction): void {
   if (isWebAuthenticated(req)) {
     next();
@@ -239,6 +255,70 @@ function renderLoginPage(error?: string, next = '/dashboard'): string {
   </main>
 </body>
 </html>`;
+}
+
+function sendWebLoginPage(res: express.Response, status: number, next: string, error?: string): void {
+  res.set({
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer'
+  }).status(status).type('html').send(renderLoginPage(error, next));
+}
+
+export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () => string | null): void {
+  const loginFormRateLimit = createWebRateLimit('mcp-web-login-form', 120);
+  const loginRateLimit = createWebRateLimit('mcp-web-login', 30, true);
+  const logoutRateLimit = createWebRateLimit('mcp-web-logout', 120);
+  const c26MaxAgeSeconds = Math.min(WEB_SESSION_MAX_AGE_SECONDS, 86_400);
+
+  app.get('/login', loginFormRateLimit, (req, res) => {
+    const next = safeWebReturnPath(req.query.next);
+    sendWebLoginPage(res, 200, next);
+  });
+
+  app.post('/login', loginRateLimit, (req, res) => {
+    const token = typeof req.body?.token === 'string' ? req.body.token : '';
+    const next = req.body?.next;
+
+    // The existing admin login stays byte-for-byte compatible. The optional
+    // C26 credential is separate and creates an OAuth-path-only cookie.
+    if (tokenMatches(token)) {
+      res.setHeader('Set-Cookie', createWebSessionCookie());
+      if (isSafeWebReturnPath(next)) {
+        // A root dot segment fixes the URL authority and resolves to the same local path.
+        res.redirect('/.' + next);
+      } else {
+        res.redirect('/dashboard');
+      }
+      return;
+    }
+    const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds, readSecret: readC26Secret });
+    if (c26Session !== null) {
+      if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === C26_OAUTH_AUTHORIZE_PATH) {
+        res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
+          httpOnly: true,
+          secure: true,
+          sameSite: 'lax',
+          path: C26_OAUTH_COOKIE_PATH,
+          maxAge: c26MaxAgeSeconds * 1000
+        });
+        res.redirect(C26_OAUTH_AUTHORIZE_PATH + next.slice(C26_OAUTH_AUTHORIZE_PATH.length));
+      } else {
+        sendWebLoginPage(res, 403, C26_OAUTH_AUTHORIZE_PATH, 'Ce compte est réservé à OAuth.');
+      }
+      return;
+    }
+
+    sendWebLoginPage(res, 401, safeWebReturnPath(next), 'Token MCP invalide.');
+  });
+
+  app.get('/logout', logoutRateLimit, (_req, res) => {
+    res.setHeader('Set-Cookie', clearWebSessionCookie());
+    res.clearCookie(C26_OAUTH_COOKIE_NAME, {
+      httpOnly: true, secure: true, sameSite: 'lax', path: C26_OAUTH_COOKIE_PATH
+    });
+    res.redirect('/login');
+  });
 }
 
 function normalizeAccountParam(value: string): string {
@@ -554,7 +634,8 @@ export async function startHttpServer(): Promise<void> {
   app.use(createInfrastructureLifecycleRouter(requireWebLogin));
 
   registerOauthRoutes(app, {
-    isAuthenticated: isWebAuthenticated
+    isAuthenticated: isOAuthWebAuthenticated,
+    authenticatedSubject: oauthAuthenticatedSubject
   });
 
   // F.2 (TB-W3-F-03): project runtime provisioning under the E3 consent, behind the web login.
@@ -858,28 +939,7 @@ export async function startHttpServer(): Promise<void> {
     res.redirect('/dashboard');
   });
 
-  app.get('/login', (req, res) => {
-    const next = safeWebReturnPath(req.query.next);
-    res.type('html').send(renderLoginPage(undefined, next));
-  });
-
-  app.post('/login', (req, res) => {
-    const token = typeof req.body.token === 'string' ? req.body.token : '';
-    const next = safeWebReturnPath(req.body.next);
-
-    if (!tokenMatches(token)) {
-      res.status(401).type('html').send(renderLoginPage('Token MCP invalide.', next));
-      return;
-    }
-
-    res.setHeader('Set-Cookie', createWebSessionCookie());
-    res.redirect(next);
-  });
-
-  app.get('/logout', (_req, res) => {
-    res.setHeader('Set-Cookie', clearWebSessionCookie());
-    res.redirect('/login');
-  });
+  registerWebLoginRoutes(app);
 
   app.get('/dashboard', requireWebLogin, async (_req, res) => {
     try {

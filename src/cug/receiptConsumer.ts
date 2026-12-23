@@ -3,7 +3,7 @@ import { constants } from 'node:fs';
 import { link, mkdir, open, unlink, type FileHandle } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { CUG_APP_ID } from './admission.js';
-import { CUG_PILOT_REPOSITORY_ID, asRecord, listCugRegisterDeliveryIds,
+import { CUG_DELIVERY_ID, CUG_PILOT_REPOSITORY_ID, asRecord, listCugRegisterDeliveryIds,
   readCugRegisterRecord, type CugRegisterRecord } from './discoveryRegister.js';
 import type { CugPilotInventory } from './pilotInventory.js';
 
@@ -11,6 +11,12 @@ const MAX_RESULT_BYTES = 8192;
 const SCAN_LIMIT = 100;
 const REFRESH_LIMIT = 4;
 const POLL_MS = 60_000;
+
+// Shared by the existing producer and the explicitly scoped read-only consumer.
+export const CUG_PILOT_RECEIPT_DIRECTORIES = Object.freeze({
+  receiptDirectory: '/app/data/cug-webhook-receipts',
+  inventoryDirectory: '/app/data/cug-receipt-inventory'
+});
 
 export type CugPilotReceiptSummary = {
   stored: number; alreadyStored: number; outOfScope: number; coverageUnverified: number; failed: number;
@@ -53,10 +59,12 @@ async function openPrivateDirectory(directory: string): Promise<FileHandle> {
   }
 }
 
-async function hasOutcome(path: string, receipt: CugRegisterRecord): Promise<boolean> {
+type CugVerifiedInventoryOutcome = Readonly<{ inventory: unknown; inventoryDigest: string }>;
+
+async function readOutcome(path: string, receipt: CugRegisterRecord): Promise<CugVerifiedInventoryOutcome | null> {
   let file: FileHandle;
   try { file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK); }
-  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
+  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
   try {
     const stat = await file.stat();
     if (!stat.isFile() || (stat.mode & 0o777) !== 0o600 || stat.size < 1 || stat.size > MAX_RESULT_BYTES) {
@@ -71,14 +79,53 @@ async function hasOutcome(path: string, receipt: CugRegisterRecord): Promise<boo
     }
     if (size !== stat.size) throw Error('CUG_RECEIPT_INVENTORY_UNAVAILABLE');
     const result = asRecord(JSON.parse(bytes.subarray(0, size).toString('utf8')));
+    const inventoryDigest = sha256(JSON.stringify(result?.inventory) ?? '');
     if (result?.schemaVersion !== 1 || result.deliveryId !== receipt.deliveryId
       || result.payloadDigest !== receipt.payloadDigest || result.installationId !== receipt.installationId
-      || result.inventoryDigest !== sha256(JSON.stringify(result.inventory) ?? '')) {
+      || result.inventoryDigest !== inventoryDigest) {
       throw Error('CUG_RECEIPT_INVENTORY_CONFLICT');
     }
     checkInventory(result.inventory, receipt);
-    return true;
+    return { inventory: result.inventory, inventoryDigest };
   } finally { await file.close(); }
+}
+
+async function hasOutcome(path: string, receipt: CugRegisterRecord): Promise<boolean> {
+  return (await readOutcome(path, receipt)) !== null;
+}
+
+/** Read one already persisted pilot outcome. The caller must be an admitted
+ * internal consumer; directory and installation scope are trusted configuration,
+ * not web or MCP inputs. Never scan, refresh, issue a token or create a file.
+ * Integrity and receipt linkage are checked by the same reader as replay.
+ * The returned inventory is unknown until the consuming projection validates it.
+ */
+export async function readCugPilotReceiptInventory(input: {
+  receiptDirectory: string; inventoryDirectory: string; installationId: number; deliveryId: string;
+}): Promise<(CugVerifiedInventoryOutcome & { deliveryId: string }) | null> {
+  if (!input || !Number.isSafeInteger(input.installationId) || input.installationId < 1
+    || typeof input.deliveryId !== 'string' || !CUG_DELIVERY_ID.test(input.deliveryId)
+    || input.deliveryId !== input.deliveryId.toLowerCase()) {
+    throw Error('CUG_RECEIPT_CONSUMER_SCOPE_INVALID');
+  }
+  let receiptDir: FileHandle | undefined;
+  let inventoryDir: FileHandle | undefined;
+  try {
+    receiptDir = await openPrivateDirectory(input.receiptDirectory);
+    const receipt = await readCugRegisterRecord(join(input.receiptDirectory, input.deliveryId + '.json'), input.deliveryId);
+    if (!receipt) return null;
+    if (receipt.installationId !== input.installationId || receipt.repositoryId !== CUG_PILOT_REPOSITORY_ID) {
+      throw Error('CUG_RECEIPT_INVENTORY_IDENTITY_MISMATCH');
+    }
+    inventoryDir = await openPrivateDirectory(input.inventoryDirectory);
+    const outcome = await readOutcome(join(input.inventoryDirectory, input.deliveryId + '.json'), receipt);
+    return outcome ? { ...outcome, deliveryId: receipt.deliveryId } : null;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
+  } finally {
+    try { await inventoryDir?.close(); } finally { await receiptDir?.close(); }
+  }
 }
 
 async function syncDirectory(directory: string, dir: FileHandle): Promise<void> {
