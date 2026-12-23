@@ -1235,6 +1235,34 @@ export function computeReconciliationContinuityMatrix(
   const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
   return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
 }
+/** CAP51/IAM-14: provisioning readiness summary for operational dashboard. */
+export type ProvisioningReadinessSummary = {
+  totalSlots:number; reuseCandidate:number; ownerReviewRequired:number;
+  lifecycleReviewRequired:number; observationRequired:number; dedicatedExcluded:number;
+  readinessLevel:'READY'|'REVIEW_NEEDED'|'OBSERVATION_NEEDED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeProvisioningReadiness(
+  readiness:GithubCredentialProvisioningReadiness
+):ProvisioningReadinessSummary {
+  const empty:ProvisioningReadinessSummary={totalSlots:0,reuseCandidate:0,ownerReviewRequired:0,
+    lifecycleReviewRequired:0,observationRequired:0,dedicatedExcluded:0,
+    readinessLevel:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!readiness||readiness.status==='CONFLICT'||!Array.isArray(readiness.bindings)) return empty;
+  let reuse=0,owner=0,lifecycle=0,obs=0,ded=0;
+  for(const b of readiness.bindings){
+    if(b.recommendation==='REUSE_CANDIDATE') reuse++;
+    else if(b.recommendation==='OWNER_REVIEW_REQUIRED') owner++;
+    else if(b.recommendation==='LIFECYCLE_REVIEW_REQUIRED') lifecycle++;
+    else if(b.recommendation==='OBSERVATION_REQUIRED') obs++;
+    else if(b.recommendation==='DEDICATED_EXCLUDED') ded++;
+  }
+  const actionable=reuse+owner+lifecycle+obs;
+  const level=actionable===0?'EMPTY':owner>0||lifecycle>0?'REVIEW_NEEDED':obs>0?'OBSERVATION_NEEDED':'READY';
+  return {totalSlots:actionable+ded,reuseCandidate:reuse,ownerReviewRequired:owner,
+    lifecycleReviewRequired:lifecycle,observationRequired:obs,dedicatedExcluded:ded,
+    readinessLevel:level,grantsPermission:false,writesPerformed:false};
+}
 /** CAP31/IAM-16: aggregate scope risk summary across all lifecycle bindings. */
 export type AggregatedScopeRiskSummary = {
   totalBindings:number; reviewRequired:number; noFlaggedScope:number; unverified:number;

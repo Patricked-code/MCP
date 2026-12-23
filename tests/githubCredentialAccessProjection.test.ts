@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1772,6 +1772,17 @@ test('IAM-16 CAP31 aggregated scope risk summarizes lifecycle bindings without g
   }
   const emptySummary=summarizeAggregatedScopeRisk({status:'CONFLICT',observedAt:null,coverage:'EXPLICIT_SLOT_OBSERVATIONS_ONLY',bindings:[],reasons:['test'],grantsPermission:false,writesPerformed:false});
   assert.equal(emptySummary.aggregateRisk,'EMPTY');assert.equal(emptySummary.totalBindings,0);
+});
+test('IAM-14 CAP51 provisioning readiness summary classifies operational readiness without granting access',()=>{
+  const access=resourceAccess();
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  const readiness=projectGithubCredentialProvisioningReadiness(access,lifecycle,NOW);
+  const summary=summarizeProvisioningReadiness(readiness);
+  assert.ok(summary.totalSlots>=1);
+  assert.equal(summary.grantsPermission,false);assert.equal(summary.writesPerformed,false);
+  assert.ok(['READY','REVIEW_NEEDED','OBSERVATION_NEEDED'].includes(summary.readinessLevel));
+  const emptySummary=summarizeProvisioningReadiness({status:'CONFLICT',observedAt:null,bindings:[],reasons:['test'],requiresExistingAdmission:true,requestsNewCredential:false,grantsPermission:false,writesPerformed:false});
+  assert.equal(emptySummary.readinessLevel,'EMPTY');assert.equal(emptySummary.totalSlots,0);
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);
