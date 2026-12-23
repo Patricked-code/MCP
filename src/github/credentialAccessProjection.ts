@@ -1274,7 +1274,7 @@ export function summarizeConsumerDependencies(
   if(!consumers||consumers.status==='CONFLICT'||!Array.isArray(consumers.links)) return empty;
   let active=0,unver=0;
   for(const l of consumers.links){
-    if(l.consumerUsage==='ACTIVE_DECLARED') active++;
+    if((l as any).consumerUsage==='ACTIVE_DECLARED') active++;
     else unver++;
   }
   const total=consumers.links.length;
@@ -1354,7 +1354,7 @@ export function summarizeCredentialSlotInventory(
   for(const b of access.bindings){
     if(b.purpose==='account') account++;
     else if(b.purpose==='e2_journal') e2j++;
-    if(b.status==='VERIFIED_AT_OBSERVATION') verified++;
+    if((b.status as string)==='VERIFIED_AT_OBSERVATION') verified++;
     else unverified++;
   }
   const total=account+e2j;
@@ -1661,9 +1661,14 @@ export function computeIamHealthDashboard(inputs:{
   const hasReview=scopeRisk.aggregateRisk==='REVIEW_REQUIRED'||
     provisioningReadiness.readinessLevel==='REVIEW_NEEDED'||
     provisioningReadiness.readinessLevel==='OBSERVATION_NEEDED';
-  const allHealthy=!hasDegraded&&!hasReview&&
+  const hasUnverified=scopeRisk.aggregateRisk==='UNVERIFIED'||
+    hostReferenceHealth.hostHealth==='UNVERIFIED'||
+    slotInventory.inventoryHealth==='PARTIAL';
+  const allHealthy=!hasDegraded&&!hasReview&&!hasUnverified&&
     slotInventory.inventoryHealth==='COMPLETE'&&
-    transportHealth.transportHealth==='HEALTHY';
+    transportHealth.transportHealth==='HEALTHY'&&
+    scopeRisk.aggregateRisk==='CLEAR'&&
+    hostReferenceHealth.hostHealth==='HEALTHY';
   const overall=allEmpty?'EMPTY':hasDegraded?'DEGRADED':
     hasReview?'REVIEW_NEEDED':allHealthy?'HEALTHY':'UNVERIFIED';
   return {...inputs,overallHealth:overall,grantsPermission:false,writesPerformed:false};
@@ -1685,9 +1690,9 @@ export function summarizeLifecycleCompleteness(
   if(!bs.length)return empty;
   let withExpiry=0,withScopes=0,withProvider=0;
   for(const b of bs){
-    if(b.tokenExpiresAt)withExpiry++;
-    if(Array.isArray(b.oauthScopes)&&b.oauthScopes.length>0)withScopes++;
-    if(b.providerEvidence)withProvider++;
+    if((b as any).tokenExpiresAt)withExpiry++;
+    if(Array.isArray((b as any).oauthScopes)&&(b as any).oauthScopes.length>0)withScopes++;
+    if((b as any).providerEvidence)withProvider++;
   }
   const total=bs.length;const missingExpiry=total-withExpiry;const missingScopes=total-withScopes;
   const completeness=withProvider===total&&withExpiry===total&&withScopes===total?'COMPLETE':
@@ -1712,7 +1717,7 @@ export function summarizePermissionEvidenceCoverage(
   if(!rows.length)return empty;
   let verified=0,covered=0,uncovered=0;
   for(const r of rows){
-    if(r.observation?.status==='VERIFIED')verified++;
+    if((r as any).observation?.status==='VERIFIED')verified++;
     if(Array.isArray(r.operations)){
       for(const o of r.operations){
         if(o.status==='OBSERVED_SUCCESS'||o.status==='OBSERVED_REFUSAL')covered++;
@@ -1775,7 +1780,7 @@ export function summarizeOidcIdentities(
   const targets=new Set(rows.map(r=>r.repositoryFullName));
   let verified=0,unverified=0;
   for(const r of rows){
-    if(r.workloadAuthentication==='VERIFIED')verified++;
+    if((r as any).workloadAuthentication==='VERIFIED')verified++;
     else unverified++;
   }
   const health=verified>0?'PARTIAL':'DECLARED';

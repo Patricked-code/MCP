@@ -1817,6 +1817,11 @@ test('IAM-19 CAP38 unified IAM health dashboard aggregates all summaries without
   assert.equal(degraded.overallHealth,'DEGRADED');
   const emptyDash=computeIamHealthDashboard({slotInventory:{...slotInventory,inventoryHealth:'EMPTY'},scopeRisk:{...scopeRisk,aggregateRisk:'EMPTY'},transportHealth:{...transportHealth,transportHealth:'UNOBSERVED',totalProbes:0},hostReferenceHealth:{...hostRef,hostHealth:'EMPTY'},consumerDependencies:consumers,provisioningReadiness:{...provisioning,readinessLevel:'EMPTY'}});
   assert.equal(emptyDash.overallHealth,'EMPTY');
+  // Conservative policy: UNVERIFIED scope or host prevents HEALTHY
+  const unverScope=computeIamHealthDashboard({slotInventory:{...slotInventory,inventoryHealth:'COMPLETE'},scopeRisk:{...scopeRisk,aggregateRisk:'UNVERIFIED'},transportHealth:{...transportHealth,transportHealth:'HEALTHY'},hostReferenceHealth:{...hostRef,hostHealth:'HEALTHY'},consumerDependencies:consumers,provisioningReadiness:provisioning});
+  assert.notEqual(unverScope.overallHealth,'HEALTHY');
+  const unverHost=computeIamHealthDashboard({slotInventory:{...slotInventory,inventoryHealth:'COMPLETE'},scopeRisk:{...scopeRisk,aggregateRisk:'CLEAR'},transportHealth:{...transportHealth,transportHealth:'HEALTHY'},hostReferenceHealth:{...hostRef,hostHealth:'UNVERIFIED'},consumerDependencies:consumers,provisioningReadiness:provisioning});
+  assert.notEqual(unverHost.overallHealth,'HEALTHY');
 });
 test('IAM-10 CAP33 lifecycle completeness summarizes expiry/scope/provider coverage',()=>{
   const access=resourceAccess();
