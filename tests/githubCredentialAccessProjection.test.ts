@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCertificationSummary, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1906,6 +1906,13 @@ test('IAM-16 CUG integration summary counts installations and credential links',
   const emptyCug=summarizeCugIntegration([],access);
   assert.equal(emptyCug.integrationHealth,'EMPTY');
 });
+test('IAM-16 CUG: unverified installations prevent INTEGRATED',()=>{
+  const access=resourceAccess();
+  const unverified=projectGithubCugInstallationEvidence(access,[{installationId:99,accountOwner:'bob',accountType:'user',
+    verificationStatus:'UNVERIFIED',observedAt:NOW}],NOW);
+  const s=summarizeCugIntegration([unverified],access);
+  assert.notEqual(s.integrationHealth,'INTEGRATED');
+});
 test('IAM-17 audit trail summary counts projection and reconciliation events',()=>{
   const events=[{status:'OK',observedAt:NOW},{status:'PARTIAL',observedAt:NOW},{status:'RECONCILED',observedAt:NOW}];
   const s=summarizeAuditTrail(events);
@@ -1916,6 +1923,24 @@ test('IAM-17 audit trail summary counts projection and reconciliation events',()
   assert.equal(emptySummary.auditCoverage,'EMPTY');
   const noneS=summarizeAuditTrail([{status:'CONFLICT',observedAt:null}]);
   assert.equal(noneS.auditCoverage,'NONE');
+});
+test('IAM-17 audit trail: reconciliation alone is PARTIAL not COMPLETE',()=>{
+  const reconOnly=[{status:'RECONCILED',observedAt:NOW}];
+  const s=summarizeAuditTrail(reconOnly);
+  assert.equal(s.auditCoverage,'PARTIAL');
+});
+test('IAM-17 audit trail: projection alone is PARTIAL not COMPLETE',()=>{
+  const projOnly=[{status:'OK',observedAt:NOW}];
+  const s=summarizeAuditTrail(projOnly);
+  assert.equal(s.auditCoverage,'PARTIAL');
+});
+test('IAM-18 batch validation: all unknown slots yields EMPTY not PARTIAL',()=>{
+  const access=resourceAccess();
+  const s=summarizeBatchValidation(access);
+  assert.ok(['EMPTY','ALL_VALID','PARTIAL'].includes(s.batchHealth));
+  if(s.unknownSlots>0&&s.validSlots===0&&s.invalidSlots===0){
+    assert.equal(s.batchHealth,'EMPTY');
+  }
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);
@@ -2194,17 +2219,35 @@ test('IAM-19 certification summary computes CAP/unit matrix coverage',()=>{
     {capId:'CAP57',unitId:'IAM-17',name:'Audit trail',status:'TESTED'},
     {capId:'CAP58',unitId:'IAM-18',name:'Batch validation',status:'TESTED'},
   ];
-  const s=computeIamCertificationSummary(matrix);
-  assert.equal(s.totalCapabilities,21);assert.equal(s.testedCapabilities,21);
-  assert.equal(s.certificationLevel,'CERTIFIED');assert.equal(s.grantsPermission,false);
+  const s=computeIamCoverageSummary(matrix,72);
+  assert.equal(s.totalCapabilities,21);assert.equal(s.uniqueCapabilities,21);
+  assert.equal(s.duplicateCapabilities,0);assert.equal(s.testedCapabilities,21);
+  assert.equal(s.coverageLevel,'IN_PROGRESS');
+  assert.equal(s.requiresCiReviewRuntime,true);
+  assert.ok(s.coverageRatio>0.25&&s.coverageRatio<0.35);
+  assert.equal(s.grantsPermission,false);
   assert.ok(s.coveredUnits>=10);
-  const emptyS=computeIamCertificationSummary([]);
-  assert.equal(emptyS.certificationLevel,'INITIAL');
+  const emptyS=computeIamCoverageSummary([],72);
+  assert.equal(emptyS.coverageLevel,'INITIAL');
   const partial:IamCapabilityMatrixEntry[]=[
     {capId:'CAP01',unitId:'IAM-00',name:'Test',status:'TESTED'},
     {capId:'CAP02',unitId:'IAM-01',name:'Test2',status:'PLANNED'},
     {capId:'CAP03',unitId:'IAM-02',name:'Test3',status:'PLANNED'},
   ];
-  const ps=computeIamCertificationSummary(partial);
-  assert.equal(ps.certificationLevel,'IN_PROGRESS');
+  const ps=computeIamCoverageSummary(partial,72);
+  assert.equal(ps.coverageLevel,'INITIAL');
+  // duplicate detection: list with duplicate capIds → INVALID
+  const dupes:IamCapabilityMatrixEntry[]=[
+    {capId:'CAP01',unitId:'IAM-00',name:'Test',status:'TESTED'},
+    {capId:'CAP01',unitId:'IAM-01',name:'Test dup',status:'TESTED'},
+    {capId:'CAP02',unitId:'IAM-02',name:'Test2',status:'TESTED'},
+  ];
+  const ds=computeIamCoverageSummary(dupes,72);
+  assert.equal(ds.coverageLevel,'INVALID');assert.equal(ds.duplicateCapabilities,1);
+  // single-item list → INVALID (minimum 2 unique required)
+  const single:IamCapabilityMatrixEntry[]=[
+    {capId:'CAP01',unitId:'IAM-00',name:'Only',status:'TESTED'},
+  ];
+  const ss=computeIamCoverageSummary(single,72);
+  assert.equal(ss.coverageLevel,'INVALID');
 });

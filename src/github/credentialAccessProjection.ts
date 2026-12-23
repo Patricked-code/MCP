@@ -1861,7 +1861,7 @@ export function summarizeCugIntegration(
   const unverified=total-verified;
   const linkedCreds=access&&Array.isArray(access.bindings)?
     access.bindings.filter(b=>b.purpose==='account').length:0;
-  const health=verified>0&&linkedCreds>0?'INTEGRATED':
+  const health=verified>0&&unverified===0&&linkedCreds>0?'INTEGRATED':
     verified>0?'PARTIAL':total>0?'UNLINKED':'EMPTY';
   return {totalInstallations:total,verifiedInstallations:verified,
     unverifiedInstallations:unverified,linkedCredentials:linkedCreds,
@@ -1887,7 +1887,8 @@ export function summarizeAuditTrail(
     if(p.observedAt&&(!latest||p.observedAt>latest))latest=p.observedAt;
   }
   const total=projCount+reconCount;
-  const coverage=total===0?'NONE':reconCount>0?'COMPLETE':projCount>0?'PARTIAL':'NONE';
+  const coverage=total===0?'NONE':reconCount>0&&projCount>0?'COMPLETE':
+    reconCount>0||projCount>0?'PARTIAL':'NONE';
   return {totalEvents:total,projectionEvents:projCount,reconciliationEvents:reconCount,
     latestEventAt:latest,auditCoverage:coverage,grantsPermission:false,writesPerformed:false};
 }
@@ -1911,9 +1912,9 @@ export function summarizeBatchValidation(
     else if((b as any).identityVerification==='FAILED')invalid++;
     else unknown++;
   }
-  const health=invalid>0&&valid===0?'ALL_INVALID':
-    invalid>0?'PARTIAL':unknown>0&&valid===0?'EMPTY':
-    valid>0&&unknown===0?'ALL_VALID':'PARTIAL';
+  const health=valid===0&&invalid===0?'EMPTY':
+    invalid>0&&valid===0?'ALL_INVALID':
+    valid>0&&invalid===0&&unknown===0?'ALL_VALID':'PARTIAL';
   return {totalSlots:bindings.length,validSlots:valid,invalidSlots:invalid,unknownSlots:unknown,
     batchHealth:health,grantsPermission:false,writesPerformed:false};
 }
@@ -1921,20 +1922,34 @@ export function summarizeBatchValidation(
 export type IamCapabilityMatrixEntry = {
   capId:string; unitId:string; name:string; status:'IMPLEMENTED'|'TESTED'|'PLANNED';
 };
-export type IamCertificationSummary = {
-  totalCapabilities:number; implementedCapabilities:number; testedCapabilities:number;
+export type IamCoverageSummary = {
+  totalCapabilities:number; uniqueCapabilities:number; duplicateCapabilities:number;
+  implementedCapabilities:number; testedCapabilities:number;
   plannedCapabilities:number; totalUnits:number; coveredUnits:number;
-  certificationLevel:'CERTIFIED'|'NEAR_COMPLETE'|'IN_PROGRESS'|'INITIAL';
+  coverageLevel:'CONSULTATIVE_HIGH'|'CONSULTATIVE_PARTIAL'|'IN_PROGRESS'|'INITIAL'|'INVALID';
+  coverageRatio:number;
+  requiresCiReviewRuntime:true;
   matrix:IamCapabilityMatrixEntry[];
   grantsPermission:false; writesPerformed:false;
 };
-export function computeIamCertificationSummary(
-  matrix:IamCapabilityMatrixEntry[]
-):IamCertificationSummary {
-  const empty:IamCertificationSummary={totalCapabilities:0,implementedCapabilities:0,
+export function computeIamCoverageSummary(
+  matrix:IamCapabilityMatrixEntry[],
+  expectedCapCount:number=72
+):IamCoverageSummary {
+  const empty:IamCoverageSummary={totalCapabilities:0,uniqueCapabilities:0,
+    duplicateCapabilities:0,implementedCapabilities:0,
     testedCapabilities:0,plannedCapabilities:0,totalUnits:0,coveredUnits:0,
-    certificationLevel:'INITIAL',matrix:[],grantsPermission:false,writesPerformed:false};
+    coverageLevel:'INITIAL',coverageRatio:0,requiresCiReviewRuntime:true,
+    matrix:[],grantsPermission:false,writesPerformed:false};
   if(!matrix||!matrix.length)return empty;
+  const seen=new Set<string>();let dupes=0;
+  for(const e of matrix){
+    if(seen.has(e.capId))dupes++;
+    seen.add(e.capId);
+  }
+  if(dupes>0||seen.size<2)return {...empty,totalCapabilities:matrix.length,
+    uniqueCapabilities:seen.size,duplicateCapabilities:dupes,
+    coverageLevel:'INVALID',matrix};
   let impl=0,tested=0,planned=0;
   const units=new Set<string>();const coveredUnits=new Set<string>();
   for(const e of matrix){
@@ -1943,11 +1958,13 @@ export function computeIamCertificationSummary(
     else if(e.status==='IMPLEMENTED'){impl++;coveredUnits.add(e.unitId);}
     else planned++;
   }
-  const ratio=matrix.length>0?tested/matrix.length:0;
-  const level=ratio>=0.9?'CERTIFIED':ratio>=0.7?'NEAR_COMPLETE':
-    ratio>=0.3?'IN_PROGRESS':'INITIAL';
-  return {totalCapabilities:matrix.length,implementedCapabilities:impl,
+  const ratio=expectedCapCount>0?seen.size/expectedCapCount:0;
+  const level=ratio>=0.7?'CONSULTATIVE_HIGH':ratio>=0.4?'CONSULTATIVE_PARTIAL':
+    ratio>=0.1?'IN_PROGRESS':'INITIAL';
+  return {totalCapabilities:matrix.length,uniqueCapabilities:seen.size,
+    duplicateCapabilities:dupes,implementedCapabilities:impl,
     testedCapabilities:tested,plannedCapabilities:planned,
     totalUnits:units.size,coveredUnits:coveredUnits.size,
-    certificationLevel:level,matrix,grantsPermission:false,writesPerformed:false};
+    coverageLevel:level,coverageRatio:Math.round(ratio*1000)/1000,
+    requiresCiReviewRuntime:true,matrix,grantsPermission:false,writesPerformed:false};
 }
