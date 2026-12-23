@@ -2131,13 +2131,13 @@ export function summarizeResourceObservationScope(
 /** CAP16/IAM-06: repository visibility classification. */
 export function classifyRepositoryVisibility(
   repoObs:DurableGithubRepositoryObservation|null
-):{classifications:{name:string;visibility:string}[];grantsPermission:false;writesPerformed:false}{
-  if(!repoObs)return {classifications:[],grantsPermission:false,writesPerformed:false};
+):{classifications:{name:string;visibility:string}[];scope:'REPOSITORY_METADATA';grantsPermission:false;writesPerformed:false}{
+  if(!repoObs)return {classifications:[],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
   const repos=Array.isArray((repoObs as any).repositories)?(repoObs as any).repositories:[];
   return {classifications:repos.map((r:any)=>({
     name:r.full_name||r.name||'unknown',
     visibility:r.private?'PRIVATE':r.visibility||'PUBLIC'
-  })),grantsPermission:false,writesPerformed:false};
+  })),scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
 }
 
 /** CAP17/IAM-07: credential rotation window estimation. */
@@ -2167,18 +2167,18 @@ export function estimateRotationWindows(
 /** CAP18/IAM-08: host reference reachability projection. */
 export function projectHostReachability(
   access:GithubCredentialAccessProjection
-):{hosts:{host:string;reachable:boolean;bindings:number}[];grantsPermission:false;writesPerformed:false}{
+):{hosts:{host:string;hasVerifiedBinding:boolean;reachabilityBasis:'IDENTITY_VERIFICATION';bindings:number}[];grantsPermission:false;writesPerformed:false}{
   if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
     return {hosts:[],grantsPermission:false,writesPerformed:false};
-  const m=new Map<string,{reachable:boolean;count:number}>();
+  const m=new Map<string,{verified:boolean;count:number}>();
   for(const b of access.bindings){
     const h=(b as any).hostRef||'github.com';
-    const cur=m.get(h)||{reachable:false,count:0};
+    const cur=m.get(h)||{verified:false,count:0};
     cur.count++;
-    if((b as any).identityVerification==='VERIFIED')cur.reachable=true;
+    if((b as any).identityVerification==='VERIFIED')cur.verified=true;
     m.set(h,cur);
   }
-  return {hosts:[...m.entries()].map(([host,v])=>({host,reachable:v.reachable,bindings:v.count})),
+  return {hosts:[...m.entries()].map(([host,v])=>({host,hasVerifiedBinding:v.verified,reachabilityBasis:'IDENTITY_VERIFICATION' as const,bindings:v.count})),
     grantsPermission:false,writesPerformed:false};
 }
 
@@ -2268,14 +2268,14 @@ export function analyzeEvidenceSourceDiversity(
 /** CAP27/IAM-12: transport layer evidence summary. */
 export function summarizeTransportEvidence(
   access:GithubCredentialAccessProjection
-):{transports:{purpose:string;protocol:string;encrypted:boolean}[];grantsPermission:false;writesPerformed:false}{
+):{transports:{purpose:string;protocol:string;encrypted:boolean|null}[];grantsPermission:false;writesPerformed:false}{
   if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
     return {transports:[],grantsPermission:false,writesPerformed:false};
-  const out:{purpose:string;protocol:string;encrypted:boolean}[]=[];
+  const out:{purpose:string;protocol:string;encrypted:boolean|null}[]=[];
   for(const b of access.bindings){
     const h=(b as any).hostRef||'github.com';
     const isKnownHttps=h==='github.com'||h.endsWith('.github.com');
-    out.push({purpose:b.purpose||'unknown',protocol:isKnownHttps?'HTTPS':'UNKNOWN',encrypted:true});
+    out.push({purpose:b.purpose||'unknown',protocol:isKnownHttps?'HTTPS':'UNKNOWN',encrypted:isKnownHttps?true:null});
   }
   return {transports:out,grantsPermission:false,writesPerformed:false};
 }
@@ -2302,14 +2302,18 @@ export function mapStaticWorkloadIdentities(
 /** CAP32/IAM-13: reconciliation drift detection. */
 export function detectReconciliationDrift(
   access:GithubCredentialAccessProjection,
-  previousBindingCount?:number
-):{driftDetected:boolean;currentCount:number;previousCount:number|null;delta:number|null;grantsPermission:false;writesPerformed:false}{
+  previousBindingCount?:number,
+  previousPurposeDigest?:string
+):{driftDetected:boolean;driftBasis:'COUNT_ONLY'|'COUNT_AND_CONTENT';currentCount:number;previousCount:number|null;delta:number|null;contentDriftDetected:boolean|null;grantsPermission:false;writesPerformed:false}{
   const current=access&&access.status!=='CONFLICT'?access.bindings?.length||0:0;
+  const purposes=access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings)?access.bindings.map(b=>b.purpose||'unknown').sort().join(','):'';
   if(previousBindingCount===undefined||previousBindingCount===null)
-    return {driftDetected:false,currentCount:current,previousCount:null,delta:null,grantsPermission:false,writesPerformed:false};
+    return {driftDetected:false,driftBasis:'COUNT_ONLY',currentCount:current,previousCount:null,delta:null,contentDriftDetected:null,grantsPermission:false,writesPerformed:false};
   const delta=current-previousBindingCount;
-  return {driftDetected:delta!==0,currentCount:current,previousCount:previousBindingCount,
-    delta,grantsPermission:false,writesPerformed:false};
+  const contentDrift=previousPurposeDigest!==undefined?purposes!==previousPurposeDigest:null;
+  const driftDetected=delta!==0||(contentDrift===true);
+  return {driftDetected,driftBasis:previousPurposeDigest!==undefined?'COUNT_AND_CONTENT':'COUNT_ONLY',currentCount:current,previousCount:previousBindingCount,
+    delta,contentDriftDetected:contentDrift,grantsPermission:false,writesPerformed:false};
 }
 
 /** CAP34/IAM-14: provisioning dependency graph projection. */
@@ -2547,6 +2551,7 @@ export function computeIamFullCoverageDashboard(
   repoObs:DurableGithubRepositoryObservation|null,
   options?:{cugInstallations?:{orgLogin:string;verified:boolean}[];consumers?:{consumerId:string;dependsOn:string[]}[]}
 ):{
+  coverageLevel:'DASHBOARD_AGGREGATE';
   identityProviders:ReturnType<typeof enumerateIdentityProviders>;
   bindingsByPurpose:ReturnType<typeof countBindingsByPurpose>;
   bindingStates:ReturnType<typeof summarizeBindingStates>;
@@ -2562,6 +2567,7 @@ export function computeIamFullCoverageDashboard(
   grantsPermission:false;writesPerformed:false;
 }{
   return {
+    coverageLevel:'DASHBOARD_AGGREGATE' as const,
     identityProviders:enumerateIdentityProviders(access),
     bindingsByPurpose:countBindingsByPurpose(access),
     bindingStates:summarizeBindingStates(access),

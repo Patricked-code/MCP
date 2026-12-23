@@ -2343,6 +2343,10 @@ test('CAP16 classifyRepositoryVisibility',()=>{
   const obs={repositories:[{full_name:'a/b',private:true},{full_name:'c/d',private:false,visibility:'PUBLIC'}]} as any;
   const r=classifyRepositoryVisibility(obs);
   assert.equal(r.classifications.length,2);assert.equal(r.classifications[0].visibility,'PRIVATE');
+  assert.equal(r.scope,'REPOSITORY_METADATA');
+  const empty=classifyRepositoryVisibility(null);
+  assert.equal(empty.scope,'REPOSITORY_METADATA');
+  assert.equal(empty.classifications.length,0);
 });
 
 test('CAP17 estimateRotationWindows',()=>{
@@ -2354,7 +2358,11 @@ test('CAP17 estimateRotationWindows',()=>{
 
 test('CAP18 projectHostReachability',()=>{
   const r=projectHostReachability(twoBindings);
-  assert.ok(r.hosts.length>=1);assert.equal(r.hosts[0].host,'github.com');assert.equal(r.hosts[0].reachable,true);
+  assert.ok(r.hosts.length>=1);assert.equal(r.hosts[0].host,'github.com');
+  assert.equal(r.hosts[0].hasVerifiedBinding,true);
+  assert.equal(r.hosts[0].reachabilityBasis,'IDENTITY_VERIFICATION');
+  const failed=projectHostReachability(mkAccess([failedBinding]));
+  assert.equal(failed.hosts[0].hasVerifiedBinding,false);
 });
 
 test('CAP19 assessDependencyChainDepth',()=>{
@@ -2390,6 +2398,11 @@ test('CAP26 analyzeEvidenceSourceDiversity',()=>{
 test('CAP27 summarizeTransportEvidence',()=>{
   const r=summarizeTransportEvidence(twoBindings);
   assert.equal(r.transports.length,2);assert.equal(r.transports[0].protocol,'HTTPS');
+  assert.equal(r.transports[0].encrypted,true);
+  const unknownHost=mkAccess([{...singleBinding,hostRef:'custom.example.com'}]);
+  const r2=summarizeTransportEvidence(unknownHost);
+  assert.equal(r2.transports[0].protocol,'UNKNOWN');
+  assert.equal(r2.transports[0].encrypted,null);
 });
 
 test('CAP30 mapStaticWorkloadIdentities',()=>{
@@ -2400,8 +2413,16 @@ test('CAP30 mapStaticWorkloadIdentities',()=>{
 test('CAP32 detectReconciliationDrift',()=>{
   const r=detectReconciliationDrift(twoBindings,2);
   assert.equal(r.driftDetected,false);assert.equal(r.delta,0);
+  assert.equal(r.driftBasis,'COUNT_ONLY');
   const r2=detectReconciliationDrift(twoBindings,5);
   assert.equal(r2.driftDetected,true);assert.equal(r2.delta,-3);
+  const digest='account,e2_journal';
+  const r3=detectReconciliationDrift(twoBindings,2,digest);
+  assert.equal(r3.driftBasis,'COUNT_AND_CONTENT');
+  assert.equal(r3.contentDriftDetected,false);
+  const r4=detectReconciliationDrift(twoBindings,2,'account,other');
+  assert.equal(r4.driftDetected,true);
+  assert.equal(r4.contentDriftDetected,true);
 });
 
 test('CAP34 projectProvisioningDependencies',()=>{
@@ -2449,10 +2470,17 @@ test('CAP46 validatePermissionEvidenceChain',()=>{
 });
 
 test('CAP47 assessReconciliationCompleteness',()=>{
-  const r=assessReconciliationCompleteness(twoBindings,{} as any);
+  const typedRepoObs={repositories:[{full_name:'a/b',private:false}],observedAt:'2026-12-05T22:00:00.000Z'} as any;
+  const r=assessReconciliationCompleteness(twoBindings,typedRepoObs);
   assert.equal(r.completeness,'FULL');
+  assert.ok(r.coveredDimensions.includes('CREDENTIAL_BINDINGS'));
+  assert.ok(r.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
   const r2=assessReconciliationCompleteness(twoBindings,null);
   assert.equal(r2.completeness,'PARTIAL');
+  assert.ok(r2.coveredDimensions.includes('CREDENTIAL_BINDINGS'));
+  assert.ok(!r2.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
+  const r3=assessReconciliationCompleteness({status:'CONFLICT' as const,observedAt:'',bindings:[]},null);
+  assert.equal(r3.completeness,'NONE');
 });
 
 test('CAP49 identifyProvisioningGaps',()=>{
@@ -2492,11 +2520,14 @@ test('CAP60 detectCredentialAnomalies',()=>{
 });
 
 test('CAP61-72 computeIamFullCoverageDashboard',()=>{
-  const r=computeIamFullCoverageDashboard(twoBindings,{} as any);
+  const typedRepoObs={repositories:[{full_name:'a/b',private:false}],observedAt:'2026-12-05T22:00:00.000Z'} as any;
+  const r=computeIamFullCoverageDashboard(twoBindings,typedRepoObs);
+  assert.equal(r.coverageLevel,'DASHBOARD_AGGREGATE');
   assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
   assert.ok(r.identityProviders.count>=1);
   assert.ok(r.bindingsByPurpose.total>=1);
   assert.ok(r.operationalReadiness.totalCount>=1);
   assert.ok(r.evidenceDiversity.sources.length>=1);
   assert.ok(r.reconciliationCompleteness.completeness==='FULL');
+  assert.ok(r.reconciliationCompleteness.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
 });
