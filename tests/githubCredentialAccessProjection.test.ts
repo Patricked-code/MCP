@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1783,6 +1783,25 @@ test('IAM-14 CAP51 provisioning readiness summary classifies operational readine
   assert.ok(['READY','REVIEW_NEEDED','OBSERVATION_NEEDED'].includes(summary.readinessLevel));
   const emptySummary=summarizeProvisioningReadiness({status:'CONFLICT',observedAt:null,bindings:[],reasons:['test'],requiresExistingAdmission:true,requestsNewCredential:false,grantsPermission:false,writesPerformed:false});
   assert.equal(emptySummary.readinessLevel,'EMPTY');assert.equal(emptySummary.totalSlots,0);
+});
+test('IAM-08 CAP22 host reference health summarizes runtime authentication without granting access',()=>{
+  const access=resourceAccess();
+  const lifecycle=projectGithubCredentialLifecycle(access,[lifeEvidence()],NOW);
+  const hostRefs=projectGithubCredentialHostReferences([{...primary,status:'active'},{...org,status:'active'},{...secondary,status:'active'}],access,lifecycle,NOW);
+  const summary=summarizeHostReferenceHealth(hostRefs);
+  assert.ok(summary.totalBindings>=0);
+  assert.equal(summary.grantsPermission,false);assert.equal(summary.writesPerformed,false);
+  assert.ok(['HEALTHY','DEGRADED','UNVERIFIED','EMPTY'].includes(summary.hostHealth));
+  const emptySummary=summarizeHostReferenceHealth({status:'CONFLICT',observedAt:null,coverage:'DECLARATIONS_AND_CURRENT_RUNTIME_ONLY',bindings:[],reasons:['test'],grantsPermission:false,writesPerformed:false});
+  assert.equal(emptySummary.hostHealth,'EMPTY');assert.equal(emptySummary.totalBindings,0);
+});
+test('IAM-09 CAP29 consumer dependency summary classifies load without granting access',()=>{
+  const consumers=projectGithubCredentialConsumers(resourceAccess(),policyFixture(),NOW);
+  const summary=summarizeConsumerDependencies(consumers);
+  assert.equal(summary.grantsPermission,false);assert.equal(summary.writesPerformed,false);
+  assert.ok(['NONE','LOW','MODERATE','HIGH'].includes(summary.dependencyLoad));
+  const emptySummary=summarizeConsumerDependencies({status:'CONFLICT',observedAt:null,coverage:'DECLARED_GITHUB_APP_INSTALLATIONS_ONLY' as any,links:[],reasons:['test'],grantsPermission:false,writesPerformed:false});
+  assert.equal(emptySummary.dependencyLoad,'NONE');assert.equal(emptySummary.totalConsumers,0);
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);

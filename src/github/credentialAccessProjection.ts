@@ -1235,6 +1235,53 @@ export function computeReconciliationContinuityMatrix(
   const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
   return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
 }
+/** CAP22/IAM-08: host reference health summary across credential bindings. */
+export type HostReferenceHealthSummary = {
+  totalBindings:number; activeSuccess:number; activeRefusal:number; unverified:number; dedicatedExcluded:number;
+  hostHealth:'HEALTHY'|'DEGRADED'|'UNVERIFIED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeHostReferenceHealth(
+  hostRefs:GithubCredentialHostReferenceProjection
+):HostReferenceHealthSummary {
+  const empty:HostReferenceHealthSummary={totalBindings:0,activeSuccess:0,activeRefusal:0,unverified:0,
+    dedicatedExcluded:0,hostHealth:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!hostRefs||hostRefs.status==='CONFLICT'||!Array.isArray(hostRefs.bindings)) return empty;
+  let success=0,refusal=0,unver=0,ded=0;
+  for(const b of hostRefs.bindings){
+    if(b.runtimeAuthentication==='OBSERVED_SUCCESS') success++;
+    else if(b.runtimeAuthentication==='OBSERVED_REFUSAL') refusal++;
+    else if(b.runtimeAuthentication==='DEDICATED_ONLY') ded++;
+    else unver++;
+  }
+  const total=hostRefs.bindings.length;
+  const health=total===0?'EMPTY':refusal>0&&success===0?'DEGRADED':
+    refusal>0?'DEGRADED':success>0?'HEALTHY':'UNVERIFIED';
+  return {totalBindings:total,activeSuccess:success,activeRefusal:refusal,unverified:unver,
+    dedicatedExcluded:ded,hostHealth:health,grantsPermission:false,writesPerformed:false};
+}
+/** CAP29/IAM-09: consumer dependency summary for credential change impact. */
+export type ConsumerDependencySummary = {
+  totalConsumers:number; activeLinks:number; unverifiedLinks:number;
+  dependencyLoad:'NONE'|'LOW'|'MODERATE'|'HIGH';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeConsumerDependencies(
+  consumers:GithubCredentialConsumerProjection
+):ConsumerDependencySummary {
+  const empty:ConsumerDependencySummary={totalConsumers:0,activeLinks:0,unverifiedLinks:0,
+    dependencyLoad:'NONE',grantsPermission:false,writesPerformed:false};
+  if(!consumers||consumers.status==='CONFLICT'||!Array.isArray(consumers.links)) return empty;
+  let active=0,unver=0;
+  for(const l of consumers.links){
+    if(l.consumerUsage==='ACTIVE_DECLARED') active++;
+    else unver++;
+  }
+  const total=consumers.links.length;
+  const load=total===0?'NONE':active<=2?'LOW':active<=5?'MODERATE':'HIGH';
+  return {totalConsumers:total,activeLinks:active,unverifiedLinks:unver,
+    dependencyLoad:load,grantsPermission:false,writesPerformed:false};
+}
 /** CAP51/IAM-14: provisioning readiness summary for operational dashboard. */
 export type ProvisioningReadinessSummary = {
   totalSlots:number; reuseCandidate:number; ownerReviewRequired:number;
