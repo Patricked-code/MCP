@@ -596,6 +596,8 @@ export function projectGithubCredentialConsumerPermissionLinks(
     return conflict('CONSUMER_PERMISSION_INPUT_CONFLICT');
   if (!freshAt(consumers.observedAt,observedAt) || !freshAt(permissions.observedAt,observedAt))
     return {...base,status:'PARTIAL' as const,rows,reasons:['CONSUMER_PERMISSION_EVIDENCE_STALE']};
+  if (consumers.observedAt !== permissions.observedAt)
+    return {...base,status:'PARTIAL' as const,rows,reasons:['CONSUMER_PERMISSION_BATCH_MISMATCH']};
   const seen = new Set<string>();
   for (const link of consumers.links) {
     if (!link || typeof link.bindingId !== 'string' || !/^[A-Za-z0-9._-]{3,200}$/.test(link.bindingId))

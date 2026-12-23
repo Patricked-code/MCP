@@ -1907,3 +1907,22 @@ test('IAM-12/16 CAP55/56 malformed access binding cannot throw or be accepted as
     assert.equal(a.startsRotation,false);assert.equal(a.startsRevocation,false);
   }
 });
+
+test('IAM-12 CAP23/37 correlation rejects unequal fresh batch timestamps without discarding same-batch evidence',()=>{
+  const access=resourceAccess();
+  const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);
+  const permissions=projectGithubCredentialPermissionEvidence(access,[resourceEvidence()],NOW);
+  const later=new Date(Date.parse(NOW)+1_000).toISOString();
+  const control=projectGithubCredentialConsumerPermissionLinks(consumers,permissions,later);
+  assert.equal(control.rows.length,1);
+  assert.equal(control.rows[0]?.consumerUsage,'UNVERIFIED');
+  for(const [c,p] of [
+    [{...consumers,observedAt:later},permissions],
+    [consumers,{...permissions,observedAt:later}]
+  ] as const){
+    const result=projectGithubCredentialConsumerPermissionLinks(c,p,later);
+    assert.equal(result.status,'PARTIAL');assert.deepEqual(result.rows,[]);
+    assert.deepEqual(result.reasons,['CONSUMER_PERMISSION_BATCH_MISMATCH']);
+    assert.equal(result.grantsPermission,false);assert.equal(result.writesPerformed,false);
+  }
+});
