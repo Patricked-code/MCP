@@ -2,6 +2,7 @@ import { Router, type Request, type RequestHandler } from 'express';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
+  summarizeCredentialSlotInventory, summarizeTransportObservability,
   type CredentialPermissionOperation,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
@@ -45,6 +46,8 @@ type IamRegistryView={
     source:'github_api:get_repository'|'github_api:list_pull_requests'|'github_api:list_root_contents'|null;
     observedAt:string|null;provenance:'DIAGNOSTIC_PROBE_ONLY'|null}>;
   usageHistory:'UNVERIFIED';
+  slotHealth:'COMPLETE'|'PARTIAL'|'EMPTY';
+  transportHealth:'HEALTHY'|'DEGRADED'|'REFUSED'|'UNOBSERVED';
   grantsPermission:false;writesPerformed:false;
 };
 /** Narrow display adapter over the existing aggregate; never return it raw.
@@ -113,10 +116,14 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
     }
     return {operation,status,source,observedAt,provenance};
   });
+  const slotSummary=summarizeCredentialSlotInventory(input.access);
+  const transportSummary=evidence?summarizeTransportObservability(evidence):
+    {transportHealth:'UNOBSERVED' as const};
   return {accountOwner:scope.accountOwner,accountType:scope.accountType,credentialRef:scope.credentialRef,
     repositoryFullName:scope.repositoryFullName,githubRepositoryId:scope.githubRepositoryId,observedAt:input.access.observedAt,
     authentication:verified?'VERIFIED':'UNVERIFIED',provisioning:recommendation,operations,
-    usageHistory:'UNVERIFIED',grantsPermission:false,writesPerformed:false};
+    usageHistory:'UNVERIFIED',slotHealth:slotSummary.inventoryHealth,transportHealth:transportSummary.transportHealth,
+    grantsPermission:false,writesPerformed:false};
 }
 function escapeHtml(value:string):string{
   return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
@@ -148,7 +155,7 @@ export function createIamCredentialRegistryRouter(
       const rows=view.operations.map(o=>`<tr><td>${e(o.operation)}</td><td>${e(o.status)}</td><td>${e(o.source??'Non vérifiée')}</td><td>${e(o.observedAt??'Non vérifié')}</td><td>${e(o.provenance??'Non vérifiée')}</td></tr>`).join('');
       res.type('html').send(consoleDocument('Registre IAM · WealthTech MCP',
         `<h1>Registre des identités et des accès</h1><p class="wt-copy">Périmètre de lecture explicitement autorisé. Une observation ne confère aucun droit.</p>
-        <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd></dl></section>
+        <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd><dt>Inventaire</dt><dd>${e(view.slotHealth)}</dd><dt>Transport</dt><dd>${e(view.transportHealth)}</dd></dl></section>
         <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. La lecture du contenu correspond uniquement à la liste racine du dépôt. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
         <section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve IAM indisponible.');}

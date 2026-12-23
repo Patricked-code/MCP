@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1817,6 +1817,40 @@ test('IAM-19 CAP38 unified IAM health dashboard aggregates all summaries without
   assert.equal(degraded.overallHealth,'DEGRADED');
   const emptyDash=computeIamHealthDashboard({slotInventory:{...slotInventory,inventoryHealth:'EMPTY'},scopeRisk:{...scopeRisk,aggregateRisk:'EMPTY'},transportHealth:{...transportHealth,transportHealth:'UNOBSERVED',totalProbes:0},hostReferenceHealth:{...hostRef,hostHealth:'EMPTY'},consumerDependencies:consumers,provisioningReadiness:{...provisioning,readinessLevel:'EMPTY'}});
   assert.equal(emptyDash.overallHealth,'EMPTY');
+});
+test('IAM-10 CAP33 lifecycle completeness summarizes expiry/scope/provider coverage',()=>{
+  const access=resourceAccess();
+  const lifecycle=projectGithubCredentialLifecycle(access,[{credentialRef:'WT-CRED-FIXTURE-PRIMARY',accountOwner:'alice',accountType:'user',
+    providerEvidence:{principal:{status:'VERIFIED',observedAt:NOW,freshness:'CURRENT',login:'alice',githubUserId:42,accountType:'user',reasonCode:null},httpStatus:200,tokenExpiresAt:'2027-07-03 22:00:00 UTC',oauthScopes:['repo']}}],NOW);
+  const s=summarizeLifecycleCompleteness(lifecycle);
+  assert.ok(s.totalBindings>=1);assert.equal(s.grantsPermission,false);assert.equal(s.writesPerformed,false);
+  assert.ok(['COMPLETE','PARTIAL','MINIMAL'].includes(s.completeness));
+  const emptySummary=summarizeLifecycleCompleteness({status:'CONFLICT',observedAt:null,bindings:[],reasons:['test'],grantsPermission:false,writesPerformed:false} as any);
+  assert.equal(emptySummary.completeness,'EMPTY');assert.equal(emptySummary.totalBindings,0);
+});
+test('IAM-11 CAP44 permission evidence coverage summarizes verified targets and operations',()=>{
+  const access=resourceAccess();
+  const target:CredentialRepositoryTarget={credentialRef:'WT-CRED-FIXTURE-PRIMARY',accountOwner:'alice',accountType:'user',repositoryFullName:'alice/repo',observePullRequests:true};
+  const evidence:CredentialRepositoryEvidence={target,principalGithubUserId:42,observation:{status:'VERIFIED',observedAt:NOW,freshness:'CURRENT',requestedFullName:'alice/repo',
+    repository:{githubRepositoryId:99,owner:'alice',ownerType:'user',name:'repo',fullName:'alice/repo',defaultBranch:'main',visibility:'private',archived:false,fork:false},reasonCode:null},
+    pullRequestListEvidence:{source:'github_api:list_pull_requests',requestedFullName:'alice/repo',githubRepositoryId:99,observedAt:NOW,httpStatus:200,status:'OBSERVED_SUCCESS'}};
+  const pe=projectGithubCredentialPermissionEvidence(access,[evidence],NOW);
+  const s=summarizePermissionEvidenceCoverage(pe);
+  assert.equal(s.grantsPermission,false);assert.equal(s.writesPerformed,false);
+  assert.ok(['FULL','PARTIAL','NONE','EMPTY'].includes(s.coverage));
+  const emptySummary=summarizePermissionEvidenceCoverage({status:'CONFLICT',observedAt:null,coverage:'NONE' as any,rows:[],reasons:['test'],grantsPermission:false,writesPerformed:false} as any);
+  assert.equal(emptySummary.coverage,'EMPTY');
+});
+test('IAM-14 CAP52 candidate assessment summarizes provisioning readiness categories',()=>{
+  const access=resourceAccess();
+  const lifecycle=projectGithubCredentialLifecycle(access,[{credentialRef:'WT-CRED-FIXTURE-PRIMARY',accountOwner:'alice',accountType:'user',
+    providerEvidence:{principal:{status:'VERIFIED',observedAt:NOW,freshness:'CURRENT',login:'alice',githubUserId:42,accountType:'user',reasonCode:null},httpStatus:200,tokenExpiresAt:'2027-07-03 22:00:00 UTC',oauthScopes:['repo']}}],NOW);
+  const readiness=projectGithubCredentialProvisioningReadiness(access,lifecycle,NOW);
+  const s=summarizeCandidateAssessment(readiness);
+  assert.ok(s.totalCandidates>=1);assert.equal(s.grantsPermission,false);assert.equal(s.writesPerformed,false);
+  assert.ok(['REUSE_AVAILABLE','REVIEW_NEEDED','NO_CANDIDATE'].includes(s.assessmentResult));
+  const emptySummary=summarizeCandidateAssessment({status:'CONFLICT',observedAt:null,bindings:[],reasons:['test'],grantsPermission:false,writesPerformed:false} as any);
+  assert.equal(emptySummary.assessmentResult,'EMPTY');
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);

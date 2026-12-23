@@ -32,6 +32,8 @@ test('IAM-17 view exposes only the exact admitted normal binding and operation e
   assert.equal(r?.operations.find(o=>o.operation==='pull_requests_read')?.status,'OBSERVED_SUCCESS');
   assert.ok(r?.operations.filter(o=>o.operation.endsWith('_write')).every(o=>o.status==='UNVERIFIED'));
   assert.equal(r?.grantsPermission,false);assert.equal(r?.writesPerformed,false);
+  assert.ok(['COMPLETE','PARTIAL','EMPTY'].includes(r!.slotHealth));
+  assert.ok(['HEALTHY','DEGRADED','REFUSED','UNOBSERVED'].includes(r!.transportHealth));
   assert.doesNotMatch(JSON.stringify(r),/fixture_alice|FIXTURE-E2|FIXTURE-BOB|fixture-private-header|fixture-context/);
 });
 test('IAM-17 view fails closed for dedicated, unknown, mismatched and stale scope evidence',()=>{

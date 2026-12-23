@@ -1668,3 +1668,91 @@ export function computeIamHealthDashboard(inputs:{
     hasReview?'REVIEW_NEEDED':allHealthy?'HEALTHY':'UNVERIFIED';
   return {...inputs,overallHealth:overall,grantsPermission:false,writesPerformed:false};
 }
+
+export type CredentialLifecycleCompletenessSummary = {
+  totalBindings:number; withExpiry:number; withScopes:number; withProvider:number;
+  missingExpiry:number; missingScopes:number;
+  completeness:'COMPLETE'|'PARTIAL'|'MINIMAL'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeLifecycleCompleteness(
+  lifecycle:GithubCredentialLifecycleProjection
+):CredentialLifecycleCompletenessSummary {
+  const empty:CredentialLifecycleCompletenessSummary={totalBindings:0,withExpiry:0,withScopes:0,withProvider:0,
+    missingExpiry:0,missingScopes:0,completeness:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!lifecycle||lifecycle.status==='CONFLICT'||!Array.isArray(lifecycle.bindings))return empty;
+  const bs=lifecycle.bindings.filter(b=>b.purpose==='account');
+  if(!bs.length)return empty;
+  let withExpiry=0,withScopes=0,withProvider=0;
+  for(const b of bs){
+    if(b.tokenExpiresAt)withExpiry++;
+    if(Array.isArray(b.oauthScopes)&&b.oauthScopes.length>0)withScopes++;
+    if(b.providerEvidence)withProvider++;
+  }
+  const total=bs.length;const missingExpiry=total-withExpiry;const missingScopes=total-withScopes;
+  const completeness=withProvider===total&&withExpiry===total&&withScopes===total?'COMPLETE':
+    withProvider>0?'PARTIAL':total>0?'MINIMAL':'EMPTY';
+  return {totalBindings:total,withExpiry,withScopes,withProvider,missingExpiry,missingScopes,
+    completeness,grantsPermission:false,writesPerformed:false};
+}
+
+export type PermissionEvidenceCoverageSummary = {
+  totalTargets:number; verifiedTargets:number; unverifiedTargets:number;
+  operationsCovered:number; operationsUncovered:number;
+  coverage:'FULL'|'PARTIAL'|'NONE'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizePermissionEvidenceCoverage(
+  evidence:GithubCredentialPermissionEvidence
+):PermissionEvidenceCoverageSummary {
+  const empty:PermissionEvidenceCoverageSummary={totalTargets:0,verifiedTargets:0,unverifiedTargets:0,
+    operationsCovered:0,operationsUncovered:0,coverage:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!evidence||evidence.status==='CONFLICT'||!Array.isArray(evidence.rows))return empty;
+  const rows=evidence.rows;
+  if(!rows.length)return empty;
+  let verified=0,covered=0,uncovered=0;
+  for(const r of rows){
+    if(r.observation?.status==='VERIFIED')verified++;
+    if(Array.isArray(r.operations)){
+      for(const o of r.operations){
+        if(o.status==='OBSERVED_SUCCESS'||o.status==='OBSERVED_REFUSAL')covered++;
+        else uncovered++;
+      }
+    }
+  }
+  const total=rows.length;const unverified=total-verified;
+  const coverage=verified===total&&uncovered===0?'FULL':
+    verified>0||covered>0?'PARTIAL':total>0?'NONE':'EMPTY';
+  return {totalTargets:total,verifiedTargets:verified,unverifiedTargets:unverified,
+    operationsCovered:covered,operationsUncovered:uncovered,
+    coverage,grantsPermission:false,writesPerformed:false};
+}
+
+export type CandidateAssessmentSummary = {
+  totalCandidates:number; reusable:number; requiresReview:number;
+  requiresObservation:number; excluded:number;
+  assessmentResult:'REUSE_AVAILABLE'|'REVIEW_NEEDED'|'NO_CANDIDATE'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeCandidateAssessment(
+  readiness:GithubCredentialProvisioningReadiness
+):CandidateAssessmentSummary {
+  const empty:CandidateAssessmentSummary={totalCandidates:0,reusable:0,requiresReview:0,
+    requiresObservation:0,excluded:0,assessmentResult:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!readiness||readiness.status==='CONFLICT'||!Array.isArray(readiness.bindings))return empty;
+  const bs=readiness.bindings.filter(b=>b.purpose==='account');
+  if(!bs.length)return empty;
+  let reusable=0,review=0,observation=0,excluded=0;
+  for(const b of bs){
+    if(b.recommendation==='REUSE_CANDIDATE')reusable++;
+    else if(b.recommendation==='OWNER_REVIEW_REQUIRED'||b.recommendation==='LIFECYCLE_REVIEW_REQUIRED')review++;
+    else if(b.recommendation==='OBSERVATION_REQUIRED')observation++;
+    else if(b.recommendation==='DEDICATED_EXCLUDED')excluded++;
+  }
+  const total=bs.length;
+  const result=reusable>0?'REUSE_AVAILABLE':review>0?'REVIEW_NEEDED':
+    observation>0?'REVIEW_NEEDED':total>0?'NO_CANDIDATE':'EMPTY';
+  return {totalCandidates:total,reusable,requiresReview:review,
+    requiresObservation:observation,excluded,assessmentResult:result,
+    grantsPermission:false,writesPerformed:false};
+}
