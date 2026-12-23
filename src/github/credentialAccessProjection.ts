@@ -1235,6 +1235,32 @@ export function computeReconciliationContinuityMatrix(
   const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
   return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
 }
+/** CAP42/IAM-07: credential slot inventory summary for rotation planning. */
+export type CredentialSlotInventorySummary = {
+  totalSlots:number; accountSlots:number; e2JournalSlots:number;
+  verifiedSlots:number; unverifiedSlots:number;
+  inventoryHealth:'COMPLETE'|'PARTIAL'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeCredentialSlotInventory(
+  access:GithubCredentialAccessProjection
+):CredentialSlotInventorySummary {
+  const empty:CredentialSlotInventorySummary={totalSlots:0,accountSlots:0,e2JournalSlots:0,
+    verifiedSlots:0,unverifiedSlots:0,inventoryHealth:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings)) return empty;
+  let account=0,e2j=0,verified=0,unverified=0;
+  for(const b of access.bindings){
+    if(b.purpose==='account') account++;
+    else if(b.purpose==='e2_journal') e2j++;
+    if(b.status==='VERIFIED_AT_OBSERVATION') verified++;
+    else unverified++;
+  }
+  const total=account+e2j;
+  const health=total===0?'EMPTY':unverified===0?'COMPLETE':'PARTIAL';
+  return {totalSlots:total,accountSlots:account,e2JournalSlots:e2j,
+    verifiedSlots:verified,unverifiedSlots:unverified,inventoryHealth:health,
+    grantsPermission:false,writesPerformed:false};
+}
 /** CAP48/IAM-12: transport observability summary from permission evidence. */
 export type TransportObservabilitySummary = {
   totalProbes:number; successCount:number; refusalCount:number; unverifiedCount:number;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1171,6 +1171,16 @@ test('ambiguous selector produced natively and duplicate passed projection fail 
  assert.equal(impactReview(impactJoined,{...impactConsumers,links:[...impactConsumers.links,...impactConsumers.links]}).reason,'SCOPE_UNVERIFIED');
 });
 
+test('IAM-07 CAP42 credential slot inventory summarizes rotation planning inputs without granting access',()=>{
+  const access=resourceAccess();
+  const summary=summarizeCredentialSlotInventory(access);
+  assert.ok(summary.totalSlots>=3);
+  assert.ok(summary.accountSlots>=2);
+  assert.equal(summary.grantsPermission,false);assert.equal(summary.writesPerformed,false);
+  assert.ok(['COMPLETE','PARTIAL'].includes(summary.inventoryHealth));
+  const empty=summarizeCredentialSlotInventory({status:'CONFLICT',observedAt:null,bindings:[],credentials:[],reasons:['test'],grantsPermission:false,writesPerformed:false} as any);
+  assert.equal(empty.inventoryHealth,'EMPTY');assert.equal(empty.totalSlots,0);
+});
 const impactDateCandidate = (evaluate:string, aggregate:string, account:string) =>
   impactReview({...impactJoined,observedAt:aggregate,
     bindings:impactJoined.bindings.map(b=>b.purpose==='account'?{...b,observedAt:account}:b)},
