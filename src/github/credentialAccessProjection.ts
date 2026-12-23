@@ -1837,3 +1837,117 @@ export function computeIamExtendedDashboard(inputs:{
   return {...base,lifecycleCompleteness:inputs.lifecycleCompleteness,
     permissionCoverage:inputs.permissionCoverage,candidateAssessment:inputs.candidateAssessment};
 }
+
+export type CugIntegrationSummary = {
+  totalInstallations:number; verifiedInstallations:number; unverifiedInstallations:number;
+  linkedCredentials:number;
+  integrationHealth:'INTEGRATED'|'PARTIAL'|'UNLINKED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeCugIntegration(
+  cugResults:readonly GithubCugInstallationEvidence[],
+  access:GithubCredentialAccessProjection
+):CugIntegrationSummary {
+  const empty:CugIntegrationSummary={totalInstallations:0,verifiedInstallations:0,
+    unverifiedInstallations:0,linkedCredentials:0,integrationHealth:'EMPTY',
+    grantsPermission:false,writesPerformed:false};
+  if(!cugResults||!cugResults.length)return empty;
+  let verified=0,total=0;
+  for(const c of cugResults){
+    if(c.row)total++;
+    if(c.status==='OBSERVED'&&c.row)verified++;
+  }
+  if(!total)return empty;
+  const unverified=total-verified;
+  const linkedCreds=access&&Array.isArray(access.bindings)?
+    access.bindings.filter(b=>b.purpose==='account').length:0;
+  const health=verified>0&&linkedCreds>0?'INTEGRATED':
+    verified>0?'PARTIAL':total>0?'UNLINKED':'EMPTY';
+  return {totalInstallations:total,verifiedInstallations:verified,
+    unverifiedInstallations:unverified,linkedCredentials:linkedCreds,
+    integrationHealth:health,grantsPermission:false,writesPerformed:false};
+}
+
+export type AuditTrailSummary = {
+  totalEvents:number; projectionEvents:number; reconciliationEvents:number;
+  latestEventAt:string|null;
+  auditCoverage:'COMPLETE'|'PARTIAL'|'NONE'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeAuditTrail(
+  projections:{status:string;observedAt:string|null}[]
+):AuditTrailSummary {
+  const empty:AuditTrailSummary={totalEvents:0,projectionEvents:0,reconciliationEvents:0,
+    latestEventAt:null,auditCoverage:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!projections||!projections.length)return empty;
+  let projCount=0,reconCount=0;let latest:string|null=null;
+  for(const p of projections){
+    if(p.status==='OK'||p.status==='PARTIAL')projCount++;
+    if(p.status==='RECONCILED')reconCount++;
+    if(p.observedAt&&(!latest||p.observedAt>latest))latest=p.observedAt;
+  }
+  const total=projCount+reconCount;
+  const coverage=total===0?'NONE':reconCount>0?'COMPLETE':projCount>0?'PARTIAL':'NONE';
+  return {totalEvents:total,projectionEvents:projCount,reconciliationEvents:reconCount,
+    latestEventAt:latest,auditCoverage:coverage,grantsPermission:false,writesPerformed:false};
+}
+
+export type BatchValidationSummary = {
+  totalSlots:number; validSlots:number; invalidSlots:number; unknownSlots:number;
+  batchHealth:'ALL_VALID'|'PARTIAL'|'ALL_INVALID'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeBatchValidation(
+  access:GithubCredentialAccessProjection
+):BatchValidationSummary {
+  const empty:BatchValidationSummary={totalSlots:0,validSlots:0,invalidSlots:0,unknownSlots:0,
+    batchHealth:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))return empty;
+  const bindings=access.bindings;
+  if(!bindings.length)return empty;
+  let valid=0,invalid=0,unknown=0;
+  for(const b of bindings){
+    if((b as any).identityVerification==='VERIFIED')valid++;
+    else if((b as any).identityVerification==='FAILED')invalid++;
+    else unknown++;
+  }
+  const health=invalid>0&&valid===0?'ALL_INVALID':
+    invalid>0?'PARTIAL':unknown>0&&valid===0?'EMPTY':
+    valid>0&&unknown===0?'ALL_VALID':'PARTIAL';
+  return {totalSlots:bindings.length,validSlots:valid,invalidSlots:invalid,unknownSlots:unknown,
+    batchHealth:health,grantsPermission:false,writesPerformed:false};
+}
+
+export type IamCapabilityMatrixEntry = {
+  capId:string; unitId:string; name:string; status:'IMPLEMENTED'|'TESTED'|'PLANNED';
+};
+export type IamCertificationSummary = {
+  totalCapabilities:number; implementedCapabilities:number; testedCapabilities:number;
+  plannedCapabilities:number; totalUnits:number; coveredUnits:number;
+  certificationLevel:'CERTIFIED'|'NEAR_COMPLETE'|'IN_PROGRESS'|'INITIAL';
+  matrix:IamCapabilityMatrixEntry[];
+  grantsPermission:false; writesPerformed:false;
+};
+export function computeIamCertificationSummary(
+  matrix:IamCapabilityMatrixEntry[]
+):IamCertificationSummary {
+  const empty:IamCertificationSummary={totalCapabilities:0,implementedCapabilities:0,
+    testedCapabilities:0,plannedCapabilities:0,totalUnits:0,coveredUnits:0,
+    certificationLevel:'INITIAL',matrix:[],grantsPermission:false,writesPerformed:false};
+  if(!matrix||!matrix.length)return empty;
+  let impl=0,tested=0,planned=0;
+  const units=new Set<string>();const coveredUnits=new Set<string>();
+  for(const e of matrix){
+    units.add(e.unitId);
+    if(e.status==='TESTED'){tested++;impl++;coveredUnits.add(e.unitId);}
+    else if(e.status==='IMPLEMENTED'){impl++;coveredUnits.add(e.unitId);}
+    else planned++;
+  }
+  const ratio=matrix.length>0?tested/matrix.length:0;
+  const level=ratio>=0.9?'CERTIFIED':ratio>=0.7?'NEAR_COMPLETE':
+    ratio>=0.3?'IN_PROGRESS':'INITIAL';
+  return {totalCapabilities:matrix.length,implementedCapabilities:impl,
+    testedCapabilities:tested,plannedCapabilities:planned,
+    totalUnits:units.size,coveredUnits:coveredUnits.size,
+    certificationLevel:level,matrix,grantsPermission:false,writesPerformed:false};
+}
