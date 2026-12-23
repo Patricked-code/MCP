@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -468,6 +468,23 @@ test('IAM-13 unknown account type and duplicate connection identities are not re
   assert.equal(conflict.status,'CONFLICT');assert.deepEqual(conflict.rows,[]);
 });
 
+test('IAM-13 CAP24 continuity matrix summarizes reconciliation state without granting access',()=>{
+  const matched=projectGithubRegistryCredentialReconciliation(
+    [{...registryConnection,credentialRef:primary.credentialRef}],project([primary]));
+  const m1=computeReconciliationContinuityMatrix(matched.rows);
+  assert.equal(m1.continuityScore,'FULL');assert.equal(m1.matched,1);assert.equal(m1.total,1);
+  const missing=projectGithubRegistryCredentialReconciliation([registryConnection],project([dedicated,org]));
+  const m2=computeReconciliationContinuityMatrix(missing.rows);
+  assert.equal(m2.continuityScore,'NONE');assert.equal(m2.referenceMissing,1);assert.equal(m2.matched,0);
+  const mixed=projectGithubRegistryCredentialReconciliation(
+    [{...registryConnection,credentialRef:primary.credentialRef},
+     {...registryConnection,connectionId:'github:org-example',accountLogin:'example-org',accountType:'organization' as const,credentialRef:null}],
+    project([primary,org]));
+  const m3=computeReconciliationContinuityMatrix(mixed.rows);
+  assert.equal(m3.continuityScore,'PARTIAL');assert.equal(m3.matched,1);assert.equal(m3.referenceMissing,1);
+  const empty=computeReconciliationContinuityMatrix([]);
+  assert.equal(empty.continuityScore,'EMPTY');assert.equal(empty.total,0);
+});
 test('IAM-11 provider capability flags are separate from operation success and admission',async()=>{
   let requests=0;
   const r=await collectDurableGithubCredentialResourceInventory([primary],[resourceTarget()],{

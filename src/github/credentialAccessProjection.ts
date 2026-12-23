@@ -1213,6 +1213,28 @@ export function projectGithubRegistryCredentialReconciliation(
     rows:rows.sort((a,b)=>a.connectionId.localeCompare(b.connectionId)),reasons:[...reasons].sort()};
 }
 
+/** CAP24/IAM-13: continuity matrix summary from reconciliation. */
+export type RegistryReconciliationContinuityMatrix = {
+  total:number; matched:number; referenceMissing:number;
+  ambiguous:number; conflict:number; unverified:number;
+  continuityScore:'FULL'|'PARTIAL'|'NONE'|'EMPTY';
+};
+export function computeReconciliationContinuityMatrix(
+  rows:readonly RegistryCredentialReconciliationRow[]
+):RegistryReconciliationContinuityMatrix {
+  if(!Array.isArray(rows)||rows.length===0)
+    return {total:0,matched:0,referenceMissing:0,ambiguous:0,conflict:0,unverified:0,continuityScore:'EMPTY'};
+  let matched=0,referenceMissing=0,ambiguous=0,conflict=0,unverified=0;
+  for(const r of rows){
+    if(r.state==='DECLARED_REFERENCE_MATCH') matched++;
+    else if(r.state==='REFERENCE_MISSING') referenceMissing++;
+    else if(r.state==='AMBIGUOUS') ambiguous++;
+    else if(r.state==='REFERENCE_CONFLICT') conflict++;
+    else unverified++;
+  }
+  const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
+  return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
+}
 /** IAM-04/05/10: import existing, bounded CUG installation evidence.
  * The expected target must come from the existing authorized CUG authority.
  * This pure projection does not acquire a token, re-probe GitHub, certify
