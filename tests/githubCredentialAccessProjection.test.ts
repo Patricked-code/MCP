@@ -1711,6 +1711,28 @@ test('IAM-16 CAP51/53 collector exposes same-batch deadlines without another rea
   assert.equal(r.provisioningReadiness.requestsNewCredential,false);
 });
 
+test('IAM-16 CAP28 expiryProximity signals imminent/approaching/distant without granting extension',()=>{
+  const mkExpiry=(expiresAt:string)=>projectGithubCredentialLifecycle(resourceAccess(),
+    [lifeEvidence(principalEvidenceFixture(expiresAt))],NOW);
+  const distant=mkExpiry('2027-07-03 22:00:00 UTC');
+  assert.equal(distant.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'EXPIRY_DISTANT');
+  const approaching=mkExpiry('2026-12-11 22:00:00 UTC');
+  assert.equal(approaching.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'EXPIRY_APPROACHING');
+  const imminent=mkExpiry('2026-12-06 10:00:00 UTC');
+  assert.equal(imminent.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'EXPIRY_IMMINENT');
+  const passed=projectGithubCredentialLifecycle(resourceAccess(),
+    [lifeEvidence(principalEvidenceFixture('2026-12-05 00:00:00 UTC'))],NOW);
+  assert.equal(passed.status,'CONFLICT');
+  for(const r of [distant,approaching,imminent]){
+    assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  }
+});
+test('IAM-16 CAP28 unverified/not-reported expiry leaves proximity UNVERIFIED',()=>{
+  const noExpiry=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence(principalEvidenceFixture(null))],NOW);
+  assert.equal(noExpiry.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'UNVERIFIED');
+  const malformed=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence(principalEvidenceFixture('invalid'))],NOW);
+  assert.equal(malformed.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'UNVERIFIED');
+});
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);
   const normal=r.rows.find(x=>x.credentialRef===impactSlot)!;

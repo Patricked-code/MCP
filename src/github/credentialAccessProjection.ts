@@ -700,6 +700,7 @@ export type GithubCredentialLifecycleProjection = {
     status: 'VERIFIED_AT_OBSERVATION' | 'AUTHENTICATION_REFUSED' | 'DECLARED_ONLY' | 'UNVERIFIED';
     principalGithubUserId: number | null; evidenceAt: string | null;
     expiryState: 'REPORTED_FUTURE' | 'REPORTED_PASSED' | 'NOT_REPORTED' | 'UNVERIFIED';
+    expiryProximity: 'EXPIRY_IMMINENT' | 'EXPIRY_APPROACHING' | 'EXPIRY_DISTANT' | 'UNVERIFIED';
     expiresAt: string | null;
     scopeDisclosure: 'REPORTED_ALLOWLISTED' | 'REPORTED_PARTIAL' | 'NOT_REPORTED' | 'UNVERIFIED';
     reportedOauthScopes: string[];
@@ -785,7 +786,7 @@ export function projectGithubCredentialLifecycle(
     const row:GithubCredentialLifecycleProjection['bindings'][number]={
       credentialRef:b.credentialRef,accountOwner:b.owner,accountType:b.accountType,purpose:b.purpose,
       status:b.purpose==='e2_journal'?'DECLARED_ONLY':'UNVERIFIED',
-      principalGithubUserId:null,evidenceAt:null,expiryState:'UNVERIFIED',expiresAt:null,
+      principalGithubUserId:null,evidenceAt:null,expiryState:'UNVERIFIED',expiryProximity:'UNVERIFIED',expiresAt:null,
       scopeDisclosure:'UNVERIFIED',reportedOauthScopes:[],
       reportedScopeRisk:{status:b.purpose==='e2_journal'?'DEDICATED_EXCLUDED':'UNVERIFIED',flaggedReportedScopes:[]},
       revocationState:'UNVERIFIED',rotationState:'UNVERIFIED'
@@ -813,7 +814,10 @@ export function projectGithubCredentialLifecycle(
         else {
           if (Date.parse(expiry)<=Date.parse(o.observedAt)) return conflict('LIFECYCLE_EXPIRATION_CONFLICT');
           row.expiresAt=expiry;
-          row.expiryState=Date.parse(expiry)>Date.parse(at)?'REPORTED_FUTURE':'REPORTED_PASSED';
+          const msUntilExpiry=Date.parse(expiry)-Date.parse(at);
+          row.expiryState=msUntilExpiry>0?'REPORTED_FUTURE':'REPORTED_PASSED';
+          if(msUntilExpiry>0) row.expiryProximity=msUntilExpiry<=24*60*60*1000?'EXPIRY_IMMINENT'
+            :msUntilExpiry<=7*24*60*60*1000?'EXPIRY_APPROACHING':'EXPIRY_DISTANT';
         }
       }
       if (Array.isArray(p.oauthScopes) && p.oauthScopes.length<=100) {
