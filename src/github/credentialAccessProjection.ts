@@ -1756,3 +1756,58 @@ export function summarizeCandidateAssessment(
     requiresObservation:observation,excluded,assessmentResult:result,
     grantsPermission:false,writesPerformed:false};
 }
+
+export type OidcIdentitySummary = {
+  totalPolicies:number; declaredTargets:number;
+  verifiedWorkloads:number; unverifiedWorkloads:number;
+  identityHealth:'DECLARED'|'PARTIAL'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeOidcIdentities(
+  oidc:GithubOidcTechnicalIdentityProjection
+):OidcIdentitySummary {
+  const empty:OidcIdentitySummary={totalPolicies:0,declaredTargets:0,
+    verifiedWorkloads:0,unverifiedWorkloads:0,identityHealth:'EMPTY',
+    grantsPermission:false,writesPerformed:false};
+  if(!oidc||oidc.status==='CONFLICT'||!Array.isArray(oidc.rows))return empty;
+  const rows=oidc.rows;
+  if(!rows.length)return empty;
+  const targets=new Set(rows.map(r=>r.repositoryFullName));
+  let verified=0,unverified=0;
+  for(const r of rows){
+    if(r.workloadAuthentication==='VERIFIED')verified++;
+    else unverified++;
+  }
+  const health=verified>0?'PARTIAL':'DECLARED';
+  return {totalPolicies:rows.length,declaredTargets:targets.size,
+    verifiedWorkloads:verified,unverifiedWorkloads:unverified,
+    identityHealth:health,grantsPermission:false,writesPerformed:false};
+}
+
+export type ReconciliationHealthSummary = {
+  totalSlots:number; matchedSlots:number; unmatchedSlots:number;
+  mismatchedSlots:number;
+  reconciliationHealth:'ALIGNED'|'PARTIAL'|'MISMATCHED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeReconciliationHealth(
+  recon:{status:string;observedAt:string|null;registryEntries:readonly any[];reconciled:readonly any[];reasons:string[];grantsPermission:false;writesPerformed:false}
+):ReconciliationHealthSummary {
+  const empty:ReconciliationHealthSummary={totalSlots:0,matchedSlots:0,unmatchedSlots:0,
+    mismatchedSlots:0,reconciliationHealth:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!recon||recon.status==='CONFLICT'||!Array.isArray(recon.reconciled))return empty;
+  const rows=recon.reconciled;
+  if(!rows.length)return empty;
+  let matched=0,unmatched=0,mismatched=0;
+  for(const r of rows){
+    if(r.registryMatch==='MATCHED')matched++;
+    else if(r.registryMatch==='NOT_IN_REGISTRY')unmatched++;
+    else mismatched++;
+  }
+  const total=rows.length;
+  const health=mismatched>0?'MISMATCHED':unmatched>0?'PARTIAL':
+    matched===total?'ALIGNED':'EMPTY';
+  return {totalSlots:total,matchedSlots:matched,unmatchedSlots:unmatched,
+    mismatchedSlots:mismatched,reconciliationHealth:health,
+    grantsPermission:false,writesPerformed:false};
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1840,6 +1840,28 @@ test('IAM-11 CAP44 permission evidence coverage summarizes verified targets and 
   assert.ok(['FULL','PARTIAL','NONE','EMPTY'].includes(s.coverage));
   const emptySummary=summarizePermissionEvidenceCoverage({status:'CONFLICT',observedAt:null,coverage:'NONE' as any,rows:[],reasons:['test'],grantsPermission:false,writesPerformed:false} as any);
   assert.equal(emptySummary.coverage,'EMPTY');
+});
+test('IAM-13 CAP39 OIDC identity summary counts declared policies without granting access',()=>{
+  const oidc=projectGithubOidcTechnicalIdentities(NOW);
+  const s=summarizeOidcIdentities(oidc);
+  assert.equal(s.grantsPermission,false);assert.equal(s.writesPerformed,false);
+  if(oidc.rows.length>0){
+    assert.ok(s.totalPolicies>0);assert.ok(['DECLARED','PARTIAL'].includes(s.identityHealth));
+  }else{assert.equal(s.identityHealth,'EMPTY');}
+  const emptySummary=summarizeOidcIdentities({status:'CONFLICT',observedAt:null,coverage:'STATIC_TRUST_POLICY_DECLARATIONS_ONLY',source:'src/deploy/githubOidc.ts',dynamicRepositoryPolicy:'FACTORY_DECLARED_TARGET_NOT_RESOLVED',rows:[],reasons:['test'],selectedCredentialRef:null,grantsPermission:false,writesPerformed:false} as any);
+  assert.equal(emptySummary.identityHealth,'EMPTY');
+});
+test('IAM-15 CAP45 reconciliation health summarizes registry alignment',()=>{
+  const recon={status:'OK',observedAt:NOW,registryEntries:[],
+    reconciled:[{credentialRef:'WT-CRED-A',registryMatch:'MATCHED'},{credentialRef:'WT-CRED-B',registryMatch:'NOT_IN_REGISTRY'}],
+    reasons:[],grantsPermission:false as const,writesPerformed:false as const};
+  const s=summarizeReconciliationHealth(recon);
+  assert.equal(s.totalSlots,2);assert.equal(s.matchedSlots,1);assert.equal(s.unmatchedSlots,1);
+  assert.equal(s.reconciliationHealth,'PARTIAL');assert.equal(s.grantsPermission,false);
+  const aligned={...recon,reconciled:[{credentialRef:'WT-CRED-A',registryMatch:'MATCHED'}]};
+  assert.equal(summarizeReconciliationHealth(aligned).reconciliationHealth,'ALIGNED');
+  const emptySummary=summarizeReconciliationHealth({status:'CONFLICT',observedAt:null,registryEntries:[],reconciled:[],reasons:['test'],grantsPermission:false as const,writesPerformed:false as const});
+  assert.equal(emptySummary.reconciliationHealth,'EMPTY');
 });
 test('IAM-14 CAP52 candidate assessment summarizes provisioning readiness categories',()=>{
   const access=resourceAccess();
