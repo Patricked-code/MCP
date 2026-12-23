@@ -1917,7 +1917,7 @@ test('IAM-17 audit trail summary counts projection and reconciliation events',()
   const events=[{status:'OK',observedAt:NOW},{status:'PARTIAL',observedAt:NOW},{status:'RECONCILED',observedAt:NOW}];
   const s=summarizeAuditTrail(events);
   assert.equal(s.totalEvents,3);assert.equal(s.projectionEvents,2);assert.equal(s.reconciliationEvents,1);
-  assert.equal(s.auditCoverage,'COMPLETE');assert.equal(s.grantsPermission,false);
+  assert.equal(s.auditCoverage,'DUAL_SOURCE');assert.equal(s.grantsPermission,false);
   assert.equal(s.latestEventAt,NOW);
   const emptySummary=summarizeAuditTrail([]);
   assert.equal(emptySummary.auditCoverage,'EMPTY');
@@ -1941,6 +1941,20 @@ test('IAM-18 batch validation: all unknown slots yields EMPTY not PARTIAL',()=>{
   if(s.unknownSlots>0&&s.validSlots===0&&s.invalidSlots===0){
     assert.equal(s.batchHealth,'EMPTY');
   }
+});
+test('IAM-18 batch validation: invalid+unknown yields PARTIAL not ALL_INVALID',()=>{
+  const access={status:'OK' as const,bindings:[
+    {purpose:'account',principalGithubUserId:1,identityVerification:'FAILED'},
+    {purpose:'account',principalGithubUserId:2}
+  ]} as any;
+  const s=summarizeBatchValidation(access);
+  assert.equal(s.invalidSlots,1);assert.ok(s.unknownSlots>0);
+  assert.equal(s.batchHealth,'PARTIAL');
+});
+test('IAM-19 coverage ratio clamped to 1 when matrix exceeds expectedCapCount',()=>{
+  const bigMatrix=Array.from({length:80},(_,i)=>({capId:`CAP${i+1}`,unitId:`IAM-${i%20}`,name:`cap${i+1}`,status:'TESTED' as const}));
+  const s=computeIamCoverageSummary(bigMatrix,72);
+  assert.ok(s.coverageRatio<=1);assert.equal(s.coverageLevel,'CONSULTATIVE_HIGH');
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);

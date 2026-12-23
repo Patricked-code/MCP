@@ -1871,7 +1871,7 @@ export function summarizeCugIntegration(
 export type AuditTrailSummary = {
   totalEvents:number; projectionEvents:number; reconciliationEvents:number;
   latestEventAt:string|null;
-  auditCoverage:'COMPLETE'|'PARTIAL'|'NONE'|'EMPTY';
+  auditCoverage:'DUAL_SOURCE'|'PARTIAL'|'NONE'|'EMPTY';
   grantsPermission:false; writesPerformed:false;
 };
 export function summarizeAuditTrail(
@@ -1887,7 +1887,7 @@ export function summarizeAuditTrail(
     if(p.observedAt&&(!latest||p.observedAt>latest))latest=p.observedAt;
   }
   const total=projCount+reconCount;
-  const coverage=total===0?'NONE':reconCount>0&&projCount>0?'COMPLETE':
+  const coverage=total===0?'NONE':reconCount>0&&projCount>0?'DUAL_SOURCE':
     reconCount>0||projCount>0?'PARTIAL':'NONE';
   return {totalEvents:total,projectionEvents:projCount,reconciliationEvents:reconCount,
     latestEventAt:latest,auditCoverage:coverage,grantsPermission:false,writesPerformed:false};
@@ -1913,7 +1913,7 @@ export function summarizeBatchValidation(
     else unknown++;
   }
   const health=valid===0&&invalid===0?'EMPTY':
-    invalid>0&&valid===0?'ALL_INVALID':
+    invalid>0&&valid===0&&unknown===0?'ALL_INVALID':
     valid>0&&invalid===0&&unknown===0?'ALL_VALID':'PARTIAL';
   return {totalSlots:bindings.length,validSlots:valid,invalidSlots:invalid,unknownSlots:unknown,
     batchHealth:health,grantsPermission:false,writesPerformed:false};
@@ -1958,7 +1958,8 @@ export function computeIamCoverageSummary(
     else if(e.status==='IMPLEMENTED'){impl++;coveredUnits.add(e.unitId);}
     else planned++;
   }
-  const ratio=expectedCapCount>0?seen.size/expectedCapCount:0;
+  const rawRatio=expectedCapCount>0?seen.size/expectedCapCount:0;
+  const ratio=Math.min(rawRatio,1);
   const level=ratio>=0.7?'CONSULTATIVE_HIGH':ratio>=0.4?'CONSULTATIVE_PARTIAL':
     ratio>=0.1?'IN_PROGRESS':'INITIAL';
   return {totalCapabilities:matrix.length,uniqueCapabilities:seen.size,
