@@ -2,6 +2,7 @@ import { Router, type Request, type RequestHandler } from 'express';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
+  type CredentialPermissionOperation,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
   type GithubCredentialPermissionEvidence
@@ -34,14 +35,13 @@ function validScope(s:IamRegistryReadScope|null):s is IamRegistryReadScope {
 function fresh(v:unknown,at:number):v is string{
   return isGithubCredentialEvidenceTimestamp(v)&&Date.parse(v)<=at&&at-Date.parse(v)<=5*60*1000;
 }
-const operationNames=['repository_metadata_read','pull_requests_read','contents_read','contents_write','pull_requests_write','administration_write'] as const;
 type OperationState='OBSERVED_SUCCESS'|'OBSERVED_REFUSAL'|'UNVERIFIED';
 type IamRegistryView={
   accountOwner:string;accountType:'user'|'organization';credentialRef:string;
   repositoryFullName:string;githubRepositoryId:number;observedAt:string;
   authentication:'VERIFIED'|'UNVERIFIED';
   provisioning:'REUSE_CANDIDATE'|'OWNER_REVIEW_REQUIRED'|'LIFECYCLE_REVIEW_REQUIRED'|'OBSERVATION_REQUIRED';
-  operations:Array<{operation:typeof operationNames[number];status:OperationState;
+  operations:Array<{operation:CredentialPermissionOperation;status:OperationState;
     source:'github_api:get_repository'|'github_api:list_pull_requests'|'github_api:list_root_contents'|null;
     observedAt:string|null;provenance:'DIAGNOSTIC_PROBE_ONLY'|null}>;
   usageHistory:'UNVERIFIED';
@@ -91,13 +91,16 @@ export function projectIamRegistryView(scope:IamRegistryReadScope,input:IamRegis
       &&Date.parse(p.observedAt)>=Date.parse(b.observedAt!)&&Date.parse(p.observedAt)<=Date.parse(input.access.observedAt!)
       &&(p.status==='OBSERVED_SUCCESS'||p.status==='OBSERVED_REFUSAL')?p:null;
   };
-  const operations=operationNames.map(operation=>{
+  const viewOperations:readonly CredentialPermissionOperation[] = row?.operations?.length
+    ? [...new Set(row.operations.map(o=>o.operation))]
+    : ['repository_metadata_read','contents_read','contents_write','pull_requests_read','pull_requests_write','administration_write'];
+  const operations=viewOperations.map(operation=>{
     let status:OperationState='UNVERIFIED';
     let source:IamRegistryView['operations'][number]['source']=null;
     let observedAt:string|null=null;
     let provenance:IamRegistryView['operations'][number]['provenance']=null;
-    if(row&&verified&&row.principalGithubUserId===b.principal?.githubUserId
-      &&(operation==='repository_metadata_read'||operation==='pull_requests_read'||operation==='contents_read')&&Array.isArray(row.operations)){
+    const probeable = operation==='repository_metadata_read'||operation==='pull_requests_read'||operation==='contents_read';
+    if(row&&verified&&row.principalGithubUserId===b.principal?.githubUserId&&probeable&&Array.isArray(row.operations)){
       const proof=proofFor(operation);
       const metadata=proofFor('repository_metadata_read');
       if(proof&&row.githubRepositoryId===scope.githubRepositoryId

@@ -245,3 +245,20 @@ test('IAM-17 injected limiter refusal prevents login, authorization and projecti
     assert.match(await allowed.text(),/WT-CRED-FIXTURE-ALICE/);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });
+
+test('IAM-17 CAP10/CAP29 registry view surfaces all 21 permission domains as 34 operations from evidence',()=>{
+  const r=projectIamRegistryView(scope,fixture(),new Date(at));
+  assert.ok(r);
+  assert.equal(r.operations.length,34);
+  const domains=['repository_metadata','contents','pull_requests','administration',
+    'actions','checks','deployments','environments','issues','packages','pages',
+    'repository_hooks','repository_projects','secret_scanning_alerts','secrets',
+    'security_events','statuses','vulnerability_alerts','workflows','members'];
+  for(const d of domains) assert.ok(r.operations.some(o=>o.operation.startsWith(d)),`missing domain ${d}`);
+  const observed=r.operations.filter(o=>o.status!=='UNVERIFIED');
+  assert.equal(observed.length,2);
+  assert.ok(observed.some(o=>o.operation==='repository_metadata_read'&&o.status==='OBSERVED_SUCCESS'));
+  assert.ok(observed.some(o=>o.operation==='pull_requests_read'&&o.status==='OBSERVED_SUCCESS'));
+  assert.ok(r.operations.filter(o=>o.operation.endsWith('_write')).every(o=>o.status==='UNVERIFIED'));
+  assert.equal(r.grantsPermission,false);
+});
