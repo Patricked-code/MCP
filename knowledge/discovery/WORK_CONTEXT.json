@@ -57,7 +57,7 @@
       "state": "open",
       "head": "mcp/w3-a3-oauth-continuity-20260930",
       "headSha": "2640e48fec1f54781e1d54b081e877d19d561eea",
-      "updatedAt": "2026-12-18T21:06:29Z",
+      "updatedAt": "2026-12-23T16:55:35Z",
       "base": "main",
       "draft": false
     },
@@ -456,8 +456,8 @@
       "title": "feat(iam): WT-IAM credential access registry — initial additive projection (#441)",
       "state": "open",
       "head": "mcp/wt-iam-20261205-01",
-      "headSha": "50ffbfcc01e579d4a6426f68b8dcb3867622d44c",
-      "updatedAt": "2026-12-16T22:40:07Z",
+      "headSha": "2c92b38d5ae25266b826abc0cdd806b055f4a328",
+      "updatedAt": "2026-12-23T17:03:54Z",
       "base": "main",
       "draft": true
     },
