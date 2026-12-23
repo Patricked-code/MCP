@@ -53,6 +53,12 @@
   },
   "primitives": [
     {
+      "name": "mcp-knowledge-publication.yml",
+      "kind": "WORKFLOW",
+      "class": "NOT_PROVISIONING",
+      "note": "GitHub-only public-source knowledge projection; trusted main generates and publishes only to the protected dedicated projection ref using exact SHA and fast-forward guards. No provisioning, runtime mutation or deployment authority."
+    },
+    {
       "name": "github_create_branch",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",

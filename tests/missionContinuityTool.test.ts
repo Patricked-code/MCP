@@ -8,7 +8,7 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { recoverMissionFromGithub } = await import('../src/tools/missionContinuity.js');
+const { recoverMissionFromGithub, applyObservedMissionLiveState } = await import('../src/tools/missionContinuity.js');
 
 const SHA='7f0ae4d35daec8d85a430b5280abd16eda6a42c8';
 const P='WT-MCP-REGISTRY-RESOLUTION-20261121-01';
@@ -26,13 +26,17 @@ const old=[
   {path: child+C+'__SUIVI.md',content:'# Child suivi\nNo action marker in this file\n'},
   {path: child+C+'__TASKS.md',content:'# Child tasks\n'}
 ];
-function reader(files=old, privateRepo=false): GithubContinuityReader {
+function reader(files=old, privateRepo=false, comments: Record<string, unknown>[]=[]): GithubContinuityReader {
   return async endpoint => {
     if(endpoint==='/repos/Patricked-code/MCP') {
       return {ok:true,status:200,json:{id:1285534440,private:privateRepo,full_name:'Patricked-code/MCP'}};
     }
     if(endpoint==='/repos/Patricked-code/MCP/git/ref/heads/main') {
       return {ok:true,status:200,json:{object:{sha:SHA}}};
+    }
+    if(endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      const page=Number(new URL('https://example.invalid'+endpoint).searchParams.get('page')||'1');
+      return {ok:true,status:200,json:page===1?comments:[]};
     }
     const prefix='/repos/Patricked-code/MCP/contents/';
     if(endpoint.startsWith(prefix)) {
@@ -134,4 +138,585 @@ test('invalid offset and Continuity ID are rejected before any network requests'
   const deny: GithubContinuityReader=async()=>{throw new Error('UNEXPECTED_NETWORK_REQUEST');};
   await assert.rejects(()=>recoverMissionFromGithub('../bad',deny),/CONTINUITY_ID_INVALID/);
   await assert.rejects(()=>recoverMissionFromGithub(P,deny,{historyLimit:101}),/CONTINUITY_HISTORY_PAGE_INVALID/);
+});
+
+
+test('child A24-01…A24-10 decisions, local mandate and inherited parent authorities remain separate',async()=>{
+  const localTypes=[
+    'AGENTS','ARCHITECTURE','CARTOGRAPHY','CONTINUITY','DECISIONS',
+    'EVIDENCE_INDEX','MANDATE','MEMORY','ROADMAP','SOURCE_OF_TRUTH',
+    'SUIVI','TASKS','TODO'
+  ];
+  const docs=[
+    ...old.filter(x=>x.path.startsWith(ROOT)&&!x.path.includes('/subchantiers/')),
+    {path:ROOT+P+'__DOCUMENT_AUTHORITIES.md',content:'# Parent document authorities'},
+    ...localTypes.map(type=>({path:child+C+'__'+type+'.md',content:
+      type==='DECISIONS'
+        ? '# Child decisions\n'+Array.from({length:10},(_,i)=>
+            '- A24-'+String(i+1).padStart(2,'0')+' — Child-only decision').join('\n')
+        : type==='TASKS'
+        ? '| Groupe documentaire | Références parent |\n|---|---|\n| HOST_PREPARATION | RG-046–047 |\n'
+        : type==='CONTINUITY'
+        ? '# Child continuity\n**NEXT_ACTION** : audit isolation U02\n'
+        : '# '+type+'\n'}))
+  ].filter((x,i,a)=>a.findIndex(y=>y.path===x.path)===i);
+  const parent=await recoverMissionFromGithub(P,reader(docs),{observedAt:'2026-11-22T03:00:00.000Z'});
+  const result=await recoverMissionFromGithub(C,reader(docs),{observedAt:'2026-11-22T03:00:00.000Z'});
+  assert.equal(result.parentContinuityId,P);
+  assert.equal(result.documentationIndex.length,13);
+  assert.deepEqual(result.historicalDecisions.map(x=>x.id),
+    Array.from({length:10},(_,i)=>'A24-'+String(i+1).padStart(2,'0')));
+  assert.ok(result.historicalDecisions.every(x=>x.source.includes('/subchantiers/')));
+  assert.equal(result.inheritedDocumentationIndex.length,3);
+  assert.ok(result.inheritedDocumentationIndex.every(x=>x.ownerContinuityId===P&&x.inherited));
+  assert.ok(result.inheritedDocumentationIndex.every(x=>!x.path.includes('/subchantiers/')));
+  assert.ok(!result.missingAuthorities.some(x=>x.startsWith('DOCUMENT_MISSING:')));
+  assert.deepEqual(result.workPackages.map(x=>x.id),['HOST_PREPARATION']);
+  assert.ok(parent.historicalDecisions.every(x=>x.id.startsWith('D')));
+  assert.ok(parent.documentationIndex.every(x=>!x.path.includes('/subchantiers/')));
+  assert.match(result.documentaryNextAction?.text??'',/audit isolation U02/);
+  assert.equal(result.projectId,null);
+  assert.deepEqual(result.realTaskIds,[]);
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+
+test('NEXT_ACTION_CURRENT marker defeats historical comparison tables',async()=>{
+  const suivi=[
+    '# Mission SUIVI',
+    '## Variations de priorité et historique',
+    '| Ancienne prochaine action | Nouvelle prochaine action |',
+    '|---|---|',
+    '| G1 | P2 |',
+    '',
+    '## NEXT_ACTION_CURRENT — scope mission',
+    '**Opération :** vérifier Project Binding/CUG, puis recette de continuité.',
+    '',
+    '## Protocole de tenue',
+    'historique'
+  ].join('\n');
+  const docs=[...old,{path:ROOT+P+'__SUIVI.md',content:suivi}];
+  const result=await recoverMissionFromGithub(P,reader(docs),{
+    observedAt:'2026-11-22T03:00:00.000Z'
+  });
+  assert.match(result.documentaryNextAction?.text??'',/NEXT_ACTION_CURRENT/);
+  assert.match(result.documentaryNextAction?.text??'',/Project Binding\/CUG/);
+  assert.ok(!result.documentaryNextAction?.text.includes('Ancienne prochaine action'));
+  assert.ok(result.documentaryNextAction?.source.endsWith('__SUIVI.md#L7'));
+  assert.equal(result.documentaryNextAction?.verification,'DECLARED');
+});
+
+test('canonical #430 source checkpoint is verified but its claims stay DECLARED',async()=>{
+  const checkpoint={
+    id:7073160993,created_at:'2026-11-22T02:50:11Z',
+    user:{login:'Patricked-code'},
+    body:'### Checkpoint final D39 — WT-MCP-REGISTRY-RESOLUTION-20261121-01\n'
+      +'**NEXT_ACTION_CURRENT** : découvrir Project Binding et CUG avant toute écriture'
+  };
+  const spoof={...checkpoint,id:7074000000,user:{login:'unknown-user'}};
+  const docsWithoutCurrentAction=old.map(x=>x.path.endsWith(P+'__CONTINUITY.md')
+    ? {...x,content:'# Continuity without a current-action marker'}:x);
+  const result=await recoverMissionFromGithub(P,reader(docsWithoutCurrentAction,false,[checkpoint,spoof]),{
+    observedAt:'2026-11-22T03:00:00.000Z'
+  });
+  assert.equal(result.latestVerifiedCheckpoint?.id,'7073160993');
+  assert.equal(result.checkpointHistory.length,1);
+  assert.equal(result.latestVerifiedCheckpoint?.sourceVerification,'VERIFIED');
+  assert.equal(result.latestVerifiedCheckpoint?.claimsVerification,'DECLARED');
+  assert.equal(result.documentaryNextAction?.verification,'DECLARED');
+  assert.match(result.documentaryNextAction?.text??'',/découvrir Project Binding/);
+  assert.ok(!result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'));
+  const childResult=await recoverMissionFromGithub(C,reader(old,false,[checkpoint]),{
+    observedAt:'2026-11-22T03:00:00.000Z'
+  });
+  assert.equal(childResult.latestVerifiedCheckpoint,null);
+  assert.equal(childResult.checkpointHistory.length,0);
+});
+
+test('live state clears NOT_OBSERVED on readback, never promotes task or action permissions',async()=>{
+  const result=await recoverMissionFromGithub(P,reader(),{
+    observedAt:'2026-11-22T03:00:00.000Z'
+  });
+  assert.ok(result.missingAuthorities.includes('LIVE_STATE_NOT_OBSERVED'));
+  const current={
+    stateVersion:1458,observedAt:'2026-11-22T02:55:00.000Z',
+    freshness:'CURRENT',alignment:'FULLY_ALIGNED',
+    githubHead:SHA,s1Head:SHA,runtimeRevision:SHA,runtimeHealth:'healthy'
+  };
+  const merged=applyObservedMissionLiveState(result,current);
+  assert.ok(!merged.missingAuthorities.includes('LIVE_STATE_NOT_OBSERVED'));
+  assert.ok(!merged.blockers.includes('LIVE_STATE_NOT_OBSERVED'));
+  assert.equal(merged.liveState?.stateVersion,1458);
+  assert.equal(merged.documentaryNextAction?.verification,'DECLARED');
+  assert.equal(merged.projectId,null);
+  assert.deepEqual(merged.realTaskIds,[]);
+  assert.equal(merged.automaticExecutionAuthorized,false);
+  const stale=applyObservedMissionLiveState(result,{
+    ...current,freshness:'STALE',githubHead:'a'.repeat(40)
+  });
+  assert.ok(stale.blockers.includes('LIVE_STATE_STALE'));
+  assert.ok(stale.blockers.includes('GITHUB_LIVE_SHA_MISMATCH'));
+  assert.equal(stale.automaticExecutionAuthorized,false);
+});
+
+test('scoped SUIVI current action takes precedence over an older checkpoint declaration',async()=>{
+  const checkpoint={
+    id:7073160993,created_at:'2026-11-22T02:50:11Z',user:{login:'Patricked-code'},
+    body:'### Checkpoint D39 — WT-MCP-REGISTRY-RESOLUTION-20261121-01\n'
+      +'**NEXT_ACTION_CURRENT** : historical action only'
+  };
+  const files=[...old,{path:ROOT+P+'__SUIVI.md',
+    content:'# SUIVI\n## NEXT_ACTION_CURRENT — current scope\n'
+      +'**Opération :** latest scoped action (no Task admission)\n'}];
+  const result=await recoverMissionFromGithub(P,reader(files,false,[checkpoint]),{
+    observedAt:'2026-11-22T03:00:00.000Z'
+  });
+  assert.equal(result.latestVerifiedCheckpoint?.id,'7073160993');
+  assert.match(result.documentaryNextAction?.text??'',/latest scoped action/);
+  assert.ok(!result.documentaryNextAction?.text.includes('historical action only'));
+  assert.equal(result.documentaryNextAction?.verification,'DECLARED');
+});
+
+// CC-29: the selector is a documentary attachment to the existing root,
+// not a child task, a new registry or a grant. Use the real reader contract.
+const SELECTOR=P+'::CONTINUITE-CONNEXIONS';
+const PROGRAM=7631556428, CURRENT=7632698969;
+const OBSERVED='2026-12-12T01:00:00.000Z';
+const OPEN_MARK='<!-- MCP_CONTINUITY_SELECTOR_V1 ';
+function selectorMarker(selector=SELECTOR, initial=PROGRAM, current=CURRENT) {
+  return OPEN_MARK+JSON.stringify({selector,programCommentId:initial,currentCommentId:current})+' -->';
+}
+function withSelector(marker=selectorMarker()) {
+  return old.map(f=>f.path===ROOT+P+'__CONTINUITY.md'
+    ? {...f,content:f.content+'\n'+marker+'\n'}:f);
+}
+const JOURNAL='https://api.github.com/repos/Patricked-code/MCP/issues/430';
+function programComment(id:number, body:string, overrides:Record<string, unknown>={}) {
+  return {id,issue_url:JOURNAL,user:{login:'Patricked-code',id:270385782},
+    created_at:'2026-12-11T18:00:00Z',updated_at:'2026-12-11T19:00:00Z',body,...overrides};
+}
+const initialProgram=programComment(PROGRAM,'# CC-V1\n**Identifiant unique d’entrée :** '+SELECTOR);
+const currentProgram=programComment(CURRENT,'# CC-V2\n**Identifiant d’entrée inchangé : '+SELECTOR+'.**\n'
+  +'**NEXT_ACTION_CURRENT (CC-V2, prévaut sur V1) :** qualifier le candidat OAuth existant, sans ressusciter A3.2.');
+const successor=programComment(7633000001,'### Checkpoint — '+SELECTOR+'\n'
+  +'**PROGRAMME_CURRENT_ID** : '+CURRENT+'\n'
+  +'**NEXT_ACTION_CURRENT** : reprendre le premier contrôle CC encore admissible.',{
+    created_at:'2026-12-11T19:10:00Z',updated_at:'2026-12-11T19:10:00Z'
+  });
+function scopedReader(files=withSelector(),prog=[initialProgram,currentProgram],checkpoints:Record<string,unknown>[]=[]):GithubContinuityReader {
+  const upstream=reader(files,false,checkpoints);
+  return async endpoint=>{
+    // Content reads must stay at the same canonical main SHA.
+    if(endpoint.includes('/contents/'))assert.ok(endpoint.endsWith('?ref='+SHA));
+    const comment=/^\/repos\/Patricked-code\/MCP\/issues\/comments\/(\d+)$/.exec(endpoint);
+    if(comment){
+      const match=prog.find(x=>x.id===Number(comment[1]));
+      return match?{ok:true,status:200,json:match}:{ok:false,status:404,json:null};
+    }
+    return upstream(endpoint);
+  };
+}
+
+test('registered CC selector reads both exact journal references and its own action, never root authority',async()=>{
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(),{observedAt:OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,P);
+  assert.equal(result.requestedSelector,SELECTOR);
+  assert.equal(result.sourceCommitSha,SHA);
+  assert.equal(result.documentarySelection?.selector,SELECTOR);
+  assert.deepEqual(result.documentarySelection?.programReferences.map(x=>x.id),
+    ['7631556428','7632698969']);
+  assert.ok(result.documentarySelection?.programReferences.every(x=>x.sourceVerification==='VERIFIED'&&x.claimsVerification==='DECLARED'));
+  assert.match(result.documentaryNextAction?.text??'',/qualifier le candidat OAuth existant/);
+  assert.ok(result.documentaryNextAction?.source.endsWith('#issuecomment-7632698969'));
+  assert.equal(result.documentaryNextAction?.verification,'DECLARED');
+  assert.equal(result.automaticExecutionAuthorized,false);
+  assert.equal(result.projectId,null);
+  assert.deepEqual(result.realTaskIds,[]);
+  assert.ok(result.blockers.includes('PROJECT_BINDING_NOT_ATTESTED'));
+});
+test('unknown documentary selector never falls back to root action or root tasks',async()=>{
+  const result=await recoverMissionFromGithub(P+'::NON-INSCRIT',scopedReader(),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.requestedSelector,P+'::NON-INSCRIT');
+  assert.equal(result.documentaryNextAction,null);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  assert.deepEqual(result.realTaskIds,[]);
+  assert.equal(result.documentarySelection,undefined);
+});
+test('unregistered selector, including a valid-looking selector with no marker, keeps all scoped authority absent',async()=>{
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(old),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.documentaryNextAction,null);
+  assert.equal(result.documentationIndex.length,0);
+});
+test('ambiguous registrations are not resolved by first or last match',async()=>{
+  const files=withSelector(selectorMarker()+'\n'+selectorMarker(SELECTOR,PROGRAM,CURRENT+1));
+  await assert.rejects(()=>recoverMissionFromGithub(SELECTOR,scopedReader(files),{observedAt:OBSERVED}),/CONTINUITY_SELECTOR_CONFLICT/);
+});
+test('malformed selectors are rejected without any GitHub requests',async()=>{
+  const deny:GithubContinuityReader=async()=>{throw Error('UNEXPECTED_NETWORK_REQUEST');};
+  for(const bad of [P+'::../CHILD',P+'::OTHER::SCOPE',P+'::',P+'::'+'A'.repeat(65),P+'::A%2fB']){
+    await assert.rejects(()=>recoverMissionFromGithub(bad,deny,{observedAt:OBSERVED}),/CONTINUITY_ID_INVALID/);
+  }
+});
+test('unverified initial or current program cannot produce a scoped next action',async()=>{
+  const examples=[
+    [currentProgram],
+    [initialProgram,{...currentProgram,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/441'}],
+    [initialProgram,{...currentProgram,user:{login:'unrelated',id:1}}],
+    [initialProgram,{...currentProgram,updated_at:'2027-01-01T00:00:00Z'}],
+    [initialProgram,{...currentProgram,body:'# Unrelated program '+P}],
+    [initialProgram,{...currentProgram,body:currentProgram.body+'-EXTRA\n**NEXT_ACTION_CURRENT** : ambiguous action'}]
+  ];
+  for(const bad of examples){
+    await assert.rejects(()=>recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),bad),{observedAt:OBSERVED}),
+      /CONTINUITY_SELECTOR_(?:JOURNAL_UNVERIFIED|ACTION_INVALID)/);
+  }
+});
+test('new exact-scope checkpoint advances only this program; parent and native child do not inherit it',async()=>{
+  const foreign={...successor,id:7633000002,body:successor.body.replace(SELECTOR,P+'::OTHER-SCOPE')};
+  const oldVersion={...successor,id:7633000003,body:successor.body.replace(String(CURRENT),String(PROGRAM))};
+  const spoof={...successor,id:7633000004,user:{login:'unknown-user'}};
+  const repoReader=scopedReader(withSelector(),[initialProgram,currentProgram],[successor,foreign,oldVersion,spoof]);
+  const selected=await recoverMissionFromGithub(SELECTOR,repoReader,{observedAt:OBSERVED});
+  assert.equal(selected.latestVerifiedCheckpoint?.id,'7633000001');
+  assert.deepEqual(selected.checkpointHistory.map(x=>x.id),['7633000001']);
+  assert.match(selected.documentaryNextAction?.text??'',/premier contrôle CC/);
+  const root=await recoverMissionFromGithub(P,repoReader,{observedAt:OBSERVED});
+  assert.equal(root.requestedSelector,undefined);
+  assert.equal(root.documentarySelection,undefined);
+  assert.equal(root.latestVerifiedCheckpoint,null);
+  assert.match(root.documentaryNextAction?.text??'',/P2: inspect GitRegistry/);
+  const childResult=await recoverMissionFromGithub(C,repoReader,{observedAt:OBSERVED});
+  assert.match(childResult.documentaryNextAction?.text??'',/child independent action/);
+  assert.equal(childResult.latestVerifiedCheckpoint,null);
+  assert.equal(childResult.automaticExecutionAuthorized,false);
+});
+
+test('marker in a fenced Markdown example is not an authoritative selector declaration',async()=>{
+  const examples=withSelector('```md\n'+selectorMarker()+'\n```');
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(examples),{observedAt:OBSERVED});
+  assert.equal(result.status,'NOT_FOUND');
+  assert.equal(result.documentaryNextAction,null);
+});
+test('a native child cannot use its parent journal through a composed selector',async()=>{
+  const childSelector=C+'::CONTINUITE-CONNEXIONS';
+  await assert.rejects(()=>recoverMissionFromGithub(childSelector,scopedReader(),{observedAt:OBSERVED}),
+    /CONTINUITY_SELECTOR_PARENT_REQUIRED/);
+});
+test('unavailable scoped checkpoint source preserves verified program references but not a stale recommended action',async()=>{
+  const upstream=scopedReader();
+  const failed:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/430/comments?')
+    ? {ok:false,status:403,json:null}:upstream(endpoint);
+  const result=await recoverMissionFromGithub(SELECTOR,failed,{observedAt:OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.documentarySelection?.programReferences.length,2);
+  assert.equal(result.documentaryNextAction,null);
+  assert.ok(result.blockers.includes('CHECKPOINT_SOURCE_INACCESSIBLE'));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('exact-scope successor with an ambiguous next action fails closed instead of falling back',async()=>{
+  const bad={...successor,body:successor.body+'\n**NEXT_ACTION_CURRENT** : wrong second action'};
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),[initialProgram,currentProgram],[bad]),{observedAt:OBSERVED});
+  assert.equal(result.documentaryNextAction,null);
+  assert.ok(result.blockers.includes('CONTINUITY_SELECTOR_ACTION_INVALID'));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('example NEXT_ACTION inside a fenced block cannot supersede the live documentary action',async()=>{
+  const sample={...currentProgram,body:currentProgram.body+'\n```md\n**NEXT_ACTION_CURRENT** : example only\n```\n'};
+  const result=await recoverMissionFromGithub(SELECTOR,scopedReader(withSelector(),[initialProgram,sample]),{observedAt:OBSERVED});
+  assert.match(result.documentaryNextAction?.text??'',/qualifier le candidat OAuth existant/);
+  assert.ok(!result.documentaryNextAction?.text.includes('example only'));
+});
+
+test('current-action heading followed by a conventional Markdown blank line returns the action body',async()=>{
+  const files=[...old,{path:ROOT+P+'__SUIVI.md',
+    content:'# SUIVI\n## NEXT_ACTION_CURRENT — D39 successor\n\n**Opération :** vérifier la recette froide puis les jointures.\n\n## Archive\nNever select this.'}];
+  const result=await recoverMissionFromGithub(P,reader(files),{observedAt:OBSERVED});
+  assert.match(result.documentaryNextAction?.text??'',/vérifier la recette froide puis les jointures/);
+  assert.ok(!result.documentaryNextAction?.text.includes('Never select this'));
+});
+
+test('actual registered MCP tool accepts the exact documentary selector via SDK and never grants execution',async()=>{
+  const {McpServer}=await import('@modelcontextprotocol/sdk/server/mcp.js');
+  const {Client}=await import('@modelcontextprotocol/sdk/client/index.js');
+  const {InMemoryTransport}=await import('@modelcontextprotocol/sdk/inMemory.js');
+  const {registerMissionContinuityReadTools}=await import('../src/tools/missionContinuity.js');
+  const server=new McpServer({name:'continuity-reader-fixture',version:'1.0.0'});
+  const client=new Client({name:'continuity-client-fixture',version:'1.0.0'});
+  const pair=InMemoryTransport.createLinkedPair();
+  registerMissionContinuityReadTools(server,scopedReader());
+  try{
+    await server.connect(pair[0]);
+    await client.connect(pair[1]);
+    const listed=await client.listTools();
+    const contract=listed.tools.find(tool=>tool.name==='mcp_rejoin_continuity');
+    assert.ok(contract,'existing native tool must be registered');
+    assert.equal(contract.annotations?.readOnlyHint,true);
+    const response=await client.callTool({name:'mcp_rejoin_continuity',
+      arguments:{continuityId:SELECTOR,historyLimit:5}});
+    assert.notEqual(response.isError,true);
+    const blocks=response.content as Array<{type:string;text?:string}>;
+    const answer=JSON.parse(blocks[0]!.text!);
+    assert.equal(answer.continuityId,P);
+    assert.equal(answer.requestedSelector,SELECTOR);
+    assert.equal(answer.automaticExecutionAuthorized,false);
+    assert.deepEqual(answer.realTaskIds,[]);
+    assert.match(answer.documentaryNextAction.text,/qualifier le candidat OAuth existant/);
+  }finally{
+    await client.close();
+    await server.close();
+  }
+});
+
+
+test('OSINT exact root reads #529 only and preserves declared claims and no grants',async()=>{
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__MISSION.md',content:'# OSINT'}];
+  const upstream=reader(docs);
+  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\n**NEXT_ACTION_CURRENT** : certify publisher'};
+  const calls:string[]=[];
+  const scoped:GithubContinuityReader=async endpoint=>{
+    calls.push(endpoint);
+    if(endpoint.startsWith('/repos/Patricked-code/MCP/issues/529/comments?'))return {ok:true,status:200,json:[checkpoint,{...checkpoint,id:7859286577,user:{login:'unknown-user'}}]};
+    return upstream(endpoint);
+  };
+  const result=await recoverMissionFromGithub(id,scoped,{observedAt:'2026-12-19T03:00:00Z'});
+  assert.equal(result.latestVerifiedCheckpoint?.id,'7859286576');
+  assert.equal(result.checkpointHistory.length,1);
+  assert.match(result.latestVerifiedCheckpoint?.source??'',/issues\/529#issuecomment-/);
+  assert.equal(result.latestVerifiedCheckpoint?.claimsVerification,'DECLARED');
+  assert.ok(!result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'));
+  assert.ok(!calls.some(x=>x.includes('/issues/430/comments?')));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+
+const REJOIN_ID='WT-MCP-REJOIN-CONTINUITY-20261219-01';
+const REJOIN_DIR='docs/projects/WT-PROJECT-MCP-001/chantiers/'+REJOIN_ID+'/';
+const rejoinFiles=[
+  {path:REJOIN_DIR+REJOIN_ID+'__CONTINUITY.md',content:'# Continuity\n<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"'+REJOIN_ID+'::COMMUNICATION","programCommentId":7874351288,"currentCommentId":7945183680} -->\n## NEXT_ACTION\nFusionner PR 559 et vérifier résolution Rejoin ID\n'},
+  {path:REJOIN_DIR+REJOIN_ID+'__SUIVI.md',content:'# Suivi\n## 2026-12-19\nCP-000 to CP-004 documented\n'}
+];
+test('Rejoin Continuity ID resolves once indexed in inventory',async()=>{
+  const result=await recoverMissionFromGithub(REJOIN_ID,reader(rejoinFiles),{observedAt:'2026-12-22T09:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.equal(result.projectUid,'WT-PROJECT-MCP-001');
+  assert.equal(result.parentContinuityId,null);
+  assert.equal(result.documentationIndex.length,2);
+  assert.ok(result.documentationIndex.some(x=>x.type==='CONTINUITY'));
+  assert.ok(result.documentationIndex.some(x=>x.type==='SUIVI'));
+  assert.match(result.documentaryNextAction?.text??'',/Fusionner PR 559/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('Rejoin selector ::COMMUNICATION resolves from CONTINUITY doc',async()=>{
+  const selectorToken=REJOIN_ID+'::COMMUNICATION';
+  const baseReader=reader(rejoinFiles);
+  const selectorReader:GithubContinuityReader=async(endpoint)=>{
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7874351288')
+      return {ok:true,status:200,json:{id:7874351288,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-19T10:00:00Z',updated_at:'2026-12-19T10:00:00Z',
+        body:'CP-000 '+selectorToken+' constitution documentaire\nNEXT_ACTION_CURRENT: initial setup'}};
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7945183680')
+      return {ok:true,status:200,json:{id:7945183680,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-22T09:21:00Z',updated_at:'2026-12-22T09:21:00Z',
+        body:'REJOIN-CP-009 '+selectorToken+' ACK REJOIN-ENV-ROUNDTRIP-20261222-01\nNEXT_ACTION_CURRENT: merge PR 559 and verify resolution'}};
+    return baseReader(endpoint);
+  };
+  const result=await recoverMissionFromGithub(selectorToken,selectorReader,{observedAt:'2026-12-22T10:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.ok(result.documentationIndex.length>=1);
+});
+
+test('alias resolution redirects short ID to canonical continuity ID', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const ALIAS = 'REJOIN-CONTINUITY-2';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->\n## NEXT_ACTION\nAlias test action\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const aliasReader = reader(rejoinFiles);
+  const result = await recoverMissionFromGithub(ALIAS, aliasReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.continuityId, REJOIN_ID);
+  assert.ok(result.documentationIndex.length >= 1);
+  assert.match(result.documentaryNextAction?.text ?? '', /Alias test action/);
+});
+
+test('unknown alias returns NOT_FOUND', async () => {
+  const result = await recoverMissionFromGithub('UNKNOWN-ALIAS-99', reader(), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'NOT_FOUND');
+});
+
+test('self-alias cycle guard prevents infinite recursion', async () => {
+  const cycleRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CYCLE-TEST-20261222-01/';
+  const cycleFiles = [
+    {
+      path: cycleRoot + 'WT-CYCLE-TEST-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"SELF-LOOP-ALIAS","aliases":["SELF-LOOP-ALIAS"]} -->\n# Continuity\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('SELF-LOOP-ALIAS', reader(cycleFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+});
+
+test('ambiguous alias with multiple targets returns NOT_FOUND with AMBIGUOUS reason', async () => {
+  const root1 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-A-20261222-01/';
+  const root2 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-B-20261222-01/';
+  const ambiguousFiles = [
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-A-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-B-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__SUIVI.md',
+      content: '# Suivi A\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__SUIVI.md',
+      content: '# Suivi B\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('AMBIG-ALIAS', reader(ambiguousFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+  assert.ok(r.missingAuthorities.some(a => a.includes('AMBIGUOUS')));
+});
+
+test('alias recursion depth limited to 1', async () => {
+  // A→B: CHAIN-START aliases to PHANTOM-TARGET-A which doesn't exist as a path
+  // PHANTOM-TARGET-A aliases to PHANTOM-TARGET-B — depth would be 2, triggering cycle guard
+  const rootA = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-A-20261222-01/';
+  const rootB = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-B-20261222-01/';
+  const chainFiles = [
+    {
+      path: rootA + 'WT-CHAIN-HOST-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-A-20261222","aliases":["CHAIN-START-TEST"]} -->\n# Continuity\n'
+    },
+    {
+      path: rootB + 'WT-CHAIN-HOST-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-B-20261222","aliases":["PHANTOM-TARGET-A-20261222"]} -->\n# Continuity\n'
+    }
+  ];
+  await assert.rejects(
+    () => recoverMissionFromGithub('CHAIN-START-TEST', reader(chainFiles), { observedAt: '2026-12-22T10:00:00Z' }),
+    { message: 'CONTINUITY_ALIAS_CYCLE_DETECTED' }
+  );
+});
+
+test('journal override from MCP_CONTINUITY_JOURNAL_V1 routes checkpoint reads to declared issue', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->\n## NEXT_ACTION\nJournal test\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const journalComments = [{
+    id: 9999001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:00:00Z', updated_at: '2026-12-22T08:00:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: journal override verified'
+  }];
+  let journalIssueHit = false;
+  const journalReader: GithubContinuityReader = async endpoint => {
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      journalIssueHit = true;
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? journalComments : [] };
+    }
+    return reader(rejoinFiles)(endpoint);
+  };
+  const result = await recoverMissionFromGithub(REJOIN_ID, journalReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.ok(journalIssueHit, 'should read checkpoints from issue 430');
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.checkpointHistory.length, 1);
+  assert.match(result.checkpointHistory[0]!.documentaryNextAction ?? '', /journal override verified/);
+});
+
+test('cold restart Rejoin Continuity: full pipeline with selector, alias, journal and checkpoint', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const SELECTOR = REJOIN_ID + '::COMMUNICATION';
+  const root = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const files = [
+    {
+      path: root + REJOIN_ID + '__CONTINUITY.md',
+      content: [
+        '# Rejoin Continuity 2 — Canonical Resume',
+        '<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"' + SELECTOR + '","programCommentId":7874351288,"currentCommentId":9900001} -->',
+        '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->',
+        '<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->',
+        '## NEXT_ACTION',
+        'Cold restart: verify selector resolution and checkpoint extraction',
+      ].join('\n')
+    },
+    {
+      path: root + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi Rejoin\n## État courant\n2T/11PE/19A au CP-010\n'
+    }
+  ];
+  const programComment = {
+    id: 7874351288, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-19T10:00:00Z', updated_at: '2026-12-19T10:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 7874351288\nNEXT_ACTION_CURRENT: Initial program setup\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const currentComment = {
+    id: 9900001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T09:00:00Z', updated_at: '2026-12-22T09:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 9900001\nNEXT_ACTION_CURRENT: Resume from CP-010\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const rootCheckpoint = {
+    id: 9900002, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:30:00Z', updated_at: '2026-12-22T08:30:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: Merge PR 559 and verify resolution'
+  };
+  const commentById: Record<number, unknown> = { 7874351288: programComment, 9900001: currentComment };
+  const coldReader: GithubContinuityReader = async endpoint => {
+    const singleMatch = endpoint.match(/\/repos\/Patricked-code\/MCP\/issues\/comments\/(\d+)$/);
+    if (singleMatch) {
+      const c = commentById[Number(singleMatch[1])];
+      return c ? { ok: true, status: 200, json: c } : { ok: false, status: 404, json: null };
+    }
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? [rootCheckpoint, currentComment] : [] };
+    }
+    return reader(files)(endpoint);
+  };
+
+  // 1. Direct resolution by canonical ID
+  const direct = await recoverMissionFromGithub(REJOIN_ID, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(direct.status, 'PARTIAL');
+  assert.equal(direct.continuityId, REJOIN_ID);
+  assert.ok(direct.documentationIndex.length >= 2, 'should index CONTINUITY + SUIVI');
+  assert.ok(direct.checkpointHistory.length >= 1, 'should extract root checkpoint');
+  assert.match(direct.documentaryNextAction?.text ?? '', /Cold restart.*selector/);
+
+  // 2. Alias resolution redirects to canonical
+  const aliased = await recoverMissionFromGithub('REJOIN-CONTINUITY-2', coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(aliased.status, 'PARTIAL');
+  assert.equal(aliased.continuityId, REJOIN_ID);
+
+  // 3. Selector resolution
+  const selected = await recoverMissionFromGithub(SELECTOR, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(selected.status, 'PARTIAL');
+  assert.equal(selected.continuityId, REJOIN_ID);
+  assert.match(selected.documentaryNextAction?.text ?? '', /Resume from CP-010/);
 });

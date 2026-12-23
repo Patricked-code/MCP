@@ -1,5 +1,9 @@
 # AGENTS.md — Registre synthétique des agents
 
+## Point d’entrée de connaissance globale MCP
+
+Avant toute reconstruction générale, consulter la projection de lecture [`mcp/state/current/knowledge/START_HERE.md`](https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/START_HERE.md) et son manifeste `CURRENT_STATE.json`. Vérifier le SHA source contre `main`, les empreintes des index et les limites de couverture. Si la projection est absente, périmée ou non vérifiable, revenir aux autorités existantes ; ne jamais déduire une admission. Pour un projet/chantier nommé par ID, appeler la résolution native `mcp_rejoin_continuity` après le bootstrap live et conserver les résultats PARTIAL/UNKNOWN. Utiliser les index pour cibler les lectures, sans supprimer les vérifications obligatoires de gouvernance, ownership, collisions, contrats et tests. La branche de connaissance n’est jamais une branche de déploiement. Elle ne contient pas la mémoire opérationnelle privée et ne crée aucune permission.
+
 ## INTAKE global — arrivée GitHub → MCP → point de choix
 
 **Porte d'entrée universelle, avant tout mode de travail.** Dès qu'un agent reçoit « Connecte-toi à Patricked-code/MCP », il applique ce parcours **dans l'ordre, sans intervention manuelle intermédiaire si les accès et autorisations existent déjà**. Ce protocole complète l'INTAKE historique décrit plus bas ; il ne crée ni troisième voie d'attribution des travaux, ni second moteur, ni droit supplémentaire. Source de gouvernance : [issue MCP globale #235](https://github.com/Patricked-code/MCP/issues/235).
