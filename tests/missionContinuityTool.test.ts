@@ -468,3 +468,255 @@ test('actual registered MCP tool accepts the exact documentary selector via SDK 
     await server.close();
   }
 });
+
+
+test('OSINT exact root reads #529 only and preserves declared claims and no grants',async()=>{
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__MISSION.md',content:'# OSINT'}];
+  const upstream=reader(docs);
+  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\n**NEXT_ACTION_CURRENT** : certify publisher'};
+  const calls:string[]=[];
+  const scoped:GithubContinuityReader=async endpoint=>{
+    calls.push(endpoint);
+    if(endpoint.startsWith('/repos/Patricked-code/MCP/issues/529/comments?'))return {ok:true,status:200,json:[checkpoint,{...checkpoint,id:7859286577,user:{login:'unknown-user'}}]};
+    return upstream(endpoint);
+  };
+  const result=await recoverMissionFromGithub(id,scoped,{observedAt:'2026-12-19T03:00:00Z'});
+  assert.equal(result.latestVerifiedCheckpoint?.id,'7859286576');
+  assert.equal(result.checkpointHistory.length,1);
+  assert.match(result.latestVerifiedCheckpoint?.source??'',/issues\/529#issuecomment-/);
+  assert.equal(result.latestVerifiedCheckpoint?.claimsVerification,'DECLARED');
+  assert.ok(!result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'));
+  assert.ok(!calls.some(x=>x.includes('/issues/430/comments?')));
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+
+const REJOIN_ID='WT-MCP-REJOIN-CONTINUITY-20261219-01';
+const REJOIN_DIR='docs/projects/WT-PROJECT-MCP-001/chantiers/'+REJOIN_ID+'/';
+const rejoinFiles=[
+  {path:REJOIN_DIR+REJOIN_ID+'__CONTINUITY.md',content:'# Continuity\n<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"'+REJOIN_ID+'::COMMUNICATION","programCommentId":7874351288,"currentCommentId":7945183680} -->\n## NEXT_ACTION\nFusionner PR 559 et vérifier résolution Rejoin ID\n'},
+  {path:REJOIN_DIR+REJOIN_ID+'__SUIVI.md',content:'# Suivi\n## 2026-12-19\nCP-000 to CP-004 documented\n'}
+];
+test('Rejoin Continuity ID resolves once indexed in inventory',async()=>{
+  const result=await recoverMissionFromGithub(REJOIN_ID,reader(rejoinFiles),{observedAt:'2026-12-22T09:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.equal(result.projectUid,'WT-PROJECT-MCP-001');
+  assert.equal(result.parentContinuityId,null);
+  assert.equal(result.documentationIndex.length,2);
+  assert.ok(result.documentationIndex.some(x=>x.type==='CONTINUITY'));
+  assert.ok(result.documentationIndex.some(x=>x.type==='SUIVI'));
+  assert.match(result.documentaryNextAction?.text??'',/Fusionner PR 559/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+});
+test('Rejoin selector ::COMMUNICATION resolves from CONTINUITY doc',async()=>{
+  const selectorToken=REJOIN_ID+'::COMMUNICATION';
+  const baseReader=reader(rejoinFiles);
+  const selectorReader:GithubContinuityReader=async(endpoint)=>{
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7874351288')
+      return {ok:true,status:200,json:{id:7874351288,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-19T10:00:00Z',updated_at:'2026-12-19T10:00:00Z',
+        body:'CP-000 '+selectorToken+' constitution documentaire\nNEXT_ACTION_CURRENT: initial setup'}};
+    if(endpoint==='/repos/Patricked-code/MCP/issues/comments/7945183680')
+      return {ok:true,status:200,json:{id:7945183680,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/430',
+        user:{login:'Patricked-code',id:270385782},created_at:'2026-12-22T09:21:00Z',updated_at:'2026-12-22T09:21:00Z',
+        body:'REJOIN-CP-009 '+selectorToken+' ACK REJOIN-ENV-ROUNDTRIP-20261222-01\nNEXT_ACTION_CURRENT: merge PR 559 and verify resolution'}};
+    return baseReader(endpoint);
+  };
+  const result=await recoverMissionFromGithub(selectorToken,selectorReader,{observedAt:'2026-12-22T10:00:00Z'});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,REJOIN_ID);
+  assert.ok(result.documentationIndex.length>=1);
+});
+
+test('alias resolution redirects short ID to canonical continuity ID', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const ALIAS = 'REJOIN-CONTINUITY-2';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->\n## NEXT_ACTION\nAlias test action\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const aliasReader = reader(rejoinFiles);
+  const result = await recoverMissionFromGithub(ALIAS, aliasReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.continuityId, REJOIN_ID);
+  assert.ok(result.documentationIndex.length >= 1);
+  assert.match(result.documentaryNextAction?.text ?? '', /Alias test action/);
+});
+
+test('unknown alias returns NOT_FOUND', async () => {
+  const result = await recoverMissionFromGithub('UNKNOWN-ALIAS-99', reader(), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(result.status, 'NOT_FOUND');
+});
+
+test('self-alias cycle guard prevents infinite recursion', async () => {
+  const cycleRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CYCLE-TEST-20261222-01/';
+  const cycleFiles = [
+    {
+      path: cycleRoot + 'WT-CYCLE-TEST-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"SELF-LOOP-ALIAS","aliases":["SELF-LOOP-ALIAS"]} -->\n# Continuity\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('SELF-LOOP-ALIAS', reader(cycleFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+});
+
+test('ambiguous alias with multiple targets returns NOT_FOUND with AMBIGUOUS reason', async () => {
+  const root1 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-A-20261222-01/';
+  const root2 = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-B-20261222-01/';
+  const ambiguousFiles = [
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-A-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-B-20261222-01","aliases":["AMBIG-ALIAS"]} -->\n# Continuity\n'
+    },
+    {
+      path: root1 + 'WT-TARGET-A-20261222-01__SUIVI.md',
+      content: '# Suivi A\n'
+    },
+    {
+      path: root2 + 'WT-TARGET-B-20261222-01__SUIVI.md',
+      content: '# Suivi B\n'
+    }
+  ];
+  const r = await recoverMissionFromGithub('AMBIG-ALIAS', reader(ambiguousFiles), { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(r.status, 'NOT_FOUND');
+  assert.ok(r.missingAuthorities.some(a => a.includes('AMBIGUOUS')));
+});
+
+test('alias recursion depth limited to 1', async () => {
+  // A→B: CHAIN-START aliases to PHANTOM-TARGET-A which doesn't exist as a path
+  // PHANTOM-TARGET-A aliases to PHANTOM-TARGET-B — depth would be 2, triggering cycle guard
+  const rootA = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-A-20261222-01/';
+  const rootB = 'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-CHAIN-HOST-B-20261222-01/';
+  const chainFiles = [
+    {
+      path: rootA + 'WT-CHAIN-HOST-A-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-A-20261222","aliases":["CHAIN-START-TEST"]} -->\n# Continuity\n'
+    },
+    {
+      path: rootB + 'WT-CHAIN-HOST-B-20261222-01__CONTINUITY.md',
+      content: '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"PHANTOM-TARGET-B-20261222","aliases":["PHANTOM-TARGET-A-20261222"]} -->\n# Continuity\n'
+    }
+  ];
+  await assert.rejects(
+    () => recoverMissionFromGithub('CHAIN-START-TEST', reader(chainFiles), { observedAt: '2026-12-22T10:00:00Z' }),
+    { message: 'CONTINUITY_ALIAS_CYCLE_DETECTED' }
+  );
+});
+
+test('journal override from MCP_CONTINUITY_JOURNAL_V1 routes checkpoint reads to declared issue', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const rejoinRoot = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const rejoinFiles = [
+    {
+      path: rejoinRoot + REJOIN_ID + '__CONTINUITY.md',
+      content: '# Continuity\n<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->\n## NEXT_ACTION\nJournal test\n'
+    },
+    {
+      path: rejoinRoot + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi\n'
+    }
+  ];
+  const journalComments = [{
+    id: 9999001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:00:00Z', updated_at: '2026-12-22T08:00:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: journal override verified'
+  }];
+  let journalIssueHit = false;
+  const journalReader: GithubContinuityReader = async endpoint => {
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      journalIssueHit = true;
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? journalComments : [] };
+    }
+    return reader(rejoinFiles)(endpoint);
+  };
+  const result = await recoverMissionFromGithub(REJOIN_ID, journalReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.ok(journalIssueHit, 'should read checkpoints from issue 430');
+  assert.equal(result.status, 'PARTIAL');
+  assert.equal(result.checkpointHistory.length, 1);
+  assert.match(result.checkpointHistory[0]!.documentaryNextAction ?? '', /journal override verified/);
+});
+
+test('cold restart Rejoin Continuity: full pipeline with selector, alias, journal and checkpoint', async () => {
+  const REJOIN_ID = 'WT-MCP-REJOIN-CONTINUITY-20261219-01';
+  const SELECTOR = REJOIN_ID + '::COMMUNICATION';
+  const root = 'docs/projects/WT-PROJECT-MCP-001/chantiers/' + REJOIN_ID + '/';
+  const files = [
+    {
+      path: root + REJOIN_ID + '__CONTINUITY.md',
+      content: [
+        '# Rejoin Continuity 2 — Canonical Resume',
+        '<!-- MCP_CONTINUITY_SELECTOR_V1 {"selector":"' + SELECTOR + '","programCommentId":7874351288,"currentCommentId":9900001} -->',
+        '<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"' + REJOIN_ID + '","aliases":["REJOIN-CONTINUITY-2","WT-REJOIN-2"]} -->',
+        '<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":430} -->',
+        '## NEXT_ACTION',
+        'Cold restart: verify selector resolution and checkpoint extraction',
+      ].join('\n')
+    },
+    {
+      path: root + REJOIN_ID + '__SUIVI.md',
+      content: '# Suivi Rejoin\n## État courant\n2T/11PE/19A au CP-010\n'
+    }
+  ];
+  const programComment = {
+    id: 7874351288, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-19T10:00:00Z', updated_at: '2026-12-19T10:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 7874351288\nNEXT_ACTION_CURRENT: Initial program setup\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const currentComment = {
+    id: 9900001, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T09:00:00Z', updated_at: '2026-12-22T09:00:00Z',
+    body: '### Checkpoint — ' + SELECTOR + '\n**PROGRAMME_CURRENT_ID** : 9900001\nNEXT_ACTION_CURRENT: Resume from CP-010\n',
+    issue_url: 'https://api.github.com/repos/Patricked-code/MCP/issues/430'
+  };
+  const rootCheckpoint = {
+    id: 9900002, user: { login: 'Patricked-code', id: 270385782 },
+    created_at: '2026-12-22T08:30:00Z', updated_at: '2026-12-22T08:30:00Z',
+    body: '# checkpoint ' + REJOIN_ID + '\nNEXT_ACTION_CURRENT: Merge PR 559 and verify resolution'
+  };
+  const commentById: Record<number, unknown> = { 7874351288: programComment, 9900001: currentComment };
+  const coldReader: GithubContinuityReader = async endpoint => {
+    const singleMatch = endpoint.match(/\/repos\/Patricked-code\/MCP\/issues\/comments\/(\d+)$/);
+    if (singleMatch) {
+      const c = commentById[Number(singleMatch[1])];
+      return c ? { ok: true, status: 200, json: c } : { ok: false, status: 404, json: null };
+    }
+    if (endpoint.startsWith('/repos/Patricked-code/MCP/issues/430/comments?')) {
+      const page = Number(new URL('https://x.invalid' + endpoint).searchParams.get('page') || '1');
+      return { ok: true, status: 200, json: page === 1 ? [rootCheckpoint, currentComment] : [] };
+    }
+    return reader(files)(endpoint);
+  };
+
+  // 1. Direct resolution by canonical ID
+  const direct = await recoverMissionFromGithub(REJOIN_ID, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(direct.status, 'PARTIAL');
+  assert.equal(direct.continuityId, REJOIN_ID);
+  assert.ok(direct.documentationIndex.length >= 2, 'should index CONTINUITY + SUIVI');
+  assert.ok(direct.checkpointHistory.length >= 1, 'should extract root checkpoint');
+  assert.match(direct.documentaryNextAction?.text ?? '', /Cold restart.*selector/);
+
+  // 2. Alias resolution redirects to canonical
+  const aliased = await recoverMissionFromGithub('REJOIN-CONTINUITY-2', coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(aliased.status, 'PARTIAL');
+  assert.equal(aliased.continuityId, REJOIN_ID);
+
+  // 3. Selector resolution
+  const selected = await recoverMissionFromGithub(SELECTOR, coldReader, { observedAt: '2026-12-22T10:00:00Z' });
+  assert.equal(selected.status, 'PARTIAL');
+  assert.equal(selected.continuityId, REJOIN_ID);
+  assert.match(selected.documentaryNextAction?.text ?? '', /Resume from CP-010/);
+});

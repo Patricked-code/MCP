@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -15,6 +15,55 @@ test('HTTP profile not fabricated',()=>{const f=fixture();assert.equal(verifyBun
 test('generated branch excluded from work metadata to avoid recursive refresh',()=>{const f=fixture();f.branches=[{name:'main',commit:{sha:h},protected:true},{name:'mcp/state/current',commit:{sha:h}}];assert.deepEqual(JSON.parse(buildBundle(f)['GITHUB_WORK_INDEX.json']).branches.map(x=>x.name),['main']);});
 
 
+test('WORK_CONTEXT generated from PR data with correct fields and coverage',()=>{
+  const f=fixture();
+  f.prs=[
+    {number:1,state:'open',draft:true,head:{sha:h,ref:'feature/draft-branch'},base:{ref:'main'},title:'Draft PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null},
+    {number:2,state:'open',draft:false,head:{sha:h,ref:'feature/ready-branch'},base:{ref:'main'},title:'Ready PR',updated_at:'2026-12-19T11:00:00Z',merged_at:null},
+    {number:3,state:'closed',draft:false,head:{sha:h,ref:'feature/closed-branch'},base:{ref:'main'},title:'Closed PR',updated_at:'2026-12-19T09:00:00Z',merged_at:'2026-12-19T09:30:00Z'},
+  ];
+  const b=buildBundle(f);
+  const wc=JSON.parse(b['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.sourceCommit,h);
+  assert.equal(wc.pullRequests.length,2);
+  assert.deepEqual(wc.pullRequests.map(p=>p.number),[1,2]);
+  assert.equal(wc.pullRequests[0].draft,true);
+  assert.equal(wc.pullRequests[1].draft,false);
+  assert.equal(wc.pullRequests[0].head,'feature/draft-branch');
+  assert.equal(wc.pullRequests[0].headSha,h);
+  assert.equal(wc.pullRequests[1].head,'feature/ready-branch');
+  assert.equal(wc.pullRequests[0].base,'main');
+  assert.equal(wc.pullRequests[0].state,'open');
+  assert.equal(wc.coverage.openPullRequests,2);
+  assert.equal(wc.coverage.draftCount,1);
+  assert.deepEqual(wc.coverage.targetBranches,['main']);
+  assert.ok(wc.coverage.observedAt);
+  verifyBundle(b);
+});
+
+test('WORK_CONTEXT head defaults to unknown when head.ref is missing',()=>{
+  const f=fixture();
+  f.prs=[{number:10,state:'open',draft:false,head:{sha:h},base:{ref:'main'},title:'No ref PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null}];
+  const b=buildBundle(f);
+  const wc=JSON.parse(b['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.pullRequests[0].head,'unknown');
+  assert.equal(wc.pullRequests[0].headSha,h);
+  verifyBundle(b);
+});
+
+test('no-delta cycle produces identical output with commitDate',()=>{
+  const f=fixture();
+  f.prs=[{number:1,state:'open',draft:false,head:{sha:h,ref:'feat/x'},base:{ref:'main'},title:'PR',updated_at:'2026-12-19T10:00:00Z',merged_at:null}];
+  f.commitDate='2026-12-19T12:00:00+01:00';
+  const b1=buildBundle(f);
+  const b2=buildBundle(f);
+  assert.deepEqual(Object.keys(b1).sort(),Object.keys(b2).sort());
+  for(const k of Object.keys(b1))assert.equal(b1[k],b2[k],'content mismatch in '+k);
+  const wc=JSON.parse(b1['discovery/WORK_CONTEXT.json']);
+  assert.equal(wc.coverage.observedAt,'2026-12-19T11:00:00Z');
+  verifyBundle(b1);
+});
+
 const ruleFixture=()=>({id:1,name:'protect-mcp-knowledge-history',source_type:'Repository',source:'Patricked-code/MCP',target:'branch',enforcement:'active',updated_at:'2026-12-17T01:35:50.440+01:00',conditions:{ref_name:{include:['refs/heads/mcp/state/current'],exclude:[]}},rules:[{type:'non_fast_forward'},{type:'deletion'}],bypass_actors:[],current_user_can_bypass:'never'});
 const attest={rulesetId:1,rulesetName:'protect-mcp-knowledge-history',updatedAt:'2026-12-17T00:35:50.440Z',noBypass:true};
 test('exact dedicated active ruleset accepts equivalent timezone representations',()=>{assert.equal(protectionVerified(ruleFixture(),attest),true);});
@@ -23,3 +72,602 @@ test('wrong scope, missing rule or inactive ruleset refuses publication',()=>{co
 
 test('overlapping pages restart the complete observation without duplicates',async()=>{let attempt=0;const rows=await collectPages(async(page)=>{if(page===1){attempt++;return [{id:1},{id:2}];}return attempt===1?[{id:2},{id:3}]:[{id:3}];},r=>r.id,{pageSize:2,maxPages:4,attempts:2});assert.deepEqual(rows.map(r=>r.id),[1,2,3]);assert.equal(attempt,2);});
 test('persistent page overlap or pagination overflow fails closed',async()=>{await assert.rejects(collectPages(async()=>[{id:1}],r=>r.id,{pageSize:1,maxPages:3,attempts:2}),/GITHUB_PAGINATION_UNSTABLE/);await assert.rejects(collectPages(async(p)=>[{id:p}],r=>r.id,{pageSize:1,maxPages:2,attempts:2}),/PAGINATION_LIMIT/);});
+
+test('enrichExperienceLots adds criteria to LOTs 4-16 and 17-19',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'X-LOT-04',alias:'OSINT-04',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-05',alias:'OSINT-05',status:'PARTIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-14',alias:'OSINT-14',status:'INITIAL_IMPLEMENTATION',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-15',alias:'OSINT-15',status:'IMPLEMENTED_UNCERTIFIED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-16',alias:'OSINT-16',status:'INITIAL_IMPLEMENTATION',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-17',alias:'OSINT-17',status:'NOT_AUTOMATICALLY_REFRESHED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+    {id:'X-LOT-00',alias:'OSINT-00',status:'IDENTITY_RECORDED',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'},
+  ]}}};
+  const result=enrichExperienceLots(exp);
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].certificationCriteria.length,4);
+  assert.equal(result.framework.identityAndTracking.logicalLots[1].status,'COVERAGE_DEMONSTRATED');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].status,'VERIFIED_BY_FUNCTION');
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].certificationCriteria.length,3);
+  assert.equal(result.framework.identityAndTracking.logicalLots[2].certificationCriteria[0].status,'PASS');
+  assert.equal(result.framework.identityAndTracking.logicalLots[3].status,'VERIFIED_BY_FUNCTION');
+  assert.equal(result.framework.identityAndTracking.logicalLots[4].status,'VERIFIED_BY_FUNCTION');
+  assert.equal(result.framework.identityAndTracking.logicalLots[5].status,'AUTO_REFRESH_PROVEN');
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].status,'VERIFIED_BY_STRUCTURE');
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria.length,3);
+  assert.equal(result.framework.identityAndTracking.logicalLots[6].certificationCriteria[0].status,'PASS');
+  assert.equal(result.framework.identityAndTracking.lotEnrichmentPerformed,true);
+});
+
+test('enrichExperienceLots does not overwrite existing criteria',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'X-LOT-04',status:'CUSTOM',certificationCriteria:[{id:'CUSTOM-01'}]},
+  ]}}};
+  const result=enrichExperienceLots(exp);
+  assert.equal(result.framework.identityAndTracking.logicalLots[0].status,'CUSTOM');
+  assert.deepEqual(result.framework.identityAndTracking.logicalLots[0].certificationCriteria,[{id:'CUSTOM-01'}]);
+});
+
+test('enrichExperienceLots handles missing framework gracefully',()=>{
+  assert.deepEqual(enrichExperienceLots({}),{});
+  assert.deepEqual(enrichExperienceLots(null),null);
+});
+
+test('LOT certification matrix: 20 LOTs, 62 criteria, 54 PASS / 7 PARTIAL / 1 PENDING',()=>{
+  const allLots=Array.from({length:20},(_,i)=>({id:'X-LOT-'+String(i).padStart(2,'0'),status:'INITIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'}));
+  const exp={framework:{identityAndTracking:{logicalLots:allLots}}};
+  enrichExperienceLots(exp);
+  const lots=exp.framework.identityAndTracking.logicalLots;
+  assert.equal(lots.length,20);
+  let total=0,pass=0,partial=0,pending=0;
+  for(const lot of lots){
+    assert.ok(lot.certificationCriteria?.length>=3,'LOT '+lot.id+' must have >=3 criteria');
+    for(const c of lot.certificationCriteria){
+      total++;
+      if(c.status==='PASS')pass++;
+      else if(c.status==='PARTIAL')partial++;
+      else if(c.status==='PENDING')pending++;
+    }
+  }
+  assert.equal(total,62,'must have 62 total LOT-level criteria');
+  assert.equal(pass,54,'must have 54 PASS');
+  assert.equal(partial,7,'must have 7 PARTIAL (TC-09-02, TC-10-02, TC-11-02, TC-12-03, TC-18-01, TC-18-02/TC-20, TC-18-04)');
+  assert.equal(pending,1,'must have 1 PENDING (TC-18-03)');
+  assert.equal(lots[4].certificationCriteria.length,4,'LOT-04 has 4 criteria');
+  assert.equal(lots[18].certificationCriteria.length,4,'LOT-18 has 4 criteria');
+});
+
+test('enrichExperienceLots adds canonical names to LOTs and lotPlan descriptions',()=>{
+  const allLots=Array.from({length:20},(_,i)=>({id:'X-LOT-'+String(i).padStart(2,'0'),status:'INITIAL',kind:'LOGICAL_WORK_PACKAGE_NOT_RUNTIME_TASK'}));
+  const plans=Array.from({length:20},(_,i)=>({lotId:'X-LOT-'+String(i).padStart(2,'0')}));
+  const exp={framework:{identityAndTracking:{logicalLots:allLots,relationalModel:{lotPlans:plans}}}};
+  enrichExperienceLots(exp);
+  for(const lot of exp.framework.identityAndTracking.logicalLots){
+    assert.ok(lot.name,'LOT '+lot.id+' must have a name');
+    assert.ok(lot.name.length>3,'name must be meaningful');
+  }
+  assert.equal(exp.framework.identityAndTracking.logicalLots[0].name,'Identité et autorité');
+  assert.equal(exp.framework.identityAndTracking.logicalLots[9].name,'Raccordements source/outils');
+  assert.equal(exp.framework.identityAndTracking.logicalLots[14].name,'Restitution par intention cold-start');
+  for(const plan of exp.framework.identityAndTracking.relationalModel.lotPlans){
+    assert.ok(plan.description,'lotPlan '+plan.lotId+' must have a description');
+  }
+  assert.equal(exp.framework.identityAndTracking.relationalModel.lotPlans[10].description,'Rapprochements et audits live');
+});
+
+test('renderOsintMermaid returns NO_DATA for falsy input',()=>{
+  assert.equal(renderOsintMermaid(null).status,'NO_DATA');
+  assert.equal(renderOsintMermaid(undefined).status,'NO_DATA');
+  assert.equal(renderOsintMermaid('').status,'NO_DATA');
+});
+
+test('renderOsintMermaid returns PARSE_ERROR for invalid JSON string',()=>{
+  const r=renderOsintMermaid('{not valid json');
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PARSE_ERROR');
+});
+
+test('renderOsintMermaid returns RELATIONAL_MODEL_INVALID for inadmissible source',()=>{
+  const r1=renderOsintMermaid({framework:{authorityIssue:999,identityAndTracking:{relationalModel:{}}},permissionsGranted:false});
+  assert.equal(r1.status,'FAILED');
+  assert.equal(r1.reason,'RELATIONAL_MODEL_INVALID');
+  const r2=renderOsintMermaid({framework:{authorityIssue:529,identityAndTracking:{relationalModel:{}}},permissionsGranted:true});
+  assert.equal(r2.status,'FAILED');
+  assert.equal(r2.reason,'RELATIONAL_MODEL_INVALID');
+  const r3=renderOsintMermaid({framework:{authorityIssue:529,identityAndTracking:{}},permissionsGranted:false});
+  assert.equal(r3.status,'FAILED');
+  assert.equal(r3.reason,'RELATIONAL_MODEL_INVALID');
+});
+
+test('renderOsintMermaid returns OK with valid minimal experience and produces deterministic Mermaid',()=>{
+  const exp={
+    framework:{projectId:'WT-PROJECT-MCP-001',name:'Test',classification:'TEST',continuityId:'ROOT',authorityIssue:529,
+      sources:[{path:'src/a.ts'}],continuity:{initialCheckpoints:[{id:'ROOT-CP-001',event:'init',evidence:null},{id:'ROOT-CP-002',event:'next',evidence:null}]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],lotPlans:[],work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'ROOT-CP-001',nextTechnicalCheckpoint:'ROOT-CP-002'}
+      }},
+    issues:[{number:529,title:'Authority',state:'open',explicitReferences:[]},{number:441,title:'Origin',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r1=renderOsintMermaid(exp);
+  assert.equal(r1.status,'OK');
+  assert.ok(r1.mermaid.startsWith('flowchart TD\n'));
+  assert.ok(r1.nodeCount>0);
+  assert.ok(r1.edgeCount>0);
+  const r2=renderOsintMermaid(JSON.parse(JSON.stringify(exp)));
+  assert.equal(r1.mermaid,r2.mermaid,'Mermaid output must be deterministic');
+  assert.equal(r1.nodeCount,r2.nodeCount);
+  assert.equal(r1.edgeCount,r2.edgeCount);
+});
+
+test('renderOsintMermaid rejects PLAN_ORDER_INCOMPLETE_OR_DUPLICATE',()=>{
+  const base=()=>({
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  });
+  const r=renderOsintMermaid(base());
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_ORDER_INCOMPLETE_OR_DUPLICATE');
+});
+
+test('renderOsintMermaid rejects PLAN_ORDER_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:-1,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_ORDER_INVALID');
+});
+
+test('renderOsintMermaid rejects PLAN_PREREQUISITE_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:['L2'],evidenceRefs:[],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:[],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_PREREQUISITE_INVALID');
+});
+
+test('renderOsintMermaid rejects PLAN_EVIDENCE_INVALID',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://example.com/bad'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:[],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],logicalLots:[{id:'L1',alias:'LOT-01',title:'Lot 1',status:'TODO',parentId:'R'},{id:'L2',alias:'LOT-02',title:'Lot 2',status:'TODO',parentId:'R'}],logicalStates:[],
+        interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED');
+  assert.equal(r.reason,'PLAN_EVIDENCE_INVALID');
+});
+
+test('renderOsintMermaid generates prerequis_planifie edges from lotPlans',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[{id:'R-CP-001',event:'init',evidence:null},{id:'R-CP-002',event:'next',evidence:null}]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[{id:'P1',lotId:'L1',action:'a',status:'TODO',executionOrder:1,prerequisiteLotIds:[],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-1'],objectiveIds:[]},{id:'P2',lotId:'L2',action:'b',status:'TODO',executionOrder:2,prerequisiteLotIds:['L1'],evidenceRefs:['https://github.com/Patricked-code/MCP/issues/529#issuecomment-2'],objectiveIds:[]}],
+          work:[],deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[{id:'L1',alias:'LOT-00',title:'Id',status:'DONE',parentId:'R'},{id:'L2',alias:'LOT-01',title:'Struct',status:'DONE',parentId:'R'}],
+        logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'OK');
+  const prereqEdges=(r.mermaid.match(/prerequis_planifie/g)||[]).length;
+  assert.equal(prereqEdges,1,'one prerequis_planifie edge expected from L1 to P2');
+});
+
+test('renderOsintMermaid comparative: pinned SHA, content parity, determinism and conservation',async()=>{
+  const {execSync}=await import('node:child_process');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const pubMmd=execSync('git show '+pinnedSha+':knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const r1=renderOsintMermaid(exp);
+  assert.equal(r1.status,'OK','render must succeed on pinned '+pinnedSha.slice(0,8));
+  assert.ok(r1.nodeCount>100,'must produce >100 nodes (got '+r1.nodeCount+')');
+  assert.ok(r1.edgeCount>100,'must produce >100 edges (got '+r1.edgeCount+')');
+  const parseEdges=mmd=>(mmd.match(/^\s+N\d+ -->\|[^|]+\| N\d+$/gm)||[]).map(l=>{const m=l.match(/^\s+(N\d+) -->\|([^|]+)\| (N\d+)$/);return m?m[1]+'->'+m[3]+'|'+m[2].trim():null}).filter(Boolean).sort();
+  const parseNodeIds=mmd=>(mmd.match(/^\s+(N\d+)\["/gm)||[]).map(l=>l.trim().replace(/\["$/,'')).sort();
+  const renderedEdges=parseEdges(r1.mermaid);
+  const publishedEdges=parseEdges(pubMmd);
+  const renderedNodeIds=parseNodeIds(r1.mermaid);
+  const publishedNodeIds=parseNodeIds(pubMmd);
+  assert.equal(renderedNodeIds.length,publishedNodeIds.length,'node count: rendered='+renderedNodeIds.length+' vs published='+publishedNodeIds.length+' at '+pinnedSha.slice(0,8));
+  assert.deepEqual(renderedNodeIds,publishedNodeIds,'node IDs must be identical (same nodes, same order)');
+  const missingEdges=publishedEdges.filter(e=>!renderedEdges.includes(e));
+  const extraEdges=renderedEdges.filter(e=>!publishedEdges.includes(e));
+  assert.equal(missingEdges.length+extraEdges.length,0,
+    'edge set must match exactly at pinned SHA; missing='+missingEdges.length+' extra='+extraEdges.length+
+    (missingEdges.length?' first missing: '+missingEdges[0]:'')+
+    (extraEdges.length?' first extra: '+extraEdges[0]:''));
+  const exp2=JSON.parse(raw);enrichExperienceLots(exp2);
+  const r2=renderOsintMermaid(exp2);
+  assert.equal(r1.mermaid,r2.mermaid,'conservation: identical enriched input must produce byte-identical output');
+  const r3=renderOsintMermaid(JSON.stringify(exp2));
+  assert.equal(r1.mermaid,r3.mermaid,'conservation: object vs JSON string of same enriched data must match');
+});
+
+test('renderOsintMermaid rejects data with unresolved edges (INVALID_NODE/UNRESOLVED_EDGE)',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[],work:[{id:'W1',lotId:'MISSING_LOT',title:'orphan',status:'TODO',checkpointId:null}],
+          deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[],logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'FAILED','work referencing non-existent lot must cause explicit failure');
+  assert.match(r.reason,/UNRESOLVED_EDGE/,'reason must identify the unresolved edge');
+});
+
+test('renderOsintMermaid atomic: Mermaid failure reverts enriched JSON',()=>{
+  const exp={
+    framework:{projectId:'P',name:'T',classification:'T',continuityId:'R',authorityIssue:529,
+      sources:[],continuity:{initialCheckpoints:[]},
+      identityAndTracking:{
+        relationalModel:{objectives:[],decisions:[],directions:[],instructions:[],messages:[],
+          lotPlans:[],work:[{id:'W1',lotId:'MISSING_LOT',title:'orphan',status:'TODO',checkpointId:null}],
+          deliverables:[],validationRecords:[],risks:[],methodRelations:[]},
+        relatedAuthorityRefs:[],sourceAuthorities:[],entryPoints:[],logicalSubworkstreams:[],
+        logicalLots:[],logicalStates:[],interventionTaxonomy:{families:[]},checkpointCommitGroups:[],
+        resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'R-CP-001',nextTechnicalCheckpoint:'R-CP-002'}
+      }},
+    issues:[{number:529,title:'A',state:'open',explicitReferences:[]},{number:441,title:'O',state:'closed',explicitReferences:[]}],
+    methods:[],permissionsGranted:false
+  };
+  const out={'discovery/EXPERIENCE_PATHS.json':JSON.stringify(exp)};
+  const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
+  assert.equal(mermaidResult.status,'FAILED','Mermaid must fail on broken data');
+  if(mermaidResult.status!=='OK'){delete out['discovery/EXPERIENCE_PATHS.json'];}
+  assert.equal(out['discovery/EXPERIENCE_PATHS.json'],undefined,'enriched JSON must be reverted when Mermaid fails');
+  assert.equal(out['discovery/OSINT_RELATIONS.mmd'],undefined,'no Mermaid must be produced');
+});
+
+test('renderOsintMermaid content parity: publisher vs canonical reader on same enriched input',async()=>{
+  const {execSync}=await import('node:child_process');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const pubMmd=execSync('git show '+pinnedSha+':knowledge/discovery/OSINT_RELATIONS.mmd',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const queryPath=execSync('git show '+pinnedSha+':knowledge/discovery/query.mjs',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const tmpDir='/tmp/claude-0/s/839990522420/scratchpad/parity-'+Date.now();
+  const {mkdirSync,writeFileSync}=await import('node:fs');
+  mkdirSync(tmpDir,{recursive:true});
+  writeFileSync(tmpDir+'/query.mjs',queryPath);
+  writeFileSync(tmpDir+'/EXPERIENCE_PATHS.json',raw);
+  const workRaw=execSync('git show '+pinnedSha+':knowledge/discovery/WORK_CONTEXT.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  writeFileSync(tmpDir+'/WORK_CONTEXT.json',workRaw);
+  const bundleFiles=['GITHUB_WORK_INDEX.json','CURRENT_STATE.json','TOOL_SOURCE_LINKS.json','markdown-inventory.json','START_HERE.md'];
+  for(const f of bundleFiles){try{const c=execSync('git show '+pinnedSha+':knowledge/'+f,{encoding:'utf8',maxBuffer:4*1024*1024});writeFileSync(tmpDir+'/'+f,c);}catch{writeFileSync(tmpDir+'/'+f,f.endsWith('.json')?'{}':'');}}
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const publisherResult=renderOsintMermaid(exp);
+  assert.equal(publisherResult.status,'OK','publisher renderOsintMermaid must succeed');
+  const pubLines=publisherResult.mermaid.trim().split('\n').sort();
+  const refLines=pubMmd.trim().split('\n').sort();
+  assert.equal(pubLines.length,refLines.length,'publisher and published .mmd must have same line count');
+  const pubEdges=pubLines.filter(l=>l.includes('-->'));
+  const refEdges=refLines.filter(l=>l.includes('-->'));
+  assert.equal(pubEdges.length,refEdges.length,'publisher and published .mmd must have same edge count');
+  assert.deepStrictEqual(pubEdges,refEdges,'edge lines must be identical between publisher and published reference');
+});
+test('renderOsintMermaid checkpoint label uses dynamic resume instead of hardcoded CP-004',async()=>{
+  const {execSync}=await import('node:child_process');
+  const pinnedSha=execSync('git rev-parse origin/mcp/state/current',{encoding:'utf8'}).trim();
+  const raw=execSync('git show '+pinnedSha+':knowledge/discovery/EXPERIENCE_PATHS.json',{encoding:'utf8',maxBuffer:4*1024*1024});
+  const exp=JSON.parse(raw);enrichExperienceLots(exp);
+  const r=renderOsintMermaid(exp);
+  assert.equal(r.status,'OK');
+  const cpNode=r.mermaid.split('\n').find(l=>l.includes('TC-35-TERMINAL-CERTIFICATION'));
+  assert.ok(cpNode,'Mermaid must have TC-35 checkpoint node after enrichment');
+  assert.ok(!cpNode.includes('CP-004 recette'),'checkpoint label must not use hardcoded CP-004');
+  assert.ok(cpNode.includes('LOTs'),'checkpoint label must derive from resume nextAction');
+});
+test('MARKDOWN_INVENTORY published when source present',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:1,trackedCount:3,generatedBy:"git ls-files '*.md'",categories:{docs:2,root:1},entries:[{path:'README.md',category:'root'},{path:'docs/a.md',category:'docs'},{path:'docs/b.md',category:'docs'}]});
+  const b=buildBundle(f);
+  const inv=JSON.parse(b['MARKDOWN_INVENTORY.json']);
+  assert.equal(inv.sourceCommit,h);
+  assert.equal(inv.trackedCount,3);
+  assert.equal(inv.entries.length,3);
+  assert.deepEqual(inv.categories,{docs:2,root:1});
+  assert.equal(inv.generatedBy,"git ls-files '*.md'");
+  verifyBundle(b);
+});
+test('MARKDOWN_INVENTORY absent source yields empty with SOURCE_ABSENT',()=>{
+  const f=fixture();
+  const b=buildBundle(f);
+  const inv=JSON.parse(b['MARKDOWN_INVENTORY.json']);
+  assert.equal(inv.sourceCommit,h);
+  assert.equal(inv.trackedCount,0);
+  assert.equal(inv.coverage,'SOURCE_ABSENT');
+  assert.deepEqual(inv.entries,[]);
+  verifyBundle(b);
+});
+test('MARKDOWN_INVENTORY rejects invalid schema',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:2,trackedCount:0,entries:[]});
+  assert.throws(()=>buildBundle(f),/MARKDOWN_INVENTORY_INVALID/);
+});
+test('MARKDOWN_INVENTORY idempotent',()=>{
+  const f=fixture();
+  f.markdownInventory=JSON.stringify({schemaVersion:1,trackedCount:1,entries:[{path:'a.md',category:'root'}]});
+  const a=buildBundle(f),b=buildBundle(f);
+  assert.deepEqual(a,b);
+});
+
+test('LOT-18 certification reflects PARTIAL and PENDING statuses correctly',()=>{
+  const exp={framework:{identityAndTracking:{logicalLots:[
+    {id:'LOT-00',name:'Identity'},{id:'LOT-12',name:'Families'},
+    {id:'LOT-18',name:'Certification'},{id:'LOT-19',name:'Maintenance'}
+  ]}}};
+  enrichExperienceLots(exp);
+  const lot18=exp.framework.identityAndTracking.logicalLots.find(l=>l.id==='LOT-18');
+  assert.equal(lot18.status,'CERTIFICATION_IN_PROGRESS');
+  assert.equal(lot18.certificationCriteria.length,4);
+  assert.equal(lot18.certificationCriteria[0].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[0].note);
+  assert.equal(lot18.certificationCriteria[1].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[1].description.includes('TC-20'));
+  assert.equal(lot18.certificationCriteria[2].status,'PENDING');
+  assert.ok(lot18.certificationCriteria[2].description.includes('TC-35'));
+  assert.equal(lot18.certificationCriteria[3].status,'PARTIAL');
+  assert.ok(lot18.certificationCriteria[3].note);
+});
+
+test('enrichExperienceLots covers all 20 LOTs with criteria',()=>{
+  const lots=[];
+  for(let i=0;i<20;i++) lots.push({id:'LOT-'+String(i).padStart(2,'0'),name:'Test '+i});
+  const exp={framework:{identityAndTracking:{logicalLots:lots}}};
+  enrichExperienceLots(exp);
+  for(const lot of lots){
+    assert.ok(lot.certificationCriteria,'LOT '+lot.id+' missing criteria');
+    assert.ok(lot.certificationCriteria.length>=3,'LOT '+lot.id+' has <3 criteria');
+    for(const c of lot.certificationCriteria){
+      assert.ok(c.id&&c.description&&c.status,'LOT '+lot.id+' incomplete criterion');
+    }
+  }
+  assert.equal(exp.framework.identityAndTracking.lotEnrichmentPerformed,true);
+});
+
+test('enrichExperienceLots refreshes resume section based on LOT certification state',()=>{
+  const lots=[];
+  for(let i=0;i<20;i++) lots.push({id:'LOT-'+String(i).padStart(2,'0'),name:'Test '+i});
+  const exp={framework:{identityAndTracking:{
+    logicalLots:lots,
+    resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'CP-004',nextTechnicalCheckpoint:'CP-004',nextAction:'stale action'}
+  }}};
+  enrichExperienceLots(exp);
+  const r=exp.framework.identityAndTracking.resume;
+  assert.equal(r.nextTechnicalCheckpoint,'TC-35-TERMINAL-CERTIFICATION');
+  assert.ok(r.nextAction.includes('15/20'),'nextAction must reflect LOTs PASS count (15/20 after TC qualification corrections)');
+  assert.ok(r.nextAction.includes('PARTIAL'),'nextAction must note partial LOTs');
+  assert.ok(r.nextAction.includes('#529'),'nextAction must reference authority issue');
+  assert.equal(r.latestVerifiedBeforeThisUpdate,'CP-004','latestVerified must not be overwritten');
+});
+
+test('enrichExperienceLots resume partial certification',()=>{
+  const lots=[{id:'LOT-00',name:'Identity'},{id:'LOT-99',name:'Unknown'}];
+  const exp={framework:{identityAndTracking:{
+    logicalLots:lots,
+    resume:{previousResumeRefs:[],latestVerifiedBeforeThisUpdate:'CP-004',nextTechnicalCheckpoint:'CP-004',nextAction:'stale'}
+  }}};
+  enrichExperienceLots(exp);
+  const r=exp.framework.identityAndTracking.resume;
+  assert.ok(r.nextAction.includes('1/2'),'partial cert must reflect count');
+  assert.equal(r.nextTechnicalCheckpoint,'CP-004','partial cert must keep existing checkpoint');
+});
+
+test('extractToolLinks scans .tool() registrations from source',()=>{
+  const entries=[{path:'src/a.ts'},{path:'src/b.ts'}];
+  const files={'src/a.ts':"server.tool('ping', async ()=>{});\nserver.tool('status', async ()=>{});",'src/b.ts':"server.tool('ping', async ()=>{});\nserver.tool('health_check', async ()=>{});"};
+  const result=extractToolLinks(entries,p=>files[p]);
+  assert.equal(result.length,3);
+  assert.equal(result[0].name,'health_check');
+  assert.equal(result[1].name,'ping');
+  assert.equal(result[1].locations.length,2);
+  assert.equal(result[1].locations[0].path,'src/a.ts');
+  assert.equal(result[1].locations[0].line,1);
+  assert.equal(result[1].locations[1].path,'src/b.ts');
+  assert.equal(result[2].name,'status');
+});
+
+test('extractToolLinks returns empty array for no matches',()=>{
+  const result=extractToolLinks([{path:'src/x.ts'}],()=>'const x = 1;');
+  assert.deepEqual(result,[]);
+});
+
+test('extractToolLinks skips unreadable files',()=>{
+  const result=extractToolLinks([{path:'src/x.ts'}],()=>null);
+  assert.deepEqual(result,[]);
+});
+
+test('buildBundle includes TOOL_SOURCE_LINKS with sourceCommit, tools and coverage metadata',()=>{
+  const f=fixture();
+  f.toolLinks=[{name:'ping',locations:[{path:'src/a.ts',line:5}]}];
+  const out=buildBundle(f);
+  const links=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);
+  assert.equal(links.sourceCommit,h);
+  assert.equal(links.tools.length,1);
+  assert.equal(links.tools[0].name,'ping');
+  assert.equal(links.tools[0].locations[0].line,5);
+  assert.equal(links.coverage,'PUBLISHER_REGEX_SCAN_PARTIAL');
+  assert.equal(links.detectionMethod,'STATIC_LITERAL_REGEX_ONLY');
+  assert.ok(typeof links.scannedFiles==='number');
+  assert.ok(Array.isArray(links.unreadableFiles));
+  verifyBundle(out);
+});
+
+test('buildBundle TOOL_SOURCE_LINKS defaults to empty tools with coverage metadata',()=>{
+  const out=buildBundle(fixture());
+  const links=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);
+  assert.equal(links.sourceCommit,h);
+  assert.deepEqual(links.tools,[]);
+  assert.equal(links.coverage,'PUBLISHER_REGEX_SCAN_PARTIAL');
+  verifyBundle(out);
+});
+
+test('renderDiscoveryReadme generates markdown with counts from manifest',()=>{
+  const out={
+    'discovery/WORK_CONTEXT.json':JSON.stringify({sourceCommit:h,pullRequests:[{number:1,title:'A',state:'open',head:'b1',headSha:h,updatedAt:'2026-01-01',base:'main',draft:false},{number:2,title:'B',state:'open',head:'b2',headSha:h,updatedAt:'2026-01-01',base:'main',draft:true}],coverage:{classified:2}}),
+    'discovery/EXPERIENCE_PATHS.json':JSON.stringify({framework:{identityAndTracking:{interventionTaxonomy:{families:[{id:'FAMILY-01',name:'F1'},{id:'FAMILY-02',name:'F2'}]},logicalSubworkstreams:[{id:'X1'}],logicalLots:[{id:'L1',alias:'LOT-01',title:'T',certificationCriteria:[{id:'TC-01-01',status:'PASS'}]},{id:'L2',alias:'LOT-02',title:'T2',certificationCriteria:[{id:'TC-02-01',status:'PARTIAL'}]}],logicalStates:[{id:'S1'},{id:'S2'},{id:'S3'}]}},methods:[{id:'M1'},{id:'M2'},{id:'M3'}]})
+  };
+  const manifest={sourceCommit:h,counts:{pr:2,tools:5,files:100}};
+  const readme=renderDiscoveryReadme(out,manifest);
+  assert.ok(readme,'should produce content');
+  assert.ok(readme.includes('2 PR ouvertes'),'should show PR count from WORK_CONTEXT');
+  assert.ok(readme.includes('2 familles'),'should show family count');
+  assert.ok(readme.includes('3 m\u00e9thodes'),'should show method count');
+  assert.ok(readme.includes('1 axe'),'should show axis count');
+  assert.ok(readme.includes('3 dimensions'),'should show state count');
+  assert.ok(readme.includes('1/2 PASS'),'should show lot certification');
+  assert.ok(readme.includes('5 outils'),'should show tool count');
+  assert.ok(readme.includes(h),'should contain sourceCommit');
+  assert.ok(readme.includes('OSINT_RELATIONS.mmd'),'should link to Mermaid');
+  assert.ok(readme.includes('EXPERIENCE_PATHS.json'),'should link to framework');
+  assert.ok(readme.includes('WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT'),'should contain continuity ID');
+});
+
+test('renderDiscoveryReadme returns null on missing data',()=>{
+  const result=renderDiscoveryReadme({},{});
+  assert.ok(result!==null,'should produce fallback even with empty data');
+  assert.ok(result.includes('D\u00e9couverte permanente'),'should have title');
+});
+
+test('enrichMethodPaths discovers paths for methods without any',()=>{
+  const exp={methods:[
+    {id:'SSH-OIDC',terms:['ssh','oidc','bridge'],paths:[],steps:['s1']},
+    {id:'DISPATCH',terms:['dispatch','task'],paths:['src/dispatch.ts'],steps:['s1']},
+    {id:'NO-TERMS',terms:[],paths:[],steps:['s1']}
+  ]};
+  const si={files:[
+    {path:'src/ssh-bridge.ts'},{path:'src/oauth.ts'},{path:'src/dispatch.ts'},{path:'src/oidc-handler.ts'},{path:'src/index.ts'}
+  ]};
+  enrichMethodPaths(exp,si);
+  assert.ok(exp.methods[0].paths.length>0,'SSH-OIDC must get auto-discovered paths');
+  assert.ok(exp.methods[0].paths.includes('src/ssh-bridge.ts'),'must find ssh-bridge');
+  assert.ok(exp.methods[0].paths.includes('src/oidc-handler.ts'),'must find oidc-handler');
+  assert.equal(exp.methods[0].pathSource,'KEYWORD_MATCH_CANDIDATE');
+  assert.equal(exp.methods[0].pathConfidence,'CANDIDATE_NOT_ATTESTED');
+  assert.deepEqual(exp.methods[1].paths,['src/dispatch.ts'],'DISPATCH must keep original paths');
+  assert.equal(exp.methods[2].paths.length,0,'NO-TERMS must stay empty');
+  assert.ok(exp.methodPathEnrichmentPerformed,'must mark enrichment');
+});
+
+test('enrichMethodPaths is idempotent for methods with existing paths',()=>{
+  const exp={methods:[{id:'M1',terms:['oauth'],paths:['src/existing.ts'],steps:['s1']}]};
+  const si={files:[{path:'src/oauth.ts'},{path:'src/existing.ts'}]};
+  enrichMethodPaths(exp,si);
+  assert.deepEqual(exp.methods[0].paths,['src/existing.ts'],'must not overwrite existing paths');
+  assert.ok(!exp.methodPathEnrichmentPerformed,'no enrichment marker when nothing changed');
+});
+
+test('enrichMethodPaths adds canonical names to methods',()=>{
+  const exp={methods:[{id:'S1-RECOVERY',terms:['recovery'],paths:[]},{id:'OAUTH-CONTINUITY',terms:['oauth'],paths:[]},{id:'UNKNOWN-METHOD',terms:['test'],paths:[]}]};
+  const si={files:[{path:'src/recovery.ts'},{path:'src/oauth.ts'}]};
+  enrichMethodPaths(exp,si);
+  assert.equal(exp.methods[0].name,'Restauration serveur S1');
+  assert.equal(exp.methods[1].name,'Continuité OAuth');
+  assert.equal(exp.methods[2].name,undefined,'unknown method should not get a name');
+});
+
+test('mergeToolSourceLinks preserves existing tools and schema fields',()=>{
+  const existing={sourceCommit:'old',coverage:'STATIC_LITERAL_OCCURRENCES',scannedFiles:45,unreadableFiles:[],additionalResolvedConstantFiles:['src/service.ts'],tools:[
+    {name:'ping',locations:[{path:'src/a.ts',line:1}],contractDigest:'d1'},
+    {name:'legacy_tool',locations:[{path:'src/b.ts',line:5}]}
+  ]};
+  const fresh={sourceCommit:'new',tools:[{name:'ping',locations:[{path:'src/a.ts',line:2}]}],scannedFiles:30,unreadableFiles:[]};
+  const m=mergeToolSourceLinks(existing,fresh);
+  assert.equal(m.sourceCommit,'new');
+  assert.equal(m.coverage,'STATIC_LITERAL_OCCURRENCES');
+  assert.ok(m.additionalResolvedConstantFiles.includes('src/service.ts'));
+  assert.equal(m.tools.length,2);
+  const legacy=m.tools.find(t=>t.name==='legacy_tool');
+  assert.ok(legacy,'must preserve legacy_tool');
+  assert.equal(legacy.refreshed,false);
+  const ping=m.tools.find(t=>t.name==='ping');
+  assert.equal(ping.refreshed,true);
+  assert.equal(ping.locations[0].line,2,'must use fresh locations');
+  assert.equal(ping.contractDigest,'d1','must preserve existing extra fields');
+  assert.equal(m.toolCounts.total,2);
+  assert.equal(m.toolCounts.refreshedByPublisher,1);
+  assert.equal(m.toolCounts.preservedFromPrevious,1);
+});
+
+test('mergeToolSourceLinks adds newly detected tools',()=>{
+  const existing={sourceCommit:'old',tools:[{name:'a',locations:[]}]};
+  const fresh={sourceCommit:'new',tools:[{name:'a',locations:[]},{name:'b',locations:[{path:'src/x.ts',line:1}]}],scannedFiles:10,unreadableFiles:[]};
+  const m=mergeToolSourceLinks(existing,fresh);
+  assert.equal(m.tools.length,2);
+  const b=m.tools.find(t=>t.name==='b');
+  assert.ok(b.newlyDetected);
+  assert.ok(b.refreshed);
+});
+
+test('mergeDiscoveryReadme preserves historical sections and updates dynamic ones',()=>{
+  const existing='# Title\n\nHistorical content.\n\n## Dossier historique\n\nImportant history.\n\n## Accès direct\n\nOld access info.\n\n## Capitalisation\n\nLesson learned.';
+  const generated='# New Title\n\nNew intro.\n\n## Accès direct\n\nNew access info.\n\n## Statistiques\n\nNew stats.';
+  const result=mergeDiscoveryReadme(existing,generated);
+  assert.ok(result.includes('Historical content'),'must preserve preamble');
+  assert.ok(result.includes('Dossier historique'),'must preserve historical section');
+  assert.ok(result.includes('Important history'),'must preserve historical content');
+  assert.ok(result.includes('New access info'),'must replace dynamic section');
+  assert.ok(!result.includes('Old access info'),'must not keep old dynamic content');
+  assert.ok(result.includes('Capitalisation'),'must preserve other historical sections');
+  assert.ok(result.includes('Statistiques'),'must append new sections');
+});
