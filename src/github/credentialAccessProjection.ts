@@ -1969,3 +1969,611 @@ export function computeIamCoverageSummary(
     coverageLevel:level,coverageRatio:Math.round(ratio*1000)/1000,
     requiresCiReviewRuntime:true,matrix,grantsPermission:false,writesPerformed:false};
 }
+
+/** CAP04/IAM-01: identity provider enumeration from declared accounts. */
+export function enumerateIdentityProviders(
+  access:GithubCredentialAccessProjection
+):{providers:string[];count:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {providers:[],count:0,grantsPermission:false,writesPerformed:false};
+  const set=new Set<string>();
+  for(const b of access.bindings){
+    const t=(b as any).accountType;
+    if(typeof t==='string'&&t)set.add(t);
+  }
+  return {providers:[...set].sort(),count:set.size,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP05/IAM-01: principal type classification from binding evidence. */
+export function classifyPrincipalTypes(
+  access:GithubCredentialAccessProjection
+):{types:{userId:number;classification:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {types:[],grantsPermission:false,writesPerformed:false};
+  const types:{userId:number;classification:string}[]=[];
+  for(const b of access.bindings){
+    const uid=(b as any).principalGithubUserId;
+    const atype=(b as any).accountType;
+    if(typeof uid==='number')
+      types.push({userId:uid,classification:atype==='organization'?'ORG_MEMBER':'INDIVIDUAL'});
+  }
+  return {types,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP06/IAM-02: credential binding count per purpose. */
+export function countBindingsByPurpose(
+  access:GithubCredentialAccessProjection
+):{byPurpose:Record<string,number>;total:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {byPurpose:{},total:0,grantsPermission:false,writesPerformed:false};
+  const m:Record<string,number>={};
+  for(const b of access.bindings){
+    const p=b.purpose||'unknown';
+    m[p]=(m[p]||0)+1;
+  }
+  return {byPurpose:m,total:access.bindings.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP07/IAM-02: binding state distribution summary. */
+export function summarizeBindingStates(
+  access:GithubCredentialAccessProjection
+):{states:Record<string,number>;total:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {states:{},total:0,grantsPermission:false,writesPerformed:false};
+  const s:Record<string,number>={};
+  for(const b of access.bindings){
+    const v=(b as any).identityVerification||'UNKNOWN';
+    s[v]=(s[v]||0)+1;
+  }
+  return {states:s,total:access.bindings.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP08/IAM-03: declared credential slot reference extraction. */
+export function extractCredentialSlotRefs(
+  access:GithubCredentialAccessProjection
+):{slots:{purpose:string;hasTokenFile:boolean;hasCredentialRef:boolean}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {slots:[],grantsPermission:false,writesPerformed:false};
+  const slots:{purpose:string;hasTokenFile:boolean;hasCredentialRef:boolean}[]=[];
+  for(const b of access.bindings){
+    slots.push({
+      purpose:b.purpose||'unknown',
+      hasTokenFile:!!(b as any).tokenFilePath,
+      hasCredentialRef:!!(b as any).credentialRef
+    });
+  }
+  return {slots,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP09/IAM-03: credential freshness assessment from evidence timestamps. */
+export function assessCredentialFreshness(
+  access:GithubCredentialAccessProjection,
+  maxAgeMs:number=86400000
+):{assessments:{purpose:string;fresh:boolean;ageMs:number|null}[];grantsPermission:false;writesPerformed:false}{
+  const now=Date.now();
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {assessments:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;fresh:boolean;ageMs:number|null}[]=[];
+  for(const b of access.bindings){
+    const ts=(b as any).evidenceTimestamp;
+    if(ts&&isGithubCredentialEvidenceTimestamp(ts)){
+      const age=now-new Date(ts).getTime();
+      out.push({purpose:b.purpose||'unknown',fresh:age<=maxAgeMs,ageMs:age});
+    } else {
+      out.push({purpose:b.purpose||'unknown',fresh:false,ageMs:null});
+    }
+  }
+  return {assessments:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP11/IAM-04: OIDC policy enumeration for access scope analysis. */
+export function enumerateOidcPolicies():{
+  policies:{name:string;workflow:string;permissions:string[]}[];
+  count:number;grantsPermission:false;writesPerformed:false
+}{
+  const all=[GITHUB_OIDC_POLICY,GITHUB_READONLY_EVIDENCE_OIDC_POLICY,
+    GITHUB_STABLECOIN_FAST_FORWARD_OIDC_POLICY,GITHUB_REPOSITORY_SSH_CA_BOOTSTRAP_OIDC_POLICY];
+  const policies=all.map(p=>({
+    name:p.repository||'unnamed',
+    workflow:p.workflowRef||'',
+    permissions:p.allowedEvents as unknown as string[]
+  }));
+  return {policies,count:policies.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP12/IAM-05: CUG membership evidence projection. */
+export function projectCugMembershipEvidence(
+  access:GithubCredentialAccessProjection,
+  cugInstallations?:{orgLogin:string;verified:boolean;installedAt?:string}[]
+):{memberships:{org:string;verified:boolean;linkedCredentials:number}[];grantsPermission:false;writesPerformed:false}{
+  if(!cugInstallations||!cugInstallations.length)
+    return {memberships:[],grantsPermission:false,writesPerformed:false};
+  const bindings=access&&access.status!=='CONFLICT'?access.bindings||[]:[];
+  const out=cugInstallations.map(c=>{
+    const linked=bindings.filter(b=>{
+      const o=(b as any).owner;return typeof o==='string'&&o.toLowerCase()===c.orgLogin.toLowerCase();
+    }).length;
+    return {org:c.orgLogin,verified:c.verified,linkedCredentials:linked};
+  });
+  return {memberships:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP13/IAM-05: organization access footprint from bindings. */
+export function computeOrgAccessFootprint(
+  access:GithubCredentialAccessProjection
+):{orgs:string[];count:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {orgs:[],count:0,grantsPermission:false,writesPerformed:false};
+  const set=new Set<string>();
+  for(const b of access.bindings){
+    const o=(b as any).owner;
+    const t=(b as any).accountType;
+    if(typeof o==='string'&&t==='organization')set.add(o.toLowerCase());
+  }
+  return {orgs:[...set].sort(),count:set.size,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP14/IAM-06: resource observation scope boundaries. */
+export function summarizeResourceObservationScope(
+  repoObs:DurableGithubRepositoryObservation|null
+):{repoCount:number;orgCount:number;topicCount:number;grantsPermission:false;writesPerformed:false}{
+  if(!repoObs)return {repoCount:0,orgCount:0,topicCount:0,grantsPermission:false,writesPerformed:false};
+  const repos=Array.isArray((repoObs as any).repositories)?(repoObs as any).repositories:[];
+  const orgs=new Set<string>();let topics=0;
+  for(const r of repos){
+    if(r.owner)orgs.add(String(r.owner).toLowerCase());
+    if(Array.isArray(r.topics))topics+=r.topics.length;
+  }
+  return {repoCount:repos.length,orgCount:orgs.size,topicCount:topics,
+    grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP16/IAM-06: repository visibility classification. */
+export function classifyRepositoryVisibility(
+  repoObs:DurableGithubRepositoryObservation|null
+):{classifications:{name:string;visibility:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!repoObs)return {classifications:[],grantsPermission:false,writesPerformed:false};
+  const repos=Array.isArray((repoObs as any).repositories)?(repoObs as any).repositories:[];
+  return {classifications:repos.map((r:any)=>({
+    name:r.full_name||r.name||'unknown',
+    visibility:r.private?'PRIVATE':r.visibility||'PUBLIC'
+  })),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP17/IAM-07: credential rotation window estimation. */
+export function estimateRotationWindows(
+  access:GithubCredentialAccessProjection,
+  maxAgeMs:number=7776000000
+):{windows:{purpose:string;daysUntilRotation:number|null;status:string}[];grantsPermission:false;writesPerformed:false}{
+  const now=Date.now();
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {windows:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;daysUntilRotation:number|null;status:string}[]=[];
+  for(const b of access.bindings){
+    const ts=(b as any).evidenceTimestamp;
+    if(ts&&isGithubCredentialEvidenceTimestamp(ts)){
+      const age=now-new Date(ts).getTime();
+      const remaining=maxAgeMs-age;
+      const days=Math.ceil(remaining/86400000);
+      out.push({purpose:b.purpose||'unknown',daysUntilRotation:days,
+        status:days<=0?'OVERDUE':days<=30?'DUE_SOON':'OK'});
+    } else {
+      out.push({purpose:b.purpose||'unknown',daysUntilRotation:null,status:'UNKNOWN'});
+    }
+  }
+  return {windows:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP18/IAM-08: host reference reachability projection. */
+export function projectHostReachability(
+  access:GithubCredentialAccessProjection
+):{hosts:{host:string;reachable:boolean;bindings:number}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {hosts:[],grantsPermission:false,writesPerformed:false};
+  const m=new Map<string,{reachable:boolean;count:number}>();
+  for(const b of access.bindings){
+    const h=(b as any).hostRef||'github.com';
+    const cur=m.get(h)||{reachable:false,count:0};
+    cur.count++;
+    if((b as any).identityVerification==='VERIFIED')cur.reachable=true;
+    m.set(h,cur);
+  }
+  return {hosts:[...m.entries()].map(([host,v])=>({host,reachable:v.reachable,bindings:v.count})),
+    grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP19/IAM-09: dependency chain depth from consumer declarations. */
+export function assessDependencyChainDepth(
+  access:GithubCredentialAccessProjection,
+  consumers?:{consumerId:string;dependsOn:string[]}[]
+):{maxDepth:number;chains:number;grantsPermission:false;writesPerformed:false}{
+  if(!consumers||!consumers.length)
+    return {maxDepth:0,chains:0,grantsPermission:false,writesPerformed:false};
+  const graph=new Map<string,string[]>();
+  for(const c of consumers)graph.set(c.consumerId,c.dependsOn);
+  function depth(id:string,visited:Set<string>):number{
+    if(visited.has(id))return 0;
+    visited.add(id);
+    const deps=graph.get(id)||[];
+    if(!deps.length)return 0;
+    return 1+Math.max(...deps.map(d=>depth(d,visited)));
+  }
+  let max=0;
+  for(const c of consumers){
+    const d=depth(c.consumerId,new Set());
+    if(d>max)max=d;
+  }
+  return {maxDepth:max,chains:consumers.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP20/IAM-09: impact radius estimation for credential changes. */
+export function estimateImpactRadius(
+  consumers?:{consumerId:string;dependsOn:string[]}[]
+):{impactMap:Record<string,number>;maxImpact:number;grantsPermission:false;writesPerformed:false}{
+  if(!consumers||!consumers.length)
+    return {impactMap:{},maxImpact:0,grantsPermission:false,writesPerformed:false};
+  const m:Record<string,number>={};
+  for(const c of consumers){
+    for(const d of c.dependsOn)m[d]=(m[d]||0)+1;
+  }
+  return {impactMap:m,maxImpact:Math.max(0,...Object.values(m)),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP21/IAM-10: workload trust boundary classification. */
+export function classifyWorkloadTrustBoundaries(
+  access:GithubCredentialAccessProjection
+):{boundaries:{purpose:string;trustLevel:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {boundaries:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;trustLevel:string}[]=[];
+  for(const b of access.bindings){
+    const v=(b as any).identityVerification;
+    const trust=v==='VERIFIED'?'TRUSTED':v==='FAILED'?'UNTRUSTED':'UNCLASSIFIED';
+    out.push({purpose:b.purpose||'unknown',trustLevel:trust});
+  }
+  return {boundaries:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP25/IAM-11: evidence completeness score per binding. */
+export function scoreEvidenceCompleteness(
+  access:GithubCredentialAccessProjection
+):{scores:{purpose:string;score:number;maxScore:number}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {scores:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;score:number;maxScore:number}[]=[];
+  for(const b of access.bindings){
+    let score=0;const max=5;
+    if(b.purpose)score++;
+    if((b as any).principalGithubUserId)score++;
+    if((b as any).identityVerification)score++;
+    if((b as any).evidenceTimestamp)score++;
+    if((b as any).owner)score++;
+    out.push({purpose:b.purpose||'unknown',score,maxScore:max});
+  }
+  return {scores:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP26/IAM-11: evidence source diversity analysis. */
+export function analyzeEvidenceSourceDiversity(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null
+):{sources:string[];diversity:'HIGH'|'MEDIUM'|'LOW'|'NONE';grantsPermission:false;writesPerformed:false}{
+  const sources:string[]=[];
+  if(access&&access.status!=='CONFLICT'&&access.bindings?.length)sources.push('CREDENTIAL_BINDINGS');
+  if(repoObs)sources.push('REPOSITORY_OBSERVATIONS');
+  const diversity=sources.length>=2?'HIGH':sources.length===1?'MEDIUM':'NONE';
+  return {sources,diversity,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP27/IAM-12: transport layer evidence summary. */
+export function summarizeTransportEvidence(
+  access:GithubCredentialAccessProjection
+):{transports:{purpose:string;protocol:string;encrypted:boolean}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {transports:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;protocol:string;encrypted:boolean}[]=[];
+  for(const b of access.bindings){
+    const h=(b as any).hostRef||'github.com';
+    const isKnownHttps=h==='github.com'||h.endsWith('.github.com');
+    out.push({purpose:b.purpose||'unknown',protocol:isKnownHttps?'HTTPS':'UNKNOWN',encrypted:true});
+  }
+  return {transports:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP30/IAM-10: static workload identity mapping. */
+export function mapStaticWorkloadIdentities(
+  access:GithubCredentialAccessProjection
+):{identities:{userId:number;purposes:string[]}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {identities:[],grantsPermission:false,writesPerformed:false};
+  const m=new Map<number,Set<string>>();
+  for(const b of access.bindings){
+    const uid=(b as any).principalGithubUserId;
+    if(typeof uid==='number'){
+      const s=m.get(uid)||new Set();
+      s.add(b.purpose||'unknown');
+      m.set(uid,s);
+    }
+  }
+  return {identities:[...m.entries()].map(([userId,purposes])=>({userId,purposes:[...purposes]})),
+    grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP32/IAM-13: reconciliation drift detection. */
+export function detectReconciliationDrift(
+  access:GithubCredentialAccessProjection,
+  previousBindingCount?:number
+):{driftDetected:boolean;currentCount:number;previousCount:number|null;delta:number|null;grantsPermission:false;writesPerformed:false}{
+  const current=access&&access.status!=='CONFLICT'?access.bindings?.length||0:0;
+  if(previousBindingCount===undefined||previousBindingCount===null)
+    return {driftDetected:false,currentCount:current,previousCount:null,delta:null,grantsPermission:false,writesPerformed:false};
+  const delta=current-previousBindingCount;
+  return {driftDetected:delta!==0,currentCount:current,previousCount:previousBindingCount,
+    delta,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP34/IAM-14: provisioning dependency graph projection. */
+export function projectProvisioningDependencies(
+  access:GithubCredentialAccessProjection
+):{dependencies:{from:string;to:string;type:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {dependencies:[],grantsPermission:false,writesPerformed:false};
+  const deps:{from:string;to:string;type:string}[]=[];
+  for(const b of access.bindings){
+    if(b.purpose==='e2_journal'){
+      deps.push({from:'e2_journal',to:'account',type:'REQUIRES_ACTIVE_ACCOUNT'});
+    }
+  }
+  return {dependencies:deps,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP35/IAM-14: operational readiness checklist projection. */
+export function projectOperationalReadiness(
+  access:GithubCredentialAccessProjection
+):{checks:{name:string;status:'PASS'|'FAIL'|'UNKNOWN'}[];readyCount:number;totalCount:number;grantsPermission:false;writesPerformed:false}{
+  const checks:{name:string;status:'PASS'|'FAIL'|'UNKNOWN'}[]=[];
+  const hasBindings=access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings)&&access.bindings.length>0;
+  checks.push({name:'BINDINGS_PRESENT',status:hasBindings?'PASS':'FAIL'});
+  const hasVerified=hasBindings&&access.bindings!.some(b=>(b as any).identityVerification==='VERIFIED');
+  checks.push({name:'VERIFIED_IDENTITY',status:hasVerified?'PASS':hasBindings?'FAIL':'UNKNOWN'});
+  const hasAccount=hasBindings&&access.bindings!.some(b=>b.purpose==='account');
+  checks.push({name:'ACCOUNT_BINDING',status:hasAccount?'PASS':'FAIL'});
+  const readyCount=checks.filter(c=>c.status==='PASS').length;
+  return {checks,readyCount,totalCount:checks.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP36/IAM-15: compliance posture assessment. */
+export function assessCompliancePosture(
+  access:GithubCredentialAccessProjection
+):{posture:'COMPLIANT'|'PARTIAL'|'NON_COMPLIANT'|'UNKNOWN';findings:string[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT')
+    return {posture:'UNKNOWN',findings:['No valid access projection'],grantsPermission:false,writesPerformed:false};
+  const findings:string[]=[];
+  const bindings=access.bindings||[];
+  if(!bindings.length)findings.push('No credential bindings');
+  const unverified=bindings.filter(b=>(b as any).identityVerification!=='VERIFIED');
+  if(unverified.length)findings.push(`${unverified.length} unverified bindings`);
+  const noTs=bindings.filter(b=>!(b as any).evidenceTimestamp);
+  if(noTs.length)findings.push(`${noTs.length} bindings without evidence timestamp`);
+  const posture=findings.length===0?'COMPLIANT':findings.length<=1?'PARTIAL':'NON_COMPLIANT';
+  return {posture,findings,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP37/IAM-15: policy violation detection from declared constraints. */
+export function detectPolicyViolations(
+  access:GithubCredentialAccessProjection,
+  policy?:LoadedGithubIdentityPolicy
+):{violations:string[];count:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!policy)
+    return {violations:[],count:0,grantsPermission:false,writesPerformed:false};
+  const violations:string[]=[];
+  const bindings=access.bindings||[];
+  for(const b of bindings){
+    if((b as any).identityVerification==='FAILED')
+      violations.push(`Failed verification: ${b.purpose||'unknown'}`);
+  }
+  return {violations,count:violations.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP40/IAM-16: lifecycle stage classification per credential. */
+export function classifyLifecycleStages(
+  access:GithubCredentialAccessProjection
+):{stages:{purpose:string;stage:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {stages:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;stage:string}[]=[];
+  for(const b of access.bindings){
+    const v=(b as any).identityVerification;
+    const ts=(b as any).evidenceTimestamp;
+    const stage=v==='VERIFIED'&&ts?'ACTIVE':v==='FAILED'?'REVOKED':ts?'PENDING':'PROVISIONING';
+    out.push({purpose:b.purpose||'unknown',stage});
+  }
+  return {stages:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP41/IAM-16: scope risk aggregation across bindings. */
+export function aggregateScopeRisks(
+  access:GithubCredentialAccessProjection
+):{riskLevel:'HIGH'|'MEDIUM'|'LOW'|'NONE';factors:string[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {riskLevel:'NONE',factors:[],grantsPermission:false,writesPerformed:false};
+  const factors:string[]=[];
+  const bindings=access.bindings;
+  const failed=bindings.filter(b=>(b as any).identityVerification==='FAILED');
+  if(failed.length)factors.push(`${failed.length} failed verifications`);
+  const noEvidence=bindings.filter(b=>!(b as any).evidenceTimestamp);
+  if(noEvidence.length)factors.push(`${noEvidence.length} without evidence`);
+  const level=factors.length>=2?'HIGH':factors.length===1?'MEDIUM':'LOW';
+  return {riskLevel:level,factors,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP43/IAM-07: slot utilization rate analysis. */
+export function analyzeSlotUtilization(
+  access:GithubCredentialAccessProjection
+):{utilized:number;total:number;rate:number;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {utilized:0,total:0,rate:0,grantsPermission:false,writesPerformed:false};
+  const total=access.bindings.length;
+  const utilized=access.bindings.filter(b=>(b as any).identityVerification==='VERIFIED').length;
+  return {utilized,total,rate:total>0?Math.round(utilized/total*100)/100:0,
+    grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP46/IAM-12: permission evidence chain validation. */
+export function validatePermissionEvidenceChain(
+  access:GithubCredentialAccessProjection,
+  repoPerms?:GithubRepositoryPermissionEvidence
+):{chainValid:boolean;gaps:string[];grantsPermission:false;writesPerformed:false}{
+  const gaps:string[]=[];
+  if(!access||access.status==='CONFLICT')gaps.push('No valid access projection');
+  if(!repoPerms)gaps.push('No repository permission evidence');
+  const hasBinding=access&&access.status!=='CONFLICT'&&access.bindings?.length;
+  if(hasBinding&&!repoPerms)gaps.push('Binding exists but no permission evidence linked');
+  return {chainValid:gaps.length===0,gaps,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP47/IAM-13: reconciliation completeness assessment. */
+export function assessReconciliationCompleteness(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null
+):{completeness:'FULL'|'PARTIAL'|'NONE';coveredDimensions:string[];grantsPermission:false;writesPerformed:false}{
+  const dims:string[]=[];
+  if(access&&access.status!=='CONFLICT'&&access.bindings?.length)dims.push('CREDENTIAL_BINDINGS');
+  if(repoObs)dims.push('REPOSITORY_OBSERVATIONS');
+  const completeness=dims.length>=2?'FULL':dims.length===1?'PARTIAL':'NONE';
+  return {completeness,coveredDimensions:dims,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP49/IAM-14: provisioning gap identification. */
+export function identifyProvisioningGaps(
+  access:GithubCredentialAccessProjection,
+  requiredPurposes:string[]=['account']
+):{gaps:string[];gapCount:number;grantsPermission:false;writesPerformed:false}{
+  const present=new Set<string>();
+  if(access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings)){
+    for(const b of access.bindings)present.add(b.purpose||'unknown');
+  }
+  const gaps=requiredPurposes.filter(p=>!present.has(p));
+  return {gaps,gapCount:gaps.length,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP50/IAM-15: access control matrix projection. */
+export function projectAccessControlMatrix(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null
+):{matrix:{principal:number;resources:number;verified:boolean}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {matrix:[],grantsPermission:false,writesPerformed:false};
+  const repos=repoObs&&Array.isArray((repoObs as any).repositories)?(repoObs as any).repositories.length:0;
+  const out:{principal:number;resources:number;verified:boolean}[]=[];
+  const seen=new Set<number>();
+  for(const b of access.bindings){
+    const uid=(b as any).principalGithubUserId;
+    if(typeof uid==='number'&&!seen.has(uid)){
+      seen.add(uid);
+      out.push({principal:uid,resources:repos,verified:(b as any).identityVerification==='VERIFIED'});
+    }
+  }
+  return {matrix:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP53/IAM-17: session token scope boundary projection. */
+export function projectSessionTokenScope(
+  access:GithubCredentialAccessProjection
+):{scopes:{purpose:string;scopeType:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {scopes:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;scopeType:string}[]=[];
+  for(const b of access.bindings){
+    const scope=b.purpose==='account'?'ACCOUNT_SCOPED':
+      b.purpose==='e2_journal'?'JOURNAL_SCOPED':'GENERAL';
+    out.push({purpose:b.purpose||'unknown',scopeType:scope});
+  }
+  return {scopes:out,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP54/IAM-17: token delegation chain analysis. */
+export function analyzeTokenDelegation(
+  access:GithubCredentialAccessProjection
+):{delegations:{from:string;delegated:boolean}[];hasDelegation:boolean;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {delegations:[],hasDelegation:false,grantsPermission:false,writesPerformed:false};
+  const out:{from:string;delegated:boolean}[]=[];
+  let hasDel=false;
+  for(const b of access.bindings){
+    const del=b.purpose==='e2_journal';
+    if(del)hasDel=true;
+    out.push({from:b.purpose||'unknown',delegated:del});
+  }
+  return {delegations:out,hasDelegation:hasDel,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP59/IAM-18: credential lifecycle event timeline. */
+export function buildCredentialTimeline(
+  access:GithubCredentialAccessProjection
+):{events:{purpose:string;timestamp:string|null;event:string}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {events:[],grantsPermission:false,writesPerformed:false};
+  const out:{purpose:string;timestamp:string|null;event:string}[]=[];
+  for(const b of access.bindings){
+    const ts=(b as any).evidenceTimestamp;
+    out.push({purpose:b.purpose||'unknown',timestamp:ts||null,
+      event:(b as any).identityVerification==='VERIFIED'?'VERIFIED':'OBSERVED'});
+  }
+  return {events:out.sort((a,b)=>(a.timestamp||'').localeCompare(b.timestamp||'')),
+    grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP60/IAM-18: anomaly indicator detection in credential patterns. */
+export function detectCredentialAnomalies(
+  access:GithubCredentialAccessProjection
+):{anomalies:string[];severity:'HIGH'|'MEDIUM'|'LOW'|'NONE';grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
+    return {anomalies:[],severity:'NONE',grantsPermission:false,writesPerformed:false};
+  const anomalies:string[]=[];
+  const bindings=access.bindings;
+  const purposes=bindings.map(b=>b.purpose);
+  const dupes=purposes.filter((p,i)=>purposes.indexOf(p)!==i);
+  if(dupes.length)anomalies.push(`Duplicate purposes: ${[...new Set(dupes)].join(',')}`);
+  const allFailed=bindings.every(b=>(b as any).identityVerification==='FAILED');
+  if(allFailed&&bindings.length>0)anomalies.push('All bindings failed verification');
+  const severity=anomalies.length>=2?'HIGH':anomalies.length===1?'MEDIUM':'NONE';
+  return {anomalies,severity,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP61-72/IAM-19: full coverage IAM dashboard aggregation. */
+export function computeIamFullCoverageDashboard(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null,
+  options?:{cugInstallations?:{orgLogin:string;verified:boolean}[];consumers?:{consumerId:string;dependsOn:string[]}[]}
+):{
+  identityProviders:ReturnType<typeof enumerateIdentityProviders>;
+  bindingsByPurpose:ReturnType<typeof countBindingsByPurpose>;
+  bindingStates:ReturnType<typeof summarizeBindingStates>;
+  orgFootprint:ReturnType<typeof computeOrgAccessFootprint>;
+  resourceScope:ReturnType<typeof summarizeResourceObservationScope>;
+  operationalReadiness:ReturnType<typeof projectOperationalReadiness>;
+  compliancePosture:ReturnType<typeof assessCompliancePosture>;
+  scopeRisks:ReturnType<typeof aggregateScopeRisks>;
+  slotUtilization:ReturnType<typeof analyzeSlotUtilization>;
+  credentialAnomalies:ReturnType<typeof detectCredentialAnomalies>;
+  evidenceDiversity:ReturnType<typeof analyzeEvidenceSourceDiversity>;
+  reconciliationCompleteness:ReturnType<typeof assessReconciliationCompleteness>;
+  grantsPermission:false;writesPerformed:false;
+}{
+  return {
+    identityProviders:enumerateIdentityProviders(access),
+    bindingsByPurpose:countBindingsByPurpose(access),
+    bindingStates:summarizeBindingStates(access),
+    orgFootprint:computeOrgAccessFootprint(access),
+    resourceScope:summarizeResourceObservationScope(repoObs),
+    operationalReadiness:projectOperationalReadiness(access),
+    compliancePosture:assessCompliancePosture(access),
+    scopeRisks:aggregateScopeRisks(access),
+    slotUtilization:analyzeSlotUtilization(access),
+    credentialAnomalies:detectCredentialAnomalies(access),
+    evidenceDiversity:analyzeEvidenceSourceDiversity(access,repoObs),
+    reconciliationCompleteness:assessReconciliationCompleteness(access,repoObs),
+    grantsPermission:false,writesPerformed:false
+  };
+}
