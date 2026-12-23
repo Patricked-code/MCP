@@ -357,7 +357,23 @@ export function projectGithubCredentialResources(
  */
 const permissionOperations = [
   'repository_metadata_read', 'contents_read', 'contents_write',
-  'pull_requests_read', 'pull_requests_write', 'administration_write'
+  'pull_requests_read', 'pull_requests_write', 'administration_write',
+  'actions_read', 'actions_write',
+  'checks_read', 'checks_write',
+  'deployments_read', 'deployments_write',
+  'environments_read', 'environments_write',
+  'issues_read', 'issues_write',
+  'packages_read', 'packages_write',
+  'pages_read', 'pages_write',
+  'repository_hooks_read', 'repository_hooks_write',
+  'repository_projects_read', 'repository_projects_write',
+  'secret_scanning_alerts_read',
+  'secrets_write',
+  'security_events_read', 'security_events_write',
+  'statuses_read', 'statuses_write',
+  'vulnerability_alerts_read',
+  'workflows_write',
+  'members_read', 'members_write'
 ] as const;
 export type CredentialPermissionOperation = typeof permissionOperations[number];
 export type GithubCredentialPermissionEvidence = {

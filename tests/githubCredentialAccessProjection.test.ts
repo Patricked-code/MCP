@@ -1908,6 +1908,21 @@ test('IAM-12/16 CAP55/56 malformed access binding cannot throw or be accepted as
   }
 });
 
+test('IAM-11 CAP10 permission evidence covers all 21 GitHub permission domains as 34 operations',()=>{
+  const r=projectGithubCredentialPermissionEvidence(resourceAccess(),[resourceEvidence()],NOW);
+  assert.equal(r.rows.length,1);
+  const ops=r.rows[0]!.operations;
+  assert.equal(ops.length,34);
+  const domains=['repository_metadata','contents','pull_requests','administration',
+    'actions','checks','deployments','environments','issues','packages','pages',
+    'repository_hooks','repository_projects','secret_scanning_alerts','secrets',
+    'security_events','statuses','vulnerability_alerts','workflows','members'];
+  for(const d of domains) assert.ok(ops.some(o=>o.operation.startsWith(d)),`missing domain ${d}`);
+  const observed=ops.filter(o=>o.status!=='UNVERIFIED');
+  assert.equal(observed.length,1);
+  assert.equal(observed[0]!.operation,'repository_metadata_read');
+});
+
 test('IAM-12 CAP23/37 correlation rejects unequal fresh batch timestamps without discarding same-batch evidence',()=>{
   const access=resourceAccess();
   const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);
