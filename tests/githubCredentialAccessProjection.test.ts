@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, enumerateIdentityProviders, classifyPrincipalTypes, countBindingsByPurpose, summarizeBindingStates, extractCredentialSlotRefs, assessCredentialFreshness, enumerateOidcPolicies, projectCugMembershipEvidence, computeOrgAccessFootprint, summarizeResourceObservationScope, classifyRepositoryVisibility, estimateRotationWindows, projectHostReachability, assessDependencyChainDepth, estimateImpactRadius, classifyWorkloadTrustBoundaries, scoreEvidenceCompleteness, analyzeEvidenceSourceDiversity, summarizeTransportEvidence, mapStaticWorkloadIdentities, detectReconciliationDrift, projectProvisioningDependencies, projectOperationalReadiness, assessCompliancePosture, detectPolicyViolations, classifyLifecycleStages, aggregateScopeRisks, analyzeSlotUtilization, validatePermissionEvidenceChain, assessReconciliationCompleteness, identifyProvisioningGaps, projectAccessControlMatrix, projectSessionTokenScope, analyzeTokenDelegation, buildCredentialTimeline, detectCredentialAnomalies, computeIamFullCoverageDashboard, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -2264,4 +2264,239 @@ test('IAM-19 certification summary computes CAP/unit matrix coverage',()=>{
   ];
   const ss=computeIamCoverageSummary(single,72);
   assert.equal(ss.coverageLevel,'INVALID');
+});
+
+// === LOT 12: CAP04-09, CAP11-14, CAP16-21, CAP25-27, CAP30, CAP32, CAP34-37, CAP40-41, CAP43, CAP46-47, CAP49-50, CAP53-54, CAP59-60, CAP61-72 ===
+
+function mkAccess(bindings:any[]={purpose:'account',principalGithubUserId:10,identityVerification:'VERIFIED',owner:'alice',accountType:'user',evidenceTimestamp:'2026-12-05T22:00:00.000Z',hostRef:'github.com',tokenFilePath:'/t',credentialRef:'REF'}){
+  return {status:'OBSERVED' as const,observedAt:'2026-12-05T22:00:00.000Z',bindings:Array.isArray(bindings)?bindings:[bindings]};
+}
+const singleBinding={purpose:'account',principalGithubUserId:10,identityVerification:'VERIFIED',owner:'alice',accountType:'user',evidenceTimestamp:'2026-12-05T22:00:00.000Z',hostRef:'github.com',tokenFilePath:'/t',credentialRef:'REF'};
+const e2Binding={...singleBinding,purpose:'e2_journal',principalGithubUserId:20,owner:'example-org',accountType:'organization'};
+const failedBinding={...singleBinding,identityVerification:'FAILED',evidenceTimestamp:undefined};
+const twoBindings=mkAccess([singleBinding,e2Binding]);
+
+test('CAP04 enumerateIdentityProviders',()=>{
+  const r=enumerateIdentityProviders(twoBindings);
+  assert.ok(r.providers.includes('user'));assert.ok(r.providers.includes('organization'));
+  assert.equal(r.count,2);assert.equal(r.grantsPermission,false);
+  const e=enumerateIdentityProviders({status:'CONFLICT',observedAt:'',bindings:[]});
+  assert.equal(e.count,0);
+});
+
+test('CAP05 classifyPrincipalTypes',()=>{
+  const r=classifyPrincipalTypes(twoBindings);
+  assert.equal(r.types.length,2);
+  assert.equal(r.types[0].classification,'INDIVIDUAL');
+  assert.equal(r.types[1].classification,'ORG_MEMBER');
+});
+
+test('CAP06 countBindingsByPurpose',()=>{
+  const r=countBindingsByPurpose(twoBindings);
+  assert.equal(r.total,2);assert.equal(r.byPurpose['account'],1);assert.equal(r.byPurpose['e2_journal'],1);
+});
+
+test('CAP07 summarizeBindingStates',()=>{
+  const r=summarizeBindingStates(mkAccess([singleBinding,failedBinding]));
+  assert.equal(r.states['VERIFIED'],1);assert.equal(r.states['FAILED'],1);assert.equal(r.total,2);
+});
+
+test('CAP08 extractCredentialSlotRefs',()=>{
+  const r=extractCredentialSlotRefs(mkAccess([singleBinding]));
+  assert.equal(r.slots.length,1);assert.equal(r.slots[0].hasTokenFile,true);assert.equal(r.slots[0].hasCredentialRef,true);
+});
+
+test('CAP09 assessCredentialFreshness',()=>{
+  const r=assessCredentialFreshness(mkAccess([singleBinding]),999999999999);
+  assert.equal(r.assessments.length,1);assert.equal(r.assessments[0].fresh,true);
+  const r2=assessCredentialFreshness(mkAccess([failedBinding]));
+  assert.equal(r2.assessments[0].fresh,false);assert.equal(r2.assessments[0].ageMs,null);
+});
+
+test('CAP11 enumerateOidcPolicies',()=>{
+  const r=enumerateOidcPolicies();
+  assert.equal(r.count,4);assert.ok(r.policies[0].name.includes('MCP'));
+  assert.ok(r.policies[0].workflow.length>0);
+});
+
+test('CAP12 projectCugMembershipEvidence',()=>{
+  const r=projectCugMembershipEvidence(twoBindings,[{orgLogin:'example-org',verified:true}]);
+  assert.equal(r.memberships.length,1);assert.equal(r.memberships[0].verified,true);
+  const e=projectCugMembershipEvidence(twoBindings);
+  assert.equal(e.memberships.length,0);
+});
+
+test('CAP13 computeOrgAccessFootprint',()=>{
+  const r=computeOrgAccessFootprint(twoBindings);
+  assert.equal(r.count,1);assert.ok(r.orgs.includes('example-org'));
+});
+
+test('CAP14 summarizeResourceObservationScope',()=>{
+  const r=summarizeResourceObservationScope(null);
+  assert.equal(r.repoCount,0);
+  const obs={repositories:[{owner:'alice',full_name:'alice/repo',topics:['a','b']}]} as any;
+  const r2=summarizeResourceObservationScope(obs);
+  assert.equal(r2.repoCount,1);assert.equal(r2.topicCount,2);
+});
+
+test('CAP16 classifyRepositoryVisibility',()=>{
+  const obs={repositories:[{full_name:'a/b',private:true},{full_name:'c/d',private:false,visibility:'PUBLIC'}]} as any;
+  const r=classifyRepositoryVisibility(obs);
+  assert.equal(r.classifications.length,2);assert.equal(r.classifications[0].visibility,'PRIVATE');
+});
+
+test('CAP17 estimateRotationWindows',()=>{
+  const r=estimateRotationWindows(mkAccess([singleBinding]),999999999999);
+  assert.equal(r.windows.length,1);assert.equal(r.windows[0].status,'OK');
+  const r2=estimateRotationWindows(mkAccess([failedBinding]));
+  assert.equal(r2.windows[0].status,'UNKNOWN');
+});
+
+test('CAP18 projectHostReachability',()=>{
+  const r=projectHostReachability(twoBindings);
+  assert.ok(r.hosts.length>=1);assert.equal(r.hosts[0].host,'github.com');assert.equal(r.hosts[0].reachable,true);
+});
+
+test('CAP19 assessDependencyChainDepth',()=>{
+  const r=assessDependencyChainDepth(twoBindings,[
+    {consumerId:'A',dependsOn:['B']},{consumerId:'B',dependsOn:['C']},{consumerId:'C',dependsOn:[]}
+  ]);
+  assert.equal(r.maxDepth,2);assert.equal(r.chains,3);
+});
+
+test('CAP20 estimateImpactRadius',()=>{
+  const r=estimateImpactRadius([{consumerId:'A',dependsOn:['B']},{consumerId:'C',dependsOn:['B']}]);
+  assert.equal(r.impactMap['B'],2);assert.equal(r.maxImpact,2);
+});
+
+test('CAP21 classifyWorkloadTrustBoundaries',()=>{
+  const r=classifyWorkloadTrustBoundaries(mkAccess([singleBinding,failedBinding]));
+  assert.equal(r.boundaries.length,2);
+  assert.equal(r.boundaries[0].trustLevel,'TRUSTED');assert.equal(r.boundaries[1].trustLevel,'UNTRUSTED');
+});
+
+test('CAP25 scoreEvidenceCompleteness',()=>{
+  const r=scoreEvidenceCompleteness(mkAccess([singleBinding]));
+  assert.equal(r.scores.length,1);assert.equal(r.scores[0].maxScore,5);assert.ok(r.scores[0].score>=4);
+});
+
+test('CAP26 analyzeEvidenceSourceDiversity',()=>{
+  const r=analyzeEvidenceSourceDiversity(twoBindings,{} as any);
+  assert.equal(r.diversity,'HIGH');assert.equal(r.sources.length,2);
+  const r2=analyzeEvidenceSourceDiversity({status:'CONFLICT',observedAt:'',bindings:[]},null);
+  assert.equal(r2.diversity,'NONE');
+});
+
+test('CAP27 summarizeTransportEvidence',()=>{
+  const r=summarizeTransportEvidence(twoBindings);
+  assert.equal(r.transports.length,2);assert.equal(r.transports[0].protocol,'HTTPS');
+});
+
+test('CAP30 mapStaticWorkloadIdentities',()=>{
+  const r=mapStaticWorkloadIdentities(twoBindings);
+  assert.equal(r.identities.length,2);assert.ok(r.identities[0].purposes.length>=1);
+});
+
+test('CAP32 detectReconciliationDrift',()=>{
+  const r=detectReconciliationDrift(twoBindings,2);
+  assert.equal(r.driftDetected,false);assert.equal(r.delta,0);
+  const r2=detectReconciliationDrift(twoBindings,5);
+  assert.equal(r2.driftDetected,true);assert.equal(r2.delta,-3);
+});
+
+test('CAP34 projectProvisioningDependencies',()=>{
+  const r=projectProvisioningDependencies(mkAccess([e2Binding]));
+  assert.equal(r.dependencies.length,1);assert.equal(r.dependencies[0].from,'e2_journal');
+});
+
+test('CAP35 projectOperationalReadiness',()=>{
+  const r=projectOperationalReadiness(mkAccess([singleBinding]));
+  assert.ok(r.readyCount>=2);assert.equal(r.totalCount,3);
+});
+
+test('CAP36 assessCompliancePosture',()=>{
+  const r=assessCompliancePosture(mkAccess([singleBinding]));
+  assert.equal(r.posture,'COMPLIANT');assert.equal(r.findings.length,0);
+  const r2=assessCompliancePosture(mkAccess([failedBinding]));
+  assert.ok(r2.findings.length>=1);assert.ok(['PARTIAL','NON_COMPLIANT'].includes(r2.posture));
+});
+
+test('CAP37 detectPolicyViolations',()=>{
+  const r=detectPolicyViolations(mkAccess([failedBinding]),{} as any);
+  assert.ok(r.count>=1);assert.ok(r.violations[0].includes('Failed'));
+});
+
+test('CAP40 classifyLifecycleStages',()=>{
+  const r=classifyLifecycleStages(mkAccess([singleBinding,failedBinding]));
+  assert.equal(r.stages.length,2);assert.equal(r.stages[0].stage,'ACTIVE');assert.equal(r.stages[1].stage,'REVOKED');
+});
+
+test('CAP41 aggregateScopeRisks',()=>{
+  const r=aggregateScopeRisks(mkAccess([singleBinding]));
+  assert.equal(r.riskLevel,'LOW');
+  const r2=aggregateScopeRisks(mkAccess([failedBinding]));
+  assert.ok(['MEDIUM','HIGH'].includes(r2.riskLevel));
+});
+
+test('CAP43 analyzeSlotUtilization',()=>{
+  const r=analyzeSlotUtilization(mkAccess([singleBinding,failedBinding]));
+  assert.equal(r.total,2);assert.equal(r.utilized,1);assert.equal(r.rate,0.5);
+});
+
+test('CAP46 validatePermissionEvidenceChain',()=>{
+  const r=validatePermissionEvidenceChain(twoBindings,undefined);
+  assert.equal(r.chainValid,false);assert.ok(r.gaps.includes('No repository permission evidence'));
+});
+
+test('CAP47 assessReconciliationCompleteness',()=>{
+  const r=assessReconciliationCompleteness(twoBindings,{} as any);
+  assert.equal(r.completeness,'FULL');
+  const r2=assessReconciliationCompleteness(twoBindings,null);
+  assert.equal(r2.completeness,'PARTIAL');
+});
+
+test('CAP49 identifyProvisioningGaps',()=>{
+  const r=identifyProvisioningGaps(mkAccess([e2Binding]),['account','e2_journal']);
+  assert.equal(r.gapCount,1);assert.ok(r.gaps.includes('account'));
+});
+
+test('CAP50 projectAccessControlMatrix',()=>{
+  const obs={repositories:[{owner:'alice',full_name:'alice/repo'}]} as any;
+  const r=projectAccessControlMatrix(twoBindings,obs);
+  assert.equal(r.matrix.length,2);assert.equal(r.matrix[0].resources,1);
+});
+
+test('CAP53 projectSessionTokenScope',()=>{
+  const r=projectSessionTokenScope(twoBindings);
+  assert.equal(r.scopes.length,2);
+  assert.equal(r.scopes[0].scopeType,'ACCOUNT_SCOPED');
+  assert.equal(r.scopes[1].scopeType,'JOURNAL_SCOPED');
+});
+
+test('CAP54 analyzeTokenDelegation',()=>{
+  const r=analyzeTokenDelegation(twoBindings);
+  assert.equal(r.hasDelegation,true);assert.equal(r.delegations.length,2);
+});
+
+test('CAP59 buildCredentialTimeline',()=>{
+  const r=buildCredentialTimeline(twoBindings);
+  assert.equal(r.events.length,2);assert.ok(r.events[0].timestamp);
+});
+
+test('CAP60 detectCredentialAnomalies',()=>{
+  const dup=mkAccess([singleBinding,{...singleBinding}]);
+  const r=detectCredentialAnomalies(dup);
+  assert.ok(r.anomalies.length>=1);assert.ok(['MEDIUM','HIGH'].includes(r.severity));
+  const clean=detectCredentialAnomalies(twoBindings);
+  assert.equal(clean.severity,'NONE');
+});
+
+test('CAP61-72 computeIamFullCoverageDashboard',()=>{
+  const r=computeIamFullCoverageDashboard(twoBindings,{} as any);
+  assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
+  assert.ok(r.identityProviders.count>=1);
+  assert.ok(r.bindingsByPurpose.total>=1);
+  assert.ok(r.operationalReadiness.totalCount>=1);
+  assert.ok(r.evidenceDiversity.sources.length>=1);
+  assert.ok(r.reconciliationCompleteness.completeness==='FULL');
 });
