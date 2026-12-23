@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1962,6 +1962,21 @@ test('IAM-11 CAP10 permission evidence covers all 21 GitHub permission domains a
   assert.equal(observed[0]!.operation,'repository_metadata_read');
 });
 
+test('IAM-12 CAP48 transport observability summarizes probe health without granting access',()=>{
+  const evidence=projectGithubCredentialPermissionEvidence(resourceAccess(),[resourceEvidence()],NOW);
+  const summary=summarizeTransportObservability(evidence);
+  assert.equal(summary.transportHealth,'HEALTHY');
+  assert.ok(summary.totalProbes>0);
+  assert.ok(summary.successCount>=1);
+  assert.equal(summary.refusalCount,0);
+  assert.equal(summary.grantsPermission,false);
+  assert.equal(summary.writesPerformed,false);
+  assert.ok(200 in summary.httpStatusDistribution);
+  const emptySummary=summarizeTransportObservability({status:'CONFLICT',observedAt:null,
+    coverage:'EXPLICIT_REPOSITORY_GET_ONLY' as any,rows:[],reasons:['test'],grantsPermission:false,writesPerformed:false});
+  assert.equal(emptySummary.transportHealth,'UNOBSERVED');
+  assert.equal(emptySummary.totalProbes,0);
+});
 test('IAM-12 CAP23/37 correlation rejects unequal fresh batch timestamps without discarding same-batch evidence',()=>{
   const access=resourceAccess();
   const consumers=projectGithubCredentialConsumers(access,policyFixture(),NOW);

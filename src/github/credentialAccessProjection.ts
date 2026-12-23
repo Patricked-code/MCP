@@ -1235,6 +1235,34 @@ export function computeReconciliationContinuityMatrix(
   const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
   return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
 }
+/** CAP48/IAM-12: transport observability summary from permission evidence. */
+export type TransportObservabilitySummary = {
+  totalProbes:number; successCount:number; refusalCount:number; unverifiedCount:number;
+  httpStatusDistribution:Record<number,number>;
+  transportHealth:'HEALTHY'|'DEGRADED'|'REFUSED'|'UNOBSERVED';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeTransportObservability(
+  evidence:GithubCredentialPermissionEvidence
+):TransportObservabilitySummary {
+  const empty:TransportObservabilitySummary={totalProbes:0,successCount:0,refusalCount:0,unverifiedCount:0,
+    httpStatusDistribution:{},transportHealth:'UNOBSERVED',grantsPermission:false,writesPerformed:false};
+  if(!evidence||evidence.status==='CONFLICT'||!Array.isArray(evidence.rows)) return empty;
+  let success=0,refusal=0,unverified=0;
+  const dist:Record<number,number>={};
+  for(const row of evidence.rows){
+    if(!row?.operations) continue;
+    for(const op of row.operations){
+      if(op.status==='OBSERVED_SUCCESS'){success++;dist[200]=(dist[200]||0)+1;}
+      else if(op.status==='OBSERVED_REFUSAL'){refusal++;dist[403]=(dist[403]||0)+1;}
+      else unverified++;
+    }
+  }
+  const total=success+refusal+unverified;
+  const health=total===0?'UNOBSERVED':refusal>0&&success===0?'REFUSED':refusal>0?'DEGRADED':'HEALTHY';
+  return {totalProbes:total,successCount:success,refusalCount:refusal,unverifiedCount:unverified,
+    httpStatusDistribution:dist,transportHealth:health,grantsPermission:false,writesPerformed:false};
+}
 /** IAM-04/05/10: import existing, bounded CUG installation evidence.
  * The expected target must come from the existing authorized CUG authority.
  * This pure projection does not acquire a token, re-probe GitHub, certify
