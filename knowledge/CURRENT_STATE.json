@@ -89,13 +89,13 @@
     "ARCHITECTURE_INDEX.json": "12c0a2cb004681adebbb350b59065706a8983e05f2f2f3a67fa1f83158d82ee8",
     "CAPABILITY_INDEX.json": "886f4b5407753e42f9f696c8172ce7e59bcc2518a2eab1f6aeed00a91e09a19c",
     "CONTINUITY_INDEX.json": "b60a34a1a4dfc7d7dbd23a084019282ac27cee95ed17babc4c4e9728c2fc78c9",
-    "GITHUB_WORK_INDEX.json": "cda4e63b24ef14737bd696f0a9242dfd0628f62ab3c1c4185ba04159506660d3",
+    "GITHUB_WORK_INDEX.json": "bd4c8accb3a7e5b6171814cc542d272726f8f846590c8db5908415d24e283a00",
     "HISTORY_INDEX.json": "b41e3a31874a5768947606623320ef050e1dca53d12bd722436245406d15fe34",
     "MARKDOWN_INVENTORY.json": "f60eef10d08b315cbe579d95b52fc82625fb6317c2c209d4ecbae87d0ed5320d",
     "SOURCE_INDEX.json": "28814872ee709896adbc1ec4b081b2ff0c94f3709cb9cbd7c06bfc67164f03af",
     "START_HERE.md": "36531a1dc6229abc4613fc9ba6f20d82d0454d902ee7c9a14666b038f6aacc76",
     "discovery/TOOL_SOURCE_LINKS.json": "1f1c55bd9b494c617512f5569b15c053fcd402696640412f2bf66e58c2ce13a5",
-    "discovery/WORK_CONTEXT.json": "431a9924148233b1a1d3af27704da276b00349bc66e545fa3ca60b4900d4255d"
+    "discovery/WORK_CONTEXT.json": "c25ae3652f523b9a54b7d19ba3d16ea0d1ec835a0159de0c12926d43f3826e1f"
   },
   "liveReadOrder": [
     "ping",
@@ -104,5 +104,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "ff250f1e59bd673990dbcb4e5ac7cc9f8700e11db0bd854599455b8a9e0ba8c3"
+  "projectionDigest": "2cc437c8ca78edf9e0661ce99e8a3c1e6982fef1d16007dd562aa814a4b829ad"
 }

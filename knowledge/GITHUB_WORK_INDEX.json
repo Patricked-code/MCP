@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-23T22:24:52Z",
+      "updatedAt": "2026-12-23T22:44:10Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -2850,8 +2850,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-23T22:21:50Z",
-      "head": "397904c1354b0f921fa0939391a77b0aff8235ea",
+      "updatedAt": "2026-12-23T22:27:03Z",
+      "head": "904b197cb045bfae5208e82e0deebd701c184f3a",
       "url": "https://github.com/Patricked-code/MCP/pull/454"
     },
     {
@@ -2859,8 +2859,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-23T22:22:03Z",
-      "head": "41c56f40ba45416dfbb7d6d9bdd08fd850d14f28",
+      "updatedAt": "2026-12-23T22:26:44Z",
+      "head": "6fbff3dd84f642180eb025dc419cdddab941a1da",
       "url": "https://github.com/Patricked-code/MCP/pull/455"
     },
     {
@@ -2868,8 +2868,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-23T22:22:08Z",
-      "head": "2a498ba38501cee7844c181ce23d6945130651e8",
+      "updatedAt": "2026-12-23T22:26:50Z",
+      "head": "ecb2b43efe8b9f0bce3f3b0be6577e4d736350ca",
       "url": "https://github.com/Patricked-code/MCP/pull/456"
     },
     {
@@ -2877,8 +2877,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-23T22:22:08Z",
-      "head": "8e18743888aaf9252e76479dfb86040c3c627642",
+      "updatedAt": "2026-12-23T22:27:04Z",
+      "head": "e76349885f0d28c5542512cd00857e11abc33c82",
       "url": "https://github.com/Patricked-code/MCP/pull/457"
     },
     {
@@ -3435,8 +3435,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-23T22:22:00Z",
-      "head": "63a37354afcd92ba11d840091fc1f70fad693c53",
+      "updatedAt": "2026-12-23T22:26:59Z",
+      "head": "25e68932cdddafa0dfd27992d8a688496ebeb145",
       "url": "https://github.com/Patricked-code/MCP/pull/520"
     },
     {
@@ -4675,7 +4675,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-23T22:25:00Z",
+      "updatedAt": "2026-12-23T22:29:28Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4796,17 +4796,17 @@
     },
     {
       "name": "dependabot/npm_and_yarn/body-parser-2.4.0",
-      "sha": "397904c1354b0f921fa0939391a77b0aff8235ea",
+      "sha": "904b197cb045bfae5208e82e0deebd701c184f3a",
       "protected": false
     },
     {
       "name": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
-      "sha": "63a37354afcd92ba11d840091fc1f70fad693c53",
+      "sha": "25e68932cdddafa0dfd27992d8a688496ebeb145",
       "protected": false
     },
     {
       "name": "dependabot/npm_and_yarn/fast-copy-4.3.3",
-      "sha": "8e18743888aaf9252e76479dfb86040c3c627642",
+      "sha": "e76349885f0d28c5542512cd00857e11abc33c82",
       "protected": false
     },
     {
@@ -4816,7 +4816,7 @@
     },
     {
       "name": "dependabot/npm_and_yarn/proxy-addr-2.0.8",
-      "sha": "2a498ba38501cee7844c181ce23d6945130651e8",
+      "sha": "ecb2b43efe8b9f0bce3f3b0be6577e4d736350ca",
       "protected": false
     },
     {
@@ -4826,7 +4826,7 @@
     },
     {
       "name": "dependabot/npm_and_yarn/zod-4.6.7",
-      "sha": "41c56f40ba45416dfbb7d6d9bdd08fd850d14f28",
+      "sha": "6fbff3dd84f642180eb025dc419cdddab941a1da",
       "protected": false
     },
     {
