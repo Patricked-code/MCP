@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "ba0ef95cf105f8e15515c06e9e0efa6fac5d8019",
-  "sourceTree": "f6c1da5c650fd586cb36f03f0229ee85854e3c0d",
+  "sourceCommit": "c7b2bd03ee088648ad2a870a0a133d043dec2d15",
+  "sourceTree": "cedb4cf36e1c8543eb3d4664c4a7678f1b55b868",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3490,9 +3490,9 @@
     },
     {
       "path": "src/github/credentialAccessProjection.ts",
-      "sha": "d8af12ba8c60f809042f630cd87c6a3612ba92d0",
+      "sha": "7932af1aead90dbb1fffd870b3caf27dfb337777",
       "mode": "100644",
-      "size": 144402
+      "size": 145273
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -5272,9 +5272,9 @@
     },
     {
       "path": "tests/githubCredentialAccessProjection.test.ts",
-      "sha": "af22812808b4ce083b88882560ca178c6a73acd5",
+      "sha": "931832e4e585844fb568d6725e71dcc91ae9437d",
       "mode": "100644",
-      "size": 178268
+      "size": 180157
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
