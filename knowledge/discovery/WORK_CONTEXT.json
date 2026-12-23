@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
+  "sourceCommit": "1d6cce164690f8b0fd1e4cd88b470b6c5cead59e",
   "pullRequests": [
     {
       "number": 85,
@@ -50,16 +50,6 @@
       "updatedAt": "2026-09-15T02:11:52Z",
       "base": "mcp/git-github-control-plane-foundation-20260915",
       "draft": true
-    },
-    {
-      "number": 207,
-      "title": "feat(oauth): add durable refresh-token continuity",
-      "state": "open",
-      "head": "mcp/w3-a3-oauth-continuity-20260930",
-      "headSha": "2640e48fec1f54781e1d54b081e877d19d561eea",
-      "updatedAt": "2026-12-23T16:55:35Z",
-      "base": "main",
-      "draft": false
     },
     {
       "number": 305,
@@ -456,10 +446,10 @@
       "title": "feat(iam): WT-IAM credential access registry — initial additive projection (#441)",
       "state": "open",
       "head": "mcp/wt-iam-20261205-01",
-      "headSha": "2c92b38d5ae25266b826abc0cdd806b055f4a328",
-      "updatedAt": "2026-12-23T17:03:54Z",
+      "headSha": "fad220be25f3dc18f1aa6e6565ff76b90b0a64ae",
+      "updatedAt": "2026-12-23T22:19:14Z",
       "base": "main",
-      "draft": true
+      "draft": false
     },
     {
       "number": 520,
@@ -483,13 +473,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-22T17:23:13Z"
+    "draftCount": 28,
+    "observedAt": "2026-12-23T22:19:40Z"
   }
 }

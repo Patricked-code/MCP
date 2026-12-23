@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
-  "trackedCount": 324,
+  "sourceCommit": "1d6cce164690f8b0fd1e4cd88b470b6c5cead59e",
+  "trackedCount": 325,
   "categories": {
     "root-documentation": 50,
     "canonical": 7,
     "migration-history": 7,
-    "documentation": 173,
+    "documentation": 174,
     "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
@@ -947,6 +947,10 @@
     },
     {
       "path": "docs/runbooks/GITHUB_PR_AUTHORIZATION_DIAGNOSTIC.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/runbooks/MCP_OAUTH_C26_ADMISSION.md",
       "category": "documentation"
     },
     {

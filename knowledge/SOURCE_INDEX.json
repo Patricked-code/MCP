@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "7a41c4f6a1e688c010328042d40bc7184d62e092",
-  "sourceTree": "798461cd9a17d3fa973276214d55102fd2ac9a94",
+  "sourceCommit": "1d6cce164690f8b0fd1e4cd88b470b6c5cead59e",
+  "sourceTree": "c8556e2918d2d63e4af4fcf77120df350d473dc6",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -16,9 +16,9 @@
     },
     {
       "path": ".env.example",
-      "sha": "7a81cf20188e8a8e4d7a9ea7d7b3348d3e40aaa1",
+      "sha": "ba38a37686b6f5058d67f0243e899fb8b2659f1e",
       "mode": "100644",
-      "size": 1742
+      "size": 1827
     },
     {
       "path": ".github/workflows/mcp-auto-intake-discovery.yml",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "c8c24f5aa6b07eacb0243b8f36f2fa0b30b22047",
+      "sha": "517c4296b20544cac0c4557f24cee17ca42f8f14",
       "mode": "100644",
-      "size": 158250
+      "size": 159264
     },
     {
       "path": "CLAUDE.md",
@@ -280,9 +280,9 @@
     },
     {
       "path": "DECISIONS_LOG.md",
-      "sha": "ba50269e986f5f6f1e77aaff9cd01a4ea3c9f7db",
+      "sha": "91756b0cff3a49c53782dae1791d01a633b020bc",
       "mode": "100644",
-      "size": 229427
+      "size": 231252
     },
     {
       "path": "DEPLOYMENT_PRODUCTION.md",
@@ -550,9 +550,9 @@
     },
     {
       "path": "README.md",
-      "sha": "2a648600259e98f0780f8a203cb9a15497331ee0",
+      "sha": "684c9997825954c079269b6fd47ce3b2eee8b728",
       "mode": "100644",
-      "size": 8794
+      "size": 13164
     },
     {
       "path": "README_DEV.md",
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "0cdc4c429eb52e52423e8940649ed29a6f0025b4",
+      "sha": "53488c65d4b8fc302d46b2d40189e129865982a7",
       "mode": "100644",
-      "size": 344567
+      "size": 349719
     },
     {
       "path": "TASKS.md",
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "docs/governance/markdown-inventory.json",
-      "sha": "a2ce0b71c2259baeaa4bec8c1a4b066b42e3acdb",
+      "sha": "c98aa6aaf91f4011fa40038f9daf9ee4e0f7058f",
       "mode": "100644",
-      "size": 44363
+      "size": 44468
     },
     {
       "path": "docs/governance/mcp-capability-requirements-index-20261202.json",
@@ -2559,6 +2559,12 @@
       "size": 4829
     },
     {
+      "path": "docs/runbooks/MCP_OAUTH_C26_ADMISSION.md",
+      "sha": "6fce5d77c7c2c57cb2354588b9901f35a56af84e",
+      "mode": "100644",
+      "size": 16245
+    },
+    {
       "path": "docs/runbooks/S1_GITHUB_READ_ONLY_DEPLOY_IDENTITY.md",
       "sha": "ef60405cc42d54b8bfb3f8a260bbe8c188eafaee",
       "mode": "100644",
@@ -3046,15 +3052,15 @@
     },
     {
       "path": "package-lock.json",
-      "sha": "c5692361ec806876592fe2a381bbaf4dc76930fa",
+      "sha": "2270109eafb50f594648e0f558004c95b3c4b3ca",
       "mode": "100644",
-      "size": 72704
+      "size": 73187
     },
     {
       "path": "package.json",
-      "sha": "b7da855264809c99548e695b6a8a8231a4b1359b",
+      "sha": "732d082f346a787942b973dbef70edc54eccca5b",
       "mode": "100644",
-      "size": 3131
+      "size": 3229
     },
     {
       "path": "scripts/amf_registry_native_export.txt",
@@ -3268,15 +3274,15 @@
     },
     {
       "path": "src/auth.ts",
-      "sha": "fd03c809a9707070b194af7ecf3a6485e219d47f",
+      "sha": "941f88219957eebe71416cbbb40fbcedea6b8ea5",
       "mode": "100644",
-      "size": 1604
+      "size": 1799
     },
     {
       "path": "src/config/env.ts",
-      "sha": "2d88390d2ea8ecd0ccde315969b050befdd750dc",
+      "sha": "db24f4fadca0b175816440bd9919d7deb18098b3",
       "mode": "100644",
-      "size": 3380
+      "size": 3892
     },
     {
       "path": "src/config/servers.ts",
@@ -3712,9 +3718,9 @@
     },
     {
       "path": "src/governedContext/contextCompletion.ts",
-      "sha": "7d71bc8798ce80ee6f7a7e9e9195489b27a295f9",
+      "sha": "a577cb54e11b5ddcea0f55501a2482d43faf6bc5",
       "mode": "100644",
-      "size": 8004
+      "size": 8292
     },
     {
       "path": "src/governedContext/dashboard.ts",
@@ -3988,21 +3994,39 @@
     },
     {
       "path": "src/logger.ts",
-      "sha": "7be9a79b3a37ea93ef269a5c919ff54cbd057877",
+      "sha": "0a21822b044d591ab29fe2977c7f7c24e9b45200",
       "mode": "100644",
-      "size": 634
+      "size": 787
     },
     {
       "path": "src/oauth.ts",
-      "sha": "32d89aa44dda6c15cb6b7d23058d164ecf344310",
+      "sha": "63577e4ac06a8ff7707481292bde320092f110cc",
       "mode": "100644",
-      "size": 25197
+      "size": 31964
+    },
+    {
+      "path": "src/oauthAuthorizationCodes.ts",
+      "sha": "4bbc137d6754de73e21683955837828d34f5f18f",
+      "mode": "100644",
+      "size": 4556
+    },
+    {
+      "path": "src/oauthC26WebIdentity.ts",
+      "sha": "b54551fc582add8f6933a81f6789aa01a83d90fc",
+      "mode": "100644",
+      "size": 5882
+    },
+    {
+      "path": "src/oauthRefreshTokens.ts",
+      "sha": "a75bd51236b38f9e053747919415b16d19e18838",
+      "mode": "100644",
+      "size": 13939
     },
     {
       "path": "src/operationalMemory/atomicStore.ts",
-      "sha": "14b3949364492ab8daa0588e0d180714bf36a5b2",
+      "sha": "ad1b5328dd4f126c4224295bfb4238e9535855d6",
       "mode": "100644",
-      "size": 2817
+      "size": 5373
     },
     {
       "path": "src/operationalMemory/clientPresence.ts",
@@ -4018,9 +4042,9 @@
     },
     {
       "path": "src/operationalMemory/connectionContext.ts",
-      "sha": "438637d8fcbd50d18083deb8b33b5442f2ebc336",
+      "sha": "8ea13e624507a9678c2c235748562eb9235da9e6",
       "mode": "100644",
-      "size": 6342
+      "size": 6730
     },
     {
       "path": "src/operationalMemory/eventJournal.ts",
@@ -4054,9 +4078,9 @@
     },
     {
       "path": "src/operationalMemory/sessionService.ts",
-      "sha": "f6ee0989582124e95b242005c68db4b9d910b4f5",
+      "sha": "9894cc2a0841972ed026026d5a605bb84e346d58",
       "mode": "100644",
-      "size": 37019
+      "size": 37072
     },
     {
       "path": "src/operationalMemory/targetScope.ts",
@@ -4336,9 +4360,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "e54206f1d3eab633cb045b2274bc5c62b0827a3d",
+      "sha": "6b48902325e7f3248e670c284fc9ab61ab00eecc",
       "mode": "100644",
-      "size": 46789
+      "size": 49508
     },
     {
       "path": "src/ssh/client.ts",
@@ -4504,9 +4528,9 @@
     },
     {
       "path": "src/tools/governedSessions.ts",
-      "sha": "6bbc2278ff524004931d61f1dddd8d02f121077d",
+      "sha": "26e5fcd8429efbbfe0dcd333feffe995b919ff65",
       "mode": "100644",
-      "size": 16119
+      "size": 16507
     },
     {
       "path": "src/tools/governedTasks.ts",
@@ -4651,6 +4675,12 @@
       "sha": "aaaf0dbaf419cfaa62bd8ce71387d1baf6ed7a7d",
       "mode": "100644",
       "size": 2464
+    },
+    {
+      "path": "src/web/requestRateLimit.ts",
+      "sha": "8b62a974b3990b066d81240ae9572cddff82f816",
+      "mode": "100644",
+      "size": 596
     },
     {
       "path": "tests/admissionCatalogue.test.ts",
@@ -5139,6 +5169,12 @@
       "size": 50948
     },
     {
+      "path": "tests/fixtures/oauthRefreshTransactionWorker.mjs",
+      "sha": "6ec84da706d162b1aa0366221532d1d4ce652a7e",
+      "mode": "100644",
+      "size": 2107
+    },
+    {
       "path": "tests/functionCartography.test.ts",
       "sha": "63a38e18963f761440fe1ff3bfe222c5d97d2bd7",
       "mode": "100644",
@@ -5350,9 +5386,9 @@
     },
     {
       "path": "tests/governedConnectionBootstrap.test.ts",
-      "sha": "b38a22a89281e4a420538e136479c7ffbfa5189d",
+      "sha": "5851b93a83b63024a92e780f2343ad79a8804ec3",
       "mode": "100644",
-      "size": 12476
+      "size": 15067
     },
     {
       "path": "tests/governedContextGithub.test.ts",
@@ -5848,9 +5884,15 @@
     },
     {
       "path": "tests/oauthAuthorizeConsent.test.ts",
-      "sha": "144812f9caa0fb50d8edaf73a3226f2169216e70",
+      "sha": "e6025053b74c4675bd4ea7a8db101e3b2487f1e0",
       "mode": "100644",
-      "size": 15787
+      "size": 30744
+    },
+    {
+      "path": "tests/oauthC26WebIdentity.test.ts",
+      "sha": "23da34c3840d185f41e0c3dc0fba7013785b6d2c",
+      "mode": "100644",
+      "size": 4856
     },
     {
       "path": "tests/oauthConsentHandoff.test.ts",
@@ -5871,16 +5913,28 @@
       "size": 3137
     },
     {
-      "path": "tests/oauthLogRedaction.test.ts",
-      "sha": "5b851ab05cb2c28c60fb1f4cec33044f737c2b31",
+      "path": "tests/oauthDurableAuthorization.test.ts",
+      "sha": "8062036a43a0e79af3fb88c1efa8fbf79b0d1b7c",
       "mode": "100644",
-      "size": 2818
+      "size": 30887
+    },
+    {
+      "path": "tests/oauthLogRedaction.test.ts",
+      "sha": "bb185c9ab003736a4a892f3513f7b285b9e2f74e",
+      "mode": "100644",
+      "size": 3828
     },
     {
       "path": "tests/oauthTransportSessionIsolation.test.ts",
       "sha": "39b4273813821e142aa21a9960346a24ff8fd6fa",
       "mode": "100644",
       "size": 3922
+    },
+    {
+      "path": "tests/oauthWebLogin.test.ts",
+      "sha": "ffdaf46068e47f31664ff9a611819e4a4f658ecb",
+      "mode": "100644",
+      "size": 7321
     },
     {
       "path": "tests/observeGithubReviewAndCi.test.ts",
@@ -6220,9 +6274,9 @@
     },
     {
       "path": "tests/serverDeployRegistration.test.ts",
-      "sha": "7590c20c703c584211580adea9cac532f01937fd",
+      "sha": "132a8c1363ced62d197af4570389cf96e69b212d",
       "mode": "100644",
-      "size": 1744
+      "size": 1756
     },
     {
       "path": "tests/serverGovernedConnectionBootstrap.test.ts",
