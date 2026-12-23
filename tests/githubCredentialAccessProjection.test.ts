@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1759,6 +1759,19 @@ test('IAM-16 CAP28 unverified/not-reported expiry leaves proximity UNVERIFIED',(
   assert.equal(noExpiry.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'UNVERIFIED');
   const malformed=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence(principalEvidenceFixture('invalid'))],NOW);
   assert.equal(malformed.bindings.find(b=>b.accountOwner==='alice')!.expiryProximity,'UNVERIFIED');
+});
+test('IAM-16 CAP31 aggregated scope risk summarizes lifecycle bindings without granting permissions',()=>{
+  const lifecycle=projectGithubCredentialLifecycle(resourceAccess(),[lifeEvidence()],NOW);
+  const summary=summarizeAggregatedScopeRisk(lifecycle);
+  assert.ok(summary.totalBindings>=1);
+  assert.equal(summary.grantsPermission,false);assert.equal(summary.writesPerformed,false);
+  assert.ok(['REVIEW_REQUIRED','CLEAR','UNVERIFIED'].includes(summary.aggregateRisk));
+  if(summary.reviewRequired>0){
+    assert.equal(summary.aggregateRisk,'REVIEW_REQUIRED');
+    assert.ok(summary.allFlaggedScopes.length>0);
+  }
+  const emptySummary=summarizeAggregatedScopeRisk({status:'CONFLICT',observedAt:null,coverage:'EXPLICIT_SLOT_OBSERVATIONS_ONLY',bindings:[],reasons:['test'],grantsPermission:false,writesPerformed:false});
+  assert.equal(emptySummary.aggregateRisk,'EMPTY');assert.equal(emptySummary.totalBindings,0);
 });
 test('IAM-12/16 CAP55/56 projects declared impact for shared slot without certifying usage or authorizing revocation',()=>{
   const r=projectGithubCredentialChangeImpact(impactJoined,impactConsumers,NOW);

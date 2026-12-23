@@ -1235,6 +1235,33 @@ export function computeReconciliationContinuityMatrix(
   const score=conflict>0?'NONE':matched===rows.length?'FULL':matched>0?'PARTIAL':'NONE';
   return {total:rows.length,matched,referenceMissing,ambiguous,conflict,unverified,continuityScore:score};
 }
+/** CAP31/IAM-16: aggregate scope risk summary across all lifecycle bindings. */
+export type AggregatedScopeRiskSummary = {
+  totalBindings:number; reviewRequired:number; noFlaggedScope:number; unverified:number;
+  allFlaggedScopes:string[];
+  aggregateRisk:'REVIEW_REQUIRED'|'CLEAR'|'UNVERIFIED'|'EMPTY';
+  grantsPermission:false; writesPerformed:false;
+};
+export function summarizeAggregatedScopeRisk(
+  lifecycle:GithubCredentialLifecycleProjection
+):AggregatedScopeRiskSummary {
+  const empty:AggregatedScopeRiskSummary={totalBindings:0,reviewRequired:0,noFlaggedScope:0,unverified:0,
+    allFlaggedScopes:[],aggregateRisk:'EMPTY',grantsPermission:false,writesPerformed:false};
+  if(!lifecycle||lifecycle.status==='CONFLICT'||!Array.isArray(lifecycle.bindings)||lifecycle.bindings.length===0)
+    return empty;
+  let review=0,clear=0,unver=0;
+  const flagged=new Set<string>();
+  for(const b of lifecycle.bindings){
+    const r=b.reportedScopeRisk;
+    if(r.status==='REVIEW_REQUIRED'){review++;r.flaggedReportedScopes.forEach(s=>flagged.add(s));}
+    else if(r.status==='NO_FLAGGED_REPORTED_SCOPE') clear++;
+    else unver++;
+  }
+  const total=lifecycle.bindings.length;
+  const risk=review>0?'REVIEW_REQUIRED':clear===total?'CLEAR':'UNVERIFIED';
+  return {totalBindings:total,reviewRequired:review,noFlaggedScope:clear,unverified:unver,
+    allFlaggedScopes:[...flagged].sort(),aggregateRisk:risk,grantsPermission:false,writesPerformed:false};
+}
 /** CAP42/IAM-07: credential slot inventory summary for rotation planning. */
 export type CredentialSlotInventorySummary = {
   totalSlots:number; accountSlots:number; e2JournalSlots:number;
