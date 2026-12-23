@@ -1811,3 +1811,24 @@ export function summarizeReconciliationHealth(
     mismatchedSlots:mismatched,reconciliationHealth:health,
     grantsPermission:false,writesPerformed:false};
 }
+
+export type IamExtendedDashboard = IamHealthDashboard & {
+  lifecycleCompleteness:CredentialLifecycleCompletenessSummary;
+  permissionCoverage:PermissionEvidenceCoverageSummary;
+  candidateAssessment:CandidateAssessmentSummary;
+};
+export function computeIamExtendedDashboard(inputs:{
+  slotInventory:CredentialSlotInventorySummary;
+  scopeRisk:AggregatedScopeRiskSummary;
+  transportHealth:TransportObservabilitySummary;
+  hostReferenceHealth:HostReferenceHealthSummary;
+  consumerDependencies:ConsumerDependencySummary;
+  provisioningReadiness:ProvisioningReadinessSummary;
+  lifecycleCompleteness:CredentialLifecycleCompletenessSummary;
+  permissionCoverage:PermissionEvidenceCoverageSummary;
+  candidateAssessment:CandidateAssessmentSummary;
+}):IamExtendedDashboard {
+  const base=computeIamHealthDashboard(inputs);
+  return {...base,lifecycleCompleteness:inputs.lifecycleCompleteness,
+    permissionCoverage:inputs.permissionCoverage,candidateAssessment:inputs.candidateAssessment};
+}

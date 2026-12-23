@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -1850,6 +1850,23 @@ test('IAM-13 CAP39 OIDC identity summary counts declared policies without granti
   }else{assert.equal(s.identityHealth,'EMPTY');}
   const emptySummary=summarizeOidcIdentities({status:'CONFLICT',observedAt:null,coverage:'STATIC_TRUST_POLICY_DECLARATIONS_ONLY',source:'src/deploy/githubOidc.ts',dynamicRepositoryPolicy:'FACTORY_DECLARED_TARGET_NOT_RESOLVED',rows:[],reasons:['test'],selectedCredentialRef:null,grantsPermission:false,writesPerformed:false} as any);
   assert.equal(emptySummary.identityHealth,'EMPTY');
+});
+test('IAM-19 CAP38v2 extended dashboard integrates all 9 summaries',()=>{
+  const slot={totalSlots:2,accountSlots:2,e2JournalSlots:0,verifiedSlots:1,unverifiedSlots:1,inventoryHealth:'PARTIAL' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const scope={totalBindings:1,reviewRequired:0,noFlaggedScope:1,unverified:0,allFlaggedScopes:[],aggregateRisk:'CLEAR' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const transport={totalProbes:2,successCount:2,refusalCount:0,unverifiedCount:0,httpStatusDistribution:{200:2},transportHealth:'HEALTHY' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const host={totalBindings:1,activeSuccess:1,activeRefusal:0,unverified:0,dedicatedExcluded:0,hostHealth:'HEALTHY' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const cons={totalConsumers:0,activeLinks:0,unverifiedLinks:0,dependencyLoad:'NONE' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const prov={totalSlots:2,reuseCandidate:1,ownerReviewRequired:0,lifecycleReviewRequired:0,observationRequired:0,dedicatedExcluded:0,readinessLevel:'READY' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const lc={totalBindings:1,withExpiry:1,withScopes:1,withProvider:1,missingExpiry:0,missingScopes:0,completeness:'COMPLETE' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const pe={totalTargets:1,verifiedTargets:1,unverifiedTargets:0,operationsCovered:2,operationsUncovered:0,coverage:'FULL' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const ca={totalCandidates:2,reusable:1,requiresReview:0,requiresObservation:0,excluded:0,assessmentResult:'REUSE_AVAILABLE' as const,grantsPermission:false as const,writesPerformed:false as const};
+  const d=computeIamExtendedDashboard({slotInventory:slot,scopeRisk:scope,transportHealth:transport,hostReferenceHealth:host,consumerDependencies:cons,provisioningReadiness:prov,lifecycleCompleteness:lc,permissionCoverage:pe,candidateAssessment:ca});
+  assert.ok(['HEALTHY','REVIEW_NEEDED','DEGRADED','UNVERIFIED','EMPTY'].includes(d.overallHealth));
+  assert.equal(d.lifecycleCompleteness.completeness,'COMPLETE');
+  assert.equal(d.permissionCoverage.coverage,'FULL');
+  assert.equal(d.candidateAssessment.assessmentResult,'REUSE_AVAILABLE');
+  assert.equal(d.grantsPermission,false);assert.equal(d.writesPerformed,false);
 });
 test('IAM-15 CAP45 reconciliation health summarizes registry alignment',()=>{
   const recon={status:'OK',observedAt:NOW,registryEntries:[],
