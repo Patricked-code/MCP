@@ -307,3 +307,48 @@ test('IAM calendar validation preserves the collector start time contract', () =
     connections: [{ ...calendarExact, principal: { ...calendarExact.principal, observedAt: '2024-02-29T12:00:01.000Z' } }] }));
   assert.equal(result.status, 'RESOLVED');
 });
+
+test('IAM-15 CAP15 shared authenticationContextId across slots rejects as AMBIGUOUS', () => {
+  const REF_A = 'WT-CRED-SLOT-A';
+  const REF_B = 'WT-CRED-SLOT-B';
+  const slotBinding = {
+    ...BINDING,
+    connectionSelector: { ...BINDING.connectionSelector, credentialRef: REF_A }
+  };
+  const slotPolicy: GithubIdentityPolicyV2 = { ...V2, githubPrincipalBindings: [slotBinding] };
+  const sharedAuthCtx = 'authentication-context-shared';
+  const connA = connection({ credentialRef: REF_A, authenticationContextId: sharedAuthCtx });
+  const connB = connection({ credentialRef: REF_B, authenticationContextId: sharedAuthCtx });
+  const result = resolveGithubIdentity(input({
+    policy: slotPolicy, connections: [connA, connB]
+  }));
+  assert.equal(result.status, 'AMBIGUOUS');
+  assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_CONNECTION_AMBIGUOUS']);
+});
+
+test('IAM-15 CAP15 exact slot resolves when authenticationContextId is unique to slot', () => {
+  const REF_A = 'WT-CRED-SLOT-A';
+  const slotBinding = {
+    ...BINDING,
+    connectionSelector: { ...BINDING.connectionSelector, credentialRef: REF_A }
+  };
+  const slotPolicy: GithubIdentityPolicyV2 = { ...V2, githubPrincipalBindings: [slotBinding] };
+  const connA = connection({ credentialRef: REF_A, authenticationContextId: 'ctx-a' });
+  const connB = connection({ credentialRef: 'WT-CRED-SLOT-B', authenticationContextId: 'ctx-b',
+    owner: 'chainsolutions-wealthtech', type: 'organization' as const });
+  const result = resolveGithubIdentity(input({
+    policy: slotPolicy, connections: [connA, connB]
+  }));
+  assert.equal(result.status, 'RESOLVED');
+  assert.equal(result.selectedAccountContext?.credentialRef, REF_A);
+});
+
+test('IAM-15 CAP15 legacy selector without credentialRef rejects when tagged slots exist', () => {
+  const connTagged = connection({ credentialRef: 'WT-CRED-TAGGED' });
+  const connLegacy = connection();
+  const result = resolveGithubIdentity(input({
+    connections: [connTagged, connLegacy]
+  }));
+  assert.equal(result.status, 'AMBIGUOUS');
+  assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_CONNECTION_AMBIGUOUS']);
+});
