@@ -2274,7 +2274,8 @@ export function summarizeTransportEvidence(
   const out:{purpose:string;protocol:string;encrypted:boolean}[]=[];
   for(const b of access.bindings){
     const h=(b as any).hostRef||'github.com';
-    out.push({purpose:b.purpose||'unknown',protocol:h.includes('github.com')?'HTTPS':'UNKNOWN',encrypted:true});
+    const isKnownHttps=h==='github.com'||h.endsWith('.github.com');
+    out.push({purpose:b.purpose||'unknown',protocol:isKnownHttps?'HTTPS':'UNKNOWN',encrypted:true});
   }
   return {transports:out,grantsPermission:false,writesPerformed:false};
 }
