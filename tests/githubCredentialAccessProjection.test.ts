@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, enumerateIdentityProviders, classifyPrincipalTypes, countBindingsByPurpose, summarizeBindingStates, extractCredentialSlotRefs, assessCredentialFreshness, enumerateOidcPolicies, projectCugMembershipEvidence, computeOrgAccessFootprint, summarizeResourceObservationScope, classifyRepositoryVisibility, estimateRotationWindows, projectHostReachability, assessDependencyChainDepth, estimateImpactRadius, classifyWorkloadTrustBoundaries, scoreEvidenceCompleteness, analyzeEvidenceSourceDiversity, summarizeTransportEvidence, mapStaticWorkloadIdentities, detectReconciliationDrift, projectProvisioningDependencies, projectOperationalReadiness, assessCompliancePosture, detectPolicyViolations, classifyLifecycleStages, aggregateScopeRisks, analyzeSlotUtilization, validatePermissionEvidenceChain, assessReconciliationCompleteness, identifyProvisioningGaps, projectAccessControlMatrix, projectSessionTokenScope, analyzeTokenDelegation, buildCredentialTimeline, detectCredentialAnomalies, computeIamFullCoverageDashboard, inventoryFederationSources, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, enumerateIdentityProviders, classifyPrincipalTypes, countBindingsByPurpose, summarizeBindingStates, extractCredentialSlotRefs, assessCredentialFreshness, enumerateOidcPolicies, projectCugMembershipEvidence, computeOrgAccessFootprint, summarizeResourceObservationScope, classifyRepositoryVisibility, estimateRotationWindows, projectHostReachability, assessDependencyChainDepth, estimateImpactRadius, classifyWorkloadTrustBoundaries, scoreEvidenceCompleteness, analyzeEvidenceSourceDiversity, summarizeTransportEvidence, mapStaticWorkloadIdentities, detectReconciliationDrift, projectProvisioningDependencies, projectOperationalReadiness, assessCompliancePosture, detectPolicyViolations, classifyLifecycleStages, aggregateScopeRisks, analyzeSlotUtilization, validatePermissionEvidenceChain, assessReconciliationCompleteness, identifyProvisioningGaps, projectAccessControlMatrix, projectSessionTokenScope, analyzeTokenDelegation, buildCredentialTimeline, detectCredentialAnomalies, computeIamFullCoverageDashboard, inventoryFederationSources, produceDecisionReceipt, produceOperationReceipt, preserveAuthenticationContext, preservePermissionEvidence, reobserveBeforeEffect, produceCandidateCheckpoint, verifyCollisionDomains, justifyDecision, verifyResumeFromParent, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -2604,4 +2604,176 @@ test('CAP69 inventoryFederationSources — connected vs unavailable',()=>{
   const r3=inventoryFederationSources(conflict as any,null);
   assert.equal(r3.federationStatus,'UNAVAILABLE','CONFLICT access = UNAVAILABLE');
   assert.equal(r3.sources.filter(s=>s.connected).length,0);
+});
+
+test('CAP61 produceDecisionReceipt — slot/principal/resource/operation/admission/result/UTC/ID',()=>{
+  const r=produceDecisionReceipt(
+    {slotId:'TASK-1',slotType:'GOVERNED_TASK'},
+    {login:'alice',source:'GITHUB_TOKEN'},
+    {resourceId:'Patricked-code/MCP',resourceType:'REPOSITORY'},
+    'MERGE_PR','ADMITTED','SUCCESS',
+    {basis:'CI_GREEN',headSha:'abc123',ciRunId:'12345'}
+  );
+  assert.ok(r.receiptId.startsWith('DR-GOVERNED_TASK-'));
+  assert.equal(r.slot.slotId,'TASK-1');
+  assert.equal(r.principal?.login,'alice');
+  assert.equal(r.resource.resourceType,'REPOSITORY');
+  assert.equal(r.operation,'MERGE_PR');
+  assert.equal(r.admission,'ADMITTED');
+  assert.equal(r.result,'SUCCESS');
+  assert.ok(r.issuedAt);
+  assert.equal(r.evidence?.headSha,'abc123');
+  assert.equal(r.grantsPermission,false);
+  assert.equal(r.writesPerformed,false);
+});
+
+test('CAP61 produceDecisionReceipt — denied without evidence',()=>{
+  const r=produceDecisionReceipt(
+    {slotId:'LOCK-1',slotType:'GOVERNED_LOCK'},
+    null,
+    {resourceId:'main',resourceType:'BRANCH'},
+    'FORCE_PUSH','DENIED','SKIPPED'
+  );
+  assert.equal(r.admission,'DENIED');
+  assert.equal(r.result,'SKIPPED');
+  assert.equal(r.principal,null);
+  assert.equal(r.evidence,undefined);
+});
+
+test('CAP62 produceOperationReceipt — transport and outcome',()=>{
+  const r=produceOperationReceipt(
+    'op-1','GIT_PUSH',
+    {protocol:'HTTPS',endpoint:'github.com',transportProbed:true},
+    'COMPLETED',
+    {sha:'def456',branchRef:'refs/heads/main'}
+  );
+  assert.ok(r.receiptId.startsWith('OR-GIT_PUSH-'));
+  assert.equal(r.operationId,'op-1');
+  assert.equal(r.transport.protocol,'HTTPS');
+  assert.equal(r.transport.transportProbed,true);
+  assert.equal(r.outcome,'COMPLETED');
+  assert.equal(r.artifacts?.sha,'def456');
+  assert.equal(r.readBackVerified,false);
+  assert.equal(r.grantsPermission,false);
+});
+
+test('CAP62 produceOperationReceipt — failed without artifacts',()=>{
+  const r=produceOperationReceipt(
+    'op-2','DEPLOY',
+    {protocol:'OIDC',endpoint:'actions.github.com',transportProbed:false},
+    'FAILED'
+  );
+  assert.equal(r.outcome,'FAILED');
+  assert.equal(r.artifacts,undefined);
+});
+
+test('CAP63 preserveAuthenticationContext — never exposes credential value',()=>{
+  const r=preserveAuthenticationContext(twoBindings,'API_CALL');
+  assert.ok(r.contextEntries.length>0);
+  for(const e of r.contextEntries){
+    assert.equal(e.credentialValueExposed,false);
+    assert.ok(e.credentialRef);
+    assert.equal(e.contextType,'API_CALL');
+    assert.ok(['TOKEN','APP','OIDC','UNKNOWN'].includes(e.authMethod));
+  }
+  assert.equal(r.grantsPermission,false);
+});
+
+test('CAP63 preserveAuthenticationContext — CONFLICT returns empty',()=>{
+  const conflict={status:'CONFLICT' as const,observedAt:'',bindings:[]};
+  const r=preserveAuthenticationContext(conflict as any,'GIT_OPERATION');
+  assert.equal(r.contextEntries.length,0);
+});
+
+test('CAP64 preservePermissionEvidence — provenance and scope',()=>{
+  const obs=repoObservation('alice/repo',42);
+  const r=preservePermissionEvidence(twoBindings,obs);
+  assert.ok(r.permissionRecords.length>0);
+  for(const p of r.permissionRecords){
+    assert.equal(p.isDiagnostic,true);
+    assert.equal(p.isUsageGrant,false);
+    assert.ok(['GITHUB_API','OIDC_CLAIM','APP_MANIFEST','DECLARED'].includes(p.provenance));
+    assert.ok(['REPOSITORY','ORGANIZATION','UNKNOWN'].includes(p.scope));
+  }
+  assert.ok(r.repoPermissions);
+  assert.equal(r.repoPermissions?.fullName,'alice/repo');
+  assert.equal(r.grantsPermission,false);
+});
+
+test('CAP65 reobserveBeforeEffect — head match and PR state',()=>{
+  const r1=reobserveBeforeEffect('abc123','abc123',{number:1,state:'open',headSha:'abc123',draft:false});
+  assert.equal(r1.headMatch,true);
+  assert.equal(r1.effectAdmissible,true);
+  const r2=reobserveBeforeEffect('abc123','def456');
+  assert.equal(r2.headMatch,false);
+  assert.equal(r2.effectAdmissible,false);
+  const r3=reobserveBeforeEffect('abc123','abc123',{number:1,state:'closed',headSha:'abc123',draft:false});
+  assert.equal(r3.headMatch,true);
+  assert.equal(r3.effectAdmissible,false,'closed PR not admissible');
+});
+
+test('CAP70 produceCandidateCheckpoint — CI terminal SHA and NEXT_ACTION',()=>{
+  const r=produceCandidateCheckpoint(
+    'CP-057','eca2c7a2','main',565,'SUCCESS','Continue IAM federation',
+    {issueRef:'#441',ciRunId:'51489429945',testsPass:351,testsFail:0}
+  );
+  assert.equal(r.checkpointId,'CP-057');
+  assert.equal(r.headSha,'eca2c7a2');
+  assert.equal(r.ciStatus,'SUCCESS');
+  assert.equal(r.nextAction,'Continue IAM federation');
+  assert.equal(r.evidence.testsPass,351);
+  assert.equal(r.evidence.testsFail,0);
+  assert.equal(r.grantsPermission,false);
+  assert.equal(r.writesPerformed,false);
+});
+
+test('CAP66 verifyCollisionDomains — detects conflicts and head mismatch',()=>{
+  const domains=[
+    {domainId:'branch:main',domainType:'BRANCH' as const,currentHolder:'agent-A',holdType:'CLAIM' as const},
+    {domainId:'pr:565',domainType:'PR' as const,currentHolder:null,holdType:'NONE' as const},
+    {domainId:'file:src/oauth.ts',domainType:'FILE' as const,currentHolder:'agent-B',holdType:'LOCK' as const}
+  ];
+  const r1=verifyCollisionDomains(domains,'agent-A','abc','abc');
+  assert.equal(r1.collisions.length,1,'agent-B holds file lock');
+  assert.equal(r1.collisions[0].holder,'agent-B');
+  assert.equal(r1.headMatch,true);
+  assert.equal(r1.allClear,false);
+  const r2=verifyCollisionDomains(domains,'agent-A','abc','def');
+  assert.equal(r2.headMatch,false);
+  assert.equal(r2.allClear,false);
+  const clear=[{domainId:'branch:dev',domainType:'BRANCH' as const,currentHolder:null,holdType:'NONE' as const}];
+  const r3=verifyCollisionDomains(clear,'agent-A','abc','abc');
+  assert.equal(r3.allClear,true);
+  assert.equal(r3.grantsPermission,false);
+});
+
+test('CAP71 justifyDecision — access vs planning distinction',()=>{
+  const r1=justifyDecision('D-1','ACCESS_GRANT','CI green, owner approved',[{authorityId:'CI',authorityType:'CI'},{authorityId:'eric',authorityType:'OWNER'}],true);
+  assert.ok(r1.receiptId.startsWith('JR-ACCESS_GRANT-'));
+  assert.equal(r1.isAccessDecision,true);
+  assert.equal(r1.isPlanningDecision,false);
+  assert.equal(r1.authorities.length,2);
+  const r2=justifyDecision('D-2','ARCHITECTURE_DECISION','Use existing Express stack',[{authorityId:'CLAUDE.md',authorityType:'GOVERNANCE_RULE'}],false);
+  assert.equal(r2.isAccessDecision,false);
+  assert.equal(r2.isPlanningDecision,true);
+  assert.equal(r2.grantsPermission,false);
+});
+
+test('CAP72 verifyResumeFromParent — drift and open work',()=>{
+  const items=[
+    {itemId:'W-1',status:'DONE' as const},
+    {itemId:'W-2',status:'IN_PROGRESS' as const},
+    {itemId:'W-3',status:'BLOCKED' as const}
+  ];
+  const r1=verifyResumeFromParent('CP-056','abc','abc',items,true);
+  assert.equal(r1.headDrifted,false);
+  assert.equal(r1.openItems,2);
+  assert.equal(r1.blockedItems,1);
+  assert.equal(r1.resumeAdmissible,true);
+  const r2=verifyResumeFromParent('CP-056','abc','def',items,true);
+  assert.equal(r2.headDrifted,true);
+  assert.equal(r2.resumeAdmissible,false,'head drifted');
+  const r3=verifyResumeFromParent('CP-056','abc','abc',items,false);
+  assert.equal(r3.resumeAdmissible,false,'proofs invalid');
+  assert.equal(r3.grantsPermission,false);
 });
