@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findG1OpenCorrection, G1_MANIFEST } from '../src/deploy/g1Documentation.js';
+import { closeStaleG1Corrections, findG1OpenCorrection, G1_MANIFEST } from '../src/deploy/g1Documentation.js';
 
 test('G1 detects a manually named PR from a fork, including a renamed manifest on a later file page', async () => {
   const inspected: string[] = [];
@@ -46,4 +46,30 @@ test('G1 excludes only the already verified candidate and still detects a compet
   assert.equal(await findG1OpenCorrection(api,405),406);
   assert.equal(await findG1OpenCorrection(api),405);
   await assert.rejects(findG1OpenCorrection(api,0),/g1_invalid_excluded_pr/);
+});
+
+test('closeStaleG1Corrections closes PRs for old SHAs and keeps current', async () => {
+  const currentSha = 'a'.repeat(40);
+  const staleSha = 'b'.repeat(40);
+  const patches: Array<{ path: string; body: unknown }> = [];
+  const closed = await closeStaleG1Corrections(
+    async () => [
+      { number: 100, head: { ref: 'mcp/docs-reconcile-' + staleSha }, body: 'old correction' },
+      { number: 101, head: { ref: 'mcp/docs-reconcile-' + currentSha }, body: 'current correction' },
+      { number: 102, head: { ref: 'feature/unrelated' }, body: 'not a reconciliation' }
+    ],
+    async (path, body) => { patches.push({ path, body }); },
+    currentSha
+  );
+  assert.deepEqual(closed, [100]);
+  assert.equal(patches.length, 1);
+  assert.ok(patches[0].path.includes('/100'));
+  assert.equal((patches[0].body as { state: string }).state, 'closed');
+});
+
+test('closeStaleG1Corrections rejects invalid SHA', async () => {
+  await assert.rejects(
+    closeStaleG1Corrections(async () => [], async () => {}, 'not-a-sha'),
+    /g1_invalid_current_sha/
+  );
 });
