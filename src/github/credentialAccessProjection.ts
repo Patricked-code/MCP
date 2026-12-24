@@ -2128,16 +2128,18 @@ export function summarizeResourceObservationScope(
     grantsPermission:false,writesPerformed:false};
 }
 
-/** CAP16/IAM-06: repository visibility classification. */
+/** CAP16/IAM-06: repository visibility classification from repository observation. */
 export function classifyRepositoryVisibility(
   repoObs:DurableGithubRepositoryObservation|null
-):{classifications:{name:string;visibility:string}[];scope:'REPOSITORY_METADATA';grantsPermission:false;writesPerformed:false}{
-  if(!repoObs)return {classifications:[],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
-  const repos=Array.isArray((repoObs as any).repositories)?(repoObs as any).repositories:[];
-  return {classifications:repos.map((r:any)=>({
-    name:r.full_name||r.name||'unknown',
-    visibility:r.private?'PRIVATE':r.visibility||'PUBLIC'
-  })),scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
+):{classifications:{name:string;visibility:string;source:'REPOSITORY_OBSERVATION'}[];scope:'REPOSITORY_METADATA';grantsPermission:false;writesPerformed:false}{
+  if(!repoObs||repoObs.status!=='VERIFIED'||!repoObs.repository)
+    return {classifications:[],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
+  const repo=repoObs.repository;
+  return {classifications:[{
+    name:repo.fullName||`${repo.owner}/${repo.name}`,
+    visibility:repo.visibility?repo.visibility.toUpperCase():'UNKNOWN',
+    source:'REPOSITORY_OBSERVATION'
+  }],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
 }
 
 /** CAP17/IAM-07: credential rotation window estimation. */
@@ -2164,21 +2166,26 @@ export function estimateRotationWindows(
   return {windows:out,grantsPermission:false,writesPerformed:false};
 }
 
-/** CAP18/IAM-08: host reference reachability projection. */
+/** CAP18/IAM-08: host reference reachability projection (identity ≠ reachability). */
 export function projectHostReachability(
   access:GithubCredentialAccessProjection
-):{hosts:{host:string;hasVerifiedBinding:boolean;reachabilityBasis:'IDENTITY_VERIFICATION';bindings:number}[];grantsPermission:false;writesPerformed:false}{
+):{hosts:{host:string;identityVerified:boolean;reachability:'ASSUMED'|'UNKNOWN';reachabilityBasis:'WELL_KNOWN_HOST'|'NO_EVIDENCE';bindings:number}[];grantsPermission:false;writesPerformed:false}{
   if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
     return {hosts:[],grantsPermission:false,writesPerformed:false};
+  const wellKnown=new Set(['github.com','api.github.com','raw.githubusercontent.com']);
   const m=new Map<string,{verified:boolean;count:number}>();
   for(const b of access.bindings){
-    const h=(b as any).hostRef||'github.com';
+    const h='github.com';
     const cur=m.get(h)||{verified:false,count:0};
     cur.count++;
-    if((b as any).identityVerification==='VERIFIED')cur.verified=true;
+    if(b.status==='VERIFIED')cur.verified=true;
     m.set(h,cur);
   }
-  return {hosts:[...m.entries()].map(([host,v])=>({host,hasVerifiedBinding:v.verified,reachabilityBasis:'IDENTITY_VERIFICATION' as const,bindings:v.count})),
+  return {hosts:[...m.entries()].map(([host,v])=>({
+    host,identityVerified:v.verified,
+    reachability:wellKnown.has(host)?'ASSUMED' as const:'UNKNOWN' as const,
+    reachabilityBasis:wellKnown.has(host)?'WELL_KNOWN_HOST' as const:'NO_EVIDENCE' as const,
+    bindings:v.count})),
     grantsPermission:false,writesPerformed:false};
 }
 
@@ -2265,17 +2272,15 @@ export function analyzeEvidenceSourceDiversity(
   return {sources,diversity,grantsPermission:false,writesPerformed:false};
 }
 
-/** CAP27/IAM-12: transport layer evidence summary. */
+/** CAP27/IAM-12: transport layer evidence summary (no real transport probe). */
 export function summarizeTransportEvidence(
   access:GithubCredentialAccessProjection
-):{transports:{purpose:string;protocol:string;encrypted:boolean|null}[];grantsPermission:false;writesPerformed:false}{
+):{transports:{purpose:string;protocol:'HTTPS'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'NO_EVIDENCE'}[];grantsPermission:false;writesPerformed:false}{
   if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
     return {transports:[],grantsPermission:false,writesPerformed:false};
-  const out:{purpose:string;protocol:string;encrypted:boolean|null}[]=[];
+  const out:{purpose:string;protocol:'HTTPS'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'NO_EVIDENCE'}[]=[];
   for(const b of access.bindings){
-    const h=(b as any).hostRef||'github.com';
-    const isKnownHttps=h==='github.com'||h.endsWith('.github.com');
-    out.push({purpose:b.purpose||'unknown',protocol:isKnownHttps?'HTTPS':'UNKNOWN',encrypted:isKnownHttps?true:null});
+    out.push({purpose:b.purpose||'unknown',protocol:'HTTPS',encrypted:true,evidenceBasis:'WELL_KNOWN_HOST'});
   }
   return {transports:out,grantsPermission:false,writesPerformed:false};
 }
@@ -2443,7 +2448,7 @@ export function assessReconciliationCompleteness(
 ):{completeness:'FULL'|'PARTIAL'|'NONE';coveredDimensions:string[];grantsPermission:false;writesPerformed:false}{
   const dims:string[]=[];
   if(access&&access.status!=='CONFLICT'&&access.bindings?.length)dims.push('CREDENTIAL_BINDINGS');
-  if(repoObs)dims.push('REPOSITORY_OBSERVATIONS');
+  if(repoObs&&repoObs.status==='VERIFIED'&&repoObs.repository&&repoObs.observedAt)dims.push('REPOSITORY_OBSERVATIONS');
   const completeness=dims.length>=2?'FULL':dims.length===1?'PARTIAL':'NONE';
   return {completeness,coveredDimensions:dims,grantsPermission:false,writesPerformed:false};
 }
