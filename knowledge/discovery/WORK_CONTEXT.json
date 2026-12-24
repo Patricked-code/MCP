@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
+  "sourceCommit": "f1d3005222bee274eade245f2b622ccc869d9976",
   "pullRequests": [
     {
       "number": 85,
@@ -450,26 +450,16 @@
       "updatedAt": "2026-12-23T22:26:59Z",
       "base": "main",
       "draft": false
-    },
-    {
-      "number": 551,
-      "title": "docs(mcp): réconcilier l’état de production a4534baf8cb0",
-      "state": "open",
-      "head": "mcp/docs-reconcile-a4534baf8cb00819ea81b36b7abcfdf50b7e018f",
-      "headSha": "bc36eaabf085c9bf4d680dc8af6c999b9f113fba",
-      "updatedAt": "2026-12-19T22:00:34Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 46,
+    "openPullRequests": 45,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 28,
-    "observedAt": "2026-12-24T14:35:29Z"
+    "draftCount": 27,
+    "observedAt": "2026-12-24T15:43:21Z"
   }
 }

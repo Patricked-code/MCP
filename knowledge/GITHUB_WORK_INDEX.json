@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
+  "sourceCommit": "f1d3005222bee274eade245f2b622ccc869d9976",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-24T14:15:17Z",
+      "updatedAt": "2026-12-24T15:41:13Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3621,10 +3621,10 @@
     },
     {
       "number": 551,
-      "state": "open",
+      "state": "closed",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-19T22:00:34Z",
+      "updatedAt": "2026-12-24T15:38:22Z",
       "head": "bc36eaabf085c9bf4d680dc8af6c999b9f113fba",
       "url": "https://github.com/Patricked-code/MCP/pull/551"
     },
@@ -3807,6 +3807,15 @@
       "updatedAt": "2026-12-24T14:35:30Z",
       "head": "a687a7e01a0afb80ae1900a90a14335d87d667f6",
       "url": "https://github.com/Patricked-code/MCP/pull/573"
+    },
+    {
+      "number": 574,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-24T15:43:21Z",
+      "updatedAt": "2026-12-24T15:43:22Z",
+      "head": "1085562c715016177ac08ad9d0ffc9e39d831d1d",
+      "url": "https://github.com/Patricked-code/MCP/pull/574"
     }
   ],
   "issues": [
@@ -4801,7 +4810,7 @@
       "number": 529,
       "state": "closed",
       "closedAt": "2026-12-23T23:02:52Z",
-      "updatedAt": "2026-12-24T14:15:43Z",
+      "updatedAt": "2026-12-24T14:40:40Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -4873,6 +4882,11 @@
     {
       "name": "chatgpt/w3-a3-oauth-correlation-inventory-20260928",
       "sha": "54b400b48f0a053471550c07ee6d600b1f389da7",
+      "protected": false
+    },
+    {
+      "name": "claude/doc-drift-reconciliation-1798125753",
+      "sha": "1085562c715016177ac08ad9d0ffc9e39d831d1d",
       "protected": false
     },
     {
@@ -5057,7 +5071,7 @@
     },
     {
       "name": "main",
-      "sha": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
+      "sha": "f1d3005222bee274eade245f2b622ccc869d9976",
       "protected": true
     },
     {
