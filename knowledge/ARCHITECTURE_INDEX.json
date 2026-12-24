@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "ef225316e63e27e4c91fcb64f92b41171d1cd12d",
+  "sourceCommit": "3ef61512bae363509ddd1f0b9ef6405c38c48d4c",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -14549,6 +14549,66 @@
       "name": "blockedItems",
       "kind": "VariableDeclaration",
       "line": 2719
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "verifyNominativeAuthority",
+      "kind": "FunctionDeclaration",
+      "line": 2724
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "routeProtected",
+      "kind": "VariableDeclaration",
+      "line": 2728
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "scopeValidated",
+      "kind": "VariableDeclaration",
+      "line": 2729
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "produceAgentDiagnosticSummary",
+      "kind": "FunctionDeclaration",
+      "line": 2737
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "implemented",
+      "kind": "VariableDeclaration",
+      "line": 2740
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "tested",
+      "kind": "VariableDeclaration",
+      "line": 2741
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "deployed",
+      "kind": "VariableDeclaration",
+      "line": 2742
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "verified",
+      "kind": "VariableDeclaration",
+      "line": 2743
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "notImplemented",
+      "kind": "VariableDeclaration",
+      "line": 2744
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "total",
+      "kind": "VariableDeclaration",
+      "line": 2745
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -77257,6 +77317,48 @@
       "line": 2776
     },
     {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r1",
+      "kind": "VariableDeclaration",
+      "line": 2782
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r2",
+      "kind": "VariableDeclaration",
+      "line": 2792
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r3",
+      "kind": "VariableDeclaration",
+      "line": 2798
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "caps",
+      "kind": "VariableDeclaration",
+      "line": 2807
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r1",
+      "kind": "VariableDeclaration",
+      "line": 2812
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "allTested",
+      "kind": "VariableDeclaration",
+      "line": 2821
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r2",
+      "kind": "VariableDeclaration",
+      "line": 2822
+    },
+    {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
       "name": "HEAD",
       "kind": "VariableDeclaration",
@@ -128934,6 +129036,51 @@
       "path": "src/github/credentialAccessProjection.ts",
       "name": "toISOString",
       "line": 2720
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "includes",
+      "line": 2731
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "toISOString",
+      "line": 2733
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2740
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2741
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2742
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2743
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2744
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "round",
+      "line": 2746
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "toISOString",
+      "line": 2747
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -255589,6 +255736,166 @@
       "path": "tests/githubCredentialAccessProjection.test.ts",
       "name": "equal",
       "line": 2778
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2781
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "verifyNominativeAuthority",
+      "line": 2782
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2786
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2787
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2788
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2789
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2790
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2791
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "verifyNominativeAuthority",
+      "line": 2792
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2796
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2797
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "verifyNominativeAuthority",
+      "line": 2798
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2802
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2803
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2806
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "produceAgentDiagnosticSummary",
+      "line": 2812
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2813
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2814
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2815
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2816
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2817
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2818
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2819
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2820
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "String",
+      "line": 2821
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "from",
+      "line": 2821
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "padStart",
+      "line": 2821
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "produceAgentDiagnosticSummary",
+      "line": 2822
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2823
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2824
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2825
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2826
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
