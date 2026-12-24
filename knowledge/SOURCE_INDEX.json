@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "36b7b717c5d7fba8e4d3e5fd03a3d5fdae2480aa",
-  "sourceTree": "f040ab1aeb033ac751fabbbf908b4ab3321a3ec9",
+  "sourceCommit": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
+  "sourceTree": "7f8fd00ecc64c9bfe507f12001192aed89ac0143",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3190,9 +3190,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "3ac710154e6fc886021cdc7267dcd6f8772a671b",
+      "sha": "3b4465147864fdaf0194499ab38dd9f6817f6df9",
       "mode": "100644",
-      "size": 59246
+      "size": 59705
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -5746,9 +5746,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "11d7d1f6f4df350d67f07ed836b206605e0ff58d",
+      "sha": "30c4b32242f6559a49139b6d04c4b7bc6d2b0e6b",
       "mode": "100644",
-      "size": 46478
+      "size": 47599
     },
     {
       "path": "tests/liveStateCollectors.test.ts",
