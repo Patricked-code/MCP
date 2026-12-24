@@ -296,7 +296,7 @@ export function createCurrentStateService(options: CurrentStateServiceOptions): 
         architecture: liveState?.inventory ?? null,
         governance: liveState?.governance ?? null,
         auditBaseline: liveState?.auditBaseline ?? null,
-        capabilityGroups: projectCapabilityGroups(catalog.tools.map(t => t.name)),
+        capabilityGroups: projectCapabilityGroups((catalog.tools ?? []).map(t => t.name)),
         iamState: projectIamState(catalog),
         oauthState: projectOAuthState(catalog),
         sessions: sessions.slice(0, 100),
