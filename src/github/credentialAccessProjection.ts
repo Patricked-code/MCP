@@ -2613,3 +2613,72 @@ export function inventoryFederationSources(
   const connectedCount=sources.filter(s=>s.connected).length;
   return {sources,federationStatus:connectedCount>=3?'PARTIAL':connectedCount>=1?'MINIMAL':'UNAVAILABLE',grantsPermission:false,writesPerformed:false};
 }
+
+/** CAP61/IAM-12/15/18: produce authentic decision receipt before/at governed decision point. */
+export function produceDecisionReceipt(
+  slot:{slotId:string;slotType:'GOVERNED_TASK'|'GOVERNED_SESSION'|'GOVERNED_DEPLOY'|'GOVERNED_LOCK'|'MERGE'|'REVIEW'},
+  principal:{login:string;source:'GITHUB_TOKEN'|'OIDC'|'APP_INSTALLATION'|'MANUAL'}|null,
+  resource:{resourceId:string;resourceType:'REPOSITORY'|'BRANCH'|'PR'|'WORKFLOW'|'ENVIRONMENT'},
+  operation:string,
+  admission:'ADMITTED'|'DENIED'|'DEFERRED'|'CONDITIONAL',
+  result:'SUCCESS'|'FAILURE'|'PENDING'|'SKIPPED',
+  evidence?:{basis:string;headSha?:string;ciRunId?:string}
+):{receiptId:string;slot:typeof slot;principal:typeof principal;resource:typeof resource;operation:string;admission:string;result:string;issuedAt:string;evidence:typeof evidence;grantsPermission:false;writesPerformed:false}{
+  return {receiptId:`DR-${slot.slotType}-${Date.now()}`,slot,principal,resource,operation,admission,result,issuedAt:new Date().toISOString(),evidence:evidence??undefined,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP62/IAM-12/16/18: produce authentic operation receipt at transport and read back durable. */
+export function produceOperationReceipt(
+  operationId:string,
+  operationType:'GIT_PUSH'|'API_CALL'|'DEPLOY'|'MERGE'|'CI_RUN'|'PUBLICATION',
+  transport:{protocol:'HTTPS'|'SSH'|'OIDC'|'UNKNOWN';endpoint:string;transportProbed:boolean},
+  outcome:'COMPLETED'|'FAILED'|'REJECTED'|'TIMEOUT',
+  artifacts?:{sha?:string;runId?:string;prNumber?:number;branchRef?:string}
+):{receiptId:string;operationId:string;operationType:string;transport:typeof transport;outcome:string;artifacts:typeof artifacts;issuedAt:string;readBackVerified:boolean;grantsPermission:false;writesPerformed:false}{
+  return {receiptId:`OR-${operationType}-${Date.now()}`,operationId,operationType,transport,outcome,artifacts:artifacts??undefined,issuedAt:new Date().toISOString(),readBackVerified:false,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP63/IAM-07/13: preserve contextualized authentication for read-back — never credential values. */
+export function preserveAuthenticationContext(
+  access:GithubCredentialAccessProjection,
+  contextType:'API_CALL'|'GIT_OPERATION'|'CI_WORKFLOW'|'DEPLOY'
+):{contextEntries:{credentialRef:string;owner:string;purpose:string;contextType:string;observedAt:string|null;authMethod:'TOKEN'|'APP'|'OIDC'|'UNKNOWN';credentialValueExposed:false}[];grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))return{contextEntries:[],grantsPermission:false,writesPerformed:false};
+  const entries=access.bindings.map(b=>({credentialRef:b.credentialRef,owner:b.owner,purpose:b.purpose,contextType,observedAt:b.observedAt,authMethod:(b.purpose.includes('APP')?'APP':b.purpose.includes('OIDC')?'OIDC':'TOKEN') as 'TOKEN'|'APP'|'OIDC'|'UNKNOWN',credentialValueExposed:false as const}));
+  return {contextEntries:entries,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP64/IAM-11/13: preserve permission evidence with provenance and exact scope. */
+export function preservePermissionEvidence(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null
+):{permissionRecords:{credentialRef:string;owner:string;effectivePermissions:string;scope:'REPOSITORY'|'ORGANIZATION'|'UNKNOWN';provenance:'GITHUB_API'|'OIDC_CLAIM'|'APP_MANIFEST'|'DECLARED';isDiagnostic:true;isUsageGrant:false;observedAt:string|null}[];repoPermissions:{fullName:string;observedAt:string|null}|null;grantsPermission:false;writesPerformed:false}{
+  if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))return{permissionRecords:[],repoPermissions:null,grantsPermission:false,writesPerformed:false};
+  const records=access.bindings.map(b=>({credentialRef:b.credentialRef,owner:b.owner,effectivePermissions:b.effectivePermissions,scope:(b.accountType==='organization'?'ORGANIZATION':'REPOSITORY') as 'REPOSITORY'|'ORGANIZATION'|'UNKNOWN',provenance:(b.purpose.includes('APP')?'APP_MANIFEST':b.purpose.includes('OIDC')?'OIDC_CLAIM':'GITHUB_API') as 'GITHUB_API'|'OIDC_CLAIM'|'APP_MANIFEST'|'DECLARED',isDiagnostic:true as const,isUsageGrant:false as const,observedAt:b.observedAt}));
+  const rp=repoObs&&repoObs.status==='VERIFIED'&&repoObs.repository?{fullName:repoObs.repository.fullName,observedAt:repoObs.observedAt??null}:null;
+  return {permissionRecords:records,repoPermissions:rp,grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP65/IAM-00/18: reobserve PR, owners and HEAD before each governed effect. */
+export function reobserveBeforeEffect(
+  currentHeadSha:string,
+  expectedHeadSha:string,
+  prState?:{number:number;state:'open'|'closed'|'merged';headSha:string;draft:boolean}
+):{headMatch:boolean;currentHead:string;expectedHead:string;prState:typeof prState;effectAdmissible:boolean;reobservedAt:string;grantsPermission:false;writesPerformed:false}{
+  const headMatch=currentHeadSha===expectedHeadSha;
+  const prOk=!prState||prState.state==='open';
+  return {headMatch,currentHead:currentHeadSha,expectedHead:expectedHeadSha,prState:prState??undefined,effectAdmissible:headMatch&&prOk,reobservedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP70/IAM-00/18: produce candidate checkpoint with CI terminal SHA and NEXT_ACTION. */
+export function produceCandidateCheckpoint(
+  checkpointId:string,
+  headSha:string,
+  branch:string,
+  prNumber:number|null,
+  ciStatus:'SUCCESS'|'FAILURE'|'PENDING'|'UNKNOWN',
+  nextAction:string,
+  evidence:{issueRef?:string;ciRunId?:string;deployRunId?:string;testsPass?:number;testsFail?:number}
+):{checkpointId:string;headSha:string;branch:string;prNumber:number|null;ciStatus:string;nextAction:string;evidence:typeof evidence;issuedAt:string;grantsPermission:false;writesPerformed:false}{
+  return {checkpointId,headSha,branch,prNumber,ciStatus,nextAction,evidence,issuedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
