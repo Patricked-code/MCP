@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "39697b5b767310e194d4ca803902f9d3483c2712",
-  "sourceTree": "e02609d41cf52091a91c5f2d166fe94d8c978508",
+  "sourceCommit": "20944b6e05e3844459fa04aab0412b41165fc7ee",
+  "sourceTree": "c456dd9713852f71affcc8d67080041eea0167c3",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -4372,9 +4372,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "0957cb22a23db9e6d895c6b76497da2ffb065937",
+      "sha": "a1e757a1840e4bbde053cc14099cc6ab5fd9363e",
       "mode": "100644",
-      "size": 51563
+      "size": 52166
     },
     {
       "path": "src/ssh/client.ts",
@@ -4677,10 +4677,28 @@
       "size": 7399
     },
     {
-      "path": "src/web/consoleUi.ts",
-      "sha": "c5bdcc3d0c635959eb56d07922f4b3e668a102d2",
+      "path": "src/web/cockpitRoutes.ts",
+      "sha": "364cc26a0cc86fb579f1388986f2c3896351447d",
       "mode": "100644",
-      "size": 5873
+      "size": 1584
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "sha": "fd21a10ade8c3fc433e96c17ea21fc196eb864b0",
+      "mode": "100644",
+      "size": 8531
+    },
+    {
+      "path": "src/web/consoleUi.ts",
+      "sha": "f00d8cda2cb7a336992acc3c64509e3f7fe126dc",
+      "mode": "100644",
+      "size": 5903
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "sha": "7737de53c87b49c22a3cc3bb7310e1b8114d60f2",
+      "mode": "100644",
+      "size": 356
     },
     {
       "path": "src/web/iamCredentialRegistry.ts",
@@ -4813,6 +4831,12 @@
       "sha": "99f95dd12655c48f70deae9ed2ade1399c5d04d1",
       "mode": "100644",
       "size": 12640
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "sha": "2061cd6628b30402a7e2e6b5135b9211b1da955d",
+      "mode": "100644",
+      "size": 5706
     },
     {
       "path": "tests/connectConsent.test.ts",

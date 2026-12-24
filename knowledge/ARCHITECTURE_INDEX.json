@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "39697b5b767310e194d4ca803902f9d3483c2712",
+  "sourceCommit": "20944b6e05e3844459fa04aab0412b41165fc7ee",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -234,7 +234,10 @@
     "src/tools/writeScoped.ts",
     "src/web/admissionCatalogue.ts",
     "src/web/admissions.ts",
+    "src/web/cockpitRoutes.ts",
+    "src/web/cockpitShell.ts",
     "src/web/consoleUi.ts",
+    "src/web/escapeHtml.ts",
     "src/web/iamCredentialRegistry.ts",
     "src/web/infrastructureLifecycle.ts",
     "src/web/requestRateLimit.ts"
@@ -2354,6 +2357,10 @@
     },
     {
       "from": "src/server.ts",
+      "to": "src/web/cockpitRoutes.ts"
+    },
+    {
+      "from": "src/server.ts",
       "to": "src/web/consoleUi.ts"
     },
     {
@@ -3245,6 +3252,26 @@
       "to": "src/web/consoleUi.ts"
     },
     {
+      "from": "src/web/cockpitRoutes.ts",
+      "to": "src/web/cockpitShell.ts"
+    },
+    {
+      "from": "src/web/cockpitRoutes.ts",
+      "to": "src/web/cockpitShell.ts"
+    },
+    {
+      "from": "src/web/cockpitRoutes.ts",
+      "to": "src/web/requestRateLimit.ts"
+    },
+    {
+      "from": "src/web/cockpitShell.ts",
+      "to": "src/web/consoleUi.ts"
+    },
+    {
+      "from": "src/web/cockpitShell.ts",
+      "to": "src/web/escapeHtml.ts"
+    },
+    {
       "from": "src/web/iamCredentialRegistry.ts",
       "to": "src/github/credentialAccessProjection.ts"
     },
@@ -3456,6 +3483,14 @@
     },
     {
       "source": "src/web/admissions.ts",
+      "method": "GET"
+    },
+    {
+      "source": "src/web/cockpitRoutes.ts",
+      "method": "GET"
+    },
+    {
+      "source": "src/web/cockpitRoutes.ts",
       "method": "GET"
     },
     {
@@ -49342,701 +49377,695 @@
       "path": "src/server.ts",
       "name": "WEB_SESSION_COOKIE",
       "kind": "VariableDeclaration",
-      "line": 120
+      "line": 121
     },
     {
       "path": "src/server.ts",
       "name": "C26_OAUTH_AUTHORIZE_PATH",
       "kind": "VariableDeclaration",
-      "line": 121
+      "line": 122
     },
     {
       "path": "src/server.ts",
       "name": "WEB_SESSION_MAX_AGE_SECONDS",
       "kind": "VariableDeclaration",
-      "line": 122
+      "line": 123
     },
     {
       "path": "src/server.ts",
       "name": "mcpAuthSecret",
       "kind": "FunctionDeclaration",
-      "line": 124
+      "line": 125
     },
     {
       "path": "src/server.ts",
       "name": "value",
       "kind": "VariableDeclaration",
-      "line": 125
+      "line": 126
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
       "kind": "FunctionDeclaration",
-      "line": 130
+      "line": 131
     },
     {
       "path": "src/server.ts",
       "name": "signSession",
       "kind": "FunctionDeclaration",
-      "line": 134
+      "line": 135
     },
     {
       "path": "src/server.ts",
       "name": "parseCookies",
       "kind": "FunctionDeclaration",
-      "line": 138
+      "line": 139
     },
     {
       "path": "src/server.ts",
       "name": "cookies",
       "kind": "VariableDeclaration",
-      "line": 139
+      "line": 140
     },
     {
       "path": "src/server.ts",
       "name": "part",
       "kind": "VariableDeclaration",
-      "line": 142
+      "line": 143
     },
     {
       "path": "src/server.ts",
       "name": "isValidWebSession",
       "kind": "FunctionDeclaration",
-      "line": 151
+      "line": 152
     },
     {
       "path": "src/server.ts",
       "name": "expiresAt",
       "kind": "VariableDeclaration",
-      "line": 155
+      "line": 156
     },
     {
       "path": "src/server.ts",
       "name": "expectedBuffer",
       "kind": "VariableDeclaration",
-      "line": 161
+      "line": 162
     },
     {
       "path": "src/server.ts",
       "name": "actualBuffer",
       "kind": "VariableDeclaration",
-      "line": 162
+      "line": 163
     },
     {
       "path": "src/server.ts",
       "name": "tokenMatches",
       "kind": "FunctionDeclaration",
-      "line": 167
+      "line": 168
     },
     {
       "path": "src/server.ts",
       "name": "expected",
       "kind": "VariableDeclaration",
-      "line": 168
+      "line": 169
     },
     {
       "path": "src/server.ts",
       "name": "actual",
       "kind": "VariableDeclaration",
-      "line": 169
+      "line": 170
     },
     {
       "path": "src/server.ts",
       "name": "secureCookieAttribute",
       "kind": "FunctionDeclaration",
-      "line": 173
+      "line": 174
     },
     {
       "path": "src/server.ts",
       "name": "baseUrl",
       "kind": "VariableDeclaration",
-      "line": 174
+      "line": 175
     },
     {
       "path": "src/server.ts",
       "name": "createWebSessionCookie",
       "kind": "FunctionDeclaration",
-      "line": 178
+      "line": 179
     },
     {
       "path": "src/server.ts",
       "name": "expiresAt",
       "kind": "VariableDeclaration",
-      "line": 179
+      "line": 180
     },
     {
       "path": "src/server.ts",
       "name": "value",
       "kind": "VariableDeclaration",
-      "line": 180
+      "line": 181
     },
     {
       "path": "src/server.ts",
       "name": "clearWebSessionCookie",
       "kind": "FunctionDeclaration",
-      "line": 184
+      "line": 185
     },
     {
       "path": "src/server.ts",
       "name": "webConsentBinding",
       "kind": "FunctionDeclaration",
-      "line": 189
+      "line": 190
     },
     {
       "path": "src/server.ts",
       "name": "isWebAuthenticated",
       "kind": "FunctionDeclaration",
-      "line": 193
+      "line": 194
     },
     {
       "path": "src/server.ts",
       "name": "authorization",
       "kind": "VariableDeclaration",
-      "line": 194
+      "line": 195
     },
     {
       "path": "src/server.ts",
       "name": "oauthAuthenticatedSubject",
       "kind": "FunctionDeclaration",
-      "line": 207
+      "line": 208
     },
     {
       "path": "src/server.ts",
       "name": "isOAuthWebAuthenticated",
       "kind": "FunctionDeclaration",
-      "line": 211
+      "line": 212
     },
     {
       "path": "src/server.ts",
       "name": "requireWebLogin",
       "kind": "FunctionDeclaration",
-      "line": 215
+      "line": 216
     },
     {
       "path": "src/server.ts",
       "name": "renderLoginPage",
       "kind": "FunctionDeclaration",
-      "line": 229
+      "line": 230
     },
     {
       "path": "src/server.ts",
       "name": "safeError",
       "kind": "VariableDeclaration",
-      "line": 230
+      "line": 231
     },
     {
       "path": "src/server.ts",
       "name": "destination",
       "kind": "VariableDeclaration",
-      "line": 232
+      "line": 233
     },
     {
       "path": "src/server.ts",
       "name": "sendWebLoginPage",
       "kind": "FunctionDeclaration",
-      "line": 262
+      "line": 263
     },
     {
       "path": "src/server.ts",
       "name": "registerWebLoginRoutes",
       "kind": "FunctionDeclaration",
-      "line": 270
+      "line": 271
     },
     {
       "path": "src/server.ts",
       "name": "loginFormRateLimit",
       "kind": "VariableDeclaration",
-      "line": 271
+      "line": 272
     },
     {
       "path": "src/server.ts",
       "name": "loginRateLimit",
       "kind": "VariableDeclaration",
-      "line": 272
+      "line": 273
     },
     {
       "path": "src/server.ts",
       "name": "logoutRateLimit",
       "kind": "VariableDeclaration",
-      "line": 273
+      "line": 274
     },
     {
       "path": "src/server.ts",
       "name": "c26MaxAgeSeconds",
       "kind": "VariableDeclaration",
-      "line": 274
+      "line": 275
     },
     {
       "path": "src/server.ts",
       "name": "next",
       "kind": "VariableDeclaration",
-      "line": 277
+      "line": 278
     },
     {
       "path": "src/server.ts",
       "name": "token",
       "kind": "VariableDeclaration",
-      "line": 282
+      "line": 283
     },
     {
       "path": "src/server.ts",
       "name": "next",
       "kind": "VariableDeclaration",
-      "line": 283
+      "line": 284
     },
     {
       "path": "src/server.ts",
       "name": "c26Session",
       "kind": "VariableDeclaration",
-      "line": 297
+      "line": 298
     },
     {
       "path": "src/server.ts",
       "name": "normalizeAccountParam",
       "kind": "FunctionDeclaration",
-      "line": 326
+      "line": 327
     },
     {
       "path": "src/server.ts",
       "name": "nav",
       "kind": "FunctionDeclaration",
-      "line": 330
+      "line": 331
     },
     {
       "path": "src/server.ts",
       "name": "renderDashboardPage",
       "kind": "FunctionDeclaration",
-      "line": 338
+      "line": 339
     },
     {
       "path": "src/server.ts",
       "name": "connected",
       "kind": "VariableDeclaration",
-      "line": 360
+      "line": 361
     },
     {
       "path": "src/server.ts",
       "name": "startGovernedOperationalMemoryMaintenance",
       "kind": "FunctionDeclaration",
-      "line": 406
+      "line": 407
     },
     {
       "path": "src/server.ts",
       "name": "operational",
-      "kind": "VariableDeclaration",
-      "line": 408
-    },
-    {
-      "path": "src/server.ts",
-      "name": "tasks",
       "kind": "VariableDeclaration",
       "line": 409
     },
     {
       "path": "src/server.ts",
-      "name": "journal",
+      "name": "tasks",
       "kind": "VariableDeclaration",
       "line": 410
     },
     {
       "path": "src/server.ts",
+      "name": "journal",
+      "kind": "VariableDeclaration",
+      "line": 411
+    },
+    {
+      "path": "src/server.ts",
       "name": "onCycle",
       "kind": "MethodDeclaration",
-      "line": 423
+      "line": 424
     },
     {
       "path": "src/server.ts",
       "name": "onError",
       "kind": "MethodDeclaration",
-      "line": 435
+      "line": 436
     },
     {
       "path": "src/server.ts",
       "name": "addGithubNav",
       "kind": "FunctionDeclaration",
-      "line": 442
+      "line": 443
     },
     {
       "path": "src/server.ts",
       "name": "renderAccountPage",
       "kind": "FunctionDeclaration",
-      "line": 449
+      "line": 450
     },
     {
       "path": "src/server.ts",
       "name": "buildMcpServer",
       "kind": "FunctionDeclaration",
-      "line": 456
+      "line": 457
     },
     {
       "path": "src/server.ts",
       "name": "server",
       "kind": "VariableDeclaration",
-      "line": 457
+      "line": 458
     },
     {
       "path": "src/server.ts",
       "name": "taskDependencies",
       "kind": "VariableDeclaration",
-      "line": 476
+      "line": 477
     },
     {
       "path": "src/server.ts",
       "name": "createHttpMcpServerFactory",
       "kind": "FunctionDeclaration",
-      "line": 518
+      "line": 519
     },
     {
       "path": "src/server.ts",
       "name": "first",
       "kind": "VariableDeclaration",
-      "line": 519
+      "line": 520
     },
     {
       "path": "src/server.ts",
       "name": "server",
       "kind": "VariableDeclaration",
-      "line": 522
+      "line": 523
     },
     {
       "path": "src/server.ts",
       "name": "startHttpServer",
       "kind": "FunctionDeclaration",
-      "line": 528
+      "line": 529
     },
     {
       "path": "src/server.ts",
       "name": "pairing",
       "kind": "VariableDeclaration",
-      "line": 533
+      "line": 534
     },
     {
       "path": "src/server.ts",
       "name": "createTransportServer",
       "kind": "VariableDeclaration",
-      "line": 538
+      "line": 539
     },
     {
       "path": "src/server.ts",
       "name": "app",
       "kind": "VariableDeclaration",
-      "line": 539
+      "line": 540
     },
     {
       "path": "src/server.ts",
       "name": "state",
       "kind": "VariableDeclaration",
-      "line": 543
+      "line": 544
     },
     {
       "path": "src/server.ts",
       "name": "evidence",
       "kind": "VariableDeclaration",
-      "line": 544
+      "line": 545
     },
     {
       "path": "src/server.ts",
       "name": "operational",
       "kind": "VariableDeclaration",
-      "line": 578
+      "line": 579
+    },
+    {
+      "path": "src/server.ts",
+      "name": "service",
+      "kind": "VariableDeclaration",
+      "line": 642
+    },
+    {
+      "path": "src/server.ts",
+      "name": "inventory",
+      "kind": "VariableDeclaration",
+      "line": 643
     },
     {
       "path": "src/server.ts",
       "name": "cachedRegistry",
       "kind": "VariableDeclaration",
-      "line": 645
+      "line": 661
     },
     {
       "path": "src/server.ts",
       "name": "TTL",
       "kind": "VariableDeclaration",
-      "line": 647
+      "line": 663
     },
     {
       "path": "src/server.ts",
       "name": "loadRegistry",
       "kind": "FunctionDeclaration",
-      "line": 648
+      "line": 664
     },
     {
       "path": "src/server.ts",
       "name": "now",
       "kind": "VariableDeclaration",
-      "line": 649
+      "line": 665
     },
     {
       "path": "src/server.ts",
       "name": "r",
       "kind": "VariableDeclaration",
-      "line": 651
+      "line": 667
     },
     {
       "path": "src/server.ts",
       "name": "access",
       "kind": "VariableDeclaration",
-      "line": 652
+      "line": 668
     },
     {
       "path": "src/server.ts",
       "name": "lifecycle",
       "kind": "VariableDeclaration",
-      "line": 652
+      "line": 668
     },
     {
       "path": "src/server.ts",
       "name": "pe",
       "kind": "VariableDeclaration",
-      "line": 652
+      "line": 668
     },
     {
       "path": "src/server.ts",
       "name": "scope",
       "kind": "VariableDeclaration",
-      "line": 653
+      "line": 669
     },
     {
       "path": "src/server.ts",
       "name": "ab",
       "kind": "VariableDeclaration",
-      "line": 655
+      "line": 671
     },
     {
       "path": "src/server.ts",
       "name": "rid",
       "kind": "VariableDeclaration",
-      "line": 657
+      "line": 673
     },
     {
       "path": "src/server.ts",
       "name": "r",
       "kind": "VariableDeclaration",
-      "line": 670
+      "line": 686
     },
     {
       "path": "src/server.ts",
       "name": "projectRuntimeProvisioning",
       "kind": "VariableDeclaration",
-      "line": 675
+      "line": 691
     },
     {
       "path": "src/server.ts",
       "name": "pleskReleaseConfiguration",
       "kind": "VariableDeclaration",
-      "line": 713
+      "line": 729
     },
     {
       "path": "src/server.ts",
       "name": "pr",
       "kind": "VariableDeclaration",
-      "line": 714
+      "line": 730
     },
     {
       "path": "src/server.ts",
       "name": "head",
       "kind": "VariableDeclaration",
-      "line": 715
+      "line": 731
     },
     {
       "path": "src/server.ts",
       "name": "trustedPleskRelease",
       "kind": "VariableDeclaration",
-      "line": 719
+      "line": 735
     },
     {
       "path": "src/server.ts",
       "name": "configured",
       "kind": "VariableDeclaration",
-      "line": 720
+      "line": 736
     },
     {
       "path": "src/server.ts",
       "name": "observed",
       "kind": "VariableDeclaration",
-      "line": 725
+      "line": 741
     },
     {
       "path": "src/server.ts",
       "name": "VerifiedPleskRequest",
       "kind": "TypeAliasDeclaration",
-      "line": 734
+      "line": 750
     },
     {
       "path": "src/server.ts",
       "name": "pleskExecutionBridge",
       "kind": "VariableDeclaration",
-      "line": 738
+      "line": 754
     },
     {
       "path": "src/server.ts",
       "name": "configured",
       "kind": "VariableDeclaration",
-      "line": 740
+      "line": 756
     },
     {
       "path": "src/server.ts",
       "name": "linked",
       "kind": "VariableDeclaration",
-      "line": 745
+      "line": 761
     },
     {
       "path": "src/server.ts",
       "name": "verified",
       "kind": "VariableDeclaration",
-      "line": 757
+      "line": 773
     },
     {
       "path": "src/server.ts",
       "name": "observation",
       "kind": "VariableDeclaration",
-      "line": 758
+      "line": 774
     },
     {
       "path": "src/server.ts",
       "name": "verifiedProof",
       "kind": "VariableDeclaration",
-      "line": 772
+      "line": 788
     },
     {
       "path": "src/server.ts",
       "name": "evidence",
       "kind": "VariableDeclaration",
-      "line": 774
+      "line": 790
     },
     {
       "path": "src/server.ts",
       "name": "e",
       "kind": "VariableDeclaration",
-      "line": 795
+      "line": 811
     },
     {
       "path": "src/server.ts",
       "name": "result",
       "kind": "VariableDeclaration",
-      "line": 796
+      "line": 812
     },
     {
       "path": "src/server.ts",
       "name": "e",
       "kind": "VariableDeclaration",
-      "line": 818
+      "line": 834
     },
     {
       "path": "src/server.ts",
       "name": "request",
       "kind": "VariableDeclaration",
-      "line": 819
+      "line": 835
     },
     {
       "path": "src/server.ts",
       "name": "readAuthority",
       "kind": "VariableDeclaration",
-      "line": 831
+      "line": 847
     },
     {
       "path": "src/server.ts",
       "name": "inspected",
       "kind": "VariableDeclaration",
-      "line": 832
+      "line": 848
     },
     {
       "path": "src/server.ts",
       "name": "snapshot",
       "kind": "VariableDeclaration",
-      "line": 835
+      "line": 851
     },
     {
       "path": "src/server.ts",
       "name": "atBoundary",
       "kind": "VariableDeclaration",
-      "line": 848
+      "line": 864
     },
     {
       "path": "src/server.ts",
       "name": "latest",
       "kind": "VariableDeclaration",
-      "line": 851
+      "line": 867
     },
     {
       "path": "src/server.ts",
       "name": "releaseOk",
       "kind": "VariableDeclaration",
-      "line": 861
+      "line": 877
     },
     {
       "path": "src/server.ts",
       "name": "entries",
       "kind": "VariableDeclaration",
-      "line": 914
+      "line": 930
     },
     {
       "path": "src/server.ts",
       "name": "app",
       "kind": "VariableDeclaration",
-      "line": 919
+      "line": 935
     },
     {
       "path": "src/server.ts",
       "name": "file",
       "kind": "VariableDeclaration",
-      "line": 927
+      "line": 943
     },
     {
       "path": "src/server.ts",
       "name": "info",
       "kind": "VariableDeclaration",
-      "line": 931
+      "line": 947
     },
     {
       "path": "src/server.ts",
       "name": "issued",
       "kind": "VariableDeclaration",
-      "line": 935
+      "line": 951
     },
     {
       "path": "src/server.ts",
       "name": "syntheticProbeClock",
       "kind": "VariableDeclaration",
-      "line": 958
+      "line": 974
     },
     {
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 980
+      "line": 996
     },
     {
       "path": "src/server.ts",
       "name": "status",
       "kind": "VariableDeclaration",
-      "line": 988
+      "line": 1004
     },
     {
       "path": "src/server.ts",
       "name": "registry",
       "kind": "VariableDeclaration",
-      "line": 989
+      "line": 1005
     },
     {
       "path": "src/server.ts",
       "name": "mapping",
-      "kind": "VariableDeclaration",
-      "line": 991
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "kind": "VariableDeclaration",
-      "line": 998
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "kind": "VariableDeclaration",
-      "line": 1006
-    },
-    {
-      "path": "src/server.ts",
-      "name": "registry",
       "kind": "VariableDeclaration",
       "line": 1007
     },
@@ -50044,175 +50073,193 @@
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 1009
-    },
-    {
-      "path": "src/server.ts",
-      "name": "consent",
-      "kind": "VariableDeclaration",
-      "line": 1018
-    },
-    {
-      "path": "src/server.ts",
-      "name": "token",
-      "kind": "VariableDeclaration",
-      "line": 1029
-    },
-    {
-      "path": "src/server.ts",
-      "name": "org",
-      "kind": "VariableDeclaration",
-      "line": 1030
-    },
-    {
-      "path": "src/server.ts",
-      "name": "mode",
-      "kind": "VariableDeclaration",
-      "line": 1031
-    },
-    {
-      "path": "src/server.ts",
-      "name": "validation",
-      "kind": "VariableDeclaration",
-      "line": 1038
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "kind": "VariableDeclaration",
-      "line": 1050
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "kind": "VariableDeclaration",
-      "line": 1059
+      "line": 1014
     },
     {
       "path": "src/server.ts",
       "name": "status",
       "kind": "VariableDeclaration",
-      "line": 1067
+      "line": 1022
+    },
+    {
+      "path": "src/server.ts",
+      "name": "registry",
+      "kind": "VariableDeclaration",
+      "line": 1023
     },
     {
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 1071
+      "line": 1025
+    },
+    {
+      "path": "src/server.ts",
+      "name": "consent",
+      "kind": "VariableDeclaration",
+      "line": 1034
+    },
+    {
+      "path": "src/server.ts",
+      "name": "token",
+      "kind": "VariableDeclaration",
+      "line": 1045
+    },
+    {
+      "path": "src/server.ts",
+      "name": "org",
+      "kind": "VariableDeclaration",
+      "line": 1046
+    },
+    {
+      "path": "src/server.ts",
+      "name": "mode",
+      "kind": "VariableDeclaration",
+      "line": 1047
+    },
+    {
+      "path": "src/server.ts",
+      "name": "validation",
+      "kind": "VariableDeclaration",
+      "line": 1054
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "kind": "VariableDeclaration",
+      "line": 1066
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "kind": "VariableDeclaration",
+      "line": 1075
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "kind": "VariableDeclaration",
+      "line": 1083
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "kind": "VariableDeclaration",
+      "line": 1087
     },
     {
       "path": "src/server.ts",
       "name": "account",
       "kind": "VariableDeclaration",
-      "line": 1079
+      "line": 1095
     },
     {
       "path": "src/server.ts",
       "name": "status",
       "kind": "VariableDeclaration",
-      "line": 1085
+      "line": 1101
     },
     {
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 1089
+      "line": 1105
     },
     {
       "path": "src/server.ts",
       "name": "consent",
       "kind": "VariableDeclaration",
-      "line": 1098
+      "line": 1114
     },
     {
       "path": "src/server.ts",
       "name": "token",
       "kind": "VariableDeclaration",
-      "line": 1109
+      "line": 1125
     },
     {
       "path": "src/server.ts",
       "name": "org",
       "kind": "VariableDeclaration",
-      "line": 1110
+      "line": 1126
     },
     {
       "path": "src/server.ts",
       "name": "mode",
       "kind": "VariableDeclaration",
-      "line": 1111
+      "line": 1127
     },
     {
       "path": "src/server.ts",
       "name": "validation",
       "kind": "VariableDeclaration",
-      "line": 1118
+      "line": 1134
     },
     {
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 1130
+      "line": 1146
     },
     {
       "path": "src/server.ts",
       "name": "clientObservationRecorder",
       "kind": "VariableDeclaration",
-      "line": 1140
+      "line": 1156
     },
     {
       "path": "src/server.ts",
       "name": "authInfo",
       "kind": "VariableDeclaration",
-      "line": 1149
+      "line": 1165
     },
     {
       "path": "src/server.ts",
       "name": "transports",
       "kind": "VariableDeclaration",
-      "line": 1157
+      "line": 1173
     },
     {
       "path": "src/server.ts",
       "name": "sessionId",
       "kind": "VariableDeclaration",
-      "line": 1161
+      "line": 1177
     },
     {
       "path": "src/server.ts",
       "name": "transport",
       "kind": "VariableDeclaration",
-      "line": 1162
+      "line": 1178
     },
     {
       "path": "src/server.ts",
       "name": "mcpServer",
       "kind": "VariableDeclaration",
-      "line": 1187
+      "line": 1203
     },
     {
       "path": "src/server.ts",
       "name": "error",
       "kind": "VariableDeclaration",
-      "line": 1195
+      "line": 1211
     },
     {
       "path": "src/server.ts",
       "name": "handleSessionRequest",
       "kind": "VariableDeclaration",
-      "line": 1203
+      "line": 1219
     },
     {
       "path": "src/server.ts",
       "name": "sessionId",
       "kind": "VariableDeclaration",
-      "line": 1204
+      "line": 1220
     },
     {
       "path": "src/server.ts",
       "name": "listenHost",
       "kind": "VariableDeclaration",
-      "line": 1217
+      "line": 1233
     },
     {
       "path": "src/ssh/client.ts",
@@ -59035,6 +59082,168 @@
       "line": 80
     },
     {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "CockpitDependencies",
+      "kind": "TypeAliasDeclaration",
+      "line": 5
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "createCockpitRouter",
+      "kind": "FunctionDeclaration",
+      "line": 10
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "router",
+      "kind": "VariableDeclaration",
+      "line": 11
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "cockpitRateLimit",
+      "kind": "VariableDeclaration",
+      "line": 12
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "inventory",
+      "kind": "VariableDeclaration",
+      "line": 16
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 17
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "inventory",
+      "kind": "VariableDeclaration",
+      "line": 31
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "CockpitInventory",
+      "kind": "TypeAliasDeclaration",
+      "line": 4
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "HonestState",
+      "kind": "TypeAliasDeclaration",
+      "line": 36
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "kind": "FunctionDeclaration",
+      "line": 38
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "cls",
+      "kind": "VariableDeclaration",
+      "line": 39
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentBadge",
+      "kind": "FunctionDeclaration",
+      "line": 43
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "upper",
+      "kind": "VariableDeclaration",
+      "line": 45
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "freshnessBadge",
+      "kind": "FunctionDeclaration",
+      "line": 55
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "upper",
+      "kind": "VariableDeclaration",
+      "line": 57
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "cockpitCss",
+      "kind": "VariableDeclaration",
+      "line": 64
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "cockpitCsp",
+      "kind": "VariableDeclaration",
+      "line": 81
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "renderCockpitShell",
+      "kind": "FunctionDeclaration",
+      "line": 83
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 84
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "unavailable",
+      "kind": "VariableDeclaration",
+      "line": 85
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentSection",
+      "kind": "VariableDeclaration",
+      "line": 87
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "kpiSection",
+      "kind": "VariableDeclaration",
+      "line": 97
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "programSection",
+      "kind": "VariableDeclaration",
+      "line": 111
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "nextActionSection",
+      "kind": "VariableDeclaration",
+      "line": 120
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "healthSection",
+      "kind": "VariableDeclaration",
+      "line": 124
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "clientsSection",
+      "kind": "VariableDeclaration",
+      "line": 130
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "observedAt",
+      "kind": "VariableDeclaration",
+      "line": 138
+    },
+    {
       "path": "src/web/consoleUi.ts",
       "name": "consoleCss",
       "kind": "VariableDeclaration",
@@ -59069,6 +59278,18 @@
       "name": "consoleDocument",
       "kind": "FunctionDeclaration",
       "line": 47
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "escapeHtml",
+      "kind": "FunctionDeclaration",
+      "line": 1
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "display",
+      "kind": "FunctionDeclaration",
+      "line": 10
     },
     {
       "path": "src/web/iamCredentialRegistry.ts",
@@ -61985,6 +62206,72 @@
       "name": "result",
       "kind": "VariableDeclaration",
       "line": 288
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 60
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 69
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 88
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 100
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 104
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 110
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 115
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "inv",
+      "kind": "VariableDeclaration",
+      "line": 120
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 124
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 132
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "html",
+      "kind": "VariableDeclaration",
+      "line": 139
     },
     {
       "path": "tests/connectConsent.test.ts",
@@ -186384,107 +186671,97 @@
     {
       "path": "src/server.ts",
       "name": "max",
-      "line": 122
+      "line": 123
     },
     {
       "path": "src/server.ts",
       "name": "parseInt",
-      "line": 122
+      "line": 123
     },
     {
       "path": "src/server.ts",
       "name": "String",
-      "line": 131
+      "line": 132
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtmlString",
-      "line": 131
+      "line": 132
     },
     {
       "path": "src/server.ts",
       "name": "String",
-      "line": 135
+      "line": 136
     },
     {
       "path": "src/server.ts",
       "name": "createHmac",
-      "line": 135
+      "line": 136
     },
     {
       "path": "src/server.ts",
       "name": "digest",
-      "line": 135
+      "line": 136
     },
     {
       "path": "src/server.ts",
       "name": "mcpAuthSecret",
-      "line": 135
+      "line": 136
     },
     {
       "path": "src/server.ts",
       "name": "update",
-      "line": 135
-    },
-    {
-      "path": "src/server.ts",
-      "name": "split",
-      "line": 142
+      "line": 136
     },
     {
       "path": "src/server.ts",
       "name": "split",
       "line": 143
+    },
+    {
+      "path": "src/server.ts",
+      "name": "split",
+      "line": 144
     },
     {
       "path": "src/server.ts",
       "name": "trim",
-      "line": 143
+      "line": 144
     },
     {
       "path": "src/server.ts",
       "name": "decodeURIComponent",
-      "line": 145
+      "line": 146
     },
     {
       "path": "src/server.ts",
       "name": "join",
-      "line": 145
+      "line": 146
     },
     {
       "path": "src/server.ts",
       "name": "split",
-      "line": 154
-    },
-    {
-      "path": "src/server.ts",
-      "name": "Number",
       "line": 155
     },
     {
       "path": "src/server.ts",
+      "name": "Number",
+      "line": 156
+    },
+    {
+      "path": "src/server.ts",
       "name": "isFinite",
-      "line": 157
+      "line": 158
     },
     {
       "path": "src/server.ts",
       "name": "now",
-      "line": 157
+      "line": 158
     },
     {
       "path": "src/server.ts",
       "name": "test",
-      "line": 157
-    },
-    {
-      "path": "src/server.ts",
-      "name": "from",
-      "line": 161
-    },
-    {
-      "path": "src/server.ts",
-      "name": "signSession",
-      "line": 161
+      "line": 158
     },
     {
       "path": "src/server.ts",
@@ -186493,18 +186770,18 @@
     },
     {
       "path": "src/server.ts",
-      "name": "timingSafeEqual",
-      "line": 164
+      "name": "signSession",
+      "line": 162
     },
     {
       "path": "src/server.ts",
       "name": "from",
-      "line": 168
+      "line": 163
     },
     {
       "path": "src/server.ts",
-      "name": "mcpAuthSecret",
-      "line": 168
+      "name": "timingSafeEqual",
+      "line": 165
     },
     {
       "path": "src/server.ts",
@@ -186513,183 +186790,188 @@
     },
     {
       "path": "src/server.ts",
-      "name": "timingSafeEqual",
+      "name": "mcpAuthSecret",
+      "line": 169
+    },
+    {
+      "path": "src/server.ts",
+      "name": "from",
       "line": 170
     },
     {
       "path": "src/server.ts",
+      "name": "timingSafeEqual",
+      "line": 171
+    },
+    {
+      "path": "src/server.ts",
       "name": "startsWith",
-      "line": 175
+      "line": 176
     },
     {
       "path": "src/server.ts",
       "name": "now",
-      "line": 179
-    },
-    {
-      "path": "src/server.ts",
-      "name": "signSession",
       "line": 180
     },
     {
       "path": "src/server.ts",
+      "name": "signSession",
+      "line": 181
+    },
+    {
+      "path": "src/server.ts",
       "name": "encodeURIComponent",
-      "line": 181
+      "line": 182
     },
     {
       "path": "src/server.ts",
       "name": "secureCookieAttribute",
-      "line": 181
+      "line": 182
     },
     {
       "path": "src/server.ts",
       "name": "secureCookieAttribute",
-      "line": 185
+      "line": 186
     },
     {
       "path": "src/server.ts",
       "name": "header",
-      "line": 190
+      "line": 191
     },
     {
       "path": "src/server.ts",
       "name": "parseCookies",
-      "line": 190
+      "line": 191
     },
     {
       "path": "src/server.ts",
       "name": "header",
-      "line": 194
+      "line": 195
     },
     {
       "path": "src/server.ts",
       "name": "mcpAuthSecret",
-      "line": 196
+      "line": 197
     },
     {
       "path": "src/server.ts",
       "name": "slice",
-      "line": 196
+      "line": 197
     },
     {
       "path": "src/server.ts",
       "name": "startsWith",
-      "line": 196
+      "line": 197
     },
     {
       "path": "src/server.ts",
       "name": "header",
-      "line": 200
+      "line": 201
     },
     {
       "path": "src/server.ts",
       "name": "isValidWebSession",
-      "line": 200
+      "line": 201
     },
     {
       "path": "src/server.ts",
       "name": "parseCookies",
-      "line": 200
+      "line": 201
     },
     {
       "path": "src/server.ts",
       "name": "header",
-      "line": 208
+      "line": 209
     },
     {
       "path": "src/server.ts",
       "name": "isWebAuthenticated",
-      "line": 208
+      "line": 209
     },
     {
       "path": "src/server.ts",
       "name": "resolveVerifiedOAuthWebSubject",
-      "line": 208
+      "line": 209
     },
     {
       "path": "src/server.ts",
       "name": "oauthAuthenticatedSubject",
-      "line": 212
+      "line": 213
     },
     {
       "path": "src/server.ts",
       "name": "isWebAuthenticated",
-      "line": 216
-    },
-    {
-      "path": "src/server.ts",
-      "name": "next",
       "line": 217
     },
     {
       "path": "src/server.ts",
+      "name": "next",
+      "line": 218
+    },
+    {
+      "path": "src/server.ts",
       "name": "accepts",
-      "line": 221
+      "line": 222
     },
     {
       "path": "src/server.ts",
       "name": "encodeURIComponent",
-      "line": 222
+      "line": 223
     },
     {
       "path": "src/server.ts",
       "name": "redirect",
-      "line": 222
+      "line": 223
     },
     {
       "path": "src/server.ts",
       "name": "json",
-      "line": 226
+      "line": 227
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 226
+      "line": 227
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 230
+      "line": 231
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 234
+      "line": 235
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 251
+      "line": 252
     },
     {
       "path": "src/server.ts",
       "name": "send",
-      "line": 263
+      "line": 264
     },
     {
       "path": "src/server.ts",
       "name": "set",
-      "line": 263
+      "line": 264
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 263
+      "line": 264
     },
     {
       "path": "src/server.ts",
       "name": "type",
-      "line": 263
+      "line": 264
     },
     {
       "path": "src/server.ts",
       "name": "renderLoginPage",
-      "line": 267
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createWebRateLimit",
-      "line": 271
+      "line": 268
     },
     {
       "path": "src/server.ts",
@@ -186703,203 +186985,203 @@
     },
     {
       "path": "src/server.ts",
-      "name": "min",
+      "name": "createWebRateLimit",
       "line": 274
     },
     {
       "path": "src/server.ts",
-      "name": "get",
-      "line": 276
+      "name": "min",
+      "line": 275
     },
     {
       "path": "src/server.ts",
-      "name": "safeWebReturnPath",
+      "name": "get",
       "line": 277
     },
     {
       "path": "src/server.ts",
-      "name": "sendWebLoginPage",
+      "name": "safeWebReturnPath",
       "line": 278
     },
     {
       "path": "src/server.ts",
+      "name": "sendWebLoginPage",
+      "line": 279
+    },
+    {
+      "path": "src/server.ts",
       "name": "post",
-      "line": 281
+      "line": 282
     },
     {
       "path": "src/server.ts",
       "name": "tokenMatches",
-      "line": 287
+      "line": 288
     },
     {
       "path": "src/server.ts",
       "name": "createWebSessionCookie",
-      "line": 288
-    },
-    {
-      "path": "src/server.ts",
-      "name": "setHeader",
-      "line": 288
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isSafeWebReturnPath",
       "line": 289
     },
     {
       "path": "src/server.ts",
-      "name": "redirect",
-      "line": 291
-    },
-    {
-      "path": "src/server.ts",
-      "name": "redirect",
-      "line": 293
-    },
-    {
-      "path": "src/server.ts",
-      "name": "sealC26OAuthSession",
-      "line": 297
+      "name": "setHeader",
+      "line": 289
     },
     {
       "path": "src/server.ts",
       "name": "isSafeWebReturnPath",
-      "line": 299
+      "line": 290
     },
     {
       "path": "src/server.ts",
-      "name": "split",
-      "line": 299
+      "name": "redirect",
+      "line": 292
     },
     {
       "path": "src/server.ts",
-      "name": "cookie",
+      "name": "redirect",
+      "line": 294
+    },
+    {
+      "path": "src/server.ts",
+      "name": "sealC26OAuthSession",
+      "line": 298
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isSafeWebReturnPath",
       "line": 300
     },
     {
       "path": "src/server.ts",
+      "name": "split",
+      "line": 300
+    },
+    {
+      "path": "src/server.ts",
+      "name": "cookie",
+      "line": 301
+    },
+    {
+      "path": "src/server.ts",
       "name": "redirect",
-      "line": 307
+      "line": 308
     },
     {
       "path": "src/server.ts",
       "name": "slice",
-      "line": 307
+      "line": 308
     },
     {
       "path": "src/server.ts",
       "name": "sendWebLoginPage",
-      "line": 309
+      "line": 310
     },
     {
       "path": "src/server.ts",
       "name": "safeWebReturnPath",
-      "line": 314
+      "line": 315
     },
     {
       "path": "src/server.ts",
       "name": "sendWebLoginPage",
-      "line": 314
+      "line": 315
     },
     {
       "path": "src/server.ts",
       "name": "get",
-      "line": 317
+      "line": 318
     },
     {
       "path": "src/server.ts",
       "name": "clearWebSessionCookie",
-      "line": 318
-    },
-    {
-      "path": "src/server.ts",
-      "name": "setHeader",
-      "line": 318
-    },
-    {
-      "path": "src/server.ts",
-      "name": "clearCookie",
       "line": 319
     },
     {
       "path": "src/server.ts",
+      "name": "setHeader",
+      "line": 319
+    },
+    {
+      "path": "src/server.ts",
+      "name": "clearCookie",
+      "line": 320
+    },
+    {
+      "path": "src/server.ts",
       "name": "redirect",
-      "line": 322
+      "line": 323
     },
     {
       "path": "src/server.ts",
       "name": "replace",
-      "line": 327
+      "line": 328
     },
     {
       "path": "src/server.ts",
       "name": "replace",
-      "line": 327
+      "line": 328
     },
     {
       "path": "src/server.ts",
       "name": "trim",
-      "line": 327
+      "line": 328
     },
     {
       "path": "src/server.ts",
       "name": "all",
-      "line": 339
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
       "line": 340
     },
     {
       "path": "src/server.ts",
-      "name": "readGitRegistry",
+      "name": "getGithubConnectionStatus",
       "line": 341
     },
     {
       "path": "src/server.ts",
-      "name": "loadGovernedDashboardContext",
+      "name": "readGitRegistry",
       "line": 342
     },
     {
       "path": "src/server.ts",
-      "name": "getCurrent",
+      "name": "loadGovernedDashboardContext",
       "line": 343
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getCurrent",
+      "line": 344
     },
     {
       "path": "src/server.ts",
       "name": "getGovernedContextToolDependencies",
-      "line": 343
+      "line": 344
     },
     {
       "path": "src/server.ts",
       "name": "loadGovernedDashboardContext",
-      "line": 356
+      "line": 357
     },
     {
       "path": "src/server.ts",
       "name": "countActiveSessions",
-      "line": 357
+      "line": 358
     },
     {
       "path": "src/server.ts",
       "name": "getGovernedSessionToolDependencies",
-      "line": 357
+      "line": 358
     },
     {
       "path": "src/server.ts",
       "name": "consoleNav",
-      "line": 370
+      "line": 371
     },
     {
       "path": "src/server.ts",
       "name": "nav",
-      "line": 378
-    },
-    {
-      "path": "src/server.ts",
-      "name": "escapeHtml",
-      "line": 381
+      "line": 379
     },
     {
       "path": "src/server.ts",
@@ -186924,837 +187206,832 @@
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 391
+      "line": 386
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 396
+      "line": 392
+    },
+    {
+      "path": "src/server.ts",
+      "name": "escapeHtml",
+      "line": 397
     },
     {
       "path": "src/server.ts",
       "name": "renderGovernedContextDashboardSection",
-      "line": 400
-    },
-    {
-      "path": "src/server.ts",
-      "name": "renderGovernedContextDashboardDisabledSection",
       "line": 401
     },
     {
       "path": "src/server.ts",
-      "name": "getGovernedSessionToolDependencies",
-      "line": 408
+      "name": "renderGovernedContextDashboardDisabledSection",
+      "line": 402
     },
     {
       "path": "src/server.ts",
-      "name": "getGovernedTaskToolDependencies",
+      "name": "getGovernedSessionToolDependencies",
       "line": 409
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultOperationalEventJournal",
+      "name": "getGovernedTaskToolDependencies",
       "line": 410
     },
     {
       "path": "src/server.ts",
-      "name": "startOperationalMemoryMaintenance",
-      "line": 415
+      "name": "getDefaultOperationalEventJournal",
+      "line": 411
     },
     {
       "path": "src/server.ts",
-      "name": "expireIdleSessions",
+      "name": "startOperationalMemoryMaintenance",
       "line": 416
     },
     {
       "path": "src/server.ts",
-      "name": "expireLocks",
+      "name": "expireIdleSessions",
       "line": 417
     },
     {
       "path": "src/server.ts",
-      "name": "reconcileSessionLockIds",
+      "name": "expireLocks",
       "line": 418
     },
     {
       "path": "src/server.ts",
-      "name": "run",
+      "name": "reconcileSessionLockIds",
       "line": 419
     },
     {
       "path": "src/server.ts",
-      "name": "requeueTerminalSessionTasks",
+      "name": "run",
       "line": 420
     },
     {
       "path": "src/server.ts",
+      "name": "requeueTerminalSessionTasks",
+      "line": 421
+    },
+    {
+      "path": "src/server.ts",
       "name": "append",
-      "line": 429
+      "line": 430
     },
     {
       "path": "src/server.ts",
       "name": "warn",
-      "line": 436
+      "line": 437
     },
     {
       "path": "src/server.ts",
       "name": "replace",
-      "line": 443
+      "line": 444
     },
     {
       "path": "src/server.ts",
       "name": "nav",
-      "line": 445
+      "line": 446
     },
     {
       "path": "src/server.ts",
       "name": "replace",
-      "line": 450
+      "line": 451
     },
     {
       "path": "src/server.ts",
       "name": "escapeHtml",
-      "line": 452
+      "line": 453
     },
     {
       "path": "src/server.ts",
       "name": "nav",
-      "line": 452
+      "line": 453
     },
     {
       "path": "src/server.ts",
       "name": "governedContextInstructions",
-      "line": 461
+      "line": 462
     },
     {
       "path": "src/server.ts",
       "name": "decorateRegistrationCatalogServer",
-      "line": 464
+      "line": 465
     },
     {
       "path": "src/server.ts",
       "name": "registerReadOnlyTools",
-      "line": 464
+      "line": 465
     },
     {
       "path": "src/server.ts",
       "name": "decorateRegistrationCatalogServer",
-      "line": 465
+      "line": 466
     },
     {
       "path": "src/server.ts",
       "name": "registerCugAdmissionTool",
-      "line": 465
+      "line": 466
     },
     {
       "path": "src/server.ts",
       "name": "decorateRegistrationCatalogServer",
-      "line": 466
+      "line": 467
     },
     {
       "path": "src/server.ts",
       "name": "registerGrtResumeTool",
-      "line": 466
+      "line": 467
     },
     {
       "path": "src/server.ts",
       "name": "registerPleskWebMcpPairingTool",
-      "line": 469
-    },
-    {
-      "path": "src/server.ts",
-      "name": "decorateScopedWriteServer",
       "line": 470
     },
     {
       "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
+      "name": "decorateScopedWriteServer",
       "line": 471
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultScopedWriteGateDependencies",
+      "name": "decorateRegistrationCatalogServer",
       "line": 472
     },
     {
       "path": "src/server.ts",
-      "name": "getGovernedTaskToolDependencies",
-      "line": 476
+      "name": "getDefaultScopedWriteGateDependencies",
+      "line": 473
     },
     {
       "path": "src/server.ts",
-      "name": "registerGovernedTaskReadTools",
+      "name": "getGovernedTaskToolDependencies",
       "line": 477
     },
     {
       "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
+      "name": "registerGovernedTaskReadTools",
       "line": 478
     },
     {
       "path": "src/server.ts",
-      "name": "registerGovernedTaskMutationTools",
-      "line": 481
+      "name": "decorateRegistrationCatalogServer",
+      "line": 479
     },
     {
       "path": "src/server.ts",
-      "name": "decorateScopedWriteServer",
+      "name": "registerGovernedTaskMutationTools",
       "line": 482
     },
     {
       "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
+      "name": "decorateScopedWriteServer",
       "line": 483
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultScopedWriteGateDependencies",
+      "name": "decorateRegistrationCatalogServer",
       "line": 484
     },
     {
       "path": "src/server.ts",
-      "name": "registerE2AutomaticActivationTool",
-      "line": 491
+      "name": "getDefaultScopedWriteGateDependencies",
+      "line": 485
     },
     {
       "path": "src/server.ts",
-      "name": "decorateScopedWriteServer",
+      "name": "registerE2AutomaticActivationTool",
       "line": 492
     },
     {
       "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
+      "name": "decorateScopedWriteServer",
       "line": 493
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultScopedWriteGateDependencies",
+      "name": "decorateRegistrationCatalogServer",
       "line": 494
     },
     {
       "path": "src/server.ts",
-      "name": "registerE2OwnerTools",
-      "line": 497
+      "name": "getDefaultScopedWriteGateDependencies",
+      "line": 495
     },
     {
       "path": "src/server.ts",
-      "name": "decorateScopedWriteServer",
+      "name": "registerE2OwnerTools",
       "line": 498
     },
     {
       "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
+      "name": "decorateScopedWriteServer",
       "line": 499
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultScopedWriteGateDependencies",
+      "name": "decorateRegistrationCatalogServer",
       "line": 500
     },
     {
       "path": "src/server.ts",
+      "name": "getDefaultScopedWriteGateDependencies",
+      "line": 501
+    },
+    {
+      "path": "src/server.ts",
       "name": "decorateScopedWriteServer",
-      "line": 504
-    },
-    {
-      "path": "src/server.ts",
-      "name": "registerScopedWriteTools",
-      "line": 504
-    },
-    {
-      "path": "src/server.ts",
-      "name": "decorateRegistrationCatalogServer",
       "line": 505
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultScopedWriteGateDependencies",
+      "name": "registerScopedWriteTools",
+      "line": 505
+    },
+    {
+      "path": "src/server.ts",
+      "name": "decorateRegistrationCatalogServer",
       "line": 506
     },
     {
       "path": "src/server.ts",
-      "name": "buildMcpServer",
-      "line": 519
+      "name": "getDefaultScopedWriteGateDependencies",
+      "line": 507
     },
     {
       "path": "src/server.ts",
       "name": "buildMcpServer",
-      "line": 521
+      "line": 520
+    },
+    {
+      "path": "src/server.ts",
+      "name": "buildMcpServer",
+      "line": 522
     },
     {
       "path": "src/server.ts",
       "name": "getGovernedTaskToolDependencies",
-      "line": 530
+      "line": 531
     },
     {
       "path": "src/server.ts",
       "name": "ready",
-      "line": 530
+      "line": 531
     },
     {
       "path": "src/server.ts",
       "name": "startGovernedOperationalMemoryMaintenance",
-      "line": 532
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createPleskWebTransportPairing",
       "line": 533
     },
     {
       "path": "src/server.ts",
-      "name": "now",
+      "name": "createPleskWebTransportPairing",
       "line": 534
     },
     {
       "path": "src/server.ts",
-      "name": "getGovernedSessionToolDependencies",
+      "name": "now",
       "line": 535
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGovernedSessionToolDependencies",
+      "line": 536
     },
     {
       "path": "src/server.ts",
       "name": "lookupGovernedSessionId",
-      "line": 535
+      "line": 536
     },
     {
       "path": "src/server.ts",
       "name": "createHttpMcpServerFactory",
-      "line": 538
-    },
-    {
-      "path": "src/server.ts",
-      "name": "express",
       "line": 539
     },
     {
       "path": "src/server.ts",
-      "name": "createGithubDeployRouter",
+      "name": "express",
       "line": 540
     },
     {
       "path": "src/server.ts",
+      "name": "createGithubDeployRouter",
+      "line": 541
+    },
+    {
+      "path": "src/server.ts",
       "name": "use",
-      "line": 540
+      "line": 541
     },
     {
       "path": "src/server.ts",
       "name": "reconcileNow",
-      "line": 543
-    },
-    {
-      "path": "src/server.ts",
-      "name": "projectG1Evidence",
       "line": 544
     },
     {
       "path": "src/server.ts",
+      "name": "projectG1Evidence",
+      "line": 545
+    },
+    {
+      "path": "src/server.ts",
       "name": "diagnoseG1Unverified",
-      "line": 546
+      "line": 547
     },
     {
       "path": "src/server.ts",
       "name": "runGuardedCommand",
-      "line": 550
+      "line": 551
     },
     {
       "path": "src/server.ts",
       "name": "runReadOnlyCommand",
-      "line": 555
+      "line": 556
     },
     {
       "path": "src/server.ts",
       "name": "createGithubReadonlyEvidenceRouter",
-      "line": 557
+      "line": 558
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 557
+      "line": 558
     },
     {
       "path": "src/server.ts",
       "name": "runReadOnlyCommand",
-      "line": 560
+      "line": 561
     },
     {
       "path": "src/server.ts",
       "name": "projectGitRegistryReadinessEvidence",
-      "line": 563
+      "line": 564
     },
     {
       "path": "src/server.ts",
       "name": "readGitRegistryProjectEvidence",
-      "line": 563
+      "line": 564
     },
     {
       "path": "src/server.ts",
       "name": "getOauthConsentProvenanceEvidence",
-      "line": 567
+      "line": 568
     },
     {
       "path": "src/server.ts",
       "name": "stringify",
-      "line": 570
+      "line": 571
     },
     {
       "path": "src/server.ts",
       "name": "getGovernedSessionToolDependencies",
-      "line": 578
+      "line": 579
     },
     {
       "path": "src/server.ts",
       "name": "stringify",
-      "line": 580
+      "line": 581
     },
     {
       "path": "src/server.ts",
       "name": "getGovernedTaskToolDependencies",
-      "line": 584
+      "line": 585
     },
     {
       "path": "src/server.ts",
       "name": "readCollisionState",
-      "line": 584
+      "line": 585
     },
     {
       "path": "src/server.ts",
       "name": "stringify",
-      "line": 588
+      "line": 589
     },
     {
       "path": "src/server.ts",
       "name": "readCollisionState",
-      "line": 592
+      "line": 593
     },
     {
       "path": "src/server.ts",
       "name": "stringify",
-      "line": 595
+      "line": 596
     },
     {
       "path": "src/server.ts",
       "name": "readCollisionState",
-      "line": 599
+      "line": 600
     },
     {
       "path": "src/server.ts",
       "name": "createGithubRepositorySshCaBootstrapRouter",
-      "line": 603
+      "line": 604
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 603
+      "line": 604
     },
     {
       "path": "src/server.ts",
       "name": "runGuardedCommand",
-      "line": 606
+      "line": 607
     },
     {
       "path": "src/server.ts",
       "name": "createGithubRepositorySshAccessRouter",
-      "line": 612
+      "line": 613
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 612
+      "line": 613
     },
     {
       "path": "src/server.ts",
       "name": "createStablecoinFastForwardRouter",
-      "line": 616
+      "line": 617
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 616
+      "line": 617
     },
     {
       "path": "src/server.ts",
       "name": "runGuardedCommand",
-      "line": 619
+      "line": 620
     },
     {
       "path": "src/server.ts",
       "name": "createCugJourneyGuideRouter",
-      "line": 625
+      "line": 626
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 625
+      "line": 626
     },
     {
       "path": "src/server.ts",
       "name": "createAdmissionsRouter",
-      "line": 626
+      "line": 627
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 626
+      "line": 627
     },
     {
       "path": "src/server.ts",
       "name": "createCugRouter",
-      "line": 627
+      "line": 628
     },
     {
       "path": "src/server.ts",
       "name": "cugOrigin",
-      "line": 627
+      "line": 628
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 627
+      "line": 628
     },
     {
       "path": "src/server.ts",
       "name": "createCugWebhookRouter",
-      "line": 628
+      "line": 629
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 628
+      "line": 629
     },
     {
       "path": "src/server.ts",
       "name": "readCugWebhookSecret",
-      "line": 631
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createCugWebhookReceiptStore",
       "line": 632
     },
     {
       "path": "src/server.ts",
+      "name": "createCugWebhookReceiptStore",
+      "line": 633
+    },
+    {
+      "path": "src/server.ts",
       "name": "json",
-      "line": 634
+      "line": 635
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 634
+      "line": 635
     },
     {
       "path": "src/server.ts",
       "name": "urlencoded",
-      "line": 635
+      "line": 636
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 635
+      "line": 636
     },
     {
       "path": "src/server.ts",
       "name": "createInfrastructureLifecycleRouter",
-      "line": 636
+      "line": 637
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 636
+      "line": 637
     },
     {
       "path": "src/server.ts",
-      "name": "registerOauthRoutes",
+      "name": "createCockpitRouter",
       "line": 638
     },
     {
       "path": "src/server.ts",
-      "name": "now",
-      "line": 649
+      "name": "use",
+      "line": 638
     },
     {
       "path": "src/server.ts",
-      "name": "loadDurableGithubCredentialRegistryProjection",
-      "line": 651
+      "name": "getCurrentStateService",
+      "line": 642
     },
     {
       "path": "src/server.ts",
-      "name": "isArray",
+      "name": "getInventory",
+      "line": 643
+    },
+    {
+      "path": "src/server.ts",
+      "name": "registerOauthRoutes",
       "line": 654
     },
     {
       "path": "src/server.ts",
-      "name": "find",
-      "line": 655
+      "name": "now",
+      "line": 665
     },
     {
       "path": "src/server.ts",
-      "name": "find",
-      "line": 657
-    },
-    {
-      "path": "src/server.ts",
-      "name": "String",
-      "line": 660
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createIamCredentialRegistryRouter",
+      "name": "loadDurableGithubCredentialRegistryProjection",
       "line": 667
     },
     {
       "path": "src/server.ts",
-      "name": "use",
-      "line": 667
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createWebRateLimit",
-      "line": 668
-    },
-    {
-      "path": "src/server.ts",
-      "name": "loadRegistry",
-      "line": 669
-    },
-    {
-      "path": "src/server.ts",
-      "name": "loadRegistry",
+      "name": "isArray",
       "line": 670
     },
     {
       "path": "src/server.ts",
-      "name": "createProjectRuntimeExecutionDependencies",
-      "line": 675
+      "name": "find",
+      "line": 671
     },
     {
       "path": "src/server.ts",
-      "name": "readServerMapConfiguration",
-      "line": 677
+      "name": "find",
+      "line": 673
     },
     {
       "path": "src/server.ts",
-      "name": "readGitRegistryProjectEvidence",
-      "line": 678
+      "name": "String",
+      "line": 676
     },
     {
       "path": "src/server.ts",
-      "name": "runReadOnlyCommand",
-      "line": 679
-    },
-    {
-      "path": "src/server.ts",
-      "name": "runGuardedCommand",
-      "line": 680
-    },
-    {
-      "path": "src/server.ts",
-      "name": "githubJsonRequestWithServerCredential",
-      "line": 682
-    },
-    {
-      "path": "src/server.ts",
-      "name": "all",
-      "line": 686
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGovernedTaskToolDependencies",
-      "line": 687
-    },
-    {
-      "path": "src/server.ts",
-      "name": "listVisibleTasks",
-      "line": 687
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGovernedSessionToolDependencies",
-      "line": 688
-    },
-    {
-      "path": "src/server.ts",
-      "name": "listActiveLocks",
-      "line": 688
-    },
-    {
-      "path": "src/server.ts",
-      "name": "filter",
-      "line": 692
-    },
-    {
-      "path": "src/server.ts",
-      "name": "map",
-      "line": 692
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isActiveGovernedTaskStatus",
-      "line": 693
-    },
-    {
-      "path": "src/server.ts",
-      "name": "map",
-      "line": 695
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createProjectRuntimeProvisioningRouter",
-      "line": 699
+      "name": "createIamCredentialRegistryRouter",
+      "line": 683
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 699
+      "line": 683
     },
     {
       "path": "src/server.ts",
-      "name": "executeProjectRuntimeProvisioning",
-      "line": 707
+      "name": "createWebRateLimit",
+      "line": 684
     },
     {
       "path": "src/server.ts",
-      "name": "Number",
-      "line": 714
+      "name": "loadRegistry",
+      "line": 685
     },
     {
       "path": "src/server.ts",
-      "name": "isSafeInteger",
-      "line": 716
+      "name": "loadRegistry",
+      "line": 686
     },
     {
       "path": "src/server.ts",
-      "name": "test",
-      "line": 717
+      "name": "createProjectRuntimeExecutionDependencies",
+      "line": 691
     },
     {
       "path": "src/server.ts",
-      "name": "pleskReleaseConfiguration",
-      "line": 720
+      "name": "readServerMapConfiguration",
+      "line": 693
     },
     {
       "path": "src/server.ts",
-      "name": "observeGithubReviewAndCiUsingExistingCredential",
-      "line": 725
+      "name": "readGitRegistryProjectEvidence",
+      "line": 694
     },
     {
       "path": "src/server.ts",
-      "name": "createPleskGovernedWebExecutionBridge",
-      "line": 738
+      "name": "runReadOnlyCommand",
+      "line": 695
     },
     {
       "path": "src/server.ts",
-      "name": "pleskReleaseConfiguration",
-      "line": 740
+      "name": "runGuardedCommand",
+      "line": 696
     },
     {
       "path": "src/server.ts",
-      "name": "isValidWebSession",
-      "line": 741
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 741
-    },
-    {
-      "path": "src/server.ts",
-      "name": "includes",
-      "line": 743
-    },
-    {
-      "path": "src/server.ts",
-      "name": "parseAllowedPleskParents",
-      "line": 743
-    },
-    {
-      "path": "src/server.ts",
-      "name": "redeem",
-      "line": 745
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 751
-    },
-    {
-      "path": "src/server.ts",
-      "name": "inspectPleskHttpToMcpAdmissionFromRuntime",
-      "line": 758
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 763
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isSameOriginSubmission",
-      "line": 767
-    },
-    {
-      "path": "src/server.ts",
-      "name": "toISOString",
-      "line": 775
-    },
-    {
-      "path": "src/server.ts",
-      "name": "consumeGovernedPleskE3ForExistingRoute",
-      "line": 796
-    },
-    {
-      "path": "src/server.ts",
-      "name": "now",
-      "line": 803
-    },
-    {
-      "path": "src/server.ts",
-      "name": "verifyWebConsentTicket",
-      "line": 805
-    },
-    {
-      "path": "src/server.ts",
-      "name": "trustedPleskRelease",
-      "line": 806
-    },
-    {
-      "path": "src/server.ts",
-      "name": "parseAllowedPleskParents",
-      "line": 823
-    },
-    {
-      "path": "src/server.ts",
-      "name": "toISOString",
-      "line": 827
-    },
-    {
-      "path": "src/server.ts",
-      "name": "readExistingPleskAuthorityFromRuntime",
-      "line": 832
-    },
-    {
-      "path": "src/server.ts",
-      "name": "toISOString",
-      "line": 833
+      "name": "githubJsonRequestWithServerCredential",
+      "line": 698
     },
     {
       "path": "src/server.ts",
       "name": "all",
-      "line": 839
+      "line": 702
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGovernedTaskToolDependencies",
+      "line": 703
+    },
+    {
+      "path": "src/server.ts",
+      "name": "listVisibleTasks",
+      "line": 703
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGovernedSessionToolDependencies",
+      "line": 704
+    },
+    {
+      "path": "src/server.ts",
+      "name": "listActiveLocks",
+      "line": 704
+    },
+    {
+      "path": "src/server.ts",
+      "name": "filter",
+      "line": 708
+    },
+    {
+      "path": "src/server.ts",
+      "name": "map",
+      "line": 708
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isActiveGovernedTaskStatus",
+      "line": 709
+    },
+    {
+      "path": "src/server.ts",
+      "name": "map",
+      "line": 711
+    },
+    {
+      "path": "src/server.ts",
+      "name": "createProjectRuntimeProvisioningRouter",
+      "line": 715
+    },
+    {
+      "path": "src/server.ts",
+      "name": "use",
+      "line": 715
+    },
+    {
+      "path": "src/server.ts",
+      "name": "executeProjectRuntimeProvisioning",
+      "line": 723
+    },
+    {
+      "path": "src/server.ts",
+      "name": "Number",
+      "line": 730
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isSafeInteger",
+      "line": 732
+    },
+    {
+      "path": "src/server.ts",
+      "name": "test",
+      "line": 733
+    },
+    {
+      "path": "src/server.ts",
+      "name": "pleskReleaseConfiguration",
+      "line": 736
+    },
+    {
+      "path": "src/server.ts",
+      "name": "observeGithubReviewAndCiUsingExistingCredential",
+      "line": 741
+    },
+    {
+      "path": "src/server.ts",
+      "name": "createPleskGovernedWebExecutionBridge",
+      "line": 754
+    },
+    {
+      "path": "src/server.ts",
+      "name": "pleskReleaseConfiguration",
+      "line": 756
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isValidWebSession",
+      "line": 757
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 757
+    },
+    {
+      "path": "src/server.ts",
+      "name": "includes",
+      "line": 759
+    },
+    {
+      "path": "src/server.ts",
+      "name": "parseAllowedPleskParents",
+      "line": 759
+    },
+    {
+      "path": "src/server.ts",
+      "name": "redeem",
+      "line": 761
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 767
+    },
+    {
+      "path": "src/server.ts",
+      "name": "inspectPleskHttpToMcpAdmissionFromRuntime",
+      "line": 774
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 779
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isSameOriginSubmission",
+      "line": 783
+    },
+    {
+      "path": "src/server.ts",
+      "name": "toISOString",
+      "line": 791
+    },
+    {
+      "path": "src/server.ts",
+      "name": "consumeGovernedPleskE3ForExistingRoute",
+      "line": 812
+    },
+    {
+      "path": "src/server.ts",
+      "name": "now",
+      "line": 819
+    },
+    {
+      "path": "src/server.ts",
+      "name": "verifyWebConsentTicket",
+      "line": 821
     },
     {
       "path": "src/server.ts",
       "name": "trustedPleskRelease",
-      "line": 840
+      "line": 822
     },
     {
       "path": "src/server.ts",
-      "name": "runReadOnlyCommand",
-      "line": 841
+      "name": "parseAllowedPleskParents",
+      "line": 839
     },
     {
       "path": "src/server.ts",
-      "name": "runReadOnlyCommand",
-      "line": 842
+      "name": "toISOString",
+      "line": 843
     },
     {
       "path": "src/server.ts",
@@ -187768,873 +188045,903 @@
     },
     {
       "path": "src/server.ts",
-      "name": "now",
-      "line": 868
+      "name": "all",
+      "line": 855
     },
     {
       "path": "src/server.ts",
-      "name": "parse",
-      "line": 868
-    },
-    {
-      "path": "src/server.ts",
-      "name": "now",
-      "line": 869
-    },
-    {
-      "path": "src/server.ts",
-      "name": "parse",
-      "line": 869
-    },
-    {
-      "path": "src/server.ts",
-      "name": "trim",
-      "line": 870
-    },
-    {
-      "path": "src/server.ts",
-      "name": "executeGovernedPleskSubdomainOnExistingSsh",
-      "line": 875
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createPleskSubdomainRouter",
-      "line": 878
-    },
-    {
-      "path": "src/server.ts",
-      "name": "use",
-      "line": 878
-    },
-    {
-      "path": "src/server.ts",
-      "name": "parseAllowedPleskParents",
-      "line": 886
+      "name": "trustedPleskRelease",
+      "line": 856
     },
     {
       "path": "src/server.ts",
       "name": "runReadOnlyCommand",
-      "line": 893
+      "line": 857
+    },
+    {
+      "path": "src/server.ts",
+      "name": "runReadOnlyCommand",
+      "line": 858
+    },
+    {
+      "path": "src/server.ts",
+      "name": "readExistingPleskAuthorityFromRuntime",
+      "line": 864
+    },
+    {
+      "path": "src/server.ts",
+      "name": "toISOString",
+      "line": 865
+    },
+    {
+      "path": "src/server.ts",
+      "name": "now",
+      "line": 884
+    },
+    {
+      "path": "src/server.ts",
+      "name": "parse",
+      "line": 884
+    },
+    {
+      "path": "src/server.ts",
+      "name": "now",
+      "line": 885
+    },
+    {
+      "path": "src/server.ts",
+      "name": "parse",
+      "line": 885
+    },
+    {
+      "path": "src/server.ts",
+      "name": "trim",
+      "line": 886
+    },
+    {
+      "path": "src/server.ts",
+      "name": "executeGovernedPleskSubdomainOnExistingSsh",
+      "line": 891
+    },
+    {
+      "path": "src/server.ts",
+      "name": "createPleskSubdomainRouter",
+      "line": 894
+    },
+    {
+      "path": "src/server.ts",
+      "name": "use",
+      "line": 894
+    },
+    {
+      "path": "src/server.ts",
+      "name": "parseAllowedPleskParents",
+      "line": 902
+    },
+    {
+      "path": "src/server.ts",
+      "name": "runReadOnlyCommand",
+      "line": 909
     },
     {
       "path": "src/server.ts",
       "name": "createGovernPilotRouter",
-      "line": 900
+      "line": 916
     },
     {
       "path": "src/server.ts",
       "name": "use",
-      "line": 900
+      "line": 916
     },
     {
       "path": "src/server.ts",
       "name": "readGovernPilot",
-      "line": 910
+      "line": 926
     },
     {
       "path": "src/server.ts",
       "name": "stageGovernPilot",
-      "line": 911
+      "line": 927
     },
     {
       "path": "src/server.ts",
       "name": "every",
-      "line": 919
-    },
-    {
-      "path": "src/server.ts",
-      "name": "Number",
-      "line": 921
-    },
-    {
-      "path": "src/server.ts",
-      "name": "downloadGovernPilotArchive",
-      "line": 924
-    },
-    {
-      "path": "src/server.ts",
-      "name": "startsWith",
-      "line": 928
-    },
-    {
-      "path": "src/server.ts",
-      "name": "stat",
-      "line": 931
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isFile",
-      "line": 932
-    },
-    {
-      "path": "src/server.ts",
-      "name": "mintGithubAppRepoToken",
       "line": 935
     },
     {
       "path": "src/server.ts",
-      "name": "readFile",
+      "name": "Number",
+      "line": 937
+    },
+    {
+      "path": "src/server.ts",
+      "name": "downloadGovernPilotArchive",
+      "line": 940
+    },
+    {
+      "path": "src/server.ts",
+      "name": "startsWith",
       "line": 944
     },
     {
       "path": "src/server.ts",
-      "name": "downloadGithubArchive",
-      "line": 950
+      "name": "stat",
+      "line": 947
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultSyntheticProbeClock",
-      "line": 958
+      "name": "isFile",
+      "line": 948
     },
     {
       "path": "src/server.ts",
-      "name": "get",
-      "line": 959
+      "name": "mintGithubAppRepoToken",
+      "line": 951
     },
     {
       "path": "src/server.ts",
-      "name": "record",
+      "name": "readFile",
       "line": 960
     },
     {
       "path": "src/server.ts",
-      "name": "json",
-      "line": 961
+      "name": "downloadGithubArchive",
+      "line": 966
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getDefaultSyntheticProbeClock",
+      "line": 974
     },
     {
       "path": "src/server.ts",
       "name": "get",
-      "line": 971
-    },
-    {
-      "path": "src/server.ts",
-      "name": "redirect",
-      "line": 972
-    },
-    {
-      "path": "src/server.ts",
-      "name": "registerWebLoginRoutes",
       "line": 975
     },
     {
       "path": "src/server.ts",
-      "name": "get",
+      "name": "record",
+      "line": 976
+    },
+    {
+      "path": "src/server.ts",
+      "name": "json",
       "line": 977
     },
     {
       "path": "src/server.ts",
-      "name": "renderDashboardPage",
-      "line": 979
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 979
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 979
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 981
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 982
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 982
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 982
-    },
-    {
-      "path": "src/server.ts",
       "name": "get",
-      "line": 986
+      "line": 987
     },
     {
       "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
+      "name": "redirect",
       "line": 988
     },
     {
       "path": "src/server.ts",
-      "name": "readGitRegistry",
-      "line": 989
-    },
-    {
-      "path": "src/server.ts",
-      "name": "deriveRepositoryMappingCompletion",
-      "line": 992
-    },
-    {
-      "path": "src/server.ts",
-      "name": "readGitRegistryProjectEvidence",
-      "line": 992
-    },
-    {
-      "path": "src/server.ts",
-      "name": "renderGitSettingsPage",
-      "line": 994
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 994
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 994
-    },
-    {
-      "path": "src/server.ts",
-      "name": "issueWebConsentTicket",
-      "line": 996
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 996
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 999
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1000
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1000
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1000
+      "name": "registerWebLoginRoutes",
+      "line": 991
     },
     {
       "path": "src/server.ts",
       "name": "get",
+      "line": 993
+    },
+    {
+      "path": "src/server.ts",
+      "name": "renderDashboardPage",
+      "line": 995
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 995
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 995
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "line": 997
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 998
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 998
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 998
+    },
+    {
+      "path": "src/server.ts",
+      "name": "get",
+      "line": 1002
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGithubConnectionStatus",
       "line": 1004
     },
     {
       "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
-      "line": 1006
-    },
-    {
-      "path": "src/server.ts",
       "name": "readGitRegistry",
-      "line": 1007
+      "line": 1005
     },
     {
       "path": "src/server.ts",
-      "name": "json",
+      "name": "deriveRepositoryMappingCompletion",
       "line": 1008
     },
     {
       "path": "src/server.ts",
-      "name": "error",
+      "name": "readGitRegistryProjectEvidence",
+      "line": 1008
+    },
+    {
+      "path": "src/server.ts",
+      "name": "renderGitSettingsPage",
       "line": 1010
     },
     {
       "path": "src/server.ts",
-      "name": "json",
-      "line": 1011
+      "name": "send",
+      "line": 1010
     },
     {
       "path": "src/server.ts",
-      "name": "status",
-      "line": 1011
+      "name": "type",
+      "line": 1010
     },
     {
       "path": "src/server.ts",
-      "name": "post",
+      "name": "issueWebConsentTicket",
+      "line": 1012
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 1012
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
       "line": 1015
     },
     {
       "path": "src/server.ts",
+      "name": "send",
+      "line": 1016
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1016
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1016
+    },
+    {
+      "path": "src/server.ts",
+      "name": "get",
+      "line": 1020
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGithubConnectionStatus",
+      "line": 1022
+    },
+    {
+      "path": "src/server.ts",
+      "name": "readGitRegistry",
+      "line": 1023
+    },
+    {
+      "path": "src/server.ts",
+      "name": "json",
+      "line": 1024
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "line": 1026
+    },
+    {
+      "path": "src/server.ts",
+      "name": "json",
+      "line": 1027
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1027
+    },
+    {
+      "path": "src/server.ts",
+      "name": "post",
+      "line": 1031
+    },
+    {
+      "path": "src/server.ts",
       "name": "decideConnectConsent",
-      "line": 1018
+      "line": 1034
     },
     {
       "path": "src/server.ts",
       "name": "isSameOriginSubmission",
-      "line": 1019
+      "line": 1035
     },
     {
       "path": "src/server.ts",
       "name": "verifyWebConsentTicket",
-      "line": 1020
+      "line": 1036
     },
     {
       "path": "src/server.ts",
       "name": "webConsentBinding",
-      "line": 1020
+      "line": 1036
     },
     {
       "path": "src/server.ts",
       "name": "send",
-      "line": 1025
+      "line": 1041
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1025
+      "line": 1041
     },
     {
       "path": "src/server.ts",
       "name": "type",
-      "line": 1025
+      "line": 1041
     },
     {
       "path": "src/server.ts",
       "name": "trim",
-      "line": 1029
-    },
-    {
-      "path": "src/server.ts",
-      "name": "trim",
-      "line": 1030
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1034
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1034
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1034
-    },
-    {
-      "path": "src/server.ts",
-      "name": "validateGithubToken",
-      "line": 1038
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1040
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1040
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1040
-    },
-    {
-      "path": "src/server.ts",
-      "name": "saveGithubToken",
-      "line": 1044
-    },
-    {
-      "path": "src/server.ts",
-      "name": "recordGithubConnection",
       "line": 1045
     },
     {
       "path": "src/server.ts",
-      "name": "info",
-      "line": 1048
-    },
-    {
-      "path": "src/server.ts",
-      "name": "redirect",
-      "line": 1049
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 1051
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1052
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1052
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1052
-    },
-    {
-      "path": "src/server.ts",
-      "name": "get",
-      "line": 1056
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
-      "line": 1058
-    },
-    {
-      "path": "src/server.ts",
-      "name": "json",
-      "line": 1058
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 1060
-    },
-    {
-      "path": "src/server.ts",
-      "name": "json",
-      "line": 1061
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1061
-    },
-    {
-      "path": "src/server.ts",
-      "name": "get",
-      "line": 1065
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
-      "line": 1067
-    },
-    {
-      "path": "src/server.ts",
-      "name": "addGithubNav",
-      "line": 1068
-    },
-    {
-      "path": "src/server.ts",
-      "name": "renderGithubConnectionPage",
-      "line": 1068
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1068
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1068
-    },
-    {
-      "path": "src/server.ts",
-      "name": "issueWebConsentTicket",
-      "line": 1069
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 1069
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 1072
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1073
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1073
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1073
-    },
-    {
-      "path": "src/server.ts",
-      "name": "get",
-      "line": 1077
-    },
-    {
-      "path": "src/server.ts",
-      "name": "String",
-      "line": 1079
-    },
-    {
-      "path": "src/server.ts",
-      "name": "normalizeAccountParam",
-      "line": 1079
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1081
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1081
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1081
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGithubConnectionStatus",
-      "line": 1085
-    },
-    {
-      "path": "src/server.ts",
-      "name": "renderAccountPage",
-      "line": 1086
-    },
-    {
-      "path": "src/server.ts",
-      "name": "renderGithubConnectionPage",
-      "line": 1086
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1086
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1086
-    },
-    {
-      "path": "src/server.ts",
-      "name": "issueWebConsentTicket",
-      "line": 1087
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 1087
-    },
-    {
-      "path": "src/server.ts",
-      "name": "error",
-      "line": 1090
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1091
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1091
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1091
-    },
-    {
-      "path": "src/server.ts",
-      "name": "post",
-      "line": 1095
-    },
-    {
-      "path": "src/server.ts",
-      "name": "decideConnectConsent",
-      "line": 1098
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isSameOriginSubmission",
-      "line": 1099
-    },
-    {
-      "path": "src/server.ts",
-      "name": "verifyWebConsentTicket",
-      "line": 1100
-    },
-    {
-      "path": "src/server.ts",
-      "name": "webConsentBinding",
-      "line": 1100
-    },
-    {
-      "path": "src/server.ts",
-      "name": "send",
-      "line": 1105
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1105
-    },
-    {
-      "path": "src/server.ts",
-      "name": "type",
-      "line": 1105
-    },
-    {
-      "path": "src/server.ts",
       "name": "trim",
-      "line": 1109
-    },
-    {
-      "path": "src/server.ts",
-      "name": "trim",
-      "line": 1110
+      "line": 1046
     },
     {
       "path": "src/server.ts",
       "name": "send",
-      "line": 1114
+      "line": 1050
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1114
+      "line": 1050
     },
     {
       "path": "src/server.ts",
       "name": "type",
-      "line": 1114
+      "line": 1050
     },
     {
       "path": "src/server.ts",
       "name": "validateGithubToken",
-      "line": 1118
+      "line": 1054
     },
     {
       "path": "src/server.ts",
       "name": "send",
-      "line": 1120
+      "line": 1056
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1120
+      "line": 1056
     },
     {
       "path": "src/server.ts",
       "name": "type",
-      "line": 1120
+      "line": 1056
     },
     {
       "path": "src/server.ts",
       "name": "saveGithubToken",
-      "line": 1124
+      "line": 1060
     },
     {
       "path": "src/server.ts",
       "name": "recordGithubConnection",
-      "line": 1125
+      "line": 1061
     },
     {
       "path": "src/server.ts",
       "name": "info",
-      "line": 1128
-    },
-    {
-      "path": "src/server.ts",
-      "name": "encodeURIComponent",
-      "line": 1129
+      "line": 1064
     },
     {
       "path": "src/server.ts",
       "name": "redirect",
-      "line": 1129
+      "line": 1065
     },
     {
       "path": "src/server.ts",
       "name": "error",
-      "line": 1131
+      "line": 1067
     },
     {
       "path": "src/server.ts",
       "name": "send",
-      "line": 1132
+      "line": 1068
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1132
+      "line": 1068
     },
     {
       "path": "src/server.ts",
       "name": "type",
-      "line": 1132
+      "line": 1068
     },
     {
       "path": "src/server.ts",
-      "name": "use",
-      "line": 1136
+      "name": "get",
+      "line": 1072
     },
     {
       "path": "src/server.ts",
-      "name": "getDefaultClientObservationRecorder",
-      "line": 1141
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getDefaultOperationalEventJournal",
-      "line": 1141
-    },
-    {
-      "path": "src/server.ts",
-      "name": "use",
-      "line": 1147
-    },
-    {
-      "path": "src/server.ts",
-      "name": "observe",
-      "line": 1152
-    },
-    {
-      "path": "src/server.ts",
-      "name": "next",
-      "line": 1154
-    },
-    {
-      "path": "src/server.ts",
-      "name": "post",
-      "line": 1159
-    },
-    {
-      "path": "src/server.ts",
-      "name": "header",
-      "line": 1161
-    },
-    {
-      "path": "src/server.ts",
-      "name": "isInitializeRequest",
-      "line": 1166
-    },
-    {
-      "path": "src/server.ts",
-      "name": "randomUUID",
-      "line": 1168
-    },
-    {
-      "path": "src/server.ts",
-      "name": "info",
-      "line": 1174
-    },
-    {
-      "path": "src/server.ts",
-      "name": "getGovernedSessionToolDependencies",
-      "line": 1182
-    },
-    {
-      "path": "src/server.ts",
-      "name": "unbindTransport",
-      "line": 1182
-    },
-    {
-      "path": "src/server.ts",
-      "name": "createTransportServer",
-      "line": 1187
-    },
-    {
-      "path": "src/server.ts",
-      "name": "connect",
-      "line": 1188
+      "name": "getGithubConnectionStatus",
+      "line": 1074
     },
     {
       "path": "src/server.ts",
       "name": "json",
-      "line": 1190
-    },
-    {
-      "path": "src/server.ts",
-      "name": "status",
-      "line": 1190
-    },
-    {
-      "path": "src/server.ts",
-      "name": "handleRequest",
-      "line": 1194
+      "line": 1074
     },
     {
       "path": "src/server.ts",
       "name": "error",
-      "line": 1196
+      "line": 1076
     },
     {
       "path": "src/server.ts",
       "name": "json",
-      "line": 1198
+      "line": 1077
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1198
+      "line": 1077
+    },
+    {
+      "path": "src/server.ts",
+      "name": "get",
+      "line": 1081
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGithubConnectionStatus",
+      "line": 1083
+    },
+    {
+      "path": "src/server.ts",
+      "name": "addGithubNav",
+      "line": 1084
+    },
+    {
+      "path": "src/server.ts",
+      "name": "renderGithubConnectionPage",
+      "line": 1084
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1084
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1084
+    },
+    {
+      "path": "src/server.ts",
+      "name": "issueWebConsentTicket",
+      "line": 1085
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 1085
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "line": 1088
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1089
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1089
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1089
+    },
+    {
+      "path": "src/server.ts",
+      "name": "get",
+      "line": 1093
+    },
+    {
+      "path": "src/server.ts",
+      "name": "String",
+      "line": 1095
+    },
+    {
+      "path": "src/server.ts",
+      "name": "normalizeAccountParam",
+      "line": 1095
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1097
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1097
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1097
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGithubConnectionStatus",
+      "line": 1101
+    },
+    {
+      "path": "src/server.ts",
+      "name": "renderAccountPage",
+      "line": 1102
+    },
+    {
+      "path": "src/server.ts",
+      "name": "renderGithubConnectionPage",
+      "line": 1102
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1102
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1102
+    },
+    {
+      "path": "src/server.ts",
+      "name": "issueWebConsentTicket",
+      "line": 1103
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 1103
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "line": 1106
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1107
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1107
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1107
+    },
+    {
+      "path": "src/server.ts",
+      "name": "post",
+      "line": 1111
+    },
+    {
+      "path": "src/server.ts",
+      "name": "decideConnectConsent",
+      "line": 1114
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isSameOriginSubmission",
+      "line": 1115
+    },
+    {
+      "path": "src/server.ts",
+      "name": "verifyWebConsentTicket",
+      "line": 1116
+    },
+    {
+      "path": "src/server.ts",
+      "name": "webConsentBinding",
+      "line": 1116
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1121
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1121
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1121
+    },
+    {
+      "path": "src/server.ts",
+      "name": "trim",
+      "line": 1125
+    },
+    {
+      "path": "src/server.ts",
+      "name": "trim",
+      "line": 1126
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1130
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1130
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1130
+    },
+    {
+      "path": "src/server.ts",
+      "name": "validateGithubToken",
+      "line": 1134
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1136
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1136
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1136
+    },
+    {
+      "path": "src/server.ts",
+      "name": "saveGithubToken",
+      "line": 1140
+    },
+    {
+      "path": "src/server.ts",
+      "name": "recordGithubConnection",
+      "line": 1141
+    },
+    {
+      "path": "src/server.ts",
+      "name": "info",
+      "line": 1144
+    },
+    {
+      "path": "src/server.ts",
+      "name": "encodeURIComponent",
+      "line": 1145
+    },
+    {
+      "path": "src/server.ts",
+      "name": "redirect",
+      "line": 1145
+    },
+    {
+      "path": "src/server.ts",
+      "name": "error",
+      "line": 1147
+    },
+    {
+      "path": "src/server.ts",
+      "name": "send",
+      "line": 1148
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1148
+    },
+    {
+      "path": "src/server.ts",
+      "name": "type",
+      "line": 1148
+    },
+    {
+      "path": "src/server.ts",
+      "name": "use",
+      "line": 1152
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getDefaultClientObservationRecorder",
+      "line": 1157
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getDefaultOperationalEventJournal",
+      "line": 1157
+    },
+    {
+      "path": "src/server.ts",
+      "name": "use",
+      "line": 1163
+    },
+    {
+      "path": "src/server.ts",
+      "name": "observe",
+      "line": 1168
+    },
+    {
+      "path": "src/server.ts",
+      "name": "next",
+      "line": 1170
+    },
+    {
+      "path": "src/server.ts",
+      "name": "post",
+      "line": 1175
     },
     {
       "path": "src/server.ts",
       "name": "header",
+      "line": 1177
+    },
+    {
+      "path": "src/server.ts",
+      "name": "isInitializeRequest",
+      "line": 1182
+    },
+    {
+      "path": "src/server.ts",
+      "name": "randomUUID",
+      "line": 1184
+    },
+    {
+      "path": "src/server.ts",
+      "name": "info",
+      "line": 1190
+    },
+    {
+      "path": "src/server.ts",
+      "name": "getGovernedSessionToolDependencies",
+      "line": 1198
+    },
+    {
+      "path": "src/server.ts",
+      "name": "unbindTransport",
+      "line": 1198
+    },
+    {
+      "path": "src/server.ts",
+      "name": "createTransportServer",
+      "line": 1203
+    },
+    {
+      "path": "src/server.ts",
+      "name": "connect",
       "line": 1204
     },
     {
       "path": "src/server.ts",
       "name": "json",
-      "line": 1207
+      "line": 1206
     },
     {
       "path": "src/server.ts",
       "name": "status",
-      "line": 1207
+      "line": 1206
     },
     {
       "path": "src/server.ts",
       "name": "handleRequest",
-      "line": 1211
+      "line": 1210
     },
     {
       "path": "src/server.ts",
-      "name": "get",
+      "name": "error",
+      "line": 1212
+    },
+    {
+      "path": "src/server.ts",
+      "name": "json",
       "line": 1214
     },
     {
       "path": "src/server.ts",
+      "name": "status",
+      "line": 1214
+    },
+    {
+      "path": "src/server.ts",
+      "name": "header",
+      "line": 1220
+    },
+    {
+      "path": "src/server.ts",
+      "name": "json",
+      "line": 1223
+    },
+    {
+      "path": "src/server.ts",
+      "name": "status",
+      "line": 1223
+    },
+    {
+      "path": "src/server.ts",
+      "name": "handleRequest",
+      "line": 1227
+    },
+    {
+      "path": "src/server.ts",
+      "name": "get",
+      "line": 1230
+    },
+    {
+      "path": "src/server.ts",
       "name": "delete",
-      "line": 1215
+      "line": 1231
     },
     {
       "path": "src/server.ts",
       "name": "listen",
-      "line": 1218
+      "line": 1234
     },
     {
       "path": "src/server.ts",
       "name": "info",
-      "line": 1219
+      "line": 1235
     },
     {
       "path": "src/ssh/client.ts",
@@ -205877,6 +206184,371 @@
       "line": 83
     },
     {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "Router",
+      "line": 11
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "createWebRateLimit",
+      "line": 12
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "get",
+      "line": 14
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "getInventory",
+      "line": 16
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "renderCockpitShell",
+      "line": 17
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "send",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "set",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "set",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "set",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "set",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "type",
+      "line": 18
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "send",
+      "line": 25
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "status",
+      "line": 25
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "type",
+      "line": 25
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "get",
+      "line": 29
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "getInventory",
+      "line": 31
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "json",
+      "line": 33
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "status",
+      "line": 33
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "json",
+      "line": 36
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "json",
+      "line": 38
+    },
+    {
+      "path": "src/web/cockpitRoutes.ts",
+      "name": "status",
+      "line": 38
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "escapeHtml",
+      "line": 40
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 44
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "toUpperCase",
+      "line": 45
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 46
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 47
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "includes",
+      "line": 47
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "includes",
+      "line": 47
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 48
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "includes",
+      "line": 48
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "includes",
+      "line": 48
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 49
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 50
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 51
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 52
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 56
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "toUpperCase",
+      "line": 57
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 58
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 59
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 60
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 61
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 88
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentBadge",
+      "line": 90
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentBadge",
+      "line": 91
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentBadge",
+      "line": 92
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "alignmentBadge",
+      "line": 93
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 94
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 94
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 94
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 105
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 106
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 107
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 108
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 112
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 114
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 115
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 116
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 117
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 122
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 125
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 127
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 127
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "badge",
+      "line": 131
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "join",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "map",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "slice",
+      "line": 134
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "display",
+      "line": 140
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "freshnessBadge",
+      "line": 140
+    },
+    {
+      "path": "src/web/cockpitShell.ts",
+      "name": "consoleNav",
+      "line": 153
+    },
+    {
       "path": "src/web/consoleUi.ts",
       "name": "createHash",
       "line": 34
@@ -205895,6 +206567,41 @@
       "path": "src/web/consoleUi.ts",
       "name": "consoleNav",
       "line": 48
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "String",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "replaceAll",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "replaceAll",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "replaceAll",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "replaceAll",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "replaceAll",
+      "line": 2
+    },
+    {
+      "path": "src/web/escapeHtml.ts",
+      "name": "escapeHtml",
+      "line": 11
     },
     {
       "path": "src/web/iamCredentialRegistry.ts",
@@ -214670,6 +215377,721 @@
       "path": "tests/clientToolSurfaceResidual.test.ts",
       "name": "stringify",
       "line": 304
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "describe",
+      "line": 6
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 7
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 8
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 8
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 9
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 9
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 10
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 10
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 11
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 11
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 14
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 15
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 15
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 16
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 16
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 17
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "escapeHtml",
+      "line": 17
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 20
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "display",
+      "line": 21
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 21
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "display",
+      "line": 22
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 22
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "display",
+      "line": 23
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "equal",
+      "line": 23
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "describe",
+      "line": 27
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 28
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 29
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 29
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 29
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 30
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 30
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 30
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 31
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 31
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 31
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 32
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 32
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 32
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 33
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 33
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 33
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 34
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 34
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 34
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 37
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "badge",
+      "line": 38
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 38
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 38
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 41
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 42
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 42
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 42
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 43
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 43
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 43
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 44
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 44
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 44
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 45
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 45
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 45
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 46
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 46
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 46
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 47
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 47
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 47
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "alignmentBadge",
+      "line": 48
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 48
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 48
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 51
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "freshnessBadge",
+      "line": 52
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 52
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 52
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "freshnessBadge",
+      "line": 53
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 53
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 53
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "freshnessBadge",
+      "line": 54
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 54
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 54
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "describe",
+      "line": 58
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 59
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 60
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 61
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 61
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 62
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 62
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 63
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 63
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 64
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 64
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 65
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 65
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 68
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 88
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 89
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 89
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 90
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 90
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 91
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 91
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 92
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 92
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 93
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 93
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 94
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 94
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 95
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 95
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 96
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 96
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 99
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 104
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 105
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 105
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 106
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 106
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 109
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 115
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 116
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 116
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 119
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 124
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 125
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 125
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 126
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 126
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 127
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 127
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 128
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 128
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 131
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 132
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 133
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 133
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 134
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 134
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 135
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 135
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "test",
+      "line": 138
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "renderCockpitShell",
+      "line": 139
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "includes",
+      "line": 140
+    },
+    {
+      "path": "tests/cockpitShell.test.ts",
+      "name": "ok",
+      "line": 140
     },
     {
       "path": "tests/connectConsent.test.ts",
@@ -359028,6 +360450,14 @@
     {
       "test": "tests/clientToolSurfaceResidual.test.ts",
       "source": "src/operationalMemory/types.ts"
+    },
+    {
+      "test": "tests/cockpitShell.test.ts",
+      "source": "src/web/cockpitShell.ts"
+    },
+    {
+      "test": "tests/cockpitShell.test.ts",
+      "source": "src/web/escapeHtml.ts"
     },
     {
       "test": "tests/connectedAgentNextWork.test.ts",
