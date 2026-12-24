@@ -33,6 +33,7 @@ import { EXTERNAL_GOVERNED_RECOVERY_FULL_NAME } from '../governedContext/githubF
 
 import { registerInfrastructureLifecycleTool } from './infrastructureLifecycle.js';
 import { registerIamCapabilityReadTools } from './iamCapabilities.js';
+import { registerGgccCoverageTools } from './ggccCoverage.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -128,4 +129,5 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerScopedReadOnlyTools(server);
   registerInfrastructureLifecycleTool(server);
   registerIamCapabilityReadTools(server);
+  registerGgccCoverageTools(server);
 }

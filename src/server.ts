@@ -667,8 +667,18 @@ export async function startHttpServer(): Promise<void> {
           nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
           currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
           firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null,
-          capabilityGroups: Array.isArray(raw.capabilityGroups) ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups'] : undefined,
-          traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined
+          capabilityGroups: Array.isArray(raw.capabilityGroups) && raw.capabilityGroups.length
+            ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups']
+            : (() => {
+              try {
+                const { projectCapabilityGroups } = require('./currentState/capabilityGroups.js') as typeof import('./currentState/capabilityGroups.js');
+                const { getCurrentToolCatalog } = require('./currentState/toolCatalog.js') as typeof import('./currentState/toolCatalog.js');
+                const catalog = getCurrentToolCatalog();
+                return projectCapabilityGroups(catalog.tools.map(t => t.name));
+              } catch { return undefined; }
+            })(),
+          traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined,
+          iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined
         };
         return cockpit;
       } catch {

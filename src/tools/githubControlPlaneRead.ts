@@ -541,4 +541,97 @@ export function registerGithubControlPlaneReadTools(
       };
     }));
   });
+
+  server.tool('github_get_environments', 'Retourne en lecture les environments configurees du repository sans secrets.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments?per_page=100`);
+    const data = object(raw);
+    const environments = Array.isArray(data?.environments) ? data.environments : [];
+    return respond(environments.slice(0, 100).map((entry: unknown) => {
+      const e = object(entry);
+      return {
+        id: number(e?.id),
+        name: string(e?.name),
+        htmlUrl: string(e?.html_url),
+        createdAt: string(e?.created_at),
+        updatedAt: string(e?.updated_at),
+        protectionRulesCount: Array.isArray(e?.protection_rules) ? e.protection_rules.length : 0,
+        deploymentBranchPolicy: e?.deployment_branch_policy ?? null
+      };
+    }));
+  });
+
+  server.tool('github_get_environment_variables', 'Retourne les noms des variables d\'un environment sans exposer leurs valeurs.', {
+    ...repoSchema,
+    environmentName: z.string().min(1).max(200)
+  }, async ({ organization, repository, environmentName }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const safeName = encodeURIComponent(environmentName);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments/${safeName}/variables?per_page=100`);
+    const data = object(raw);
+    const variables = Array.isArray(data?.variables) ? data.variables : [];
+    return respond(variables.slice(0, 100).map((entry: unknown) => {
+      const v = object(entry);
+      return {
+        name: string(v?.name),
+        createdAt: string(v?.created_at),
+        updatedAt: string(v?.updated_at)
+      };
+    }));
+  });
+
+  server.tool('github_get_environment_secrets_names', 'Retourne les noms des secrets d\'un environment sans exposer leurs valeurs.', {
+    ...repoSchema,
+    environmentName: z.string().min(1).max(200)
+  }, async ({ organization, repository, environmentName }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const safeName = encodeURIComponent(environmentName);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments/${safeName}/secrets?per_page=100`);
+    const data = object(raw);
+    const secrets = Array.isArray(data?.secrets) ? data.secrets : [];
+    return respond({
+      secretsExposed: false,
+      names: secrets.slice(0, 100).map((entry: unknown) => {
+        const s = object(entry);
+        return {
+          name: string(s?.name),
+          createdAt: string(s?.created_at),
+          updatedAt: string(s?.updated_at)
+        };
+      })
+    });
+  });
+
+  server.tool('github_get_repository_variables', 'Retourne les noms des variables de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/actions/variables?per_page=100`);
+    const data = object(raw);
+    const variables = Array.isArray(data?.variables) ? data.variables : [];
+    return respond(variables.slice(0, 100).map((entry: unknown) => {
+      const v = object(entry);
+      return {
+        name: string(v?.name),
+        createdAt: string(v?.created_at),
+        updatedAt: string(v?.updated_at)
+      };
+    }));
+  });
+
+  server.tool('github_get_repository_secrets_names', 'Retourne les noms des secrets de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/actions/secrets?per_page=100`);
+    const data = object(raw);
+    const secrets = Array.isArray(data?.secrets) ? data.secrets : [];
+    return respond({
+      secretsExposed: false,
+      names: secrets.slice(0, 100).map((entry: unknown) => {
+        const s = object(entry);
+        return {
+          name: string(s?.name),
+          createdAt: string(s?.created_at),
+          updatedAt: string(s?.updated_at)
+        };
+      })
+    });
+  });
 }
