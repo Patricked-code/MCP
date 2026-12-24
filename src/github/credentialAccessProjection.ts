@@ -2311,11 +2311,11 @@ export function detectReconciliationDrift(
   previousPurposeDigest?:string
 ):{driftDetected:boolean;driftBasis:'COUNT_ONLY'|'COUNT_AND_CONTENT';currentCount:number;previousCount:number|null;delta:number|null;contentDriftDetected:boolean|null;grantsPermission:false;writesPerformed:false}{
   const current=access&&access.status!=='CONFLICT'?access.bindings?.length||0:0;
-  const purposes=access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings)?access.bindings.map(b=>b.purpose||'unknown').sort().join(','):'';
+  const digest=access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings)?access.bindings.map(b=>`${b.owner||'?'}:${b.credentialRef||'?'}:${b.purpose||'unknown'}:${b.status||'?'}`).sort().join(','):'';
   if(previousBindingCount===undefined||previousBindingCount===null)
     return {driftDetected:false,driftBasis:'COUNT_ONLY',currentCount:current,previousCount:null,delta:null,contentDriftDetected:null,grantsPermission:false,writesPerformed:false};
   const delta=current-previousBindingCount;
-  const contentDrift=previousPurposeDigest!==undefined?purposes!==previousPurposeDigest:null;
+  const contentDrift=previousPurposeDigest!==undefined?digest!==previousPurposeDigest:null;
   const driftDetected=delta!==0||(contentDrift===true);
   return {driftDetected,driftBasis:previousPurposeDigest!==undefined?'COUNT_AND_CONTENT':'COUNT_ONLY',currentCount:current,previousCount:previousBindingCount,
     delta,contentDriftDetected:contentDrift,grantsPermission:false,writesPerformed:false};
