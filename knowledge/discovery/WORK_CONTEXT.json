@@ -450,16 +450,36 @@
       "updatedAt": "2026-12-23T22:26:59Z",
       "base": "main",
       "draft": false
+    },
+    {
+      "number": 578,
+      "title": "docs(mcp): réconcilier l’état de production 20944b6e05e3",
+      "state": "open",
+      "head": "mcp/docs-reconcile-20944b6e05e3844459fa04aab0412b41165fc7ee",
+      "headSha": "699610139a825c981c059791f570d836b3140ad6",
+      "updatedAt": "2026-12-24T16:47:22Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 579,
+      "title": "docs: reconcile PRODUCTION_STATE.json to 20944b6 (post-cockpit merge)",
+      "state": "open",
+      "head": "mcp/docs-reconcile-20944b6",
+      "headSha": "ebd0c4cacb329eb600b135c4fe9174bab154480c",
+      "updatedAt": "2026-12-24T16:48:41Z",
+      "base": "main",
+      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 45,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 27,
+    "draftCount": 28,
     "observedAt": "2026-12-24T16:42:28Z"
   }
 }
