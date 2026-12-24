@@ -142,8 +142,9 @@ function completeCoordinationTask(
 }
 
 function projectIamState(catalog: CurrentToolCatalog): IamStateProjection {
-  const iamTools = catalog.tools.filter(t =>
-    t.name.startsWith('mcp_iam_') || t.name === 'mcp_github_registry_v2_read'
+  const tools: Array<{name:string}> = (catalog as any).tools ?? [];
+  const iamTools = tools.filter(t =>
+    t.name?.startsWith('mcp_iam_') || t.name === 'mcp_github_registry_v2_read'
   );
   return Object.freeze({
     schemaVersion: 1,
@@ -158,7 +159,8 @@ function projectIamState(catalog: CurrentToolCatalog): IamStateProjection {
 }
 
 function projectOAuthState(catalog: CurrentToolCatalog): OAuthStateProjection {
-  const hasOAuthTool = catalog.tools.some(t => t.name === 'ping');
+  const tools: Array<{name:string}> = (catalog as any).tools ?? [];
+  const hasOAuthTool = tools.some(t => t.name === 'ping');
   return Object.freeze({
     schemaVersion: 1,
     projectionKind: 'OAUTH_CAPABILITY_SUMMARY',
