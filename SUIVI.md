@@ -1,5 +1,19 @@
 # SUIVI.md
 
+## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
+
+PR #586 fusionnée (`de18838`). Ajouts :
+- **Cockpit IAM & OAuth** : panel complet (capability state, credentials, identity resolution, OAuth health), badges honnêtes, XSS-safe, 6 tests
+- **GGCC Coverage Tools** : `mcp_ggcc_get_group_coverage` et `mcp_ggcc_get_full_coverage`, 6 tests
+- **GitHub env/vars/secrets** : 5 nouveaux outils read-only (noms uniquement, jamais de valeurs)
+- **100% catégorisation** : 184 outils classés dans 16 groupes (mcp.governance 41, infrastructure.s1 48, infrastructure.s2 31, mcp.lifecycle 18, github 43, iam 3), 0 non-catégorisés
+- **Cockpit enrichi** : KPI GGCC (groupes, outils, badge 100% CATEGORIZED), fallback local, IAM data wirée
+- 2308 tests, 0 régressions, CI verte
+
+PRs précédentes fusionnées cette session : #574 (doc drift manual fix), #575 (closeStaleG1Corrections), #577 (cockpit shell), #579 (doc reconciliation), #580 (cockpit explorers + IAM-19), #581 (GGCC groups), #582 (trace evidence), #583 (PR write extensions), #584 (governed repo creation), #585 (script catalog)
+
+**NEXT_ACTION** : continuer blueprints runtime-dépendants (A3-02 OAuth correlation, F-04 domain provisioning, AILM-01 inventory) dès bridge MCP ré-authentifié. Travaux GitHub-only terminés.
+
 ## 2026-12-16 — Durcissement de la connexion OAuth (#207)
 
 Le formulaire de connexion conserve la destination locale après résolution par le navigateur. Les deux redirections utilisent un préfixe fixé par le serveur. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. Le chargement du formulaire de connexion et la vérification des identifiants disposent chacun d’un budget de requêtes par pair réseau, comme la découverte OAuth, le consentement, l’échange de jetons et la déconnexion. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7783349864) portent la validation et la reprise.
