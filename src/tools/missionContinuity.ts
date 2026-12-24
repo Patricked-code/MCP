@@ -398,7 +398,7 @@ async function readCanonicalCheckpoints(
           if(SELECTOR_ID.test(headingSelector))continue;
           // Historical root contract remains intact.
           if(!body.slice(0,900).includes(continuityId)
-            ||!/\bcheckpoint\b/i.test(body.slice(0,250)))continue;
+            ||!/\b(?:checkpoint|CP-\d{1,4})\b/i.test(body.slice(0,250)))continue;
           action=body.split(/\r?\n/).find(line=>
             /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line))??null;
         }
