@@ -8,10 +8,23 @@
 - Candidate branch: `mcp/osint-certification-529`.
 - External governed recovery (E2 / GitHub-first), no parallel program or runtime authority.
 
-## Checkpoint 19/12/2026
+## État courant (post CP-059, 2026-12-24)
 
-Documentary structure created to make the OSINT workstream discoverable by the native continuity filename contract and Markdown inventory. CP-004-E series (17/12/2026) documents the last material construction on `mcp/osint-certification-529` with 694 entities, 1409 relations, 20 plans, 42 tables. PR #532 open, targeting `mcp/state/current`. Live State V1783 CURRENT FULLY_ALIGNED at observation.
+- **main HEAD:** `6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4` (PR #569 merge)
+- **mcp/state/current HEAD:** `65d99bf12f4244762a13609a447a2e3ae932670f` (publication SUCCESS, sourceCommit: 6965d678)
+- **TC-35 TERMINAL CERTIFICATION:** PASS — owner validated (7943182459)
+- **34/35 framework TCs PASS**, TC-20 PARTIAL (0 required approvals — config choice)
+- **60/61 LOT criteria PASS**, 1 PARTIAL
+- **20/20 LOTs** with certification criteria, all evaluated
+- **Knowledge publication:** automated via GitHub Actions on every push to main
+- **Discovery tests:** 31/31 PASS on mcp/state/current
+- **75/75 exploitation recipe tests PASS**
+- **57/57 publisher tests PASS**
+- **MCP live resolution:** PARTIAL 14/14 VERIFIED (Rejoin + OSINT IDs)
+- **Status:** Construction achevée, maintenance différentielle active
+
+PRs fusionnées : #532 (initial), #536-#558 (publisher patches, enrichments, corrections), #559 (Rejoin structure), #560-#569 (IAM lots + test fixes)
 
 This document makes the existing mission discoverable by the native continuity resolver. It is not a Project Binding, CUG installation, runtime task, claim, lock, permission or deployment receipt.
 
-NEXT_ACTION: Verify native cold rejoin returns PARTIAL after inventory integration; reconcile PR #532 divergence and run exact-SHA tests; proceed through certification lots.
+NEXT_ACTION: MCP live validation post-deploy on `6965d678` (requires OAuth reconnection). Maintenance différentielle active — publisher auto-enriches on each main push.
