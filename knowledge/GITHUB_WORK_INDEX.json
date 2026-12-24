@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c7b2bd03ee088648ad2a870a0a133d043dec2d15",
+  "sourceCommit": "eea2e98c746708de40fdb6cae8e59926952938b5",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-23T23:45:16Z",
+      "updatedAt": "2026-12-23T23:48:14Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3699,6 +3699,15 @@
       "updatedAt": "2026-12-23T23:44:36Z",
       "head": "3cecc63283dca405ce73a519d4ebe05ae8d4dd9c",
       "url": "https://github.com/Patricked-code/MCP/pull/561"
+    },
+    {
+      "number": 562,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-24T01:53:31Z",
+      "updatedAt": "2026-12-24T01:53:32Z",
+      "head": "7b94c01e7e408dbd116929cbdee364fb939b4a37",
+      "url": "https://github.com/Patricked-code/MCP/pull/562"
     }
   ],
   "issues": [
@@ -4774,7 +4783,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "3cecc63283dca405ce73a519d4ebe05ae8d4dd9c",
+      "sha": "7b94c01e7e408dbd116929cbdee364fb939b4a37",
       "protected": false
     },
     {
@@ -4949,7 +4958,7 @@
     },
     {
       "name": "main",
-      "sha": "c7b2bd03ee088648ad2a870a0a133d043dec2d15",
+      "sha": "eea2e98c746708de40fdb6cae8e59926952938b5",
       "protected": true
     },
     {
