@@ -44,6 +44,11 @@ export type CockpitInventory = {
     scope?: string;
     toolCount?: number;
   }>;
+  traceEvidence?: {
+    coverage?: { total?: number; present?: number; absent?: number; correlatable?: number };
+    gaps?: Array<{ id?: string; severity?: string; description?: string; affectedScope?: string; existingMitigation?: string | null }>;
+    identifiers?: Array<{ kind?: string; field?: string; source?: string; present?: boolean; scope?: string; correlatable?: boolean; description?: string }>;
+  };
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -177,6 +182,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#tasks">Tâches</a>
       <a href="#locks">Locks</a>
       <a href="#capabilities">Capabilities</a>
+      <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
     </nav>
@@ -224,6 +230,21 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
         : `<div class="wt-card"><div class="wt-table"><table><thead><tr><th>Groupe</th><th>Scope</th><th>Outils</th></tr></thead><tbody>
       ${inv.capabilityGroups.map(g => `<tr><td>${display(g.title ?? g.id)}</td><td>${display(g.scope)}</td><td>${display(g.toolCount)}</td></tr>`).join('')}
       </tbody></table></div></div>`}
+    </section>
+
+    <section id="tracing">
+      <h2>Trace Evidence</h2>
+      ${unavailable || !inv.traceEvidence
+        ? `<div class="wt-card">${unavailable ? badge('unavailable', 'UNAVAILABLE') : badge('unknown', 'UNKNOWN')}</div>`
+        : `<div class="wt-card">
+        <div class="wt-kpi-row">
+          <div class="wt-kpi"><span class="wt-kpi-value">${display(inv.traceEvidence.coverage?.present ?? 0)}/${display(inv.traceEvidence.coverage?.total ?? 0)}</span><span class="wt-kpi-label">Present</span></div>
+          <div class="wt-kpi"><span class="wt-kpi-value">${display(inv.traceEvidence.coverage?.correlatable ?? 0)}</span><span class="wt-kpi-label">Correlatable</span></div>
+          <div class="wt-kpi"><span class="wt-kpi-value">${display(inv.traceEvidence.coverage?.absent ?? 0)}</span><span class="wt-kpi-label">Gaps</span></div>
+        </div></div>
+        ${inv.traceEvidence.gaps?.length ? `<div class="wt-card"><div class="wt-table"><table><thead><tr><th>ID</th><th>Severity</th><th>Description</th><th>Mitigation</th></tr></thead><tbody>
+        ${inv.traceEvidence.gaps.map(g => `<tr><td>${display(g.id)}</td><td>${badge(g.severity === 'high' ? 'error' : g.severity === 'medium' ? 'warning' : 'ok', g.severity ?? 'unknown')}</td><td>${display(g.description)}</td><td>${display(g.existingMitigation ?? 'None')}</td></tr>`).join('')}
+        </tbody></table></div></div>` : ''}`}
     </section>
 
     <section id="clients">
