@@ -27,6 +27,7 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_repository_state', 'github.control-plane.repository-branch'],
   ['github_get_branch_state', 'github.control-plane.repository-branch'],
   ['github_create_branch', 'github.control-plane.repository-branch'],
+  ['github_create_private_repository', 'github.control-plane.repository-branch'],
 
   ['github_get_commit_state', 'github.control-plane.commit-file'],
   ['github_get_commits', 'github.control-plane.commit-file'],

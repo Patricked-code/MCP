@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "2bff521f6737900625f59cd960ae1848e64ef2abc82089dd4e2e95e71c1e56ef",
-  "registeredToolCount": 176,
+  "catalogueDigest": "5215552cb01ebf556ddbaf44e19f75a527c9a021e15e5eaaf9e3d304b8e4197d",
+  "registeredToolCount": 177,
   "readOnlyToolCount": 117,
-  "writeToolCount": 59,
+  "writeToolCount": 60,
   "resourceCount": 2,
   "tools": [
     {
@@ -899,6 +899,44 @@
         "additionalProperties": false
       },
       "contractDigest": "28b39f6f610629d018a47301fd2b301821187c0762ca88d23167c54410f7ad69"
+    },
+    {
+      "name": "github_create_private_repository",
+      "title": null,
+      "description": "Crée un dépôt privé dans l'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 350
+          }
+        },
+        "required": [
+          "organization",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7fe9e589fdd7fabd3acd50ce4ce2807cbdb62b5593eb8149f535d6edc822c7fb"
     },
     {
       "name": "github_create_pull_request",
