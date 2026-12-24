@@ -14,22 +14,22 @@
 
 Finaliser le raccordement de la résolution de continuité MCP (mcp_rejoin_continuity) pour que tout identifiant de chantier enregistré puisse être retrouvé, qualifié et repris par n'importe quel agent autorisé, sans dépendance à une conversation antérieure.
 
-## État au point de reprise REJOIN-CP-010
+## État courant (post CP-059)
 
 - **Derniers HEAD observés :**
-  - main : a1f45e4c1b33825915f7a079d7f44aec2b83c45a (observé 22/12/2026)
-  - mcp/state/current : 673f0d54696be8ccee587a587ab8b6dfd04cc5ce (observé 22/12/2026)
-  - claude/great-ptolemy-evwq1b : 376a9511 (observé 22/12/2026)
-- **Rejoin ID propre :** PARTIAL — structure documentaire créée, indexée (PR #559 draft, CI SUCCESS)
+  - main : `6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4` (PR #569 merge, 2026-12-24)
+  - mcp/state/current : `65d99bf12f4244762a13609a447a2e3ae932670f` (publication SUCCESS)
+  - claude/great-ptolemy-evwq1b : `e19a5092` (synced with main)
+- **PR #559 :** MERGED (squash `7a41c4f6`, 2026-12-22) — TC-35 PASS
+- **Rejoin ID propre :** PARTIAL 14/14 VERIFIED (MCP live attestation sur `ba0ef95c`)
 - **PROJECT_BINDING :** NOT_ATTESTED
 - **automaticExecutionAuthorized :** false
-- **Cause historique du NOT_FOUND :** absence du répertoire documentaire (résolu par PR #559)
-- **E2 activation :** EN COURS — résolution documentaire PARTIAL, admission E2 pending après merge #559
-- **32 réalisations antérieures :** 2 Terminé, 11 Partiel/Engagé, 19 À engager (progression CP-010)
-- **Canal de communication :** PR #430 (bidirectionnel Claude/ChatGPT, ACK REJOIN-ENV-ROUNDTRIP-20261222-01, comment 7945183680)
+- **32/32 réalisations :** TERMINÉ
+- **77/77 tests :** 38 rejoin cert + 8 real MD + 31 Discovery = all PASS
+- **Canal de communication :** PR #430 (bidirectionnel Claude/ChatGPT, CP-059 comment 8018819779)
 - **Alias resolution :** implémentée (MCP_CONTINUITY_ALIAS_V1, REJOIN-CONTINUITY-2, WT-REJOIN-2)
-- **Documents existants :** 2/14 types attendus (CONTINUITY, SUIVI) — PARTIAL qualifié
-- **Tests :** 33/33 mission continuity (2 alias) + 57/57 knowledge projection = 90/90 PASS
+- **Documents existants :** 14/14 types sur main
+- **Governed Deploy :** SUCCESS (multiple runs through `6965d678`)
 
 ## Réalisations acquises (CP-002)
 
@@ -51,12 +51,12 @@ Les 32 réalisations documentées dans CP-002 (comment 7874416800) sont préserv
 
 ## NEXT_ACTION
 
-1. ~~Créer la structure documentaire minimale~~ — DONE (PR #559, CI SUCCESS)
-2. Fusionner PR #559 dans main (autorisation propriétaire requise)
-3. Vérifier la résolution du Rejoin ID après merge via `mcp_rejoin_continuity`
-4. Qualifier le Project Binding et l'admission E2
-5. ~~Alias resolution~~ — DONE (MCP_CONTINUITY_ALIAS_V1, 33/33 tests). Reste : composites, hiérarchie, références croisées
-6. Exécuter les 30 scénarios de certification originaux
+1. ~~Créer la structure documentaire minimale~~ — DONE (PR #559, merged 2026-12-22)
+2. ~~Fusionner PR #559 dans main~~ — DONE (squash `7a41c4f6`)
+3. ~~Vérifier la résolution du Rejoin ID après merge~~ — DONE (PARTIAL 14/14 VERIFIED)
+4. Qualifier le Project Binding et l'admission E2 (requires MCP reconnection)
+5. ~~Alias resolution~~ — DONE (MCP_CONTINUITY_ALIAS_V1, tests PASS)
+6. ~~32/32 réalisations et TC-35~~ — DONE (certification terminale PASS)
 
 ## STOP CONDITIONS
 

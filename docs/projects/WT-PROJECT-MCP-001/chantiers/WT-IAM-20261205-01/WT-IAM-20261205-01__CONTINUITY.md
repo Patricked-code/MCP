@@ -15,39 +15,43 @@ Identity and Access Management (IAM) pour le MCP WealthTech : projection complè
 
 ## État courant
 
-- **main HEAD :** `64c801889ad0ebaeee57faf137c6f339215de72a` (PR #564 merge, 2026-12-24)
-- **72/72 CAPs** implémentées et testées
-- **238/238** tests de projection IAM PASS
-- **PRs fusionnées :** #518 (lots 1-11), #560 (lot 12), #561 (lot 13), #562 (lot 14), #563 (lot 15), #564 (lot 16)
-- **Governed Deploy :** SUCCESS sur `64c80188`
-- **Registry route :** `/iam/credential-registry` montée dans server.ts
+- **main HEAD :** `6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4` (PR #569 merge, 2026-12-24)
+- **72/72 CAPs** implémentées et testées + 7 discriminants audit ChatGPT
+- **260/260** tests de projection IAM PASS
+- **2445/2445** tests totaux PASS
+- **PRs fusionnées :** #518 (lots 1-11), #560 (lot 12), #561-#564 (lots 13-16), #565 (lot 17), #566-#567 (lot 18a-c), #568 (IAM-19 certification test), #569 (lot 19 discriminants)
+- **Governed Deploy :** SUCCESS (run 51498347182 sur `6965d678`)
+- **Knowledge Publication :** SUCCESS (run 51498329809, sourceCommit: 6965d678)
+- **Registry route :** `/iam/credential-registry` montée dans server.ts avec rate limiting et auth
 - **Coverage dashboard :** `computeIamFullCoverageDashboard` — 72/72 CAPs
+- **H23 receipts :** CAP61-72 complets (decision/operation receipts, authentication, permissions, collision, checkpoints)
 - **PROJECT_BINDING :** NOT_ATTESTED
 - **automaticExecutionAuthorized :** false
 
-## Capacités corrigées (lots 13-16)
+## Discriminants ChatGPT (lot 19, audit 8012981587)
 
-| CAP | Correction | Lot |
-|-----|-----------|-----|
-| CAP16 | Stable repositoryId, observedAt provenance | 14, 16 |
-| CAP18 | identityVerified ≠ reachability, CONFLICT edge cases | 14, 16 |
-| CAP27 | SSH/HTTPS protocol distinction, INFERRED_FROM_PURPOSE | 14, 16 |
-| CAP32 | Full owner:credentialRef:purpose:status digest (drift detection) | 15 |
-| CAP47 | Strict null/STALE observation validation | 14, 15 |
+| CAP | Discriminant testé | Résultat |
+|-----|-------------------|----------|
+| CAP16 | visibility ≠ identity producer | PASS |
+| CAP18 | identity verified ≠ reachable | PASS |
+| CAP27 | UNKNOWN purpose must NOT claim encrypted:true | PASS |
+| CAP32 | count-only must NOT detect owner swap | PASS |
+| CAP47 | empty {} must not yield FULL | PASS |
+| CAP61 | receipt is NOT a dashboard | PASS |
+| CAP62 | operation receipt ≠ decision receipt | PASS |
 
 ## Travaux restants
 
-- IAM-19 : certification terminale avec données live
-- IAM Registry federation : raccordement sources durableAccounts, GitRegistry, CUG
-- OAuth CC-V2 : recette refresh durable
-- H23 receipts : preuves individuelles CAP61-72
+- IAM-19 terminal certification avec données MCP live (requires reconnection)
+- OAuth CC-V2 : recette refresh durable (requires MCP reconnection)
 
 ## Fichiers principaux
 
-- `src/github/credentialAccessProjection.ts` (~2600 lignes)
-- `tests/githubCredentialAccessProjection.test.ts` (~2550 lignes)
+- `src/github/credentialAccessProjection.ts` (~2740 lignes, 72 CAPs)
+- `tests/githubCredentialAccessProjection.test.ts` (~2893 lignes, 260 tests)
+- `tests/iamTerminalCertification.test.ts` (24 tests)
 - `src/web/iamCredentialRegistry.ts` (~163 lignes)
 
 ## NEXT_ACTION
 
-Continuer les corrections CAP par lot, compléter la certification IAM-19 après validation live MCP.
+Reconnecter MCP OAuth, puis exécuter validation live post-deploy et certification terminale IAM-19.
