@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "afaacb506a4721cd609db804128c797de6ca01e9",
-  "sourceTree": "51d69504d8818808b66a99643973754288bbd06b",
+  "sourceCommit": "6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4",
+  "sourceTree": "ad4e7e933545444693ee6fd9d3b55f1e58dac178",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -5116,9 +5116,9 @@
     },
     {
       "path": "tests/exploitation-recipes.test.mjs",
-      "sha": "7798cb837fe9bb90db9e0f663f3efcd02891ec3f",
+      "sha": "7f8ea70507d14a3c9902f88a04d572093c89bc63",
       "mode": "100644",
-      "size": 50549
+      "size": 50309
     },
     {
       "path": "tests/externalGovernedRecoveryProfile.test.ts",
@@ -5278,9 +5278,9 @@
     },
     {
       "path": "tests/githubCredentialAccessProjection.test.ts",
-      "sha": "8eaf860d7eaa4c60c1d4bd70cba36b5101828e62",
+      "sha": "31dbd1e8da10d4b599d70bc849db2075c6f46859",
       "mode": "100644",
-      "size": 195337
+      "size": 198948
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",

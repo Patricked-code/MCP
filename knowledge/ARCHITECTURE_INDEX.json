@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "afaacb506a4721cd609db804128c797de6ca01e9",
+  "sourceCommit": "6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -77357,6 +77357,90 @@
       "name": "r2",
       "kind": "VariableDeclaration",
       "line": 2822
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "unknownPurpose",
+      "kind": "VariableDeclaration",
+      "line": 2832
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 2833
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "original",
+      "kind": "VariableDeclaration",
+      "line": 2840
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "swapped",
+      "kind": "VariableDeclaration",
+      "line": 2841
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 2842
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "receipt",
+      "kind": "VariableDeclaration",
+      "line": 2848
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "dashboard",
+      "kind": "VariableDeclaration",
+      "line": 2854
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "opReceipt",
+      "kind": "VariableDeclaration",
+      "line": 2863
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "decReceipt",
+      "kind": "VariableDeclaration",
+      "line": 2864
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 2874
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "obs",
+      "kind": "VariableDeclaration",
+      "line": 2879
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 2880
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 2886
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "h",
+      "kind": "VariableDeclaration",
+      "line": 2887
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
@@ -256460,6 +256544,231 @@
       "path": "tests/githubCredentialAccessProjection.test.ts",
       "name": "equal",
       "line": 2826
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2831
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "mkAccess",
+      "line": 2832
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "summarizeTransportEvidence",
+      "line": 2833
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "notEqual",
+      "line": 2834
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2835
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2836
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2839
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "mkAccess",
+      "line": 2840
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "mkAccess",
+      "line": 2841
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "detectReconciliationDrift",
+      "line": 2842
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2843
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2844
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2847
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "produceDecisionReceipt",
+      "line": 2848
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "computeIamFullCoverageDashboard",
+      "line": 2854
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "repoObservation",
+      "line": 2854
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2855
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "startsWith",
+      "line": 2855
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2856
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2857
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2858
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2859
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2862
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "produceOperationReceipt",
+      "line": 2863
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "produceDecisionReceipt",
+      "line": 2864
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2865
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "startsWith",
+      "line": 2865
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2866
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "startsWith",
+      "line": 2866
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2867
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2868
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2869
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2870
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2873
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "assessReconciliationCompleteness",
+      "line": 2874
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "notEqual",
+      "line": 2875
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2878
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "repoObservation",
+      "line": 2879
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "classifyRepositoryVisibility",
+      "line": 2880
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2881
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "ok",
+      "line": 2882
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2885
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "projectHostReachability",
+      "line": 2886
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2889
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "notEqual",
+      "line": 2890
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",

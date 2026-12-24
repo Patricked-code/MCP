@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "afaacb506a4721cd609db804128c797de6ca01e9",
+  "sourceCommit": "6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4",
   "pullRequests": [
     {
       "number": 85,
@@ -470,6 +470,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 28,
-    "observedAt": "2026-12-24T02:58:40Z"
+    "observedAt": "2026-12-24T03:12:48Z"
   }
 }
