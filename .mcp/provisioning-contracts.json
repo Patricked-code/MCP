@@ -753,7 +753,9 @@
       "name": "POST /repo-template/auth/submit",
       "kind": "HTTP_ROUTE",
       "class": "COMPOSABLE",
-      "resourceTypes": ["REPOSITORY"],
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
       "guards": [
         "Same-origin JSON and server-held account binding from the short-lived OAuth admission; mcp:write and CUG installation reverified",
         "Explicit exact-target repository creation and public GRT publication consent",
@@ -791,6 +793,62 @@
         "same-device reversible quarantine, on-host receipt and postcondition; never recursive deletion"
       ],
       "note": "S2-scoped reversible relocation only. Does not free disk, mutate Regulatory or create permissions."
+    },
+    {
+      "name": "github_get_environments",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_environment_variables",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_environment_secrets_names",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_variables",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_secrets_names",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_ggcc_get_group_coverage",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_ggcc_get_full_coverage",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
     }
   ],
   "contracts": [

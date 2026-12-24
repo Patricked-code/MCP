@@ -1,6 +1,7 @@
 import { consoleNav, consoleStyleTag, consoleStyleHash, viewportTag } from './consoleUi.js';
 import { escapeHtml, display } from './escapeHtml.js';
 import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explorerCss, type ExplorerData, type SessionEntry, type TaskEntry, type LockEntry, type NextWorkProjection } from './cockpitExplorers.js';
+import { renderIamCockpit, iamCockpitCss, type IamInventory } from './cockpitIam.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -49,6 +50,7 @@ export type CockpitInventory = {
     gaps?: Array<{ id?: string; severity?: string; description?: string; affectedScope?: string; existingMitigation?: string | null }>;
     identifiers?: Array<{ kind?: string; field?: string; source?: string; present?: boolean; scope?: string; correlatable?: boolean; description?: string }>;
   };
+  iam?: IamInventory;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -164,7 +166,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}${explorerCss}</style>
+  <style>${cockpitCss}${explorerCss}${iamCockpitCss}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -182,6 +184,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#tasks">Tâches</a>
       <a href="#locks">Locks</a>
       <a href="#capabilities">Capabilities</a>
+      <a href="#iam">IAM &amp; OAuth</a>
       <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
@@ -231,6 +234,8 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       ${inv.capabilityGroups.map(g => `<tr><td>${display(g.title ?? g.id)}</td><td>${display(g.scope)}</td><td>${display(g.toolCount)}</td></tr>`).join('')}
       </tbody></table></div></div>`}
     </section>
+
+    ${unavailable ? '' : renderIamCockpit(inv.iam ?? null)}
 
     <section id="tracing">
       <h2>Trace Evidence</h2>

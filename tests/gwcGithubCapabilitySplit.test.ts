@@ -26,10 +26,15 @@ const C89_READ = [
   'github_get_commit_checks',
   'github_get_commit_state',
   'github_get_deployments',
+  'github_get_environment_secrets_names',
+  'github_get_environment_variables',
+  'github_get_environments',
   'github_get_pull_request_reviews',
   'github_get_pull_request_state',
   'github_get_releases',
+  'github_get_repository_secrets_names',
   'github_get_repository_state',
+  'github_get_repository_variables',
   'github_get_rulesets',
   'github_get_webhooks',
   'github_get_workflow_runs'
@@ -141,4 +146,5 @@ test('the C-90 partition remains exact and exhaustive after W2 READ R1 materiali
   assert.equal(C90_SPLIT_AFTER_GWC9.length, 12);
   assert.equal(W2_READ_R1.length, 3);
   assert.equal(C90_DEFERRED.length, 6);
+  assert.equal(C89_READ.length, 17);
 });

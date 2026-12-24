@@ -59,6 +59,15 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_releases', 'github.control-plane.releases-deployments'],
   ['github_get_deployments', 'github.control-plane.releases-deployments'],
 
+  ['github_get_environments', 'github.control-plane.env-vars-secrets'],
+  ['github_get_environment_variables', 'github.control-plane.env-vars-secrets'],
+  ['github_get_environment_secrets_names', 'github.control-plane.env-vars-secrets'],
+  ['github_get_repository_variables', 'github.control-plane.env-vars-secrets'],
+  ['github_get_repository_secrets_names', 'github.control-plane.env-vars-secrets'],
+
+  ['mcp_ggcc_get_group_coverage', 'mcp.governance'],
+  ['mcp_ggcc_get_full_coverage', 'mcp.governance'],
+
   ['github_project_v2_inventory', 'github.control-plane.issues-projects'],
   ['github_project_v2_workflow_catalogue', 'github.control-plane.issues-projects'],
   ['github_project_v2_workflow_preflight', 'github.control-plane.issues-projects'],

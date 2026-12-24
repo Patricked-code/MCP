@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "5215552cb01ebf556ddbaf44e19f75a527c9a021e15e5eaaf9e3d304b8e4197d",
-  "registeredToolCount": 177,
-  "readOnlyToolCount": 117,
+  "catalogueDigest": "2ad41258e3a11909c26f21250394d2af299791eeef2816e74750aeb1147daaae",
+  "registeredToolCount": 184,
+  "readOnlyToolCount": 124,
   "writeToolCount": 60,
   "resourceCount": 2,
   "tools": [
@@ -1257,6 +1257,120 @@
       "contractDigest": "c1eeb443309f76307bbbe656b26bacc6ae76bcb98fc93138312eebe4bbfe5b26"
     },
     {
+      "name": "github_get_environment_secrets_names",
+      "title": null,
+      "description": "Retourne les noms des secrets d'un environment sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "863637baab740170a89ba9b2bb6ed4c0b99f6e1a83fc64ebb416097e9ebf6f15"
+    },
+    {
+      "name": "github_get_environment_variables",
+      "title": null,
+      "description": "Retourne les noms des variables d'un environment sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f8a8a6832a5e55b91b83738ed2a98b9b153992cdb9213dadbeccb8625627c60e"
+    },
+    {
+      "name": "github_get_environments",
+      "title": null,
+      "description": "Retourne en lecture les environments configurees du repository sans secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a"
+    },
+    {
       "name": "github_get_pull_request_reviews",
       "title": null,
       "description": "Retourne en lecture les reviews d’une pull request sans corps libre.",
@@ -1371,6 +1485,40 @@
       "contractDigest": "ea1edfb5f0bc09b0314d370ee223fd644f25b09c4bb6e3578e36e1363c5bb5b8"
     },
     {
+      "name": "github_get_repository_secrets_names",
+      "title": null,
+      "description": "Retourne les noms des secrets de repository sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "12e69b5cd542c03dcccb53956596430b4d32f9cf1c7cc71eab73254fbfa8d9af"
+    },
+    {
       "name": "github_get_repository_state",
       "title": null,
       "description": "Lecture bornée de l’état d’un repository GitHub configuré.",
@@ -1403,6 +1551,40 @@
         "additionalProperties": false
       },
       "contractDigest": "8cfe824f46c9d6eb9681581990b9acca429fea103ed11af3506b9ad507815236"
+    },
+    {
+      "name": "github_get_repository_variables",
+      "title": null,
+      "description": "Retourne les noms des variables de repository sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "1163592526c7695b2a5d382f8519b8d4d5c1d95a128f9298997af66b7f153ae0"
     },
     {
       "name": "github_get_required_checks",
@@ -4011,6 +4193,50 @@
         "additionalProperties": false
       },
       "contractDigest": "3392d3fcc60e11286fe91446e6365b02d1a13ce717a2aebe3bdfd79a059d2193"
+    },
+    {
+      "name": "mcp_ggcc_get_full_coverage",
+      "title": null,
+      "description": "Retourne la couverture complete de tous les groupes GGCC avec statistiques par groupe et totaux.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "8ff0848a865ce72d227037bca6fda4a59dcb617514fac61769b2a48a1872a77f"
+    },
+    {
+      "name": "mcp_ggcc_get_group_coverage",
+      "title": null,
+      "description": "Retourne la couverture detaillee d'un groupe de capacites GGCC avec ses outils, annotations et statistiques.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9._-]+$"
+          }
+        },
+        "required": [
+          "groupId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54"
     },
     {
       "name": "mcp_git_diff_s1",
