@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -670,4 +670,24 @@ test('mergeDiscoveryReadme preserves historical sections and updates dynamic one
   assert.ok(!result.includes('Old access info'),'must not keep old dynamic content');
   assert.ok(result.includes('Capitalisation'),'must preserve other historical sections');
   assert.ok(result.includes('Statistiques'),'must append new sections');
+});
+
+test('rewriteSourceUrls updates blob URLs to match new sourceCommit',()=>{
+  const oldCommit='a'.repeat(40);
+  const newCommit='b'.repeat(40);
+  const exp={sourceCommit:oldCommit,framework:{sources:[
+    {path:'docs/foo.md',blobSha:'c'.repeat(40),url:'https://github.com/Patricked-code/MCP/blob/'+oldCommit+'/docs/foo.md'},
+    {path:'src/bar.ts',blobSha:'d'.repeat(40),url:'https://github.com/Patricked-code/MCP/blob/'+oldCommit+'/src/bar.ts'},
+    {path:'other.md',blobSha:'e'.repeat(40),url:'https://example.com/unrelated'}
+  ]}};
+  rewriteSourceUrls(exp,newCommit);
+  assert.equal(exp.framework.sources[0].url,'https://github.com/Patricked-code/MCP/blob/'+newCommit+'/docs/foo.md');
+  assert.equal(exp.framework.sources[1].url,'https://github.com/Patricked-code/MCP/blob/'+newCommit+'/src/bar.ts');
+  assert.equal(exp.framework.sources[2].url,'https://example.com/unrelated');
+});
+
+test('rewriteSourceUrls handles missing sources gracefully',()=>{
+  const exp={sourceCommit:'a'.repeat(40),framework:{}};
+  rewriteSourceUrls(exp,'b'.repeat(40));
+  assert.equal(exp.framework.sources,undefined);
 });

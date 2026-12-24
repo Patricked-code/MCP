@@ -309,6 +309,17 @@ export function enrichExperienceLots(exp){
   }
   return exp;
 }
+export function rewriteSourceUrls(exp,newCommit){
+  const repo='https://github.com/Patricked-code/MCP/blob/';
+  const sources=exp.framework?.sources;
+  if(!Array.isArray(sources)||!newCommit)return;
+  for(const s of sources){
+    if(typeof s.url==='string'&&s.url.startsWith(repo)&&typeof s.path==='string'){
+      s.url=repo+newCommit+'/'+s.path;
+    }
+  }
+}
+
 export function enrichMethodPaths(exp,sourceIndex){
   if(!exp?.methods||!sourceIndex?.files)return exp;
   const methodNames={'CAPABILITY-ADDITIVE':'Ajout additif de capacité','CAPABILITY-QUEUE':'File d\'attente gouvernée','S1-RECOVERY':'Restauration serveur S1','PROTECTED-DELIVERY':'Livraison protégée','GITHUB-EXPOSURE':'Exposition GitHub-first','SSH-OIDC':'Authentification SSH/OIDC','TLS-RECOVERY':'Restauration TLS/certificats','TARGET-BINDING':'Liaison cible gouvernée','AUTOCONTINUE':'Continuation autonome','DISPATCH':'Dispatch multi-agent','COCKPIT':'Cockpit super admin','PROVISIONING-AUDIT':'Audit de provisionnement','AGENT-BUS':'Bus inter-agents','OAUTH-CONTINUITY':'Continuité OAuth','E2-RECOVERY':'Reprise externe gouvernée','GD-U':'Déploiement gouverné universel','LOOP-MEMORY':'Boucle mémoire','AILM':'Infrastructure et maintenance','KNOWLEDGE-RECONCILIATION':'Réconciliation de connaissance'};
@@ -492,7 +503,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
