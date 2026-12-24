@@ -567,6 +567,21 @@
       "note": "Observation reserved to the controlled write mode."
     },
     {
+      "name": "github_create_private_repository",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "guards": [
+        "organization equal to the configured GITHUB_ORG",
+        "private-only: visibility always private, auto_init false",
+        "idempotent: returns existing repo if already created",
+        "rejects existing public repositories",
+        "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
+      ]
+    },
+    {
       "name": "github_reply_review_thread",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",

@@ -777,4 +777,61 @@ export function registerGithubLifecycleWriteTools(
       });
     }
   );
+
+  server.tool(
+    'github_create_private_repository',
+    'Crée un dépôt privé dans l\'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.',
+    {
+      organization: OrganizationSchema,
+      name: z.string().min(1).max(100).regex(/^[A-Za-z0-9_.-]+$/),
+      description: z.string().max(350).optional()
+    },
+    async ({ organization, name, description }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+
+      const existing = await dependencies.request(
+        `/repos/${encodeURIComponent(org)}/${encodeURIComponent(name)}`
+      );
+      if (existing.ok && existing.status === 200) {
+        const repo = object(existing.json);
+        if (boolean(repo?.private) !== true) {
+          throw new Error('GITHUB_CONTROL_REPO_EXISTS_NOT_PRIVATE');
+        }
+        return respond({
+          created: false,
+          idempotent: true,
+          name: string(repo?.name),
+          fullName: string(repo?.full_name),
+          private: true,
+          defaultBranch: string(repo?.default_branch),
+          htmlUrl: string(repo?.html_url)
+        });
+      }
+
+      const result = object(await expect(
+        dependencies,
+        `/orgs/${encodeURIComponent(org)}/repos`,
+        {
+          method: 'POST',
+          jsonBody: {
+            name,
+            private: true,
+            visibility: 'private',
+            auto_init: false,
+            ...(description ? { description } : {})
+          }
+        }
+      ));
+      return respond({
+        created: true,
+        idempotent: false,
+        name: string(result?.name),
+        fullName: string(result?.full_name),
+        private: boolean(result?.private),
+        defaultBranch: string(result?.default_branch),
+        htmlUrl: string(result?.html_url)
+      });
+    }
+  );
 }
