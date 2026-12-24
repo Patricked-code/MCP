@@ -2131,14 +2131,16 @@ export function summarizeResourceObservationScope(
 /** CAP16/IAM-06: repository visibility classification from repository observation. */
 export function classifyRepositoryVisibility(
   repoObs:DurableGithubRepositoryObservation|null
-):{classifications:{name:string;visibility:string;source:'REPOSITORY_OBSERVATION'}[];scope:'REPOSITORY_METADATA';grantsPermission:false;writesPerformed:false}{
+):{classifications:{name:string;repositoryId:number|null;visibility:string;source:'REPOSITORY_OBSERVATION';observedAt:string|null}[];scope:'REPOSITORY_METADATA';grantsPermission:false;writesPerformed:false}{
   if(!repoObs||repoObs.status!=='VERIFIED'||!repoObs.repository)
     return {classifications:[],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
   const repo=repoObs.repository;
   return {classifications:[{
     name:repo.fullName||`${repo.owner}/${repo.name}`,
+    repositoryId:repo.githubRepositoryId??null,
     visibility:repo.visibility?repo.visibility.toUpperCase():'UNKNOWN',
-    source:'REPOSITORY_OBSERVATION'
+    source:'REPOSITORY_OBSERVATION',
+    observedAt:repoObs.observedAt??null
   }],scope:'REPOSITORY_METADATA',grantsPermission:false,writesPerformed:false};
 }
 
@@ -2275,12 +2277,15 @@ export function analyzeEvidenceSourceDiversity(
 /** CAP27/IAM-12: transport layer evidence summary (no real transport probe). */
 export function summarizeTransportEvidence(
   access:GithubCredentialAccessProjection
-):{transports:{purpose:string;protocol:'HTTPS'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'NO_EVIDENCE'}[];grantsPermission:false;writesPerformed:false}{
+):{transports:{purpose:string;protocol:'HTTPS'|'SSH'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'INFERRED_FROM_PURPOSE'|'NO_EVIDENCE';transportProbed:false}[];grantsPermission:false;writesPerformed:false}{
   if(!access||access.status==='CONFLICT'||!Array.isArray(access.bindings))
     return {transports:[],grantsPermission:false,writesPerformed:false};
-  const out:{purpose:string;protocol:'HTTPS'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'NO_EVIDENCE'}[]=[];
+  const out:{purpose:string;protocol:'HTTPS'|'SSH'|'UNKNOWN';encrypted:boolean|null;evidenceBasis:'WELL_KNOWN_HOST'|'INFERRED_FROM_PURPOSE'|'NO_EVIDENCE';transportProbed:false}[]=[];
+  const apiPurposes=new Set(['account','e2_journal','cug_installation']);
   for(const b of access.bindings){
-    out.push({purpose:b.purpose||'unknown',protocol:'HTTPS',encrypted:true,evidenceBasis:'WELL_KNOWN_HOST'});
+    const p=b.purpose||'unknown';
+    const isApi=apiPurposes.has(p);
+    out.push({purpose:p,protocol:isApi?'HTTPS':'UNKNOWN',encrypted:isApi?true:null,evidenceBasis:isApi?'INFERRED_FROM_PURPOSE':'NO_EVIDENCE',transportProbed:false});
   }
   return {transports:out,grantsPermission:false,writesPerformed:false};
 }
