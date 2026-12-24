@@ -230,9 +230,20 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <h2>Governed Capability Groups</h2>
       ${unavailable || !inv.capabilityGroups?.length
         ? `<div class="wt-card">${unavailable ? badge('unavailable', 'UNAVAILABLE') : 'Aucun groupe de capacités enregistré.'}</div>`
-        : `<div class="wt-card"><div class="wt-table"><table><thead><tr><th>Groupe</th><th>Scope</th><th>Outils</th></tr></thead><tbody>
-      ${inv.capabilityGroups.map(g => `<tr><td>${display(g.title ?? g.id)}</td><td>${display(g.scope)}</td><td>${display(g.toolCount)}</td></tr>`).join('')}
-      </tbody></table></div></div>`}
+        : (() => {
+          const totalTools = inv.capabilityGroups!.reduce((s, g) => s + (g.toolCount ?? 0), 0);
+          const uncatGroup = inv.capabilityGroups!.find(g => g.id === 'uncategorized');
+          const uncatCount = uncatGroup?.toolCount ?? 0;
+          const coverageStatus = uncatCount === 0 ? badge('ok', '100% CATEGORIZED') : badge('warning', `${uncatCount} UNCATEGORIZED`);
+          return `<div class="wt-cockpit-grid" style="margin-bottom:1rem">
+            <div class="wt-card wt-kpi"><strong>${inv.capabilityGroups!.length}</strong><span>Groupes</span></div>
+            <div class="wt-card wt-kpi"><strong>${totalTools}</strong><span>Outils enregistrés</span></div>
+            <div class="wt-card wt-kpi"><strong>${coverageStatus}</strong><span>Couverture GGCC</span></div>
+          </div>
+          <div class="wt-card"><div class="wt-table"><table><thead><tr><th>Groupe</th><th>Scope</th><th>Outils</th></tr></thead><tbody>
+          ${inv.capabilityGroups!.map(g => `<tr><td>${display(g.title ?? g.id)}</td><td>${display(g.scope)}</td><td>${display(g.toolCount)}</td></tr>`).join('')}
+          </tbody></table></div></div>`;
+        })()}
     </section>
 
     ${unavailable ? '' : renderIamCockpit(inv.iam ?? null)}
