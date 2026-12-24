@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "4ab785be336288db65f04e4a11b83fcd5e6c93eca6bdaa61606420139d5ed203",
-  "registeredToolCount": 171,
-  "readOnlyToolCount": 114,
+  "catalogueDigest": "52eaa703e24e33fa1bf5a47d56a8befcaa9ddc80fb8dd0c94495aa4ea359749c",
+  "registeredToolCount": 174,
+  "readOnlyToolCount": 117,
   "writeToolCount": 57,
   "resourceCount": 2,
   "tools": [
@@ -3914,6 +3914,57 @@
         "additionalProperties": false
       },
       "contractDigest": "3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6"
+    },
+    {
+      "name": "mcp_iam_get_capability_state",
+      "title": null,
+      "description": "Retourne l'etat IAM courant : capacites enregistrees, credential registry, permission evidence, refresh token rotation et attestation.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897"
+    },
+    {
+      "name": "mcp_iam_get_credential_inventory",
+      "title": null,
+      "description": "Retourne l'inventaire des credentials et leur couverture sans exposer de secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237"
+    },
+    {
+      "name": "mcp_iam_get_identity_resolution_state",
+      "title": null,
+      "description": "Retourne l'etat du modele de resolution d'identite MCP sans exposition de tokens.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
     },
     {
       "name": "mcp_infrastructure_lifecycle",
