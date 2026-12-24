@@ -206,14 +206,14 @@
   "runtimeState": {
     "containerStatus": "running",
     "health": "healthy",
-    "imageId": "sha256:6873e0e78e2df44439790e604744356aa5121b463dfa8f3ba9a3600d63bad9b8",
+    "imageId": "sha256:ab8c5c1d5fce089d4dd45a85da9e5c7f19baed012dd1ba372553427d534a82e6",
     "currentRuntimeRevision": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
     "status": "FULLY_ALIGNED",
     "healthOk": true,
     "oauthOk": true,
     "mcpAuthOk": true,
     "rollbackStatus": "not_needed",
-    "imageIdFreshness": "current_governed_deploy_attested_20261224T065302Z"
+    "imageIdFreshness": "current_governed_deploy_attested_20261224T143810Z"
   },
   "liveState": {
     "stateVersion": 1870,
@@ -222,10 +222,10 @@
     "observationBasis": "post_pr573_governed_deploy_run_51605995637_documentation_reconciliation",
     "githubVsS1": "ALIGNED",
     "runtime": "ALIGNED",
-    "documentation": "ALIGNED",
-    "global": "FULLY_ALIGNED",
+    "documentation": "RECONCILIATION_PENDING_POST_MERGE_VERIFICATION",
+    "global": "RECONCILIATION_PENDING_POST_MERGE_VERIFICATION",
     "contradictions": [],
-    "nextAction": "none",
+    "nextAction": "VERIFY_DRIFT_RESOLVED_AFTER_MERGE_AND_RECONCILIATION",
     "declaredFunctionalBaseline": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
     "declaredS1Baseline": "7e9fd43e5dbadfea0d568f40b8f8bf57273f9b44",
     "postUacObservation": {
@@ -427,11 +427,11 @@
   },
   "taskState": {
     "task": "TASK-20260920-001",
-    "status": "DOCUMENTATION_RECONCILED",
-    "completedAt": "2026-12-24",
-    "completionBasis": "All PRs merged through #573; governed deploy run 51605995637 attested 7e9fd43e; GitHub/S1/runtime fully aligned; documentation drift resolved.",
+    "status": "DOCUMENTATION_RECONCILIATION_IN_PROGRESS",
+    "completedAt": null,
+    "completionBasis": "All PRs merged through #573; governed deploy run 51605995637 attested 7e9fd43e; GitHub/S1/runtime aligned; documentation drift correction pending merge of PR #574.",
     "reopenedAt": "2026-09-20",
-    "nextAction": "none"
+    "nextAction": "MERGE_PR574_THEN_VERIFY_DRIFT_RESOLVED"
   },
   "lateReviewCorrection": {
     "pullRequest": 47,
