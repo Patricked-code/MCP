@@ -2271,9 +2271,9 @@ test('IAM-19 certification summary computes CAP/unit matrix coverage',()=>{
 function mkAccess(bindings:any[]={purpose:'account',principalGithubUserId:10,identityVerification:'VERIFIED',owner:'alice',accountType:'user',evidenceTimestamp:'2026-12-05T22:00:00.000Z',hostRef:'github.com',tokenFilePath:'/t',credentialRef:'REF'}){
   return {status:'OBSERVED' as const,observedAt:'2026-12-05T22:00:00.000Z',bindings:Array.isArray(bindings)?bindings:[bindings]};
 }
-const singleBinding={purpose:'account',principalGithubUserId:10,identityVerification:'VERIFIED',owner:'alice',accountType:'user',evidenceTimestamp:'2026-12-05T22:00:00.000Z',hostRef:'github.com',tokenFilePath:'/t',credentialRef:'REF'};
+const singleBinding={purpose:'account',principalGithubUserId:10,identityVerification:'VERIFIED',status:'VERIFIED' as const,owner:'alice',accountType:'user',evidenceTimestamp:'2026-12-05T22:00:00.000Z',hostRef:'github.com',tokenFilePath:'/t',credentialRef:'REF'};
 const e2Binding={...singleBinding,purpose:'e2_journal',principalGithubUserId:20,owner:'example-org',accountType:'organization'};
-const failedBinding={...singleBinding,identityVerification:'FAILED',evidenceTimestamp:undefined};
+const failedBinding={...singleBinding,identityVerification:'FAILED',status:'DECLARED_ONLY' as const,evidenceTimestamp:undefined};
 const twoBindings=mkAccess([singleBinding,e2Binding]);
 
 test('CAP04 enumerateIdentityProviders',()=>{
@@ -2339,14 +2339,19 @@ test('CAP14 summarizeResourceObservationScope',()=>{
   assert.equal(r2.repoCount,1);assert.equal(r2.topicCount,2);
 });
 
-test('CAP16 classifyRepositoryVisibility',()=>{
-  const obs={repositories:[{full_name:'a/b',private:true},{full_name:'c/d',private:false,visibility:'PUBLIC'}]} as any;
+test('CAP16 classifyRepositoryVisibility with real DurableGithubRepositoryObservation',()=>{
+  const obs=repoObservation('alice/repo',42);
   const r=classifyRepositoryVisibility(obs);
-  assert.equal(r.classifications.length,2);assert.equal(r.classifications[0].visibility,'PRIVATE');
+  assert.equal(r.classifications.length,1);assert.equal(r.classifications[0].visibility,'PRIVATE');
+  assert.equal(r.classifications[0].name,'alice/repo');
+  assert.equal(r.classifications[0].source,'REPOSITORY_OBSERVATION');
   assert.equal(r.scope,'REPOSITORY_METADATA');
   const empty=classifyRepositoryVisibility(null);
-  assert.equal(empty.scope,'REPOSITORY_METADATA');
   assert.equal(empty.classifications.length,0);
+  const unverified:DurableGithubRepositoryObservation={...obs,status:'UNAVAILABLE'};
+  assert.equal(classifyRepositoryVisibility(unverified).classifications.length,0,'non-VERIFIED obs yields no classification');
+  const pubObs:DurableGithubRepositoryObservation={...obs,repository:{...obs.repository!,visibility:'public'}};
+  assert.equal(classifyRepositoryVisibility(pubObs).classifications[0].visibility,'PUBLIC');
 });
 
 test('CAP17 estimateRotationWindows',()=>{
@@ -2356,13 +2361,15 @@ test('CAP17 estimateRotationWindows',()=>{
   assert.equal(r2.windows[0].status,'UNKNOWN');
 });
 
-test('CAP18 projectHostReachability',()=>{
+test('CAP18 projectHostReachability (identity ≠ reachability)',()=>{
   const r=projectHostReachability(twoBindings);
   assert.ok(r.hosts.length>=1);assert.equal(r.hosts[0].host,'github.com');
-  assert.equal(r.hosts[0].hasVerifiedBinding,true);
-  assert.equal(r.hosts[0].reachabilityBasis,'IDENTITY_VERIFICATION');
+  assert.equal(r.hosts[0].identityVerified,true);
+  assert.equal(r.hosts[0].reachability,'ASSUMED');
+  assert.equal(r.hosts[0].reachabilityBasis,'WELL_KNOWN_HOST');
   const failed=projectHostReachability(mkAccess([failedBinding]));
-  assert.equal(failed.hosts[0].hasVerifiedBinding,false);
+  assert.equal(failed.hosts[0].identityVerified,false);
+  assert.equal(failed.hosts[0].reachability,'ASSUMED','reachability is about host, not identity');
 });
 
 test('CAP19 assessDependencyChainDepth',()=>{
@@ -2395,14 +2402,14 @@ test('CAP26 analyzeEvidenceSourceDiversity',()=>{
   assert.equal(r2.diversity,'NONE');
 });
 
-test('CAP27 summarizeTransportEvidence',()=>{
+test('CAP27 summarizeTransportEvidence (well-known host basis)',()=>{
   const r=summarizeTransportEvidence(twoBindings);
   assert.equal(r.transports.length,2);assert.equal(r.transports[0].protocol,'HTTPS');
   assert.equal(r.transports[0].encrypted,true);
-  const unknownHost=mkAccess([{...singleBinding,hostRef:'custom.example.com'}]);
-  const r2=summarizeTransportEvidence(unknownHost);
-  assert.equal(r2.transports[0].protocol,'UNKNOWN');
-  assert.equal(r2.transports[0].encrypted,null);
+  assert.equal(r.transports[0].evidenceBasis,'WELL_KNOWN_HOST');
+  assert.equal(r.transports[0].purpose,'account');
+  const empty=summarizeTransportEvidence({status:'CONFLICT' as const,observedAt:'',bindings:[]});
+  assert.equal(empty.transports.length,0,'CONFLICT yields no transport evidence');
 });
 
 test('CAP30 mapStaticWorkloadIdentities',()=>{
@@ -2410,7 +2417,7 @@ test('CAP30 mapStaticWorkloadIdentities',()=>{
   assert.equal(r.identities.length,2);assert.ok(r.identities[0].purposes.length>=1);
 });
 
-test('CAP32 detectReconciliationDrift',()=>{
+test('CAP32 detectReconciliationDrift (count-only vs content)',()=>{
   const r=detectReconciliationDrift(twoBindings,2);
   assert.equal(r.driftDetected,false);assert.equal(r.delta,0);
   assert.equal(r.driftBasis,'COUNT_ONLY');
@@ -2423,6 +2430,13 @@ test('CAP32 detectReconciliationDrift',()=>{
   const r4=detectReconciliationDrift(twoBindings,2,'account,other');
   assert.equal(r4.driftDetected,true);
   assert.equal(r4.contentDriftDetected,true);
+  const replaced=mkAccess([{...singleBinding,owner:'alice'},{...singleBinding,owner:'bob',purpose:'e2_journal'}]);
+  const r5=detectReconciliationDrift(replaced,2);
+  assert.equal(r5.driftDetected,false,'COUNT_ONLY misses replacement — by design');
+  assert.equal(r5.driftBasis,'COUNT_ONLY');
+  const r6=detectReconciliationDrift(replaced,2,'account,e2_journal');
+  assert.equal(r6.driftDetected,false,'same purposes even after owner swap');
+  assert.equal(r6.contentDriftDetected,false);
 });
 
 test('CAP34 projectProvisioningDependencies',()=>{
@@ -2469,9 +2483,9 @@ test('CAP46 validatePermissionEvidenceChain',()=>{
   assert.equal(r.chainValid,false);assert.ok(r.gaps.includes('No repository permission evidence'));
 });
 
-test('CAP47 assessReconciliationCompleteness',()=>{
-  const typedRepoObs={repositories:[{full_name:'a/b',private:false}],observedAt:'2026-12-05T22:00:00.000Z'} as any;
-  const r=assessReconciliationCompleteness(twoBindings,typedRepoObs);
+test('CAP47 assessReconciliationCompleteness (real repo observation)',()=>{
+  const realObs=repoObservation('alice/repo',42);
+  const r=assessReconciliationCompleteness(twoBindings,realObs);
   assert.equal(r.completeness,'FULL');
   assert.ok(r.coveredDimensions.includes('CREDENTIAL_BINDINGS'));
   assert.ok(r.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
@@ -2481,6 +2495,13 @@ test('CAP47 assessReconciliationCompleteness',()=>{
   assert.ok(!r2.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
   const r3=assessReconciliationCompleteness({status:'CONFLICT' as const,observedAt:'',bindings:[]},null);
   assert.equal(r3.completeness,'NONE');
+  const emptyObs={} as any;
+  const r4=assessReconciliationCompleteness(twoBindings,emptyObs);
+  assert.equal(r4.completeness,'PARTIAL','empty {} as any is not a valid VERIFIED observation');
+  assert.ok(!r4.coveredDimensions.includes('REPOSITORY_OBSERVATIONS'));
+  const unavailable:DurableGithubRepositoryObservation={...realObs,status:'UNAVAILABLE'};
+  const r5=assessReconciliationCompleteness(twoBindings,unavailable);
+  assert.equal(r5.completeness,'PARTIAL','UNAVAILABLE repo obs not counted as FULL');
 });
 
 test('CAP49 identifyProvisioningGaps',()=>{
@@ -2520,8 +2541,8 @@ test('CAP60 detectCredentialAnomalies',()=>{
 });
 
 test('CAP61-72 computeIamFullCoverageDashboard',()=>{
-  const typedRepoObs={repositories:[{full_name:'a/b',private:false}],observedAt:'2026-12-05T22:00:00.000Z'} as any;
-  const r=computeIamFullCoverageDashboard(twoBindings,typedRepoObs);
+  const realObs=repoObservation('alice/repo',42);
+  const r=computeIamFullCoverageDashboard(twoBindings,realObs);
   assert.equal(r.coverageLevel,'DASHBOARD_AGGREGATE');
   assert.equal(r.grantsPermission,false);assert.equal(r.writesPerformed,false);
   assert.ok(r.identityProviders.count>=1);

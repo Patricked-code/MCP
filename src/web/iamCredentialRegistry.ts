@@ -137,8 +137,6 @@ export function createIamCredentialRegistryRouter(
   if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
     throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
   const router=Router();
-  // Intentionally not mounted. The real existing scope authority and
-  // shared server/navigation integration must be reconciled before mounting.
   router.get('/iam/credential-registry',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
     next();
