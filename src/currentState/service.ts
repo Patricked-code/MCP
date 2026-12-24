@@ -1,4 +1,5 @@
 import { getCurrentToolCatalog, type CurrentToolCatalog } from './toolCatalog.js';
+import { projectCapabilityGroups, type CapabilityGroup } from './capabilityGroups.js';
 import type { LiveStateEngine } from '../liveState/engine.js';
 import type { LiveStateSnapshot } from '../liveState/types.js';
 import type { GovernedLockService } from '../operationalMemory/lockService.js';
@@ -78,6 +79,7 @@ export type CurrentStateInventory = {
   architecture: NonNullable<LiveStateSnapshot['inventory']> | null;
   governance: NonNullable<LiveStateSnapshot['governance']> | null;
   auditBaseline: NonNullable<LiveStateSnapshot['auditBaseline']> | null;
+  capabilityGroups: CapabilityGroup[];
   iamState: IamStateProjection;
   oauthState: OAuthStateProjection;
   sessions: GovernedSessionPublicRecord[];
@@ -294,6 +296,7 @@ export function createCurrentStateService(options: CurrentStateServiceOptions): 
         architecture: liveState?.inventory ?? null,
         governance: liveState?.governance ?? null,
         auditBaseline: liveState?.auditBaseline ?? null,
+        capabilityGroups: projectCapabilityGroups((catalog.tools ?? []).map(t => t.name)),
         iamState: projectIamState(catalog),
         oauthState: projectOAuthState(catalog),
         sessions: sessions.slice(0, 100),
