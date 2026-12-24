@@ -2593,3 +2593,23 @@ export function computeIamFullCoverageDashboard(
     grantsPermission:false,writesPerformed:false
   };
 }
+
+/** CAP69/IAM-13: federation source inventory — which sources are connected and their freshness. */
+export function inventoryFederationSources(
+  access:GithubCredentialAccessProjection,
+  repoObs:DurableGithubRepositoryObservation|null,
+  options?:{cugInstallations?:{orgLogin:string;verified:boolean}[];durableAccountsPath?:string|null;gitRegistryPath?:string|null}
+):{sources:{sourceId:string;sourceType:'CREDENTIAL_ACCESS'|'REPOSITORY_OBSERVATION'|'CUG_INSTALLATION'|'DURABLE_ACCOUNTS'|'GIT_REGISTRY';connected:boolean;observedAt:string|null;freshness:'CURRENT'|'STALE'|'UNAVAILABLE'}[];federationStatus:'PARTIAL'|'MINIMAL'|'UNAVAILABLE';grantsPermission:false;writesPerformed:false}{
+  const sources:{sourceId:string;sourceType:'CREDENTIAL_ACCESS'|'REPOSITORY_OBSERVATION'|'CUG_INSTALLATION'|'DURABLE_ACCOUNTS'|'GIT_REGISTRY';connected:boolean;observedAt:string|null;freshness:'CURRENT'|'STALE'|'UNAVAILABLE'}[]=[];
+  const accessOk=!!access&&access.status!=='CONFLICT'&&Array.isArray(access.bindings);
+  sources.push({sourceId:'github-credential-access',sourceType:'CREDENTIAL_ACCESS',connected:accessOk,observedAt:accessOk?access.observedAt:null,freshness:accessOk&&access.observedAt?'CURRENT':'UNAVAILABLE'});
+  const repoOk=!!repoObs&&repoObs.status==='VERIFIED'&&!!repoObs.repository;
+  sources.push({sourceId:'github-repository-observation',sourceType:'REPOSITORY_OBSERVATION',connected:repoOk,observedAt:repoOk?repoObs.observedAt??null:null,freshness:repoOk?'CURRENT':'UNAVAILABLE'});
+  const cugs=options?.cugInstallations;
+  const cugOk=Array.isArray(cugs)&&cugs.length>0;
+  sources.push({sourceId:'cug-installations',sourceType:'CUG_INSTALLATION',connected:cugOk,observedAt:null,freshness:cugOk?'CURRENT':'UNAVAILABLE'});
+  sources.push({sourceId:'durable-accounts',sourceType:'DURABLE_ACCOUNTS',connected:!!options?.durableAccountsPath,observedAt:null,freshness:options?.durableAccountsPath?'CURRENT':'UNAVAILABLE'});
+  sources.push({sourceId:'git-registry',sourceType:'GIT_REGISTRY',connected:!!options?.gitRegistryPath,observedAt:null,freshness:options?.gitRegistryPath?'CURRENT':'UNAVAILABLE'});
+  const connectedCount=sources.filter(s=>s.connected).length;
+  return {sources,federationStatus:connectedCount>=3?'PARTIAL':connectedCount>=1?'MINIMAL':'UNAVAILABLE',grantsPermission:false,writesPerformed:false};
+}
