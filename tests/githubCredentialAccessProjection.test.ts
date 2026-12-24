@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, enumerateIdentityProviders, classifyPrincipalTypes, countBindingsByPurpose, summarizeBindingStates, extractCredentialSlotRefs, assessCredentialFreshness, enumerateOidcPolicies, projectCugMembershipEvidence, computeOrgAccessFootprint, summarizeResourceObservationScope, classifyRepositoryVisibility, estimateRotationWindows, projectHostReachability, assessDependencyChainDepth, estimateImpactRadius, classifyWorkloadTrustBoundaries, scoreEvidenceCompleteness, analyzeEvidenceSourceDiversity, summarizeTransportEvidence, mapStaticWorkloadIdentities, detectReconciliationDrift, projectProvisioningDependencies, projectOperationalReadiness, assessCompliancePosture, detectPolicyViolations, classifyLifecycleStages, aggregateScopeRisks, analyzeSlotUtilization, validatePermissionEvidenceChain, assessReconciliationCompleteness, identifyProvisioningGaps, projectAccessControlMatrix, projectSessionTokenScope, analyzeTokenDelegation, buildCredentialTimeline, detectCredentialAnomalies, computeIamFullCoverageDashboard, inventoryFederationSources, produceDecisionReceipt, produceOperationReceipt, preserveAuthenticationContext, preservePermissionEvidence, reobserveBeforeEffect, produceCandidateCheckpoint, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
+import { projectGithubOidcTechnicalIdentities, projectGithubCredentialHostReferences, projectGithubCugInstallationEvidence, projectGithubCredentialAccess, projectGithubCredentialResources, projectGithubCredentialPermissionEvidence, projectGithubCredentialConsumers, projectGithubCredentialConsumerPermissionLinks, projectGithubCredentialLifecycle, projectGithubCredentialProvisioningReadiness, projectGithubCredentialChangeImpact, assessGithubCredentialRotationImpact, assessGithubCredentialCandidate, projectGithubRegistryCredentialReconciliation, computeReconciliationContinuityMatrix, summarizeTransportObservability, summarizeCredentialSlotInventory, summarizeAggregatedScopeRisk, summarizeProvisioningReadiness, summarizeHostReferenceHealth, summarizeConsumerDependencies, computeIamHealthDashboard, summarizeLifecycleCompleteness, summarizePermissionEvidenceCoverage, summarizeCandidateAssessment, summarizeOidcIdentities, summarizeReconciliationHealth, computeIamExtendedDashboard, summarizeCugIntegration, summarizeAuditTrail, summarizeBatchValidation, computeIamCoverageSummary, enumerateIdentityProviders, classifyPrincipalTypes, countBindingsByPurpose, summarizeBindingStates, extractCredentialSlotRefs, assessCredentialFreshness, enumerateOidcPolicies, projectCugMembershipEvidence, computeOrgAccessFootprint, summarizeResourceObservationScope, classifyRepositoryVisibility, estimateRotationWindows, projectHostReachability, assessDependencyChainDepth, estimateImpactRadius, classifyWorkloadTrustBoundaries, scoreEvidenceCompleteness, analyzeEvidenceSourceDiversity, summarizeTransportEvidence, mapStaticWorkloadIdentities, detectReconciliationDrift, projectProvisioningDependencies, projectOperationalReadiness, assessCompliancePosture, detectPolicyViolations, classifyLifecycleStages, aggregateScopeRisks, analyzeSlotUtilization, validatePermissionEvidenceChain, assessReconciliationCompleteness, identifyProvisioningGaps, projectAccessControlMatrix, projectSessionTokenScope, analyzeTokenDelegation, buildCredentialTimeline, detectCredentialAnomalies, computeIamFullCoverageDashboard, inventoryFederationSources, produceDecisionReceipt, produceOperationReceipt, preserveAuthenticationContext, preservePermissionEvidence, reobserveBeforeEffect, produceCandidateCheckpoint, verifyCollisionDomains, justifyDecision, verifyResumeFromParent, type IamCapabilityMatrixEntry, type CredentialRepositoryTarget, type CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
 import { parseGithubIdentityPolicy } from '../src/github/identityPolicy.js';
 import { resolveGithubIdentity } from '../src/github/identityResolution.js';
 import { resolveGithubRepository } from '../src/github/repositoryResolution.js';
@@ -2725,4 +2725,55 @@ test('CAP70 produceCandidateCheckpoint — CI terminal SHA and NEXT_ACTION',()=>
   assert.equal(r.evidence.testsFail,0);
   assert.equal(r.grantsPermission,false);
   assert.equal(r.writesPerformed,false);
+});
+
+test('CAP66 verifyCollisionDomains — detects conflicts and head mismatch',()=>{
+  const domains=[
+    {domainId:'branch:main',domainType:'BRANCH' as const,currentHolder:'agent-A',holdType:'CLAIM' as const},
+    {domainId:'pr:565',domainType:'PR' as const,currentHolder:null,holdType:'NONE' as const},
+    {domainId:'file:src/oauth.ts',domainType:'FILE' as const,currentHolder:'agent-B',holdType:'LOCK' as const}
+  ];
+  const r1=verifyCollisionDomains(domains,'agent-A','abc','abc');
+  assert.equal(r1.collisions.length,1,'agent-B holds file lock');
+  assert.equal(r1.collisions[0].holder,'agent-B');
+  assert.equal(r1.headMatch,true);
+  assert.equal(r1.allClear,false);
+  const r2=verifyCollisionDomains(domains,'agent-A','abc','def');
+  assert.equal(r2.headMatch,false);
+  assert.equal(r2.allClear,false);
+  const clear=[{domainId:'branch:dev',domainType:'BRANCH' as const,currentHolder:null,holdType:'NONE' as const}];
+  const r3=verifyCollisionDomains(clear,'agent-A','abc','abc');
+  assert.equal(r3.allClear,true);
+  assert.equal(r3.grantsPermission,false);
+});
+
+test('CAP71 justifyDecision — access vs planning distinction',()=>{
+  const r1=justifyDecision('D-1','ACCESS_GRANT','CI green, owner approved',[{authorityId:'CI',authorityType:'CI'},{authorityId:'eric',authorityType:'OWNER'}],true);
+  assert.ok(r1.receiptId.startsWith('JR-ACCESS_GRANT-'));
+  assert.equal(r1.isAccessDecision,true);
+  assert.equal(r1.isPlanningDecision,false);
+  assert.equal(r1.authorities.length,2);
+  const r2=justifyDecision('D-2','ARCHITECTURE_DECISION','Use existing Express stack',[{authorityId:'CLAUDE.md',authorityType:'GOVERNANCE_RULE'}],false);
+  assert.equal(r2.isAccessDecision,false);
+  assert.equal(r2.isPlanningDecision,true);
+  assert.equal(r2.grantsPermission,false);
+});
+
+test('CAP72 verifyResumeFromParent — drift and open work',()=>{
+  const items=[
+    {itemId:'W-1',status:'DONE' as const},
+    {itemId:'W-2',status:'IN_PROGRESS' as const},
+    {itemId:'W-3',status:'BLOCKED' as const}
+  ];
+  const r1=verifyResumeFromParent('CP-056','abc','abc',items,true);
+  assert.equal(r1.headDrifted,false);
+  assert.equal(r1.openItems,2);
+  assert.equal(r1.blockedItems,1);
+  assert.equal(r1.resumeAdmissible,true);
+  const r2=verifyResumeFromParent('CP-056','abc','def',items,true);
+  assert.equal(r2.headDrifted,true);
+  assert.equal(r2.resumeAdmissible,false,'head drifted');
+  const r3=verifyResumeFromParent('CP-056','abc','abc',items,false);
+  assert.equal(r3.resumeAdmissible,false,'proofs invalid');
+  assert.equal(r3.grantsPermission,false);
 });

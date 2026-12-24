@@ -2682,3 +2682,40 @@ export function produceCandidateCheckpoint(
 ):{checkpointId:string;headSha:string;branch:string;prNumber:number|null;ciStatus:string;nextAction:string;evidence:typeof evidence;issuedAt:string;grantsPermission:false;writesPerformed:false}{
   return {checkpointId,headSha,branch,prNumber,ciStatus,nextAction,evidence,issuedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
 }
+
+/** CAP66/IAM-00/18: verify collision domains, real locks/claims and HEAD before governed effect. */
+export function verifyCollisionDomains(
+  domains:{domainId:string;domainType:'BRANCH'|'FILE'|'PR'|'ISSUE'|'WORKFLOW';currentHolder:string|null;holdType:'LOCK'|'CLAIM'|'SESSION'|'NONE'}[],
+  requestingAgent:string,
+  headSha:string,
+  expectedHeadSha:string
+):{collisions:{domainId:string;domainType:string;holder:string;holdType:string;conflictsWith:string}[];headMatch:boolean;allClear:boolean;verifiedAt:string;grantsPermission:false;writesPerformed:false}{
+  const collisions=domains.filter(d=>d.currentHolder!==null&&d.currentHolder!==requestingAgent&&d.holdType!=='NONE').map(d=>({domainId:d.domainId,domainType:d.domainType,holder:d.currentHolder!,holdType:d.holdType,conflictsWith:requestingAgent}));
+  const headMatch=headSha===expectedHeadSha;
+  return {collisions,headMatch,allClear:collisions.length===0&&headMatch,verifiedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP71/IAM-00/15/18: justify real decisions by receipt — distinguish planning from access decisions. */
+export function justifyDecision(
+  decisionId:string,
+  decisionType:'ACCESS_GRANT'|'ACCESS_DENY'|'DEPLOY_AUTHORIZE'|'MERGE_AUTHORIZE'|'PLANNING_DECISION'|'ARCHITECTURE_DECISION',
+  justification:string,
+  authorities:{authorityId:string;authorityType:'OWNER'|'CI'|'GOVERNANCE_RULE'|'OIDC_POLICY'|'MANUAL'}[],
+  isAccessDecision:boolean
+):{receiptId:string;decisionId:string;decisionType:string;justification:string;authorities:typeof authorities;isAccessDecision:boolean;isPlanningDecision:boolean;issuedAt:string;grantsPermission:false;writesPerformed:false}{
+  return {receiptId:`JR-${decisionType}-${Date.now()}`,decisionId,decisionType,justification,authorities,isAccessDecision,isPlanningDecision:!isAccessDecision,issuedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP72/IAM-00/18: verify resume from exact parent, proofs and open work before continuing. */
+export function verifyResumeFromParent(
+  parentCheckpointId:string,
+  parentHeadSha:string,
+  currentHeadSha:string,
+  openWorkItems:{itemId:string;status:'PENDING'|'IN_PROGRESS'|'BLOCKED'|'DONE'}[],
+  proofsValid:boolean
+):{parentCheckpointId:string;parentHeadSha:string;currentHeadSha:string;headDrifted:boolean;openItems:number;blockedItems:number;proofsValid:boolean;resumeAdmissible:boolean;verifiedAt:string;grantsPermission:false;writesPerformed:false}{
+  const headDrifted=parentHeadSha!==currentHeadSha;
+  const openItems=openWorkItems.filter(w=>w.status!=='DONE').length;
+  const blockedItems=openWorkItems.filter(w=>w.status==='BLOCKED').length;
+  return {parentCheckpointId,parentHeadSha,currentHeadSha,headDrifted,openItems,blockedItems,proofsValid,resumeAdmissible:proofsValid&&!headDrifted,verifiedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
