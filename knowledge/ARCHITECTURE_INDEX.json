@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "3bc112b40b0d3d62e8a999a44f4ea8990cd97611",
+  "sourceCommit": "36b7b717c5d7fba8e4d3e5fd03a3d5fdae2480aa",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -6578,195 +6578,243 @@
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "CurrentStateCoordinationView",
+      "name": "IamStateProjection",
       "kind": "TypeAliasDeclaration",
       "line": 25
     },
     {
       "path": "src/currentState/service.ts",
+      "name": "OAuthStateProjection",
+      "kind": "TypeAliasDeclaration",
+      "line": 36
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "CurrentStateCoordinationView",
+      "kind": "TypeAliasDeclaration",
+      "line": 48
+    },
+    {
+      "path": "src/currentState/service.ts",
       "name": "CurrentStateInventory",
       "kind": "TypeAliasDeclaration",
-      "line": 41
+      "line": 64
     },
     {
       "path": "src/currentState/service.ts",
       "name": "CurrentStateServiceOptions",
       "kind": "TypeAliasDeclaration",
-      "line": 73
+      "line": 98
     },
     {
       "path": "src/currentState/service.ts",
       "name": "CurrentStateService",
       "kind": "TypeAliasDeclaration",
-      "line": 85
+      "line": 110
     },
     {
       "path": "src/currentState/service.ts",
       "name": "completeCoordinationSession",
       "kind": "FunctionDeclaration",
-      "line": 89
+      "line": 114
     },
     {
       "path": "src/currentState/service.ts",
       "name": "completeCoordinationTask",
       "kind": "FunctionDeclaration",
-      "line": 105
+      "line": 130
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "createCurrentStateService",
+      "name": "projectIamState",
       "kind": "FunctionDeclaration",
-      "line": 119
+      "line": 144
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "now",
-      "kind": "VariableDeclaration",
-      "line": 120
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "catalogue",
-      "kind": "VariableDeclaration",
-      "line": 121
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "getInventory",
-      "kind": "MethodDeclaration",
-      "line": 123
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "observedAt",
-      "kind": "VariableDeclaration",
-      "line": 124
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "loadProgram",
-      "kind": "VariableDeclaration",
-      "line": 125
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "catalog",
-      "kind": "VariableDeclaration",
-      "line": 135
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "requestedSessionId",
-      "kind": "VariableDeclaration",
-      "line": 136
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "requestedSession",
-      "kind": "VariableDeclaration",
-      "line": 139
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "requestedSessionIsActive",
+      "name": "tools",
       "kind": "VariableDeclaration",
       "line": 145
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "currentTask",
+      "name": "iamTools",
       "kind": "VariableDeclaration",
       "line": 146
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "nextWorkSessionId",
-      "kind": "VariableDeclaration",
-      "line": 155
+      "name": "projectOAuthState",
+      "kind": "FunctionDeclaration",
+      "line": 161
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "nextWork",
+      "name": "tools",
       "kind": "VariableDeclaration",
-      "line": 156
+      "line": 162
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "limitations",
+      "name": "hasOAuthTool",
       "kind": "VariableDeclaration",
-      "line": 169
+      "line": 163
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "contradictions",
-      "kind": "VariableDeclaration",
-      "line": 174
+      "name": "createCurrentStateService",
+      "kind": "FunctionDeclaration",
+      "line": 177
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationSessionRecord",
+      "name": "now",
+      "kind": "VariableDeclaration",
+      "line": 178
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "catalogue",
       "kind": "VariableDeclaration",
       "line": 179
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationTaskRecord",
-      "kind": "VariableDeclaration",
-      "line": 180
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "coordinationSession",
-      "kind": "VariableDeclaration",
+      "name": "getInventory",
+      "kind": "MethodDeclaration",
       "line": 181
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationTask",
+      "name": "observedAt",
       "kind": "VariableDeclaration",
-      "line": 184
+      "line": 182
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationOwnership",
+      "name": "loadProgram",
       "kind": "VariableDeclaration",
-      "line": 187
+      "line": 183
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "freshnessWindowSeconds",
+      "name": "catalog",
       "kind": "VariableDeclaration",
-      "line": 190
+      "line": 193
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationLiveness",
+      "name": "requestedSessionId",
       "kind": "VariableDeclaration",
       "line": 194
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationLocks",
+      "name": "requestedSession",
       "kind": "VariableDeclaration",
-      "line": 199
+      "line": 197
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "coordinationCheckpoint",
-      "kind": "VariableDeclaration",
-      "line": 200
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "collisionDomains",
+      "name": "requestedSessionIsActive",
       "kind": "VariableDeclaration",
       "line": 203
     },
     {
       "path": "src/currentState/service.ts",
+      "name": "currentTask",
+      "kind": "VariableDeclaration",
+      "line": 204
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "nextWorkSessionId",
+      "kind": "VariableDeclaration",
+      "line": 213
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "nextWork",
+      "kind": "VariableDeclaration",
+      "line": 214
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "limitations",
+      "kind": "VariableDeclaration",
+      "line": 227
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "contradictions",
+      "kind": "VariableDeclaration",
+      "line": 232
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationSessionRecord",
+      "kind": "VariableDeclaration",
+      "line": 237
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationTaskRecord",
+      "kind": "VariableDeclaration",
+      "line": 238
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationSession",
+      "kind": "VariableDeclaration",
+      "line": 239
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationTask",
+      "kind": "VariableDeclaration",
+      "line": 242
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationOwnership",
+      "kind": "VariableDeclaration",
+      "line": 245
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "freshnessWindowSeconds",
+      "kind": "VariableDeclaration",
+      "line": 248
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationLiveness",
+      "kind": "VariableDeclaration",
+      "line": 252
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationLocks",
+      "kind": "VariableDeclaration",
+      "line": 257
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "coordinationCheckpoint",
+      "kind": "VariableDeclaration",
+      "line": 258
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "collisionDomains",
+      "kind": "VariableDeclaration",
+      "line": 261
+    },
+    {
+      "path": "src/currentState/service.ts",
       "name": "coordination",
       "kind": "VariableDeclaration",
-      "line": 207
+      "line": 265
     },
     {
       "path": "src/currentState/toolCatalog.ts",
@@ -120303,217 +120351,252 @@
     {
       "path": "src/currentState/service.ts",
       "name": "isArray",
-      "line": 98
+      "line": 123
     },
     {
       "path": "src/currentState/service.ts",
       "name": "isArray",
-      "line": 99
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "isArray",
-      "line": 113
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "isArray",
-      "line": 114
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "now",
       "line": 124
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "toISOString",
-      "line": 124
+      "name": "isArray",
+      "line": 138
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "all",
-      "line": 126
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "getCurrent",
-      "line": 127
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "listVisibleTasks",
-      "line": 128
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "listVisibleSessions",
-      "line": 129
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "listActiveLocks",
-      "line": 130
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "resolve",
-      "line": 130
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "catch",
-      "line": 132
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "resolve",
-      "line": 132
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "then",
-      "line": 132
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "resolve",
-      "line": 133
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "catalogue",
-      "line": 135
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "lookupGovernedSessionId",
-      "line": 136
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "find",
-      "line": 141
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "includes",
-      "line": 143
+      "name": "isArray",
+      "line": 139
     },
     {
       "path": "src/currentState/service.ts",
       "name": "filter",
+      "line": 146
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "startsWith",
       "line": 147
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "sort",
-      "line": 147
+      "name": "freeze",
+      "line": 149
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "includes",
-      "line": 150
+      "name": "some",
+      "line": 163
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "deriveNextWork",
-      "line": 158
+      "name": "freeze",
+      "line": 164
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "nextWorkUnavailable",
-      "line": 167
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "slice",
-      "line": 174
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "map",
-      "line": 176
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "completeCoordinationSession",
-      "line": 179
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "completeCoordinationTask",
-      "line": 180
-    },
-    {
-      "path": "src/currentState/service.ts",
-      "name": "projectGovernedSessionForCoordination",
+      "name": "now",
       "line": 182
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "projectGovernedTaskForCoordination",
+      "name": "toISOString",
+      "line": 182
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "all",
+      "line": 184
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "getCurrent",
       "line": 185
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "projectGovernedTaskClaimForCoordination",
+      "name": "listVisibleTasks",
+      "line": 186
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "listVisibleSessions",
+      "line": 187
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "listActiveLocks",
       "line": 188
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "isSafeInteger",
+      "name": "resolve",
+      "line": 188
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "catch",
+      "line": 190
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "resolve",
+      "line": 190
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "then",
+      "line": 190
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "resolve",
       "line": 191
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "projectGovernedSessionLivenessForCoordination",
+      "name": "catalogue",
+      "line": 193
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "lookupGovernedSessionId",
       "line": 194
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "projectGovernedLocksForCoordination",
+      "name": "find",
       "line": 199
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "projectCoordinationCheckpoint",
+      "name": "includes",
       "line": 201
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "freeze",
-      "line": 203
+      "name": "filter",
+      "line": 205
     },
     {
       "path": "src/currentState/service.ts",
       "name": "sort",
-      "line": 203
+      "line": 205
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "freeze",
-      "line": 207
+      "name": "includes",
+      "line": 208
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "deriveNextWork",
+      "line": 216
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "nextWorkUnavailable",
+      "line": 225
     },
     {
       "path": "src/currentState/service.ts",
       "name": "slice",
-      "line": 239
+      "line": 232
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "slice",
+      "name": "map",
+      "line": 234
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "completeCoordinationSession",
+      "line": 237
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "completeCoordinationTask",
+      "line": 238
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectGovernedSessionForCoordination",
       "line": 240
     },
     {
       "path": "src/currentState/service.ts",
-      "name": "executableTaskCandidates",
-      "line": 242
+      "name": "projectGovernedTaskForCoordination",
+      "line": 243
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectGovernedTaskClaimForCoordination",
+      "line": 246
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "isSafeInteger",
+      "line": 249
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectGovernedSessionLivenessForCoordination",
+      "line": 252
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectGovernedLocksForCoordination",
+      "line": 257
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectCoordinationCheckpoint",
+      "line": 259
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "freeze",
+      "line": 261
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "sort",
+      "line": 261
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "freeze",
+      "line": 265
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectIamState",
+      "line": 297
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "projectOAuthState",
+      "line": 298
     },
     {
       "path": "src/currentState/service.ts",
       "name": "slice",
-      "line": 252
+      "line": 299
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "slice",
+      "line": 300
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "executableTaskCandidates",
+      "line": 302
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "name": "slice",
+      "line": 312
     },
     {
       "path": "src/currentState/toolCatalog.ts",

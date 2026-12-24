@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "3bc112b40b0d3d62e8a999a44f4ea8990cd97611",
-  "sourceTree": "1cb9381c4323cad1f782eb4f70f4e3d68ce45f2c",
+  "sourceCommit": "36b7b717c5d7fba8e4d3e5fd03a3d5fdae2480aa",
+  "sourceTree": "f040ab1aeb033ac751fabbbf908b4ab3321a3ec9",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3190,9 +3190,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "8535a4d48e26e4a1921d095adca0b7b92864dc35",
+      "sha": "3ac710154e6fc886021cdc7267dcd6f8772a671b",
       "mode": "100644",
-      "size": 59054
+      "size": 59246
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -3406,9 +3406,9 @@
     },
     {
       "path": "src/currentState/service.ts",
-      "sha": "0de58a23bd45c16c1b5d865f5f3892f68ae57dee",
+      "sha": "c2ae55f7953cda602f40789644c56a33d6e374ba",
       "mode": "100644",
-      "size": 10655
+      "size": 12710
     },
     {
       "path": "src/currentState/toolCatalog.ts",
@@ -4600,9 +4600,9 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "sha": "7329a0accb59c0e06145d066fd6e67553bc21d56",
+      "sha": "50e029a64136f6a34fc3f17b245472c99b1baad9",
       "mode": "100644",
-      "size": 35882
+      "size": 35897
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
