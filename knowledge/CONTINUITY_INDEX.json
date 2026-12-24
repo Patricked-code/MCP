@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "64c801889ad0ebaeee57faf137c6f339215de72a",
+  "sourceCommit": "eca2c7a283bb368f65a47f82e6d931f237cca61e",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -30,6 +30,12 @@
       "kind": "ROADMAP",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__ROADMAP.md",
       "sha": "9cd0e816b857f502d45d7e782e0bd8fe552d1a6d"
+    },
+    {
+      "id": "WT-IAM-20261205-01",
+      "kind": "CONTINUITY",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
+      "sha": "687bd91260d6b757cae9e57ca93b1be7e4c1c082"
     },
     {
       "id": "WT-MCP-REGISTRY-RESOLUTION-20261121-01",

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "64c801889ad0ebaeee57faf137c6f339215de72a",
-  "sourceTree": "bc0a213dd024e83f932766eb68b574118ba8e056",
+  "sourceCommit": "eca2c7a283bb368f65a47f82e6d931f237cca61e",
+  "sourceTree": "26c5b3a60f1c576c6bd55a31cec6238f61eb5f96",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "docs/governance/markdown-inventory.json",
-      "sha": "c98aa6aaf91f4011fa40038f9daf9ee4e0f7058f",
+      "sha": "0e443d6961854fdda3657dc10ea70670169cd533",
       "mode": "100644",
-      "size": 44468
+      "size": 44628
     },
     {
       "path": "docs/governance/mcp-capability-requirements-index-20261202.json",
@@ -2077,6 +2077,12 @@
       "sha": "61d4feb3c79b4239175bf37476d7626bd4189883",
       "mode": "100644",
       "size": 692
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
+      "sha": "687bd91260d6b757cae9e57ca93b1be7e4c1c082",
+      "mode": "100644",
+      "size": 2420
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__AGENTS.md",
@@ -3490,9 +3496,9 @@
     },
     {
       "path": "src/github/credentialAccessProjection.ts",
-      "sha": "323fe3edc17844ea56dcbdd554de2a4dcaac84fd",
+      "sha": "447b78d02c9bb4de2448f034e0819988773df672",
       "mode": "100644",
-      "size": 146194
+      "size": 148528
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -5272,9 +5278,9 @@
     },
     {
       "path": "tests/githubCredentialAccessProjection.test.ts",
-      "sha": "74f915013266e846c827039f7375434cd9b810a0",
+      "sha": "4bb4dd986a6aced67d1a30cb16bfffac61d9027a",
       "mode": "100644",
-      "size": 184542
+      "size": 185510
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",

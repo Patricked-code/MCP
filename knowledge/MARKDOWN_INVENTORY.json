@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "64c801889ad0ebaeee57faf137c6f339215de72a",
-  "trackedCount": 325,
+  "sourceCommit": "eca2c7a283bb368f65a47f82e6d931f237cca61e",
+  "trackedCount": 326,
   "categories": {
     "root-documentation": 50,
     "canonical": 7,
     "migration-history": 7,
-    "documentation": 174,
+    "documentation": 175,
     "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
@@ -627,6 +627,10 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__TODO.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
       "category": "documentation"
     },
     {

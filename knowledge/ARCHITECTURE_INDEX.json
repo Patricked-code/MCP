@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "64c801889ad0ebaeee57faf137c6f339215de72a",
+  "sourceCommit": "eca2c7a283bb368f65a47f82e6d931f237cca61e",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -14393,6 +14393,48 @@
       "name": "computeIamFullCoverageDashboard",
       "kind": "FunctionDeclaration",
       "line": 2559
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "inventoryFederationSources",
+      "kind": "FunctionDeclaration",
+      "line": 2598
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "sources",
+      "kind": "VariableDeclaration",
+      "line": 2603
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "accessOk",
+      "kind": "VariableDeclaration",
+      "line": 2604
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "repoOk",
+      "kind": "VariableDeclaration",
+      "line": 2606
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "cugs",
+      "kind": "VariableDeclaration",
+      "line": 2608
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "cugOk",
+      "kind": "VariableDeclaration",
+      "line": 2609
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "connectedCount",
+      "kind": "VariableDeclaration",
+      "line": 2613
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -76915,6 +76957,36 @@
       "line": 2583
     },
     {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "realObs",
+      "kind": "VariableDeclaration",
+      "line": 2595
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r1",
+      "kind": "VariableDeclaration",
+      "line": 2596
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r2",
+      "kind": "VariableDeclaration",
+      "line": 2600
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "conflict",
+      "kind": "VariableDeclaration",
+      "line": 2603
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "r3",
+      "kind": "VariableDeclaration",
+      "line": 2604
+    },
+    {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
       "name": "HEAD",
       "kind": "VariableDeclaration",
@@ -128442,6 +128514,46 @@
       "path": "src/github/credentialAccessProjection.ts",
       "name": "assessReconciliationCompleteness",
       "line": 2592
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "isArray",
+      "line": 2604
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "push",
+      "line": 2605
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "push",
+      "line": 2607
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "isArray",
+      "line": 2609
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "push",
+      "line": 2610
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "push",
+      "line": 2611
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "push",
+      "line": 2612
+    },
+    {
+      "path": "src/github/credentialAccessProjection.ts",
+      "name": "filter",
+      "line": 2613
     },
     {
       "path": "src/github/credentialCompletion.ts",
@@ -254442,6 +254554,86 @@
       "path": "tests/githubCredentialAccessProjection.test.ts",
       "name": "ok",
       "line": 2591
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "test",
+      "line": 2594
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "repoObservation",
+      "line": 2595
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "inventoryFederationSources",
+      "line": 2596
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2597
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2598
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "filter",
+      "line": 2598
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2599
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2599
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "inventoryFederationSources",
+      "line": 2600
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2601
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2602
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "filter",
+      "line": 2602
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "inventoryFederationSources",
+      "line": 2604
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2605
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "equal",
+      "line": 2606
+    },
+    {
+      "path": "tests/githubCredentialAccessProjection.test.ts",
+      "name": "filter",
+      "line": 2606
     },
     {
       "path": "tests/githubFirstOperationalContinuity.test.ts",
