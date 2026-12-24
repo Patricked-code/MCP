@@ -43,6 +43,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_merge_pull_request', 'github.control-plane.pr-review'],
   ['github_reply_review_thread', 'github.control-plane.pr-review'],
   ['github_resolve_review_thread', 'github.control-plane.pr-review'],
+  ['github_request_reviewers', 'github.control-plane.pr-review'],
+  ['github_update_pr_metadata', 'github.control-plane.pr-review'],
   ['github_pr_authorization_diagnostic', 'github.control-plane.pr-review'],
 
   ['github_get_commit_checks', 'github.control-plane.actions'],
@@ -112,7 +114,9 @@ export function projectCapabilityGroups(
         || name.startsWith('github_merge')
         || name.startsWith('github_mark')
         || name.startsWith('github_reply')
-        || name.startsWith('github_resolve');
+        || name.startsWith('github_resolve')
+        || name.startsWith('github_request')
+        || name.startsWith('github_update');
       scopes.get(group)!.add(isWrite ? 'write' : 'read');
     }
   }

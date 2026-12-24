@@ -573,7 +573,19 @@
       "note": "Pull request review lifecycle."
     },
     {
+      "name": "github_request_reviewers",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Pull request review lifecycle."
+    },
+    {
       "name": "github_resolve_review_thread",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Pull request review lifecycle."
+    },
+    {
+      "name": "github_update_pr_metadata",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
       "note": "Pull request review lifecycle."

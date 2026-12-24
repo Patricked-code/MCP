@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "52eaa703e24e33fa1bf5a47d56a8befcaa9ddc80fb8dd0c94495aa4ea359749c",
-  "registeredToolCount": 174,
+  "catalogueDigest": "2bff521f6737900625f59cd960ae1848e64ef2abc82089dd4e2e95e71c1e56ef",
+  "registeredToolCount": 176,
   "readOnlyToolCount": 117,
-  "writeToolCount": 57,
+  "writeToolCount": 59,
   "resourceCount": 2,
   "tools": [
     {
@@ -1986,6 +1986,75 @@
       "contractDigest": "b1d8fdfae09f7fcaa9a723a5dc2d8c93e162b7bc44ee42ef8bd0664517ea9064"
     },
     {
+      "name": "github_request_reviewers",
+      "title": null,
+      "description": "Demande une review sur une pull request au head exact attendu, avec cibles explicites.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedHeadSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "reviewers": {
+            "minItems": 1,
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          },
+          "teamReviewers": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "expectedHeadSha",
+          "reviewers"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "19fde68994f8311cf9c325102553b00fd662945f8a3edb767e7149ddb7bbadec"
+    },
+    {
       "name": "github_resolve_review_thread",
       "title": null,
       "description": "Résout un review thread précis après validation du head exact de la pull request.",
@@ -2038,6 +2107,62 @@
         "additionalProperties": false
       },
       "contractDigest": "2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de"
+    },
+    {
+      "name": "github_update_pr_metadata",
+      "title": null,
+      "description": "Met a jour le titre et/ou le body d'une pull request au head exact attendu, sans toucher base/state/lifecycle.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedHeadSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "expectedHeadSha"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "efad4abcef4f6b244f05f98d1e0c4cc81228b5daba5a307bbaa21b69f95d17b1"
     },
     {
       "name": "inspect_sadiaaf_s1",

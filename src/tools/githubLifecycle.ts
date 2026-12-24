@@ -165,7 +165,8 @@ function pullRequestProjection(raw: unknown) {
     headSha: string(head?.sha),
     baseRef: string(base?.ref),
     baseSha: string(base?.sha),
-    htmlUrl: string(root?.html_url)
+    htmlUrl: string(root?.html_url),
+    state: string(root?.state)
   };
 }
 
@@ -686,6 +687,93 @@ export function registerGithubLifecycleWriteTools(
         message: string(merged?.message),
         sha: string(merged?.sha),
         expectedHeadSha: expected
+      });
+    }
+  );
+
+  server.tool(
+    'github_request_reviewers',
+    'Demande une review sur une pull request au head exact attendu, avec cibles explicites.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema,
+      expectedHeadSha: ShaSchema,
+      reviewers: z.array(z.string().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/)).min(1).max(15),
+      teamReviewers: z.array(z.string().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/)).max(10).optional()
+    },
+    async ({
+      organization, repository, pullRequestNumber, expectedHeadSha,
+      reviewers, teamReviewers
+    }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const projection = await readPullRequest(
+        dependencies, org, repository, pullRequestNumber
+      );
+      const expected = assertExpectedPrHead(projection, expectedHeadSha);
+      if (projection.merged) throw new Error('GITHUB_PR_ALREADY_MERGED');
+      if (projection.state === 'closed') throw new Error('GITHUB_PR_CLOSED');
+
+      const body: Record<string, string[]> = { reviewers };
+      if (teamReviewers?.length) body.team_reviewers = teamReviewers;
+
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/requested_reviewers`,
+        { method: 'POST', jsonBody: body }
+      ));
+      const requested = array(result?.requested_reviewers).map(r => string(object(r)?.login)).filter(Boolean);
+      const teams = array(result?.requested_teams).map(t => string(object(t)?.slug)).filter(Boolean);
+      return respond({
+        pullRequestNumber,
+        headSha: expected,
+        requestedReviewers: requested,
+        requestedTeams: teams
+      });
+    }
+  );
+
+  server.tool(
+    'github_update_pr_metadata',
+    'Met a jour le titre et/ou le body d\'une pull request au head exact attendu, sans toucher base/state/lifecycle.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema,
+      expectedHeadSha: ShaSchema,
+      title: z.string().min(1).max(256).optional(),
+      body: BodySchema.optional()
+    },
+    async ({
+      organization, repository, pullRequestNumber, expectedHeadSha,
+      title, body
+    }, extra) => {
+      if (!title && !body) throw new Error('GITHUB_PR_METADATA_NO_CHANGE');
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const projection = await readPullRequest(
+        dependencies, org, repository, pullRequestNumber
+      );
+      const expected = assertExpectedPrHead(projection, expectedHeadSha);
+      if (projection.merged) throw new Error('GITHUB_PR_ALREADY_MERGED');
+      if (projection.state === 'closed') throw new Error('GITHUB_PR_CLOSED');
+
+      const patch: Record<string, string> = {};
+      if (title) patch.title = title;
+      if (body) patch.body = body;
+
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}`,
+        { method: 'PATCH', jsonBody: patch }
+      ));
+      return respond({
+        pullRequestNumber,
+        headSha: expected,
+        title: string(result?.title),
+        state: string(result?.state),
+        draft: boolean(result?.draft)
       });
     }
   );
