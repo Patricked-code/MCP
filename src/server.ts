@@ -644,7 +644,31 @@ export async function startHttpServer(): Promise<void> {
           transportSessionId: 'cockpit-web',
           identity: { principalId: null, clientId: 'cockpit-web', assurance: 'declared_only' as const }
         });
-        return inventory as import('./web/cockpitShell.js').CockpitInventory;
+        const raw = inventory as Record<string, unknown>;
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
+        const wq = (raw.workQueue && typeof raw.workQueue === 'object') ? raw.workQueue as Record<string, unknown> : {};
+        const tasks = Array.isArray(wq.tasks) ? wq.tasks : [];
+        const cockpit: import('./web/cockpitShell.js').CockpitInventory = {
+          ...(inventory as import('./web/cockpitShell.js').CockpitInventory),
+          sessionEntries: sessions.slice(0, 50).map((s: Record<string, unknown>) => ({
+            sessionId: String(s.governedSessionId ?? s.sessionId ?? ''),
+            state: String(s.status ?? s.state ?? 'UNKNOWN'),
+            agentId: String(s.agentIdentity ?? s.agentId ?? ''),
+            openedAt: String(s.openedAt ?? s.createdAt ?? ''),
+            lastHeartbeat: String(s.lastHeartbeatAt ?? s.lastHeartbeat ?? '')
+          })),
+          taskEntries: tasks.slice(0, 50).map((t: Record<string, unknown>) => ({
+            taskId: String(t.taskId ?? ''),
+            status: String(t.status ?? 'UNKNOWN'),
+            title: String(t.title ?? t.description ?? ''),
+            assignee: String(t.ownerGovernedSessionId ?? t.assignee ?? '')
+          })),
+          lockEntries: [],
+          nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
+          currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
+          firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null
+        };
+        return cockpit;
       } catch {
         return null;
       }

@@ -1,5 +1,6 @@
 import { consoleNav, consoleStyleTag, consoleStyleHash, viewportTag } from './consoleUi.js';
 import { escapeHtml, display } from './escapeHtml.js';
+import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explorerCss, type ExplorerData, type SessionEntry, type TaskEntry, type LockEntry, type NextWorkProjection } from './cockpitExplorers.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -31,6 +32,12 @@ export type CockpitInventory = {
     lastSeen?: string;
     toolSurfaceAttestation?: string;
   }>;
+  sessionEntries?: SessionEntry[];
+  taskEntries?: TaskEntry[];
+  lockEntries?: LockEntry[];
+  nextWork?: NextWorkProjection;
+  currentTask?: { taskId?: string; status?: string; title?: string } | null;
+  firstExecutableTask?: { taskId?: string; status?: string; title?: string } | null;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -146,7 +153,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}</style>
+  <style>${cockpitCss}${explorerCss}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -160,6 +167,9 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#kpi">KPI</a>
       <a href="#program">Programme</a>
       <a href="#health">Health</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#tasks">Tâches</a>
+      <a href="#locks">Locks</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
     </nav>
@@ -183,6 +193,21 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <div class="wt-cockpit-grid">
         ${programSection}
       </div>
+    </section>
+
+    <section id="sessions">
+      <h2>Sessions gouvernées</h2>
+      ${unavailable ? `<div class="wt-card">${badge('unavailable', 'UNAVAILABLE')}</div>` : renderSessionsExplorer(inv.sessionEntries)}
+    </section>
+
+    <section id="tasks">
+      <h2>File de travail gouvernée</h2>
+      ${unavailable ? `<div class="wt-card">${badge('unavailable', 'UNAVAILABLE')}</div>` : renderTasksExplorer({ tasks: inv.taskEntries, currentTask: inv.currentTask, firstExecutableTask: inv.firstExecutableTask, nextWork: inv.nextWork })}
+    </section>
+
+    <section id="locks">
+      <h2>Governed Locks</h2>
+      ${unavailable ? `<div class="wt-card">${badge('unavailable', 'UNAVAILABLE')}</div>` : renderLocksExplorer(inv.lockEntries)}
     </section>
 
     <section id="clients">
