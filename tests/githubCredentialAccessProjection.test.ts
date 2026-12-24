@@ -2423,20 +2423,22 @@ test('CAP32 detectReconciliationDrift (count-only vs content)',()=>{
   assert.equal(r.driftBasis,'COUNT_ONLY');
   const r2=detectReconciliationDrift(twoBindings,5);
   assert.equal(r2.driftDetected,true);assert.equal(r2.delta,-3);
-  const digest='account,e2_journal';
+  const digest='alice:REF:account:VERIFIED,example-org:REF:e2_journal:VERIFIED';
   const r3=detectReconciliationDrift(twoBindings,2,digest);
   assert.equal(r3.driftBasis,'COUNT_AND_CONTENT');
   assert.equal(r3.contentDriftDetected,false);
-  const r4=detectReconciliationDrift(twoBindings,2,'account,other');
+  const r4=detectReconciliationDrift(twoBindings,2,'other:REF:account:VERIFIED');
   assert.equal(r4.driftDetected,true);
   assert.equal(r4.contentDriftDetected,true);
   const replaced=mkAccess([{...singleBinding,owner:'alice'},{...singleBinding,owner:'bob',purpose:'e2_journal'}]);
   const r5=detectReconciliationDrift(replaced,2);
   assert.equal(r5.driftDetected,false,'COUNT_ONLY misses replacement — by design');
   assert.equal(r5.driftBasis,'COUNT_ONLY');
-  const r6=detectReconciliationDrift(replaced,2,'account,e2_journal');
-  assert.equal(r6.driftDetected,false,'same purposes even after owner swap');
-  assert.equal(r6.contentDriftDetected,false);
+  const originalDigest=detectReconciliationDrift(twoBindings,2,'placeholder').contentDriftDetected;
+  const currentDigest=[...twoBindings.bindings].map(b=>`${b.owner||'?'}:${b.credentialRef||'?'}:${b.purpose||'unknown'}:${b.status||'?'}`).sort().join(',');
+  const r6=detectReconciliationDrift(replaced,2,currentDigest);
+  assert.equal(r6.driftDetected,true,'owner swap now detected via full digest');
+  assert.equal(r6.contentDriftDetected,true);
 });
 
 test('CAP34 projectProvisioningDependencies',()=>{
@@ -2502,6 +2504,15 @@ test('CAP47 assessReconciliationCompleteness (real repo observation)',()=>{
   const unavailable:DurableGithubRepositoryObservation={...realObs,status:'UNAVAILABLE'};
   const r5=assessReconciliationCompleteness(twoBindings,unavailable);
   assert.equal(r5.completeness,'PARTIAL','UNAVAILABLE repo obs not counted as FULL');
+  const noRepo:DurableGithubRepositoryObservation={...realObs,repository:null};
+  const r6=assessReconciliationCompleteness(twoBindings,noRepo);
+  assert.equal(r6.completeness,'PARTIAL','VERIFIED but null repository not counted');
+  const noDate:DurableGithubRepositoryObservation={...realObs,observedAt:null};
+  const r7=assessReconciliationCompleteness(twoBindings,noDate);
+  assert.equal(r7.completeness,'PARTIAL','VERIFIED but null observedAt not counted');
+  const staleObs:DurableGithubRepositoryObservation={...realObs,freshness:'STALE'};
+  const r8=assessReconciliationCompleteness(twoBindings,staleObs);
+  assert.equal(r8.completeness,'FULL','STALE freshness still passes structural check');
 });
 
 test('CAP49 identifyProvisioningGaps',()=>{
