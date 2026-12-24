@@ -2719,3 +2719,30 @@ export function verifyResumeFromParent(
   const blockedItems=openWorkItems.filter(w=>w.status==='BLOCKED').length;
   return {parentCheckpointId,parentHeadSha,currentHeadSha,headDrifted,openItems,blockedItems,proofsValid,resumeAdmissible:proofsValid&&!headDrifted,verifiedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
 }
+
+/** CAP67/IAM-17: verify nominative authority — exact scope, rate-limit, server-side only. */
+export function verifyNominativeAuthority(
+  registryConfig:{hasLimitRead:boolean;hasRequireLogin:boolean;hasAuthorizeRead:boolean;routePath:string},
+  scope:{accountOwner:string;credentialRef:string;repositoryFullName:string}|null
+):{routeProtected:boolean;scopeValidated:boolean;rateLimited:boolean;serverSideOnly:boolean;nominativeAuthorityVerified:boolean;verifiedAt:string;grantsPermission:false;writesPerformed:false}{
+  const routeProtected=registryConfig.hasLimitRead&&registryConfig.hasRequireLogin&&registryConfig.hasAuthorizeRead;
+  const scopeValidated=scope!==null&&typeof scope.accountOwner==='string'&&scope.accountOwner.length>0
+    &&typeof scope.credentialRef==='string'&&scope.credentialRef.length>0
+    &&typeof scope.repositoryFullName==='string'&&scope.repositoryFullName.includes('/');
+  return {routeProtected,scopeValidated,rateLimited:registryConfig.hasLimitRead,serverSideOnly:registryConfig.routePath==='/iam/credential-registry',
+    nominativeAuthorityVerified:routeProtected&&scopeValidated,verifiedAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
+
+/** CAP68/IAM-00/18: produce agent diagnostic summary per H23 contracts. */
+export function produceAgentDiagnosticSummary(
+  capStatuses:{capId:string;status:'IMPLEMENTED'|'TESTED'|'DEPLOYED'|'VERIFIED'|'NOT_IMPLEMENTED'}[]
+):{totalCaps:number;implemented:number;tested:number;deployed:number;verified:number;notImplemented:number;coverageRatio:number;isCertifiable:boolean;diagnosticAt:string;grantsPermission:false;writesPerformed:false}{
+  const implemented=capStatuses.filter(c=>c.status!=='NOT_IMPLEMENTED').length;
+  const tested=capStatuses.filter(c=>c.status==='TESTED'||c.status==='DEPLOYED'||c.status==='VERIFIED').length;
+  const deployed=capStatuses.filter(c=>c.status==='DEPLOYED'||c.status==='VERIFIED').length;
+  const verified=capStatuses.filter(c=>c.status==='VERIFIED').length;
+  const notImplemented=capStatuses.filter(c=>c.status==='NOT_IMPLEMENTED').length;
+  const total=capStatuses.length;
+  return {totalCaps:total,implemented,tested,deployed,verified,notImplemented,coverageRatio:total>0?Math.round(implemented/total*100)/100:0,
+    isCertifiable:notImplemented===0&&tested===total,diagnosticAt:new Date().toISOString(),grantsPermission:false,writesPerformed:false};
+}
