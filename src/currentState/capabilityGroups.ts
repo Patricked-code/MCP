@@ -84,6 +84,14 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
 
   ['mcp_ggcc_get_group_coverage', 'mcp.governance'],
   ['mcp_ggcc_get_full_coverage', 'mcp.governance'],
+  ['mcp_oauth_correlation_summary', 'mcp.governance'],
+  ['mcp_oauth_correlation_lookup', 'mcp.governance'],
+
+  ['mcp_git_observation', 'mcp.lifecycle'],
+  ['mcp_git_log_bounded', 'mcp.lifecycle'],
+  ['mcp_git_diff_bounded', 'mcp.lifecycle'],
+  ['mcp_git_file_at_ref', 'mcp.lifecycle'],
+  ['mcp_git_compare_refs', 'mcp.lifecycle'],
   ['mcp_acknowledge_governed_context', 'mcp.governance'],
   ['mcp_acquire_governed_lock', 'mcp.governance'],
   ['mcp_attest_client_tool_surface', 'mcp.governance'],

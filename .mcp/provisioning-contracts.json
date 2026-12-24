@@ -849,6 +849,69 @@
       "resourceTypes": [
         "PROJECT_RUNTIME"
       ]
+    },
+    {
+      "name": "mcp_git_observation",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Structured Git repository observation (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_log_bounded",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Bounded Git log entries (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_diff_bounded",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Bounded Git diff with secrets masked (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_file_at_ref",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Read single file at Git ref (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_compare_refs",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Compare two Git refs (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_oauth_correlation_summary",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "OAuth attempt correlation summary (TB-W3-A3-02)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_oauth_correlation_lookup",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "OAuth attempt correlation lookup (TB-W3-A3-02)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
     }
   ],
   "contracts": [
