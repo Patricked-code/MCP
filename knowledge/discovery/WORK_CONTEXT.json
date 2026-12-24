@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "20944b6e05e3844459fa04aab0412b41165fc7ee",
+  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
   "pullRequests": [
     {
       "number": 85,
@@ -462,12 +462,12 @@
       "draft": true
     },
     {
-      "number": 579,
-      "title": "docs: reconcile PRODUCTION_STATE.json to 20944b6 (post-cockpit merge)",
+      "number": 580,
+      "title": "feat(cockpit): sessions, tasks & locks explorers (TB-W4-K-02)",
       "state": "open",
-      "head": "mcp/docs-reconcile-20944b6",
-      "headSha": "ebd0c4cacb329eb600b135c4fe9174bab154480c",
-      "updatedAt": "2026-12-24T16:48:41Z",
+      "head": "mcp/cockpit-explorers-k02",
+      "headSha": "613c2759c957cd46bd0d1144e585819307cfb038",
+      "updatedAt": "2026-12-24T19:03:09Z",
       "base": "main",
       "draft": false
     }
@@ -480,6 +480,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 28,
-    "observedAt": "2026-12-24T16:42:28Z"
+    "observedAt": "2026-12-24T19:02:38Z"
   }
 }

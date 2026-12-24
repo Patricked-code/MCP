@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "20944b6e05e3844459fa04aab0412b41165fc7ee",
+  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
   "prs": [
     {
       "number": 1,
@@ -3855,12 +3855,21 @@
     },
     {
       "number": 579,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-24T19:02:39Z",
+      "updatedAt": "2026-12-24T19:02:39Z",
+      "head": "ebd0c4cacb329eb600b135c4fe9174bab154480c",
+      "url": "https://github.com/Patricked-code/MCP/pull/579"
+    },
+    {
+      "number": 580,
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2026-12-24T16:48:41Z",
-      "head": "ebd0c4cacb329eb600b135c4fe9174bab154480c",
-      "url": "https://github.com/Patricked-code/MCP/pull/579"
+      "updatedAt": "2026-12-24T19:03:09Z",
+      "head": "613c2759c957cd46bd0d1144e585819307cfb038",
+      "url": "https://github.com/Patricked-code/MCP/pull/580"
     }
   ],
   "issues": [
@@ -5121,7 +5130,7 @@
     },
     {
       "name": "main",
-      "sha": "20944b6e05e3844459fa04aab0412b41165fc7ee",
+      "sha": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
       "protected": true
     },
     {
@@ -5387,6 +5396,11 @@
     {
       "name": "mcp/cleanup-readonly-s1-s2-20261110",
       "sha": "bb9d7a22f721f6aff2a5f6e29b1715ae9eae0de3",
+      "protected": false
+    },
+    {
+      "name": "mcp/cockpit-explorers-k02",
+      "sha": "613c2759c957cd46bd0d1144e585819307cfb038",
       "protected": false
     },
     {
