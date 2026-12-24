@@ -667,7 +667,8 @@ export async function startHttpServer(): Promise<void> {
           nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
           currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
           firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null,
-          capabilityGroups: Array.isArray(raw.capabilityGroups) ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups'] : undefined
+          capabilityGroups: Array.isArray(raw.capabilityGroups) ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups'] : undefined,
+          traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined
         };
         return cockpit;
       } catch {
