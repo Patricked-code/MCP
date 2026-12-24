@@ -32,6 +32,7 @@ import { probeExistingAdminReadCapabilities } from '../provisioning/universalAdm
 import { EXTERNAL_GOVERNED_RECOVERY_FULL_NAME } from '../governedContext/githubFirstOperationalContinuity.js';
 
 import { registerInfrastructureLifecycleTool } from './infrastructureLifecycle.js';
+import { registerIamCapabilityReadTools } from './iamCapabilities.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -126,4 +127,5 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerNigeriaScopedTools(server);
   registerScopedReadOnlyTools(server);
   registerInfrastructureLifecycleTool(server);
+  registerIamCapabilityReadTools(server);
 }
