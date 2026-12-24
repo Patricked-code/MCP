@@ -89,7 +89,7 @@
     "ARCHITECTURE_INDEX.json": "28d6c9a9a65d74f9b11c3fe12803ec64bd965ea23a8962e82107af66b56773f8",
     "CAPABILITY_INDEX.json": "94d574ac3b044ef4a215fba597184ec20e9433413a62a42ec94f01b5e82e93d8",
     "CONTINUITY_INDEX.json": "20eac95c4f6dd27a09a082b1ebfa0b9eef9b96f2952b154be9151752e1d3a9d1",
-    "GITHUB_WORK_INDEX.json": "93702e30debc5a5ee9aa9adc21c7aff9f8612c58f975b96a455580a976f5fd98",
+    "GITHUB_WORK_INDEX.json": "a0f66f0f292b76592201bf4f932db1420d89711e1a1604ab6e69cef55a7304e1",
     "HISTORY_INDEX.json": "1c0ae2cad562e9cfc3923bef2fd813ef346319b9ae1871a3446e5ffe996aef32",
     "MARKDOWN_INVENTORY.json": "41ba7b039ee9094e6c0bc068eedcdd08bf9a804206bffd8b4c425e58a7d90925",
     "SOURCE_INDEX.json": "2d62ee1fb2dce546b235b154e5d34dfac59df439e4ba50f27b2492837f3ef689",
@@ -104,5 +104,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "7c77085c7d5a4b534a6e7cad220e6d468950ff36a52d5878755326a9409c6ebf"
+  "projectionDigest": "02e09d581b7aa48ddaaa8736f035c97602494d7765e141e90d733b3a933b4de3"
 }
