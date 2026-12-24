@@ -1,5 +1,6 @@
 import { Router, type Request, type Response, type RequestHandler } from 'express';
 import { renderCockpitShell, cockpitCsp, type CockpitInventory } from './cockpitShell.js';
+import { createWebRateLimit } from './requestRateLimit.js';
 
 type CockpitDependencies = {
   requireWebLogin: RequestHandler;
@@ -8,8 +9,9 @@ type CockpitDependencies = {
 
 export function createCockpitRouter(deps: CockpitDependencies): Router {
   const router = Router();
+  const cockpitRateLimit = createWebRateLimit('mcp-cockpit', 60);
 
-  router.get('/cockpit', deps.requireWebLogin, async (_req: Request, res: Response) => {
+  router.get('/cockpit', cockpitRateLimit, deps.requireWebLogin, async (_req: Request, res: Response) => {
     try {
       const inventory = await deps.getInventory();
       const html = renderCockpitShell(inventory);
@@ -24,7 +26,7 @@ export function createCockpitRouter(deps: CockpitDependencies): Router {
     }
   });
 
-  router.get('/cockpit/api/inventory', deps.requireWebLogin, async (_req: Request, res: Response) => {
+  router.get('/cockpit/api/inventory', cockpitRateLimit, deps.requireWebLogin, async (_req: Request, res: Response) => {
     try {
       const inventory = await deps.getInventory();
       if (!inventory) {
