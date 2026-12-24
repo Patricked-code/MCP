@@ -2345,6 +2345,8 @@ test('CAP16 classifyRepositoryVisibility with real DurableGithubRepositoryObserv
   assert.equal(r.classifications.length,1);assert.equal(r.classifications[0].visibility,'PRIVATE');
   assert.equal(r.classifications[0].name,'alice/repo');
   assert.equal(r.classifications[0].source,'REPOSITORY_OBSERVATION');
+  assert.equal(r.classifications[0].repositoryId,42,'stable repository ID preserved');
+  assert.ok(r.classifications[0].observedAt,'observedAt timestamp present');
   assert.equal(r.scope,'REPOSITORY_METADATA');
   const empty=classifyRepositoryVisibility(null);
   assert.equal(empty.classifications.length,0);
@@ -2352,6 +2354,23 @@ test('CAP16 classifyRepositoryVisibility with real DurableGithubRepositoryObserv
   assert.equal(classifyRepositoryVisibility(unverified).classifications.length,0,'non-VERIFIED obs yields no classification');
   const pubObs:DurableGithubRepositoryObservation={...obs,repository:{...obs.repository!,visibility:'public'}};
   assert.equal(classifyRepositoryVisibility(pubObs).classifications[0].visibility,'PUBLIC');
+});
+
+test('CAP16 classifyRepositoryVisibility — stable ID survives rename',()=>{
+  const obs=repoObservation('alice/repo',42);
+  const renamed:DurableGithubRepositoryObservation={...obs,repository:{...obs.repository!,fullName:'alice/repo-renamed',name:'repo-renamed'}};
+  const r1=classifyRepositoryVisibility(obs);
+  const r2=classifyRepositoryVisibility(renamed);
+  assert.equal(r1.classifications[0].repositoryId,42);
+  assert.equal(r2.classifications[0].repositoryId,42,'repositoryId stable after rename');
+  assert.notEqual(r1.classifications[0].name,r2.classifications[0].name,'name changes on rename');
+});
+
+test('CAP18 projectHostReachability — CONFLICT and empty bindings',()=>{
+  const conflict=projectHostReachability({status:'CONFLICT' as const,observedAt:'',bindings:[]});
+  assert.equal(conflict.hosts.length,0,'CONFLICT yields no hosts');
+  const empty=projectHostReachability(mkAccess([]));
+  assert.equal(empty.hosts.length,0,'empty bindings yields no hosts');
 });
 
 test('CAP17 estimateRotationWindows',()=>{
@@ -2402,12 +2421,20 @@ test('CAP26 analyzeEvidenceSourceDiversity',()=>{
   assert.equal(r2.diversity,'NONE');
 });
 
-test('CAP27 summarizeTransportEvidence (well-known host basis)',()=>{
+test('CAP27 summarizeTransportEvidence (inferred from purpose, not host)',()=>{
   const r=summarizeTransportEvidence(twoBindings);
   assert.equal(r.transports.length,2);assert.equal(r.transports[0].protocol,'HTTPS');
   assert.equal(r.transports[0].encrypted,true);
-  assert.equal(r.transports[0].evidenceBasis,'WELL_KNOWN_HOST');
+  assert.equal(r.transports[0].evidenceBasis,'INFERRED_FROM_PURPOSE');
+  assert.equal(r.transports[0].transportProbed,false);
   assert.equal(r.transports[0].purpose,'account');
+  assert.equal(r.transports[1].purpose,'e2_journal');
+  assert.equal(r.transports[1].protocol,'HTTPS','e2_journal is API purpose');
+  const unknownPurpose=mkAccess([{...singleBinding,purpose:'git_clone' as any}]);
+  const r2=summarizeTransportEvidence(unknownPurpose);
+  assert.equal(r2.transports[0].protocol,'UNKNOWN','non-API purpose yields UNKNOWN protocol');
+  assert.equal(r2.transports[0].encrypted,null);
+  assert.equal(r2.transports[0].evidenceBasis,'NO_EVIDENCE');
   const empty=summarizeTransportEvidence({status:'CONFLICT' as const,observedAt:'',bindings:[]});
   assert.equal(empty.transports.length,0,'CONFLICT yields no transport evidence');
 });
