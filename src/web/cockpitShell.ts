@@ -1,0 +1,197 @@
+import { consoleNav, consoleStyleTag, consoleStyleHash, viewportTag } from './consoleUi.js';
+import { escapeHtml, display } from './escapeHtml.js';
+
+export type CockpitInventory = {
+  generatedAt?: string;
+  freshness?: string;
+  stateVersion?: number;
+  alignment?: {
+    global?: string;
+    githubVsS1?: string;
+    runtime?: string;
+    documentation?: string;
+  };
+  documentation?: {
+    drift?: boolean;
+  };
+  nextAction?: string;
+  sessions?: { active?: number; total?: number };
+  tasks?: { byStatus?: Record<string, number>; total?: number };
+  locks?: { active?: number };
+  program?: {
+    done?: number;
+    ready?: number;
+    blocked?: number;
+    total?: number;
+  };
+  health?: { status?: string; uptime?: number };
+  clients?: Array<{
+    clientId?: string;
+    presence?: string;
+    lastSeen?: string;
+    toolSurfaceAttestation?: string;
+  }>;
+};
+
+export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
+
+export function badge(state: HonestState, label: string): string {
+  const cls = `wt-badge wt-badge-${state}`;
+  return `<span class="${cls}">${escapeHtml(label)}</span>`;
+}
+
+export function alignmentBadge(value: string | undefined): string {
+  if (!value) return badge('unknown', 'UNKNOWN');
+  const upper = value.toUpperCase();
+  if (upper === 'FULLY_ALIGNED' || upper === 'ALIGNED') return badge('ok', value);
+  if (upper.includes('PENDING') || upper.includes('PARTIAL')) return badge('warning', value);
+  if (upper.includes('DRIFTED') || upper.includes('DRIFT')) return badge('error', value);
+  if (upper === 'UNKNOWN') return badge('unknown', 'UNKNOWN');
+  if (upper === 'UNAVAILABLE') return badge('unavailable', 'UNAVAILABLE');
+  if (upper === 'STALE') return badge('stale', 'STALE');
+  return badge('warning', value);
+}
+
+export function freshnessBadge(value: string | undefined): string {
+  if (!value) return badge('unknown', 'UNKNOWN');
+  const upper = value.toUpperCase();
+  if (upper === 'CURRENT' || upper === 'FRESH') return badge('ok', value);
+  if (upper === 'STALE') return badge('stale', 'STALE');
+  if (upper === 'UNKNOWN') return badge('unknown', 'UNKNOWN');
+  return badge('warning', value);
+}
+
+export const cockpitCss = `
+.wt-cockpit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-bottom:1.5rem}
+.wt-badge{display:inline-block;padding:.15em .55em;border-radius:.35em;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.wt-badge-ok{background:#d1f7e5;color:#0d5f3c}
+.wt-badge-warning{background:#fff4e8;color:#7a4400}
+.wt-badge-error{background:#fde8ea;color:#a12032}
+.wt-badge-unknown{background:#e8ecf2;color:#455973}
+.wt-badge-unavailable{background:#e8ecf2;color:#6b7c92}
+.wt-badge-stale{background:#fff4e8;color:#7a4400}
+.wt-kpi{text-align:center;padding:1.2rem .8rem}.wt-kpi strong{display:block;font-size:2rem;line-height:1.1}
+.wt-kpi span{color:var(--wt-muted);font-size:.88rem}
+.wt-section-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.wt-section-nav a{padding:.4rem .75rem;border-radius:.4rem;background:var(--wt-paper);border:1px solid var(--wt-line);text-decoration:none;font-size:.88rem;color:var(--wt-ink)}
+.wt-section-nav a:hover{background:#e4eff8}
+.wt-observed{color:var(--wt-muted);font-size:.82rem;margin-top:.5rem}
+`;
+
+export const cockpitCsp = `default-src 'none'; style-src ${consoleStyleHash} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
+
+export function renderCockpitShell(inventory: CockpitInventory | null): string {
+  const inv = inventory;
+  const unavailable = !inv;
+
+  const alignmentSection = unavailable
+    ? `<div class="wt-card"><h3>Alignement</h3><p>${badge('unavailable', 'UNAVAILABLE')} Inventaire non disponible</p></div>`
+    : `<div class="wt-card"><h3>Alignement</h3>
+      <p>Global : ${alignmentBadge(inv.alignment?.global)}</p>
+      <p>GitHub ↔ S1 : ${alignmentBadge(inv.alignment?.githubVsS1)}</p>
+      <p>Runtime : ${alignmentBadge(inv.alignment?.runtime)}</p>
+      <p>Documentation : ${alignmentBadge(inv.alignment?.documentation)}</p>
+      <p>Documentation drift : ${inv.documentation?.drift === true ? badge('error', 'DRIFT') : inv.documentation?.drift === false ? badge('ok', 'NO DRIFT') : badge('unknown', 'UNKNOWN')}</p>
+    </div>`;
+
+  const kpiSection = unavailable
+    ? `<div class="wt-cockpit-grid">
+      <div class="wt-card wt-kpi"><strong>—</strong><span>Sessions</span></div>
+      <div class="wt-card wt-kpi"><strong>—</strong><span>Tasks</span></div>
+      <div class="wt-card wt-kpi"><strong>—</strong><span>Locks</span></div>
+      <div class="wt-card wt-kpi"><strong>—</strong><span>State version</span></div>
+    </div>`
+    : `<div class="wt-cockpit-grid">
+      <div class="wt-card wt-kpi"><strong>${display(inv.sessions?.active ?? '—')}</strong><span>Sessions actives</span></div>
+      <div class="wt-card wt-kpi"><strong>${display(inv.tasks?.total ?? '—')}</strong><span>Tasks</span></div>
+      <div class="wt-card wt-kpi"><strong>${display(inv.locks?.active ?? '—')}</strong><span>Locks actifs</span></div>
+      <div class="wt-card wt-kpi"><strong>${display(inv.stateVersion ?? '—')}</strong><span>State version</span></div>
+    </div>`;
+
+  const programSection = unavailable
+    ? `<div class="wt-card"><h3>Programme</h3><p>${badge('unavailable', 'UNAVAILABLE')}</p></div>`
+    : `<div class="wt-card"><h3>Programme</h3>
+      <p>Total blueprints : <strong>${display(inv.program?.total ?? '—')}</strong></p>
+      <p>DONE : <strong>${display(inv.program?.done ?? '—')}</strong></p>
+      <p>READY : <strong>${display(inv.program?.ready ?? '—')}</strong></p>
+      <p>BLOCKED : <strong>${display(inv.program?.blocked ?? '—')}</strong></p>
+    </div>`;
+
+  const nextActionSection = unavailable
+    ? ''
+    : `<div class="wt-card"><h3>Next action</h3><p>${display(inv.nextAction ?? 'aucune')}</p></div>`;
+
+  const healthSection = unavailable
+    ? `<div class="wt-card"><h3>Health</h3><p>${badge('unavailable', 'UNAVAILABLE')}</p></div>`
+    : `<div class="wt-card"><h3>Health</h3>
+      <p>Status : ${inv.health?.status === 'healthy' ? badge('ok', 'HEALTHY') : badge('warning', inv.health?.status ?? 'UNKNOWN')}</p>
+    </div>`;
+
+  const clientsSection = unavailable || !inv.clients?.length
+    ? `<div class="wt-card"><h3>Clients connectés</h3><p>${unavailable ? badge('unavailable', 'UNAVAILABLE') : 'Aucun client observé.'}</p></div>`
+    : `<div class="wt-card"><h3>Clients connectés (${inv.clients.length})</h3>
+      <div class="wt-table"><table><thead><tr><th>Client</th><th>Présence</th><th>Dernier contact</th><th>Attestation outils</th></tr></thead><tbody>
+      ${inv.clients.slice(0, 20).map(c => `<tr><td>${display(c.clientId)}</td><td>${display(c.presence)}</td><td>${display(c.lastSeen)}</td><td>${display(c.toolSurfaceAttestation)}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>`;
+
+  const observedAt = unavailable
+    ? ''
+    : `<p class="wt-observed">Observé le ${display(inv.generatedAt)} — fraîcheur : ${freshnessBadge(inv.freshness)}</p>`;
+
+  return `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  ${viewportTag}
+  <title>MCP WealthTech — Super Admin Cockpit</title>
+  ${consoleStyleTag}
+  <style>${cockpitCss}</style>
+  <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
+</head>
+<body>
+  ${consoleNav()}
+  <main class="wt-main">
+    <h1>Super Admin Cockpit</h1>
+    <p class="wt-copy">Centre de commande gouverné — projection en lecture seule des autorités et états MCP.</p>
+
+    <nav class="wt-section-nav" aria-label="Sections cockpit">
+      <a href="#alignment">Alignement</a>
+      <a href="#kpi">KPI</a>
+      <a href="#program">Programme</a>
+      <a href="#health">Health</a>
+      <a href="#clients">Clients</a>
+      <a href="/dashboard">Dashboard classique</a>
+    </nav>
+
+    <section id="alignment">
+      <h2>Alignement et état documentaire</h2>
+      <div class="wt-cockpit-grid">
+        ${alignmentSection}
+        ${healthSection}
+        ${nextActionSection}
+      </div>
+    </section>
+
+    <section id="kpi">
+      <h2>Indicateurs clés</h2>
+      ${kpiSection}
+    </section>
+
+    <section id="program">
+      <h2>Programme et gouvernance</h2>
+      <div class="wt-cockpit-grid">
+        ${programSection}
+      </div>
+    </section>
+
+    <section id="clients">
+      <h2>Clients et agents</h2>
+      ${clientsSection}
+    </section>
+
+    ${observedAt}
+  </main>
+</body>
+</html>`;
+}

@@ -102,6 +102,7 @@ import {
 import { registerPleskWebMcpPairingTool } from './provisioning/pleskMcpPairingTool.js';
 import { createGovernPilotRouter } from './provisioning/governPilotRoutes.js';
 import { createIamCredentialRegistryRouter, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
+import { createCockpitRouter } from './web/cockpitRoutes.js';
 import { loadDurableGithubCredentialRegistryProjection } from './tools/durableAccounts.js';
 import { mintGithubAppRepoToken } from './github/appInstallationToken.js';
 import { downloadGovernPilotArchive } from './github/governPilotArchiveSource.js';
@@ -634,6 +635,21 @@ export async function startHttpServer(): Promise<void> {
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(createInfrastructureLifecycleRouter(requireWebLogin));
+  app.use(createCockpitRouter({
+    requireWebLogin,
+    getInventory: async () => {
+      try {
+        const service = (await import('./tools/currentState.js')).getCurrentStateService();
+        const inventory = await service.getInventory({
+          transportSessionId: 'cockpit-web',
+          identity: { principalId: null, clientId: 'cockpit-web', assurance: 'declared_only' as const }
+        });
+        return inventory as import('./web/cockpitShell.js').CockpitInventory;
+      } catch {
+        return null;
+      }
+    }
+  }));
 
   registerOauthRoutes(app, {
     isAuthenticated: isOAuthWebAuthenticated,
