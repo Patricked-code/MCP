@@ -38,6 +38,12 @@ export type CockpitInventory = {
   nextWork?: NextWorkProjection;
   currentTask?: { taskId?: string; status?: string; title?: string } | null;
   firstExecutableTask?: { taskId?: string; status?: string; title?: string } | null;
+  capabilityGroups?: Array<{
+    id?: string;
+    title?: string;
+    scope?: string;
+    toolCount?: number;
+  }>;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -170,6 +176,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#sessions">Sessions</a>
       <a href="#tasks">Tâches</a>
       <a href="#locks">Locks</a>
+      <a href="#capabilities">Capabilities</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
     </nav>
@@ -208,6 +215,15 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
     <section id="locks">
       <h2>Governed Locks</h2>
       ${unavailable ? `<div class="wt-card">${badge('unavailable', 'UNAVAILABLE')}</div>` : renderLocksExplorer(inv.lockEntries)}
+    </section>
+
+    <section id="capabilities">
+      <h2>Governed Capability Groups</h2>
+      ${unavailable || !inv.capabilityGroups?.length
+        ? `<div class="wt-card">${unavailable ? badge('unavailable', 'UNAVAILABLE') : 'Aucun groupe de capacités enregistré.'}</div>`
+        : `<div class="wt-card"><div class="wt-table"><table><thead><tr><th>Groupe</th><th>Scope</th><th>Outils</th></tr></thead><tbody>
+      ${inv.capabilityGroups.map(g => `<tr><td>${display(g.title ?? g.id)}</td><td>${display(g.scope)}</td><td>${display(g.toolCount)}</td></tr>`).join('')}
+      </tbody></table></div></div>`}
     </section>
 
     <section id="clients">

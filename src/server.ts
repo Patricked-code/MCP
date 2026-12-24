@@ -666,7 +666,8 @@ export async function startHttpServer(): Promise<void> {
           lockEntries: [],
           nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
           currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
-          firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null
+          firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null,
+          capabilityGroups: Array.isArray(raw.capabilityGroups) ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups'] : undefined
         };
         return cockpit;
       } catch {
