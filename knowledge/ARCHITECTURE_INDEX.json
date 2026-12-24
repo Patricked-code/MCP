@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "f1d3005222bee274eade245f2b622ccc869d9976",
+  "sourceCommit": "b260bf73b2521cdcf7f0092187ad51f476316169",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -7718,153 +7718,207 @@
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "findG1OpenCorrection",
+      "name": "G1_RECONCILE_BRANCH_PREFIX",
+      "kind": "VariableDeclaration",
+      "line": 51
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "closeStaleG1Corrections",
       "kind": "FunctionDeclaration",
-      "line": 53
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "pageSize",
-      "kind": "VariableDeclaration",
-      "line": 55
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "seen",
-      "kind": "VariableDeclaration",
       "line": 56
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "query",
-      "kind": "VariableDeclaration",
-      "line": 57
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "root",
-      "kind": "VariableDeclaration",
-      "line": 58
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "page",
-      "kind": "VariableDeclaration",
-      "line": 59
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "prs",
-      "kind": "VariableDeclaration",
-      "line": 60
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "pr",
+      "name": "closed",
       "kind": "VariableDeclaration",
       "line": 62
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "number",
+      "name": "root",
       "kind": "VariableDeclaration",
       "line": 63
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "filePage",
+      "name": "prs",
+      "kind": "VariableDeclaration",
+      "line": 64
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "pr",
+      "kind": "VariableDeclaration",
+      "line": 66
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "number",
       "kind": "VariableDeclaration",
       "line": 67
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "files",
+      "name": "headRef",
       "kind": "VariableDeclaration",
       "line": 68
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "file",
+      "name": "branchSha",
       "kind": "VariableDeclaration",
-      "line": 72
+      "line": 71
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "projectG1Evidence",
+      "name": "findG1OpenCorrection",
       "kind": "FunctionDeclaration",
+      "line": 83
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "pageSize",
+      "kind": "VariableDeclaration",
+      "line": 85
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "seen",
+      "kind": "VariableDeclaration",
+      "line": 86
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "query",
+      "kind": "VariableDeclaration",
+      "line": 87
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "root",
+      "kind": "VariableDeclaration",
+      "line": 88
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "page",
+      "kind": "VariableDeclaration",
       "line": 89
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "age",
+      "name": "prs",
       "kind": "VariableDeclaration",
       "line": 90
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "authorityEvidence",
+      "name": "pr",
       "kind": "VariableDeclaration",
-      "line": 99
+      "line": 92
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "projection",
+      "name": "number",
       "kind": "VariableDeclaration",
-      "line": 100
+      "line": 93
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "prepareG1Candidate",
+      "name": "filePage",
+      "kind": "VariableDeclaration",
+      "line": 97
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "files",
+      "kind": "VariableDeclaration",
+      "line": 98
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "file",
+      "kind": "VariableDeclaration",
+      "line": 102
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "projectG1Evidence",
       "kind": "FunctionDeclaration",
-      "line": 114
+      "line": 119
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "age",
       "kind": "VariableDeclaration",
-      "line": 115
+      "line": 120
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "authorityEvidence",
+      "kind": "VariableDeclaration",
+      "line": 129
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "projection",
+      "kind": "VariableDeclaration",
+      "line": 130
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "prepareG1Candidate",
+      "kind": "FunctionDeclaration",
+      "line": 144
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "age",
+      "kind": "VariableDeclaration",
+      "line": 145
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "manifest",
       "kind": "VariableDeclaration",
-      "line": 119
+      "line": 149
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "github",
       "kind": "VariableDeclaration",
-      "line": 126
+      "line": 156
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "s1",
       "kind": "VariableDeclaration",
-      "line": 126
+      "line": 156
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "stamp",
       "kind": "VariableDeclaration",
-      "line": 132
+      "line": 162
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "basis",
       "kind": "VariableDeclaration",
-      "line": 133
+      "line": 163
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "fields",
       "kind": "VariableDeclaration",
-      "line": 134
+      "line": 164
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "record",
       "kind": "VariableDeclaration",
-      "line": 153
+      "line": 183
     },
     {
       "path": "src/deploy/g1MergeAdmission.ts",
@@ -71563,6 +71617,30 @@
       "line": 44
     },
     {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "currentSha",
+      "kind": "VariableDeclaration",
+      "line": 52
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "staleSha",
+      "kind": "VariableDeclaration",
+      "line": 53
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "patches",
+      "kind": "VariableDeclaration",
+      "line": 54
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "closed",
+      "kind": "VariableDeclaration",
+      "line": 55
+    },
+    {
       "path": "tests/g1ProofDiagnostics.test.ts",
       "name": "image",
       "kind": "VariableDeclaration",
@@ -121781,187 +121859,252 @@
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "Error",
-      "line": 54
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isSafeInteger",
-      "line": 54
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "get",
-      "line": 60
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "query",
-      "line": 60
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isArray",
       "line": 61
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "has",
-      "line": 64
+      "name": "test",
+      "line": 61
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "isSafeInteger",
+      "name": "encodeURIComponent",
       "line": 64
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "add",
-      "line": 65
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "get",
-      "line": 68
+      "line": 64
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "query",
-      "line": 68
+      "name": "split",
+      "line": 64
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "isArray",
+      "line": 65
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isSafeInteger",
       "line": 69
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "now",
-      "line": 89
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "parse",
-      "line": 90
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 91
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isFinite",
-      "line": 92
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "every",
-      "line": 93
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "every",
-      "line": 95
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "projectG1AuthorityEvidence",
-      "line": 99
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 107
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 107
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 108
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isSafeInteger",
-      "line": 109
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "now",
-      "line": 114
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "parse",
-      "line": 115
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 116
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isFinite",
-      "line": 117
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 117
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "isSafeInteger",
-      "line": 118
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "parse",
-      "line": 119
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 127
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "test",
-      "line": 127
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "replace",
-      "line": 132
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "replace",
-      "line": 132
-    },
-    {
-      "path": "src/deploy/g1Documentation.ts",
-      "name": "toISOString",
-      "line": 132
+      "name": "startsWith",
+      "line": 70
     },
     {
       "path": "src/deploy/g1Documentation.ts",
       "name": "slice",
-      "line": 141
+      "line": 71
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "stringify",
-      "line": 151
+      "name": "patch",
+      "line": 73
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "name": "stringify",
+      "name": "slice",
+      "line": 74
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "slice",
+      "line": 75
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "push",
+      "line": 76
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "Error",
+      "line": 84
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isSafeInteger",
+      "line": 84
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "get",
+      "line": 90
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "query",
+      "line": 90
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isArray",
+      "line": 91
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "has",
+      "line": 94
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isSafeInteger",
+      "line": 94
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "add",
+      "line": 95
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "get",
+      "line": 98
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "query",
+      "line": 98
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isArray",
+      "line": 99
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "now",
+      "line": 119
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "parse",
+      "line": 120
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 121
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isFinite",
+      "line": 122
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "every",
+      "line": 123
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "every",
+      "line": 125
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "projectG1AuthorityEvidence",
+      "line": 129
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 137
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 137
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 138
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isSafeInteger",
+      "line": 139
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "now",
+      "line": 144
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "parse",
+      "line": 145
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 146
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isFinite",
+      "line": 147
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 147
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "isSafeInteger",
+      "line": 148
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "parse",
+      "line": 149
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
       "line": 157
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "test",
+      "line": 157
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "replace",
+      "line": 162
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "replace",
+      "line": 162
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "toISOString",
+      "line": 162
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "slice",
+      "line": 171
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "stringify",
+      "line": 181
+    },
+    {
+      "path": "src/deploy/g1Documentation.ts",
+      "name": "stringify",
+      "line": 187
     },
     {
       "path": "src/deploy/g1MergeAdmission.ts",
@@ -239317,6 +239460,71 @@
       "path": "tests/g1OpenCorrection.test.ts",
       "name": "rejects",
       "line": 48
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "test",
+      "line": 51
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "repeat",
+      "line": 52
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "repeat",
+      "line": 53
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "closeStaleG1Corrections",
+      "line": 55
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "push",
+      "line": 61
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "deepEqual",
+      "line": 64
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "equal",
+      "line": 65
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "includes",
+      "line": 66
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "ok",
+      "line": 66
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "equal",
+      "line": 67
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "test",
+      "line": 70
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "rejects",
+      "line": 71
+    },
+    {
+      "path": "tests/g1OpenCorrection.test.ts",
+      "name": "closeStaleG1Corrections",
+      "line": 72
     },
     {
       "path": "tests/g1ProofDiagnostics.test.ts",

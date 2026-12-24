@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "f1d3005222bee274eade245f2b622ccc869d9976",
+  "sourceCommit": "b260bf73b2521cdcf7f0092187ad51f476316169",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-24T15:41:13Z",
+      "updatedAt": "2026-12-24T15:46:39Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3816,6 +3816,15 @@
       "updatedAt": "2026-12-24T15:43:22Z",
       "head": "1085562c715016177ac08ad9d0ffc9e39d831d1d",
       "url": "https://github.com/Patricked-code/MCP/pull/574"
+    },
+    {
+      "number": 575,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-24T15:50:33Z",
+      "updatedAt": "2026-12-24T15:50:33Z",
+      "head": "e8056820e8efbca5cfa0d5f3213bef227f8ff187",
+      "url": "https://github.com/Patricked-code/MCP/pull/575"
     }
   ],
   "issues": [
@@ -4895,6 +4904,11 @@
       "protected": false
     },
     {
+      "name": "claude/g1-stale-correction-cleanup",
+      "sha": "e8056820e8efbca5cfa0d5f3213bef227f8ff187",
+      "protected": false
+    },
+    {
       "name": "claude/great-ptolemy-evwq1b",
       "sha": "a687a7e01a0afb80ae1900a90a14335d87d667f6",
       "protected": false
@@ -5071,7 +5085,7 @@
     },
     {
       "name": "main",
-      "sha": "f1d3005222bee274eade245f2b622ccc869d9976",
+      "sha": "b260bf73b2521cdcf7f0092187ad51f476316169",
       "protected": true
     },
     {

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "f1d3005222bee274eade245f2b622ccc869d9976",
-  "sourceTree": "ef279b8ee0410a9fe250d3e626ad6d0176647a86",
+  "sourceCommit": "b260bf73b2521cdcf7f0092187ad51f476316169",
+  "sourceTree": "be259ee0a97866d7edf0f47acea8cbebaee9d5c7",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3226,9 +3226,9 @@
     },
     {
       "path": "scripts/mcp-g1-documentation.ts",
-      "sha": "e6e5ce52490e30af749656ff6576f3d2d47a5062",
+      "sha": "98f343c19b8365560312db9202d23744f218a9a4",
       "mode": "100644",
-      "size": 6506
+      "size": 6763
     },
     {
       "path": "scripts/mcp-g1-merge.ts",
@@ -3424,9 +3424,9 @@
     },
     {
       "path": "src/deploy/g1Documentation.ts",
-      "sha": "fb5ceafaee2b224667e15b3e00ab2d0b74d002ed",
+      "sha": "59be3ba79d32534f54eb87616999334833ebcbda",
       "mode": "100644",
-      "size": 10517
+      "size": 12042
     },
     {
       "path": "src/deploy/g1MergeAdmission.ts",
@@ -5212,9 +5212,9 @@
     },
     {
       "path": "tests/g1OpenCorrection.test.ts",
-      "sha": "cc0e09b01c0539610e6f63361fa1dabb1315a30e",
+      "sha": "7330e5a402fb85da01e53ad761b10024ce09ae9a",
       "mode": "100644",
-      "size": 2604
+      "size": 3688
     },
     {
       "path": "tests/g1ProofDiagnostics.test.ts",
