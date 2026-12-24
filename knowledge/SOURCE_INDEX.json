@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "6965d67800a29c0e3a8119ed8ad4f5b8d7aa7fb4",
-  "sourceTree": "ad4e7e933545444693ee6fd9d3b55f1e58dac178",
+  "sourceCommit": "8e65a058e1e39f741966d50696772f57372a188c",
+  "sourceTree": "046f2707a506a9e8315e4a12fad009c1e656537e",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2080,9 +2080,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
-      "sha": "687bd91260d6b757cae9e57ca93b1be7e4c1c082",
+      "sha": "cf1ab3097165059d1c928fdfae37f25df47f2220",
       "mode": "100644",
-      "size": 2420
+      "size": 2853
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__AGENTS.md",
@@ -2368,9 +2368,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__CONTINUITY.md",
-      "sha": "cccc6c49bcfbe402f914e260ad3b2874ebb3ed82",
+      "sha": "3c2c4e3407161a1a44821377e134f26217624963",
       "mode": "100644",
-      "size": 3973
+      "size": 3726
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REJOIN-CONTINUITY-20261219-01/WT-MCP-REJOIN-CONTINUITY-20261219-01__DECISIONS.md",
@@ -2452,9 +2452,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__CONTINUITY.md",
-      "sha": "4efeccc97e3be61b7f35c73751d5915886e1af31",
+      "sha": "2a2691cf807aae85e4687e0795b716ecb555c640",
       "mode": "100644",
-      "size": 1346
+      "size": 1926
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DECISIONS.md",
