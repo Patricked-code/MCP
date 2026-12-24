@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
+  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
-  "scannedFiles": 240,
+  "scannedFiles": 242,
   "unreadableFiles": [],
   "additionalResolvedConstantFiles": [
     "src/infrastructureLifecycle/service.ts"
@@ -89,7 +89,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 85
+          "line": 86
         }
       ],
       "refreshed": true
@@ -99,7 +99,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 86
+          "line": 87
         }
       ],
       "refreshed": true
@@ -159,7 +159,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 103
+          "line": 104
         }
       ],
       "refreshed": true
@@ -207,7 +207,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 91
+          "line": 92
         }
       ],
       "refreshed": true
@@ -217,7 +217,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 92
+          "line": 93
         }
       ],
       "refreshed": true
@@ -237,7 +237,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 44
+          "line": 45
         }
       ],
       "refreshed": true
@@ -945,7 +945,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 100
+          "line": 101
         }
       ],
       "refreshed": true
@@ -955,7 +955,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 101
+          "line": 102
         }
       ],
       "refreshed": true
@@ -965,7 +965,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 94
+          "line": 95
         }
       ],
       "refreshed": true
@@ -975,7 +975,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 95
+          "line": 96
         }
       ],
       "refreshed": true
@@ -985,7 +985,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 97
+          "line": 98
         }
       ],
       "refreshed": true
@@ -995,7 +995,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 98
+          "line": 99
         }
       ],
       "refreshed": true
@@ -1699,7 +1699,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 42
+          "line": 43
         }
       ],
       "refreshed": true
@@ -1719,7 +1719,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 88
+          "line": 89
         }
       ],
       "refreshed": true
@@ -1729,7 +1729,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 89
+          "line": 90
         }
       ],
       "refreshed": true

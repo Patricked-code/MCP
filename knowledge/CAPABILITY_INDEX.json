@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
+  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
   "profiles": [
     {
       "profile": "standalone",
-      "catalogueDigest": "4ab785be336288db65f04e4a11b83fcd5e6c93eca6bdaa61606420139d5ed203",
+      "catalogueDigest": "52eaa703e24e33fa1bf5a47d56a8befcaa9ddc80fb8dd0c94495aa4ea359749c",
       "tools": [
         {
           "name": "amf_registry_native_chunk",
@@ -464,6 +464,18 @@
         {
           "name": "mcp_governed_session_heartbeat",
           "contractDigest": "3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6"
+        },
+        {
+          "name": "mcp_iam_get_capability_state",
+          "contractDigest": "00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897"
+        },
+        {
+          "name": "mcp_iam_get_credential_inventory",
+          "contractDigest": "fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237"
+        },
+        {
+          "name": "mcp_iam_get_identity_resolution_state",
+          "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
         },
         {
           "name": "mcp_infrastructure_lifecycle",
@@ -694,7 +706,7 @@
     },
     {
       "profile": "http",
-      "catalogueDigest": "4c144d1aeaa26f183c0c562842b21c002b46cda142cbd6d78d7cacf33b8177b0",
+      "catalogueDigest": "dc9626dcea22bfc16c02f406a5ee6e19d2974e75030f9c412570d9c1f49b9137",
       "tools": [
         {
           "name": "amf_registry_native_chunk",
@@ -1155,6 +1167,18 @@
         {
           "name": "mcp_governed_session_heartbeat",
           "contractDigest": "3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6"
+        },
+        {
+          "name": "mcp_iam_get_capability_state",
+          "contractDigest": "00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897"
+        },
+        {
+          "name": "mcp_iam_get_credential_inventory",
+          "contractDigest": "fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237"
+        },
+        {
+          "name": "mcp_iam_get_identity_resolution_state",
+          "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
         },
         {
           "name": "mcp_infrastructure_lifecycle",

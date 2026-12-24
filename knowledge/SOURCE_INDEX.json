@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
-  "sourceTree": "f50100e1fbb679be58bf498129fcdbe86acb948c",
+  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
+  "sourceTree": "321162cfc53868331e580cc917b4acaeb03fd9c9",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -94,9 +94,9 @@
     },
     {
       "path": ".mcp/function-cartography.json",
-      "sha": "318c807fe82d0b70510c2aec798b42107a411921",
+      "sha": "ee55c8c9dc9a82dcbc88555ebda0c2b9f27dba08",
       "mode": "100644",
-      "size": 182396
+      "size": 184217
     },
     {
       "path": ".mcp/github-first-operational-policy.json",
@@ -4372,9 +4372,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "a1e757a1840e4bbde053cc14099cc6ab5fd9363e",
+      "sha": "f9685358788b4e1b4ea7750018f9c05f9ee7161b",
       "mode": "100644",
-      "size": 52166
+      "size": 53751
     },
     {
       "path": "src/ssh/client.ts",
@@ -4551,6 +4551,12 @@
       "size": 14796
     },
     {
+      "path": "src/tools/iamCapabilities.ts",
+      "sha": "39175e5fd191cbfe8d07d87fef30551f6a0beb11",
+      "mode": "100644",
+      "size": 3300
+    },
+    {
       "path": "src/tools/infrastructureLifecycle.ts",
       "sha": "2033a7982afb3b0851fe29f9cf82c1a23b94d93c",
       "mode": "100644",
@@ -4618,9 +4624,9 @@
     },
     {
       "path": "src/tools/readOnly.ts",
-      "sha": "2b5d45f2b37c33798892863acece295f9846bf96",
+      "sha": "a37e56d525d29c4f21fbac4655e70cabad6740d9",
       "mode": "100644",
-      "size": 8707
+      "size": 8820
     },
     {
       "path": "src/tools/registrationPolicy.ts",
@@ -4677,6 +4683,12 @@
       "size": 7399
     },
     {
+      "path": "src/web/cockpitExplorers.ts",
+      "sha": "46603e09336ea4829784ab616c6a9a1663f19795",
+      "mode": "100644",
+      "size": 8079
+    },
+    {
       "path": "src/web/cockpitRoutes.ts",
       "sha": "364cc26a0cc86fb579f1388986f2c3896351447d",
       "mode": "100644",
@@ -4684,9 +4696,9 @@
     },
     {
       "path": "src/web/cockpitShell.ts",
-      "sha": "fd21a10ade8c3fc433e96c17ea21fc196eb864b0",
+      "sha": "6c9086e97c218225e42ba709ae4d0a55d4d262fc",
       "mode": "100644",
-      "size": 8531
+      "size": 9895
     },
     {
       "path": "src/web/consoleUi.ts",
@@ -4831,6 +4843,12 @@
       "sha": "99f95dd12655c48f70deae9ed2ade1399c5d04d1",
       "mode": "100644",
       "size": 12640
+    },
+    {
+      "path": "tests/cockpitExplorers.test.ts",
+      "sha": "3b559a8748e503e6e4105205a5b8feb71df2ed23",
+      "mode": "100644",
+      "size": 5410
     },
     {
       "path": "tests/cockpitShell.test.ts",
@@ -5653,6 +5671,12 @@
       "sha": "96cc944590df924da27b79a5547fc539f732f8a5",
       "mode": "100644",
       "size": 1898
+    },
+    {
+      "path": "tests/iamCapabilities.test.ts",
+      "sha": "ebb6119f7cdd9f7c3b28415772a59f9a40cf9edb",
+      "mode": "100644",
+      "size": 1591
     },
     {
       "path": "tests/iamCredentialRegistry.test.ts",

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
+  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-24T16:32:17Z",
+      "updatedAt": "2026-12-24T19:06:22Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3864,11 +3864,11 @@
     },
     {
       "number": 580,
-      "state": "open",
+      "state": "closed",
       "draft": false,
-      "mergedAt": null,
-      "updatedAt": "2026-12-24T19:03:09Z",
-      "head": "613c2759c957cd46bd0d1144e585819307cfb038",
+      "mergedAt": "2026-12-24T19:11:37Z",
+      "updatedAt": "2026-12-24T19:11:37Z",
+      "head": "c15e47df295e9f6b1fa78a73e600bace2fdb5733",
       "url": "https://github.com/Patricked-code/MCP/pull/580"
     }
   ],
@@ -5130,7 +5130,7 @@
     },
     {
       "name": "main",
-      "sha": "47de5c189d07e76db994214c3fc7b4f5cb8478c2",
+      "sha": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
       "protected": true
     },
     {
@@ -5400,7 +5400,7 @@
     },
     {
       "name": "mcp/cockpit-explorers-k02",
-      "sha": "613c2759c957cd46bd0d1144e585819307cfb038",
+      "sha": "c15e47df295e9f6b1fa78a73e600bace2fdb5733",
       "protected": false
     },
     {
