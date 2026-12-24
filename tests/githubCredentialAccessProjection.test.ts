@@ -2825,3 +2825,69 @@ test('CAP68 produceAgentDiagnosticSummary — coverage and certifiability',()=>{
   assert.equal(r2.coverageRatio,1);
   assert.equal(r2.isCertifiable,true,'72/72 tested');
 });
+
+// === ChatGPT audit discriminants (8012981587) ===
+
+test('CAP27 summarizeTransportEvidence — UNKNOWN purpose must NOT claim encrypted:true',()=>{
+  const unknownPurpose=mkAccess([{...singleBinding,purpose:'arbitrary_unknown' as any}]);
+  const r=summarizeTransportEvidence(unknownPurpose);
+  assert.notEqual(r.transports[0].encrypted,true,'UNKNOWN protocol must not claim encrypted');
+  assert.equal(r.transports[0].protocol,'UNKNOWN');
+  assert.equal(r.transports[0].evidenceBasis,'NO_EVIDENCE');
+});
+
+test('CAP32 detectReconciliationDrift — count-only must NOT detect owner swap',()=>{
+  const original=mkAccess([{...singleBinding,owner:'alice'},{...singleBinding,owner:'bob',purpose:'e2_journal'}]);
+  const swapped=mkAccess([{...singleBinding,owner:'bob'},{...singleBinding,owner:'alice',purpose:'e2_journal'}]);
+  const r=detectReconciliationDrift(swapped,2);
+  assert.equal(r.driftDetected,false,'COUNT_ONLY cannot detect owner swap');
+  assert.equal(r.driftBasis,'COUNT_ONLY');
+});
+
+test('CAP61 produceDecisionReceipt is NOT the same as computeIamFullCoverageDashboard',()=>{
+  const receipt=produceDecisionReceipt(
+    {slotId:'TASK-X',slotType:'GOVERNED_TASK'},
+    {login:'alice',source:'GITHUB_TOKEN'},
+    {resourceId:'Patricked-code/MCP',resourceType:'REPOSITORY'},
+    'REVIEW','ADMITTED','SUCCESS'
+  );
+  const dashboard=computeIamFullCoverageDashboard(twoBindings,repoObservation('alice/repo',42));
+  assert.ok(receipt.receiptId.startsWith('DR-'),'receipt has DR- prefix');
+  assert.ok(!('coverageLevel' in receipt),'receipt is not a dashboard');
+  assert.ok(!('receiptId' in dashboard),'dashboard is not a receipt');
+  assert.equal(receipt.grantsPermission,false);
+  assert.equal(dashboard.grantsPermission,false);
+});
+
+test('CAP62 produceOperationReceipt is distinct from decision receipt',()=>{
+  const opReceipt=produceOperationReceipt('op-X','GIT_PUSH',{protocol:'HTTPS',endpoint:'github.com',transportProbed:true},'COMPLETED');
+  const decReceipt=produceDecisionReceipt({slotId:'T-1',slotType:'GOVERNED_TASK'},null,{resourceId:'main',resourceType:'BRANCH'},'MERGE','ADMITTED','SUCCESS');
+  assert.ok(opReceipt.receiptId.startsWith('OR-'),'operation receipt prefix');
+  assert.ok(decReceipt.receiptId.startsWith('DR-'),'decision receipt prefix');
+  assert.ok('transport' in opReceipt,'operation receipt has transport');
+  assert.ok(!('transport' in decReceipt),'decision receipt has no transport');
+  assert.ok('admission' in decReceipt,'decision receipt has admission');
+  assert.ok(!('admission' in opReceipt),'operation receipt has no admission');
+});
+
+test('CAP47 assessReconciliationCompleteness — empty {} must not be FULL',()=>{
+  const r=assessReconciliationCompleteness(twoBindings,{} as any);
+  assert.notEqual(r.completeness,'FULL','empty {} as any must not yield FULL');
+});
+
+test('CAP16 classifyRepositoryVisibility — visibility ≠ identity producer',()=>{
+  const obs=repoObservation('alice/repo',42);
+  const r=classifyRepositoryVisibility(obs);
+  assert.equal(r.scope,'REPOSITORY_METADATA','classification is metadata, not identity');
+  assert.ok(!('identityProduced' in r.classifications[0]),'no identityProduced field — this is NOT an identity producer');
+});
+
+test('CAP18 projectHostReachability — identity verified does NOT imply reachable',()=>{
+  const r=projectHostReachability(twoBindings);
+  for(const h of r.hosts){
+    if(h.identityVerified){
+      assert.equal(h.reachability,'ASSUMED','verified identity does not prove reachability');
+      assert.notEqual(h.reachability,'VERIFIED','reachability is never VERIFIED without probe');
+    }
+  }
+});
