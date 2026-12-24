@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "3ef61512bae363509ddd1f0b9ef6405c38c48d4c",
+  "sourceCommit": "afaacb506a4721cd609db804128c797de6ca01e9",
   "modules": [
     "src/auth.ts",
     "src/config/env.ts",
@@ -90839,6 +90839,570 @@
       "name": "view",
       "kind": "VariableDeclaration",
       "line": 156
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "at",
+      "kind": "VariableDeclaration",
+      "line": 49
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "kind": "FunctionDeclaration",
+      "line": 50
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "accounts",
+      "kind": "VariableDeclaration",
+      "line": 51
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "observations",
+      "kind": "VariableDeclaration",
+      "line": 56
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "access",
+      "kind": "VariableDeclaration",
+      "line": 62
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "lifecycle",
+      "kind": "VariableDeclaration",
+      "line": 63
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "repoEvidence",
+      "kind": "VariableDeclaration",
+      "line": 69
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "permissionEvidence",
+      "kind": "VariableDeclaration",
+      "line": 76
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "b",
+      "kind": "VariableDeclaration",
+      "line": 87
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "oidc",
+      "kind": "VariableDeclaration",
+      "line": 91
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hosts",
+      "kind": "VariableDeclaration",
+      "line": 98
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "cug",
+      "kind": "VariableDeclaration",
+      "line": 104
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "resources",
+      "kind": "VariableDeclaration",
+      "line": 114
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "pe",
+      "kind": "VariableDeclaration",
+      "line": 122
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 130
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "links",
+      "kind": "VariableDeclaration",
+      "line": 132
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "readiness",
+      "kind": "VariableDeclaration",
+      "line": 139
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 146
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "impact",
+      "kind": "VariableDeclaration",
+      "line": 147
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "rotation",
+      "kind": "VariableDeclaration",
+      "line": 149
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "candidate",
+      "kind": "VariableDeclaration",
+      "line": 155
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "recon",
+      "kind": "VariableDeclaration",
+      "line": 163
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "matrix",
+      "kind": "VariableDeclaration",
+      "line": 167
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 174
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hosts",
+      "kind": "VariableDeclaration",
+      "line": 175
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "transport",
+      "kind": "VariableDeclaration",
+      "line": 176
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "slots",
+      "kind": "VariableDeclaration",
+      "line": 177
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "scope",
+      "kind": "VariableDeclaration",
+      "line": 178
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "prov",
+      "kind": "VariableDeclaration",
+      "line": 179
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hostHealth",
+      "kind": "VariableDeclaration",
+      "line": 180
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "deps",
+      "kind": "VariableDeclaration",
+      "line": 181
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "lc",
+      "kind": "VariableDeclaration",
+      "line": 182
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "pe",
+      "kind": "VariableDeclaration",
+      "line": 183
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "s",
+      "kind": "VariableDeclaration",
+      "line": 184
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "dashboard",
+      "kind": "VariableDeclaration",
+      "line": 186
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 193
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hosts",
+      "kind": "VariableDeclaration",
+      "line": 194
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "candidate",
+      "kind": "VariableDeclaration",
+      "line": 195
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "slots",
+      "kind": "VariableDeclaration",
+      "line": 196
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "scope",
+      "kind": "VariableDeclaration",
+      "line": 197
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "transport",
+      "kind": "VariableDeclaration",
+      "line": 198
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hostH",
+      "kind": "VariableDeclaration",
+      "line": 199
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "deps",
+      "kind": "VariableDeclaration",
+      "line": 200
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "prov",
+      "kind": "VariableDeclaration",
+      "line": 201
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "lcS",
+      "kind": "VariableDeclaration",
+      "line": 202
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "peS",
+      "kind": "VariableDeclaration",
+      "line": 203
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ca",
+      "kind": "VariableDeclaration",
+      "line": 204
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "extended",
+      "kind": "VariableDeclaration",
+      "line": 205
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "receipt",
+      "kind": "VariableDeclaration",
+      "line": 207
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "opReceipt",
+      "kind": "VariableDeclaration",
+      "line": 213
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ctx",
+      "kind": "VariableDeclaration",
+      "line": 221
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "e",
+      "kind": "VariableDeclaration",
+      "line": 223
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "pe",
+      "kind": "VariableDeclaration",
+      "line": 232
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 234
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "sha",
+      "kind": "VariableDeclaration",
+      "line": 242
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "pass",
+      "kind": "VariableDeclaration",
+      "line": 243
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "merged",
+      "kind": "VariableDeclaration",
+      "line": 247
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "fail",
+      "kind": "VariableDeclaration",
+      "line": 250
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "domains",
+      "kind": "VariableDeclaration",
+      "line": 256
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 260
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 267
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "cp",
+      "kind": "VariableDeclaration",
+      "line": 278
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "resume",
+      "kind": "VariableDeclaration",
+      "line": 281
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "j",
+      "kind": "VariableDeclaration",
+      "line": 289
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "full",
+      "kind": "VariableDeclaration",
+      "line": 299
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "cov",
+      "kind": "VariableDeclaration",
+      "line": 303
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "allCaps",
+      "kind": "VariableDeclaration",
+      "line": 307
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "diag",
+      "kind": "VariableDeclaration",
+      "line": 308
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 318
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hosts",
+      "kind": "VariableDeclaration",
+      "line": 319
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "oidc",
+      "kind": "VariableDeclaration",
+      "line": 320
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "cug",
+      "kind": "VariableDeclaration",
+      "line": 321
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "fed",
+      "kind": "VariableDeclaration",
+      "line": 322
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "s",
+      "kind": "VariableDeclaration",
+      "line": 327
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "results",
+      "kind": "VariableDeclaration",
+      "line": 335
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "kind": "VariableDeclaration",
+      "line": 336
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "r",
+      "kind": "VariableDeclaration",
+      "line": 336
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "passed",
+      "kind": "VariableDeclaration",
+      "line": 373
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "total",
+      "kind": "VariableDeclaration",
+      "line": 374
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "consumers",
+      "kind": "VariableDeclaration",
+      "line": 380
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hosts",
+      "kind": "VariableDeclaration",
+      "line": 381
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "oidc",
+      "kind": "VariableDeclaration",
+      "line": 382
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "cug",
+      "kind": "VariableDeclaration",
+      "line": 383
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "slots",
+      "kind": "VariableDeclaration",
+      "line": 384
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "scope",
+      "kind": "VariableDeclaration",
+      "line": 385
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "transport",
+      "kind": "VariableDeclaration",
+      "line": 386
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "hostH",
+      "kind": "VariableDeclaration",
+      "line": 387
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "deps",
+      "kind": "VariableDeclaration",
+      "line": 388
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "prov",
+      "kind": "VariableDeclaration",
+      "line": 389
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "lcS",
+      "kind": "VariableDeclaration",
+      "line": 390
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "peS",
+      "kind": "VariableDeclaration",
+      "line": 391
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ca",
+      "kind": "VariableDeclaration",
+      "line": 392
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "objects",
+      "kind": "VariableDeclaration",
+      "line": 393
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "obj",
+      "kind": "VariableDeclaration",
+      "line": 418
     },
     {
       "path": "tests/infrastructureLifecycleBackupAutomation.test.ts",
@@ -291313,6 +291877,1721 @@
       "line": 162
     },
     {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialAccess",
+      "line": 62
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialLifecycle",
+      "line": 63
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialPermissionEvidence",
+      "line": 76
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 80
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 81
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "includes",
+      "line": 82
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 82
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "isArray",
+      "line": 83
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 83
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 84
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 85
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 86
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "includes",
+      "line": 87
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 87
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 90
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubOidcTechnicalIdentities",
+      "line": 91
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 92
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 93
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 94
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 97
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 98
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 99
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 100
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 103
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCugInstallationEvidence",
+      "line": 104
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 107
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 108
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 109
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 112
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 113
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialResources",
+      "line": 114
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 115
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 116
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 117
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 120
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 121
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialPermissionEvidence",
+      "line": 122
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 123
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "isArray",
+      "line": 124
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 124
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 125
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 128
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 129
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 130
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 131
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumerPermissionLinks",
+      "line": 132
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 133
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 136
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 137
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 138
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialProvisioningReadiness",
+      "line": 139
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 140
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 141
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 144
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 145
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 146
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialChangeImpact",
+      "line": 147
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 148
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialRotationImpact",
+      "line": 149
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 150
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 153
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 154
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialCandidate",
+      "line": 155
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 156
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 157
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 158
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 161
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 162
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubRegistryCredentialReconciliation",
+      "line": 163
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 164
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 165
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 166
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeReconciliationContinuityMatrix",
+      "line": 167
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 168
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 169
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 172
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 173
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 174
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 175
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 175
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeTransportObservability",
+      "line": 176
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeCredentialSlotInventory",
+      "line": 177
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "aggregateScopeRisks",
+      "line": 178
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeAggregatedScopeRisk",
+      "line": 178
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialProvisioningReadiness",
+      "line": 179
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeProvisioningReadiness",
+      "line": 179
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeHostReferenceHealth",
+      "line": 180
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeConsumerDependencies",
+      "line": 181
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeLifecycleCompleteness",
+      "line": 182
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizePermissionEvidenceCoverage",
+      "line": 183
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 185
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamHealthDashboard",
+      "line": 186
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 187
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 188
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 191
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 192
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 193
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 194
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 194
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialCandidate",
+      "line": 195
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeCredentialSlotInventory",
+      "line": 196
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "aggregateScopeRisks",
+      "line": 197
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeAggregatedScopeRisk",
+      "line": 197
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeTransportObservability",
+      "line": 198
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeHostReferenceHealth",
+      "line": 199
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeConsumerDependencies",
+      "line": 200
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialProvisioningReadiness",
+      "line": 201
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeProvisioningReadiness",
+      "line": 201
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeLifecycleCompleteness",
+      "line": 202
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizePermissionEvidenceCoverage",
+      "line": 203
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeCandidateAssessment",
+      "line": 204
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamExtendedDashboard",
+      "line": 205
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 206
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceDecisionReceipt",
+      "line": 207
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "match",
+      "line": 211
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 212
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceOperationReceipt",
+      "line": 213
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "match",
+      "line": 216
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 219
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 220
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "preserveAuthenticationContext",
+      "line": 221
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 222
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 224
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "includes",
+      "line": 225
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 225
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 227
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 230
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 231
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "preservePermissionEvidence",
+      "line": 232
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 233
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 235
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 236
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "includes",
+      "line": 237
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 237
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 241
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "reobserveBeforeEffect",
+      "line": 243
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 244
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 245
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 246
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "reobserveBeforeEffect",
+      "line": 247
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 248
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 249
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "reobserveBeforeEffect",
+      "line": 250
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 251
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 252
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 255
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyCollisionDomains",
+      "line": 260
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 261
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 262
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 263
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 266
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyNominativeAuthority",
+      "line": 267
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 271
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 272
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 273
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 274
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 277
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceCandidateCheckpoint",
+      "line": 278
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 279
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 280
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyResumeFromParent",
+      "line": 281
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 283
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 284
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 285
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 288
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "justifyDecision",
+      "line": 289
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 291
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 292
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "match",
+      "line": 293
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 294
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 297
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 298
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamFullCoverageDashboard",
+      "line": 299
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 300
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 301
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 302
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamCoverageSummary",
+      "line": 303
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 304
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 305
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 306
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "String",
+      "line": 307
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "from",
+      "line": 307
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "padStart",
+      "line": 307
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceAgentDiagnosticSummary",
+      "line": 308
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 309
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 310
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 311
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 312
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 313
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 316
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 317
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 318
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 319
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 319
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubOidcTechnicalIdentities",
+      "line": 320
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCugInstallationEvidence",
+      "line": 321
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "inventoryFederationSources",
+      "line": 322
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 323
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 324
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "isArray",
+      "line": 325
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 325
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 326
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 328
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 329
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 333
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 334
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "fn",
+      "line": 336
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 337
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "enumerateIdentityProviders",
+      "line": 337
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 338
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "classifyPrincipalTypes",
+      "line": 338
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 339
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "countBindingsByPurpose",
+      "line": 339
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 340
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeBindingStates",
+      "line": 340
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 341
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "extractCredentialSlotRefs",
+      "line": 341
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessCredentialFreshness",
+      "line": 342
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 342
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 343
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "enumerateOidcPolicies",
+      "line": 343
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 344
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectCugMembershipEvidence",
+      "line": 344
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 345
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeOrgAccessFootprint",
+      "line": 345
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 346
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialResources",
+      "line": 346
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeResourceObservationScope",
+      "line": 346
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 347
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "classifyRepositoryVisibility",
+      "line": 347
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialResources",
+      "line": 347
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 348
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "estimateRotationWindows",
+      "line": 348
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 349
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 349
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectHostReachability",
+      "line": 349
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 349
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessDependencyChainDepth",
+      "line": 350
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 350
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 350
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 351
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "estimateImpactRadius",
+      "line": 351
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialChangeImpact",
+      "line": 351
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 351
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 352
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "classifyWorkloadTrustBoundaries",
+      "line": 352
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 353
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "scoreEvidenceCompleteness",
+      "line": 353
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "analyzeEvidenceSourceDiversity",
+      "line": 354
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 354
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 355
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeTransportEvidence",
+      "line": 355
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 356
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "mapStaticWorkloadIdentities",
+      "line": 356
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 357
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "detectReconciliationDrift",
+      "line": 357
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubRegistryCredentialReconciliation",
+      "line": 357
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 358
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectProvisioningDependencies",
+      "line": 358
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 359
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectOperationalReadiness",
+      "line": 359
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessCompliancePosture",
+      "line": 360
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 360
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 361
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "detectPolicyViolations",
+      "line": 361
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 362
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "classifyLifecycleStages",
+      "line": 362
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "aggregateScopeRisks",
+      "line": 363
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 363
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "analyzeSlotUtilization",
+      "line": 364
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 364
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 365
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "validatePermissionEvidenceChain",
+      "line": 365
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessReconciliationCompleteness",
+      "line": 366
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 366
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubRegistryCredentialReconciliation",
+      "line": 366
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 367
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "identifyProvisioningGaps",
+      "line": 367
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 368
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectAccessControlMatrix",
+      "line": 368
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 369
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectSessionTokenScope",
+      "line": 369
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "analyzeTokenDelegation",
+      "line": 370
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 370
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "buildCredentialTimeline",
+      "line": 371
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 371
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "check",
+      "line": 372
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "detectCredentialAnomalies",
+      "line": 372
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "filter",
+      "line": 373
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "values",
+      "line": 373
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "keys",
+      "line": 374
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "entries",
+      "line": 375
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "filter",
+      "line": 375
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "join",
+      "line": 375
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "map",
+      "line": 375
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "ok",
+      "line": 375
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "test",
+      "line": 378
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 379
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialConsumers",
+      "line": 380
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialHostReferences",
+      "line": 381
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "realWorldFixture",
+      "line": 381
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubOidcTechnicalIdentities",
+      "line": 382
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCugInstallationEvidence",
+      "line": 383
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeCredentialSlotInventory",
+      "line": 384
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "aggregateScopeRisks",
+      "line": 385
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeAggregatedScopeRisk",
+      "line": 385
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeTransportObservability",
+      "line": 386
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeHostReferenceHealth",
+      "line": 387
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeConsumerDependencies",
+      "line": 388
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialProvisioningReadiness",
+      "line": 389
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeProvisioningReadiness",
+      "line": 389
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeLifecycleCompleteness",
+      "line": 390
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizePermissionEvidenceCoverage",
+      "line": 391
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialCandidate",
+      "line": 392
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "summarizeCandidateAssessment",
+      "line": 392
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialResources",
+      "line": 395
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialProvisioningReadiness",
+      "line": 396
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubCredentialChangeImpact",
+      "line": 397
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialRotationImpact",
+      "line": 398
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "assessGithubCredentialCandidate",
+      "line": 399
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "projectGithubRegistryCredentialReconciliation",
+      "line": 400
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamHealthDashboard",
+      "line": 401
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamExtendedDashboard",
+      "line": 402
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamCoverageSummary",
+      "line": 403
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "computeIamFullCoverageDashboard",
+      "line": 404
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceDecisionReceipt",
+      "line": 405
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceOperationReceipt",
+      "line": 406
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "preserveAuthenticationContext",
+      "line": 407
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "preservePermissionEvidence",
+      "line": 408
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "reobserveBeforeEffect",
+      "line": 409
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceCandidateCheckpoint",
+      "line": 410
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyCollisionDomains",
+      "line": 411
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "justifyDecision",
+      "line": 412
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyResumeFromParent",
+      "line": 413
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "verifyNominativeAuthority",
+      "line": 414
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "produceAgentDiagnosticSummary",
+      "line": 415
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "inventoryFederationSources",
+      "line": 416
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 419
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "slice",
+      "line": 419
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "stringify",
+      "line": 419
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "equal",
+      "line": 420
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "slice",
+      "line": 420
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "name": "stringify",
+      "line": 420
+    },
+    {
       "path": "tests/infrastructureLifecycleBackupAutomation.test.ts",
       "name": "unit",
       "line": 5
@@ -356893,6 +359172,14 @@
     {
       "test": "tests/iamRegistryRoute.test.ts",
       "source": "src/web/iamCredentialRegistry.ts"
+    },
+    {
+      "test": "tests/iamTerminalCertification.test.ts",
+      "source": "src/github/credentialAccessProjection.ts"
+    },
+    {
+      "test": "tests/iamTerminalCertification.test.ts",
+      "source": "src/github/identityResolution.ts"
     },
     {
       "test": "tests/infrastructureLifecycleBackupAutomation.test.ts",

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "3ef61512bae363509ddd1f0b9ef6405c38c48d4c",
-  "sourceTree": "243ce8ae9805b1d2d60c3a462dade52ecb1abdea",
+  "sourceCommit": "afaacb506a4721cd609db804128c797de6ca01e9",
+  "sourceTree": "51d69504d8818808b66a99643973754288bbd06b",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -5641,6 +5641,12 @@
       "sha": "52140b758f41b9201a847981da363ec17ea949ce",
       "mode": "100644",
       "size": 7474
+    },
+    {
+      "path": "tests/iamTerminalCertification.test.ts",
+      "sha": "93eed0f2802f4343a49d2f0f39484771d5d9ae64",
+      "mode": "100644",
+      "size": 24818
     },
     {
       "path": "tests/infrastructureLifecycleBackupAutomation.test.ts",
