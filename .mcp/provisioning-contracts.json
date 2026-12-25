@@ -303,6 +303,14 @@
       "class": "PROJECT_BOUND"
     },
     {
+      "name": "github_add_labels",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_create_branch",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -330,6 +338,22 @@
         "exact head SHA re-read before the write",
         "non-force reference update",
         "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
+      ]
+    },
+    {
+      "name": "github_create_issue",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_create_issue_comment",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
       ]
     },
     {
@@ -628,6 +652,14 @@
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
       "note": "Pull request review lifecycle."
+    },
+    {
+      "name": "github_update_issue",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
     },
     {
       "name": "github_update_pr_metadata",

@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "92c72dcd55e12c755fc1a7cc5c89403333e2ca3060965fe767e06be9d40a65b1",
-  "registeredToolCount": 216,
+  "catalogueDigest": "475698674ff7e470fd3d2763a721a40c4eef9419a6ab8d82eef9ae875e312892",
+  "registeredToolCount": 220,
   "readOnlyToolCount": 155,
-  "writeToolCount": 61,
+  "writeToolCount": 65,
   "resourceCount": 2,
   "tools": [
     {
@@ -659,6 +659,57 @@
       "contractDigest": "472170dd3a2088b679a37a1a17b377da673c49f45e8ebec43666622b3b9a8c51"
     },
     {
+      "name": "github_add_labels",
+      "title": null,
+      "description": "Adds labels to an issue or pull request without removing existing ones.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "labels": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c98e7fd34840335eb24ed0014ac0ab02717872171533a01e6fba8476c54d225e"
+    },
+    {
       "name": "github_compare_refs",
       "title": null,
       "description": "Compare en lecture deux références GitHub et retourne les écarts sans patch brut.",
@@ -833,6 +884,119 @@
         "additionalProperties": false
       },
       "contractDigest": "efd3eaee0754beadc90e7ef67907fc32b9bbebb293c091c425ce107dd3652f7d"
+    },
+    {
+      "name": "github_create_issue",
+      "title": null,
+      "description": "Creates an issue in the governed repository.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "labels": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          "assignees": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 39
+            }
+          },
+          "milestone": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6f8a01d8d830565c4ba6860ac74921c14e19263265237967731c24ac9b8f672c"
+    },
+    {
+      "name": "github_create_issue_comment",
+      "title": null,
+      "description": "Adds a comment to an issue or pull request.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "34f3d3ac6a11321ddfd94b054f08f3862d3a4436dd75c5becb8a858c79f8213f"
     },
     {
       "name": "github_create_or_update_file",
@@ -2979,6 +3143,85 @@
         "additionalProperties": false
       },
       "contractDigest": "2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de"
+    },
+    {
+      "name": "github_update_issue",
+      "title": null,
+      "description": "Updates an existing issue (title, body, state, labels, assignees, milestone).",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "labels": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          "assignees": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 39
+            }
+          },
+          "milestone": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e7bda190b475c1267a82c485288ef70369a3128913e011526a69f70013c68f32"
     },
     {
       "name": "github_update_pr_metadata",
