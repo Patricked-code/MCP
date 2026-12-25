@@ -1411,6 +1411,198 @@
       "resourceTypes": [
         "DOMAIN_BINDING"
       ]
+    },
+    {
+      "name": "mcp_repo_provisioning_evaluate",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_repo_provisioning_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_repo_provisioning_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_repo_provisioning_profiles",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_repo_provisioning_apply",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_repo_provisioning_decommission",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_monitor_summary",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_history",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_health",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_register",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_record",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_monitor_probe_remove",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_machine_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_machine_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_attest",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_machine_register",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_machine_heartbeat",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_create",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_suspend",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_executor_terminate",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
     }
   ],
   "contracts": [

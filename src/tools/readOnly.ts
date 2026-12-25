@@ -45,6 +45,9 @@ import { registerRetentionPolicyTools } from './retentionPolicyTools.js';
 import { registerDomainBindingReadTools } from './domainBindingTools.js';
 import { registerGitSyncReadTools } from './gitSyncCapability.js';
 import { registerGitBranchCommitCapabilityTools } from './gitBranchCommitCapability.js';
+import { registerRepositoryProvisioningReadTools } from './repositoryProvisioningTools.js';
+import { registerSyntheticMonitorReadTools } from './syntheticMonitorTools.js';
+import { registerBoundedExecutorReadTools } from './boundedExecutorTools.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -152,4 +155,7 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerDomainBindingReadTools(server);
   registerGitSyncReadTools(server);
   registerGitBranchCommitCapabilityTools(server);
+  registerRepositoryProvisioningReadTools(server);
+  registerSyntheticMonitorReadTools(server);
+  registerBoundedExecutorReadTools(server);
 }

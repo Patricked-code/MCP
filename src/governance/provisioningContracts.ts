@@ -123,7 +123,7 @@ export const ProvisioningPolicySchema = z.object({
     neverConsent: z.array(ConstantSchema).min(1).max(12)
   }).strict(),
   classes: z.record(PrimitiveClassSchema, Text(400)),
-  primitives: z.array(PrimitiveSchema).min(1).max(200),
+  primitives: z.array(PrimitiveSchema).min(1).max(300),
   contracts: z.array(ContractSchema).min(1).max(PROVISIONING_RESOURCE_TYPES.length)
 }).strict();
 

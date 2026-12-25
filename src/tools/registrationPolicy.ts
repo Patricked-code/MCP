@@ -82,7 +82,17 @@ export const WRITE_SCOPED_TOOL_NAMES = new Set<string>([
   'sadiaaf_restore_quarantine_s1',
   'sadiaaf_search_code_s1',
   'mcp_git_fast_forward',
-  'mcp_domain_binding_apply'
+  'mcp_domain_binding_apply',
+  'mcp_repo_provisioning_apply',
+  'mcp_repo_provisioning_decommission',
+  'mcp_monitor_probe_register',
+  'mcp_monitor_probe_record',
+  'mcp_monitor_probe_remove',
+  'mcp_executor_machine_register',
+  'mcp_executor_machine_heartbeat',
+  'mcp_executor_create',
+  'mcp_executor_suspend',
+  'mcp_executor_terminate'
 ]);
 
 export const ALL_SCOPED_TOOL_NAMES = new Set<string>([
