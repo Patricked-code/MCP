@@ -8,6 +8,9 @@ import { renderToolInspector, toolInspectorCss, buildToolInspectorData } from '.
 import { renderPrCiCenter, prCiCss, type PrCiInventory } from './cockpitPrCi.js';
 import { renderProjectReality, projectRealityCss, type ProjectRealityInventory } from './cockpitProjectReality.js';
 import { renderDeploymentsCenter, deploymentsCss, type DeploymentInventory } from './cockpitDeployments.js';
+import { renderGovernanceCenterPanel, type GovernanceCenterData } from './cockpitGovernanceCenter.js';
+import { renderObservabilityPanel, collectResourceMetrics, projectResourceExhaustion, deriveAlerts, type ObservabilitySnapshot } from './cockpitObservability.js';
+import { renderActionPipelinePanel, type ActionPipelineData } from './cockpitActionPipeline.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -61,6 +64,9 @@ export type CockpitInventory = {
   prCi?: PrCiInventory;
   projectReality?: ProjectRealityInventory;
   deployments?: DeploymentInventory;
+  governanceCenter?: GovernanceCenterData;
+  observability?: ObservabilitySnapshot;
+  actionPipeline?: ActionPipelineData;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -200,6 +206,9 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#pr-ci">PR &amp; CI</a>
       <a href="#project-reality">Projet</a>
       <a href="#deployments">Déploiements</a>
+      <a href="#governance-center">Gouvernance</a>
+      <a href="#observability">Observabilité</a>
+      <a href="#action-pipeline">Pipeline</a>
       <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
@@ -276,6 +285,30 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
     ${renderProjectReality(unavailable ? null : inv.projectReality ?? null)}
 
     ${renderDeploymentsCenter(unavailable ? null : inv.deployments ?? null)}
+
+    ${renderGovernanceCenterPanel(inv?.governanceCenter ?? {
+      observedAt: inv?.generatedAt ?? new Date().toISOString(),
+      principal: null,
+      oauthStates: [],
+      capabilityReality: [],
+      writeScopeEnforcement: 'off',
+      activeSessions: inv?.sessions?.active ?? 0,
+      activeLocks: inv?.locks?.active ?? 0,
+      pendingTasks: inv?.tasks?.total ?? 0
+    })}
+
+    ${renderObservabilityPanel(inv?.observability ?? {
+      observedAt: inv?.generatedAt ?? new Date().toISOString(),
+      metrics: [],
+      forecasts: [],
+      alerts: []
+    })}
+
+    ${renderActionPipelinePanel(inv?.actionPipeline ?? {
+      observedAt: inv?.generatedAt ?? new Date().toISOString(),
+      actions: [],
+      stats: { total: 0, pending: 0, executing: 0, completed: 0, failed: 0, rejected: 0 }
+    })}
 
     <section id="tracing">
       <h2>Trace Evidence</h2>

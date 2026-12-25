@@ -16,6 +16,12 @@ export type CapabilityGroupId =
   | 'infrastructure.s2'
   | 'git.sync'
   | 'git.branch-commit'
+  | 'mcp.tracing'
+  | 'mcp.retention'
+  | 'mcp.domain-binding'
+  | 'mcp.provisioning'
+  | 'mcp.monitoring'
+  | 'mcp.executor'
   | 'uncategorized';
 
 export type CapabilityGroup = {
@@ -288,6 +294,43 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['nigeria_deploy_s2', 'infrastructure.s2'],
   ['nigeria_patch_file_s2', 'infrastructure.s2'],
   ['nigeria_project_status_s2', 'infrastructure.s2'],
+
+  ['mcp_journal_trace_start', 'mcp.tracing'],
+  ['mcp_journal_trace_phase', 'mcp.tracing'],
+  ['mcp_journal_trace_complete', 'mcp.tracing'],
+  ['mcp_journal_trace_get', 'mcp.tracing'],
+
+  ['mcp_evaluate_retention', 'mcp.retention'],
+  ['mcp_retention_policy_summary', 'mcp.retention'],
+
+  ['mcp_domain_binding_get', 'mcp.domain-binding'],
+  ['mcp_domain_binding_list', 'mcp.domain-binding'],
+  ['mcp_domain_binding_evaluate', 'mcp.domain-binding'],
+  ['mcp_domain_binding_apply', 'mcp.domain-binding'],
+  ['mcp_repo_provisioning_evaluate', 'mcp.provisioning'],
+  ['mcp_repo_provisioning_get', 'mcp.provisioning'],
+  ['mcp_repo_provisioning_list', 'mcp.provisioning'],
+  ['mcp_repo_provisioning_profiles', 'mcp.provisioning'],
+  ['mcp_repo_provisioning_apply', 'mcp.provisioning'],
+  ['mcp_repo_provisioning_decommission', 'mcp.provisioning'],
+  ['mcp_monitor_summary', 'mcp.monitoring'],
+  ['mcp_monitor_probe_get', 'mcp.monitoring'],
+  ['mcp_monitor_probe_list', 'mcp.monitoring'],
+  ['mcp_monitor_probe_history', 'mcp.monitoring'],
+  ['mcp_monitor_probe_health', 'mcp.monitoring'],
+  ['mcp_monitor_probe_register', 'mcp.monitoring'],
+  ['mcp_monitor_probe_record', 'mcp.monitoring'],
+  ['mcp_monitor_probe_remove', 'mcp.monitoring'],
+  ['mcp_executor_machine_get', 'mcp.executor'],
+  ['mcp_executor_machine_list', 'mcp.executor'],
+  ['mcp_executor_get', 'mcp.executor'],
+  ['mcp_executor_list', 'mcp.executor'],
+  ['mcp_executor_attest', 'mcp.executor'],
+  ['mcp_executor_machine_register', 'mcp.executor'],
+  ['mcp_executor_machine_heartbeat', 'mcp.executor'],
+  ['mcp_executor_create', 'mcp.executor'],
+  ['mcp_executor_suspend', 'mcp.executor'],
+  ['mcp_executor_terminate', 'mcp.executor'],
 ]);
 
 const GROUP_TITLES: ReadonlyMap<CapabilityGroupId, string> = new Map([
@@ -308,6 +351,12 @@ const GROUP_TITLES: ReadonlyMap<CapabilityGroupId, string> = new Map([
   ['infrastructure.s2', 'Infrastructure S2'],
   ['git.sync', 'Git Sync / Fetch / Fast-Forward'],
   ['git.branch-commit', 'Git Branch / Commit / State'],
+  ['mcp.tracing', 'MCP Tracing / Journal'],
+  ['mcp.retention', 'MCP Retention Policy'],
+  ['mcp.domain-binding', 'MCP Domain Binding'],
+  ['mcp.provisioning', 'MCP Repository Provisioning'],
+  ['mcp.monitoring', 'MCP Synthetic Monitoring'],
+  ['mcp.executor', 'MCP Bounded Executor'],
   ['uncategorized', 'Uncategorized'],
 ]);
 

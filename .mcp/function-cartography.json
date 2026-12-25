@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "60b9bf2601006b1b7abaa80a729819d0f73408d2f84d6e3a4b75d37a030bb926",
-  "registeredToolCount": 244,
-  "readOnlyToolCount": 165,
-  "writeToolCount": 79,
+  "catalogueDigest": "a55f03fb030634122aef8d1cf2e1c77427286c4867617bf7c80975ac32fc8179",
+  "registeredToolCount": 278,
+  "readOnlyToolCount": 188,
+  "writeToolCount": 90,
   "resourceCount": 2,
   "tools": [
     {
@@ -5535,6 +5535,132 @@
       "contractDigest": "5a086228eb558e43e94390788eb5557ce1c891e417002d198eaacd338649b507"
     },
     {
+      "name": "mcp_domain_binding_apply",
+      "title": null,
+      "description": "Apply a domain binding after evaluation. Only binds if the evaluation returned BIND.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to bind"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Project ID to bind to"
+          },
+          "consentRef": {
+            "type": "string",
+            "description": "Consent reference"
+          },
+          "existingAuthorities": {
+            "description": "Existing domain authorities",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "domain",
+          "projectId",
+          "consentRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c7ea1abaed91c948498a53741dc26a6ebbc3e9a366d181a50ebc7d1091573491"
+    },
+    {
+      "name": "mcp_domain_binding_evaluate",
+      "title": null,
+      "description": "Evaluate a domain binding request without applying it. Returns BIND/REJECT/CONFLICT/ALREADY_BOUND.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to bind"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Project ID to bind to"
+          },
+          "consentRef": {
+            "type": "string",
+            "description": "Consent reference"
+          },
+          "existingAuthorities": {
+            "description": "Existing domain authorities",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "domain",
+          "projectId",
+          "consentRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9a1602fae27c7b1820bf90ec53e56b1b579476b23f74286bd4892326b54f3888"
+    },
+    {
+      "name": "mcp_domain_binding_get",
+      "title": null,
+      "description": "Get the current binding status for a domain.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The domain to look up"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3309f44c0656d9f66a7d2e4aa325a1e414839b705861b5ba5067aeb27f0a71ef"
+    },
+    {
+      "name": "mcp_domain_binding_list",
+      "title": null,
+      "description": "List all current domain bindings.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "825d683651770ebf91de97dfd518b718f875d1e39c149e2d31472a7e241f0a73"
+    },
+    {
       "name": "mcp_e2_activate",
       "title": null,
       "description": "E2 EXTERNAL_GOVERNED_RECOVERY : automatiquement observer S1/GitHub; si divergence, demarrer mcp_reconcile_s1_to_main dans les limites de la gouvernance; si tout est aligne, poursuivre E2. Aucun effet E1.",
@@ -5719,6 +5845,362 @@
         "additionalProperties": false
       },
       "contractDigest": "7d00fde37459086327ae7d7673dcf8af71955dae9fd7f5998b674100048290a8"
+    },
+    {
+      "name": "mcp_evaluate_retention",
+      "title": null,
+      "description": "Evaluate the retention policy for a resource: class (LIVE_CRITICAL/RECOVERY_POINT/LEGAL_HOLD/STANDARD/EPHEMERAL), days, deletability.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resourcePath": {
+            "type": "string",
+            "description": "The resource path to evaluate"
+          },
+          "chainDependencies": {
+            "description": "Chain dependency paths",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legalHoldRef": {
+            "description": "Legal hold reference if any",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "resourcePath"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d0fcf2bf48c0e850331fca49368c5fc27eee3262525f3843ca973dcecb6c0253"
+    },
+    {
+      "name": "mcp_executor_attest",
+      "title": null,
+      "description": "Attest a bounded executor - verify bounds and machine health",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "executorId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "executorId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "ab5fa1a689ca17ccfa560fba2cc27ad3d66d5b488e9fe7ed67a24bdc60a9387f"
+    },
+    {
+      "name": "mcp_executor_create",
+      "title": null,
+      "description": "Create a bounded executor on a registered machine",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "executorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "machineId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "maxConcurrentTasks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "maxMemoryMb": {
+                "type": "integer",
+                "minimum": 64,
+                "maximum": 65536
+              },
+              "maxCpuPercent": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "allowedOperations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "deniedOperations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxExecutionSeconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 86400
+              }
+            },
+            "required": [
+              "maxConcurrentTasks",
+              "maxMemoryMb",
+              "maxCpuPercent",
+              "allowedOperations",
+              "deniedOperations",
+              "maxExecutionSeconds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "executorId",
+          "machineId",
+          "bounds"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f013b3d631f8cd3138a600007c588d5ba6df88d4591c80dfac67e855de051c17"
+    },
+    {
+      "name": "mcp_executor_get",
+      "title": null,
+      "description": "Get a bounded executor by ID",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "executorId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "executorId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "1be6142b6bba25b71a1a8053cf75fd1d867de3ebb4be563deced0099d2fefdcb"
+    },
+    {
+      "name": "mcp_executor_list",
+      "title": null,
+      "description": "List all bounded executors",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "a1c6b787bd203f644eb591f3d33d9eb7361b945671b4192d00d3f565372fc3d9"
+    },
+    {
+      "name": "mcp_executor_machine_get",
+      "title": null,
+      "description": "Get a registered machine identity",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "machineId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "machineId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "40b51894e8f9d15773a9aca98dedb2182be3b0d2918329fbc57d5b4b212bf165"
+    },
+    {
+      "name": "mcp_executor_machine_heartbeat",
+      "title": null,
+      "description": "Refresh machine heartbeat",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "machineId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "machineId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "8550dad29151b94fc2a930ad680fc5628d1dce31f22a04704c4e69d87aec71af"
+    },
+    {
+      "name": "mcp_executor_machine_list",
+      "title": null,
+      "description": "List all registered machines",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "e7b94eddcbaa3faed69f502c64a400fcd1f325602a3f726c2c0063d6a7de28b1"
+    },
+    {
+      "name": "mcp_executor_machine_register",
+      "title": null,
+      "description": "Register a machine identity",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "machineId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "hostname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "fingerprint": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "machineId",
+          "hostname",
+          "platform",
+          "fingerprint",
+          "capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "934dbd0e8b1215779a39ca026fc4e627257ca4b27da6eaba64e647ba2fa2a64b"
+    },
+    {
+      "name": "mcp_executor_suspend",
+      "title": null,
+      "description": "Suspend a bounded executor",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "executorId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "executorId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "992a00b6fea848d0e769628fcc76d513974288bbff1028fc79baae9bde3a9edf"
+    },
+    {
+      "name": "mcp_executor_terminate",
+      "title": null,
+      "description": "Terminate a bounded executor",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "executorId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "executorId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "378c11efe0ab20986be81240045b04136246f8646cd1fca11bfd7b5748d29dfd"
     },
     {
       "name": "mcp_get_capability_catalogue",
@@ -6619,6 +7101,152 @@
       "contractDigest": "b13dc4f851bd5c8f53f1a9a231655dfe7bf66cfa9c1edacd6ad98d2896218980"
     },
     {
+      "name": "mcp_journal_trace_complete",
+      "title": null,
+      "description": "Complete and finalize a journal trace, returning the full correlation with all phases and summary.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to complete"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5a4ca4621fd85c81577bac883c509eb8bfdcc01522cd6d681d51e9af40df1c70"
+    },
+    {
+      "name": "mcp_journal_trace_get",
+      "title": null,
+      "description": "Get the current state of an active journal trace without completing it.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to inspect"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c0544afe9b929eecb794d4cba3bf33ba4443e0acc1f640bc65f68de62ee1aaef"
+    },
+    {
+      "name": "mcp_journal_trace_phase",
+      "title": null,
+      "description": "Record a phase in an active journal trace with automatic secret redaction.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "CLIENT_REQUEST",
+              "AUTH_CHECK",
+              "MCP_DISPATCH",
+              "TOOL_EXECUTION",
+              "GOVERNANCE_CHECK",
+              "SERVICE_CALL",
+              "UPSTREAM_REQUEST",
+              "RESPONSE"
+            ]
+          },
+          "operation": {
+            "type": "string",
+            "description": "Operation name"
+          },
+          "attributes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "ERROR",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "traceId",
+          "phase",
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a64388d607e894569e0b3ebd60cf75643c84ad5232622a9329a743ddb7ccbe5c"
+    },
+    {
+      "name": "mcp_journal_trace_start",
+      "title": null,
+      "description": "Start a new journal trace spanning client→auth→MCP→tool→governance→service→upstream→response.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "provenance": {
+            "type": "string",
+            "description": "Origin of the trace (e.g., tool name, request ID)"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2f6402783ab17da9967dac895090aa25078d9391f0a67f3dd0cdd9d6964c26c7"
+    },
+    {
       "name": "mcp_list_governed_sessions",
       "title": null,
       "description": "Liste uniquement les governed sessions visibles par l’identité courante.",
@@ -6683,6 +7311,271 @@
         "additionalProperties": false
       },
       "contractDigest": "cc1e54e7c6d24dad04f5a49ab2db3a95a3acd7f1bc45854d4489ffc4e3b8b392"
+    },
+    {
+      "name": "mcp_monitor_probe_get",
+      "title": null,
+      "description": "Get a specific monitor probe",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "probeId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6ad87b81e4c847034eeaa2e5bd237484f7abe5c800c3c5476d114cf14cba631a"
+    },
+    {
+      "name": "mcp_monitor_probe_health",
+      "title": null,
+      "description": "Evaluate probe health from recent results",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "windowSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "probeId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "836481ce5ebae9beb11f587cbc9d86524b3dd55fc459137f2a4232d49d856dff"
+    },
+    {
+      "name": "mcp_monitor_probe_history",
+      "title": null,
+      "description": "Get probe result history",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "probeId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "b79a23f850ac9b77bba002ca26ec1b139edc063588f29a1c9a701847981bbfca"
+    },
+    {
+      "name": "mcp_monitor_probe_list",
+      "title": null,
+      "description": "List all monitor probes",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "cc1d1802dd5fa2af48424e0c2cc161913b9a486401d252e06e3eaffbe56d8c29"
+    },
+    {
+      "name": "mcp_monitor_probe_record",
+      "title": null,
+      "description": "Record a probe result",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UP",
+              "DOWN",
+              "DEGRADED",
+              "TIMEOUT",
+              "UNKNOWN"
+            ]
+          },
+          "responseTimeMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "statusCode": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "probeId",
+          "status",
+          "responseTimeMs"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "cbe22d35eda6a45d8d594db00f61efdf3ae04df72982b13fa4a3e3f983ab2305"
+    },
+    {
+      "name": "mcp_monitor_probe_register",
+      "title": null,
+      "description": "Register a new synthetic monitor probe",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "HTTP",
+              "TCP",
+              "MCP_TOOL",
+              "PROCESS"
+            ]
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 3600
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 30000
+          },
+          "expectedStatus": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "expectedPattern": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "target",
+          "type",
+          "intervalSeconds",
+          "timeoutMs",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "87dd5ef3707196ae111a74a2c5107b11f563f5cefecf4a7f212e8ee622990a66"
+    },
+    {
+      "name": "mcp_monitor_probe_remove",
+      "title": null,
+      "description": "Remove a monitor probe",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "probeId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "probeId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3162ce74782e81191d1c83b123054d3f66965b291d2f0a17769e72deff7f5316"
+    },
+    {
+      "name": "mcp_monitor_summary",
+      "title": null,
+      "description": "Get synthetic monitor summary with all probes and status",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "2d574cf4c1213b378000a4da17aeb383640086375e33f482bef82b4c4e17aad7"
     },
     {
       "name": "mcp_oauth_correlation_lookup",
@@ -7259,6 +8152,236 @@
       "contractDigest": "f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944"
     },
     {
+      "name": "mcp_repo_provisioning_apply",
+      "title": null,
+      "description": "Provision a new repository with governance controls",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "internal",
+              "public"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "governanceProfile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "sensitive",
+              "experimental",
+              "infrastructure"
+            ]
+          },
+          "requiredChecks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requestedBy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "owner",
+          "visibility",
+          "purpose",
+          "governanceProfile",
+          "requestedBy"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f1c5dd324bc5fc42fc34b23f89bfc695d70f9700b1d31df2d6363c3ae19755e5"
+    },
+    {
+      "name": "mcp_repo_provisioning_decommission",
+      "title": null,
+      "description": "Decommission a provisioned repository",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "owner",
+          "name",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "4ace6bd37bd8d536241761bbfdbef7bbe497521a5f58b7edff8e711d1136aeda"
+    },
+    {
+      "name": "mcp_repo_provisioning_evaluate",
+      "title": null,
+      "description": "Evaluate a repository provisioning request without executing it",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "private",
+              "internal",
+              "public"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "governanceProfile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "sensitive",
+              "experimental",
+              "infrastructure"
+            ]
+          },
+          "requestedBy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "owner",
+          "visibility",
+          "purpose",
+          "governanceProfile",
+          "requestedBy"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "22b4a793d9e526918c35974a17a88b22d5d9d92030be8027823d8a1c0968953d"
+    },
+    {
+      "name": "mcp_repo_provisioning_get",
+      "title": null,
+      "description": "Get a provisioned repository by owner and name",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "owner",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "13804065a7cfe518900133891d5342ae45c860304d95b06fdb70fc456212a567"
+    },
+    {
+      "name": "mcp_repo_provisioning_list",
+      "title": null,
+      "description": "List all provisioned repositories",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "2522fbd1f6d36b5a68d88e4d3dd3c91c696e7cf03c5af44103fb1fdf64c63461"
+    },
+    {
+      "name": "mcp_repo_provisioning_profiles",
+      "title": null,
+      "description": "List available governance profiles",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "4ddc26d0fbeb6c26f7daabf11075333070d105413a2be41fc70fcba1b2bf366a"
+    },
+    {
       "name": "mcp_resource_classification_summary",
       "title": null,
       "description": "Summarizes resource classifications: counts by class and ownership, total size, deletable and protected counts.",
@@ -7448,6 +8571,59 @@
         "additionalProperties": false
       },
       "contractDigest": "b1ee78a7a1316777603912a064500d3b3e00938eec8abe64ab0f8db168a38d21"
+    },
+    {
+      "name": "mcp_retention_policy_summary",
+      "title": null,
+      "description": "Summarize retention policies for a set of resources: counts by class, undeletable, legal holds, recovery points.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "chainDependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "legalHoldRef": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Resources to evaluate"
+          }
+        },
+        "required": [
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "eee7f8d98681f9341d26578c6b1738e6af141dc19e6285b601e8b0dfa7e9e3e1"
     },
     {
       "name": "mcp_runtime_image_attestation_s1",

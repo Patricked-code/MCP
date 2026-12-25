@@ -11,6 +11,10 @@ import { registerSadiaafScopedTools } from './sadiaafScoped.js';
 import { registerGithubLifecycleWriteTools } from './githubLifecycle.js';
 import { registerPleskPreviewTool } from './pleskProvisioning.js';
 import { registerGitSyncWriteTools } from './gitSyncCapability.js';
+import { registerDomainBindingWriteTools } from './domainBindingTools.js';
+import { registerRepositoryProvisioningWriteTools } from './repositoryProvisioningTools.js';
+import { registerSyntheticMonitorWriteTools } from './syntheticMonitorTools.js';
+import { registerBoundedExecutorWriteTools } from './boundedExecutorTools.js';
 import {
   assertScopedWriteToolsEnabled,
   assertSelectOnlyQuery,
@@ -445,4 +449,8 @@ node ${shellQuote(script)} ${quotedArgs}`;
   registerMcpSelfWriteTools(server);
   registerS2LeafCleanupWriteTools(server);
   registerGitSyncWriteTools(server);
+  registerDomainBindingWriteTools(server);
+  registerRepositoryProvisioningWriteTools(server);
+  registerSyntheticMonitorWriteTools(server);
+  registerBoundedExecutorWriteTools(server);
 }
