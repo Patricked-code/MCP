@@ -894,6 +894,63 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
+  server.tool('github_get_issue_comments', 'Returns comments on an issue or pull request, bounded to 100.', {
+    ...repoSchema,
+    issueNumber: z.number().int().min(1)
+  }, async ({ organization, repository, issueNumber }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/issues/${issueNumber}/comments?per_page=100`);
+    return respond(listProjection(raw, (entry) => {
+      const c = object(entry);
+      return {
+        id: number(c?.id),
+        user: actor(c?.user),
+        body: (string(c?.body) ?? '').slice(0, 8192),
+        createdAt: string(c?.created_at),
+        updatedAt: string(c?.updated_at)
+      };
+    }));
+  });
+
+  server.tool('github_get_pull_request_files', 'Returns the list of files changed in a pull request, bounded to 300.', {
+    ...repoSchema,
+    pullRequestNumber: PullRequestSchema
+  }, async ({ organization, repository, pullRequestNumber }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}/files?per_page=100`);
+    return respond(listProjection(raw, (entry) => {
+      const f = object(entry);
+      return {
+        sha: string(f?.sha),
+        filename: string(f?.filename),
+        status: string(f?.status),
+        additions: number(f?.additions),
+        deletions: number(f?.deletions),
+        changes: number(f?.changes)
+      };
+    }));
+  });
+
+  server.tool('github_get_teams', 'Returns the teams in the configured organization, bounded to 100.', {
+    organization: OrganizationSchema.optional()
+  }, async ({ organization }) => {
+    const org = assertOrg(organization ?? dependencies.configuredOrg, dependencies.configuredOrg);
+    const raw = await get(dependencies, `orgs/${encodeURIComponent(org)}/teams?per_page=100`);
+    return respond(listProjection(raw, (entry) => {
+      const t = object(entry);
+      return {
+        id: number(t?.id),
+        name: string(t?.name),
+        slug: string(t?.slug),
+        description: (string(t?.description) ?? '').slice(0, 500),
+        privacy: string(t?.privacy),
+        permission: string(t?.permission),
+        membersCount: number(t?.members_count),
+        reposCount: number(t?.repos_count)
+      };
+    }));
+  });
+
   server.tool('github_get_labels', 'Returns the labels of a repository. Read-only.', repoSchema, async ({ organization, repository }) => {
     const org = assertOrg(organization, dependencies.configuredOrg);
     const raw = await get(dependencies, `${endpointRepo(org, repository)}/labels?per_page=100`);

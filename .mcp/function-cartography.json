@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "f11958e4184b16f57b8056697d5b7cce9ab7994a4bfa2346eae46d879043c3f7",
-  "registeredToolCount": 213,
-  "readOnlyToolCount": 152,
+  "catalogueDigest": "92c72dcd55e12c755fc1a7cc5c89403333e2ca3060965fe767e06be9d40a65b1",
+  "registeredToolCount": 216,
+  "readOnlyToolCount": 155,
   "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
@@ -1447,6 +1447,46 @@
       "contractDigest": "73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a"
     },
     {
+      "name": "github_get_issue_comments",
+      "title": null,
+      "description": "Returns comments on an issue or pull request, bounded to 100.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "75bb12d2b609d50ad51b1acd68b1ac7da4c33d9270df38d4e6defb3fd728e2e9"
+    },
+    {
       "name": "github_get_issue_detail",
       "title": null,
       "description": "Returns full detail of a single issue including body and assignees.",
@@ -1680,6 +1720,46 @@
         "additionalProperties": false
       },
       "contractDigest": "a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7"
+    },
+    {
+      "name": "github_get_pull_request_files",
+      "title": null,
+      "description": "Returns the list of files changed in a pull request, bounded to 300.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "4e116c7c0a163b064710ec5971a708456d3ef852ddcbd946c2464729a7e0afc0"
     },
     {
       "name": "github_get_pull_request_reviews",
@@ -2127,6 +2207,30 @@
         "additionalProperties": false
       },
       "contractDigest": "839e51a705ba5118f9fb3731f5f93a6445ecc0fbec87cbe2a8cb2c3358c6bd7b"
+    },
+    {
+      "name": "github_get_teams",
+      "title": null,
+      "description": "Returns the teams in the configured organization, bounded to 100.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "816f59d8d69b7647b8d8a8d2a0cd901e1641462851aba612c68f6858d5eff8a7"
     },
     {
       "name": "github_get_tree",
