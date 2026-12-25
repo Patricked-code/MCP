@@ -91,7 +91,7 @@ export function getSyntheticMonitorSummary(): MonitorSummary {
 
   const probeDetails = probes.map(p => {
     const history = probeHistory.get(p.id) ?? [];
-    const lastResult = history.length > 0 ? history[history.length - 1] : null;
+    const lastResult: ProbeResult | null = history.length > 0 ? history[history.length - 1]! : null;
     if (!lastResult) { unknown++; }
     else if (lastResult.status === 'UP') { up++; }
     else if (lastResult.status === 'DOWN') { down++; }
