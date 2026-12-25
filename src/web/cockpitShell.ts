@@ -3,6 +3,7 @@ import { escapeHtml, display } from './escapeHtml.js';
 import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explorerCss, type ExplorerData, type SessionEntry, type TaskEntry, type LockEntry, type NextWorkProjection } from './cockpitExplorers.js';
 import { renderIamCockpit, iamCockpitCss, type IamInventory } from './cockpitIam.js';
 import { renderInfraCockpit, infraCockpitCss, type InfraInventory } from './cockpitInfra.js';
+import { renderProgramExplorer, programExplorerCss, loadProgramSummary } from './cockpitProgram.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -168,7 +169,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}</style>
+  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -212,6 +213,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <div class="wt-cockpit-grid">
         ${programSection}
       </div>
+      ${renderProgramExplorer(loadProgramSummary())}
     </section>
 
     <section id="sessions">
