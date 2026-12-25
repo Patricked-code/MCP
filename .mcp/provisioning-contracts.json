@@ -427,6 +427,14 @@
       ]
     },
     {
+      "name": "github_get_issue_comments",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_get_issue_detail",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
@@ -474,6 +482,14 @@
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
       "note": "Org profile and settings (TB-W3-GGCC-GH-ORG)"
+    },
+    {
+      "name": "github_get_pull_request_files",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
     },
     {
       "name": "github_get_release_detail",
@@ -533,6 +549,11 @@
       "resourceTypes": [
         "REPOSITORY"
       ]
+    },
+    {
+      "name": "github_get_teams",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE"
     },
     {
       "name": "github_get_webhook_deliveries",
