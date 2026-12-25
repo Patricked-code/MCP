@@ -14,6 +14,8 @@ export type CapabilityGroupId =
   | 'mcp.governance'
   | 'infrastructure.s1'
   | 'infrastructure.s2'
+  | 'git.sync'
+  | 'git.branch-commit'
   | 'uncategorized';
 
 export type CapabilityGroup = {
@@ -92,6 +94,16 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['mcp_git_diff_bounded', 'mcp.lifecycle'],
   ['mcp_git_file_at_ref', 'mcp.lifecycle'],
   ['mcp_git_compare_refs', 'mcp.lifecycle'],
+
+  ['mcp_git_fetch_compare', 'git.sync'],
+  ['mcp_git_fast_forward', 'git.sync'],
+  ['mcp_git_remote_verify', 'git.sync'],
+
+  ['mcp_git_branch_list', 'git.branch-commit'],
+  ['mcp_git_stash_list', 'git.branch-commit'],
+  ['mcp_git_tag_list', 'git.branch-commit'],
+  ['mcp_git_commit_detail', 'git.branch-commit'],
+  ['mcp_git_merge_base', 'git.branch-commit'],
   ['mcp_acknowledge_governed_context', 'mcp.governance'],
   ['mcp_acquire_governed_lock', 'mcp.governance'],
   ['mcp_attest_client_tool_surface', 'mcp.governance'],
@@ -249,6 +261,8 @@ const GROUP_TITLES: ReadonlyMap<CapabilityGroupId, string> = new Map([
   ['mcp.governance', 'MCP Governance'],
   ['infrastructure.s1', 'Infrastructure S1'],
   ['infrastructure.s2', 'Infrastructure S2'],
+  ['git.sync', 'Git Sync / Fetch / Fast-Forward'],
+  ['git.branch-commit', 'Git Branch / Commit / State'],
   ['uncategorized', 'Uncategorized'],
 ]);
 

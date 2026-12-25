@@ -912,6 +912,78 @@
       "resourceTypes": [
         "PROJECT_RUNTIME"
       ]
+    },
+    {
+      "name": "mcp_git_fetch_compare",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git fetch and compare local vs remote (TB-W3-GGCC-GIT-SYNC)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_fast_forward",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND",
+      "note": "Git fast-forward local branch (TB-W3-GGCC-GIT-SYNC)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_remote_verify",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git remote URL and connectivity verification (TB-W3-GGCC-GIT-SYNC)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_branch_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git branch listing with HEAD (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_stash_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git stash listing (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_tag_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git tag listing (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_commit_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git commit detail with stats (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_merge_base",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Git merge-base between two refs (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
     }
   ],
   "contracts": [

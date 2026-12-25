@@ -36,6 +36,8 @@ import { registerIamCapabilityReadTools } from './iamCapabilities.js';
 import { registerGgccCoverageTools } from './ggccCoverage.js';
 import { registerGitReadCapabilityTools } from './gitReadCapability.js';
 import { registerOAuthCorrelationTools } from './oauthCorrelation.js';
+import { registerGitSyncReadTools } from './gitSyncCapability.js';
+import { registerGitBranchCommitCapabilityTools } from './gitBranchCommitCapability.js';
 
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
@@ -134,4 +136,6 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerGgccCoverageTools(server);
   registerGitReadCapabilityTools(server);
   registerOAuthCorrelationTools(server);
+  registerGitSyncReadTools(server);
+  registerGitBranchCommitCapabilityTools(server);
 }
