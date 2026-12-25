@@ -82,6 +82,9 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_environment_secrets_names', 'github.control-plane.env-vars-secrets'],
   ['github_get_repository_variables', 'github.control-plane.env-vars-secrets'],
   ['github_get_repository_secrets_names', 'github.control-plane.env-vars-secrets'],
+  ['github_set_environment_variable', 'github.control-plane.env-vars-secrets'],
+  ['github_set_repository_variable', 'github.control-plane.env-vars-secrets'],
+  ['github_convert_pr_to_draft', 'github.control-plane.pr-review'],
 
   ['mcp_get_live_state', 'mcp.lifecycle'],
   ['mcp_get_current_state_inventory', 'mcp.lifecycle'],

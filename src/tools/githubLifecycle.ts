@@ -1127,6 +1127,88 @@ export function registerGithubLifecycleWriteTools(
   );
 
   server.tool(
+    'github_set_environment_variable',
+    'Creates or updates an environment variable (not a secret). Value is visible.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      environmentName: z.string().min(1).max(100),
+      name: z.string().min(1).max(100).regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+      value: z.string().max(10_000)
+    },
+    async ({ organization, repository, environmentName, name, value }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const repoId = number(object(await expect(dependencies, repoEndpoint(org, repository)))?.id);
+      try {
+        await expect(
+          dependencies,
+          `/repositories/${repoId}/environments/${encodeURIComponent(environmentName)}/variables/${encodeURIComponent(name)}`,
+          { method: 'PATCH', jsonBody: { name, value } }
+        );
+        return respond({ name, action: 'updated' });
+      } catch {
+        await expect(
+          dependencies,
+          `/repositories/${repoId}/environments/${encodeURIComponent(environmentName)}/variables`,
+          { method: 'POST', jsonBody: { name, value } }
+        );
+        return respond({ name, action: 'created' });
+      }
+    }
+  );
+
+  server.tool(
+    'github_set_repository_variable',
+    'Creates or updates a repository variable (not a secret). Value is visible.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      name: z.string().min(1).max(100).regex(/^[A-Za-z_][A-Za-z0-9_]*$/),
+      value: z.string().max(10_000)
+    },
+    async ({ organization, repository, name, value }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      try {
+        await expect(
+          dependencies,
+          `${repoEndpoint(org, repository)}/actions/variables/${encodeURIComponent(name)}`,
+          { method: 'PATCH', jsonBody: { name, value } }
+        );
+        return respond({ name, action: 'updated' });
+      } catch {
+        await expect(
+          dependencies,
+          `${repoEndpoint(org, repository)}/actions/variables`,
+          { method: 'POST', jsonBody: { name, value } }
+        );
+        return respond({ name, action: 'created' });
+      }
+    }
+  );
+
+  server.tool(
+    'github_convert_pr_to_draft',
+    'Converts a pull request back to draft state.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema
+    },
+    async ({ organization, repository, pullRequestNumber }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/ccr/convert_to_draft`,
+        { method: 'PUT' }
+      );
+      return respond({ pullRequestNumber, draft: true });
+    }
+  );
+
+  server.tool(
     'github_create_private_repository',
     'Crée un dépôt privé dans l\'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.',
     {

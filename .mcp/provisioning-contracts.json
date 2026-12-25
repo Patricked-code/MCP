@@ -311,6 +311,14 @@
       ]
     },
     {
+      "name": "github_convert_pr_to_draft",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_create_branch",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -708,6 +716,22 @@
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
       "note": "Pull request review lifecycle."
+    },
+    {
+      "name": "github_set_environment_variable",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_set_repository_variable",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
     },
     {
       "name": "github_set_topics",
