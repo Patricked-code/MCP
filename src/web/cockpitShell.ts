@@ -4,6 +4,10 @@ import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explo
 import { renderIamCockpit, iamCockpitCss, type IamInventory } from './cockpitIam.js';
 import { renderInfraCockpit, infraCockpitCss, type InfraInventory } from './cockpitInfra.js';
 import { renderProgramExplorer, programExplorerCss, loadProgramSummary } from './cockpitProgram.js';
+import { renderToolInspector, toolInspectorCss, buildToolInspectorData } from './cockpitToolInspector.js';
+import { renderPrCiCenter, prCiCss, type PrCiInventory } from './cockpitPrCi.js';
+import { renderProjectReality, projectRealityCss, type ProjectRealityInventory } from './cockpitProjectReality.js';
+import { renderDeploymentsCenter, deploymentsCss, type DeploymentInventory } from './cockpitDeployments.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -54,6 +58,9 @@ export type CockpitInventory = {
   };
   iam?: IamInventory;
   infra?: InfraInventory;
+  prCi?: PrCiInventory;
+  projectReality?: ProjectRealityInventory;
+  deployments?: DeploymentInventory;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -169,7 +176,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}</style>
+  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}${toolInspectorCss}${prCiCss}${projectRealityCss}${deploymentsCss}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -187,8 +194,12 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#tasks">Tâches</a>
       <a href="#locks">Locks</a>
       <a href="#capabilities">Capabilities</a>
+      <a href="#tool-inspector">Tool Catalogue</a>
       <a href="#iam">IAM &amp; OAuth</a>
       <a href="#infra">Infrastructure</a>
+      <a href="#pr-ci">PR &amp; CI</a>
+      <a href="#project-reality">Projet</a>
+      <a href="#deployments">Déploiements</a>
       <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
@@ -251,9 +262,20 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
         })()}
     </section>
 
+    <section id="tool-inspector">
+      <h2>Tool Catalogue / Inspector</h2>
+      ${renderToolInspector(buildToolInspectorData())}
+    </section>
+
     ${unavailable ? '' : renderIamCockpit(inv.iam ?? null)}
 
     ${unavailable ? '' : renderInfraCockpit(inv.infra ?? null)}
+
+    ${renderPrCiCenter(unavailable ? null : inv.prCi ?? null)}
+
+    ${renderProjectReality(unavailable ? null : inv.projectReality ?? null)}
+
+    ${renderDeploymentsCenter(unavailable ? null : inv.deployments ?? null)}
 
     <section id="tracing">
       <h2>Trace Evidence</h2>

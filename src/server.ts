@@ -679,7 +679,10 @@ export async function startHttpServer(): Promise<void> {
             })(),
           traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined,
           iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined,
-          infra: raw.infra && typeof raw.infra === 'object' ? raw.infra as import('./web/cockpitInfra.js').InfraInventory : undefined
+          infra: raw.infra && typeof raw.infra === 'object' ? raw.infra as import('./web/cockpitInfra.js').InfraInventory : undefined,
+          prCi: raw.prCi && typeof raw.prCi === 'object' ? raw.prCi as import('./web/cockpitPrCi.js').PrCiInventory : undefined,
+          projectReality: raw.projectReality && typeof raw.projectReality === 'object' ? raw.projectReality as import('./web/cockpitProjectReality.js').ProjectRealityInventory : undefined,
+          deployments: raw.deployments && typeof raw.deployments === 'object' ? raw.deployments as import('./web/cockpitDeployments.js').DeploymentInventory : undefined
         };
         return cockpit;
       } catch {
