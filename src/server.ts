@@ -678,7 +678,8 @@ export async function startHttpServer(): Promise<void> {
               } catch { return undefined; }
             })(),
           traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined,
-          iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined
+          iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined,
+          infra: raw.infra && typeof raw.infra === 'object' ? raw.infra as import('./web/cockpitInfra.js').InfraInventory : undefined
         };
         return cockpit;
       } catch {

@@ -2,6 +2,7 @@ import { consoleNav, consoleStyleTag, consoleStyleHash, viewportTag } from './co
 import { escapeHtml, display } from './escapeHtml.js';
 import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explorerCss, type ExplorerData, type SessionEntry, type TaskEntry, type LockEntry, type NextWorkProjection } from './cockpitExplorers.js';
 import { renderIamCockpit, iamCockpitCss, type IamInventory } from './cockpitIam.js';
+import { renderInfraCockpit, infraCockpitCss, type InfraInventory } from './cockpitInfra.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -51,6 +52,7 @@ export type CockpitInventory = {
     identifiers?: Array<{ kind?: string; field?: string; source?: string; present?: boolean; scope?: string; correlatable?: boolean; description?: string }>;
   };
   iam?: IamInventory;
+  infra?: InfraInventory;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -166,7 +168,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}${explorerCss}${iamCockpitCss}</style>
+  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -185,6 +187,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#locks">Locks</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#iam">IAM &amp; OAuth</a>
+      <a href="#infra">Infrastructure</a>
       <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
@@ -247,6 +250,8 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
     </section>
 
     ${unavailable ? '' : renderIamCockpit(inv.iam ?? null)}
+
+    ${unavailable ? '' : renderInfraCockpit(inv.infra ?? null)}
 
     <section id="tracing">
       <h2>Trace Evidence</h2>
