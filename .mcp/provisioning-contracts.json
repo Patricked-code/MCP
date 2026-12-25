@@ -395,6 +395,14 @@
       ]
     },
     {
+      "name": "github_get_collaborators",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_get_environment_secrets_names",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
@@ -441,6 +449,22 @@
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
       "note": "Job step-level logs bounded (TB-W3-GGCC-GH-ACTIONS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_labels",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_milestones",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
       "resourceTypes": [
         "REPOSITORY"
       ]

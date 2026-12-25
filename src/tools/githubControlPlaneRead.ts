@@ -894,6 +894,66 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
+  server.tool('github_get_labels', 'Returns the labels of a repository. Read-only.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/labels?per_page=100`);
+    return respond(listProjection(raw, (entry) => {
+      const l = object(entry);
+      return {
+        id: number(l?.id),
+        name: string(l?.name),
+        color: string(l?.color),
+        description: (string(l?.description) ?? '').slice(0, 500),
+        isDefault: boolean(l?.default)
+      };
+    }));
+  });
+
+  server.tool('github_get_milestones', 'Returns the milestones of a repository. Read-only.', {
+    ...repoSchema,
+    state: z.enum(['open', 'closed', 'all']).default('open')
+  }, async ({ organization, repository, state }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/milestones?state=${state}&per_page=100&sort=due_on&direction=asc`);
+    return respond(listProjection(raw, (entry) => {
+      const m = object(entry);
+      return {
+        number: number(m?.number),
+        title: string(m?.title),
+        state: string(m?.state),
+        description: (string(m?.description) ?? '').slice(0, 2000),
+        openIssues: number(m?.open_issues),
+        closedIssues: number(m?.closed_issues),
+        dueOn: m?.due_on ? string(m.due_on) : null,
+        createdAt: string(m?.created_at),
+        updatedAt: string(m?.updated_at),
+        closedAt: m?.closed_at ? string(m.closed_at) : null
+      };
+    }));
+  });
+
+  server.tool('github_get_collaborators', 'Returns repository collaborators with their permission levels. Read-only.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/collaborators?per_page=100`);
+    return respond(listProjection(raw, (entry) => {
+      const c = object(entry);
+      const perms = object(c?.permissions);
+      return {
+        login: string(c?.login),
+        id: number(c?.id),
+        type: string(c?.type),
+        siteAdmin: boolean(c?.site_admin),
+        permissions: perms ? {
+          admin: boolean(perms.admin),
+          maintain: boolean(perms.maintain),
+          push: boolean(perms.push),
+          triage: boolean(perms.triage),
+          pull: boolean(perms.pull)
+        } : null
+      };
+    }));
+  });
+
   server.tool('github_get_organization_state', 'Returns the organization profile and key settings. Read-only.', {
     organization: OrganizationSchema.optional()
   }, async ({ organization }) => {
