@@ -1,19 +1,26 @@
 # SUIVI.md
 
-## 2026-12-25 — Git READ, OAuth correlation, cockpit infra & programme (PRs #588–#589)
+## 2026-12-25 — Cockpit complet + AILM-03 + H-02 (PRs #587–#590)
 
 Session continue. PRs fusionnées :
 - **PR #587** (`9769e86`) — SUIVI.md update
-- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils : `mcp_git_observation`, `mcp_git_log_bounded`, `mcp_git_diff_bounded`, `mcp_git_file_at_ref`, `mcp_git_compare_refs`) + OAuth attempt correlation (2 outils + instrumentation `oauth.ts`). 191 outils, 120 primitives provisioning.
-- **PR #589** (en cours) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer avec détail par wave/blueprint
+- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils) + OAuth attempt correlation (2 outils + instrumentation oauth.ts). 191 outils, 120 primitives provisioning.
+- **PR #589** (`d00879c`) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer + OAuth correlation panel dans IAM
 
-Cockpit enrichi : section Infrastructure (capacité S1/S2, Docker, dedup aliases, badges honnêtes 75%/90%), Programme explorer (blueprints par wave, état, dépendances, tags runtime/GH, % complétion).
+PR ouverte :
+- **PR #590** (en cours CI) — K-03/K-04/K-05/K-06 : Tool Inspector, PR & CI center, Project Reality explorer, Deployments & Evidence center + AILM-03 resource classification + H-02 bounded trace context
 
-2335 tests, 0 régressions, 0 drift.
+Cockpit Super Admin désormais complet : Alignement, KPI, Programme explorer, Sessions/Tasks/Locks, Capabilities GGCC, Tool Catalogue/Inspector, IAM & OAuth (avec correlation), Infrastructure, PR & CI, Project Reality, Deployments & Evidence, Tracing, Clients. 15 sections navigables.
+
+AILM-03 : classification LIVE/RECONSTRUCTIBLE/HISTORICAL/PROTECTED/UNKNOWN avec graphe de dépendances, chemin critique, validation registre (zod strict).
+
+H-02 : bounded trace context avec maxSpans, parent/child spans, filtrage par opération, résumé stats.
+
+2353+ tests, 0 régressions, 0 drift.
 
 **Bridge MCP** : nécessite ré-authentification. Travaux GitHub-only continuent.
 
-**NEXT_ACTION** : merger PR #589 après CI verte, puis continuer F-04 (domain provisioning, needs bridge), update readiness backlog, sync S1 dès bridge disponible.
+**NEXT_ACTION** : merger PR #590 après CI verte, puis F-04 (domain provisioning, needs bridge), GGCC-GIT-SYNC/BRANCH-COMMIT/REMOTE-WORKTREE, sync S1 dès bridge disponible.
 
 ## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
 
