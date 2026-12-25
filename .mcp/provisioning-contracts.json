@@ -1331,6 +1331,86 @@
       "name": "stablecoin-fast-forward.yml",
       "kind": "WORKFLOW",
       "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "mcp_journal_trace_start",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_journal_trace_phase",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_journal_trace_complete",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_journal_trace_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_evaluate_retention",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_retention_policy_summary",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_domain_binding_get",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
+      ]
+    },
+    {
+      "name": "mcp_domain_binding_list",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
+      ]
+    },
+    {
+      "name": "mcp_domain_binding_evaluate",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
+      ]
+    },
+    {
+      "name": "mcp_domain_binding_apply",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
+      ]
     }
   ],
   "contracts": [

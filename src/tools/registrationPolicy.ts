@@ -81,7 +81,8 @@ export const WRITE_SCOPED_TOOL_NAMES = new Set<string>([
   'sadiaaf_read_file_s1',
   'sadiaaf_restore_quarantine_s1',
   'sadiaaf_search_code_s1',
-  'mcp_git_fast_forward'
+  'mcp_git_fast_forward',
+  'mcp_domain_binding_apply'
 ]);
 
 export const ALL_SCOPED_TOOL_NAMES = new Set<string>([

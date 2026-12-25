@@ -40,6 +40,9 @@ import { registerOAuthWriteScopeTools } from './oauthWriteScope.js';
 import { registerBoundedTraceTools } from './boundedTrace.js';
 import { registerObservabilityTools } from './observability.js';
 import { registerResourceClassificationTools } from './resourceClassificationTools.js';
+import { registerEventJournalTraceTools } from './eventJournalTrace.js';
+import { registerRetentionPolicyTools } from './retentionPolicyTools.js';
+import { registerDomainBindingReadTools } from './domainBindingTools.js';
 import { registerGitSyncReadTools } from './gitSyncCapability.js';
 import { registerGitBranchCommitCapabilityTools } from './gitBranchCommitCapability.js';
 
@@ -144,6 +147,9 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerBoundedTraceTools(server);
   registerObservabilityTools(server);
   registerResourceClassificationTools(server);
+  registerEventJournalTraceTools(server);
+  registerRetentionPolicyTools(server);
+  registerDomainBindingReadTools(server);
   registerGitSyncReadTools(server);
   registerGitBranchCommitCapabilityTools(server);
 }

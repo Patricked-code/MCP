@@ -16,6 +16,9 @@ export type CapabilityGroupId =
   | 'infrastructure.s2'
   | 'git.sync'
   | 'git.branch-commit'
+  | 'mcp.tracing'
+  | 'mcp.retention'
+  | 'mcp.domain-binding'
   | 'uncategorized';
 
 export type CapabilityGroup = {
@@ -288,6 +291,19 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['nigeria_deploy_s2', 'infrastructure.s2'],
   ['nigeria_patch_file_s2', 'infrastructure.s2'],
   ['nigeria_project_status_s2', 'infrastructure.s2'],
+
+  ['mcp_journal_trace_start', 'mcp.tracing'],
+  ['mcp_journal_trace_phase', 'mcp.tracing'],
+  ['mcp_journal_trace_complete', 'mcp.tracing'],
+  ['mcp_journal_trace_get', 'mcp.tracing'],
+
+  ['mcp_evaluate_retention', 'mcp.retention'],
+  ['mcp_retention_policy_summary', 'mcp.retention'],
+
+  ['mcp_domain_binding_get', 'mcp.domain-binding'],
+  ['mcp_domain_binding_list', 'mcp.domain-binding'],
+  ['mcp_domain_binding_evaluate', 'mcp.domain-binding'],
+  ['mcp_domain_binding_apply', 'mcp.domain-binding'],
 ]);
 
 const GROUP_TITLES: ReadonlyMap<CapabilityGroupId, string> = new Map([
@@ -308,6 +324,9 @@ const GROUP_TITLES: ReadonlyMap<CapabilityGroupId, string> = new Map([
   ['infrastructure.s2', 'Infrastructure S2'],
   ['git.sync', 'Git Sync / Fetch / Fast-Forward'],
   ['git.branch-commit', 'Git Branch / Commit / State'],
+  ['mcp.tracing', 'MCP Tracing / Journal'],
+  ['mcp.retention', 'MCP Retention Policy'],
+  ['mcp.domain-binding', 'MCP Domain Binding'],
   ['uncategorized', 'Uncategorized'],
 ]);
 

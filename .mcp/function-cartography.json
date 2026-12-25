@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "60b9bf2601006b1b7abaa80a729819d0f73408d2f84d6e3a4b75d37a030bb926",
-  "registeredToolCount": 244,
-  "readOnlyToolCount": 165,
-  "writeToolCount": 79,
+  "catalogueDigest": "0c227f17fc3091279b887a12a577894d6a989a1ef1d9aeac30464ceb49ea8fb4",
+  "registeredToolCount": 254,
+  "readOnlyToolCount": 174,
+  "writeToolCount": 80,
   "resourceCount": 2,
   "tools": [
     {
@@ -5535,6 +5535,132 @@
       "contractDigest": "5a086228eb558e43e94390788eb5557ce1c891e417002d198eaacd338649b507"
     },
     {
+      "name": "mcp_domain_binding_apply",
+      "title": null,
+      "description": "Apply a domain binding after evaluation. Only binds if the evaluation returned BIND.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to bind"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Project ID to bind to"
+          },
+          "consentRef": {
+            "type": "string",
+            "description": "Consent reference"
+          },
+          "existingAuthorities": {
+            "description": "Existing domain authorities",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "domain",
+          "projectId",
+          "consentRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c7ea1abaed91c948498a53741dc26a6ebbc3e9a366d181a50ebc7d1091573491"
+    },
+    {
+      "name": "mcp_domain_binding_evaluate",
+      "title": null,
+      "description": "Evaluate a domain binding request without applying it. Returns BIND/REJECT/CONFLICT/ALREADY_BOUND.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to bind"
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Project ID to bind to"
+          },
+          "consentRef": {
+            "type": "string",
+            "description": "Consent reference"
+          },
+          "existingAuthorities": {
+            "description": "Existing domain authorities",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "domain",
+          "projectId",
+          "consentRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9a1602fae27c7b1820bf90ec53e56b1b579476b23f74286bd4892326b54f3888"
+    },
+    {
+      "name": "mcp_domain_binding_get",
+      "title": null,
+      "description": "Get the current binding status for a domain.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The domain to look up"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3309f44c0656d9f66a7d2e4aa325a1e414839b705861b5ba5067aeb27f0a71ef"
+    },
+    {
+      "name": "mcp_domain_binding_list",
+      "title": null,
+      "description": "List all current domain bindings.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "825d683651770ebf91de97dfd518b718f875d1e39c149e2d31472a7e241f0a73"
+    },
+    {
       "name": "mcp_e2_activate",
       "title": null,
       "description": "E2 EXTERNAL_GOVERNED_RECOVERY : automatiquement observer S1/GitHub; si divergence, demarrer mcp_reconcile_s1_to_main dans les limites de la gouvernance; si tout est aligne, poursuivre E2. Aucun effet E1.",
@@ -5719,6 +5845,49 @@
         "additionalProperties": false
       },
       "contractDigest": "7d00fde37459086327ae7d7673dcf8af71955dae9fd7f5998b674100048290a8"
+    },
+    {
+      "name": "mcp_evaluate_retention",
+      "title": null,
+      "description": "Evaluate the retention policy for a resource: class (LIVE_CRITICAL/RECOVERY_POINT/LEGAL_HOLD/STANDARD/EPHEMERAL), days, deletability.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resourcePath": {
+            "type": "string",
+            "description": "The resource path to evaluate"
+          },
+          "chainDependencies": {
+            "description": "Chain dependency paths",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legalHoldRef": {
+            "description": "Legal hold reference if any",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "resourcePath"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d0fcf2bf48c0e850331fca49368c5fc27eee3262525f3843ca973dcecb6c0253"
     },
     {
       "name": "mcp_get_capability_catalogue",
@@ -6619,6 +6788,152 @@
       "contractDigest": "b13dc4f851bd5c8f53f1a9a231655dfe7bf66cfa9c1edacd6ad98d2896218980"
     },
     {
+      "name": "mcp_journal_trace_complete",
+      "title": null,
+      "description": "Complete and finalize a journal trace, returning the full correlation with all phases and summary.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to complete"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5a4ca4621fd85c81577bac883c509eb8bfdcc01522cd6d681d51e9af40df1c70"
+    },
+    {
+      "name": "mcp_journal_trace_get",
+      "title": null,
+      "description": "Get the current state of an active journal trace without completing it.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to inspect"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c0544afe9b929eecb794d4cba3bf33ba4443e0acc1f640bc65f68de62ee1aaef"
+    },
+    {
+      "name": "mcp_journal_trace_phase",
+      "title": null,
+      "description": "Record a phase in an active journal trace with automatic secret redaction.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "CLIENT_REQUEST",
+              "AUTH_CHECK",
+              "MCP_DISPATCH",
+              "TOOL_EXECUTION",
+              "GOVERNANCE_CHECK",
+              "SERVICE_CALL",
+              "UPSTREAM_REQUEST",
+              "RESPONSE"
+            ]
+          },
+          "operation": {
+            "type": "string",
+            "description": "Operation name"
+          },
+          "attributes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "ERROR",
+              "CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "traceId",
+          "phase",
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a64388d607e894569e0b3ebd60cf75643c84ad5232622a9329a743ddb7ccbe5c"
+    },
+    {
+      "name": "mcp_journal_trace_start",
+      "title": null,
+      "description": "Start a new journal trace spanning client→auth→MCP→tool→governance→service→upstream→response.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "provenance": {
+            "type": "string",
+            "description": "Origin of the trace (e.g., tool name, request ID)"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2f6402783ab17da9967dac895090aa25078d9391f0a67f3dd0cdd9d6964c26c7"
+    },
+    {
       "name": "mcp_list_governed_sessions",
       "title": null,
       "description": "Liste uniquement les governed sessions visibles par l’identité courante.",
@@ -7448,6 +7763,59 @@
         "additionalProperties": false
       },
       "contractDigest": "b1ee78a7a1316777603912a064500d3b3e00938eec8abe64ab0f8db168a38d21"
+    },
+    {
+      "name": "mcp_retention_policy_summary",
+      "title": null,
+      "description": "Summarize retention policies for a set of resources: counts by class, undeletable, legal holds, recovery points.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "chainDependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "legalHoldRef": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Resources to evaluate"
+          }
+        },
+        "required": [
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "eee7f8d98681f9341d26578c6b1738e6af141dc19e6285b601e8b0dfa7e9e3e1"
     },
     {
       "name": "mcp_runtime_image_attestation_s1",
