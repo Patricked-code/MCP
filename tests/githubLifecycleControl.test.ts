@@ -70,11 +70,14 @@ test('GWC-12 RED: materializes only C-90.1/C-90.2 selected surface', async () =>
     'github_create_private_repository',
     'github_create_pull_request',
     'github_create_release',
+    'github_lock_issue',
     'github_mark_pr_ready',
     'github_merge_pull_request',
+    'github_remove_labels',
     'github_reply_review_thread',
     'github_request_reviewers',
     'github_resolve_review_thread',
+    'github_set_topics',
     'github_update_issue',
     'github_update_pr_metadata'
   ]);

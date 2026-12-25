@@ -61,7 +61,7 @@ export type GitHubJsonRequestOptions = {
   apiBase?: string;
   allowedHosts?: string;
   timeoutMs?: number;
-  method?: 'GET' | 'POST' | 'PATCH' | 'PUT';
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   jsonBody?: unknown;
 };
 
