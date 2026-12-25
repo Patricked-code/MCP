@@ -30,6 +30,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_branch_state', 'github.control-plane.repository-branch'],
   ['github_create_branch', 'github.control-plane.repository-branch'],
   ['github_create_private_repository', 'github.control-plane.repository-branch'],
+  ['github_get_branch_protection', 'github.control-plane.repository-branch'],
+  ['github_get_repository_topics', 'github.control-plane.repository-branch'],
 
   ['github_get_commit_state', 'github.control-plane.commit-file'],
   ['github_get_commits', 'github.control-plane.commit-file'],
@@ -53,6 +55,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_commit_checks', 'github.control-plane.actions'],
   ['github_get_required_checks', 'github.control-plane.actions'],
   ['github_get_workflow_runs', 'github.control-plane.actions'],
+  ['github_get_workflow_run_detail', 'github.control-plane.actions'],
+  ['github_get_job_logs', 'github.control-plane.actions'],
 
   ['github_get_rulesets', 'github.control-plane.rulesets'],
 
@@ -144,6 +148,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['mcp_e2_recover_continuity', 'mcp.governance'],
   ['mcp_e2_select_chantier', 'mcp.governance'],
 
+  ['github_get_issues', 'github.control-plane.issues-projects'],
+  ['github_get_issue_detail', 'github.control-plane.issues-projects'],
   ['github_project_v2_inventory', 'github.control-plane.issues-projects'],
   ['github_project_v2_workflow_catalogue', 'github.control-plane.issues-projects'],
   ['github_project_v2_workflow_preflight', 'github.control-plane.issues-projects'],
