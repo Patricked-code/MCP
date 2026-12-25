@@ -1280,6 +1280,54 @@
       "note": "Observation reserved to the controlled write mode."
     },
     {
+      "name": "mcp_oauth_token_scope_inventory",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "OAuth token scope inventory for write enforcement"
+    },
+    {
+      "name": "mcp_oauth_write_scope_check",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "OAuth write scope enforcement evaluation"
+    },
+    {
+      "name": "mcp_trace_create",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Bounded trace context creation with secret redaction"
+    },
+    {
+      "name": "mcp_trace_summary",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Bounded trace context summary"
+    },
+    {
+      "name": "mcp_trace_add_span",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Add span to bounded trace context"
+    },
+    {
+      "name": "mcp_resource_observability",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Resource metrics, alerts and exhaustion forecasting"
+    },
+    {
+      "name": "mcp_classify_resource",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Classify resource as LIVE/RECONSTRUCTIBLE/HISTORICAL/PROTECTED/UNKNOWN"
+    },
+    {
+      "name": "mcp_resource_classification_summary",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Summarize resource classifications by class and ownership"
+    },
+    {
       "name": "stablecoin-fast-forward.yml",
       "kind": "WORKFLOW",
       "class": "PROJECT_BOUND"

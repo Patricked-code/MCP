@@ -2,99 +2,78 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   classifyResource,
-  buildDependencyGraph,
-  findCriticalPath,
-  validateRegistry,
-  ResourceRegistrySchema,
-  type ResourceEntry,
-  type ResourceRegistry
-} from '../src/infrastructure/resourceClassification.js';
+  summarizeClassification
+} from '../src/governance/resourceClassification.js';
 
 describe('resourceClassification', () => {
-  it('classifies secret resources as PROTECTED', () => {
-    assert.equal(classifyResource({ persistent: true, canReconstruct: false, hasBackup: true, isSecret: true, isHistorical: false }), 'PROTECTED');
+  it('classifies .env as PROTECTED', () => {
+    const r = classifyResource('.env', 100, true);
+    assert.equal(r.resourceClass, 'PROTECTED');
+    assert.equal(r.deletable, false);
+    assert.ok(r.protectionReason);
   });
 
-  it('classifies historical resources as HISTORICAL', () => {
-    assert.equal(classifyResource({ persistent: false, canReconstruct: false, hasBackup: false, isSecret: false, isHistorical: true }), 'HISTORICAL');
+  it('classifies PRODUCTION_STATE.json as PROTECTED', () => {
+    const r = classifyResource('PRODUCTION_STATE.json', 5000, true);
+    assert.equal(r.resourceClass, 'PROTECTED');
+    assert.equal(r.deletable, false);
   });
 
-  it('classifies persistent non-reconstructible as LIVE', () => {
-    assert.equal(classifyResource({ persistent: true, canReconstruct: false, hasBackup: false, isSecret: false, isHistorical: false }), 'LIVE');
+  it('classifies node_modules as RECONSTRUCTIBLE', () => {
+    const r = classifyResource('node_modules/zod/index.js', 1024, false);
+    assert.equal(r.resourceClass, 'RECONSTRUCTIBLE');
+    assert.equal(r.deletable, true);
+    assert.equal(r.reconstructionSource, 'npm install');
   });
 
-  it('classifies reconstructible as RECONSTRUCTIBLE', () => {
-    assert.equal(classifyResource({ persistent: false, canReconstruct: true, hasBackup: false, isSecret: false, isHistorical: false }), 'RECONSTRUCTIBLE');
+  it('classifies dist as RECONSTRUCTIBLE', () => {
+    const r = classifyResource('dist/server.js', 2048, false);
+    assert.equal(r.resourceClass, 'RECONSTRUCTIBLE');
+    assert.equal(r.deletable, true);
+    assert.equal(r.reconstructionSource, 'npm run build');
   });
 
-  it('classifies unknown by default', () => {
-    assert.equal(classifyResource({ persistent: false, canReconstruct: false, hasBackup: false, isSecret: false, isHistorical: false }), 'UNKNOWN');
+  it('classifies docs/audits as HISTORICAL', () => {
+    const r = classifyResource('docs/audits/2026-12-01.json', 500, true);
+    assert.equal(r.resourceClass, 'HISTORICAL');
+    assert.equal(r.deletable, false);
   });
 
-  it('builds dependency graph', () => {
-    const resources: ResourceEntry[] = [
-      { id: 'a', name: 'A', classification: 'LIVE', scope: 'test', dependsOn: ['b'], dependedBy: [] },
-      { id: 'b', name: 'B', classification: 'RECONSTRUCTIBLE', scope: 'test', dependsOn: [], dependedBy: ['a'] }
+  it('classifies CHANGELOG.md as HISTORICAL', () => {
+    const r = classifyResource('CHANGELOG.md', 3000, true);
+    assert.equal(r.resourceClass, 'HISTORICAL');
+  });
+
+  it('classifies git-tracked source as LIVE', () => {
+    const r = classifyResource('src/server.ts', 4000, true);
+    assert.equal(r.resourceClass, 'LIVE');
+    assert.equal(r.ownership, 'SYSTEM');
+  });
+
+  it('classifies untracked unknown file as UNKNOWN', () => {
+    const r = classifyResource('random-file.tmp', null, false);
+    assert.equal(r.resourceClass, 'UNKNOWN');
+    assert.equal(r.ownership, 'UNKNOWN');
+    assert.equal(r.deletable, false);
+  });
+
+  it('summarizes classifications correctly', () => {
+    const resources = [
+      classifyResource('.env', 100, true),
+      classifyResource('src/server.ts', 4000, true),
+      classifyResource('node_modules/zod/index.js', 1024, false),
+      classifyResource('docs/audits/audit.json', 500, true),
+      classifyResource('unknown.tmp', null, false)
     ];
-    const graph = buildDependencyGraph(resources);
-    assert.ok(graph.get('a')?.has('b'));
-    assert.equal(graph.get('b')?.size, 0);
-  });
-
-  it('finds critical path for LIVE depending on PROTECTED', () => {
-    const resources: ResourceEntry[] = [
-      { id: 'db', name: 'Database', classification: 'LIVE', scope: 'server', dependsOn: ['key'], dependedBy: [] },
-      { id: 'key', name: 'DB Key', classification: 'PROTECTED', scope: 'server', dependsOn: [], dependedBy: ['db'] }
-    ];
-    const critical = findCriticalPath(resources);
-    assert.ok(critical.some(r => r.id === 'key'));
-    assert.ok(critical.some(r => r.id === 'db'));
-  });
-
-  it('validates registry with broken dependencies', () => {
-    const registry: ResourceRegistry = {
-      version: 1,
-      generatedAt: '2026-12-25T00:00:00Z',
-      resources: [
-        { id: 'a', name: 'A', classification: 'LIVE', scope: 'test', dependsOn: ['missing'], dependedBy: [] }
-      ]
-    };
-    const result = validateRegistry(registry);
-    assert.equal(result.valid, false);
-    assert.ok(result.errors[0].includes('missing'));
-  });
-
-  it('validates registry rejects UNKNOWN without observedAt', () => {
-    const registry: ResourceRegistry = {
-      version: 1,
-      generatedAt: '2026-12-25T00:00:00Z',
-      resources: [
-        { id: 'x', name: 'X', classification: 'UNKNOWN', scope: 'test', dependsOn: [], dependedBy: [] }
-      ]
-    };
-    const result = validateRegistry(registry);
-    assert.equal(result.valid, false);
-  });
-
-  it('validates clean registry', () => {
-    const registry: ResourceRegistry = {
-      version: 1,
-      generatedAt: '2026-12-25T00:00:00Z',
-      resources: [
-        { id: 'a', name: 'A', classification: 'LIVE', scope: 'test', dependsOn: [], dependedBy: [] }
-      ]
-    };
-    const result = validateRegistry(registry);
-    assert.equal(result.valid, true);
-  });
-
-  it('schema rejects extra fields via strict', () => {
-    assert.throws(() => {
-      ResourceRegistrySchema.parse({
-        version: 1,
-        generatedAt: '2026-12-25',
-        resources: [{ id: 'a', name: 'A', classification: 'LIVE', scope: 'x', dependsOn: [], dependedBy: [], extra: true }]
-      });
-    });
+    const summary = summarizeClassification(resources);
+    assert.equal(summary.totalResources, 5);
+    assert.equal(summary.byClass.PROTECTED, 1);
+    assert.equal(summary.byClass.LIVE, 1);
+    assert.equal(summary.byClass.RECONSTRUCTIBLE, 1);
+    assert.equal(summary.byClass.HISTORICAL, 1);
+    assert.equal(summary.byClass.UNKNOWN, 1);
+    assert.equal(summary.deletableCount, 1);
+    assert.equal(summary.protectedCount, 1);
+    assert.equal(summary.unknownCount, 1);
   });
 });

@@ -4,84 +4,72 @@ import {
   createTraceContext,
   startSpan,
   endSpan,
-  getActiveSpans,
-  getSpansByOperation,
-  traceContextSummary
-} from '../src/tracing/boundedTraceContext.js';
+  getTraceContextSummary
+} from '../src/governance/boundedTraceContext.js';
 
 describe('boundedTraceContext', () => {
-  it('creates context with root span', () => {
-    const ctx = createTraceContext();
-    assert.equal(ctx.spans.length, 1);
-    assert.equal(ctx.spans[0].operation, 'root');
-    assert.equal(ctx.spans[0].status, 'in_progress');
+  it('creates trace context with provenance', () => {
+    const ctx = createTraceContext('test-provenance');
     assert.ok(ctx.traceId);
     assert.ok(ctx.rootSpanId);
+    assert.equal(ctx.provenance, 'test-provenance');
+    assert.equal(ctx.spans.length, 0);
+    assert.equal(ctx.redactedFields.length, 0);
   });
 
-  it('starts and ends child spans', () => {
-    const ctx = createTraceContext();
-    const span = startSpan(ctx, 'mcp.tool.ping');
-    assert.ok(span);
-    assert.equal(span!.parentSpanId, ctx.rootSpanId);
-    assert.equal(ctx.spans.length, 2);
+  it('adds and ends spans', () => {
+    const ctx = createTraceContext('test');
+    const span = startSpan(ctx, 'TOOL_CALL', 'mcp_ping', { tool: 'ping' });
+    assert.ok(span.spanId);
+    assert.equal(span.kind, 'TOOL_CALL');
+    assert.equal(span.name, 'mcp_ping');
+    assert.equal(span.parentSpanId, ctx.rootSpanId);
 
-    const ended = endSpan(ctx, span!.spanId, 'completed');
-    assert.ok(ended);
-    assert.equal(ctx.spans[1].status, 'completed');
-    assert.ok(ctx.spans[1].endedAt);
+    endSpan(ctx, span, 'OK');
+    assert.ok(span.endedAt);
+    assert.ok(span.durationMs !== null);
+    assert.equal(span.status, 'OK');
   });
 
-  it('respects max spans bound', () => {
-    const ctx = createTraceContext(3);
-    startSpan(ctx, 'a');
-    startSpan(ctx, 'b');
-    const overflow = startSpan(ctx, 'c');
-    assert.equal(overflow, null);
-    assert.equal(ctx.spans.length, 3);
+  it('redacts secret attributes', () => {
+    const ctx = createTraceContext('test');
+    const span = startSpan(ctx, 'HTTP_REQUEST', 'oauth_callback', {
+      url: 'https://example.com',
+      authorization: 'Bearer secret123',
+      session_id: 'sess-abc',
+      method: 'POST'
+    });
+    assert.equal(span.attributes.url, 'https://example.com');
+    assert.equal(span.attributes.authorization, '[REDACTED]');
+    assert.equal(span.attributes.session_id, '[REDACTED]');
+    assert.equal(span.attributes.method, 'POST');
+    assert.ok(ctx.redactedFields.includes('authorization'));
+    assert.ok(ctx.redactedFields.includes('session_id'));
+    endSpan(ctx, span);
   });
 
-  it('tracks active spans', () => {
-    const ctx = createTraceContext();
-    const s1 = startSpan(ctx, 'op1');
-    startSpan(ctx, 'op2');
-    endSpan(ctx, s1!.spanId);
-    const active = getActiveSpans(ctx);
-    assert.equal(active.length, 2); // root + op2
-  });
+  it('summary reports correct counts', () => {
+    const ctx = createTraceContext('test');
+    const s1 = startSpan(ctx, 'TOOL_CALL', 'tool1');
+    endSpan(ctx, s1, 'OK');
+    const s2 = startSpan(ctx, 'GOVERNANCE_CHECK', 'check1', { token: 'secret' });
+    endSpan(ctx, s2, 'ERROR');
 
-  it('filters by operation', () => {
-    const ctx = createTraceContext();
-    startSpan(ctx, 'mcp.ping');
-    startSpan(ctx, 'mcp.ping');
-    startSpan(ctx, 'mcp.reconcile');
-    const pings = getSpansByOperation(ctx, 'mcp.ping');
-    assert.equal(pings.length, 2);
-  });
-
-  it('provides summary', () => {
-    const ctx = createTraceContext(10);
-    const s = startSpan(ctx, 'op');
-    endSpan(ctx, s!.spanId, 'failed');
-    const summary = traceContextSummary(ctx);
+    const summary = getTraceContextSummary(ctx);
     assert.equal(summary.totalSpans, 2);
-    assert.equal(summary.activeSpans, 1);
-    assert.equal(summary.failedSpans, 1);
-    assert.equal(summary.capacityUsed, 20);
+    assert.equal(summary.errorSpans, 1);
+    assert.equal(summary.redactedFieldCount, 1);
+    assert.ok(summary.durationMs !== null);
   });
 
-  it('refuses to end already-ended span', () => {
-    const ctx = createTraceContext();
-    const s = startSpan(ctx, 'x');
-    endSpan(ctx, s!.spanId);
-    const again = endSpan(ctx, s!.spanId);
-    assert.equal(again, false);
-  });
-
-  it('supports custom attributes', () => {
-    const ctx = createTraceContext();
-    const s = startSpan(ctx, 'tool.call', undefined, { toolName: 'ping', duration: 42 });
-    assert.equal(s!.attributes.toolName, 'ping');
-    assert.equal(s!.attributes.duration, 42);
+  it('restores parent span after end', () => {
+    const ctx = createTraceContext('test');
+    const parent = startSpan(ctx, 'DEPLOY_STEP', 'deploy');
+    const child = startSpan(ctx, 'SESSION_EVENT', 'sync');
+    assert.equal(child.parentSpanId, parent.spanId);
+    endSpan(ctx, child);
+    assert.equal(ctx.currentSpanId, parent.spanId);
+    endSpan(ctx, parent);
+    assert.equal(ctx.currentSpanId, ctx.rootSpanId);
   });
 });

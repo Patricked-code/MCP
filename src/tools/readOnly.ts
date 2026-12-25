@@ -36,6 +36,10 @@ import { registerIamCapabilityReadTools } from './iamCapabilities.js';
 import { registerGgccCoverageTools } from './ggccCoverage.js';
 import { registerGitReadCapabilityTools } from './gitReadCapability.js';
 import { registerOAuthCorrelationTools } from './oauthCorrelation.js';
+import { registerOAuthWriteScopeTools } from './oauthWriteScope.js';
+import { registerBoundedTraceTools } from './boundedTrace.js';
+import { registerObservabilityTools } from './observability.js';
+import { registerResourceClassificationTools } from './resourceClassificationTools.js';
 import { registerGitSyncReadTools } from './gitSyncCapability.js';
 import { registerGitBranchCommitCapabilityTools } from './gitBranchCommitCapability.js';
 
@@ -136,6 +140,10 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerGgccCoverageTools(server);
   registerGitReadCapabilityTools(server);
   registerOAuthCorrelationTools(server);
+  registerOAuthWriteScopeTools(server);
+  registerBoundedTraceTools(server);
+  registerObservabilityTools(server);
+  registerResourceClassificationTools(server);
   registerGitSyncReadTools(server);
   registerGitBranchCommitCapabilityTools(server);
 }
