@@ -62,6 +62,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_ruleset_detail', 'github.control-plane.rulesets'],
 
   ['github_get_webhooks', 'github.control-plane.webhooks'],
+  ['github_get_webhook_detail', 'github.control-plane.webhooks'],
+  ['github_get_webhook_deliveries', 'github.control-plane.webhooks'],
 
   ['github_get_releases', 'github.control-plane.releases-deployments'],
   ['github_get_release_detail', 'github.control-plane.releases-deployments'],

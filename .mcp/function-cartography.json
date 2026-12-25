@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "25bf9e0161af8b8f42467f197921c3834c10b11d524c6c0fa90ed709a341c471",
-  "registeredToolCount": 208,
-  "readOnlyToolCount": 147,
+  "catalogueDigest": "0fc38cf1c895d006268d59e80f81586b7bd337c35d3912509267785b0810d00a",
+  "registeredToolCount": 210,
+  "readOnlyToolCount": 149,
   "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
@@ -2064,6 +2064,86 @@
         "additionalProperties": false
       },
       "contractDigest": "66dc3c6aa8cfa5392fe2a3baa44e46f0980d470ddde1627d576ec7407e7eef5a"
+    },
+    {
+      "name": "github_get_webhook_deliveries",
+      "title": null,
+      "description": "Returns recent deliveries for a webhook, bounded to 50.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "hookId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "hookId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2ba18f66762ffdac4015984bc9d761fd6e931eb34ce3c11976674e08e54e4794"
+    },
+    {
+      "name": "github_get_webhook_detail",
+      "title": null,
+      "description": "Returns a single webhook configuration without its secret.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "hookId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "hookId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "544238758a52a94d51392410ae27a7cd3042f878e49a11e24337015f9ce71874"
     },
     {
       "name": "github_get_webhooks",

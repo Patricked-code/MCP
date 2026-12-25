@@ -53,10 +53,254 @@
   },
   "primitives": [
     {
-      "name": "mcp-knowledge-publication.yml",
-      "kind": "WORKFLOW",
+      "name": "DELETE /mcp",
+      "kind": "HTTP_ROUTE",
       "class": "NOT_PROVISIONING",
-      "note": "GitHub-only public-source knowledge projection; trusted main generates and publishes only to the protected dedicated projection ref using exact SHA and fast-forward guards. No provisioning, runtime mutation or deployment authority."
+      "note": "MCP transport session end."
+    },
+    {
+      "name": "POST /access/github/repository-ssh/ca/bootstrap",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "Repository SSH certificate authority bootstrap."
+    },
+    {
+      "name": "POST /access/github/repository-ssh/certificate",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "Ephemeral repository SSH certificate transport."
+    },
+    {
+      "name": "POST /deploy/github/s1/start",
+      "kind": "HTTP_ROUTE",
+      "class": "SELF_MANAGEMENT",
+      "note": "Governed Deploy admission: exact SHA, CI gate, previous-image rollback, health and attestation."
+    },
+    {
+      "name": "POST /deploy/github/stablecoin/s2/fast-forward",
+      "kind": "HTTP_ROUTE",
+      "class": "PROJECT_BOUND",
+      "note": "Stablecoin S2 fast-forward admitted by GitHub OIDC from its own workflow."
+    },
+    {
+      "name": "POST /evidence/github/readonly",
+      "kind": "HTTP_ROUTE",
+      "class": "OBSERVE",
+      "note": "GitHub OIDC read-only evidence of allowlisted probes; mutationAllowed is false."
+    },
+    {
+      "name": "POST /git/connect",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "E3-consented connection management; its discovery records every visible unknown repository, not an exact target."
+    },
+    {
+      "name": "POST /github/connect",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "E3-consented connection management; its discovery records every visible unknown repository, not an exact target."
+    },
+    {
+      "name": "POST /gouvern/deploy",
+      "kind": "HTTP_ROUTE",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ],
+      "guards": [
+        "Authenticated MCP web operator session; same-origin provenance and signed, expiring E3 purpose/session/exact-repository/exact-SHA ticket required",
+        "Explicit DEPLOY_GOUVERN confirmation, MCP_GOUVERN_PILOT_ENABLED and ENABLE_WRITE_TOOLS required; neither environment flag is consent",
+        "Pinned exact GitHub repository chainsolutions-wealthtech/Governed-Repository-Template at observed full SHA; no arbitrary GitHub source or revision",
+        "Private /app/data/gouvern non-symlink destination only; exclusive creation, bounded archive download, digest/size manifest, immutable NO_OP on replay",
+        "No automatic execution or public serving of GitHub archive or private governance files; no modification of existing MCP or GRT source repository"
+      ],
+      "note": "Optional GRT pilot snapshot, not a new governance runtime or generic hosting permission. No data copied before authenticated signed consent."
+    },
+    {
+      "name": "POST /login",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "Web session."
+    },
+    {
+      "name": "POST /mcp",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "MCP transport; its tools are classified one by one."
+    },
+    {
+      "name": "POST /oauth/authorize",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "OAuth consent."
+    },
+    {
+      "name": "POST /oauth/token",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "OAuth token exchange."
+    },
+    {
+      "name": "POST /provisioning/plesk-subdomain",
+      "kind": "HTTP_ROUTE",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
+      ],
+      "guards": [
+        "Authenticated operator web session and signed, expiring E3 ticket bound to purpose, session and exact server/domain/path",
+        "same-origin submission and explicit CREATE_SUBDOMAIN confirmation of exact FQDN",
+        "ENABLE_WRITE_TOOLS and MCP_PLESK_PROVISIONING_ENABLED server gates, never considered consent",
+        "MCP_PLESK_ALLOWED_PARENTS explicit server-and-subscription allowlist",
+        "fresh Plesk subscription and path preflight, unknown evidence fails closed, existing unrelated target blocks",
+        "bounded SSH/Plesk CLI only, post-create Plesk and path proof; no deletion or implicit DNS/TLS success"
+      ],
+      "note": "Additive S1/S2 Plesk subdomain creation using existing web-consent and SSH facilities. No approval by an agent instruction or a bare allow_write flag."
+    },
+    {
+      "name": "POST /provisioning/project-runtime",
+      "kind": "HTTP_ROUTE",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ],
+      "guards": [
+        "web login and the E3 consent: same-origin form, ticket bound to the session and the exact target, explicit creation and activation values",
+        "ENABLE_WRITE_TOOLS server switch, never a consent",
+        "server target declared in .mcp/server-map.json (servers.S1.targetProjectIds) and a single governed GitRegistry path under /opt/apps",
+        "fresh re-observation and re-plan before any write: a positive NO_RUNTIME, a matching runtime is a no-op, anything else blocks",
+        "revision admitted afresh: reviewed history of the official branch the mapping names (D1 OFFICIAL_BRANCH) and a non-failing CI gate",
+        "GitRegistry DEPLOY rule shared with D1: declared deploy capability, deployable status and READY activation",
+        "Governed Task Queue and Lock Service read before the job and again immediately before every host write: work claimed or locked on the component refuses or stops it",
+        "guarded S1 channel only, one job at a time, non-destructive rollback and an attestation per job"
+      ],
+      "note": "F.2 (TB-W3-F-03): the consented surface of the target-bounded executor of src/provisioning/runtimeExecutor.ts."
+    },
+    {
+      "name": "POST /repo-template/auth/select",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "CUG admission only; no session, repository or provisioning write."
+    },
+    {
+      "name": "POST /repo-template/auth/submit",
+      "kind": "HTTP_ROUTE",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "guards": [
+        "Same-origin JSON and server-held account binding from the short-lived OAuth admission; mcp:write and CUG installation reverified",
+        "Explicit exact-target repository creation and public GRT publication consent",
+        "ENABLE_WRITE_TOOLS and MCP_CUG_GRT_SUBMISSION_ENABLED gates; protected configuration pins one target and GRT main SHA",
+        "Repository-scoped CUG event only; GRT owns repository creation, authorization checks, deduplication and preparation",
+        "Ambiguous delivery is never automatically retried"
+      ],
+      "note": "Submits a bounded creation request to GRT; never directly creates a repository, opens a governed session or deploys."
+    },
+    {
+      "name": "POST /repo-template/auth/verify",
+      "kind": "HTTP_ROUTE",
+      "class": "NOT_PROVISIONING",
+      "note": "CUG admission only; no session, repository or provisioning write."
+    },
+    {
+      "name": "amf_registry_native_chunk",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "amf_registry_native_export",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "amf_registry_native_info",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "amf_registry_publish_download",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "brvm_container_logs_s2",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "brvm_run_sql_readonly_s2",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "cleanup_s2_leaf_quarantine",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE",
+      "guards": [
+        "Five allowlisted S2 leaf paths only; protected parent excluded",
+        "trusted server opt-in and per-target exact fingerprint approval, never agent-supplied approval",
+        "OAuth owned session S2_LEGACY_CLEANUP with exact revision, acknowledged aligned state and active resource lock",
+        "Plesk, Apache/Nginx config, lsof, symlink and source fingerprint preflight under flock",
+        "same-device reversible quarantine, on-host receipt and postcondition; never recursive deletion"
+      ],
+      "note": "S2-scoped reversible relocation only. Does not free disk, mutate Regulatory or create permissions."
+    },
+    {
+      "name": "curl_domain",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME",
+        "DOMAIN_BINDING"
+      ]
+    },
+    {
+      "name": "deploy_brvm_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "deploy_project_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "deploy_sadiaaf_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "docker_status_s1",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "docker_status_s2",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "exec_repo_script_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND",
+      "note": "Runs only allowlisted scripts of the OPCVM API or BRVM repository; never a provisioning step."
+    },
+    {
+      "name": "git_pull_project_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
     },
     {
       "name": "github_create_branch",
@@ -104,6 +348,21 @@
       ]
     },
     {
+      "name": "github_create_private_repository",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "guards": [
+        "organization equal to the configured GITHUB_ORG",
+        "private-only: visibility always private, auto_init false",
+        "idempotent: returns existing repo if already created",
+        "rejects existing public repositories",
+        "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
+      ]
+    },
+    {
       "name": "github_create_pull_request",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -116,6 +375,164 @@
         "exact head SHA re-read before the write",
         "non-force reference update",
         "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
+      ]
+    },
+    {
+      "name": "github_get_branch_protection",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Branch protection rules (TB-W3-GGCC-GH-REPO-BRANCH)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_branch_state",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_environment_secrets_names",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_environment_variables",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_environments",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_issue_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Issue detail with body (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_issues",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Issue listing bounded (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_job_logs",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Job step-level logs bounded (TB-W3-GGCC-GH-ACTIONS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_organization_state",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Org profile and settings (TB-W3-GGCC-GH-ORG)"
+    },
+    {
+      "name": "github_get_release_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Release detail with assets (TB-W3-GGCC-GH-RELEASES-DEPLOYMENTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_secrets_names",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_state",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_topics",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Repository topics (TB-W3-GGCC-GH-REPO-BRANCH)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_variables",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_ruleset_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Ruleset detail with conditions/rules (TB-W3-GGCC-GH-RULESETS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_rulesets",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_webhook_deliveries",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_webhook_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_workflow_run_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Workflow run detail with jobs/steps (TB-W3-GGCC-GH-ACTIONS)",
+      "resourceTypes": [
+        "REPOSITORY"
       ]
     },
     {
@@ -150,438 +567,6 @@
       ]
     },
     {
-      "name": "github_get_repository_state",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_branch_state",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_rulesets",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "docker_status_s1",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "docker_status_s2",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "pm2_status_s1",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "pm2_status_s2",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "curl_domain",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME",
-        "DOMAIN_BINDING"
-      ]
-    },
-    {
-      "name": "list_domains_s1",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "DOMAIN_BINDING"
-      ],
-      "note": "SSH inventory of the Plesk virtual host directories; the C5 served-domain observation reads Plesk records through Live State instead (src/liveState/servedDomains.ts)."
-    },
-    {
-      "name": "list_domains_s2",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "DOMAIN_BINDING"
-      ],
-      "note": "SSH inventory of the Plesk virtual host directories; the C5 served-domain observation reads Plesk records through Live State instead (src/liveState/servedDomains.ts)."
-    },
-    {
-      "name": "POST /evidence/github/readonly",
-      "kind": "HTTP_ROUTE",
-      "class": "OBSERVE",
-      "note": "GitHub OIDC read-only evidence of allowlisted probes; mutationAllowed is false."
-    },
-    {
-      "name": "mcp-readonly-evidence.yml",
-      "kind": "WORKFLOW",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "mcp-auto-intake-discovery.yml",
-      "kind": "WORKFLOW",
-      "class": "NOT_PROVISIONING",
-      "note": "GitHub-only owner-verified mission discovery and idempotent issue receipt; no Task Queue, session, claim, provisioning, or deployment mutation."
-    },
-    {
-      "name": "amf_registry_native_export",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "amf_registry_publish_download",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "deploy_brvm_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "deploy_project_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "deploy_sadiaaf_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "exec_repo_script_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND",
-      "note": "Runs only allowlisted scripts of the OPCVM API or BRVM repository; never a provisioning step."
-    },
-    {
-      "name": "git_pull_project_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_funds_api_test_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_funds_frontend_build_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_vhost_commit_push_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_vhost_deploy_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_vhost_git_init_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_vhost_quality_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "legacy_vhost_write_file_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "nigeria_bootstrap_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND",
-      "note": "Clones Patricked-code/Nigeria only; the pattern a target-bounded runtime creation would wrap."
-    },
-    {
-      "name": "nigeria_commit_push_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "nigeria_deploy_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "nigeria_patch_file_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "restart_legacy_funds_api_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "restart_legacy_funds_frontend_s2",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "rollback_sadiaaf_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_commit_push_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_deploy_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_patch_file_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_prepare_branch_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_quality_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "sadiaaf_restore_quarantine_s1",
-      "kind": "MCP_TOOL",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "POST /deploy/github/stablecoin/s2/fast-forward",
-      "kind": "HTTP_ROUTE",
-      "class": "PROJECT_BOUND",
-      "note": "Stablecoin S2 fast-forward admitted by GitHub OIDC from its own workflow."
-    },
-    {
-      "name": "stablecoin-fast-forward.yml",
-      "kind": "WORKFLOW",
-      "class": "PROJECT_BOUND"
-    },
-    {
-      "name": "mcp_build_s1",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT"
-    },
-    {
-      "name": "mcp_reconcile_s1_approved_registry_to_main",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT",
-      "note": "E2 exact-content registry rebaseline only: guarded write consent, approved SHA, single-file scope, verified Git ancestry, retained backup, no overwrite or deploy; cannot be used for target applications."
-    },
-    {
-      "name": "mcp_e2_activate",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT",
-      "note": "Explicit E2-only one-call activation; reads Live State then automatically invokes guarded S1 Git reconciliation on approved local-content drift. No E1 hook, no GWC claim, no direct push to protected main, no unapproved writes or deploy."
-    },
-    {
-      "name": "mcp_e2_select_chantier",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT",
-      "note": "E2-only owner-first NEW/RESUME GitHub issue and Continuity ID registration, based on a persisted READY_FOR_OWNER receipt and fresh full alignment; no GWC claim, deploy or cross-repo write."
-    },
-    {
-      "name": "mcp_reconcile_s1_to_main",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT",
-      "note": "MCP-only multi-file S1 reconciliation of approved main content; explicit write gating, shared deploy lock, exact SHA, path checks, backup; no direct GitHub main push or runtime deployment."
-    },
-    {
-      "name": "mcp_sync_from_github_s1",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT"
-    },
-    {
-      "name": "mcp_typecheck_s1",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT"
-    },
-    {
-      "name": "patch_mcp_code_file_s1",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT",
-      "note": "A direct server-side edit of versioned code, excluded by the GitHub-first rule."
-    },
-    {
-      "name": "restart_mcp_bridge_s1",
-      "kind": "MCP_TOOL",
-      "class": "SELF_MANAGEMENT"
-    },
-    {
-      "name": "POST /deploy/github/s1/start",
-      "kind": "HTTP_ROUTE",
-      "class": "SELF_MANAGEMENT",
-      "note": "Governed Deploy admission: exact SHA, CI gate, previous-image rollback, health and attestation."
-    },
-    {
-      "name": "mcp-deploy.yml",
-      "kind": "WORKFLOW",
-      "class": "SELF_MANAGEMENT"
-    },
-    {
-      "name": "legacy_vhost_delete_path_s1",
-      "kind": "MCP_TOOL",
-      "class": "DESTRUCTIVE"
-    },
-    {
-      "name": "legacy_vhost_purge_s1",
-      "kind": "MCP_TOOL",
-      "class": "DESTRUCTIVE"
-    },
-    {
-      "name": "sadiaaf_quarantine_contents_s1",
-      "kind": "MCP_TOOL",
-      "class": "DESTRUCTIVE"
-    },
-    {
-      "name": "amf_registry_native_chunk",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "amf_registry_native_info",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "brvm_container_logs_s2",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "brvm_run_sql_readonly_s2",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "legacy_vhost_git_status_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "legacy_vhost_inventory_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "legacy_vhost_read_file_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "legacy_vhost_search_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "legacy_vhosts_context_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_git_diff_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_git_status_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_list_files_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_projects_context_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_read_file_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "sadiaaf_search_code_s1",
-      "kind": "MCP_TOOL",
-      "class": "NOT_PROVISIONING",
-      "note": "Observation reserved to the controlled write mode."
-    },
-    {
-      "name": "github_create_private_repository",
-      "kind": "MCP_TOOL",
-      "class": "COMPOSABLE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ],
-      "guards": [
-        "organization equal to the configured GITHUB_ORG",
-        "private-only: visibility always private, auto_init false",
-        "idempotent: returns existing repo if already created",
-        "rejects existing public repositories",
-        "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
-      ]
-    },
-    {
       "name": "github_reply_review_thread",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
@@ -606,101 +591,103 @@
       "note": "Pull request review lifecycle."
     },
     {
-      "name": "mcp_claim_next_governed_task",
+      "name": "legacy_funds_api_test_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_funds_frontend_build_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhost_commit_push_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhost_delete_path_s1",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE"
+    },
+    {
+      "name": "legacy_vhost_deploy_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhost_git_init_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhost_git_status_s1",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
-      "note": "Governed Task Queue coordination."
+      "note": "Observation reserved to the controlled write mode."
     },
     {
-      "name": "mcp_materialize_program_blueprint",
+      "name": "legacy_vhost_inventory_s1",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
-      "note": "Governed Task Queue coordination."
+      "note": "Observation reserved to the controlled write mode."
     },
     {
-      "name": "mcp_reconcile_agent_intent",
+      "name": "legacy_vhost_purge_s1",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE"
+    },
+    {
+      "name": "legacy_vhost_quality_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhost_read_file_s1",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
-      "note": "Governed Task Queue coordination."
+      "note": "Observation reserved to the controlled write mode."
     },
     {
-      "name": "mcp_transition_governed_task",
+      "name": "legacy_vhost_search_s1",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
-      "note": "Governed Task Queue coordination."
+      "note": "Observation reserved to the controlled write mode."
     },
     {
-      "name": "POST /login",
-      "kind": "HTTP_ROUTE",
+      "name": "legacy_vhost_write_file_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "legacy_vhosts_context_s1",
+      "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
-      "note": "Web session."
+      "note": "Observation reserved to the controlled write mode."
     },
     {
-      "name": "POST /oauth/authorize",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "OAuth consent."
-    },
-    {
-      "name": "POST /oauth/token",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "OAuth token exchange."
-    },
-    {
-      "name": "POST /mcp",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "MCP transport; its tools are classified one by one."
-    },
-    {
-      "name": "DELETE /mcp",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "MCP transport session end."
-    },
-    {
-      "name": "POST /git/connect",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "E3-consented connection management; its discovery records every visible unknown repository, not an exact target."
-    },
-    {
-      "name": "POST /github/connect",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "E3-consented connection management; its discovery records every visible unknown repository, not an exact target."
-    },
-    {
-      "name": "POST /access/github/repository-ssh/certificate",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "Ephemeral repository SSH certificate transport."
-    },
-    {
-      "name": "POST /access/github/repository-ssh/ca/bootstrap",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "Repository SSH certificate authority bootstrap."
-    },
-    {
-      "name": "POST /provisioning/project-runtime",
-      "kind": "HTTP_ROUTE",
-      "class": "COMPOSABLE",
+      "name": "list_domains_s1",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "DOMAIN_BINDING"
       ],
-      "guards": [
-        "web login and the E3 consent: same-origin form, ticket bound to the session and the exact target, explicit creation and activation values",
-        "ENABLE_WRITE_TOOLS server switch, never a consent",
-        "server target declared in .mcp/server-map.json (servers.S1.targetProjectIds) and a single governed GitRegistry path under /opt/apps",
-        "fresh re-observation and re-plan before any write: a positive NO_RUNTIME, a matching runtime is a no-op, anything else blocks",
-        "revision admitted afresh: reviewed history of the official branch the mapping names (D1 OFFICIAL_BRANCH) and a non-failing CI gate",
-        "GitRegistry DEPLOY rule shared with D1: declared deploy capability, deployable status and READY activation",
-        "Governed Task Queue and Lock Service read before the job and again immediately before every host write: work claimed or locked on the component refuses or stops it",
-        "guarded S1 channel only, one job at a time, non-destructive rollback and an attestation per job"
+      "note": "SSH inventory of the Plesk virtual host directories; the C5 served-domain observation reads Plesk records through Live State instead (src/liveState/servedDomains.ts)."
+    },
+    {
+      "name": "list_domains_s2",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "DOMAIN_BINDING"
       ],
-      "note": "F.2 (TB-W3-F-03): the consented surface of the target-bounded executor of src/provisioning/runtimeExecutor.ts."
+      "note": "SSH inventory of the Plesk virtual host directories; the C5 served-domain observation reads Plesk records through Live State instead (src/liveState/servedDomains.ts)."
+    },
+    {
+      "name": "mcp-auto-intake-discovery.yml",
+      "kind": "WORKFLOW",
+      "class": "NOT_PROVISIONING",
+      "note": "GitHub-only owner-verified mission discovery and idempotent issue receipt; no Task Queue, session, claim, provisioning, or deployment mutation."
     },
     {
       "name": "mcp-ci.yml",
@@ -709,129 +696,53 @@
       "note": "Continuous integration."
     },
     {
-      "name": "repository-creation-capsule-ci.yml",
+      "name": "mcp-deploy.yml",
+      "kind": "WORKFLOW",
+      "class": "SELF_MANAGEMENT"
+    },
+    {
+      "name": "mcp-knowledge-publication.yml",
       "kind": "WORKFLOW",
       "class": "NOT_PROVISIONING",
-      "note": "Tests isolated, read-only GRT capsule fixtures. No credentials, repository creation, or deployment."
+      "note": "GitHub-only public-source knowledge projection; trusted main generates and publishes only to the protected dedicated projection ref using exact SHA and fast-forward guards. No provisioning, runtime mutation or deployment authority."
     },
     {
-      "name": "repository-ssh-ca-bootstrap.yml",
+      "name": "mcp-readonly-evidence.yml",
       "kind": "WORKFLOW",
-      "class": "NOT_PROVISIONING",
-      "note": "Repository SSH certificate authority bootstrap."
-    },
-    {
-      "name": "POST /provisioning/plesk-subdomain",
-      "kind": "HTTP_ROUTE",
-      "class": "COMPOSABLE",
-      "resourceTypes": [
-        "DOMAIN_BINDING"
-      ],
-      "guards": [
-        "Authenticated operator web session and signed, expiring E3 ticket bound to purpose, session and exact server/domain/path",
-        "same-origin submission and explicit CREATE_SUBDOMAIN confirmation of exact FQDN",
-        "ENABLE_WRITE_TOOLS and MCP_PLESK_PROVISIONING_ENABLED server gates, never considered consent",
-        "MCP_PLESK_ALLOWED_PARENTS explicit server-and-subscription allowlist",
-        "fresh Plesk subscription and path preflight, unknown evidence fails closed, existing unrelated target blocks",
-        "bounded SSH/Plesk CLI only, post-create Plesk and path proof; no deletion or implicit DNS/TLS success"
-      ],
-      "note": "Additive S1/S2 Plesk subdomain creation using existing web-consent and SSH facilities. No approval by an agent instruction or a bare allow_write flag."
-    },
-    {
-      "name": "POST /repo-template/auth/verify",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "CUG admission only; no session, repository or provisioning write."
-    },
-    {
-      "name": "POST /repo-template/auth/select",
-      "kind": "HTTP_ROUTE",
-      "class": "NOT_PROVISIONING",
-      "note": "CUG admission only; no session, repository or provisioning write."
-    },
-    {
-      "name": "POST /repo-template/auth/submit",
-      "kind": "HTTP_ROUTE",
-      "class": "COMPOSABLE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ],
-      "guards": [
-        "Same-origin JSON and server-held account binding from the short-lived OAuth admission; mcp:write and CUG installation reverified",
-        "Explicit exact-target repository creation and public GRT publication consent",
-        "ENABLE_WRITE_TOOLS and MCP_CUG_GRT_SUBMISSION_ENABLED gates; protected configuration pins one target and GRT main SHA",
-        "Repository-scoped CUG event only; GRT owns repository creation, authorization checks, deduplication and preparation",
-        "Ambiguous delivery is never automatically retried"
-      ],
-      "note": "Submits a bounded creation request to GRT; never directly creates a repository, opens a governed session or deploys."
-    },
-    {
-      "name": "POST /gouvern/deploy",
-      "kind": "HTTP_ROUTE",
-      "class": "COMPOSABLE",
+      "class": "OBSERVE",
       "resourceTypes": [
         "PROJECT_RUNTIME"
-      ],
-      "guards": [
-        "Authenticated MCP web operator session; same-origin provenance and signed, expiring E3 purpose/session/exact-repository/exact-SHA ticket required",
-        "Explicit DEPLOY_GOUVERN confirmation, MCP_GOUVERN_PILOT_ENABLED and ENABLE_WRITE_TOOLS required; neither environment flag is consent",
-        "Pinned exact GitHub repository chainsolutions-wealthtech/Governed-Repository-Template at observed full SHA; no arbitrary GitHub source or revision",
-        "Private /app/data/gouvern non-symlink destination only; exclusive creation, bounded archive download, digest/size manifest, immutable NO_OP on replay",
-        "No automatic execution or public serving of GitHub archive or private governance files; no modification of existing MCP or GRT source repository"
-      ],
-      "note": "Optional GRT pilot snapshot, not a new governance runtime or generic hosting permission. No data copied before authenticated signed consent."
-    },
-    {
-      "name": "cleanup_s2_leaf_quarantine",
-      "kind": "MCP_TOOL",
-      "class": "DESTRUCTIVE",
-      "guards": [
-        "Five allowlisted S2 leaf paths only; protected parent excluded",
-        "trusted server opt-in and per-target exact fingerprint approval, never agent-supplied approval",
-        "OAuth owned session S2_LEGACY_CLEANUP with exact revision, acknowledged aligned state and active resource lock",
-        "Plesk, Apache/Nginx config, lsof, symlink and source fingerprint preflight under flock",
-        "same-device reversible quarantine, on-host receipt and postcondition; never recursive deletion"
-      ],
-      "note": "S2-scoped reversible relocation only. Does not free disk, mutate Regulatory or create permissions."
-    },
-    {
-      "name": "github_get_environments",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
       ]
     },
     {
-      "name": "github_get_environment_variables",
+      "name": "mcp_build_s1",
       "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
+      "class": "SELF_MANAGEMENT"
     },
     {
-      "name": "github_get_environment_secrets_names",
+      "name": "mcp_claim_next_governed_task",
       "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
+      "class": "NOT_PROVISIONING",
+      "note": "Governed Task Queue coordination."
     },
     {
-      "name": "github_get_repository_variables",
+      "name": "mcp_e2_activate",
       "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
+      "class": "SELF_MANAGEMENT",
+      "note": "Explicit E2-only one-call activation; reads Live State then automatically invokes guarded S1 Git reconciliation on approved local-content drift. No E1 hook, no GWC claim, no direct push to protected main, no unapproved writes or deploy."
     },
     {
-      "name": "github_get_repository_secrets_names",
+      "name": "mcp_e2_select_chantier",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT",
+      "note": "E2-only owner-first NEW/RESUME GitHub issue and Continuity ID registration, based on a persisted READY_FOR_OWNER receipt and fresh full alignment; no GWC claim, deploy or cross-repo write."
+    },
+    {
+      "name": "mcp_ggcc_get_full_coverage",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
       "resourceTypes": [
-        "REPOSITORY"
+        "PROJECT_RUNTIME"
       ]
     },
     {
@@ -843,47 +754,21 @@
       ]
     },
     {
-      "name": "mcp_ggcc_get_full_coverage",
+      "name": "mcp_git_branch_list",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
+      "note": "List branches (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
-      "name": "mcp_git_observation",
+      "name": "mcp_git_commit_detail",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Structured Git repository observation (TB-W3-GGCC-GIT-READ)",
+      "note": "Show commit detail (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "mcp_git_log_bounded",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Bounded Git log entries (TB-W3-GGCC-GIT-READ)",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "mcp_git_diff_bounded",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Bounded Git diff with secrets masked (TB-W3-GGCC-GIT-READ)",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "mcp_git_file_at_ref",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Read single file at Git ref (TB-W3-GGCC-GIT-READ)",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
@@ -896,75 +781,12 @@
       ]
     },
     {
-      "name": "mcp_oauth_correlation_summary",
+      "name": "mcp_git_diff_bounded",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "OAuth attempt correlation summary (TB-W3-A3-02)",
+      "note": "Bounded Git diff with secrets masked (TB-W3-GGCC-GIT-READ)",
       "resourceTypes": [
         "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "mcp_oauth_correlation_lookup",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "OAuth attempt correlation lookup (TB-W3-A3-02)",
-      "resourceTypes": [
-        "PROJECT_RUNTIME"
-      ]
-    },
-    {
-      "name": "github_get_workflow_run_detail",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Workflow run detail with jobs/steps (TB-W3-GGCC-GH-ACTIONS)",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_job_logs",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Job step-level logs bounded (TB-W3-GGCC-GH-ACTIONS)",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_branch_protection",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Branch protection rules (TB-W3-GGCC-GH-REPO-BRANCH)",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_repository_topics",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Repository topics (TB-W3-GGCC-GH-REPO-BRANCH)",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_issues",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Issue listing bounded (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
-      "resourceTypes": [
-        "REPOSITORY"
-      ]
-    },
-    {
-      "name": "github_get_issue_detail",
-      "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Issue detail with body (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
-      "resourceTypes": [
-        "REPOSITORY"
       ]
     },
     {
@@ -986,19 +808,46 @@
       ]
     },
     {
-      "name": "mcp_git_remote_verify",
+      "name": "mcp_git_file_at_ref",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Verify remote URL+connectivity (TB-W3-GGCC-GIT-SYNC)",
+      "note": "Read single file at Git ref (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_log_bounded",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Bounded Git log entries (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_merge_base",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Find merge-base (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
         "REPOSITORY"
       ]
     },
     {
-      "name": "mcp_git_branch_list",
+      "name": "mcp_git_observation",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "List branches (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "Structured Git repository observation (TB-W3-GGCC-GIT-READ)",
+      "resourceTypes": [
+        "PROJECT_RUNTIME"
+      ]
+    },
+    {
+      "name": "mcp_git_remote_verify",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Verify remote URL+connectivity (TB-W3-GGCC-GIT-SYNC)",
       "resourceTypes": [
         "REPOSITORY"
       ]
@@ -1022,46 +871,213 @@
       ]
     },
     {
-      "name": "mcp_git_commit_detail",
+      "name": "mcp_materialize_program_blueprint",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Governed Task Queue coordination."
+    },
+    {
+      "name": "mcp_oauth_correlation_lookup",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Show commit detail (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "OAuth attempt correlation lookup (TB-W3-A3-02)",
       "resourceTypes": [
-        "REPOSITORY"
+        "PROJECT_RUNTIME"
       ]
     },
     {
-      "name": "mcp_git_merge_base",
+      "name": "mcp_oauth_correlation_summary",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Find merge-base (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "OAuth attempt correlation summary (TB-W3-A3-02)",
       "resourceTypes": [
-        "REPOSITORY"
+        "PROJECT_RUNTIME"
       ]
     },
     {
-      "name": "github_get_ruleset_detail",
+      "name": "mcp_reconcile_agent_intent",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Governed Task Queue coordination."
+    },
+    {
+      "name": "mcp_reconcile_s1_approved_registry_to_main",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT",
+      "note": "E2 exact-content registry rebaseline only: guarded write consent, approved SHA, single-file scope, verified Git ancestry, retained backup, no overwrite or deploy; cannot be used for target applications."
+    },
+    {
+      "name": "mcp_reconcile_s1_to_main",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT",
+      "note": "MCP-only multi-file S1 reconciliation of approved main content; explicit write gating, shared deploy lock, exact SHA, path checks, backup; no direct GitHub main push or runtime deployment."
+    },
+    {
+      "name": "mcp_sync_from_github_s1",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT"
+    },
+    {
+      "name": "mcp_transition_governed_task",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Governed Task Queue coordination."
+    },
+    {
+      "name": "mcp_typecheck_s1",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT"
+    },
+    {
+      "name": "nigeria_bootstrap_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND",
+      "note": "Clones Patricked-code/Nigeria only; the pattern a target-bounded runtime creation would wrap."
+    },
+    {
+      "name": "nigeria_commit_push_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "nigeria_deploy_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "nigeria_patch_file_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "patch_mcp_code_file_s1",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT",
+      "note": "A direct server-side edit of versioned code, excluded by the GitHub-first rule."
+    },
+    {
+      "name": "pm2_status_s1",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Ruleset detail with conditions/rules (TB-W3-GGCC-GH-RULESETS)",
       "resourceTypes": [
-        "REPOSITORY"
+        "PROJECT_RUNTIME"
       ]
     },
     {
-      "name": "github_get_release_detail",
+      "name": "pm2_status_s2",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Release detail with assets (TB-W3-GGCC-GH-RELEASES-DEPLOYMENTS)",
       "resourceTypes": [
-        "REPOSITORY"
+        "PROJECT_RUNTIME"
       ]
     },
     {
-      "name": "github_get_organization_state",
+      "name": "repository-creation-capsule-ci.yml",
+      "kind": "WORKFLOW",
+      "class": "NOT_PROVISIONING",
+      "note": "Tests isolated, read-only GRT capsule fixtures. No credentials, repository creation, or deployment."
+    },
+    {
+      "name": "repository-ssh-ca-bootstrap.yml",
+      "kind": "WORKFLOW",
+      "class": "NOT_PROVISIONING",
+      "note": "Repository SSH certificate authority bootstrap."
+    },
+    {
+      "name": "restart_legacy_funds_api_s2",
       "kind": "MCP_TOOL",
-      "class": "OBSERVE",
-      "note": "Org profile and settings (TB-W3-GGCC-GH-ORG)"
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "restart_legacy_funds_frontend_s2",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "restart_mcp_bridge_s1",
+      "kind": "MCP_TOOL",
+      "class": "SELF_MANAGEMENT"
+    },
+    {
+      "name": "rollback_sadiaaf_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_commit_push_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_deploy_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_git_diff_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "sadiaaf_git_status_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "sadiaaf_list_files_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "sadiaaf_patch_file_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_prepare_branch_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_projects_context_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "sadiaaf_quality_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_quarantine_contents_s1",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE"
+    },
+    {
+      "name": "sadiaaf_read_file_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "sadiaaf_restore_quarantine_s1",
+      "kind": "MCP_TOOL",
+      "class": "PROJECT_BOUND"
+    },
+    {
+      "name": "sadiaaf_search_code_s1",
+      "kind": "MCP_TOOL",
+      "class": "NOT_PROVISIONING",
+      "note": "Observation reserved to the controlled write mode."
+    },
+    {
+      "name": "stablecoin-fast-forward.yml",
+      "kind": "WORKFLOW",
+      "class": "PROJECT_BOUND"
     }
   ],
   "contracts": [
