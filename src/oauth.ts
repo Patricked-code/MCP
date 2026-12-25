@@ -6,6 +6,7 @@ import { env } from './config/env.js';
 import { logger } from './logger.js';
 import { getDefaultOAuthRefreshGrantService, type OAuthRefreshGrantService } from './oauthRefreshTokens.js';
 import { getDefaultOAuthAuthorizationCodeService, type OAuthAuthorizationCodeRecord } from './oauthAuthorizationCodes.js';
+import { recordOAuthAttemptEntry, recordOAuthAttemptCallback, recordOAuthAttemptTokenIssued, recordOAuthAttemptRefreshIssued, recordOAuthAttemptFailed } from './tools/oauthCorrelation.js';
 
 const DEFAULT_ISSUER = 'https://mcp.wealthtechinnovations.com';
 const ACCESS_TOKEN_TTL_SECONDS = Math.max(
@@ -714,6 +715,7 @@ async function handleAuthorize(
 
   redirectTarget.searchParams.set('iss', oauthIssuer());
 
+  recordOAuthAttemptEntry(oauthAttemptRef, clientId, subject, scope);
   logger.info({ clientId, scope, resource, oauthAttemptRef }, 'Code OAuth MCP généré');
   res.redirect(302, redirectTarget.toString());
 }
@@ -821,6 +823,7 @@ async function handleToken(req: Request, res: Response,
   }
 
   if (record.redirectUri !== redirectUri || record.clientId !== clientId || record.resource !== resource) {
+    if (record.oauthAttemptRef) recordOAuthAttemptFailed(record.oauthAttemptRef, 'PARAMETER_MISMATCH');
     sendOAuthError(res, 400, 'invalid_grant', 'Les paramètres OAuth ne correspondent pas au code émis.');
     return;
   }
@@ -828,9 +831,12 @@ async function handleToken(req: Request, res: Response,
   const expectedChallenge = base64Url(createHash('sha256').update(codeVerifier).digest());
 
   if (!safeEqualString(expectedChallenge, record.codeChallenge)) {
+    if (record.oauthAttemptRef) recordOAuthAttemptFailed(record.oauthAttemptRef, 'PKCE_VERIFICATION_FAILED');
     sendOAuthError(res, 400, 'invalid_grant', 'Vérification PKCE échouée.');
     return;
   }
+
+  if (record.oauthAttemptRef) recordOAuthAttemptCallback(record.oauthAttemptRef);
 
   const oauthGrantId = randomUUID();
   const accessToken = issueAccessToken({
@@ -840,6 +846,8 @@ async function handleToken(req: Request, res: Response,
     oauthAttemptRef: record.oauthAttemptRef,
     oauthGrantId
   });
+
+  if (record.oauthAttemptRef) recordOAuthAttemptTokenIssued(record.oauthAttemptRef, oauthGrantId);
 
   if (record.scope.split(/\s+/).includes('offline_access')) {
     if(!refreshService){
@@ -854,6 +862,7 @@ async function handleToken(req: Request, res: Response,
       oauthAttemptRef: record.oauthAttemptRef,
       grantId: oauthGrantId
     });
+    if (record.oauthAttemptRef) recordOAuthAttemptRefreshIssued(record.oauthAttemptRef);
     res.json({
       access_token: accessToken,
       refresh_token: refresh.refreshToken,

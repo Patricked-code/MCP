@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "2ad41258e3a11909c26f21250394d2af299791eeef2816e74750aeb1147daaae",
-  "registeredToolCount": 184,
-  "readOnlyToolCount": 124,
+  "catalogueDigest": "66677cc8aa8ad657ff7a0061220ee7073cdbce5004ae8c073f0fcc8d33977406",
+  "registeredToolCount": 191,
+  "readOnlyToolCount": 131,
   "writeToolCount": 60,
   "resourceCount": 2,
   "tools": [
@@ -4239,6 +4239,80 @@
       "contractDigest": "183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54"
     },
     {
+      "name": "mcp_git_compare_refs",
+      "title": null,
+      "description": "Compare two Git refs and return the commit list between them. Bounded, structured.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Base ref"
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Head ref"
+          }
+        },
+        "required": [
+          "target",
+          "base",
+          "head"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "fef9cf6d74c557fa94ccf453c0a2bfcd332db33101f59437b7c71695c901b12f"
+    },
+    {
+      "name": "mcp_git_diff_bounded",
+      "title": null,
+      "description": "Returns the Git diff for the target repository, with secrets masked. Bounded to tracked files, excludes .env/secrets/keys.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "staged": {
+            "default": false,
+            "description": "If true, show only staged changes",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target",
+          "staged"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f83b43940ce4fa4f7904bb313865d00a87b77ac4d2da25a76f82b66ce9c96b2a"
+    },
+    {
       "name": "mcp_git_diff_s1",
       "title": null,
       "description": "Affiche le diff Git du dépôt MCP sur S1, sans secrets.",
@@ -4254,6 +4328,110 @@
         "additionalProperties": false
       },
       "contractDigest": "a9286aac60036af3a34225812cdb9df35c36d8d53a2b86e5bcb5001baddf0a28"
+    },
+    {
+      "name": "mcp_git_file_at_ref",
+      "title": null,
+      "description": "Read a single file at a specific Git ref (branch/tag/SHA), without checking it out. Secrets masked.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Git ref (branch, tag, or SHA)"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+(\\.[a-zA-Z0-9]+)?$",
+            "description": "File path relative to repo root"
+          }
+        },
+        "required": [
+          "target",
+          "ref",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5c98614b1756bd747aa42d78a1bef18b26d483dd91451fd3a6ab12324b16012"
+    },
+    {
+      "name": "mcp_git_log_bounded",
+      "title": null,
+      "description": "Returns the last N commits as structured entries (SHA, subject, author, date). Bounded, no shell escape.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "count": {
+            "default": 10,
+            "description": "Number of commits to return (1-50)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "target",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "41d6a0da24c5d02a146bbde6d65536762edf2b187deb6baa44c23f05ea9a4d49"
+    },
+    {
+      "name": "mcp_git_observation",
+      "title": null,
+      "description": "Returns a structured Git repository observation: branch, HEAD, remote state, dirty state, modified files. No shell escape, no secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3d0e6d7cc977edd6b17c25c576126e39bd02d3132de426d7b46acf46f8eecc13"
     },
     {
       "name": "mcp_git_status_s1",
@@ -4459,6 +4637,48 @@
         "additionalProperties": false
       },
       "contractDigest": "cc1e54e7c6d24dad04f5a49ab2db3a95a3acd7f1bc45854d4489ffc4e3b8b392"
+    },
+    {
+      "name": "mcp_oauth_correlation_lookup",
+      "title": null,
+      "description": "Look up a specific OAuth attempt by its correlation reference. Returns phases traversed, timestamps, and completion status.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "oauthAttemptRef": {
+            "type": "string",
+            "description": "The oa_ prefixed OAuth attempt reference"
+          }
+        },
+        "required": [
+          "oauthAttemptRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "dea23ec05152b03f7a7f5c1724d0d7226914c2ae947ac145db7a23629cd62cc4"
+    },
+    {
+      "name": "mcp_oauth_correlation_summary",
+      "title": null,
+      "description": "Returns a summary of OAuth attempt correlations: entry→callback→token phases, without exposing raw tokens or codes.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "456e10c8c682328f0be0ed8cb4793ed1f8a6067332efa7a478673df0bd60e556"
     },
     {
       "name": "mcp_open_governed_session",
