@@ -906,6 +906,76 @@ export function registerGithubLifecycleWriteTools(
   );
 
   server.tool(
+    'github_remove_labels',
+    'Removes specified labels from an issue or pull request.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      issueNumber: z.number().int().min(1),
+      labels: z.array(z.string().min(1).max(50)).min(1).max(20)
+    },
+    async ({ organization, repository, issueNumber, labels }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const results: Array<{ name: string; removed: boolean }> = [];
+      for (const label of labels) {
+        try {
+          await expect(
+            dependencies,
+            `${repoEndpoint(org, repository)}/issues/${issueNumber}/labels/${encodeURIComponent(label)}`,
+            { method: 'DELETE' }
+          );
+          results.push({ name: label, removed: true });
+        } catch {
+          results.push({ name: label, removed: false });
+        }
+      }
+      return respond(results);
+    }
+  );
+
+  server.tool(
+    'github_set_topics',
+    'Replaces all repository topics. Existing topics are overwritten.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      topics: z.array(z.string().min(1).max(50).regex(/^[a-z0-9][a-z0-9-]*$/)).max(20)
+    },
+    async ({ organization, repository, topics }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/topics`,
+        { method: 'PUT', jsonBody: { names: topics } }
+      ));
+      return respond({ names: array(result?.names).map(t => string(t)) });
+    }
+  );
+
+  server.tool(
+    'github_lock_issue',
+    'Locks an issue or pull request conversation.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      issueNumber: z.number().int().min(1),
+      lockReason: z.enum(['off-topic', 'too heated', 'resolved', 'spam']).optional()
+    },
+    async ({ organization, repository, issueNumber, lockReason }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/issues/${issueNumber}/lock`,
+        { method: 'PUT', jsonBody: lockReason ? { lock_reason: lockReason } : {} }
+      );
+      return respond({ issueNumber, locked: true, lockReason: lockReason ?? null });
+    }
+  );
+
+  server.tool(
     'github_create_deployment_status',
     'Creates a deployment status for a deployment. Used for CI/CD reporting.',
     {

@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "8033284f706bc5c7485f8024e57f2efd36dae310b8f3c11e7e5c65d85452881b",
-  "registeredToolCount": 222,
+  "catalogueDigest": "46792d397689cab95f7b70c08420597da2d4a3fcfb502ed299b6465f96dd36f7",
+  "registeredToolCount": 225,
   "readOnlyToolCount": 155,
-  "writeToolCount": 67,
+  "writeToolCount": 70,
   "resourceCount": 2,
   "tools": [
     {
@@ -2771,6 +2771,55 @@
       "contractDigest": "fa71a06864d6107b77b60798c9392644519001219fa004e4a9a09bbb44e5fd27"
     },
     {
+      "name": "github_lock_issue",
+      "title": null,
+      "description": "Locks an issue or pull request conversation.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "lockReason": {
+            "type": "string",
+            "enum": [
+              "off-topic",
+              "too heated",
+              "resolved",
+              "spam"
+            ]
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5451723ba2bf1c8064ff7d06c2357f6a7cf7efe7bde0d1883c024d83a1089f2"
+    },
+    {
       "name": "github_mark_pr_ready",
       "title": null,
       "description": "Marque une pull request Draft comme ready uniquement si son head exact correspond encore à l’attendu.",
@@ -3092,6 +3141,57 @@
       "contractDigest": "b2d16db1477861e712b3aa9386c4f1d6331f68592273c920fb37e2ba4ac67671"
     },
     {
+      "name": "github_remove_labels",
+      "title": null,
+      "description": "Removes specified labels from an issue or pull request.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "labels": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "ef7dfb817bbd4642be5d1e8bc5a6c0ded8d77cee1826507d9d4b04be8677f5cf"
+    },
+    {
       "name": "github_reply_review_thread",
       "title": null,
       "description": "Répond à un review thread précis après validation du head exact de la pull request.",
@@ -3273,6 +3373,51 @@
         "additionalProperties": false
       },
       "contractDigest": "2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de"
+    },
+    {
+      "name": "github_set_topics",
+      "title": null,
+      "description": "Replaces all repository topics. Existing topics are overwritten.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "topics": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "topics"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "48f285be446cb9667006624052a061d9effbe7c2c79eadd7a527935114bfdaec"
     },
     {
       "name": "github_update_issue",

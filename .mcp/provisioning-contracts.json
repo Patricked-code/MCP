@@ -621,6 +621,14 @@
       ]
     },
     {
+      "name": "github_lock_issue",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_mark_pr_ready",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -652,6 +660,14 @@
       ]
     },
     {
+      "name": "github_remove_labels",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_reply_review_thread",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
@@ -668,6 +684,14 @@
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
       "note": "Pull request review lifecycle."
+    },
+    {
+      "name": "github_set_topics",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
     },
     {
       "name": "github_update_issue",
