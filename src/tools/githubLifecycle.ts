@@ -779,6 +779,133 @@ export function registerGithubLifecycleWriteTools(
   );
 
   server.tool(
+    'github_create_issue',
+    'Creates an issue in the governed repository.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      title: z.string().min(1).max(256),
+      body: BodySchema.optional(),
+      labels: z.array(z.string().min(1).max(50)).max(10).optional(),
+      assignees: z.array(z.string().min(1).max(39)).max(10).optional(),
+      milestone: z.number().int().min(1).optional()
+    },
+    async ({ organization, repository, title, body, labels, assignees, milestone }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/issues`,
+        {
+          method: 'POST',
+          jsonBody: {
+            title,
+            ...(body ? { body } : {}),
+            ...(labels?.length ? { labels } : {}),
+            ...(assignees?.length ? { assignees } : {}),
+            ...(milestone ? { milestone } : {})
+          }
+        }
+      ));
+      return respond({
+        number: number(result?.number),
+        title: string(result?.title),
+        state: string(result?.state),
+        htmlUrl: string(result?.html_url),
+        createdAt: string(result?.created_at)
+      });
+    }
+  );
+
+  server.tool(
+    'github_update_issue',
+    'Updates an existing issue (title, body, state, labels, assignees, milestone).',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      issueNumber: z.number().int().min(1),
+      title: z.string().min(1).max(256).optional(),
+      body: BodySchema.optional(),
+      state: z.enum(['open', 'closed']).optional(),
+      labels: z.array(z.string().min(1).max(50)).max(30).optional(),
+      assignees: z.array(z.string().min(1).max(39)).max(10).optional(),
+      milestone: z.number().int().min(0).optional()
+    },
+    async ({ organization, repository, issueNumber, title, body, state, labels, assignees, milestone }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const patch: Record<string, unknown> = {};
+      if (title) patch.title = title;
+      if (body !== undefined) patch.body = body;
+      if (state) patch.state = state;
+      if (labels) patch.labels = labels;
+      if (assignees) patch.assignees = assignees;
+      if (milestone !== undefined) patch.milestone = milestone === 0 ? null : milestone;
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/issues/${issueNumber}`,
+        { method: 'PATCH', jsonBody: patch }
+      ));
+      return respond({
+        number: number(result?.number),
+        title: string(result?.title),
+        state: string(result?.state),
+        htmlUrl: string(result?.html_url),
+        updatedAt: string(result?.updated_at)
+      });
+    }
+  );
+
+  server.tool(
+    'github_create_issue_comment',
+    'Adds a comment to an issue or pull request.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      issueNumber: z.number().int().min(1),
+      body: z.string().min(1).max(65000)
+    },
+    async ({ organization, repository, issueNumber, body }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/issues/${issueNumber}/comments`,
+        { method: 'POST', jsonBody: { body } }
+      ));
+      return respond({
+        id: number(result?.id),
+        htmlUrl: string(result?.html_url),
+        createdAt: string(result?.created_at)
+      });
+    }
+  );
+
+  server.tool(
+    'github_add_labels',
+    'Adds labels to an issue or pull request without removing existing ones.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      issueNumber: z.number().int().min(1),
+      labels: z.array(z.string().min(1).max(50)).min(1).max(20)
+    },
+    async ({ organization, repository, issueNumber, labels }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = array(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/issues/${issueNumber}/labels`,
+        { method: 'POST', jsonBody: { labels } }
+      ));
+      return respond(result.map((entry) => {
+        const l = object(entry);
+        return { name: string(l?.name), color: string(l?.color) };
+      }));
+    }
+  );
+
+  server.tool(
     'github_create_private_repository',
     'Crée un dépôt privé dans l\'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.',
     {
