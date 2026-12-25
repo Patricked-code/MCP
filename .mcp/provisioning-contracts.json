@@ -442,6 +442,14 @@
       ]
     },
     {
+      "name": "github_delete_file",
+      "class": "DESTRUCTIVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "kind": "MCP_TOOL"
+    },
+    {
       "name": "github_dispatch_workflow",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -473,6 +481,14 @@
       "resourceTypes": [
         "REPOSITORY"
       ]
+    },
+    {
+      "name": "github_get_commit_diff",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "kind": "MCP_TOOL"
     },
     {
       "name": "github_get_environment_secrets_names",
@@ -540,6 +556,14 @@
       "resourceTypes": [
         "REPOSITORY"
       ]
+    },
+    {
+      "name": "github_get_mergeability",
+      "class": "OBSERVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "kind": "MCP_TOOL"
     },
     {
       "name": "github_get_milestones",
@@ -706,6 +730,14 @@
       "note": "Pull request review lifecycle."
     },
     {
+      "name": "github_request_review",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "kind": "MCP_TOOL"
+    },
+    {
       "name": "github_request_reviewers",
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
@@ -754,6 +786,14 @@
       "kind": "MCP_TOOL",
       "class": "NOT_PROVISIONING",
       "note": "Pull request review lifecycle."
+    },
+    {
+      "name": "github_update_pull_request",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ],
+      "kind": "MCP_TOOL"
     },
     {
       "name": "legacy_funds_api_test_s2",

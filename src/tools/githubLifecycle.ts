@@ -395,6 +395,76 @@ export function registerGithubLifecycleReadTools(
       return respond({ pullRequestNumber, threads });
     }
   );
+
+  server.tool(
+    'github_get_commit_diff',
+    'Returns the diff (patch) of a single commit.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      commitSha: ShaSchema
+    },
+    async ({ organization, repository, commitSha }) => {
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/commits/${commitSha.toLowerCase()}`
+      ));
+      return respond({
+        sha: string(result?.sha),
+        message: string(object(result?.commit)?.message),
+        stats: object(result?.stats),
+        files: array(result?.files).slice(0, 300).map((f) => {
+          const file = object(f);
+          return {
+            filename: string(file?.filename),
+            status: string(file?.status),
+            additions: number(file?.additions),
+            deletions: number(file?.deletions),
+            changes: number(file?.changes),
+            patch: string(file?.patch)
+          };
+        })
+      });
+    }
+  );
+
+  server.tool(
+    'github_get_mergeability',
+    'Returns the mergeability status of a pull request.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema
+    },
+    async ({ organization, repository, pullRequestNumber }) => {
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const pr = await readPullRequest(dependencies, org, repository, pullRequestNumber);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/commits/${pr.headSha}/check-runs`
+      ));
+      const checkRuns = array(result?.check_runs).map((cr) => {
+        const run = object(cr);
+        return {
+          name: string(run?.name),
+          status: string(run?.status),
+          conclusion: string(run?.conclusion)
+        };
+      });
+      return respond({
+        pullRequestNumber: pr.number,
+        draft: pr.draft,
+        merged: pr.merged,
+        mergeable: pr.mergeable,
+        mergeableState: pr.mergeableState,
+        headSha: pr.headSha,
+        baseSha: pr.baseSha,
+        state: pr.state,
+        checkRuns
+      });
+    }
+  );
 }
 
 export function registerGithubLifecycleWriteTools(
@@ -1260,6 +1330,114 @@ export function registerGithubLifecycleWriteTools(
         fullName: string(result?.full_name),
         private: boolean(result?.private),
         defaultBranch: string(result?.default_branch),
+        htmlUrl: string(result?.html_url)
+      });
+    }
+  );
+
+  server.tool(
+    'github_delete_file',
+    'Deletes a file from a repository branch via the GitHub Contents API.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      path: PathSchema,
+      branch: RefSchema,
+      expectedFileSha: ShaSchema,
+      message: MessageSchema
+    },
+    async ({ organization, repository, path, branch, expectedFileSha, message }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const safeBranch = safeRef(branch);
+      const safeFilePath = safePath(path);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/contents/${safeFilePath}`,
+        {
+          method: 'DELETE',
+          jsonBody: {
+            message,
+            sha: expectedFileSha.toLowerCase(),
+            branch: safeBranch
+          }
+        }
+      ));
+      const commit = object(result?.commit);
+      return respond({
+        deleted: true,
+        path: safeFilePath,
+        commitSha: string(commit?.sha),
+        commitMessage: string(commit?.message)
+      });
+    }
+  );
+
+  server.tool(
+    'github_request_review',
+    'Requests review from individual users on a pull request.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema,
+      reviewers: z.array(z.string().min(1).max(100)).min(1).max(15)
+    },
+    async ({ organization, repository, pullRequestNumber, reviewers }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/requested_reviewers`,
+        {
+          method: 'POST',
+          jsonBody: { reviewers }
+        }
+      ));
+      return respond({
+        pullRequestNumber,
+        requestedReviewers: array(result?.requested_reviewers).map((r) => string(object(r)?.login)),
+        requestedTeams: array(result?.requested_teams).map((t) => string(object(t)?.slug))
+      });
+    }
+  );
+
+  server.tool(
+    'github_update_pull_request',
+    'Updates pull request title, body, state or base branch.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema,
+      expectedHeadSha: ShaSchema,
+      title: z.string().min(1).max(256).optional(),
+      body: BodySchema.optional(),
+      state: z.enum(['open', 'closed']).optional(),
+      base: RefSchema.optional()
+    },
+    async ({ organization, repository, pullRequestNumber, expectedHeadSha, title, body, state, base }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const pr = await readPullRequest(dependencies, org, repository, pullRequestNumber);
+      assertExpectedPrHead(pr, expectedHeadSha);
+      const patch: Record<string, unknown> = {};
+      if (title !== undefined) patch.title = title;
+      if (body !== undefined) patch.body = body;
+      if (state !== undefined) patch.state = state;
+      if (base !== undefined) patch.base = safeRef(base);
+      if (Object.keys(patch).length === 0) {
+        return respond({ pullRequestNumber: pr.number, updated: false, reason: 'no_fields_provided' });
+      }
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}`,
+        { method: 'PATCH', jsonBody: patch }
+      ));
+      return respond({
+        pullRequestNumber: number(result?.number),
+        updated: true,
+        title: string(result?.title),
+        state: string(result?.state),
+        headSha: string(object(result?.head)?.sha),
         htmlUrl: string(result?.html_url)
       });
     }
