@@ -58,7 +58,7 @@ test('GWC-12 RED: materializes only C-90.1/C-90.2 selected surface', async () =>
     evaluateGovernance: async () => READY
   });
 
-  assert.deepEqual(read.names.sort(), ['github_get_review_threads']);
+  assert.deepEqual(read.names.sort(), ['github_get_commit_diff', 'github_get_mergeability', 'github_get_review_threads']);
   assert.deepEqual(write.names.sort(), [
     'github_add_labels',
     'github_convert_pr_to_draft',
@@ -73,29 +73,27 @@ test('GWC-12 RED: materializes only C-90.1/C-90.2 selected surface', async () =>
     'github_create_release',
     'github_create_review',
     'github_delete_branch',
+    'github_delete_file',
     'github_dispatch_workflow',
     'github_lock_issue',
     'github_mark_pr_ready',
     'github_merge_pull_request',
     'github_remove_labels',
     'github_reply_review_thread',
+    'github_request_review',
     'github_request_reviewers',
     'github_resolve_review_thread',
     'github_set_environment_variable',
     'github_set_repository_variable',
     'github_set_topics',
     'github_update_issue',
-    'github_update_pr_metadata'
+    'github_update_pr_metadata',
+    'github_update_pull_request'
   ]);
   for (const forbidden of [
     'github_create_repository',
-    'github_delete_file',
-    'github_request_review',
-    'github_update_pull_request',
     'github_get_tree',
     'github_get_commits',
-    'github_get_commit_diff',
-    'github_get_mergeability',
     'github_get_required_checks'
   ]) {
     assert.equal(read.names.includes(forbidden) || write.names.includes(forbidden), false, forbidden);

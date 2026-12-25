@@ -35,6 +35,8 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_delete_branch', 'github.control-plane.repository-branch'],
 
   ['github_get_commit_state', 'github.control-plane.commit-file'],
+  ['github_get_commit_diff', 'github.control-plane.commit-file'],
+  ['github_delete_file', 'github.control-plane.commit-file'],
   ['github_get_commits', 'github.control-plane.commit-file'],
   ['github_get_tree', 'github.control-plane.commit-file'],
   ['github_compare_refs', 'github.control-plane.commit-file'],
@@ -50,8 +52,11 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_reply_review_thread', 'github.control-plane.pr-review'],
   ['github_resolve_review_thread', 'github.control-plane.pr-review'],
   ['github_request_reviewers', 'github.control-plane.pr-review'],
+  ['github_request_review', 'github.control-plane.pr-review'],
   ['github_create_review', 'github.control-plane.pr-review'],
   ['github_update_pr_metadata', 'github.control-plane.pr-review'],
+  ['github_update_pull_request', 'github.control-plane.pr-review'],
+  ['github_get_mergeability', 'github.control-plane.pr-review'],
   ['github_pr_authorization_diagnostic', 'github.control-plane.pr-review'],
 
   ['github_get_commit_checks', 'github.control-plane.actions'],

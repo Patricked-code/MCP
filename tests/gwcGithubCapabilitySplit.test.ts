@@ -52,13 +52,17 @@ const C90_SPLIT_AFTER_GWC9 = [
   'github_create_pull_request',
   'github_convert_pr_to_draft',
   'github_delete_branch',
+  'github_delete_file',
   'github_dispatch_workflow',
+  'github_get_commit_diff',
+  'github_get_mergeability',
   'github_lock_issue',
   'github_mark_pr_ready',
   'github_merge_pull_request',
   'github_get_review_threads',
   'github_remove_labels',
   'github_reply_review_thread',
+  'github_request_review',
   'github_request_reviewers',
   'github_resolve_review_thread',
   'github_set_environment_variable',
@@ -66,6 +70,7 @@ const C90_SPLIT_AFTER_GWC9 = [
   'github_set_topics',
   'github_update_issue',
   'github_update_pr_metadata',
+  'github_update_pull_request',
   'github_create_commit',
   'github_create_or_update_file'
 ] as const;
@@ -94,11 +99,6 @@ const W2_READ_R1 = [
 ] as const;
 
 const C90_DEFERRED = [
-  'github_delete_file',
-  'github_request_review',
-  'github_update_pull_request',
-  'github_get_commit_diff',
-  'github_get_mergeability'
 ] as const;
 
 function namesFrom(
@@ -153,11 +153,11 @@ test('GWC-12 materializes the planned C-90 split only after the GWC-9 AF-32 gate
     })
   });
 
-  assert.deepEqual(readNames, ['github_get_review_threads']);
+  assert.deepEqual(readNames, ['github_get_commit_diff', 'github_get_mergeability', 'github_get_review_threads']);
   assert.deepEqual(
     writeNames,
     C90_SPLIT_AFTER_GWC9
-      .filter((name) => name !== 'github_get_review_threads')
+      .filter((name) => !readNames.includes(name))
       .sort()
   );
   for (const name of writeNames) {
@@ -174,8 +174,8 @@ test('the C-90 partition remains exact and exhaustive after W2 READ R1 materiali
   const all = [...C90_SPLIT_AFTER_GWC9, ...W2_READ_R1, ...C90_DEFERRED];
   assert.equal(all.length, 52);
   assert.equal(new Set(all).size, 52);
-  assert.equal(C90_SPLIT_AFTER_GWC9.length, 27);
+  assert.equal(C90_SPLIT_AFTER_GWC9.length, 32);
   assert.equal(W2_READ_R1.length, 20);
-  assert.equal(C90_DEFERRED.length, 5);
+  assert.equal(C90_DEFERRED.length, 0);
   assert.equal(C89_READ.length, 17);
 });
