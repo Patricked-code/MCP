@@ -914,76 +914,154 @@
       ]
     },
     {
-      "name": "mcp_git_fetch_compare",
+      "name": "github_get_workflow_run_detail",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git fetch and compare local vs remote (TB-W3-GGCC-GIT-SYNC)",
+      "note": "Workflow run detail with jobs/steps (TB-W3-GGCC-GH-ACTIONS)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_job_logs",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Job step-level logs bounded (TB-W3-GGCC-GH-ACTIONS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_branch_protection",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Branch protection rules (TB-W3-GGCC-GH-REPO-BRANCH)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_repository_topics",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Repository topics (TB-W3-GGCC-GH-REPO-BRANCH)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_issues",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Issue listing bounded (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_issue_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Issue detail with body (TB-W3-GGCC-GH-ISSUES-PROJECTS)",
+      "resourceTypes": [
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_fast_forward",
       "kind": "MCP_TOOL",
       "class": "PROJECT_BOUND",
-      "note": "Git fast-forward local branch (TB-W3-GGCC-GIT-SYNC)",
+      "note": "Fast-forward local branch (TB-W3-GGCC-GIT-SYNC)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "mcp_git_fetch_compare",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Fetch+compare remote/local HEAD (TB-W3-GGCC-GIT-SYNC)",
+      "resourceTypes": [
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_remote_verify",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git remote URL and connectivity verification (TB-W3-GGCC-GIT-SYNC)",
+      "note": "Verify remote URL+connectivity (TB-W3-GGCC-GIT-SYNC)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_branch_list",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git branch listing with HEAD (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "List branches (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_stash_list",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git stash listing (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "List stash entries (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_tag_list",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git tag listing (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "List tags (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_commit_detail",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git commit detail with stats (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "Show commit detail (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
     },
     {
       "name": "mcp_git_merge_base",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",
-      "note": "Git merge-base between two refs (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
+      "note": "Find merge-base (TB-W3-GGCC-GIT-BRANCH-COMMIT)",
       "resourceTypes": [
-        "PROJECT_RUNTIME"
+        "REPOSITORY"
       ]
+    },
+    {
+      "name": "github_get_ruleset_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Ruleset detail with conditions/rules (TB-W3-GGCC-GH-RULESETS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_release_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Release detail with assets (TB-W3-GGCC-GH-RELEASES-DEPLOYMENTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_organization_state",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Org profile and settings (TB-W3-GGCC-GH-ORG)"
     }
   ],
   "contracts": [

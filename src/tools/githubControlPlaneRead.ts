@@ -490,6 +490,29 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
+  server.tool('github_get_ruleset_detail', 'Returns a single ruleset with its conditions and rules.', {
+    ...repoSchema,
+    rulesetId: z.number().int().min(1).describe('Ruleset ID')
+  }, async ({ organization, repository, rulesetId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/rulesets/${rulesetId}`));
+    return respond({
+      id: number(raw?.id),
+      name: string(raw?.name),
+      target: string(raw?.target),
+      sourceType: string(raw?.source_type),
+      source: string(raw?.source),
+      enforcement: string(raw?.enforcement),
+      conditions: raw?.conditions ?? null,
+      rules: array(raw?.rules).slice(0, 50).map((rule) => {
+        const r = object(rule);
+        return { type: string(r?.type), parameters: r?.parameters ?? null };
+      }),
+      createdAt: string(raw?.created_at),
+      updatedAt: string(raw?.updated_at)
+    });
+  });
+
   server.tool('github_get_webhooks', 'Retourne en lecture les webhooks du repository sans config secrète.', repoSchema, async ({ organization, repository }) => {
     const org = assertOrg(organization, dependencies.configuredOrg);
     const raw = await get(dependencies, `${endpointRepo(org, repository)}/hooks?per_page=100`);
@@ -522,6 +545,36 @@ export function registerGithubControlPlaneReadTools(
         htmlUrl: string(r?.html_url)
       };
     }));
+  });
+
+  server.tool('github_get_release_detail', 'Returns full detail of a single release with assets.', {
+    ...repoSchema,
+    releaseId: z.number().int().min(1).describe('Release ID')
+  }, async ({ organization, repository, releaseId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/releases/${releaseId}`));
+    return respond({
+      id: number(raw?.id),
+      tagName: string(raw?.tag_name),
+      targetCommitish: string(raw?.target_commitish),
+      name: string(raw?.name),
+      body: (string(raw?.body) ?? '').slice(0, 16384),
+      draft: boolean(raw?.draft),
+      prerelease: boolean(raw?.prerelease),
+      publishedAt: string(raw?.published_at),
+      htmlUrl: string(raw?.html_url),
+      author: string(object(raw?.author)?.login),
+      assets: array(raw?.assets).slice(0, 50).map((asset) => {
+        const a = object(asset);
+        return {
+          name: string(a?.name),
+          size: number(a?.size),
+          downloadCount: number(a?.download_count),
+          contentType: string(a?.content_type),
+          createdAt: string(a?.created_at)
+        };
+      })
+    });
   });
 
   server.tool('github_get_deployments', 'Retourne en lecture les deployments du repository.', repoSchema, async ({ organization, repository }) => {
@@ -632,6 +685,193 @@ export function registerGithubControlPlaneReadTools(
           updatedAt: string(s?.updated_at)
         };
       })
+    });
+  });
+
+  server.tool('github_get_workflow_run_detail', 'Returns the detail of a single workflow run including its jobs and steps.', {
+    ...repoSchema,
+    runId: z.number().int().min(1).describe('Workflow run ID')
+  }, async ({ organization, repository, runId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const repo = endpointRepo(org, repository);
+    const runRaw = object(await get(dependencies, `${repo}/actions/runs/${runId}`));
+    const jobsRaw = object(await get(dependencies, `${repo}/actions/runs/${runId}/jobs?per_page=100`));
+    const jobs = array(jobsRaw?.jobs).slice(0, 100).map((entry) => {
+      const j = object(entry);
+      const steps = array(j?.steps).slice(0, 50).map((step) => {
+        const s = object(step);
+        return {
+          name: string(s?.name),
+          status: string(s?.status),
+          conclusion: string(s?.conclusion),
+          number: number(s?.number),
+          startedAt: string(s?.started_at),
+          completedAt: string(s?.completed_at)
+        };
+      });
+      return {
+        id: number(j?.id),
+        name: string(j?.name),
+        status: string(j?.status),
+        conclusion: string(j?.conclusion),
+        startedAt: string(j?.started_at),
+        completedAt: string(j?.completed_at),
+        steps
+      };
+    });
+    return respond({
+      id: number(runRaw?.id),
+      name: string(runRaw?.name),
+      event: string(runRaw?.event),
+      status: string(runRaw?.status),
+      conclusion: string(runRaw?.conclusion),
+      headBranch: string(runRaw?.head_branch),
+      headSha: string(runRaw?.head_sha),
+      runNumber: number(runRaw?.run_number),
+      htmlUrl: string(runRaw?.html_url),
+      createdAt: string(runRaw?.created_at),
+      updatedAt: string(runRaw?.updated_at),
+      jobs
+    });
+  });
+
+  server.tool('github_get_job_logs', 'Returns the steps and their status for a workflow job. For logs content, use run detail steps.', {
+    ...repoSchema,
+    jobId: z.number().int().min(1).describe('Job ID from workflow run detail')
+  }, async ({ organization, repository, jobId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/actions/jobs/${jobId}`));
+    const steps = array(raw?.steps).slice(0, 100).map((step) => {
+      const s = object(step);
+      return {
+        name: string(s?.name),
+        status: string(s?.status),
+        conclusion: string(s?.conclusion),
+        number: number(s?.number),
+        startedAt: string(s?.started_at),
+        completedAt: string(s?.completed_at)
+      };
+    });
+    return respond({
+      jobId: number(raw?.id),
+      name: string(raw?.name),
+      status: string(raw?.status),
+      conclusion: string(raw?.conclusion),
+      startedAt: string(raw?.started_at),
+      completedAt: string(raw?.completed_at),
+      steps
+    });
+  });
+
+  server.tool('github_get_branch_protection', 'Returns branch protection rules for a branch. Read-only.', {
+    ...repoSchema,
+    branch: RefSchema.describe('Branch name')
+  }, async ({ organization, repository, branch }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/branches/${encodeURIComponent(branch)}/protection`);
+    const p = object(raw);
+    return respond({
+      branch,
+      requiredStatusChecks: object(p?.required_status_checks) ?? null,
+      enforceAdmins: object(p?.enforce_admins) ?? null,
+      requiredPullRequestReviews: (() => {
+        const r = object(p?.required_pull_request_reviews);
+        if (!r) return null;
+        return {
+          requiredApprovingReviewCount: number(r?.required_approving_review_count),
+          dismissStaleReviews: boolean(r?.dismiss_stale_reviews),
+          requireCodeOwnerReviews: boolean(r?.require_code_owner_reviews)
+        };
+      })(),
+      requiredLinearHistory: object(p?.required_linear_history) ?? null,
+      allowForcePushes: object(p?.allow_force_pushes) ?? null,
+      allowDeletions: object(p?.allow_deletions) ?? null
+    });
+  });
+
+  server.tool('github_get_repository_topics', 'Returns the topics of a repository.', repoSchema, async ({ organization, repository }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/topics`));
+    return respond({
+      names: Array.isArray(raw?.names) ? raw.names.filter((n: unknown) => typeof n === 'string').slice(0, 50) : []
+    });
+  });
+
+  server.tool('github_get_issues', 'Returns bounded issue list for a repository. Read-only.', {
+    ...repoSchema,
+    state: z.enum(['open', 'closed', 'all']).default('open').describe('Issue state filter'),
+    perPage: z.number().int().min(1).max(100).default(30).optional()
+  }, async ({ organization, repository, state, perPage }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const limit = perPage ?? 30;
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/issues?state=${state}&per_page=${limit}&sort=updated&direction=desc`);
+    return respond(listProjection(raw, (entry) => {
+      const i = object(entry);
+      return {
+        number: number(i?.number),
+        title: string(i?.title),
+        state: string(i?.state),
+        user: string(object(i?.user)?.login),
+        labels: array(i?.labels).map((l) => string(object(l)?.name)).filter(Boolean),
+        createdAt: string(i?.created_at),
+        updatedAt: string(i?.updated_at),
+        pullRequest: i?.pull_request != null
+      };
+    }));
+  });
+
+  server.tool('github_get_issue_detail', 'Returns full detail of a single issue including body and assignees.', {
+    ...repoSchema,
+    issueNumber: z.number().int().min(1).describe('Issue number')
+  }, async ({ organization, repository, issueNumber }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/issues/${issueNumber}`));
+    return respond({
+      number: number(raw?.number),
+      title: string(raw?.title),
+      state: string(raw?.state),
+      body: (string(raw?.body) ?? '').slice(0, 32768),
+      user: string(object(raw?.user)?.login),
+      assignees: array(raw?.assignees).map((a) => string(object(a)?.login)).filter(Boolean),
+      labels: array(raw?.labels).map((l) => string(object(l)?.name)).filter(Boolean),
+      milestone: raw?.milestone ? string(object(raw.milestone)?.title) : null,
+      createdAt: string(raw?.created_at),
+      updatedAt: string(raw?.updated_at),
+      closedAt: raw?.closed_at ? string(raw.closed_at) : null,
+      comments: number(raw?.comments),
+      pullRequest: raw?.pull_request != null
+    });
+  });
+
+  server.tool('github_get_organization_state', 'Returns the organization profile and key settings. Read-only.', {
+    organization: OrganizationSchema.optional()
+  }, async ({ organization }) => {
+    const org = assertOrg(organization ?? dependencies.configuredOrg, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `orgs/${encodeURIComponent(org)}`));
+    return respond({
+      login: string(raw?.login),
+      name: string(raw?.name),
+      description: (string(raw?.description) ?? '').slice(0, 4096),
+      blog: string(raw?.blog),
+      company: string(raw?.company),
+      location: string(raw?.location),
+      email: string(raw?.email),
+      isVerified: boolean(raw?.is_verified),
+      hasOrganizationProjects: boolean(raw?.has_organization_projects),
+      hasRepositoryProjects: boolean(raw?.has_repository_projects),
+      publicRepos: number(raw?.public_repos),
+      totalPrivateRepos: number(raw?.total_private_repos),
+      ownedPrivateRepos: number(raw?.owned_private_repos),
+      defaultRepositoryPermission: string(raw?.default_repository_permission),
+      membersCanCreateRepositories: boolean(raw?.members_can_create_repositories),
+      twoFactorRequirementEnabled: boolean(raw?.two_factor_requirement_enabled),
+      plan: (() => {
+        const p = object(raw?.plan);
+        if (!p) return null;
+        return { name: string(p?.name), seats: number(p?.seats), filledSeats: number(p?.filled_seats) };
+      })(),
+      createdAt: string(raw?.created_at),
+      updatedAt: string(raw?.updated_at)
     });
   });
 }

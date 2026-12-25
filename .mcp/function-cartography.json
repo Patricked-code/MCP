@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "d2cbc10e18c4c0a367d148dd75e1914b5e1e4e25338e1bd7319106c97cc694e9",
-  "registeredToolCount": 199,
-  "readOnlyToolCount": 138,
+  "catalogueDigest": "25bf9e0161af8b8f42467f197921c3834c10b11d524c6c0fa90ed709a341c471",
+  "registeredToolCount": 208,
+  "readOnlyToolCount": 147,
   "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
@@ -1055,6 +1055,48 @@
       "contractDigest": "318ef624bb42b6a0e1a3dda9e65f4034ee8562ba071efa60d150cf884671d9c6"
     },
     {
+      "name": "github_get_branch_protection",
+      "title": null,
+      "description": "Returns branch protection rules for a branch. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$",
+            "description": "Branch name"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "branch"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d25dca579024b94c7f519657ee75957ff2eef51b1eeec2d5e92ef00db555b295"
+    },
+    {
       "name": "github_get_branch_state",
       "title": null,
       "description": "Lecture bornée de l’état d’une branche GitHub et de son SHA exact.",
@@ -1371,6 +1413,163 @@
       "contractDigest": "73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a"
     },
     {
+      "name": "github_get_issue_detail",
+      "title": null,
+      "description": "Returns full detail of a single issue including body and assignees.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Issue number"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2b998c7077f7afff5664827f9e83b303fa5ca92ed7af731cc98d04ee92c9c589"
+    },
+    {
+      "name": "github_get_issues",
+      "title": null,
+      "description": "Returns bounded issue list for a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "state": {
+            "default": "open",
+            "description": "Issue state filter",
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          },
+          "perPage": {
+            "default": 30,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d2946b301eaddae59146deb96250a04c178ece5f33f96be6d81e8d59e3fb734c"
+    },
+    {
+      "name": "github_get_job_logs",
+      "title": null,
+      "description": "Returns the steps and their status for a workflow job. For logs content, use run detail steps.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "jobId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Job ID from workflow run detail"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "jobId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e"
+    },
+    {
+      "name": "github_get_organization_state",
+      "title": null,
+      "description": "Returns the organization profile and key settings. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7"
+    },
+    {
       "name": "github_get_pull_request_reviews",
       "title": null,
       "description": "Retourne en lecture les reviews d’une pull request sans corps libre.",
@@ -1449,6 +1648,47 @@
         "additionalProperties": false
       },
       "contractDigest": "7f6ec30bac4b7b554b2ce0bdae6834bcf75bf3dd93d16cad027c795441d76ace"
+    },
+    {
+      "name": "github_get_release_detail",
+      "title": null,
+      "description": "Returns full detail of a single release with assets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "releaseId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Release ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "releaseId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5fb9d7ed3b8a024651790cf60acebc63d29432134ee4b60acf72ed1dcc4d2887"
     },
     {
       "name": "github_get_releases",
@@ -1551,6 +1791,40 @@
         "additionalProperties": false
       },
       "contractDigest": "8cfe824f46c9d6eb9681581990b9acca429fea103ed11af3506b9ad507815236"
+    },
+    {
+      "name": "github_get_repository_topics",
+      "title": null,
+      "description": "Returns the topics of a repository.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2e5cddf43b82f1836a24951f37476c9a5c5926e2e6c9676ab827b551f9a30441"
     },
     {
       "name": "github_get_repository_variables",
@@ -1668,6 +1942,47 @@
       "contractDigest": "4e077701ffb63be57811e6d1e4423528a4900bbe10ed443441f74831f50f9fda"
     },
     {
+      "name": "github_get_ruleset_detail",
+      "title": null,
+      "description": "Returns a single ruleset with its conditions and rules.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "rulesetId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Ruleset ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "rulesetId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c87c87ff680d5ebb5efbb6c8c67a7a66eb1e8358d6be396b03a3362049c21951"
+    },
+    {
       "name": "github_get_rulesets",
       "title": null,
       "description": "Retourne en lecture les rulesets du repository sans mutation.",
@@ -1783,6 +2098,47 @@
         "additionalProperties": false
       },
       "contractDigest": "6fca048b4124bd2f763fea062026da6d8f33c9b987762f7270c1d2ea9f01d0ec"
+    },
+    {
+      "name": "github_get_workflow_run_detail",
+      "title": null,
+      "description": "Returns the detail of a single workflow run including its jobs and steps.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "runId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Workflow run ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6fb227cb337256f619e87dea0943c7547b506d1528d99b430042a02d0cd60e87"
     },
     {
       "name": "github_get_workflow_runs",
