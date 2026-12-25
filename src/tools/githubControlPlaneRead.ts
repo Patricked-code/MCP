@@ -529,6 +529,57 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
+  server.tool('github_get_webhook_detail', 'Returns a single webhook configuration without its secret.', {
+    organization: OrganizationSchema,
+    repository: RepositorySchema,
+    hookId: z.number().int().min(1)
+  }, async ({ organization, repository, hookId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/hooks/${hookId}`));
+    const config = object(raw?.config);
+    return respond({
+      id: number(raw?.id),
+      type: string(raw?.type),
+      name: string(raw?.name),
+      active: boolean(raw?.active),
+      events: array(raw?.events).filter((e) => typeof e === 'string'),
+      config: config ? {
+        url: string(config.url),
+        contentType: string(config.content_type),
+        insecureSsl: string(config.insecure_ssl)
+      } : null,
+      updatedAt: string(raw?.updated_at),
+      createdAt: string(raw?.created_at),
+      lastResponse: (() => {
+        const lr = object(raw?.last_response);
+        return lr ? { code: number(lr.code), status: string(lr.status), message: string(lr.message) } : null;
+      })()
+    });
+  });
+
+  server.tool('github_get_webhook_deliveries', 'Returns recent deliveries for a webhook, bounded to 50.', {
+    organization: OrganizationSchema,
+    repository: RepositorySchema,
+    hookId: z.number().int().min(1)
+  }, async ({ organization, repository, hookId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = await get(dependencies, `${endpointRepo(org, repository)}/hooks/${hookId}/deliveries?per_page=50`);
+    return respond(listProjection(raw, (entry) => {
+      const d = object(entry);
+      return {
+        id: number(d?.id),
+        guid: string(d?.guid),
+        deliveredAt: string(d?.delivered_at),
+        redelivery: boolean(d?.redelivery),
+        duration: number(d?.duration),
+        status: string(d?.status),
+        statusCode: number(d?.status_code),
+        event: string(d?.event),
+        action: string(d?.action)
+      };
+    }));
+  });
+
   server.tool('github_get_releases', 'Retourne en lecture les releases du repository sans assets binaires.', repoSchema, async ({ organization, repository }) => {
     const org = assertOrg(organization, dependencies.configuredOrg);
     const raw = await get(dependencies, `${endpointRepo(org, repository)}/releases?per_page=100`);

@@ -1,26 +1,41 @@
 # SUIVI.md
 
-## 2026-12-25 — Cockpit complet + AILM-03 + H-02 (PRs #587–#590)
+## 2026-12-25 — GGCC GitHub complet + Git Sync/Branch + doc drift résolu (PRs #574–#592)
 
-Session continue. PRs fusionnées :
+Session continue, profil `EXTERNAL_GOVERNED_RECOVERY`. **22 PRs fusionnées** cette session (#574–#592).
+
+### PRs fusionnées (lot 3)
+- **PR #591** (`22664b2`) — Git Sync (fetch_compare, fast_forward, remote_verify) + Branch/Commit (branch_list, stash_list, tag_list, commit_detail, merge_base). 8 outils.
+- **PR #592** (`7009ff5`) — 9 outils GitHub read-only : workflow_run_detail, job_logs, branch_protection, repository_topics, issues, issue_detail, ruleset_detail, release_detail, organization_state. 137 primitives provisioning. Fix provisioning 8 outils git manquants après merge #591.
+
+### PRs fusionnées (lot 2)
 - **PR #587** (`9769e86`) — SUIVI.md update
-- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils) + OAuth attempt correlation (2 outils + instrumentation oauth.ts). 191 outils, 120 primitives provisioning.
-- **PR #589** (`d00879c`) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer + OAuth correlation panel dans IAM
+- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils) + OAuth attempt correlation
+- **PR #589** (`d00879c`) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer + OAuth correlation panel
+- **PR #590** (`0ef3ae3`) — K-03/K-04/K-05/K-06 : Tool Inspector, PR & CI, Project Reality, Deployments + AILM-03 + H-02
 
-PR ouverte :
-- **PR #590** (en cours CI) — K-03/K-04/K-05/K-06 : Tool Inspector, PR & CI center, Project Reality explorer, Deployments & Evidence center + AILM-03 resource classification + H-02 bounded trace context
+### PRs fusionnées (lot 1)
+- **PR #574** (`f1d3005`) — Doc drift fix manuel (PRODUCTION_STATE.json)
+- **PR #575** (`b260bf7`) — Fix durable `closeStaleG1Corrections()`
+- **PR #577** (`20944b6`) — Super Admin Cockpit shell (TB-W4-K-01)
+- **PR #579** (`47de5c1`) — Réconciliation documentaire post-cockpit
+- **PR #580** (`9fb390c`) — Cockpit explorers (K-02) + IAM-19
+- **PR #581** (`dce3744`) — GGCC Capability Groups
+- **PR #582** (`7b377b4`) — Trace Evidence Inventory
+- **PR #583** (`1d78d14`) — PR Write Extensions (request_reviewers + update_pr_metadata)
+- **PR #584** (`96052f8`) — Governed Private Repository Creation
+- **PR #585** (`3ceef48`) — Versioned Script Catalog
+- **PR #586** (`de18838`) — IAM cockpit, GGCC 100% catégorisation, env/vars/secrets tools
 
-Cockpit Super Admin désormais complet : Alignement, KPI, Programme explorer, Sessions/Tasks/Locks, Capabilities GGCC, Tool Catalogue/Inspector, IAM & OAuth (avec correlation), Infrastructure, PR & CI, Project Reality, Deployments & Evidence, Tracing, Clients. 15 sections navigables.
-
-AILM-03 : classification LIVE/RECONSTRUCTIBLE/HISTORICAL/PROTECTED/UNKNOWN avec graphe de dépendances, chemin critique, validation registre (zod strict).
-
-H-02 : bounded trace context avec maxSpans, parent/child spans, filtrage par opération, résumé stats.
-
-2353+ tests, 0 régressions, 0 drift.
+### État global
+- **208 outils** enregistrés, **137 primitives** provisioning, **18 groupes GGCC**
+- **Cockpit Super Admin** complet : 15+ sections (Alignement, KPI, Programme, Sessions, Tasks, Locks, GGCC, Tool Inspector, IAM & OAuth, Infrastructure, PR & CI, Project Reality, Deployments, Tracing, Clients)
+- **Documentation drift** résolu durablement (PR #574 fix + PR #575 auto-close stale PRs)
+- **2387 tests**, 0 régressions, 0 drift
 
 **Bridge MCP** : nécessite ré-authentification. Travaux GitHub-only continuent.
 
-**NEXT_ACTION** : merger PR #590 après CI verte, puis F-04 (domain provisioning, needs bridge), GGCC-GIT-SYNC/BRANCH-COMMIT/REMOTE-WORKTREE, sync S1 dès bridge disponible.
+**NEXT_ACTION** : compléter webhooks GGCC, sync S1 dès bridge disponible, blueprints runtime-dépendants (F-04, OAUTH-WRITE-SCOPE-01).
 
 ## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
 
