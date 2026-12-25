@@ -1038,6 +1038,30 @@
       "resourceTypes": [
         "REPOSITORY"
       ]
+    },
+    {
+      "name": "github_get_ruleset_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Ruleset detail with conditions/rules (TB-W3-GGCC-GH-RULESETS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_release_detail",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Release detail with assets (TB-W3-GGCC-GH-RELEASES-DEPLOYMENTS)",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_get_organization_state",
+      "kind": "MCP_TOOL",
+      "class": "OBSERVE",
+      "note": "Org profile and settings (TB-W3-GGCC-GH-ORG)"
     }
   ],
   "contracts": [

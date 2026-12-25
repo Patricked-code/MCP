@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "ab24572933ea8fe94897060d7755f0f61e08dd0ffd19b36d322ae02c7baed55c",
-  "registeredToolCount": 205,
-  "readOnlyToolCount": 144,
+  "catalogueDigest": "25bf9e0161af8b8f42467f197921c3834c10b11d524c6c0fa90ed709a341c471",
+  "registeredToolCount": 208,
+  "readOnlyToolCount": 147,
   "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
@@ -1546,6 +1546,30 @@
       "contractDigest": "e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e"
     },
     {
+      "name": "github_get_organization_state",
+      "title": null,
+      "description": "Returns the organization profile and key settings. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7"
+    },
+    {
       "name": "github_get_pull_request_reviews",
       "title": null,
       "description": "Retourne en lecture les reviews d’une pull request sans corps libre.",
@@ -1624,6 +1648,47 @@
         "additionalProperties": false
       },
       "contractDigest": "7f6ec30bac4b7b554b2ce0bdae6834bcf75bf3dd93d16cad027c795441d76ace"
+    },
+    {
+      "name": "github_get_release_detail",
+      "title": null,
+      "description": "Returns full detail of a single release with assets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "releaseId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Release ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "releaseId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5fb9d7ed3b8a024651790cf60acebc63d29432134ee4b60acf72ed1dcc4d2887"
     },
     {
       "name": "github_get_releases",
@@ -1875,6 +1940,47 @@
         "additionalProperties": false
       },
       "contractDigest": "4e077701ffb63be57811e6d1e4423528a4900bbe10ed443441f74831f50f9fda"
+    },
+    {
+      "name": "github_get_ruleset_detail",
+      "title": null,
+      "description": "Returns a single ruleset with its conditions and rules.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "rulesetId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Ruleset ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "rulesetId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c87c87ff680d5ebb5efbb6c8c67a7a66eb1e8358d6be396b03a3362049c21951"
     },
     {
       "name": "github_get_rulesets",

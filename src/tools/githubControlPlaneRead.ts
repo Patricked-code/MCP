@@ -490,6 +490,29 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
+  server.tool('github_get_ruleset_detail', 'Returns a single ruleset with its conditions and rules.', {
+    ...repoSchema,
+    rulesetId: z.number().int().min(1).describe('Ruleset ID')
+  }, async ({ organization, repository, rulesetId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/rulesets/${rulesetId}`));
+    return respond({
+      id: number(raw?.id),
+      name: string(raw?.name),
+      target: string(raw?.target),
+      sourceType: string(raw?.source_type),
+      source: string(raw?.source),
+      enforcement: string(raw?.enforcement),
+      conditions: raw?.conditions ?? null,
+      rules: array(raw?.rules).slice(0, 50).map((rule) => {
+        const r = object(rule);
+        return { type: string(r?.type), parameters: r?.parameters ?? null };
+      }),
+      createdAt: string(raw?.created_at),
+      updatedAt: string(raw?.updated_at)
+    });
+  });
+
   server.tool('github_get_webhooks', 'Retourne en lecture les webhooks du repository sans config secrète.', repoSchema, async ({ organization, repository }) => {
     const org = assertOrg(organization, dependencies.configuredOrg);
     const raw = await get(dependencies, `${endpointRepo(org, repository)}/hooks?per_page=100`);
@@ -522,6 +545,36 @@ export function registerGithubControlPlaneReadTools(
         htmlUrl: string(r?.html_url)
       };
     }));
+  });
+
+  server.tool('github_get_release_detail', 'Returns full detail of a single release with assets.', {
+    ...repoSchema,
+    releaseId: z.number().int().min(1).describe('Release ID')
+  }, async ({ organization, repository, releaseId }) => {
+    const org = assertOrg(organization, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/releases/${releaseId}`));
+    return respond({
+      id: number(raw?.id),
+      tagName: string(raw?.tag_name),
+      targetCommitish: string(raw?.target_commitish),
+      name: string(raw?.name),
+      body: (string(raw?.body) ?? '').slice(0, 16384),
+      draft: boolean(raw?.draft),
+      prerelease: boolean(raw?.prerelease),
+      publishedAt: string(raw?.published_at),
+      htmlUrl: string(raw?.html_url),
+      author: string(object(raw?.author)?.login),
+      assets: array(raw?.assets).slice(0, 50).map((asset) => {
+        const a = object(asset);
+        return {
+          name: string(a?.name),
+          size: number(a?.size),
+          downloadCount: number(a?.download_count),
+          contentType: string(a?.content_type),
+          createdAt: string(a?.created_at)
+        };
+      })
+    });
   });
 
   server.tool('github_get_deployments', 'Retourne en lecture les deployments du repository.', repoSchema, async ({ organization, repository }) => {
@@ -787,6 +840,38 @@ export function registerGithubControlPlaneReadTools(
       closedAt: raw?.closed_at ? string(raw.closed_at) : null,
       comments: number(raw?.comments),
       pullRequest: raw?.pull_request != null
+    });
+  });
+
+  server.tool('github_get_organization_state', 'Returns the organization profile and key settings. Read-only.', {
+    organization: OrganizationSchema.optional()
+  }, async ({ organization }) => {
+    const org = assertOrg(organization ?? dependencies.configuredOrg, dependencies.configuredOrg);
+    const raw = object(await get(dependencies, `orgs/${encodeURIComponent(org)}`));
+    return respond({
+      login: string(raw?.login),
+      name: string(raw?.name),
+      description: (string(raw?.description) ?? '').slice(0, 4096),
+      blog: string(raw?.blog),
+      company: string(raw?.company),
+      location: string(raw?.location),
+      email: string(raw?.email),
+      isVerified: boolean(raw?.is_verified),
+      hasOrganizationProjects: boolean(raw?.has_organization_projects),
+      hasRepositoryProjects: boolean(raw?.has_repository_projects),
+      publicRepos: number(raw?.public_repos),
+      totalPrivateRepos: number(raw?.total_private_repos),
+      ownedPrivateRepos: number(raw?.owned_private_repos),
+      defaultRepositoryPermission: string(raw?.default_repository_permission),
+      membersCanCreateRepositories: boolean(raw?.members_can_create_repositories),
+      twoFactorRequirementEnabled: boolean(raw?.two_factor_requirement_enabled),
+      plan: (() => {
+        const p = object(raw?.plan);
+        if (!p) return null;
+        return { name: string(p?.name), seats: number(p?.seats), filledSeats: number(p?.filled_seats) };
+      })(),
+      createdAt: string(raw?.created_at),
+      updatedAt: string(raw?.updated_at)
     });
   });
 }
