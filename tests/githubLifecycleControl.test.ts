@@ -61,6 +61,7 @@ test('GWC-12 RED: materializes only C-90.1/C-90.2 selected surface', async () =>
   assert.deepEqual(read.names.sort(), ['github_get_review_threads']);
   assert.deepEqual(write.names.sort(), [
     'github_add_labels',
+    'github_convert_pr_to_draft',
     'github_create_branch',
     'github_create_commit',
     'github_create_deployment_status',
@@ -80,6 +81,8 @@ test('GWC-12 RED: materializes only C-90.1/C-90.2 selected surface', async () =>
     'github_reply_review_thread',
     'github_request_reviewers',
     'github_resolve_review_thread',
+    'github_set_environment_variable',
+    'github_set_repository_variable',
     'github_set_topics',
     'github_update_issue',
     'github_update_pr_metadata'

@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "c49574f6a78f7de98d5504bb11a522d350a1063647ec3ff0d298b40a268f9d6c",
-  "registeredToolCount": 228,
+  "catalogueDigest": "71bf21237cf1c2654dd05249c867f77abfcc77f9d2b4853600a020522cbf784e",
+  "registeredToolCount": 231,
   "readOnlyToolCount": 155,
-  "writeToolCount": 73,
+  "writeToolCount": 76,
   "resourceCount": 2,
   "tools": [
     {
@@ -756,6 +756,46 @@
         "additionalProperties": false
       },
       "contractDigest": "5f9bd7c81628fac37fbc164e2aec1a48098bae94cb8d714805a89bea0917872b"
+    },
+    {
+      "name": "github_convert_pr_to_draft",
+      "title": null,
+      "description": "Converts a pull request back to draft state.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9906d4ebd44ac04ea712c9fda53c2416eea61368042d285abb135b2cabf022f6"
     },
     {
       "name": "github_create_branch",
@@ -3533,6 +3573,104 @@
         "additionalProperties": false
       },
       "contractDigest": "2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de"
+    },
+    {
+      "name": "github_set_environment_variable",
+      "title": null,
+      "description": "Creates or updates an environment variable (not a secret). Value is visible.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName",
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "ffacd09b0f7ef688b40b4ae0fbe147b4c320a1f73e448630dac99a06d7903c81"
+    },
+    {
+      "name": "github_set_repository_variable",
+      "title": null,
+      "description": "Creates or updates a repository variable (not a secret). Value is visible.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "13b49eb9fb80da956f55a2e4fd265227b52585a9e3ea103f521ed2549c6c7e0d"
     },
     {
       "name": "github_set_topics",
