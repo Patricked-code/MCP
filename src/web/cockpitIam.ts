@@ -26,8 +26,23 @@ export type IdentityEntry = {
   surface?: string;
 };
 
+export type OAuthCorrelationSummary = {
+  totalAttempts?: number;
+  completedAttempts?: number;
+  failedAttempts?: number;
+  pendingAttempts?: number;
+  recentAttempts?: Array<{
+    ref?: string;
+    phase?: string;
+    startedAt?: string;
+    lastUpdatedAt?: string;
+    failureReason?: string;
+  }>;
+};
+
 export type IamInventory = {
   observedAt?: string;
+  oauthCorrelation?: OAuthCorrelationSummary;
   capabilityState?: {
     registeredIamCapabilities?: number;
     registeredOAuthCapabilities?: number;
@@ -130,6 +145,21 @@ export function renderIamCockpit(inventory: IamInventory | null): string {
       </tbody></table></div>` : ''}
     </div>`;
 
+  const correlationSection = unavailable || !inv.oauthCorrelation
+    ? ''
+    : `<div class="wt-card"><h3>OAuth Correlation</h3>
+      <div class="wt-cockpit-grid">
+        <div class="wt-kpi"><strong>${display(inv.oauthCorrelation.totalAttempts ?? 0)}</strong><span>Total</span></div>
+        <div class="wt-kpi"><strong>${display(inv.oauthCorrelation.completedAttempts ?? 0)}</strong><span>Completed</span></div>
+        <div class="wt-kpi"><strong>${display(inv.oauthCorrelation.failedAttempts ?? 0)}</strong><span>Failed</span></div>
+        <div class="wt-kpi"><strong>${display(inv.oauthCorrelation.pendingAttempts ?? 0)}</strong><span>Pending</span></div>
+      </div>
+      ${inv.oauthCorrelation.recentAttempts?.length ? `<details><summary>Recent attempts (${inv.oauthCorrelation.recentAttempts.length})</summary>
+      <div class="wt-table"><table><thead><tr><th>Ref</th><th>Phase</th><th>Started</th><th>Updated</th><th>Failure</th></tr></thead><tbody>
+      ${inv.oauthCorrelation.recentAttempts.map(a => `<tr><td><code>${display(a.ref)}</code></td><td>${a.phase === 'TOKEN_ISSUED' || a.phase === 'REFRESH_ISSUED' ? badge('ok', a.phase ?? '') : a.phase === 'FAILED' ? badge('error', 'FAILED') : badge('warning', a.phase ?? 'UNKNOWN')}</td><td>${display(a.startedAt)}</td><td>${display(a.lastUpdatedAt)}</td><td>${display(a.failureReason ?? '—')}</td></tr>`).join('')}
+      </tbody></table></div></details>` : ''}
+    </div>`;
+
   return `<section id="iam">
     <h2>IAM &amp; OAuth</h2>
     <div class="wt-cockpit-grid">
@@ -140,6 +170,7 @@ export function renderIamCockpit(inventory: IamInventory | null): string {
       ${identitySection}
       ${oauthSection}
     </div>
+    ${correlationSection}
   </section>`;
 }
 

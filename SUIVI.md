@@ -1,5 +1,20 @@
 # SUIVI.md
 
+## 2026-12-25 — Git READ, OAuth correlation, cockpit infra & programme (PRs #588–#589)
+
+Session continue. PRs fusionnées :
+- **PR #587** (`9769e86`) — SUIVI.md update
+- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils : `mcp_git_observation`, `mcp_git_log_bounded`, `mcp_git_diff_bounded`, `mcp_git_file_at_ref`, `mcp_git_compare_refs`) + OAuth attempt correlation (2 outils + instrumentation `oauth.ts`). 191 outils, 120 primitives provisioning.
+- **PR #589** (en cours) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer avec détail par wave/blueprint
+
+Cockpit enrichi : section Infrastructure (capacité S1/S2, Docker, dedup aliases, badges honnêtes 75%/90%), Programme explorer (blueprints par wave, état, dépendances, tags runtime/GH, % complétion).
+
+2335 tests, 0 régressions, 0 drift.
+
+**Bridge MCP** : nécessite ré-authentification. Travaux GitHub-only continuent.
+
+**NEXT_ACTION** : merger PR #589 après CI verte, puis continuer F-04 (domain provisioning, needs bridge), update readiness backlog, sync S1 dès bridge disponible.
+
 ## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
 
 PR #586 fusionnée (`de18838`). Ajouts :
