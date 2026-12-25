@@ -10,6 +10,7 @@ import { renderProjectReality, projectRealityCss, type ProjectRealityInventory }
 import { renderDeploymentsCenter, deploymentsCss, type DeploymentInventory } from './cockpitDeployments.js';
 import { renderGovernanceCenterPanel, type GovernanceCenterData } from './cockpitGovernanceCenter.js';
 import { renderObservabilityPanel, collectResourceMetrics, projectResourceExhaustion, deriveAlerts, type ObservabilitySnapshot } from './cockpitObservability.js';
+import { renderActionPipelinePanel, type ActionPipelineData } from './cockpitActionPipeline.js';
 
 export type CockpitInventory = {
   generatedAt?: string;
@@ -65,6 +66,7 @@ export type CockpitInventory = {
   deployments?: DeploymentInventory;
   governanceCenter?: GovernanceCenterData;
   observability?: ObservabilitySnapshot;
+  actionPipeline?: ActionPipelineData;
 };
 
 export type HonestState = 'ok' | 'warning' | 'error' | 'unknown' | 'unavailable' | 'stale';
@@ -206,6 +208,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#deployments">Déploiements</a>
       <a href="#governance-center">Gouvernance</a>
       <a href="#observability">Observabilité</a>
+      <a href="#action-pipeline">Pipeline</a>
       <a href="#tracing">Tracing</a>
       <a href="#clients">Clients</a>
       <a href="/dashboard">Dashboard classique</a>
@@ -299,6 +302,12 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       metrics: [],
       forecasts: [],
       alerts: []
+    })}
+
+    ${renderActionPipelinePanel(inv?.actionPipeline ?? {
+      observedAt: inv?.generatedAt ?? new Date().toISOString(),
+      actions: [],
+      stats: { total: 0, pending: 0, executing: 0, completed: 0, failed: 0, rejected: 0 }
     })}
 
     <section id="tracing">
