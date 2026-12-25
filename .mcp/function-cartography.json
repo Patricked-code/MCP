@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "58a2b4b57bae0086bccccfd871b5e055f9ac777921257277b91746b31bebde60",
-  "registeredToolCount": 236,
-  "readOnlyToolCount": 157,
+  "catalogueDigest": "60b9bf2601006b1b7abaa80a729819d0f73408d2f84d6e3a4b75d37a030bb926",
+  "registeredToolCount": 244,
+  "readOnlyToolCount": 165,
   "writeToolCount": 79,
   "resourceCount": 2,
   "tools": [
@@ -5276,6 +5276,48 @@
       "contractDigest": "6d4cf8eb6d245251cedb95ded1feee87c66d7e9bba2bd5067e85f28b15ccb929"
     },
     {
+      "name": "mcp_classify_resource",
+      "title": null,
+      "description": "Classifies a resource as LIVE, RECONSTRUCTIBLE, HISTORICAL, PROTECTED or UNKNOWN with ownership and dependency metadata.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The resource path to classify"
+          },
+          "sizeBytes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Size in bytes, or null if unknown"
+          },
+          "isGitTracked": {
+            "type": "boolean",
+            "description": "Whether the resource is tracked in git"
+          }
+        },
+        "required": [
+          "path",
+          "sizeBytes",
+          "isGitTracked"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "041a601520460d613ccce1bd7a75825c6718ac9994ff6a1a66ac6f970531206a"
+    },
+    {
       "name": "mcp_close_governed_session",
       "title": null,
       "description": "Ferme idempotemment une governed session.",
@@ -6685,6 +6727,82 @@
       "contractDigest": "456e10c8c682328f0be0ed8cb4793ed1f8a6067332efa7a478673df0bd60e556"
     },
     {
+      "name": "mcp_oauth_token_scope_inventory",
+      "title": null,
+      "description": "Returns an inventory of all observed OAuth token scopes, identifying which tokens carry mcp:write. Does not expose raw tokens.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "b7b9fae52f1d1c9862fc8c8db1e2c162ccd4324366259132c7087a6ae0ea58d8"
+    },
+    {
+      "name": "mcp_oauth_write_scope_check",
+      "title": null,
+      "description": "Evaluates whether a specific tool call would be permitted under write scope enforcement. Shadow mode reports but does not block.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "toolName": {
+            "type": "string",
+            "description": "The tool name to check write scope for"
+          },
+          "clientId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The OAuth client ID, or null if unknown"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The OAuth scope string, or null if unknown"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforced"
+            ],
+            "description": "Enforcement mode"
+          }
+        },
+        "required": [
+          "toolName",
+          "clientId",
+          "scope",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "30a0e5e3ca245be4c18fff9f6495af1a00f9ad9e4e544786dc8755c410bcd212"
+    },
+    {
       "name": "mcp_open_governed_session",
       "title": null,
       "description": "Ouvre une governed session durable, distincte de la session de transport MCP. targetMappingIds (optionnel) cible des composants du projet configuré ; sans eux, seul Patricked-code/MCP est accepté.",
@@ -7141,6 +7259,112 @@
       "contractDigest": "f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944"
     },
     {
+      "name": "mcp_resource_classification_summary",
+      "title": null,
+      "description": "Summarizes resource classifications: counts by class and ownership, total size, deletable and protected counts.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "sizeBytes": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isGitTracked": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "sizeBytes",
+                "isGitTracked"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Array of resources to classify and summarize"
+          }
+        },
+        "required": [
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a1f842b45e9fa63a7dfd325c8b26b50fcfc185928e9f064a817ab45b643f5cca"
+    },
+    {
+      "name": "mcp_resource_observability",
+      "title": null,
+      "description": "Collects current resource metrics (disk, memory, CPU, inodes) with thresholds, alerts and exhaustion forecasts.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "diskUsedBytes": {
+            "type": "number",
+            "description": "Disk space used in bytes"
+          },
+          "diskTotalBytes": {
+            "type": "number",
+            "description": "Total disk space in bytes"
+          },
+          "memUsedBytes": {
+            "type": "number",
+            "description": "Memory used in bytes"
+          },
+          "memTotalBytes": {
+            "type": "number",
+            "description": "Total memory in bytes"
+          },
+          "cpuPercent": {
+            "type": "number",
+            "description": "CPU usage percentage"
+          },
+          "inodeUsedPercent": {
+            "type": "number",
+            "description": "Inode usage percentage"
+          },
+          "diskDailyGrowthPercent": {
+            "description": "Daily disk growth rate in percent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "diskUsedBytes",
+          "diskTotalBytes",
+          "memUsedBytes",
+          "memTotalBytes",
+          "cpuPercent",
+          "inodeUsedPercent"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5393481860b92b635ded934b06a1e3ec8c639c22e2fa30f2041e6e9e4d1ab62"
+    },
+    {
       "name": "mcp_resume_governed_session",
       "title": null,
       "description": "Reprend une governed session légitime sur le transport MCP courant. Une session ciblée se reprend avec les mêmes targetMappingIds.",
@@ -7329,6 +7553,116 @@
         "additionalProperties": false
       },
       "contractDigest": "3cf3d2cd8a693fd457561ec8ee51aea64da358fa31dbca2fa6902c95a24d2c11"
+    },
+    {
+      "name": "mcp_trace_add_span",
+      "title": null,
+      "description": "Adds a span to an active trace. Sensitive attributes are automatically redacted.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to add a span to"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TOOL_CALL",
+              "HTTP_REQUEST",
+              "GOVERNANCE_CHECK",
+              "DEPLOY_STEP",
+              "SESSION_EVENT"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Span name"
+          },
+          "attributes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "traceId",
+          "kind",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e5dec2dd7c5ce05ba74e612b20c6f65238ea0d21cc66f46b2bdfbd17a3e15d54"
+    },
+    {
+      "name": "mcp_trace_create",
+      "title": null,
+      "description": "Creates a new bounded trace context with provenance and secret redaction. Returns a traceId for correlation.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "provenance": {
+            "type": "string",
+            "description": "Origin of the trace, e.g. tool name or request identifier"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a8f105da9d05d9c3ac55beef5235a3e7e81fdc42abd507d9ed55e2dc38aab1c6"
+    },
+    {
+      "name": "mcp_trace_summary",
+      "title": null,
+      "description": "Returns a summary of a bounded trace context: span count, errors, redacted fields count, total duration.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to summarize"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2f56f9f9b89ec3d54416a5bb726924f7047d66a7212938942c2bc34add165d77"
     },
     {
       "name": "mcp_transition_governed_task",
