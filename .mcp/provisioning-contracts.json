@@ -341,6 +341,14 @@
       ]
     },
     {
+      "name": "github_create_deployment_status",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_create_issue",
       "kind": "MCP_TOOL",
       "class": "COMPOSABLE",
@@ -399,6 +407,14 @@
         "exact head SHA re-read before the write",
         "non-force reference update",
         "ENABLE_WRITE_TOOLS and a shadow_ready Scoped WRITE Gate verdict"
+      ]
+    },
+    {
+      "name": "github_create_release",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
       ]
     },
     {

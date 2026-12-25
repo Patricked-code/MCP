@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "475698674ff7e470fd3d2763a721a40c4eef9419a6ab8d82eef9ae875e312892",
-  "registeredToolCount": 220,
+  "catalogueDigest": "8033284f706bc5c7485f8024e57f2efd36dae310b8f3c11e7e5c65d85452881b",
+  "registeredToolCount": 222,
   "readOnlyToolCount": 155,
-  "writeToolCount": 65,
+  "writeToolCount": 67,
   "resourceCount": 2,
   "tools": [
     {
@@ -886,6 +886,77 @@
       "contractDigest": "efd3eaee0754beadc90e7ef67907fc32b9bbebb293c091c425ce107dd3652f7d"
     },
     {
+      "name": "github_create_deployment_status",
+      "title": null,
+      "description": "Creates a deployment status for a deployment. Used for CI/CD reporting.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "deploymentId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "error",
+              "failure",
+              "inactive",
+              "in_progress",
+              "queued",
+              "pending",
+              "success"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "environment": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "environmentUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          },
+          "logUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "deploymentId",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "72561cdc73199b59d926dd3e7e12422d31cefaa249c0c12aaeab5930dde5cc44"
+    },
+    {
       "name": "github_create_issue",
       "title": null,
       "description": "Creates an issue in the governed repository.",
@@ -1173,6 +1244,65 @@
         "additionalProperties": false
       },
       "contractDigest": "d79bcb45bfd0d644c956cbd43872dacea085df802346a5ab2f9067a96ca0a7a4"
+    },
+    {
+      "name": "github_create_release",
+      "title": null,
+      "description": "Creates a release from an existing tag.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "tagName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "prerelease": {
+            "type": "boolean"
+          },
+          "targetCommitish": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "tagName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d1ee8c72e889be49d41f2fe022f482fc5208e61ac57c7ac65aabee7e97249b59"
     },
     {
       "name": "github_durable_accounts_inventory",
