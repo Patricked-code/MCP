@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "66677cc8aa8ad657ff7a0061220ee7073cdbce5004ae8c073f0fcc8d33977406",
-  "registeredToolCount": 191,
-  "readOnlyToolCount": 131,
-  "writeToolCount": 60,
+  "catalogueDigest": "d2cbc10e18c4c0a367d148dd75e1914b5e1e4e25338e1bd7319106c97cc694e9",
+  "registeredToolCount": 199,
+  "readOnlyToolCount": 138,
+  "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
     {
@@ -4239,6 +4239,73 @@
       "contractDigest": "183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54"
     },
     {
+      "name": "mcp_git_branch_list",
+      "title": null,
+      "description": "List local and remote branches with their HEADs. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "pattern": {
+            "description": "Optional grep pattern to filter branch names",
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3e974c142d0dde5e5ae8653b7c47cf6ea9f65ebe7c9b687fadf3dd93d481fd2f"
+    },
+    {
+      "name": "mcp_git_commit_detail",
+      "title": null,
+      "description": "Show detailed information about a specific commit: author, date, message, stats, parent(s).",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{7,40}$",
+            "description": "Commit SHA (7-40 hex chars)"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9238fe006dd9a873b0a85a2880ecb6f0f3a44e55cc6ab44eb5aa04ba6c6f55de"
+    },
+    {
       "name": "mcp_git_compare_refs",
       "title": null,
       "description": "Compare two Git refs and return the commit list between them. Bounded, structured.",
@@ -4330,6 +4397,76 @@
       "contractDigest": "a9286aac60036af3a34225812cdb9df35c36d8d53a2b86e5bcb5001baddf0a28"
     },
     {
+      "name": "mcp_git_fast_forward",
+      "title": null,
+      "description": "Fast-forward a local branch to its remote counterpart. Only succeeds when fast-forward is possible (no divergence). Returns before/after SHA proof.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "default": "main",
+            "description": "Branch to fast-forward",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\-/]+$"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7097953766b757afcba714a58a0c0653ac9d34f173ce04ffbe6b78c035e4b986"
+    },
+    {
+      "name": "mcp_git_fetch_compare",
+      "title": null,
+      "description": "Fetch from remote and compare local vs remote HEAD. Returns ahead/behind counts and fast-forward eligibility. Read-only on working tree.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "default": "main",
+            "description": "Branch to compare (default: main)",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\-/]+$"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "14389bdb4e5613862fd4897e928d9243ae40643fd5ee33b95174eb664c04be97"
+    },
+    {
       "name": "mcp_git_file_at_ref",
       "title": null,
       "description": "Read a single file at a specific Git ref (branch/tag/SHA), without checking it out. Secrets masked.",
@@ -4406,6 +4543,48 @@
       "contractDigest": "41d6a0da24c5d02a146bbde6d65536762edf2b187deb6baa44c23f05ea9a4d49"
     },
     {
+      "name": "mcp_git_merge_base",
+      "title": null,
+      "description": "Find the merge base (common ancestor) of two refs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref1": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9._\\-/]+$",
+            "description": "First ref"
+          },
+          "ref2": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9._\\-/]+$",
+            "description": "Second ref"
+          }
+        },
+        "required": [
+          "target",
+          "ref1",
+          "ref2"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "22ecf17605dd61b4f4f6b895b9027d4920fb37bdda28c3c6b7c2a7714f09f6b5"
+    },
+    {
       "name": "mcp_git_observation",
       "title": null,
       "description": "Returns a structured Git repository observation: branch, HEAD, remote state, dirty state, modified files. No shell escape, no secrets.",
@@ -4434,6 +4613,69 @@
       "contractDigest": "3d0e6d7cc977edd6b17c25c576126e39bd02d3132de426d7b46acf46f8eecc13"
     },
     {
+      "name": "mcp_git_remote_verify",
+      "title": null,
+      "description": "Verify remote URL and connectivity. Returns remote name, URL, and fetch/push accessibility.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "remote": {
+            "default": "origin",
+            "description": "Remote name",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]+$"
+          }
+        },
+        "required": [
+          "target",
+          "remote"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7cbe0d79211206cb03ad71c56b4e9c6e00e4f290ad93757f88b49df8b0af76ae"
+    },
+    {
+      "name": "mcp_git_stash_list",
+      "title": null,
+      "description": "List current stash entries. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "075e5a490ca6720409d38937424ec20e6deeb37dca1ac18343e5498082f3f0d4"
+    },
+    {
       "name": "mcp_git_status_s1",
       "title": null,
       "description": "Affiche l’état Git du dépôt MCP sur S1.",
@@ -4449,6 +4691,39 @@
         "additionalProperties": false
       },
       "contractDigest": "faadf96a88fa84b7afc09bda1893a7ac7bbfbb1e4f59f1a3e235f1ae3759f3d3"
+    },
+    {
+      "name": "mcp_git_tag_list",
+      "title": null,
+      "description": "List tags with optional pattern filter. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "pattern": {
+            "description": "Optional glob pattern for tag names",
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "8aed819a86e90f6ba42df1c7b8f4d4902090fe343822be4af7581d76f4ff5280"
     },
     {
       "name": "mcp_governed_session_heartbeat",
