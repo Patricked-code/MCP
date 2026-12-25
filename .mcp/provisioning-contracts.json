@@ -418,6 +418,30 @@
       ]
     },
     {
+      "name": "github_create_review",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_delete_branch",
+      "kind": "MCP_TOOL",
+      "class": "DESTRUCTIVE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
+      "name": "github_dispatch_workflow",
+      "kind": "MCP_TOOL",
+      "class": "COMPOSABLE",
+      "resourceTypes": [
+        "REPOSITORY"
+      ]
+    },
+    {
       "name": "github_get_branch_protection",
       "kind": "MCP_TOOL",
       "class": "OBSERVE",

@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "46792d397689cab95f7b70c08420597da2d4a3fcfb502ed299b6465f96dd36f7",
-  "registeredToolCount": 225,
+  "catalogueDigest": "c49574f6a78f7de98d5504bb11a522d350a1063647ec3ff0d298b40a268f9d6c",
+  "registeredToolCount": 228,
   "readOnlyToolCount": 155,
-  "writeToolCount": 70,
+  "writeToolCount": 73,
   "resourceCount": 2,
   "tools": [
     {
@@ -1303,6 +1303,166 @@
         "additionalProperties": false
       },
       "contractDigest": "d1ee8c72e889be49d41f2fe022f482fc5208e61ac57c7ac65aabee7e97249b59"
+    },
+    {
+      "name": "github_create_review",
+      "title": null,
+      "description": "Creates a pull request review (approve, request changes, or comment).",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REQUEST_CHANGES",
+              "COMMENT"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "event"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3838814bf45801bc44bc4ebe2a45b6643376f1e2a9ce5403ec8c2e28fc0d34e4"
+    },
+    {
+      "name": "github_delete_branch",
+      "title": null,
+      "description": "Deletes a branch by its ref name. Cannot delete the default branch.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "branch"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d5a9e4765ab2797a5c5982ba4cf3fe329c93c5fa595a411f2d3a873005e619b3"
+    },
+    {
+      "name": "github_dispatch_workflow",
+      "title": null,
+      "description": "Triggers a workflow_dispatch event for a GitHub Actions workflow.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "workflowId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          },
+          "inputs": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "workflowId",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "56268ecd2852fb05e060948b9c5f6299b0e3f756138aaf189241a0ea5d770db7"
     },
     {
       "name": "github_durable_accounts_inventory",

@@ -32,6 +32,7 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_create_private_repository', 'github.control-plane.repository-branch'],
   ['github_get_branch_protection', 'github.control-plane.repository-branch'],
   ['github_get_repository_topics', 'github.control-plane.repository-branch'],
+  ['github_delete_branch', 'github.control-plane.repository-branch'],
 
   ['github_get_commit_state', 'github.control-plane.commit-file'],
   ['github_get_commits', 'github.control-plane.commit-file'],
@@ -49,6 +50,7 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_reply_review_thread', 'github.control-plane.pr-review'],
   ['github_resolve_review_thread', 'github.control-plane.pr-review'],
   ['github_request_reviewers', 'github.control-plane.pr-review'],
+  ['github_create_review', 'github.control-plane.pr-review'],
   ['github_update_pr_metadata', 'github.control-plane.pr-review'],
   ['github_pr_authorization_diagnostic', 'github.control-plane.pr-review'],
 
@@ -57,6 +59,7 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_get_workflow_runs', 'github.control-plane.actions'],
   ['github_get_workflow_run_detail', 'github.control-plane.actions'],
   ['github_get_job_logs', 'github.control-plane.actions'],
+  ['github_dispatch_workflow', 'github.control-plane.actions'],
 
   ['github_get_rulesets', 'github.control-plane.rulesets'],
   ['github_get_ruleset_detail', 'github.control-plane.rulesets'],

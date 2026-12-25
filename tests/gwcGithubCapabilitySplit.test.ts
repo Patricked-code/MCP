@@ -48,7 +48,10 @@ const C90_SPLIT_AFTER_GWC9 = [
   'github_create_issue_comment',
   'github_create_private_repository',
   'github_create_release',
+  'github_create_review',
   'github_create_pull_request',
+  'github_delete_branch',
+  'github_dispatch_workflow',
   'github_lock_issue',
   'github_mark_pr_ready',
   'github_merge_pull_request',
@@ -88,7 +91,6 @@ const W2_READ_R1 = [
 ] as const;
 
 const C90_DEFERRED = [
-  'github_delete_branch',
   'github_delete_file',
   'github_request_review',
   'github_update_pull_request',
@@ -167,10 +169,10 @@ test('GWC-12 materializes the planned C-90 split only after the GWC-9 AF-32 gate
 
 test('the C-90 partition remains exact and exhaustive after W2 READ R1 materializes', () => {
   const all = [...C90_SPLIT_AFTER_GWC9, ...W2_READ_R1, ...C90_DEFERRED];
-  assert.equal(all.length, 47);
-  assert.equal(new Set(all).size, 47);
-  assert.equal(C90_SPLIT_AFTER_GWC9.length, 21);
+  assert.equal(all.length, 49);
+  assert.equal(new Set(all).size, 49);
+  assert.equal(C90_SPLIT_AFTER_GWC9.length, 24);
   assert.equal(W2_READ_R1.length, 20);
-  assert.equal(C90_DEFERRED.length, 6);
+  assert.equal(C90_DEFERRED.length, 5);
   assert.equal(C89_READ.length, 17);
 });
