@@ -906,6 +906,88 @@ export function registerGithubLifecycleWriteTools(
   );
 
   server.tool(
+    'github_create_deployment_status',
+    'Creates a deployment status for a deployment. Used for CI/CD reporting.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      deploymentId: z.number().int().min(1),
+      state: z.enum(['error', 'failure', 'inactive', 'in_progress', 'queued', 'pending', 'success']),
+      description: z.string().max(140).optional(),
+      environment: z.string().max(50).optional(),
+      environmentUrl: z.string().url().max(500).optional(),
+      logUrl: z.string().url().max(500).optional()
+    },
+    async ({ organization, repository, deploymentId, state, description, environment, environmentUrl, logUrl }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/deployments/${deploymentId}/statuses`,
+        {
+          method: 'POST',
+          jsonBody: {
+            state,
+            ...(description ? { description } : {}),
+            ...(environment ? { environment } : {}),
+            ...(environmentUrl ? { environment_url: environmentUrl } : {}),
+            ...(logUrl ? { log_url: logUrl } : {})
+          }
+        }
+      ));
+      return respond({
+        id: number(result?.id),
+        state: string(result?.state),
+        description: string(result?.description),
+        createdAt: string(result?.created_at)
+      });
+    }
+  );
+
+  server.tool(
+    'github_create_release',
+    'Creates a release from an existing tag.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      tagName: z.string().min(1).max(100),
+      name: z.string().min(1).max(256).optional(),
+      body: BodySchema.optional(),
+      draft: z.boolean().optional(),
+      prerelease: z.boolean().optional(),
+      targetCommitish: z.string().max(240).optional()
+    },
+    async ({ organization, repository, tagName, name, body, draft, prerelease, targetCommitish }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/releases`,
+        {
+          method: 'POST',
+          jsonBody: {
+            tag_name: tagName,
+            ...(name ? { name } : {}),
+            ...(body ? { body } : {}),
+            ...(draft !== undefined ? { draft } : {}),
+            ...(prerelease !== undefined ? { prerelease } : {}),
+            ...(targetCommitish ? { target_commitish: targetCommitish } : {})
+          }
+        }
+      ));
+      return respond({
+        id: number(result?.id),
+        tagName: string(result?.tag_name),
+        name: string(result?.name),
+        draft: boolean(result?.draft),
+        prerelease: boolean(result?.prerelease),
+        htmlUrl: string(result?.html_url),
+        createdAt: string(result?.created_at)
+      });
+    }
+  );
+
+  server.tool(
     'github_create_private_repository',
     'Crée un dépôt privé dans l\'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.',
     {
