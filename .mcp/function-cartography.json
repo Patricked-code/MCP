@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "0fc38cf1c895d006268d59e80f81586b7bd337c35d3912509267785b0810d00a",
-  "registeredToolCount": 210,
-  "readOnlyToolCount": 149,
+  "catalogueDigest": "f11958e4184b16f57b8056697d5b7cce9ab7994a4bfa2346eae46d879043c3f7",
+  "registeredToolCount": 213,
+  "readOnlyToolCount": 152,
   "writeToolCount": 61,
   "resourceCount": 2,
   "tools": [
@@ -1138,6 +1138,40 @@
       "contractDigest": "d037667d5fb4226423dead8d77f8ca2608822f63499e13e058111ccb328a2880"
     },
     {
+      "name": "github_get_collaborators",
+      "title": null,
+      "description": "Returns repository collaborators with their permission levels. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5ac2b3ef022a91c1a3e9e9aeefd495ce949fbdf89719e99a3ee6a83e1c10130a"
+    },
+    {
       "name": "github_get_commit_checks",
       "title": null,
       "description": "Retourne en lecture les check-runs bornés d’un commit.",
@@ -1544,6 +1578,84 @@
         "additionalProperties": false
       },
       "contractDigest": "e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e"
+    },
+    {
+      "name": "github_get_labels",
+      "title": null,
+      "description": "Returns the labels of a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "19a5456768fbad37c548a55fc3a982591788466f5e41d7e1b4b65c4320d0a8df"
+    },
+    {
+      "name": "github_get_milestones",
+      "title": null,
+      "description": "Returns the milestones of a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "state": {
+            "default": "open",
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "1e3ad51f1ee1c17713e629b6e9c120547c2f7f066a65b964dca86237e57eb2d4"
     },
     {
       "name": "github_get_organization_state",
