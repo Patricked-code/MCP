@@ -1058,6 +1058,75 @@ export function registerGithubLifecycleWriteTools(
   );
 
   server.tool(
+    'github_dispatch_workflow',
+    'Triggers a workflow_dispatch event for a GitHub Actions workflow.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      workflowId: z.union([z.string().min(1).max(200), z.number().int().min(1)]),
+      ref: RefSchema,
+      inputs: z.record(z.string(), z.string().max(500)).optional()
+    },
+    async ({ organization, repository, workflowId, ref, inputs }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/actions/workflows/${encodeURIComponent(String(workflowId))}/dispatches`,
+        { method: 'POST', jsonBody: { ref, ...(inputs ? { inputs } : {}) } }
+      );
+      return respond({ dispatched: true, workflowId: String(workflowId), ref });
+    }
+  );
+
+  server.tool(
+    'github_create_review',
+    'Creates a pull request review (approve, request changes, or comment).',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      pullRequestNumber: PullRequestSchema,
+      event: z.enum(['APPROVE', 'REQUEST_CHANGES', 'COMMENT']),
+      body: BodySchema.optional()
+    },
+    async ({ organization, repository, pullRequestNumber, event, body }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      const result = object(await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/reviews`,
+        { method: 'POST', jsonBody: { event, ...(body ? { body } : {}) } }
+      ));
+      return respond({
+        id: number(result?.id),
+        state: string(result?.state),
+        htmlUrl: string(result?.html_url),
+        submittedAt: string(result?.submitted_at)
+      });
+    }
+  );
+
+  server.tool(
+    'github_delete_branch',
+    'Deletes a branch by its ref name. Cannot delete the default branch.',
+    {
+      organization: OrganizationSchema,
+      repository: RepositorySchema,
+      branch: RefSchema
+    },
+    async ({ organization, repository, branch }, extra) => {
+      await requireWrite(dependencies, extra as GovernanceExtra);
+      const org = assertOrg(organization, dependencies.configuredOrg);
+      await expect(
+        dependencies,
+        `${repoEndpoint(org, repository)}/git/refs/heads/${encodeURIComponent(branch)}`,
+        { method: 'DELETE' }
+      );
+      return respond({ branch, deleted: true });
+    }
+  );
+
+  server.tool(
     'github_create_private_repository',
     'Crée un dépôt privé dans l\'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.',
     {
