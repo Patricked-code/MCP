@@ -485,7 +485,7 @@ export function registerGithubLifecycleReadTools(
 
 export function registerGithubLifecycleWriteTools(
   server: McpServer,
-  scoped: GithubLifecycleDependencies = writeDefaults()
+  dependencies: GithubLifecycleDependencies = writeDefaults()
 ): void {
   server.tool(
     'github_create_branch',
