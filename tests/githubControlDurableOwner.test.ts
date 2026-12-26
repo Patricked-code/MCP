@@ -19,11 +19,11 @@ const policy = {schemaVersion:2,githubPrincipalBindings:[{bindingId:'unit-test-b
   provider:'github',enabled:true,effect:'IDENTITY_ONLY',expectedAuthenticatedLogin:'test-account',
   context:{repository:'test-account/repo'},connectionSelector:{owner:'test-account',type:'user',credentialRef:'WT-CRED-SECONDARY'}}]} as GithubIdentityPolicyV2;
 
-async function setup(accounts: DurableGithubAccountConfig[], verified = true) {
+async function setup(accounts: DurableGithubAccountConfig[], verified = true, identityPolicy = policy) {
   const {createDurableGithubControlTargetResolver} = await import('../src/tools/durableAccounts.js');
   const reads:string[] = []; const requests:string[] = [];
   const resolver = createDurableGithubControlTargetResolver({
-    loadAccounts:async()=>({accounts}), loadPolicy:async()=>({parse:{ok:true,policy},digest:null}),
+    loadAccounts:async()=>({accounts}), loadPolicy:async()=>({parse:{ok:true,policy:identityPolicy},digest:null}),
     readCredential:async path=>{reads.push(path);return 'unit-test-opaque-value'},
     observeAccounts:async entries => ({identityObservations:entries.map(entry=>({owner:entry.owner!,type:entry.type as 'user'|'organization',
       configuredStatus:entry.status!,authenticationContextId:'unit-context',accountVerified:verified,
@@ -70,4 +70,15 @@ test('control-plane and lifecycle handlers use the same per-call target and reta
   registerGithubLifecycleWriteTools(server,{...deps,writeEnabled:()=>false});
   await assert.rejects(handlers.get('github_create_branch')!({organization:'test-account',repository:'repo',branch:'candidate',baseSha:'a'.repeat(40)},auth));
   assert.equal(calls.length,1);
+});
+
+
+test('legacy IAM selection retains an unannotated primary slot without selecting another token',async()=>{
+  const legacy = {...account,credentialRef:undefined,additionalAccountCredentials:undefined};
+  const legacyPolicy = {...policy,githubPrincipalBindings:policy.githubPrincipalBindings.map(binding=>({
+    ...binding,connectionSelector:{owner:'test-account',type:'user' as const}
+  }))};
+  const {resolver,reads}=await setup([legacy],true,legacyPolicy);
+  assert.equal((await resolver('test-account','repo',auth)).owner,'test-account');
+  assert.deepEqual(reads,['/app/secrets/unit-primary']);
 });

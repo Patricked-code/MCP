@@ -830,9 +830,16 @@ export function createDurableGithubControlTargetResolver(dependencies: {
     const selected = selectedMatches[0];
     if (selectedMatches.length !== 1 || !selected || selected.status !== 'active') return denied();
     const ref = selector.credentialRef ?? selected.credentialRef;
-    if (!ref) return denied();
-    const selectedSlot = resolveDeclaredGithubAccountCredentialSlot(selected, ref);
-    const targetSlot = resolveDeclaredGithubAccountCredentialSlot(target, ref);
+    // Existing unannotated primary slots remain usable by legacy IAM bindings,
+    // but never select additional or journal credentials by inference.
+    const primarySlot = (account: DurableGithubAccountConfig) => {
+      if (account.credentialRef !== undefined) return null;
+      const tokenFile = tokenPath(account.tokenFile);
+      return allowedSecret(tokenFile) && !tokenFile.endsWith('/')
+        ? { tokenFile, credentialRef: undefined } : null;
+    };
+    const selectedSlot = ref === undefined ? primarySlot(selected) : resolveDeclaredGithubAccountCredentialSlot(selected, ref);
+    const targetSlot = ref === undefined ? primarySlot(target) : resolveDeclaredGithubAccountCredentialSlot(target, ref);
     if (!selectedSlot || !targetSlot || targetSlot.tokenFile !== selectedSlot.tokenFile) return denied();
     const token = await (dependencies.readCredential ?? readToken)(selectedSlot.tokenFile);
     if (!token) throw new Error('GITHUB_IDENTITY_AUTH_MISSING');
