@@ -365,7 +365,7 @@ test('RG-004 #606: exact organization binding preserves principal and rejects un
   const verified = resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [org] }));
   assert.equal(verified.status, 'RESOLVED');
   assert.equal(verified.authenticatedPrincipal?.login, 'Patricked-code');
-  assert.deepEqual(verified.selectedAccountContext, { owner: 'chainsolutions-wealthtech', type: 'organization', source: 'durable_account' });
+  assert.deepEqual(verified.selectedAccountContext, { owner: 'chainsolutions-wealthtech', type: 'organization', source: 'durable_account', credentialRef });
   assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [{ ...org, accountVerified: false }] })).status, 'UNVERIFIED');
   assert.notEqual(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [connection({ ...org, credentialRef: 'WT-CRED-FIXTURE-OTHER' })] })).status, 'RESOLVED');
   assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: 'chainsolutions-wealthtech/Other', connections: [org] })).status, 'NONE');
