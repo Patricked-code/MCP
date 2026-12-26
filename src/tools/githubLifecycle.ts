@@ -14,6 +14,8 @@ import {
 } from '../governance/scopedWriteGate.js';
 import { assertScopedWriteToolsEnabled } from '../ssh/writeSafety.js';
 import { asText } from './format.js';
+import { bindGithubControlTarget, type GithubControlTargetResolver } from '../github/controlOwner.js';
+import { resolveDurableGithubControlTarget } from './durableAccounts.js';
 
 const OrganizationSchema = z.string().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/);
 const RepositorySchema = z.string().min(1).max(100).regex(/^[A-Za-z0-9_.-]+$/);
@@ -30,6 +32,7 @@ type GovernanceExtra = Parameters<ScopedWriteGateDependencies['evaluate']>[0];
 
 export type GithubLifecycleDependencies = {
   configuredOrg: string;
+  resolveTarget?: GithubControlTargetResolver;
   request(endpoint: string, options?: GitHubJsonRequestOptions): Promise<GitHubJsonResponse>;
   writeEnabled?: () => boolean;
   evaluateGovernance?: (extra: GovernanceExtra) => Promise<ShadowWriteDecision>;
@@ -38,6 +41,7 @@ export type GithubLifecycleDependencies = {
 function readDefaults(): GithubLifecycleDependencies {
   return {
     configuredOrg: env.GITHUB_ORG,
+    resolveTarget: resolveDurableGithubControlTarget,
     request: githubJsonRequestWithServerCredential
   };
 }
@@ -46,6 +50,7 @@ function writeDefaults(): Required<GithubLifecycleDependencies> {
   const gate = getDefaultScopedWriteGateDependencies();
   return {
     configuredOrg: env.GITHUB_ORG,
+    resolveTarget: resolveDurableGithubControlTarget,
     request: githubJsonRequestWithServerCredential,
     writeEnabled: () => env.ENABLE_WRITE_TOOLS,
     evaluateGovernance: (extra) => gate.evaluate(extra)
@@ -72,14 +77,6 @@ function number(value: unknown): number | null {
 
 function boolean(value: unknown): boolean | null {
   return typeof value === 'boolean' ? value : null;
-}
-
-function assertOrg(organization: string, configuredOrg: string): string {
-  const org = organization.trim();
-  if (!org || org !== configuredOrg.trim()) {
-    throw new Error('GITHUB_CONTROL_ORG_NOT_ALLOWED');
-  }
-  return org;
 }
 
 function safeRef(value: string): string {
@@ -226,6 +223,19 @@ async function graphql(
   return data;
 }
 
+/** A caller-provided GraphQL node ID must belong to the attested PR. */
+async function assertReviewThreadTarget(
+  deps: GithubLifecycleDependencies, owner: string, repository: string, pullRequestNumber: number, threadId: string
+): Promise<void> {
+  const data = await graphql(deps,
+    'query($owner:String!,$repo:String!,$number:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100){nodes{id}}}}}',
+    { owner, repo: repository, number: pullRequestNumber });
+  const threads = array(object(object(object(data.repository)?.pullRequest)?.reviewThreads)?.nodes);
+  if (!threads.some(thread => string(object(thread)?.id) === threadId)) {
+    throw new Error('GITHUB_CONTROL_REVIEW_THREAD_NOT_ALLOWED');
+  }
+}
+
 async function createCommitInternal(
   deps: GithubLifecycleDependencies,
   input: {
@@ -365,10 +375,12 @@ export function registerGithubLifecycleReadTools(
       repository: RepositorySchema,
       pullRequestNumber: PullRequestSchema
     },
-    async ({ organization, repository, pullRequestNumber }) => {
-      const org = assertOrg(organization, dependencies.configuredOrg);
+    async ({ organization, repository, pullRequestNumber }, extra) => {
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const data = await graphql(
-        dependencies,
+        scoped,
         'query($owner:String!,$repo:String!,$number:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100){nodes{id isResolved comments(first:100){nodes{id databaseId author{login} path line createdAt}}}}}}}',
         { owner: org, repo: repository, number: pullRequestNumber }
       );
@@ -404,10 +416,12 @@ export function registerGithubLifecycleReadTools(
       repository: RepositorySchema,
       commitSha: ShaSchema
     },
-    async ({ organization, repository, commitSha }) => {
-      const org = assertOrg(organization, dependencies.configuredOrg);
+    async ({ organization, repository, commitSha }, extra) => {
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/commits/${commitSha.toLowerCase()}`
       ));
       return respond({
@@ -437,11 +451,13 @@ export function registerGithubLifecycleReadTools(
       repository: RepositorySchema,
       pullRequestNumber: PullRequestSchema
     },
-    async ({ organization, repository, pullRequestNumber }) => {
-      const org = assertOrg(organization, dependencies.configuredOrg);
-      const pr = await readPullRequest(dependencies, org, repository, pullRequestNumber);
+    async ({ organization, repository, pullRequestNumber }, extra) => {
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
+      const pr = await readPullRequest(scoped, org, repository, pullRequestNumber);
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/commits/${pr.headSha}/check-runs`
       ));
       const checkRuns = array(result?.check_runs).map((cr) => {
@@ -469,7 +485,7 @@ export function registerGithubLifecycleReadTools(
 
 export function registerGithubLifecycleWriteTools(
   server: McpServer,
-  dependencies: GithubLifecycleDependencies = writeDefaults()
+  scoped: GithubLifecycleDependencies = writeDefaults()
 ): void {
   server.tool(
     'github_create_branch',
@@ -482,10 +498,12 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, branch, baseSha }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const safeBranch = safeRef(branch);
       const raw = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/git/refs`,
         {
           method: 'POST',
@@ -519,8 +537,10 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, branch, expectedHeadSha, message, files }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
-      return respond(await createCommitInternal(dependencies, {
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
+      return respond(await createCommitInternal(scoped, {
         org,
         repo: repository,
         branch,
@@ -547,8 +567,10 @@ export function registerGithubLifecycleWriteTools(
       organization, repository, branch, expectedHeadSha, message, path, contentBase64
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
-      return respond(await createCommitInternal(dependencies, {
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
+      return respond(await createCommitInternal(scoped, {
         org,
         repo: repository,
         branch,
@@ -576,16 +598,18 @@ export function registerGithubLifecycleWriteTools(
       organization, repository, title, head, targetBase, expectedHeadSha, body, draft
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const safeHead = safeRef(head);
       const safeBase = safeRef(targetBase);
       if (safeHead === safeBase) throw new Error('GITHUB_PR_HEAD_BASE_EQUAL');
-      const observedHead = await readBranchSha(dependencies, org, repository, safeHead);
+      const observedHead = await readBranchSha(scoped, org, repository, safeHead);
       if (observedHead !== expectedHeadSha.toLowerCase()) {
         throw new Error('GITHUB_PR_HEAD_STALE');
       }
       const raw = await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls`,
         {
           method: 'POST',
@@ -607,9 +631,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, pullRequestNumber, expectedHeadSha }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
       if (projection.draft === false) {
@@ -623,7 +649,7 @@ export function registerGithubLifecycleWriteTools(
       const nodeId = projection.nodeId;
       if (!nodeId) throw new Error('GITHUB_PR_NODE_ID_MISSING');
       const data = await graphql(
-        dependencies,
+        scoped,
         'mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{number isDraft}}}',
         { id: nodeId }
       );
@@ -651,13 +677,16 @@ export function registerGithubLifecycleWriteTools(
       organization, repository, pullRequestNumber, expectedHeadSha, threadId, body
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
+      if (scoped.resolveTarget) await assertReviewThreadTarget(scoped, org, repository, pullRequestNumber, threadId);
       const data = await graphql(
-        dependencies,
+        scoped,
         'mutation($thread:ID!,$body:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$thread,body:$body}){comment{id databaseId}}}',
         { thread: threadId, body }
       );
@@ -686,13 +715,16 @@ export function registerGithubLifecycleWriteTools(
       organization, repository, pullRequestNumber, expectedHeadSha, threadId
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
+      if (scoped.resolveTarget) await assertReviewThreadTarget(scoped, org, repository, pullRequestNumber, threadId);
       const data = await graphql(
-        dependencies,
+        scoped,
         'mutation($thread:ID!){resolveReviewThread(input:{threadId:$thread}){thread{id isResolved}}}',
         { thread: threadId }
       );
@@ -720,9 +752,11 @@ export function registerGithubLifecycleWriteTools(
       organization, repository, pullRequestNumber, expectedHeadSha, mergeMethod
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
       if (projection.draft) throw new Error('GITHUB_PR_DRAFT');
@@ -730,7 +764,7 @@ export function registerGithubLifecycleWriteTools(
       if (projection.mergeable === false) throw new Error('GITHUB_PR_NOT_MERGEABLE');
 
       const checksRaw = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/commits/${expected}/check-runs?per_page=100`
       ));
       const checks = array(checksRaw?.check_runs);
@@ -745,7 +779,7 @@ export function registerGithubLifecycleWriteTools(
       if (notGreen.length > 0) throw new Error('GITHUB_PR_CHECKS_NOT_GREEN');
 
       const merged = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/merge`,
         {
           method: 'PUT',
@@ -777,9 +811,11 @@ export function registerGithubLifecycleWriteTools(
       reviewers, teamReviewers
     }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
       if (projection.merged) throw new Error('GITHUB_PR_ALREADY_MERGED');
@@ -789,7 +825,7 @@ export function registerGithubLifecycleWriteTools(
       if (teamReviewers?.length) body.team_reviewers = teamReviewers;
 
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/requested_reviewers`,
         { method: 'POST', jsonBody: body }
       ));
@@ -821,9 +857,11 @@ export function registerGithubLifecycleWriteTools(
     }, extra) => {
       if (!title && !body) throw new Error('GITHUB_PR_METADATA_NO_CHANGE');
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const projection = await readPullRequest(
-        dependencies, org, repository, pullRequestNumber
+        scoped, org, repository, pullRequestNumber
       );
       const expected = assertExpectedPrHead(projection, expectedHeadSha);
       if (projection.merged) throw new Error('GITHUB_PR_ALREADY_MERGED');
@@ -834,7 +872,7 @@ export function registerGithubLifecycleWriteTools(
       if (body) patch.body = body;
 
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}`,
         { method: 'PATCH', jsonBody: patch }
       ));
@@ -862,9 +900,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, title, body, labels, assignees, milestone }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/issues`,
         {
           method: 'POST',
@@ -903,7 +943,9 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, issueNumber, title, body, state, labels, assignees, milestone }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const patch: Record<string, unknown> = {};
       if (title) patch.title = title;
       if (body !== undefined) patch.body = body;
@@ -912,7 +954,7 @@ export function registerGithubLifecycleWriteTools(
       if (assignees) patch.assignees = assignees;
       if (milestone !== undefined) patch.milestone = milestone === 0 ? null : milestone;
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/issues/${issueNumber}`,
         { method: 'PATCH', jsonBody: patch }
       ));
@@ -937,9 +979,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, issueNumber, body }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/issues/${issueNumber}/comments`,
         { method: 'POST', jsonBody: { body } }
       ));
@@ -962,9 +1006,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, issueNumber, labels }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = array(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/issues/${issueNumber}/labels`,
         { method: 'POST', jsonBody: { labels } }
       ));
@@ -986,12 +1032,14 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, issueNumber, labels }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const results: Array<{ name: string; removed: boolean }> = [];
       for (const label of labels) {
         try {
           await expect(
-            dependencies,
+            scoped,
             `${repoEndpoint(org, repository)}/issues/${issueNumber}/labels/${encodeURIComponent(label)}`,
             { method: 'DELETE' }
           );
@@ -1014,9 +1062,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, topics }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/topics`,
         { method: 'PUT', jsonBody: { names: topics } }
       ));
@@ -1035,9 +1085,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, issueNumber, lockReason }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/issues/${issueNumber}/lock`,
         { method: 'PUT', jsonBody: lockReason ? { lock_reason: lockReason } : {} }
       );
@@ -1060,9 +1112,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, deploymentId, state, description, environment, environmentUrl, logUrl }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/deployments/${deploymentId}/statuses`,
         {
           method: 'POST',
@@ -1099,9 +1153,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, tagName, name, body, draft, prerelease, targetCommitish }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/releases`,
         {
           method: 'POST',
@@ -1139,9 +1195,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, workflowId, ref, inputs }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/actions/workflows/${encodeURIComponent(String(workflowId))}/dispatches`,
         { method: 'POST', jsonBody: { ref, ...(inputs ? { inputs } : {}) } }
       );
@@ -1161,9 +1219,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, pullRequestNumber, event, body }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/reviews`,
         { method: 'POST', jsonBody: { event, ...(body ? { body } : {}) } }
       ));
@@ -1186,9 +1246,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, branch }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/git/refs/heads/${encodeURIComponent(branch)}`,
         { method: 'DELETE' }
       );
@@ -1208,18 +1270,20 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, environmentName, name, value }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
-      const repoId = number(object(await expect(dependencies, repoEndpoint(org, repository)))?.id);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
+      const repoId = number(object(await expect(scoped, repoEndpoint(org, repository)))?.id);
       try {
         await expect(
-          dependencies,
+          scoped,
           `/repositories/${repoId}/environments/${encodeURIComponent(environmentName)}/variables/${encodeURIComponent(name)}`,
           { method: 'PATCH', jsonBody: { name, value } }
         );
         return respond({ name, action: 'updated' });
       } catch {
         await expect(
-          dependencies,
+          scoped,
           `/repositories/${repoId}/environments/${encodeURIComponent(environmentName)}/variables`,
           { method: 'POST', jsonBody: { name, value } }
         );
@@ -1239,17 +1303,19 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, name, value }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       try {
         await expect(
-          dependencies,
+          scoped,
           `${repoEndpoint(org, repository)}/actions/variables/${encodeURIComponent(name)}`,
           { method: 'PATCH', jsonBody: { name, value } }
         );
         return respond({ name, action: 'updated' });
       } catch {
         await expect(
-          dependencies,
+          scoped,
           `${repoEndpoint(org, repository)}/actions/variables`,
           { method: 'POST', jsonBody: { name, value } }
         );
@@ -1268,9 +1334,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, pullRequestNumber }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/ccr/convert_to_draft`,
         { method: 'PUT' }
       );
@@ -1288,9 +1356,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, name, description }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, name, extra, true);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
 
-      const existing = await dependencies.request(
+      const existing = await scoped.request(
         `/repos/${encodeURIComponent(org)}/${encodeURIComponent(name)}`
       );
       if (existing.ok && existing.status === 200) {
@@ -1309,8 +1379,9 @@ export function registerGithubLifecycleWriteTools(
         });
       }
 
+      if (existing.status !== 404) throw new Error(`GITHUB_CONTROL_REQUEST_FAILED:${existing.status ?? 'NETWORK'}`);
       const result = object(await expect(
-        dependencies,
+        scoped,
         `/orgs/${encodeURIComponent(org)}/repos`,
         {
           method: 'POST',
@@ -1348,11 +1419,13 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, path, branch, expectedFileSha, message }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const safeBranch = safeRef(branch);
       const safeFilePath = safePath(path);
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/contents/${safeFilePath}`,
         {
           method: 'DELETE',
@@ -1384,9 +1457,11 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, pullRequestNumber, reviewers }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}/requested_reviewers`,
         {
           method: 'POST',
@@ -1416,8 +1491,10 @@ export function registerGithubLifecycleWriteTools(
     },
     async ({ organization, repository, pullRequestNumber, expectedHeadSha, title, body, state, base }, extra) => {
       await requireWrite(dependencies, extra as GovernanceExtra);
-      const org = assertOrg(organization, dependencies.configuredOrg);
-      const pr = await readPullRequest(dependencies, org, repository, pullRequestNumber);
+      const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+      const org = target.owner;
+      const scoped = { ...dependencies, request: target.request };
+      const pr = await readPullRequest(scoped, org, repository, pullRequestNumber);
       assertExpectedPrHead(pr, expectedHeadSha);
       const patch: Record<string, unknown> = {};
       if (title !== undefined) patch.title = title;
@@ -1428,7 +1505,7 @@ export function registerGithubLifecycleWriteTools(
         return respond({ pullRequestNumber: pr.number, updated: false, reason: 'no_fields_provided' });
       }
       const result = object(await expect(
-        dependencies,
+        scoped,
         `${repoEndpoint(org, repository)}/pulls/${pullRequestNumber}`,
         { method: 'PATCH', jsonBody: patch }
       ));
