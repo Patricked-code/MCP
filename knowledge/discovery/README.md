@@ -222,3 +222,35 @@ commun : ownership, SHA, tests, CI, revue, fusion et déploiement gouvernés.
 ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, mcp_rejoin_continuity.
 Vérifier les autorités, l'historique, les dépendances, les preuves et NEXT_ACTION.
 Les données privées restent dans les services existants. Aucun droit de mutation.
+
+## Périmètre du dépôt et sources contrôlées
+
+Depuis la racine de la branche de connaissance, ces commandes restent en lecture seule.
+
+```sh
+node knowledge/discovery/query.mjs integrity
+node knowledge/discovery/query.mjs prepare https://github.com/Patricked-code/MCP
+node knowledge/discovery/query.mjs prepare WT-PROJECT-MCP-001
+node knowledge/discovery/query.mjs prepare WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01
+node knowledge/discovery/query.mjs prepare MCPWORK_MODULE
+```
+
+Le contrôle d’intégrité couvre les dix entrées du manifeste. Une erreur sur le noyau arrête la lecture. Une annexe absente ou divergente rend le contrôle partiel. La ligne de commande écarte les liens et contextes non vérifiés. Les appels programmatiques peuvent utiliser les annexes vérifiées de `loadBundle().supplements`. Les autres arguments fournis par un appelant restent sous sa responsabilité. Le fichier historique EXPERIENCE_PATHS reste une aide documentaire hors manifeste.
+
+Le projet et son URL restituent les documents de continuité rattachés par chemin et empreinte, y compris les sous-chantiers. Une issue, une PR et un chantier sont trois objets distincts. La liste est limitée aux documents attestés dans les index. Le lien vers le Project nº 5 renvoie à la [décision documentée dans #235](https://github.com/Patricked-code/MCP/issues/235#issuecomment-8079684387). Aucun contenu privé du tableau n’est importé. La méthode [MCPWork](https://github.com/Patricked-code/MCP/issues/235#issuecomment-8074766839) renvoie à #235 et à la PR #514.
+
+Pour une reprise OSINT globale, `existingWork.pullRequests` contient les PR ouvertes dont les métadonnées concordent dans la projection. `REPOSITORY_COLLISION_CHECK` impose une vérification de périmètre. `EXPLICIT_REFERENCE_CANDIDATE` signale une référence à lire. Aucune des deux catégories ne prouve la filiation ou la propriété. Revérifier les fichiers, permissions et révisions en direct.
+
+## Inspection d’un autre dépôt depuis un arbre autorisé
+
+```sh
+node knowledge/discovery/query.mjs repository --tree-stdin https://github.com/owner/repository < arbre-local.json
+```
+
+Fournir sur l’entrée standard un objet JSON avec les champs suivants.
+
+- `repository` reprend le nom complet propriétaire/dépôt vérifié par le connecteur.
+- `expectedCommit` contient le SHA de la branche contrôlée.
+- `tree` reprend la réponse de `github_get_tree` pour ce SHA, avec `commitSha`, `treeSha`, `recursive: true`, `truncated: false`, `returnedCount` et les `entries` Git complètes. Un arbre tronqué doit être complété et validé par le collecteur autorisé avant traitement.
+
+Le moteur vérifie l’identité fournie, les chemins et les empreintes des arbres Git. Il ne contacte aucune URL, ne lit aucun contenu de fichier et ne publie rien. Le connecteur reste responsable du lien entre dépôt, commit et arbre. Garder les entrées et sorties privées. Lire les documents candidats à la révision indiquée puis réconcilier les autorités et les droits du dépôt avant toute capitalisation. Ne jamais recopier les autorités MCP dans un autre dépôt.

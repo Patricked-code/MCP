@@ -95,16 +95,124 @@ function resolveKnowledgeDimension(experience,query){
  if(!states.length&&!families.length)return empty("NO_DIRECT_REFERENCE");
  return {status:"DIRECT_KNOWLEDGE_REFERENCE",states,families,permissionsGranted:false,requiresTargetedVerification:true,automaticAcquisitionOrMutation:false};
 }
+function githubRepository(text){
+ const repo=/^https:\/\/github\.com\/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\/([a-z0-9._-]{1,104})\/?$/i.exec(text);
+ const name=repo?.[2].replace(/\.git$/i,"");
+ if(!name||name.length>100||/^\.+$/.test(name)||repo[1].includes("--"))throw Error("INVALID_OR_UNSUPPORTED_GITHUB_URL");
+ return repo[1]+"/"+name;
+}
+
+// The caller reads the expected commit and tree through its authorized connector.
+// Tree integrity does not attest repository ownership, commit provenance or access.
+export function inspectRepository(input,data){
+ const repository=githubRepository(input),t=data?.tree;
+ const sha=x=>typeof x==="string"&&/^[a-f0-9]{40}$/.test(x);
+ if(typeof data?.repository!=="string"||data.repository.toLowerCase()!==repository.toLowerCase()||
+    !sha(data.expectedCommit)||data.expectedCommit!==t?.commitSha)throw Error("REPOSITORY_IDENTITY_MISMATCH");
+ if(!sha(t.treeSha)||t.recursive!==true||t.truncated!==false||t.localTruncated||t.upstreamTruncated||
+    !Array.isArray(t.entries)||t.entries.length!==t.returnedCount||t.entries.length>100000)throw Error("GIT_TREE_INCOMPLETE");
+ const paths=new Map(),children=new Map([["",[]]]);
+ for(const x of t.entries){
+  const validMode=x?.type==="tree"?x.mode==="040000":x?.type==="commit"?x.mode==="160000":x?.type==="blob"&&["100644","100755","120000"].includes(x.mode);
+  if(!validMode||!sha(x.sha)||typeof x.path!=="string"||x.path.length>4096||paths.has(x.path)||
+     x.path.split("/").some(v=>!v||v==="."||v===".."||/[\0\\\r\n]/.test(v)))throw Error("GIT_TREE_ENTRY_INVALID");
+  paths.set(x.path,x);
+  if(x.type==="tree")children.set(x.path,[]);
+ }
+ for(const x of paths.values()){
+  const i=x.path.lastIndexOf("/"),name=x.path.slice(i+1),siblings=children.get(i<0?"":x.path.slice(0,i));
+  if(!siblings)throw Error("GIT_TREE_PARENT_MISSING");
+  siblings.push({name,entry:x,key:Buffer.from(name+(x.type==="tree"?"/":""))});
+ }
+ for(const [path,items] of children){
+  items.sort((a,b)=>Buffer.compare(a.key,b.key));
+  const body=Buffer.concat(items.flatMap(({name,entry:x})=>[Buffer.from(x.mode.replace(/^0/,"")+" "+name+"\0"),Buffer.from(x.sha,"hex")]));
+  const hash=createHash("sha1").update("tree "+body.length+"\0").update(body).digest("hex");
+  if(hash!==(path?paths.get(path).sha:t.treeSha))throw Error("GIT_TREE_DIGEST_MISMATCH");
+ }
+ const candidates=/^(?:(?:AGENTS|README|CLAUDE|START_HERE|SUIVI|CONTINUITY|PROJECT_CHARTER)\.md|(?:state\/|knowledge\/)?CURRENT_STATE\.json|(?:docs|knowledge)\/(?:README|START_HERE|PROJECT_CHARTER)\.md|\.mcp\/(?:branch-governance|github-first-operational-policy)\.json|docs\/projects\/[A-Z0-9_-]+\/chantiers\/[A-Z0-9_-]+(?:\/subchantiers\/[A-Z0-9_-]+)*\/[A-Z0-9_-]+__(?:CONTINUITY|DOCUMENT_AUTHORITIES|MANDATE)\.md)$/i;
+ const authorities=[...paths.values()].filter(x=>x.type==="blob"&&x.mode!=="120000"&&candidates.test(x.path))
+  .map(x=>({path:x.path,sha:x.sha,url:"https://github.com/"+repository+"/blob/"+t.commitSha+"/"+x.path})).sort((a,b)=>a.path<b.path?-1:1);
+ return {repository,sourceCommit:t.commitSha,sourceTree:t.treeSha,status:"SUPPLIED_TREE_VERIFIED",coverage:"PATHS_ONLY",
+  files:t.entries.filter(x=>x.type==="blob").length,directories:children.size-1,authorities,authorityStatus:"CANDIDATES_REQUIRE_READING",
+  public:false,permissionsGranted:false,automaticAcquisitionOrMutation:false,requiresTargetedVerification:true};
+}
+
+// Resolve exact subjects before token scoring. Never fetch the URL or carry a
+// local authority into a different repository. This is a read-only projection.
+function exactScope(b,query,experience){
+ const repository="Patricked-code/MCP",projectId="WT-PROJECT-MCP-001";
+ const text=query.trim(),id=text.toUpperCase();
+ const workId="MCP-EXT-CATALOGUE-20261202-02",osint="WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01";
+ const workAlias=/^(?:MCPWORK_MODULE|MCP ?WORK)$/i.test(text)||id===workId;
+ const outside=(status,requestedRepository=null)=>({status,requestedRepository,permissionsGranted:false,requiresTargetedVerification:true});
+ let project=id===projectId;
+ if(/^[a-z][a-z0-9+.-]*:\/\//i.test(text)||/^git@/i.test(text)){
+  if(/^https:\/\/github\.com\/Patricked-code\/MCP\/(?:issues|pull)\/[1-9]\d*(?:#issuecomment-\d+)?$/i.test(text))return null;
+  const requested=githubRepository(text);
+  if(requested.toLowerCase()!==repository.toLowerCase())return outside("REPOSITORY_NOT_INDEXED",requested);
+  project=true;
+ }
+ if(!project&&!workAlias&&!/^(?:WT-[A-Z0-9_-]+|[A-Z][A-Z0-9_-]*-\d{8}-\d+)$/i.test(text))return null;
+ const s=b["SOURCE_INDEX.json"],g=b["GITHUB_WORK_INDEX.json"],a=b["ARCHITECTURE_INDEX.json"],d=b["CONTINUITY_INDEX.json"],c=b["CAPABILITY_INDEX.json"];
+ if(!s?.sourceCommit||[g,a,d,c].some(x=>x?.sourceCommit!==s.sourceCommit))return outside("SOURCE_MISMATCH");
+ const base="https://github.com/"+repository;
+ const files=new Map(s.files.map(x=>[x.path,x.sha])),groups=new Map();
+ for(const x of d.documents){
+  if(!/^[a-f0-9]{40}$/.test(x.sha)||files.get(x.path)!==x.sha)continue;
+  const parts=x.path.split("/");
+  if(parts.slice(0,4).join("/")!=="docs/projects/"+projectId+"/chantiers"||parts.length<6||parts.length%2)continue;
+  const ids=parts.slice(4,-1);
+  if(ids.some((v,i)=>i%2?v!=="subchantiers":!/^[A-Z0-9_-]+$/.test(v)))continue;
+  if(ids.at(-1)!==x.id||parts.at(-1)!==x.id+"__"+x.kind+".md")continue;
+  const path=parts.slice(0,-1).join("/");
+  if(!groups.has(path))groups.set(path,{id:x.id,parentId:ids.at(-3)??projectId,path,documents:[]});
+  groups.get(path).documents.push({...x,url:url(s.sourceCommit,x.path)});
+ }
+ const workstreams=[...groups.values()].filter(x=>project||x.id===(workAlias?workId:id));
+ if(!project&&workstreams.length>1)return outside("AMBIGUOUS_ID");
+ if(!project&&!workAlias&&!workstreams.length)return outside("CONTINUITY_NOT_INDEXED");
+ const common={repository,projectId,sourceCommit:s.sourceCommit,workstreams,coverage:"SOURCE_SNAPSHOT_ONLY",permissionsGranted:false,requiresTargetedVerification:true};
+ if(workAlias){
+  const m=experience?.framework?.identityAndTracking?.methodologyReference;
+  if(experience?.repository!==repository||experience.permissionsGranted!==false||experience.historicalOnly!==true||
+     experience.kind!=="DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY"||experience.framework?.authorityIssue!==529||
+     m?.issue!==235||m?.pr!==514||m.role!=="REUSABLE_METHOD_SOURCE_NOT_UNIVERSAL_WORKFLOW"||
+     !m.provenance?.includes(base+"/pull/514"))return outside("METHOD_SOURCE_NOT_VERIFIED");
+  const provenance=[base+"/issues/235#issuecomment-8074766839",base+"/pull/514"];
+  return {...common,status:"DOCUMENTED_METHOD_REFERENCE",continuityId:workId,
+   method:{role:m.role,issue:m.issue,pr:m.pr,provenance,issueIndexed:g.issues.some(x=>x.number===235),prIndexed:g.prs.some(x=>x.number===514)}};
+ }
+ if(!project)return {...common,status:"DOCUMENTED_CONTINUITY",continuityId:id,globalDiscovery:id===osint};
+ return {...common,status:"REPOSITORY_SNAPSHOT",
+  counts:{files:s.files.length,modules:a.modules.length,issues:g.issues.length,pullRequests:g.prs.length,branches:g.branches.length,
+   toolsByProfile:Object.fromEntries(c.profiles.map(p=>[p.profile,p.tools.length])),documentedScopes:workstreams.length},
+  projectView:{url:"https://github.com/users/Patricked-code/projects/5",provenance:base+"/issues/235#issuecomment-8079684387",access:"NOT_ATTESTED"}};
+}
+
+function unobservedScope(scope,query){
+ const steps=["Resolve the requested repository or identifier in its authorized source.",
+  "Verify repository identity, revision and existing authorities before importing anything. Never create a competing registry."];
+ return {sourceCommit:null,query,scope,terms:[],classification:"READ_ONLY_INTERVENTION_BRIEF_STATIC_CANDIDATES",
+  intentResolution:{status:"UNOBSERVED_EXPLICIT_REFERENCE",permissionsGranted:false,requiresTargetedVerification:true,
+   automaticAcquisitionOrMutation:false,nextAction:steps[0],referenceChecks:[],technicalTerms:[],genericCandidatesAreNotReferenceEvidence:true},
+  permissionsGranted:false,public:false,authorities:[],tools:[],modules:[],symbols:[],tests:[],impactSeeds:[],impactModules:[],
+  existingWork:{pullRequests:[],branches:[],continuity:[],collisionStatus:"UNKNOWN"},steps,requiresTargetedVerification:true,
+  runtime:{status:"UNKNOWN"},frameworkContinuity:{status:"UNKNOWN",permissionsGranted:false},historicalExperience:{methods:[],issues:[],candidatePaths:[],permissionsGranted:false}};
+}
+
 function prepare(b,query,links,work,live=null,experience=null){
  if(typeof query!=="string"||!query.trim()||query.length>500)throw Error("INVALID_QUERY");
  const a=b["ARCHITECTURE_INDEX.json"],s=b["SOURCE_INDEX.json"],c=b["CAPABILITY_INDEX.json"],g=b["GITHUB_WORK_INDEX.json"],d=b["CONTINUITY_INDEX.json"],h=a.sourceCommit;
+ const scope=exactScope(b,query,experience);
+ if(scope&&!scope.repository)return unobservedScope(scope,query);
  const normalize=x=>String(x??"").replace(/([a-z0-9])([A-Z])/g,"$1 $2").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ");
  const stop=new Set("a au aux avec ce cet cette ces comment dans de des du en et il je la le les leur lui me moi on ou par pas pour que qui se si sur un une vous veut veux ajouter faire creer integrer modifier corriger developper fonctionnalite fonction fonctions outil outils nouveau nouvelle mcp".split(" "));
  const aliases={connexion:["connect","connection","auth"],authentification:["auth","oauth","identity"],deploiement:["deploy","deployment"],gouvernance:["governance","governed"],memoire:["memory","continuity"],tache:["task"],taches:["task"],serveur:["server","runtime"],reprise:["resume","continuity"],registre:["registry"],securite:["security","auth"],recherche:["search","discovery"]};
  const terms=[...new Set(normalize(query).trim().split(/\s+/).filter(t=>t&&!stop.has(t)))];if(!terms.length)throw Error("QUERY_NEEDS_TECHNICAL_SUBJECT");
  const referencePattern=/(?:https:\/\/github\.com\/Patricked-code\/MCP\/(issues|pull)\/|\b(issue|pr|pull request)\s*#?\s*)(\d+)\b/gi;
  const referenceChecks=[...new Map([...query.matchAll(referencePattern)].map(m=>{const kind=/^(issues?|issue)$/i.test(m[1]??m[2])?"issue":"pr",n=Number(m[3]),number=Number.isSafeInteger(n)?n:m[3];return [kind+":"+number,{kind,number}]})).values()];
- const technicalTerms=referenceChecks.length?[...new Set(normalize(query.replace(referencePattern," ")).trim().split(/\s+/).filter(t=>t&&!stop.has(t)))]:terms;
+ const technicalTerms=scope?[]:referenceChecks.length?[...new Set(normalize(query.replace(referencePattern," ")).trim().split(/\s+/).filter(t=>t&&!stop.has(t)))]:terms;
  const score=(...v)=>{const hay=normalize(v.join(" "));return technicalTerms.reduce((n,t)=>n+([t,...(aliases[t]??[])].some(x=>hay.includes(x))?1:0),0);};
  const ranked=(rows,fn,max)=>rows.map(x=>({x,n:fn(x)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,max).map(r=>({...r.x,matchScore:r.n}));
  const candidates=ranked(a.modules.map(path=>({path})),x=>score(x.path),25);
@@ -113,7 +221,7 @@ function prepare(b,query,links,work,live=null,experience=null){
  const tools=ranked(toolProfiles,x=>score(x.name),40);
  const sourceLinksCurrent=links?.sourceCommit===h&&Array.isArray(links.tools);
  const sourceRefs=sourceLinksCurrent?new Map(links.tools.map(x=>[x.name,x.locations])):new Map();
- const history=historicalKnowledge(b,query,experience);
+ const history=historicalKnowledge(b,scope?.method?"PR 514":scope?.globalDiscovery?"issue 529":scope?"":query,experience);
  const known=new Set(a.modules),paths=[...new Set([...history.candidatePaths,...tools.flatMap(t=>(sourceRefs.get(t.name)??[]).map(r=>r.path)),...candidates.map(x=>x.path),...symbols.map(x=>x.path)].filter(p=>known.has(p)))];
  const seeds=paths.slice(0,12), visited=new Set(seeds),queue=[...seeds];for(let i=0;i<queue.length;i++)for(const e of a.imports)if(e.to===queue[i]&&!visited.has(e.from)){visited.add(e.from);queue.push(e.from);}
  const url=(p,line)=>"https://github.com/Patricked-code/MCP/blob/"+h+"/"+p.split("/").map(encodeURIComponent).join("/")+(line?"#L"+line:"");
@@ -121,9 +229,15 @@ function prepare(b,query,links,work,live=null,experience=null){
  const workQualification=qualifyWorkContext(g,work,h),workStatus=workQualification.status==="SNAPSHOT_MATCH_NOT_LIVE"?"MATCHES_SOURCE_SNAPSHOT_NOT_LIVE":workQualification.status;
  const metaCurrent=workQualification.status==="SNAPSHOT_MATCH_NOT_LIVE"||workQualification.status==="METADATA_DRIFT";
  const indexed=new Map(g.prs.filter(p=>p.state==="open").map(p=>[p.number,p]));
- const prCandidates=ranked(workQualification.matching,p=>score(p.title,p.head),20);
+ // A project or global OSINT restart needs the full qualified collision set.
+ // Only an explicit reference is a subject candidate. Neither implies ownership.
+ const globalScope=scope?.status==="REPOSITORY_SNAPSHOT"||scope?.globalDiscovery;
+ const mentions=p=>(p.title+" "+p.head).toUpperCase().split(/[^A-Z0-9_-]+/).includes(scope?.continuityId)||
+  (scope?.globalDiscovery&&/#529\b/.test(p.title))||(scope?.method&&p.number===scope.method.pr);
+ const prCandidates=scope?workQualification.matching.filter(p=>globalScope||mentions(p)).map(p=>({...p,
+  matchKind:mentions(p)?"EXPLICIT_REFERENCE_CANDIDATE":"REPOSITORY_COLLISION_CHECK"})):ranked(workQualification.matching,p=>score(p.title,p.head),20);
  const branchCandidates=ranked(g.branches,p=>score(p.name),20);
- const continuity=ranked(d.documents,x=>score(x.id,x.path),20).map(x=>({...x,url:url(x.path)}));
+ const continuity=scope?scope.workstreams.flatMap(w=>w.documents):ranked(d.documents,x=>score(x.id,x.path),20).map(x=>({...x,url:url(x.path)}));
  const fileSet=new Set(s.files.map(x=>x.path));
  const authorities=["AGENTS.md","CLAUDE.md","README.md","SUIVI.md",".mcp/branch-governance.json",".mcp/github-first-operational-policy.json","docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",".github/workflows/mcp-ci.yml",".github/workflows/mcp-deploy.yml","src/index.ts","src/server.ts"].filter(p=>fileSet.has(p)).map(path=>({path,url:url(path)}));
  const framework=frameworkContinuity(b,query,experience);
@@ -136,9 +250,9 @@ function prepare(b,query,links,work,live=null,experience=null){
  const candidateCounts={tools:tools.length,modules:paths.length,symbols:symbols.length,methods:history.methods.length,issues:history.issues.length,pullRequests:prCandidates.length,branches:branchCandidates.length,continuity:continuity.length};
  const knowledgeReference=resolveKnowledgeDimension(experience,query);
  const candidateFound=Object.values(candidateCounts).some(n=>n>0)||referenceChecks.some(x=>x.status!=="NOT_OBSERVED");
- const resolutionStatus=missingRefs.length?(missingRefs.length===referenceChecks.length?"UNOBSERVED_EXPLICIT_REFERENCE":"PARTIALLY_OBSERVED_EXPLICIT_REFERENCES"):framework.directMatch?"DIRECT_FRAMEWORK_REFERENCE":knowledgeReference.status==="DIRECT_KNOWLEDGE_REFERENCE"?"DIRECT_KNOWLEDGE_REFERENCE":candidateFound?"CANDIDATES_REQUIRE_TARGETED_VERIFICATION":"NO_CANDIDATE";
+ const resolutionStatus=scope&&!framework.directMatch?scope.status:missingRefs.length?(missingRefs.length===referenceChecks.length?"UNOBSERVED_EXPLICIT_REFERENCE":"PARTIALLY_OBSERVED_EXPLICIT_REFERENCES"):framework.directMatch?"DIRECT_FRAMEWORK_REFERENCE":knowledgeReference.status==="DIRECT_KNOWLEDGE_REFERENCE"?"DIRECT_KNOWLEDGE_REFERENCE":candidateFound?"CANDIDATES_REQUIRE_TARGETED_VERIFICATION":"NO_CANDIDATE";
  const intentResolution={status:resolutionStatus,technicalTerms,referenceChecks,candidateCounts,knowledgeReference,multipleMethodCandidates:history.methods.length>1,sourceLinksStatus:sourceLinksCurrent?"MATCHES_SOURCE_SNAPSHOT":"STALE_OR_MISSING",workStatus,workQualification:workQualificationSummary(workQualification),historicalStatus:history.status,runtimeStatus:live?.status??"UNKNOWN",genericCandidatesAreNotReferenceEvidence:true,permissionsGranted:false,requiresTargetedVerification:true,automaticAcquisitionOrMutation:false,nextAction:missingRefs.length?"Verify only the unobserved explicit references in the authorized GitHub authority; absence from the index is not proof of nonexistence.":resolutionStatus==="NO_CANDIDATE"?"Clarify the technical subject if necessary; acquire only the missing scope from authorized sources and checkpoint verified findings.":"Qualify the relevant candidates and fresh authority before choosing reuse, extension or implementation; acquire only the missing evidence."};
- return {sourceCommit:h,query,terms,classification:"READ_ONLY_INTERVENTION_BRIEF_STATIC_CANDIDATES",intentResolution,permissionsGranted:false,public:live===null,sourceLinkCoverage:sourceLinksCurrent?links.coverage:"STALE_OR_MISSING",workCoverage:workQualification.status==="SNAPSHOT_MATCH_NOT_LIVE"?work.coverage:workQualification.status,workObservedAt:metaCurrent?work.observedAt:null,openPRCountIndexed:indexed.size,tools:tools.map(t=>({...t,sourceLocations:(sourceRefs.get(t.name)??[]).map(r=>({...r,url:url(r.path,r.line)})),runtimeStatus:live?.rows?.find(r=>r.name===t.name)?.status??"UNKNOWN"})),modules:paths.map(path=>({path,url:url(path)})),symbols:symbols.map(x=>({...x,url:url(x.path,x.line)})),impactSeeds:seeds,impactTruncated:paths.length>seeds.length,impactModules:[...visited].sort().map(path=>({path,url:url(path)})),tests:tests.map(path=>({path,url:url(path)})),frameworkContinuity:framework,historicalExperience:history,existingWork:{pullRequests:prCandidates,branches:branchCandidates,continuity,collisionStatus:"REQUIRES_FRESH_OWNERSHIP_AND_CHANGED_FILES_CHECK"},runtime:live?{status:live.status,observedAt:live.observedAt??null}: {status:"UNKNOWN"},authorities,steps:["Verify exact current main SHA and projection freshness.","Review candidates; confirm actual registrations, contracts, implementation and reuse before adding code.","Check open PR changed files, ownership and collisions in the native authorities; never infer permission from this brief.","Select one existing governed admission and exact work scope.","Implement and test on the authorized GitHub work branch; preserve contracts and add targeted and regression tests.","Run exact-head CI and independent review; merge only after required gates.","Use the existing governed deploy workflow from main; re-attest S1/runtime revision, health and contracts.","Allow the canonical publisher to refresh knowledge; preserve checkpoints and verify derived views."],requiresTargetedVerification:true};
+ return {sourceCommit:h,query,terms,integrity:b.integrity,...(scope?{scope}:{}),classification:"READ_ONLY_INTERVENTION_BRIEF_STATIC_CANDIDATES",intentResolution,permissionsGranted:false,public:live===null,sourceLinkCoverage:sourceLinksCurrent?links.coverage:"STALE_OR_MISSING",workCoverage:workQualification.status==="SNAPSHOT_MATCH_NOT_LIVE"?work.coverage:workQualification.status,workObservedAt:metaCurrent?work.observedAt:null,openPRCountIndexed:indexed.size,tools:tools.map(t=>({...t,sourceLocations:(sourceRefs.get(t.name)??[]).map(r=>({...r,url:url(r.path,r.line)})),runtimeStatus:live?.rows?.find(r=>r.name===t.name)?.status??"UNKNOWN"})),modules:paths.map(path=>({path,url:url(path)})),symbols:symbols.map(x=>({...x,url:url(x.path,x.line)})),impactSeeds:seeds,impactTruncated:paths.length>seeds.length,impactModules:[...visited].sort().map(path=>({path,url:url(path)})),tests:tests.map(path=>({path,url:url(path)})),frameworkContinuity:framework,historicalExperience:history,existingWork:{pullRequests:prCandidates,branches:branchCandidates,continuity,collisionStatus:"REQUIRES_FRESH_OWNERSHIP_AND_CHANGED_FILES_CHECK"},runtime:live?{status:live.status,observedAt:live.observedAt??null}: {status:"UNKNOWN"},authorities,steps:["Verify exact current main SHA and projection freshness.","Review candidates; confirm actual registrations, contracts, implementation and reuse before adding code.","Check open PR changed files, ownership and collisions in the native authorities; never infer permission from this brief.","Select one existing governed admission and exact work scope.","Implement and test on the authorized GitHub work branch; preserve contracts and add targeted and regression tests.","Run exact-head CI and independent review; merge only after required gates.","Use the existing governed deploy workflow from main; re-attest S1/runtime revision, health and contracts.","Allow the canonical publisher to refresh knowledge; preserve checkpoints and verify derived views."],requiresTargetedVerification:true};
 }
 function osintRelations(experience){
  const f=experience?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
@@ -273,6 +387,31 @@ export function loadBundle(dir=fileURLToPath(new URL("../",import.meta.url))){
  if(m.repository!=="Patricked-code/MCP"||m.kind!=="PUBLIC_SOURCE_KNOWLEDGE_PROJECTION"||m.permissionsGranted!==false||!(/^[a-f0-9]{40}$/).test(m.sourceCommit)||digest(JSON.stringify(body,null,2)+"\\n".replace("\\n","\n"))!==projectionDigest)throw Error("MANIFEST_INVALID");
  const keys=["ARCHITECTURE_INDEX.json","CAPABILITY_INDEX.json","CONTINUITY_INDEX.json","GITHUB_WORK_INDEX.json","HISTORY_INDEX.json","SOURCE_INDEX.json","START_HERE.md"],b={};
  for(const k of keys){const raw=read(k);if(digest(raw)!==m.indexDigests[k])throw Error("INDEX_DIGEST_INVALID: "+k);if(k.endsWith(".json")){b[k]=JSON.parse(raw);if(b[k].sourceCommit!==m.sourceCommit)throw Error("SOURCE_MISMATCH");}}
+ const indexes=Object.fromEntries(keys.map(k=>[k,"VERIFIED"])),supplements={};
+ for(const k of ["MARKDOWN_INVENTORY.json","discovery/TOOL_SOURCE_LINKS.json","discovery/WORK_CONTEXT.json"]){
+  try{
+   const raw=read(k);
+   if(digest(raw)!==m.indexDigests[k]){indexes[k]="DIGEST_MISMATCH";continue;}
+   const value=JSON.parse(raw);
+   if(value.sourceCommit!==m.sourceCommit){indexes[k]="SOURCE_MISMATCH";continue;}
+   indexes[k]="VERIFIED";
+   if(k.startsWith("discovery/"))supplements[k.slice(10)]=value;
+  }catch{indexes[k]="MISSING_OR_INVALID";}
+ }
+ const integrity={indexes,permissionsGranted:false,status:Object.values(indexes).every(v=>v==="VERIFIED")?"VERIFIED":"PARTIAL"};
+ Object.defineProperties(b,{integrity:{value:integrity},supplements:{value:supplements}});
  return b;
 }
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{const [mode,...args]=process.argv.slice(2),b=loadBundle();let out;if(mode==="search")out=search(b,args.join(" "));else if(mode==="impact")out=impact(b,args);else if(mode==="views")out=views(b);else if(mode==="mesh-delta"){if(args.length)throw Error("MESH_DELTA_INPUT_STDIN_ONLY");const previous=JSON.parse(readFileSync(0,"utf8"));const supp=n=>{try{return JSON.parse(readFileSync(fileURLToPath(new URL(n,import.meta.url)),"utf8"));}catch{return null;}};out=osintMeshDelta(previous,osintMesh(supp("EXPERIENCE_PATHS.json"),b,supp("TOOL_SOURCE_LINKS.json"),supp("WORK_CONTEXT.json")));}else if(mode==="mesh"){const supp=n=>{try{return JSON.parse(readFileSync(fileURLToPath(new URL(n,import.meta.url)),"utf8"));}catch{return null;}};const opts={};let mermaid=false;while(args.length){const flag=args.shift();if(flag==="--summary")opts.summary=true;else if(flag==="--focus")opts.focus=args.shift();else if(flag==="--depth")opts.depth=Number(args.shift());else if(flag==="--limit")opts.limit=Number(args.shift());else if(flag==="--mermaid")mermaid=true;else throw Error("UNKNOWN_MESH_OPTION "+flag);}out=osintMesh(supp("EXPERIENCE_PATHS.json"),b,supp("TOOL_SOURCE_LINKS.json"),supp("WORK_CONTEXT.json"),opts);if(mermaid&&out.mermaid){console.log(out.mermaid);out=undefined;}}else if(mode==="relations"){const exp=JSON.parse(readFileSync(fileURLToPath(new URL("EXPERIENCE_PATHS.json",import.meta.url)),"utf8"));out=osintRelations(exp);if(args[0]==="--mermaid"){console.log(out.mermaid);out=undefined;}else if(args[0]==="--er"){console.log(out.erDiagram);out=undefined;}}else if(mode==="prepare"){const privateInput=args[0]==="--runtime-stdin";if(privateInput)args.shift();const supplement=n=>{try{return JSON.parse(readFileSync(fileURLToPath(new URL(n,import.meta.url)),"utf8"));}catch{return null;}};out=prepare(b,args.join(" "),supplement("TOOL_SOURCE_LINKS.json"),supplement("WORK_CONTEXT.json"),privateInput?runtime(b,JSON.parse(readFileSync(0,"utf8"))):null,supplement("EXPERIENCE_PATHS.json"));}else if(mode==="runtime"){if(args.length)throw Error("RUNTIME_INPUT_STDIN_ONLY");out=runtime(b,JSON.parse(readFileSync(0,"utf8")));}else throw Error("Modes: search QUERY | impact MODULE... | views | prepare [--runtime-stdin] QUERY | relations [--mermaid|--er] | mesh [--summary|--focus ID --depth N --limit N --mermaid] | mesh-delta (previous full mesh JSON stdin) | runtime (private JSON stdin)");if(out!==undefined)console.log(JSON.stringify(out,null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+function readSupplement(b,name){
+ if(name!=="EXPERIENCE_PATHS.json")return b.supplements[name]??null;
+ try{return JSON.parse(readFileSync(fileURLToPath(new URL(name,import.meta.url)),"utf8"));}catch{return null;}
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{const [mode,...args]=process.argv.slice(2),b=mode==="repository"?null:loadBundle();let out;
+ if(mode==="repository"){
+  if(args.length!==2||args[0]!=="--tree-stdin")throw Error("REPOSITORY_TREE_STDIN_REQUIRED");
+  githubRepository(args[1]);
+  let input;
+  try{input=JSON.parse(readFileSync(0,"utf8"));}catch{throw Error("GIT_TREE_INPUT_INVALID");}
+  out=inspectRepository(args[1],input);
+ }else if(mode==="integrity")out=b.integrity;
+ else if(mode==="search")out=search(b,args.join(" "));else if(mode==="impact")out=impact(b,args);else if(mode==="views")out=views(b);else if(mode==="mesh-delta"){if(args.length)throw Error("MESH_DELTA_INPUT_STDIN_ONLY");const previous=JSON.parse(readFileSync(0,"utf8"));const supp=n=>readSupplement(b,n);out=osintMeshDelta(previous,osintMesh(supp("EXPERIENCE_PATHS.json"),b,supp("TOOL_SOURCE_LINKS.json"),supp("WORK_CONTEXT.json")));}else if(mode==="mesh"){const supp=n=>readSupplement(b,n);const opts={};let mermaid=false;while(args.length){const flag=args.shift();if(flag==="--summary")opts.summary=true;else if(flag==="--focus")opts.focus=args.shift();else if(flag==="--depth")opts.depth=Number(args.shift());else if(flag==="--limit")opts.limit=Number(args.shift());else if(flag==="--mermaid")mermaid=true;else throw Error("UNKNOWN_MESH_OPTION "+flag);}out=osintMesh(supp("EXPERIENCE_PATHS.json"),b,supp("TOOL_SOURCE_LINKS.json"),supp("WORK_CONTEXT.json"),opts);if(mermaid&&out.mermaid){console.log(out.mermaid);out=undefined;}}else if(mode==="relations"){const exp=JSON.parse(readFileSync(fileURLToPath(new URL("EXPERIENCE_PATHS.json",import.meta.url)),"utf8"));out=osintRelations(exp);if(args[0]==="--mermaid"){console.log(out.mermaid);out=undefined;}else if(args[0]==="--er"){console.log(out.erDiagram);out=undefined;}}else if(mode==="prepare"){const privateInput=args[0]==="--runtime-stdin";if(privateInput)args.shift();const supplement=n=>readSupplement(b,n);out=prepare(b,args.join(" "),supplement("TOOL_SOURCE_LINKS.json"),supplement("WORK_CONTEXT.json"),privateInput?runtime(b,JSON.parse(readFileSync(0,"utf8"))):null,supplement("EXPERIENCE_PATHS.json"));}else if(mode==="runtime"){if(args.length)throw Error("RUNTIME_INPUT_STDIN_ONLY");out=runtime(b,JSON.parse(readFileSync(0,"utf8")));}else throw Error("Modes: repository --tree-stdin URL | integrity | search QUERY | impact MODULE... | views | prepare [--runtime-stdin] QUERY | relations [--mermaid|--er] | mesh [--summary|--focus ID --depth N --limit N --mermaid] | mesh-delta (previous full mesh JSON stdin) | runtime (private JSON stdin)");if(out!==undefined)console.log(JSON.stringify(out,null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
