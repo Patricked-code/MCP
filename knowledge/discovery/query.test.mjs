@@ -281,3 +281,114 @@ test("OSINT published relational Mermaid matches current derived registry",()=>{
  const published=readFileSync(new URL("OSINT_RELATIONS.mmd",import.meta.url),"utf8");
  assert.equal(published.trimEnd(),osintRelations(experience).mermaid.trimEnd());
 });
+
+const observedWork=JSON.parse(readFileSync(new URL("WORK_CONTEXT.json",import.meta.url),"utf8"));
+const brief=(query,work=observedWork,history=experience,bundle=b)=>prepare(bundle,query,null,work,null,history);
+const projectId="WT-PROJECT-MCP-001",osintId="WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01";
+test("GitHub repository URL and project ID resolve the same evidence, including nested workstreams",()=>{
+ const scope=brief("https://github.com/patricked-code/MCP.git/").scope;
+ assert.deepEqual(scope,brief(projectId).scope);
+ assert.equal(scope.projectId,projectId);
+ assert.equal(scope.counts.files,b["SOURCE_INDEX.json"].files.length);
+ assert.equal(scope.counts.pullRequests,b["GITHUB_WORK_INDEX.json"].prs.length);
+ assert.equal(scope.counts.issues,b["GITHUB_WORK_INDEX.json"].issues.length);
+ assert.equal(scope.projectView.url,"https://github.com/users/Patricked-code/projects/5");
+ assert.equal(scope.projectView.access,"NOT_ATTESTED");
+ assert.ok(scope.workstreams.some(w=>w.id===osintId&&w.parentId===projectId));
+ const sub=scope.workstreams.find(w=>w.id==="WT-MCP-AUTONOMY-24X7-20261121-01");
+ assert.equal(sub.parentId,"WT-MCP-REGISTRY-RESOLUTION-20261121-01");
+ const exact=brief(sub.id);
+ assert.deepEqual(exact.scope.workstreams,[sub]);
+ assert.ok(exact.existingWork.continuity.length>0&&exact.existingWork.continuity.every(x=>x.id===sub.id));
+ assert.equal(scope.coverage,"SOURCE_SNAPSHOT_ONLY");
+ assert.equal(scope.permissionsGranted,false);
+});
+test("cold start distinguishes repository collision checks from a PR mentioning the authority",()=>{
+ const r=brief(osintId),q=qualifyWorkContext(b["GITHUB_WORK_INDEX.json"],observedWork,a.sourceCommit);
+ assert.equal(r.frameworkContinuity.directMatch,true);
+ assert.equal(r.intentResolution.status,"DIRECT_FRAMEWORK_REFERENCE");
+ assert.deepEqual(r.existingWork.pullRequests.map(p=>p.number),q.matching.map(p=>p.number));
+ assert.ok(r.existingWork.pullRequests.every(p=>p.matchKind==="REPOSITORY_COLLISION_CHECK"||p.matchKind==="EXPLICIT_REFERENCE_CANDIDATE"));
+ assert.ok(r.existingWork.pullRequests.filter(p=>[305,320,321].includes(p.number)).every(p=>p.matchKind==="REPOSITORY_COLLISION_CHECK"));
+ assert.deepEqual(brief(osintId,{...observedWork,sourceCommit:"0".repeat(40)}).existingWork.pullRequests,[]);
+ assert.equal(brief("https://github.com/Patricked-code/MCP/issues/529").frameworkContinuity.directMatch,true);
+});
+test("MCPWork exact aliases require the existing method source and qualified PR metadata",()=>{
+ for(const term of ["MCPWORK_MODULE","MCP Work","Mcpwork","MCP-EXT-CATALOGUE-20261202-02"]){
+  const r=brief(term);
+  assert.equal(r.scope.continuityId,"MCP-EXT-CATALOGUE-20261202-02");
+  assert.equal(r.scope.method.issue,235);
+  assert.equal(r.scope.method.pr,514);
+  assert.ok(r.scope.method.provenance.includes("https://github.com/Patricked-code/MCP/issues/235#issuecomment-8074766839"));
+  assert.equal(r.scope.method.role,"REUSABLE_METHOD_SOURCE_NOT_UNIVERSAL_WORKFLOW");
+  assert.ok(r.existingWork.pullRequests.every(p=>p.number===514));
+  assert.equal(r.permissionsGranted,false);
+ }
+ const w=structuredClone(observedWork),p=w.pullRequests.find(x=>x.number===514);
+ if(p){assert.equal(brief("MCPWork").existingWork.pullRequests.length,1);p.headSha="0".repeat(40);assert.deepEqual(brief("MCPWork",w).existingWork.pullRequests,[]);}
+ assert.equal(brief("MCPWork",observedWork,null).intentResolution.status,"UNOBSERVED_EXPLICIT_REFERENCE");
+});
+test("foreign repositories and unobserved IDs never inherit MCP authorities, tools or guesses",()=>{
+ for(const query of ["https://github.com/other/example","WT-MCP-INCONNU-20261226-01","MCP-EXT-UNOBSERVED-20201201-01"]){
+  const r=brief(query);
+  assert.equal(r.intentResolution.status,"UNOBSERVED_EXPLICIT_REFERENCE");
+  assert.equal(r.sourceCommit,null);
+  assert.equal(r.frameworkContinuity.status,"UNKNOWN");
+  assert.equal(r.intentResolution.automaticAcquisitionOrMutation,false);
+  for(const rows of [r.tools,r.modules,r.authorities,r.existingWork.pullRequests,r.existingWork.branches,r.existingWork.continuity])assert.deepEqual(rows,[]);
+  assert.ok(!JSON.stringify(r).includes("Patricked-code/MCP"));
+ }
+});
+test("unsupported, ambiguous or credential-bearing URLs fail without echoing input",()=>{
+ for(const q of ["http://github.com/a/b","https://github.com.example/a/b","https://person@github.com/a/b","https://github.com/a/b?token=redacted","https://github.com/a/../b","https://github.com/a/b/issues/529","https://github.com/Patricked-code/MCP#fragment","https://github.com/a/b https://github.com/other/c"]){
+  assert.throws(()=>brief(q),{message:"INVALID_OR_UNSUPPORTED_GITHUB_URL"});
+ }
+});
+test("ambiguous continuity and changed document digests never assert a binding",()=>{
+ const d=b["CONTINUITY_INDEX.json"],row=d.documents.find(x=>x.id===osintId);
+ const changed={...b,"CONTINUITY_INDEX.json":{...d,documents:d.documents.map(x=>x===row?{...row,sha:"0".repeat(40)}:x)}};
+ assert.ok(!brief(osintId,observedWork,experience,changed).existingWork.continuity.some(x=>x.path===row.path));
+ const source=b["SOURCE_INDEX.json"],other={...row,path:row.path.replace("/chantiers/","/chantiers/OTHER/subchantiers/")};
+ const ambiguous={...b,"SOURCE_INDEX.json":{...source,files:[...source.files,other]},"CONTINUITY_INDEX.json":{...d,documents:[...d.documents,other]}};
+ assert.equal(brief(osintId,observedWork,experience,ambiguous).scope.status,"AMBIGUOUS_ID");
+});
+test("reader accounts for all manifest entries and quarantines unverified supplements",()=>{
+ const m=JSON.parse(readFileSync(new URL("../CURRENT_STATE.json",import.meta.url),"utf8"));
+ assert.deepEqual(Object.keys(b.integrity.indexes).sort(),Object.keys(m.indexDigests).sort());
+ assert.equal(b.integrity.permissionsGranted,false);
+ for(const [path,status] of Object.entries(b.integrity.indexes)){
+  const bytes=readFileSync(new URL("../"+path,import.meta.url));
+  assert.equal(status,createHash("sha256").update(bytes).digest("hex")===m.indexDigests[path]?"VERIFIED":"DIGEST_MISMATCH");
+ }
+ assert.equal(brief(projectId).integrity,b.integrity);
+});
+
+import {createHash} from "node:crypto";
+import * as discovery from "./query.mjs";
+const foreignURL="https://github.com/example/sample";
+function publicFixture(){
+ const sha="a".repeat(40),commit="b".repeat(40);
+ const entries=[".env","AGENTS.md","README.md","other.ts"].map(path=>({path,type:"blob",mode:"100644",sha}));
+ const body=Buffer.concat(entries.flatMap(x=>[Buffer.from("100644 "+x.path+"\0"),Buffer.from(sha,"hex")]));
+ const treeSha=createHash("sha1").update("tree "+body.length+"\0").update(body).digest("hex");
+ return {repository:"example/sample",expectedCommit:commit,tree:{commitSha:commit,treeSha,recursive:true,truncated:false,returnedCount:entries.length,entries}};
+}
+test("a supplied complete Git tree yields only scoped authority candidates, never MCP defaults",()=>{
+ const data=publicFixture(),before=JSON.stringify(data);
+ const r=discovery.inspectRepository(foreignURL,data);
+ assert.equal(JSON.stringify(data),before);
+ assert.equal(r.repository,"example/sample");
+ assert.equal(r.files,4);
+ assert.deepEqual(r.authorities.map(x=>x.path),["AGENTS.md","README.md"]);
+ assert.ok(r.authorities.every(x=>x.url.startsWith(foreignURL+"/blob/"+data.expectedCommit+"/")));
+ assert.ok(!JSON.stringify(r).includes(".env")&&!JSON.stringify(r).includes("Patricked-code"));
+ assert.equal(r.permissionsGranted,false);assert.equal(r.public,false);
+ assert.equal(r.automaticAcquisitionOrMutation,false);
+});
+test("a mismatched identity, an incomplete tree, duplicates or a modified path never qualify",()=>{
+ for(const patch of [x=>x.repository="another/repo",x=>x.expectedCommit="f".repeat(40),x=>x.tree.truncated=true,x=>x.tree.localTruncated=true,
+  x=>x.tree.recursive=false,x=>x.tree.entries.pop(),x=>x.tree.entries[0].path="AGENTS.md",
+  x=>x.tree.entries[0].path="../README.md",x=>x.tree.entries[0].sha="f".repeat(40),x=>x.tree.treeSha="0".repeat(40)]){
+  const x=publicFixture();patch(x);assert.throws(()=>discovery.inspectRepository(foreignURL,x),/REPOSITORY_|GIT_TREE_/);
+ }
+});
