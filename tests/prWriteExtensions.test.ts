@@ -33,7 +33,7 @@ describe('TB-W3-PRW-01: Exact-head request-review', () => {
 
   it('rejects merged or closed PRs', () => {
     const idx = src.indexOf("'github_request_reviewers'");
-    const block = src.slice(idx, idx + 1200);
+    const block = src.slice(idx, src.indexOf('  server.tool(', idx));
     assert.ok(block.includes('GITHUB_PR_ALREADY_MERGED'));
     assert.ok(block.includes('GITHUB_PR_CLOSED'));
   });

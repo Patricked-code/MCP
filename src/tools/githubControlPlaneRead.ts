@@ -16,6 +16,8 @@ import {
   type ParsedRuleset
 } from '../governedContext/github.js';
 import { asText } from './format.js';
+import { bindGithubControlTarget, type GithubControlTargetResolver } from '../github/controlOwner.js';
+import { resolveDurableGithubControlTarget } from './durableAccounts.js';
 
 const OrganizationSchema = z.string().min(1).max(120).regex(/^[A-Za-z0-9_.-]+$/);
 const RepositorySchema = z.string().min(1).max(100).regex(/^[A-Za-z0-9_.-]+$/);
@@ -26,20 +28,16 @@ const TreeReadLimitSchema = z.number().int().min(1).max(1000).optional();
 
 export type GithubControlPlaneReadDependencies = {
   configuredOrg: string;
+  resolveTarget?: GithubControlTargetResolver;
   request(endpoint: string, options?: GitHubJsonRequestOptions): Promise<GitHubJsonResponse>;
 };
 
 function defaults(): GithubControlPlaneReadDependencies {
   return {
     configuredOrg: env.GITHUB_ORG,
+    resolveTarget: resolveDurableGithubControlTarget,
     request: githubJsonRequestWithServerCredential
   };
-}
-
-function assertOrg(organization: string, configuredOrg: string): string {
-  const org = organization.trim();
-  if (!org || org !== configuredOrg.trim()) throw new Error('GITHUB_CONTROL_ORG_NOT_ALLOWED');
-  return org;
 }
 
 function assertSafeRef(value: string): string {
@@ -196,54 +194,66 @@ export function registerGithubControlPlaneReadTools(
 ): void {
   const repoSchema = { organization: OrganizationSchema, repository: RepositorySchema };
 
-  server.tool('github_get_repository_state', 'Lecture bornée de l’état d’un repository GitHub configuré.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    return respond(repositoryState(await get(dependencies, endpointRepo(org, repository))));
+  server.tool('github_get_repository_state', 'Lecture bornée de l’état d’un repository GitHub configuré.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    return respond(repositoryState(await get(scoped, endpointRepo(org, repository))));
   });
 
   server.tool('github_get_branch_state', 'Lecture bornée de l’état d’une branche GitHub et de son SHA exact.', {
     ...repoSchema,
     branch: RefSchema
-  }, async ({ organization, repository, branch }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, branch }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeBranch = assertSafeRef(branch);
-    return respond(branchState(await get(dependencies, `${endpointRepo(org, repository)}/branches/${encodeURIComponent(safeBranch)}`)));
+    return respond(branchState(await get(scoped, `${endpointRepo(org, repository)}/branches/${encodeURIComponent(safeBranch)}`)));
   });
 
   server.tool('github_get_commit_state', 'Lecture bornée d’un commit GitHub.', {
     ...repoSchema,
     ref: RefSchema
-  }, async ({ organization, repository, ref }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, ref }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeRef = assertSafeRef(ref);
-    return respond(commitState(await get(dependencies, `${endpointRepo(org, repository)}/commits/${encodeURIComponent(safeRef)}`)));
+    return respond(commitState(await get(scoped, `${endpointRepo(org, repository)}/commits/${encodeURIComponent(safeRef)}`)));
   });
 
   server.tool('github_compare_refs', 'Compare en lecture deux références GitHub et retourne les écarts sans patch brut.', {
     ...repoSchema,
     base: RefSchema,
     head: RefSchema
-  }, async ({ organization, repository, base, head }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, base, head }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeBase = assertSafeRef(base);
     const safeHead = assertSafeRef(head);
-    return respond(compareState(await get(dependencies, `${endpointRepo(org, repository)}/compare/${encodeURIComponent(safeBase)}...${encodeURIComponent(safeHead)}`)));
+    return respond(compareState(await get(scoped, `${endpointRepo(org, repository)}/compare/${encodeURIComponent(safeBase)}...${encodeURIComponent(safeHead)}`)));
   });
 
   server.tool('github_get_pull_request_state', 'Lecture bornée de l’état d’une pull request GitHub.', {
     ...repoSchema,
     pullRequestNumber: PullRequestSchema
-  }, async ({ organization, repository, pullRequestNumber }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    return respond(pullRequestState(await get(dependencies, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}`)));
+  }, async ({ organization, repository, pullRequestNumber }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    return respond(pullRequestState(await get(scoped, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}`)));
   });
 
   server.tool('github_get_pull_request_reviews', 'Retourne en lecture les reviews d’une pull request sans corps libre.', {
     ...repoSchema,
     pullRequestNumber: PullRequestSchema
-  }, async ({ organization, repository, pullRequestNumber }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}/reviews?per_page=100`);
+  }, async ({ organization, repository, pullRequestNumber }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}/reviews?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const r = object(entry);
       return {
@@ -259,10 +269,12 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_commit_checks', 'Retourne en lecture les check-runs bornés d’un commit.', {
     ...repoSchema,
     ref: RefSchema
-  }, async ({ organization, repository, ref }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, ref }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeRef = assertSafeRef(ref);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/commits/${encodeURIComponent(safeRef)}/check-runs?per_page=100`));
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/commits/${encodeURIComponent(safeRef)}/check-runs?per_page=100`));
     const checks = array(raw?.check_runs).slice(0, 200).map((entry) => {
       const c = object(entry);
       return {
@@ -282,8 +294,10 @@ export function registerGithubControlPlaneReadTools(
     ...repoSchema,
     ref: RefSchema.optional(),
     limit: CommitReadLimitSchema
-  }, async ({ organization, repository, ref, limit }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, ref, limit }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeRef = ref ? assertSafeRef(ref) : null;
     const requestedLimit = limit ?? 100;
     const commits: ReturnType<typeof commitState>[] = [];
@@ -298,7 +312,7 @@ export function registerGithubControlPlaneReadTools(
       });
       if (safeRef) params.set('sha', safeRef);
       const raw = await get(
-        dependencies,
+        scoped,
         `${endpointRepo(org, repository)}/commits?${params.toString()}`
       );
       if (!Array.isArray(raw)) throw new Error('GITHUB_CONTROL_RESPONSE_INVALID');
@@ -337,12 +351,14 @@ export function registerGithubControlPlaneReadTools(
     ref: RefSchema,
     recursive: z.boolean().optional(),
     limit: TreeReadLimitSchema
-  }, async ({ organization, repository, ref, recursive, limit }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, ref, recursive, limit }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeRef = assertSafeRef(ref);
     const requestedLimit = limit ?? 300;
     const commitRaw = object(await get(
-      dependencies,
+      scoped,
       `${endpointRepo(org, repository)}/commits/${encodeURIComponent(safeRef)}`
     ));
     const commitSha = string(commitRaw?.sha);
@@ -353,7 +369,7 @@ export function registerGithubControlPlaneReadTools(
 
     const isRecursive = recursive === true;
     const treeRaw = object(await get(
-      dependencies,
+      scoped,
       `${endpointRepo(org, repository)}/git/trees/${encodeURIComponent(treeSha)}${isRecursive ? '?recursive=1' : ''}`
     ));
     if (!treeRaw || !Array.isArray(treeRaw.tree)) {
@@ -390,31 +406,33 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_required_checks', 'Résout les required checks actifs pour une branche et les lie à son HEAD exact.', {
     ...repoSchema,
     branch: RefSchema
-  }, async ({ organization, repository, branch }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, branch }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeBranch = assertSafeRef(branch);
     const repoEndpoint = endpointRepo(org, repository);
 
-    const repositoryRaw = object(await get(dependencies, repoEndpoint));
+    const repositoryRaw = object(await get(scoped, repoEndpoint));
     const defaultBranch = string(repositoryRaw?.default_branch);
     if (!defaultBranch) throw new Error('GITHUB_CONTROL_RESPONSE_INVALID');
 
     const branchRaw = branchState(await get(
-      dependencies,
+      scoped,
       `${repoEndpoint}/branches/${encodeURIComponent(safeBranch)}`
     ));
     const headSha = branchRaw.commitSha;
     if (!headSha) throw new Error('GITHUB_CONTROL_RESPONSE_INVALID');
 
     const summaries = parseRulesetSummaries(await get(
-      dependencies,
+      scoped,
       `${repoEndpoint}/rulesets?includes_parents=true&per_page=100`
     ));
     if (!summaries) throw new Error('GITHUB_CONTROL_RESPONSE_INVALID');
     const activeSummaries = summaries.filter((summary) => summary.enforcement === 'active');
     const parsedRulesets: ParsedRuleset[] = [];
     for (const summary of activeSummaries) {
-      const detail = await get(dependencies, `${repoEndpoint}/rulesets/${summary.id}`);
+      const detail = await get(scoped, `${repoEndpoint}/rulesets/${summary.id}`);
       const parsed = parseRulesetDetail(
         detail,
         summary,
@@ -427,7 +445,7 @@ export function registerGithubControlPlaneReadTools(
     const ruleset = aggregateRulesets(parsedRulesets);
 
     const parsedChecks = parseChecks(await get(
-      dependencies,
+      scoped,
       `${repoEndpoint}/commits/${encodeURIComponent(headSha)}/check-runs?per_page=100`
     ), headSha);
     if (!parsedChecks) throw new Error('GITHUB_CONTROL_RESPONSE_INVALID');
@@ -449,10 +467,12 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_workflow_runs', 'Retourne en lecture les exécutions GitHub Actions d’un repository, filtrables par SHA.', {
     ...repoSchema,
     headSha: z.string().length(40).regex(/^[0-9a-fA-F]{40}$/).optional()
-  }, async ({ organization, repository, headSha }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, headSha }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const suffix = headSha ? `?per_page=100&head_sha=${headSha.toLowerCase()}` : '?per_page=100';
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/actions/runs${suffix}`));
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/actions/runs${suffix}`));
     const runs = array(raw?.workflow_runs).slice(0, 200).map((entry) => {
       const w = object(entry);
       return {
@@ -472,9 +492,11 @@ export function registerGithubControlPlaneReadTools(
     return respond({ totalCount: number(raw?.total_count), runs });
   });
 
-  server.tool('github_get_rulesets', 'Retourne en lecture les rulesets du repository sans mutation.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/rulesets?includes_parents=true&per_page=100`);
+  server.tool('github_get_rulesets', 'Retourne en lecture les rulesets du repository sans mutation.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/rulesets?includes_parents=true&per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const r = object(entry);
       return {
@@ -493,9 +515,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_ruleset_detail', 'Returns a single ruleset with its conditions and rules.', {
     ...repoSchema,
     rulesetId: z.number().int().min(1).describe('Ruleset ID')
-  }, async ({ organization, repository, rulesetId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/rulesets/${rulesetId}`));
+  }, async ({ organization, repository, rulesetId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/rulesets/${rulesetId}`));
     return respond({
       id: number(raw?.id),
       name: string(raw?.name),
@@ -513,9 +537,11 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
-  server.tool('github_get_webhooks', 'Retourne en lecture les webhooks du repository sans config secrète.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/hooks?per_page=100`);
+  server.tool('github_get_webhooks', 'Retourne en lecture les webhooks du repository sans config secrète.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/hooks?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const h = object(entry);
       return {
@@ -533,9 +559,11 @@ export function registerGithubControlPlaneReadTools(
     organization: OrganizationSchema,
     repository: RepositorySchema,
     hookId: z.number().int().min(1)
-  }, async ({ organization, repository, hookId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/hooks/${hookId}`));
+  }, async ({ organization, repository, hookId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/hooks/${hookId}`));
     const config = object(raw?.config);
     return respond({
       id: number(raw?.id),
@@ -561,9 +589,11 @@ export function registerGithubControlPlaneReadTools(
     organization: OrganizationSchema,
     repository: RepositorySchema,
     hookId: z.number().int().min(1)
-  }, async ({ organization, repository, hookId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/hooks/${hookId}/deliveries?per_page=50`);
+  }, async ({ organization, repository, hookId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/hooks/${hookId}/deliveries?per_page=50`);
     return respond(listProjection(raw, (entry) => {
       const d = object(entry);
       return {
@@ -580,9 +610,11 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
-  server.tool('github_get_releases', 'Retourne en lecture les releases du repository sans assets binaires.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/releases?per_page=100`);
+  server.tool('github_get_releases', 'Retourne en lecture les releases du repository sans assets binaires.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/releases?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const r = object(entry);
       return {
@@ -601,9 +633,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_release_detail', 'Returns full detail of a single release with assets.', {
     ...repoSchema,
     releaseId: z.number().int().min(1).describe('Release ID')
-  }, async ({ organization, repository, releaseId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/releases/${releaseId}`));
+  }, async ({ organization, repository, releaseId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/releases/${releaseId}`));
     return respond({
       id: number(raw?.id),
       tagName: string(raw?.tag_name),
@@ -628,9 +662,11 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
-  server.tool('github_get_deployments', 'Retourne en lecture les deployments du repository.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/deployments?per_page=100`);
+  server.tool('github_get_deployments', 'Retourne en lecture les deployments du repository.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/deployments?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const d = object(entry);
       return {
@@ -646,9 +682,11 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
-  server.tool('github_get_environments', 'Retourne en lecture les environments configurees du repository sans secrets.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments?per_page=100`);
+  server.tool('github_get_environments', 'Retourne en lecture les environments configurees du repository sans secrets.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/environments?per_page=100`);
     const data = object(raw);
     const environments = Array.isArray(data?.environments) ? data.environments : [];
     return respond(environments.slice(0, 100).map((entry: unknown) => {
@@ -668,10 +706,12 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_environment_variables', 'Retourne les noms des variables d\'un environment sans exposer leurs valeurs.', {
     ...repoSchema,
     environmentName: z.string().min(1).max(200)
-  }, async ({ organization, repository, environmentName }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, environmentName }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeName = encodeURIComponent(environmentName);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments/${safeName}/variables?per_page=100`);
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/environments/${safeName}/variables?per_page=100`);
     const data = object(raw);
     const variables = Array.isArray(data?.variables) ? data.variables : [];
     return respond(variables.slice(0, 100).map((entry: unknown) => {
@@ -687,10 +727,12 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_environment_secrets_names', 'Retourne les noms des secrets d\'un environment sans exposer leurs valeurs.', {
     ...repoSchema,
     environmentName: z.string().min(1).max(200)
-  }, async ({ organization, repository, environmentName }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, environmentName }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const safeName = encodeURIComponent(environmentName);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/environments/${safeName}/secrets?per_page=100`);
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/environments/${safeName}/secrets?per_page=100`);
     const data = object(raw);
     const secrets = Array.isArray(data?.secrets) ? data.secrets : [];
     return respond({
@@ -706,9 +748,11 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
-  server.tool('github_get_repository_variables', 'Retourne les noms des variables de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/actions/variables?per_page=100`);
+  server.tool('github_get_repository_variables', 'Retourne les noms des variables de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/actions/variables?per_page=100`);
     const data = object(raw);
     const variables = Array.isArray(data?.variables) ? data.variables : [];
     return respond(variables.slice(0, 100).map((entry: unknown) => {
@@ -721,9 +765,11 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
-  server.tool('github_get_repository_secrets_names', 'Retourne les noms des secrets de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/actions/secrets?per_page=100`);
+  server.tool('github_get_repository_secrets_names', 'Retourne les noms des secrets de repository sans exposer leurs valeurs.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/actions/secrets?per_page=100`);
     const data = object(raw);
     const secrets = Array.isArray(data?.secrets) ? data.secrets : [];
     return respond({
@@ -742,11 +788,13 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_workflow_run_detail', 'Returns the detail of a single workflow run including its jobs and steps.', {
     ...repoSchema,
     runId: z.number().int().min(1).describe('Workflow run ID')
-  }, async ({ organization, repository, runId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, runId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const repo = endpointRepo(org, repository);
-    const runRaw = object(await get(dependencies, `${repo}/actions/runs/${runId}`));
-    const jobsRaw = object(await get(dependencies, `${repo}/actions/runs/${runId}/jobs?per_page=100`));
+    const runRaw = object(await get(scoped, `${repo}/actions/runs/${runId}`));
+    const jobsRaw = object(await get(scoped, `${repo}/actions/runs/${runId}/jobs?per_page=100`));
     const jobs = array(jobsRaw?.jobs).slice(0, 100).map((entry) => {
       const j = object(entry);
       const steps = array(j?.steps).slice(0, 50).map((step) => {
@@ -789,9 +837,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_job_logs', 'Returns the steps and their status for a workflow job. For logs content, use run detail steps.', {
     ...repoSchema,
     jobId: z.number().int().min(1).describe('Job ID from workflow run detail')
-  }, async ({ organization, repository, jobId }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/actions/jobs/${jobId}`));
+  }, async ({ organization, repository, jobId }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/actions/jobs/${jobId}`));
     const steps = array(raw?.steps).slice(0, 100).map((step) => {
       const s = object(step);
       return {
@@ -817,9 +867,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_branch_protection', 'Returns branch protection rules for a branch. Read-only.', {
     ...repoSchema,
     branch: RefSchema.describe('Branch name')
-  }, async ({ organization, repository, branch }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/branches/${encodeURIComponent(branch)}/protection`);
+  }, async ({ organization, repository, branch }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/branches/${encodeURIComponent(branch)}/protection`);
     const p = object(raw);
     return respond({
       branch,
@@ -840,9 +892,11 @@ export function registerGithubControlPlaneReadTools(
     });
   });
 
-  server.tool('github_get_repository_topics', 'Returns the topics of a repository.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/topics`));
+  server.tool('github_get_repository_topics', 'Returns the topics of a repository.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/topics`));
     return respond({
       names: Array.isArray(raw?.names) ? raw.names.filter((n: unknown) => typeof n === 'string').slice(0, 50) : []
     });
@@ -852,10 +906,12 @@ export function registerGithubControlPlaneReadTools(
     ...repoSchema,
     state: z.enum(['open', 'closed', 'all']).default('open').describe('Issue state filter'),
     perPage: z.number().int().min(1).max(100).default(30).optional()
-  }, async ({ organization, repository, state, perPage }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
+  }, async ({ organization, repository, state, perPage }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
     const limit = perPage ?? 30;
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/issues?state=${state}&per_page=${limit}&sort=updated&direction=desc`);
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/issues?state=${state}&per_page=${limit}&sort=updated&direction=desc`);
     return respond(listProjection(raw, (entry) => {
       const i = object(entry);
       return {
@@ -874,9 +930,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_issue_detail', 'Returns full detail of a single issue including body and assignees.', {
     ...repoSchema,
     issueNumber: z.number().int().min(1).describe('Issue number')
-  }, async ({ organization, repository, issueNumber }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `${endpointRepo(org, repository)}/issues/${issueNumber}`));
+  }, async ({ organization, repository, issueNumber }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `${endpointRepo(org, repository)}/issues/${issueNumber}`));
     return respond({
       number: number(raw?.number),
       title: string(raw?.title),
@@ -897,9 +955,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_issue_comments', 'Returns comments on an issue or pull request, bounded to 100.', {
     ...repoSchema,
     issueNumber: z.number().int().min(1)
-  }, async ({ organization, repository, issueNumber }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/issues/${issueNumber}/comments?per_page=100`);
+  }, async ({ organization, repository, issueNumber }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/issues/${issueNumber}/comments?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const c = object(entry);
       return {
@@ -915,9 +975,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_pull_request_files', 'Returns the list of files changed in a pull request, bounded to 300.', {
     ...repoSchema,
     pullRequestNumber: PullRequestSchema
-  }, async ({ organization, repository, pullRequestNumber }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}/files?per_page=100`);
+  }, async ({ organization, repository, pullRequestNumber }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/pulls/${pullRequestNumber}/files?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const f = object(entry);
       return {
@@ -933,9 +995,11 @@ export function registerGithubControlPlaneReadTools(
 
   server.tool('github_get_teams', 'Returns the teams in the configured organization, bounded to 100.', {
     organization: OrganizationSchema.optional()
-  }, async ({ organization }) => {
-    const org = assertOrg(organization ?? dependencies.configuredOrg, dependencies.configuredOrg);
-    const raw = await get(dependencies, `orgs/${encodeURIComponent(org)}/teams?per_page=100`);
+  }, async ({ organization }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization ?? dependencies.configuredOrg, null, extra, true);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `/orgs/${encodeURIComponent(org)}/teams?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const t = object(entry);
       return {
@@ -951,9 +1015,11 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
-  server.tool('github_get_labels', 'Returns the labels of a repository. Read-only.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/labels?per_page=100`);
+  server.tool('github_get_labels', 'Returns the labels of a repository. Read-only.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/labels?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const l = object(entry);
       return {
@@ -969,9 +1035,11 @@ export function registerGithubControlPlaneReadTools(
   server.tool('github_get_milestones', 'Returns the milestones of a repository. Read-only.', {
     ...repoSchema,
     state: z.enum(['open', 'closed', 'all']).default('open')
-  }, async ({ organization, repository, state }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/milestones?state=${state}&per_page=100&sort=due_on&direction=asc`);
+  }, async ({ organization, repository, state }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/milestones?state=${state}&per_page=100&sort=due_on&direction=asc`);
     return respond(listProjection(raw, (entry) => {
       const m = object(entry);
       return {
@@ -989,9 +1057,11 @@ export function registerGithubControlPlaneReadTools(
     }));
   });
 
-  server.tool('github_get_collaborators', 'Returns repository collaborators with their permission levels. Read-only.', repoSchema, async ({ organization, repository }) => {
-    const org = assertOrg(organization, dependencies.configuredOrg);
-    const raw = await get(dependencies, `${endpointRepo(org, repository)}/collaborators?per_page=100`);
+  server.tool('github_get_collaborators', 'Returns repository collaborators with their permission levels. Read-only.', repoSchema, async ({ organization, repository }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization, repository, extra);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = await get(scoped, `${endpointRepo(org, repository)}/collaborators?per_page=100`);
     return respond(listProjection(raw, (entry) => {
       const c = object(entry);
       const perms = object(c?.permissions);
@@ -1013,9 +1083,11 @@ export function registerGithubControlPlaneReadTools(
 
   server.tool('github_get_organization_state', 'Returns the organization profile and key settings. Read-only.', {
     organization: OrganizationSchema.optional()
-  }, async ({ organization }) => {
-    const org = assertOrg(organization ?? dependencies.configuredOrg, dependencies.configuredOrg);
-    const raw = object(await get(dependencies, `orgs/${encodeURIComponent(org)}`));
+  }, async ({ organization }, extra) => {
+    const target = await bindGithubControlTarget(dependencies, organization ?? dependencies.configuredOrg, null, extra, true);
+    const org = target.owner;
+    const scoped = { ...dependencies, request: target.request };
+    const raw = object(await get(scoped, `/orgs/${encodeURIComponent(org)}`));
     return respond({
       login: string(raw?.login),
       name: string(raw?.name),

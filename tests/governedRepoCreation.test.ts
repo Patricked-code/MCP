@@ -16,10 +16,12 @@ describe('TB-W3-ADMIN-01: governed private repository creation', () => {
 
   test('calls requireWrite before creation', () => {
     const toolIdx = src.indexOf("'github_create_private_repository'");
-    const writeIdx = src.indexOf('requireWrite', toolIdx);
-    const orgIdx = src.indexOf('assertOrg', toolIdx);
-    assert.ok(writeIdx > toolIdx && writeIdx < toolIdx + 600, 'requireWrite must precede org assertion');
-    assert.ok(orgIdx > writeIdx, 'assertOrg must follow requireWrite');
+    const block = src.slice(toolIdx, src.indexOf('  server.tool(', toolIdx));
+    const writeIdx = block.indexOf('await requireWrite(');
+    const ownerIdx = block.indexOf('await bindGithubControlTarget(');
+    const requestIdx = block.indexOf('await scoped.request(');
+    assert.ok(writeIdx > 0 && ownerIdx > writeIdx && requestIdx > ownerIdx, 'write gate must precede target resolution and requests');
+    assert.ok(block.includes('bindGithubControlTarget(dependencies, organization, name, extra, true)'), 'organization-only constraint required');
   });
 
   test('idempotent: returns existing repo without creating duplicate', () => {

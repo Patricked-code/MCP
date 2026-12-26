@@ -3,10 +3,13 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   githubJsonRequest,
+  githubJsonRequestWithServerCredential,
   observeGithubAuthenticatedPrincipalEvidence,
   type GitHubAuthenticatedPrincipalEvidence,
   type GitHubJsonResponse
 } from '../github/connection.js';
+import { resolveGithubIdentity, selectGithubIdentityBinding } from '../github/identityResolution.js';
+import type { GithubControlTargetResolver } from '../github/controlOwner.js';
 import type {
   DurableGithubIdentityObservation,
   GithubAuthenticatedPrincipalObservation
@@ -785,6 +788,80 @@ export async function loadDurableGithubCredentialObservationBatchForSelector(
   const cfg=await readJson();
   return collectDurableGithubCredentialObservationBatchForSelector(Array.isArray(cfg.accounts)?cfg.accounts:[],selector,dependencies);
 }
+
+/** Control-plane transport, selected from the existing IAM binding and durable registry.
+ * The legacy shared credential can only address the original configured organization.
+ * OAuth credentials are pinned for the invocation; no retry on GitHub refusal.
+ */
+export function createDurableGithubControlTargetResolver(dependencies: {
+  loadAccounts?: () => Promise<AccountsFile>;
+  loadPolicy?: typeof loadGithubIdentityPolicy;
+  readCredential?: typeof readToken;
+  observeAccounts?: typeof collectDurableGithubObservationBatch;
+  request?: typeof githubJsonRequest;
+} = {}): GithubControlTargetResolver {
+  return async (owner, repository, extra) => {
+    const denied = () => { throw new Error('GITHUB_CONTROL_ORG_NOT_ALLOWED'); };
+    const same = (left: string | undefined, right: string) => left?.toLowerCase() === right.toLowerCase();
+    const cfg = await (dependencies.loadAccounts ?? readJson)();
+    const accounts = Array.isArray(cfg?.accounts) ? cfg.accounts : [];
+    const at = new Date().toISOString();
+    if (projectGithubCredentialAccess(accounts, [], at).status === 'CONFLICT') return denied();
+    const matching = accounts.filter(account => same(account.owner, owner));
+    if (matching.length > 1 || (matching.length === 1 && matching[0]!.status !== 'active')) return denied();
+    const auth = (extra as { authInfo?: { extra?: Record<string, unknown> } } | undefined)?.authInfo?.extra;
+    const principalId = auth?.identityAssurance === 'oauth_subject' && typeof auth.governedPrincipalId === 'string'
+      && auth.governedPrincipalId.startsWith('oauth:') ? auth.governedPrincipalId : null;
+    if (!principalId) {
+      // Preserve the established single-organization transport, never expand it.
+      if (auth?.identityAssurance === 'oauth_subject' || !same(env.GITHUB_ORG, owner)
+        || (matching.length === 1 && matching[0]!.type !== 'organization')) return denied();
+      return { owner, type: 'organization', request: githubJsonRequestWithServerCredential };
+    }
+    const target = matching[0];
+    if (!target || (target.type !== 'user' && target.type !== 'organization')) return denied();
+    const loaded = await (dependencies.loadPolicy ?? loadGithubIdentityPolicy)();
+    const scope = { oauthPrincipalId: principalId, repositoryContext: repository === null ? null : `${owner}/${repository}`,
+      policy: loaded.parse.ok ? loaded.parse.policy : null, policyValid: loaded.parse.ok };
+    const selection = selectGithubIdentityBinding(scope);
+    if (selection.status !== 'MATCHED') throw new Error(selection.reasonCode);
+    const selector = selection.binding.connectionSelector;
+    const selectedMatches = accounts.filter(account => same(account.owner, selector.owner) && account.type === selector.type);
+    const selected = selectedMatches[0];
+    if (selectedMatches.length !== 1 || !selected || selected.status !== 'active') return denied();
+    const ref = selector.credentialRef ?? selected.credentialRef;
+    // Existing unannotated primary slots remain usable by legacy IAM bindings,
+    // but never select additional or journal credentials by inference.
+    const primarySlot = (account: DurableGithubAccountConfig) => {
+      if (account.credentialRef !== undefined) return null;
+      const tokenFile = tokenPath(account.tokenFile);
+      return allowedSecret(tokenFile) && !tokenFile.endsWith('/')
+        ? { tokenFile, credentialRef: undefined } : null;
+    };
+    const selectedSlot = ref === undefined ? primarySlot(selected) : resolveDeclaredGithubAccountCredentialSlot(selected, ref);
+    const targetSlot = ref === undefined ? primarySlot(target) : resolveDeclaredGithubAccountCredentialSlot(target, ref);
+    if (!selectedSlot || !targetSlot || targetSlot.tokenFile !== selectedSlot.tokenFile) return denied();
+    const token = await (dependencies.readCredential ?? readToken)(selectedSlot.tokenFile);
+    if (!token) throw new Error('GITHUB_IDENTITY_AUTH_MISSING');
+    const selectedAccount = { ...selected, tokenFile: selectedSlot.tokenFile, credentialRef: ref };
+    const targetAccount = { ...target, tokenFile: targetSlot.tokenFile, credentialRef: ref };
+    const observationAccounts = selected === target ? [selectedAccount] : [selectedAccount, targetAccount];
+    // Use one immutable token snapshot for identity verification and all subsequent requests.
+    const batch = await (dependencies.observeAccounts ?? collectDurableGithubObservationBatch)(observationAccounts, {
+      readToken: async path => path === selectedSlot.tokenFile ? token : null
+    });
+    const connections = batch.identityObservations.map(observation => selector.credentialRef === undefined
+      ? observation : { ...observation, credentialRef: ref });
+    const identity = resolveGithubIdentity({ ...scope, connections, policyDigest: loaded.digest, observedAt: at });
+    const observed = connections.find(connection => same(connection.owner, owner) && connection.type === target.type);
+    if (identity.status !== 'RESOLVED' || !observed?.accountVerified || observed.principal.status !== 'VERIFIED') {
+      throw new Error(identity.reasonCodes[0] ?? 'GITHUB_IDENTITY_ACCOUNT_CONTEXT_UNVERIFIED');
+    }
+    return { owner, type: target.type, request: (endpoint, options) => (dependencies.request ?? githubJsonRequest)(token, endpoint, options) };
+  };
+}
+
+export const resolveDurableGithubControlTarget = createDurableGithubControlTargetResolver();
 
 /** Metadata from the existing repository-list response only.
  * Never a GET-repository permission proof or a credential-identity proof.
