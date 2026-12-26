@@ -236,7 +236,7 @@ test('la policy réellement versionnée reste V1 complète, contextuelle et pack
     'actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise'
   ));
   assert.deepEqual(parsed.policy.s1GithubDeploymentIdentity, V1.s1GithubDeploymentIdentity);
-  assert.equal(parsed.policy.githubPrincipalBindings.length, 2);
+  assert.equal(parsed.policy.githubPrincipalBindings.length, 4);
   assert.deepEqual(parsed.policy.githubPrincipalBindings[0], BINDING);
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /COPY \.mcp\/identity-policy\.json \.\/\.mcp\/identity-policy\.json/);
@@ -437,4 +437,20 @@ test('#606 rejects collisions, missing or inactive credentials, principal mismat
     [ownerConnection, connection({ credentialRef: 'WT-CRED-OTHER' })]
   ]) assert.notEqual(resolveGithubIdentity({ ...options, connections }).status, 'RESOLVED');
   assert.notEqual(resolveGithubIdentity({ ...options, oauthPrincipalId: 'oauth:unknown' }).status, 'RESOLVED');
+});
+
+
+test('#606 versioned owner scopes are restricted to active primary owner credential and opt-in', async () => {
+  const parsed = parseGithubIdentityPolicy(JSON.parse(await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8')));
+  if (!parsed.ok || parsed.policy.schemaVersion !== 2) assert.fail('versioned V2 policy required');
+  for (const [owner, type, repository] of [
+    ['Patricked-code', 'user', 'financialdata'],
+    ['chainsolutions-wealthtech', 'organization', 'chkc-universal']
+  ] as const) {
+    const options = { ...input({ policy: parsed.policy, repositoryContext: owner+'/'+repository,
+      connections: [connection({owner, type, credentialRef: OWNER_REF})] }), ownerContext: owner };
+    assert.equal(resolveGithubIdentity(options).status, 'RESOLVED');
+    assert.equal(resolveGithubIdentity({...options, ownerContext: undefined}).status, 'NONE');
+    assert.notEqual(resolveGithubIdentity({...options, connections: [connection({owner,type,credentialRef: OWNER_REF,configuredStatus:'pending_s2_token_sync'})]}).status,'RESOLVED');
+  }
 });
