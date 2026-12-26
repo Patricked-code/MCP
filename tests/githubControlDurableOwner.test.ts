@@ -82,3 +82,22 @@ test('legacy IAM selection retains an unannotated primary slot without selecting
   assert.equal((await resolver('test-account','repo',auth)).owner,'test-account');
   assert.deepEqual(reads,['/app/secrets/unit-primary']);
 });
+
+
+test('#606 explicit owner scope resolves multiple repositories and owner-only target with one pinned credential',async()=>{
+  const ownerPolicy = {...policy,githubPrincipalBindings:policy.githubPrincipalBindings.map(binding=>({
+    ...binding,context:{owner:'test-account'}
+  }))};
+  const {resolver,reads,requests}=await setup([account],true,ownerPolicy);
+  for(const repository of ['repo','another',null]){
+    const target=await resolver('test-account',repository,auth);
+    assert.equal(target.owner,'test-account');
+    assert.equal((await target.request(repository?'/repos/test-account/'+repository:'/users/test-account')).status,403);
+  }
+  assert.deepEqual(reads,Array(3).fill('/app/secrets/unit-secondary'));
+  assert.equal(requests.length,3);
+  await assert.rejects(resolver('unknown','repo',auth),/GITHUB_CONTROL_ORG_NOT_ALLOWED/);
+  const denied=await setup([{...account,status:'pending_s2_token_sync'}],true,ownerPolicy);
+  await assert.rejects(denied.resolver('test-account','repo',auth),/GITHUB_CONTROL_ORG_NOT_ALLOWED/);
+  assert.deepEqual(denied.reads,[]);
+});
