@@ -63,4 +63,3 @@ describe('TB-W3-ADMIN-01: governed private repository creation', () => {
     assert.ok(groups.includes("'github_create_private_repository'"));
   });
 });
-

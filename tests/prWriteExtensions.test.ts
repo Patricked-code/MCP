@@ -94,4 +94,3 @@ describe('TB-W3-PRW-02: Reduced PR metadata update', () => {
     assert.ok(!patchBody.includes('state'));
   });
 });
-
