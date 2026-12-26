@@ -236,7 +236,7 @@ test('la policy réellement versionnée reste V1 complète, contextuelle et pack
     'actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise'
   ));
   assert.deepEqual(parsed.policy.s1GithubDeploymentIdentity, V1.s1GithubDeploymentIdentity);
-  assert.equal(parsed.policy.githubPrincipalBindings.length, 1);
+  assert.equal(parsed.policy.githubPrincipalBindings.length, 2);
   assert.deepEqual(parsed.policy.githubPrincipalBindings[0], BINDING);
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /COPY \.mcp\/identity-policy\.json \.\/\.mcp\/identity-policy\.json/);
@@ -351,4 +351,25 @@ test('IAM-15 CAP15 legacy selector without credentialRef rejects when tagged slo
   }));
   assert.equal(result.status, 'AMBIGUOUS');
   assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_CONNECTION_AMBIGUOUS']);
+});
+
+
+test('RG-004 #606: exact organization binding preserves principal and rejects unverified or unrelated contexts', async () => {
+  const parsed = parseGithubIdentityPolicy(JSON.parse(await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8')));
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok || parsed.policy.schemaVersion !== 2) assert.fail('versioned V2 policy required');
+  const policy = parsed.policy;
+  const repo = 'chainsolutions-wealthtech/Looping-';
+  const credentialRef = 'WT-CRED-GITHUB-S1-PRIMARY';
+  const org = connection({ owner: 'chainsolutions-wealthtech', type: 'organization', credentialRef });
+  const verified = resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [org] }));
+  assert.equal(verified.status, 'RESOLVED');
+  assert.equal(verified.authenticatedPrincipal?.login, 'Patricked-code');
+  assert.deepEqual(verified.selectedAccountContext, { owner: 'chainsolutions-wealthtech', type: 'organization', source: 'durable_account' });
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [{ ...org, accountVerified: false }] })).status, 'UNVERIFIED');
+  assert.notEqual(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [connection({ ...org, credentialRef: 'WT-CRED-FIXTURE-OTHER' })] })).status, 'RESOLVED');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: 'chainsolutions-wealthtech/Other', connections: [org] })).status, 'NONE');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, oauthPrincipalId: 'oauth:another-principal', connections: [org] })).status, 'NONE');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: null, connections: [org] })).status, 'UNVERIFIED');
+  assert.equal(resolveGithubIdentity(input({ policy })).status, 'RESOLVED');
 });
