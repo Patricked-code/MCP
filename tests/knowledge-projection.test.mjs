@@ -691,3 +691,24 @@ test('rewriteSourceUrls handles missing sources gracefully',()=>{
   rewriteSourceUrls(exp,'b'.repeat(40));
   assert.equal(exp.framework.sources,undefined);
 });
+
+
+test('#606 / #529: large architecture index keeps every record within the unchanged artifact bound',()=>{
+  const f=fixture();
+  const calls=Array.from({length:110000},(_,i)=>({path:'src/a.ts',name:'candidateOperation',line:i+1}));
+  f.syntax=[{symbols:[],calls,testImports:[]}];
+  const b=buildBundle(f);
+  const a=JSON.parse(b['ARCHITECTURE_INDEX.json']);
+  assert.equal(a.callCandidates.length,calls.length);
+  assert.deepEqual(a.callCandidates,calls);
+  assert.ok(Buffer.byteLength(JSON.stringify(a,null,2)+'\n')>8*1024*1024);
+  assert.ok(Buffer.byteLength(b['ARCHITECTURE_INDEX.json'])<=8*1024*1024);
+  assert.equal(verifyBundle(b).sourceCommit,h);
+  assert.deepEqual(b,buildBundle(f));
+});
+
+test('#606 / #529: oversized artifact is denied distinctly from a digest mismatch',()=>{
+  const b=buildBundle(fixture());
+  assert.throws(()=>verifyBundle({...b,'ARCHITECTURE_INDEX.json':'x'.repeat(8*1024*1024+1)}),/INDEX_SIZE_LIMIT_EXCEEDED:ARCHITECTURE_INDEX.json/);
+  assert.throws(()=>verifyBundle({...b,'ARCHITECTURE_INDEX.json':'{}'}),/INDEX_DIGEST_INVALID/);
+});
