@@ -236,7 +236,7 @@ test('la policy réellement versionnée reste V1 complète, contextuelle et pack
     'actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise'
   ));
   assert.deepEqual(parsed.policy.s1GithubDeploymentIdentity, V1.s1GithubDeploymentIdentity);
-  assert.equal(parsed.policy.githubPrincipalBindings.length, 2);
+  assert.equal(parsed.policy.githubPrincipalBindings.length, 4);
   assert.deepEqual(parsed.policy.githubPrincipalBindings[0], BINDING);
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /COPY \.mcp\/identity-policy\.json \.\/\.mcp\/identity-policy\.json/);
@@ -372,4 +372,85 @@ test('RG-004 #606: exact organization binding preserves principal and rejects un
   assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, oauthPrincipalId: 'oauth:another-principal', connections: [org] })).status, 'NONE');
   assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: null, connections: [org] })).status, 'UNVERIFIED');
   assert.equal(resolveGithubIdentity(input({ policy })).status, 'RESOLVED');
+});
+
+
+// #606: owner scopes are explicit, credential-bound and opt-in by the control plane.
+const OWNER_REF = 'WT-CRED-GITHUB-S1-PRIMARY';
+const OWNER_BINDING = {
+  ...BINDING, bindingId: 'owner-scope-patricked-code',
+  context: { owner: 'Patricked-code' },
+  connectionSelector: { ...BINDING.connectionSelector, credentialRef: OWNER_REF }
+};
+const ownerPolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING] };
+const ownerConnection = connection({ credentialRef: OWNER_REF });
+const ownerInput = (repositoryContext: string | null, ownerContext = 'Patricked-code') => ({
+  ...input({ repositoryContext, connections: [ownerConnection] }),
+  ownerContext, policy: ownerPolicy
+});
+
+test('#606 RED: explicit owner scope parses and resolves arbitrary repositories and owner-only requests', () => {
+  assert.equal(parseGithubIdentityPolicy(ownerPolicy).ok, true);
+  for (const repo of ['Patricked-code/financialdata', 'patricked-code/Other', null]) {
+    const result = resolveGithubIdentity(ownerInput(repo));
+    assert.equal(result.status, 'RESOLVED');
+    assert.equal(result.selectedAccountContext?.credentialRef, OWNER_REF);
+  }
+});
+
+test('#606 owner scope cannot widen legacy callers or contradict the repository owner', () => {
+  assert.notEqual(resolveGithubIdentity(input({ policy: ownerPolicy, repositoryContext: 'Patricked-code/Other', connections: [ownerConnection] })).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('another-owner/Other')).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('Patricked-code/Other', 'another-owner')).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('Patricked-code/..')).status, 'RESOLVED');
+});
+
+test('#606 rejects owner scope without exact credential or with a contradictory selector or dual context', () => {
+  for (const binding of [
+    { ...OWNER_BINDING, connectionSelector: BINDING.connectionSelector },
+    { ...OWNER_BINDING, context: { owner: 'another-owner' } },
+    { ...OWNER_BINDING, context: { owner: 'Patricked-code', repository: 'Patricked-code/MCP' } }
+  ]) assert.equal(parseGithubIdentityPolicy({ ...V2, githubPrincipalBindings: [binding] }).ok, false);
+});
+
+test('#606 exact repository binding remains authoritative and cannot fall back on failure', () => {
+  const options = ownerInput('Patricked-code/MCP');
+  const policy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, BINDING] };
+  const result = resolveGithubIdentity({ ...options, policy, connections: [connection()] });
+  assert.equal(result.status, 'RESOLVED');
+  assert.equal(result.bindingId, BINDING.bindingId);
+  assert.notEqual(resolveGithubIdentity({ ...options, policy }).status, 'RESOLVED');
+  const disabledPolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, { ...BINDING, enabled: false }] };
+  assert.notEqual(resolveGithubIdentity({ ...options, policy: disabledPolicy }).status, 'RESOLVED');
+});
+
+test('#606 rejects collisions, missing or inactive credentials, principal mismatch and unverified ownership', () => {
+  const options = ownerInput('Patricked-code/Other');
+  const duplicatePolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, { ...OWNER_BINDING, bindingId: 'owner-duplicate' }] };
+  assert.equal(resolveGithubIdentity({ ...options, policy: duplicatePolicy }).status, 'AMBIGUOUS');
+  for (const connections of [
+    [],
+    [connection({ credentialRef: 'WT-CRED-OTHER' })],
+    [connection({ credentialRef: OWNER_REF, configuredStatus: 'pending_s2_token_sync' })],
+    [connection({ credentialRef: OWNER_REF, accountVerified: false })],
+    [connection({ credentialRef: OWNER_REF, principal: { ...connection().principal, login: 'other-user' } })],
+    [ownerConnection, connection({ credentialRef: 'WT-CRED-OTHER' })]
+  ]) assert.notEqual(resolveGithubIdentity({ ...options, connections }).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity({ ...options, oauthPrincipalId: 'oauth:unknown' }).status, 'RESOLVED');
+});
+
+
+test('#606 versioned owner scopes are restricted to active primary owner credential and opt-in', async () => {
+  const parsed = parseGithubIdentityPolicy(JSON.parse(await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8')));
+  if (!parsed.ok || parsed.policy.schemaVersion !== 2) assert.fail('versioned V2 policy required');
+  for (const [owner, type, repository] of [
+    ['Patricked-code', 'user', 'financialdata'],
+    ['chainsolutions-wealthtech', 'organization', 'chkc-universal']
+  ] as const) {
+    const options = { ...input({ policy: parsed.policy, repositoryContext: owner+'/'+repository,
+      connections: [connection({owner, type, credentialRef: OWNER_REF})] }), ownerContext: owner };
+    assert.equal(resolveGithubIdentity(options).status, 'RESOLVED');
+    assert.equal(resolveGithubIdentity({...options, ownerContext: undefined}).status, 'NONE');
+    assert.notEqual(resolveGithubIdentity({...options, connections: [connection({owner,type,credentialRef: OWNER_REF,configuredStatus:'pending_s2_token_sync'})]}).status,'RESOLVED');
+  }
 });

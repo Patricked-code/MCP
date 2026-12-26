@@ -821,7 +821,7 @@ export function createDurableGithubControlTargetResolver(dependencies: {
     const target = matching[0];
     if (!target || (target.type !== 'user' && target.type !== 'organization')) return denied();
     const loaded = await (dependencies.loadPolicy ?? loadGithubIdentityPolicy)();
-    const scope = { oauthPrincipalId: principalId, repositoryContext: repository === null ? null : `${owner}/${repository}`,
+    const scope = { oauthPrincipalId: principalId, ownerContext: owner, repositoryContext: repository === null ? null : `${owner}/${repository}`,
       policy: loaded.parse.ok ? loaded.parse.policy : null, policyValid: loaded.parse.ok };
     const selection = selectGithubIdentityBinding(scope);
     if (selection.status !== 'MATCHED') throw new Error(selection.reasonCode);

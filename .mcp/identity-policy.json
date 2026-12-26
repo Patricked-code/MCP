@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T04:48:41Z",
+  "updatedAt": "2026-12-26T05:39:20Z",
   "goal": "link every MCP or Git intervention to actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise",
   "currentSignals": [
     "mcp tool called",
@@ -68,6 +68,38 @@
       "expectedAuthenticatedLogin": "Patricked-code",
       "context": {
         "repository": "chainsolutions-wealthtech/Looping-"
+      },
+      "effect": "IDENTITY_ONLY",
+      "enabled": true
+    },
+    {
+      "bindingId": "oauth-wealthtech-mcp-admin__patricked-code__owner-scope",
+      "oauthPrincipalId": "oauth:wealthtech-mcp-admin",
+      "provider": "github",
+      "connectionSelector": {
+        "owner": "Patricked-code",
+        "type": "user",
+        "credentialRef": "WT-CRED-GITHUB-S1-PRIMARY"
+      },
+      "expectedAuthenticatedLogin": "Patricked-code",
+      "context": {
+        "owner": "Patricked-code"
+      },
+      "effect": "IDENTITY_ONLY",
+      "enabled": true
+    },
+    {
+      "bindingId": "oauth-wealthtech-mcp-admin__chainsolutions-wealthtech__owner-scope",
+      "oauthPrincipalId": "oauth:wealthtech-mcp-admin",
+      "provider": "github",
+      "connectionSelector": {
+        "owner": "chainsolutions-wealthtech",
+        "type": "organization",
+        "credentialRef": "WT-CRED-GITHUB-S1-PRIMARY"
+      },
+      "expectedAuthenticatedLogin": "Patricked-code",
+      "context": {
+        "owner": "chainsolutions-wealthtech"
       },
       "effect": "IDENTITY_ONLY",
       "enabled": true
