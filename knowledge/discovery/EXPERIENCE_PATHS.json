@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "6ec71b6bc8c15fa3b8ef224e389398670f8cea73",
+  "sourceCommit": "20c0d84a374bf15a0cff645b56cb59be67401607",
   "coverage": {
     "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
     "issueCount": 142,
@@ -2335,57 +2335,57 @@
       {
         "path": "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
         "blobSha": "925786ea3bc20089d508f86ffe104d12a575d94f",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
       },
       {
         "path": "docs/governance/architecture-chronology-issue65-20261009.json",
         "blobSha": "af0d8782df887a3adc541227ca53f7fa034ebda7",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/architecture-chronology-issue65-20261009.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/architecture-chronology-issue65-20261009.json"
       },
       {
         "path": "docs/governance/gwb02-review-coverage-manifest-20261015.json",
         "blobSha": "7e7bcb664d1d3107601658e97fd7adbdf4d63ec5",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/gwb02-review-coverage-manifest-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/gwb02-review-coverage-manifest-20261015.json"
       },
       {
         "path": "docs/governance/gwb03-pr-review-findings-triage-20261015.json",
         "blobSha": "8a07d2091feecc55e3d2356a04a459c786f4d409",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
       },
       {
         "path": "docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json",
         "blobSha": "e168a33b8e43d14b63b0ee9e120334d6741a28aa",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
       },
       {
         "path": "docs/governance/program-backlog-convergence.json",
         "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/governance/program-backlog-convergence.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/governance/program-backlog-convergence.json"
       },
       {
         "path": "docs/gwc/canonical-memory/current.json",
         "blobSha": "c12b0ff7331ec4a311d7110953ef1b06e2a9c266",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/docs/gwc/canonical-memory/current.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/docs/gwc/canonical-memory/current.json"
       },
       {
         "path": "scripts/documentary-hierarchy.mjs",
         "blobSha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/scripts/documentary-hierarchy.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/scripts/documentary-hierarchy.mjs"
       },
       {
         "path": "src/governance/workEntryTrace.ts",
         "blobSha": "e7c999f6786ed583512bb8ce8790e30d15dab3f2",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/src/governance/workEntryTrace.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/src/governance/workEntryTrace.ts"
       },
       {
         "path": "src/governance/workEntryContinuityIndex.ts",
         "blobSha": "bb547a07873075add76bcc4e3208462b5c9cf932",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/src/governance/workEntryContinuityIndex.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/src/governance/workEntryContinuityIndex.ts"
       },
       {
         "path": "capsules/grt-repository-creation/src/resume.mjs",
         "blobSha": "f581f4ac19930fded392c512fbf699b0620b0aca",
-        "url": "https://github.com/Patricked-code/MCP/blob/6ec71b6bc8c15fa3b8ef224e389398670f8cea73/capsules/grt-repository-creation/src/resume.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/20c0d84a374bf15a0cff645b56cb59be67401607/capsules/grt-repository-creation/src/resume.mjs"
       }
     ],
     "archiveCoverage": [
@@ -4272,7 +4272,7 @@
         "latestVerifiedBeforeThisUpdate": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-E",
         "latestEvidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796223862",
         "nextTechnicalCheckpoint": "TC-35-TERMINAL-CERTIFICATION",
-        "nextAction": "19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validation propriétaire; consulter le dernier checkpoint dans #529.",
+        "nextAction": "20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 et leurs preuves avant toute nouvelle certification.",
         "prompt": "Rejoins le chantier technique autonome MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK, ID WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01, projet parent direct WT-PROJECT-MCP-001, repository Patricked-code/MCP, autorité propre https://github.com/Patricked-code/MCP/issues/529, branche d'exposition mcp/state/current non déployable. Lire d'abord le dernier checkpoint correspondant à cet ID dans #529 et vérifier son SHA et le HEAD actuel; si divergence, réconcilier avant toute écriture. Lire knowledge/START_HERE.md, CURRENT_STATE.json, discovery/README.md et discovery/EXPERIENCE_PATHS.json (framework.identityAndTracking), les index et autorités applicables. Exécuter le parcours natif ping, reconcile, inventory et admission/rejoin si applicable; ne jamais inférer une permission ni une session. Préserver les checkpoints historiques #441 sans subordination; respecter les autres propriétaires et #525. Consommer les archives existantes, ne pas refaire les acquis; procéder par delta sur toutes les dimensions et tous les chantiers passés, présents, futurs. Rechercher les méthodes, modèles, sources, tests, preuves et échecs réutilisables; qualifier les inconnues, réaliser les unités admissibles et vérifier la non-régression. Utiliser uniquement les autorités existantes, aucune duplication de branche, moteur, registre ou automatisation. Si un développement applicatif est nécessaire, utiliser la voie GitHub gouvernée et ses gates, jamais déployer la branche de connaissance. Rattacher chaque lot/sous-lot et preuve à l'ID permanent; consigner chaque checkpoint dans #529 avec UTC, parent, SHA avant/après, fichiers, actions, acquis, preuves, limites, blocages et NEXT_ACTION. Reprendre le dernier checkpoint et non une ancienne baseline figée; ne déclarer aucun test ou effet non vérifié. Maintenir le prompt et le registre par enrichissement cumulatif. Consulter le dernier checkpoint dans #529 pour la prochaine action exacte. Consulter également framework.identityAndTracking.relationalModel et knowledge/discovery/OSINT_RELATIONS.md; relier chaque objectif, orientation, décision, instruction, demande, lot, état, plan, réalisation, livrable, validation, risque, preuve et checkpoint à ses identifiants. Préserver les décisions supersédées et les inconnues, distinguer réalisé, partiel, prévu, restant, bloqué et non vérifié. Régénérer le Mermaid intégral et les vues du même modèle après modification; contrôler les relations et le rendu sans inventer de preuves. Exploiter le maillage multi-échelle existant (meshContract, mode mesh); relier les éléments aux index canoniques, conserver la provenance et le statut de chaque arête, ne jamais confondre occurrence syntaxique, référence explicite, dépendance réelle et preuve de comportement. Réconcilier les nouveaux checkpoints et les écarts CI; ne pas contourner les gates. À chaque enrichissement, conserver les identifiants historiques, comparer le delta et valider les relations. Pour chaque passage de maintenance, comparer les projections complètes successives via mesh-delta (snapshot précédent conservé); distinguer ajout, modification, non-observation et inchangé, sans assimiler absence à suppression. Consigner le delta dans le checkpoint existant.",
         "commands": [
           "node knowledge/discovery/query.mjs prepare \"issue #529\"",
@@ -6829,6 +6829,482 @@
             "acceptance": "Projection intégrée du graphe et des index existants, navigation ciblée, contrôles et delta sans nouvelle autorité",
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
             "nextAction": "Préserver le maillage, vérifier le delta et la suite exacte."
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-00",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-00",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Identifier les registres",
+            "action": "Identifier les registres",
+            "acceptance": "30 familles avec ligne source et portée historique",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04"
+            ],
+            "prerequisiteLotIds": [],
+            "executionOrder": 1,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "30 familles avec ligne source et portée historique",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-01",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-01",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Comparer les schémas",
+            "action": "Comparer les schémas",
+            "acceptance": "42 tables logiques qualifiées, correspondances SQL explicites",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00"
+            ],
+            "executionOrder": 3,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "42 tables logiques qualifiées, correspondances SQL explicites",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-02",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-02",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Vérifier la hiérarchie",
+            "action": "Vérifier la hiérarchie",
+            "acceptance": "133 nœuds, 109 feuilles et 184 références résolues",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "executionOrder": 4,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "133 nœuds, 109 feuilles et 184 références résolues",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-03",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-03",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Rapprocher la persistance avec #617",
+            "action": "Rapprocher la persistance avec #617",
+            "acceptance": "Attestations indépendantes S1 et S2 avec révisions et périmètre",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "executionOrder": 5,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Attestations indépendantes S1 et S2 avec révisions et périmètre",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-04",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-04",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Réconcilier les sources historiques",
+            "action": "Réconcilier les sources historiques",
+            "acceptance": "Branches et blobs épinglés sans fusion des brouillons",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01"
+            ],
+            "executionOrder": 6,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Branches et blobs épinglés sans fusion des brouillons",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
+              "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json",
+              "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-05",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-05",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Conserver les apports du 27 décembre",
+            "action": "Conserver les apports du 27 décembre",
+            "acceptance": "Six contributions reliées à leur instruction dans #529",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "executionOrder": 7,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Six contributions reliées à leur instruction dans #529",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109080114",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109093286",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109286512",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109396077",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109448433",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-06",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-06",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Contrôler la filiation des versions",
+            "action": "Contrôler la filiation des versions",
+            "acceptance": "Rapprocher les versions épinglées des révisions ultérieures",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "executionOrder": 8,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Rapprocher les versions épinglées des révisions ultérieures",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-07",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-07",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Résoudre les identifiants documentaires",
+            "action": "Résoudre les identifiants documentaires",
+            "acceptance": "Recherche exacte des chemins et des familles, sans attribution runtime",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06"
+            ],
+            "executionOrder": 9,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Recherche exacte des chemins et des familles, sans attribution runtime",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-08",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-08",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Qualifier les circuits UTL",
+            "action": "Qualifier les circuits UTL",
+            "acceptance": "Distinguer préparation U0, production T, développement D et livraison L des preuves effectives",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "executionOrder": 10,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Distinguer préparation U0, production T, développement D et livraison L des preuves effectives",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-09",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-09",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Rapprocher Programme, MCPWork et CCKM",
+            "action": "Rapprocher Programme, MCPWork et CCKM",
+            "acceptance": "Tracer les correspondances #235 et #555 sans assimilation des candidats aux capacités natives",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08"
+            ],
+            "executionOrder": 11,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Tracer les correspondances #235 et #555 sans assimilation des candidats aux capacités natives",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
+              "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json",
+              "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-12",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-12",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Rejouer les contrôles",
+            "action": "Rejouer les contrôles",
+            "acceptance": "Tester les liens absents, doublons, cycles et la stabilité au second passage",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
+            ],
+            "executionOrder": 14,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Tester les liens absents, doublons, cycles et la stabilité au second passage",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-13",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-13",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Vérifier la livraison",
+            "action": "Vérifier la livraison",
+            "acceptance": "CI, revue et publication au SHA intégré, lecture du manifeste et du runtime",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12"
+            ],
+            "executionOrder": 15,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "CI, revue et publication au SHA intégré, lecture du manifeste et du runtime",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-14",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-14",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Qualifier les témoins UTL",
+            "action": "Qualifier les témoins UTL",
+            "acceptance": "Retourner la référence canonique seulement si attestée",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "executionOrder": 16,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Retourner la référence canonique seulement si attestée",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-15",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-15",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Qualifier les lacunes",
+            "action": "Qualifier les lacunes",
+            "acceptance": "Identifier UAT, périmètres et attestations restant inconnus",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14"
+            ],
+            "executionOrder": 17,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Identifier UAT, périmètres et attestations restant inconnus",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-16",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-16",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Tracer la filiation récursive",
+            "action": "Tracer la filiation récursive",
+            "acceptance": "Contrôler parents, références et liens #618/#619 sans attribuer de session",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00"
+            ],
+            "executionOrder": 2,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Contrôler parents, références et liens #618/#619 sans attribuer de session",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-17",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-17",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Vérifier la réingestion",
+            "action": "Vérifier la réingestion",
+            "acceptance": "Deux passages identiques sans perte des travaux antérieurs",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
+            ],
+            "executionOrder": 18,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Deux passages identiques sans perte des travaux antérieurs",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-18",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-18",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-18",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Rejouer la recette après publication",
+            "action": "Rejouer la recette après publication",
+            "acceptance": "Intégrité, Discovery, exploitation et couverture additionnelle vérifiées séparément",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-06"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-00",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-01",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-02",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-03",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-04",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-05",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-06",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-08",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-09",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-10",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-12",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-13",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-14",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-15",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17",
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19"
+            ],
+            "executionOrder": 20,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Intégrité, Discovery, exploitation et couverture additionnelle vérifiées séparément",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json"
+            ]
+          },
+          {
+            "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-19",
+            "lotId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-19",
+            "planId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-19",
+            "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+            "title": "Surveiller les écarts",
+            "action": "Surveiller les écarts",
+            "acceptance": "Comparer sources et empreintes à chaque évolution des références",
+            "objectiveIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05"
+            ],
+            "prerequisiteLotIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-17"
+            ],
+            "executionOrder": 19,
+            "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
+            "status": "PLANNED",
+            "nextAction": "Comparer sources et empreintes à chaque évolution des références",
+            "evidenceRefs": [
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
+            ]
           }
         ],
         "lotPlans": [
@@ -6846,9 +7322,13 @@
             "prerequisiteLotIds": [],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Identité et autorité"
+            "description": "Identité et autorité",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-00"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-01",
@@ -6866,9 +7346,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Inventaire source et manifeste"
+            "description": "Inventaire source et manifeste",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-01"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-02",
@@ -6886,9 +7370,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Graphe multi-échelle"
+            "description": "Graphe multi-échelle",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-02"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-03",
@@ -6906,9 +7394,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Observation live et alignement"
+            "description": "Observation live et alignement",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-03"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-04",
@@ -6926,9 +7418,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Issues et PR indexées"
+            "description": "Issues et PR indexées",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-04"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-05",
@@ -6946,9 +7442,19 @@
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-16"
             ],
             "evidenceRefs": [
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109080114",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109093286",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109286512",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109396077",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109448433",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906"
             ],
-            "description": "Références fondatrices et commentaires"
+            "description": "Références fondatrices et commentaires",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-05"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-06",
@@ -6967,9 +7473,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Historique commits et SHA"
+            "description": "Historique commits et SHA",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-06"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-07",
@@ -6988,9 +7498,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Parcours et Discovery"
+            "description": "Parcours et Discovery",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-07"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-08",
@@ -7007,9 +7521,13 @@
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-07"
             ],
             "evidenceRefs": [
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Méthodes et modèles"
+            "description": "Méthodes et modèles",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-08"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-09",
@@ -7029,9 +7547,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Raccordements source/outils"
+            "description": "Raccordements source/outils",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-09"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-10",
@@ -7093,9 +7615,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Tests et recettes natives"
+            "description": "Tests et recettes natives",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-12"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-13",
@@ -7116,9 +7642,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Livraison et intégration gouvernée"
+            "description": "Livraison et intégration gouvernée",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-13"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-14",
@@ -7145,9 +7675,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Restitution par intention cold-start"
+            "description": "Restitution par intention cold-start",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-14"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-15",
@@ -7166,9 +7700,13 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Résolution des inconnues"
+            "description": "Résolution des inconnues",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-15"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-16",
@@ -7187,9 +7725,13 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Traçabilité et complément 123"
+            "description": "Traçabilité et complément 123",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-16"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-17",
@@ -7214,9 +7756,13 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Publisher et maintenance différentielle"
+            "description": "Publisher et maintenance différentielle",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-17"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-18",
@@ -7254,9 +7800,13 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Certification terminale"
+            "description": "Certification terminale",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-18"
+            ]
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-PLAN-19",
@@ -7274,9 +7824,13 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748"
+              "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
             ],
-            "description": "Maintenance autonome continue"
+            "description": "Maintenance autonome continue",
+            "additionalWorkIds": [
+              "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-19"
+            ]
           }
         ],
         "risks": [
@@ -8459,6 +9013,1704 @@
               "status": "HISTORICAL_EVIDENCE_RECONCILED_NOT_TERMINAL"
             }
           ]
+        },
+        "additionalCoverage": {
+          "instruction": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+          "permissionsGranted": false,
+          "historicalOnly": true,
+          "sources": {
+            "tree": {
+              "pr": 373,
+              "blob": "be82cdb079b234b902f4f1f4a6b2d4be238006a6",
+              "url": "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json"
+            },
+            "reg2": {
+              "pr": 389,
+              "blob": "ac34bca8cd2f56280f688d4c2cca13707dffe1df",
+              "url": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
+            },
+            "sql": {
+              "pr": 372,
+              "blob": "09410f4a8fafcc7ff414b90477e3ed1dd38e4659",
+              "url": "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
+            },
+            "wit": {
+              "pr": 372,
+              "blob": "60f7d1e401a4922cc7ae47137d23bea7d080880f",
+              "url": "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
+            },
+            "gwc": {
+              "pr": 374,
+              "blob": "e32da1f99871340e53df39a4ec97d4141fe0ac4b",
+              "url": "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json"
+            },
+            "def": {
+              "pr": 514,
+              "blob": "e8aecea198197cbc651cd7fcda15c1569c9d188f",
+              "url": "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json"
+            },
+            "prog": {
+              "pr": null,
+              "blob": "f01e9b1a59963d3a818475bbd24415a179fb8266",
+              "url": "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json"
+            }
+          },
+          "rootId": "MCP-CONV-CONT-20261104-ROOT-01",
+          "nodes": [
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.A",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.B",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.2"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.C",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.9",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.10",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.9",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4.10",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/1.B",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.2"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.7"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.7",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1.G1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1.G2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1.G3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "depth": 2,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01",
+              "depth": 1,
+              "leaf": true,
+              "crossReferences": []
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.2"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.MGEF",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5",
+              "depth": 3,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.2.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.2",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.2.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.2",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.8",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6",
+              "depth": 3,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3",
+              "depth": 2,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "depth": 3,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7",
+              "depth": 3,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.7"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.2"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.4",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.6",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.6.1.6"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.7",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/5.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4.8",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.4",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.7.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/7.5"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8",
+              "depth": 3,
+              "leaf": false,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.3"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.1",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/2.10"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.2",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.7"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.3",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6.1"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.4",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.5",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/3.6",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.7",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            },
+            {
+              "id": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.5",
+              "parentId": "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW",
+              "depth": 4,
+              "leaf": true,
+              "crossReferences": [
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8.GW.1",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1.G2",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.1.G3",
+                "MCP-CONV-CONT-20261104-ROOT-01/NODE/6.8"
+              ]
+            }
+          ],
+          "families": [
+            {
+              "name": "Identite projet",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L9",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L9"
+            },
+            {
+              "name": "Mapping depot/projet",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L10",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L10"
+            },
+            {
+              "name": "Instructions d'arrivee",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L11",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L11"
+            },
+            {
+              "name": "Doctrine de verite",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L12",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L12"
+            },
+            {
+              "name": "Regles de non-regression",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L13",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L13"
+            },
+            {
+              "name": "Memoire fondatrice",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L14",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L14"
+            },
+            {
+              "name": "Loop Engineering",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L15",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L15"
+            },
+            {
+              "name": "Matrice exigences",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L16",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L16"
+            },
+            {
+              "name": "Conceptions",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L17",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L17"
+            },
+            {
+              "name": "Plans d'implementation",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L18",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L18"
+            },
+            {
+              "name": "Architecture GWC",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L19",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L19"
+            },
+            {
+              "name": "Graphe GWC",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L20",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L20"
+            },
+            {
+              "name": "Planification",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L21",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L21"
+            },
+            {
+              "name": "Program Backlog V2",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L22",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L22"
+            },
+            {
+              "name": "Suivi humain",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L23",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L23"
+            },
+            {
+              "name": "Decisions",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L24",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L24"
+            },
+            {
+              "name": "Historique actions",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L25",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L25"
+            },
+            {
+              "name": "Memoire GWC",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L26",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L26"
+            },
+            {
+              "name": "Operational Memory",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L27",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L27"
+            },
+            {
+              "name": "Continuite E2",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L28",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L28"
+            },
+            {
+              "name": "Index de reprise E1/E2",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L29",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L29"
+            },
+            {
+              "name": "Preuve serveur",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L30",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L30"
+            },
+            {
+              "name": "Etat GitHub",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L31",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L31"
+            },
+            {
+              "name": "Carte architecturale unique",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L32",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L32"
+            },
+            {
+              "name": "Arbre conversationnel profond",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L33",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L33"
+            },
+            {
+              "name": "Nomenclature Global Work",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L34",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L34"
+            },
+            {
+              "name": "Index documentaire transversal",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L35",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L35"
+            },
+            {
+              "name": "Preuves historique de merges",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L36",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L36"
+            },
+            {
+              "name": "UTL/reconciliation historique",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L37",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L37"
+            },
+            {
+              "name": "Pilot E2 G2 discovery",
+              "id": "ac34bca8cd2f56280f688d4c2cca13707dffe1df#L38",
+              "source": "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md#L38"
+            }
+          ],
+          "mapping": [
+            {
+              "name": "PROJECT",
+              "storage": "framework.identityAndTracking.identity.projectId",
+              "candidates": [
+                "utl_mandates"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "CHANTIER",
+              "storage": "framework.identityAndTracking.identity",
+              "candidates": [
+                "utl_continuities"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "OBJECTIVE",
+              "storage": "relationalModel.objectives",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "DECISION",
+              "storage": "relationalModel.decisions",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "INSTRUCTION",
+              "storage": "relationalModel.instructions",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "MESSAGE",
+              "storage": "relationalModel.messages",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "AXIS",
+              "storage": "framework.identityAndTracking.logicalSubworkstreams",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "LOT",
+              "storage": "framework.identityAndTracking.logicalLots",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "STATE",
+              "storage": "framework.identityAndTracking.logicalStates",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "FAMILY",
+              "storage": "framework.identityAndTracking.interventionTaxonomy.families",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD",
+              "storage": "methods",
+              "candidates": [
+                "utl_circuits"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "ISSUE",
+              "storage": "issues",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "PULL_REQUEST",
+              "storage": "derived references from methods and relatedAuthorityRefs",
+              "candidates": [
+                "utl_pr_links"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "SOURCE",
+              "storage": "framework.sources + identityAndTracking.sourceAuthorities, dedup by path",
+              "candidates": [
+                "utl_source_documents"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "ENTRY_POINT",
+              "storage": "framework.identityAndTracking.entryPoints",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "PLAN",
+              "storage": "relationalModel.lotPlans",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "WORK",
+              "storage": "relationalModel.work",
+              "candidates": [
+                "utl_work_items",
+                "utl_item_continuities",
+                "utl_item_circuits"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "CHECKPOINT",
+              "storage": "framework.continuity.initialCheckpoints",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "COMMIT",
+              "storage": "framework.identityAndTracking.checkpointCommitGroups",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "EVIDENCE",
+              "storage": "derived provenance links from methods, decisions, messages and checkpoints",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "RISK",
+              "storage": "relationalModel.risks",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "PROMPT",
+              "storage": "framework.identityAndTracking.resume",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "OBJECTIVE_LOT",
+              "storage": "objectives[].lotIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "OBJECTIVE_STATE",
+              "storage": "objectives[].stateIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "DECISION_OBJECTIVE",
+              "storage": "decisions[].goalIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD_ISSUE",
+              "storage": "methods[].issueNumbers",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD_PR",
+              "storage": "methods[].prNumbers",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD_EVIDENCE",
+              "storage": "methods[].provenance",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "ISSUE_REFERENCE",
+              "storage": "issues[].explicitReferences",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "DIRECTION",
+              "storage": "relationalModel.directions",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "DIRECTION_DECISION",
+              "storage": "directions[].decisionIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "DELIVERABLE",
+              "storage": "relationalModel.deliverables",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "VALIDATION",
+              "storage": "relationalModel.validationRecords",
+              "candidates": [
+                "utl_reconciliation_runs"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "METHOD_LOT",
+              "storage": "methodRelations[].lotIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD_STATE",
+              "storage": "methodRelations[].stateIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "METHOD_FAMILY",
+              "storage": "methodRelations[].familyIds",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "RELATION_TYPE",
+              "storage": "relationalModel.meshContract.relationTypes",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "MESH_ENTITY",
+              "storage": "derived mesh.nodes",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "MESH_RELATION",
+              "storage": "derived mesh.edges",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "OBSERVATION",
+              "storage": "relationalModel.meshContract.observations",
+              "candidates": [
+                "utl_runtime_observations"
+              ],
+              "status": "CANDIDATE_ONLY"
+            },
+            {
+              "name": "CHANGE",
+              "storage": "relationalModel.meshContract.changes",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            },
+            {
+              "name": "UNRESOLVED_REFERENCE",
+              "storage": "derived mesh unresolved references",
+              "candidates": [],
+              "status": "NO_DIRECT_JOIN_ATTESTED"
+            }
+          ],
+          "witnesses": [
+            {
+              "witness_id": "WITNESS-E2-PILOT-359",
+              "parent_work_ref": "GITHUB-ISSUE-359",
+              "canonical_utl_ref": null
+            },
+            {
+              "witness_id": "WITNESS-TB-W3-F-03",
+              "parent_work_ref": "BLUEPRINT-TB-W3-F-03",
+              "canonical_utl_ref": null
+            }
+          ],
+          "observed": {
+            "program": {
+              "workItems": 42,
+              "blueprints": 107
+            },
+            "mcpWork": {
+              "lots": 37,
+              "sublots": 159,
+              "expectedCandidates": 967,
+              "expectedNative": 120
+            }
+          },
+          "independentAttestations": {
+            "S1": "UNKNOWN",
+            "S2": "UNKNOWN",
+            "UAT": "UNKNOWN"
+          },
+          "historicalDecision": {
+            "source": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943622677",
+            "checkpoint": "CP-046",
+            "reportedTC35": "PASS",
+            "reportedTC20": "PARTIAL",
+            "currentCertificationGranted": false
+          }
         }
       },
       "lotEnrichmentPerformed": true

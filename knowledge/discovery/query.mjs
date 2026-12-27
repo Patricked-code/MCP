@@ -43,13 +43,31 @@ function runtime(b,inventory,now=Date.now()){
  const mermaids=[];const present=rows.filter(r=>r.runtimeDigest);for(let i=0;i<present.length;i+=40)mermaids.push(["flowchart TD",'root["Runtime MCP - '+live.size+' outils"]',...present.slice(i,i+40).map((r,j)=>'root --> n'+j+'["'+label(r.name)+' - '+r.status+'"]')].join("\n"));
  return {status:rows.every(r=>r.status==="ALIGNED")&&p.catalogueDigest===cat.catalogueDigest?"ALIGNED":"DIFFERENCES",sourceCommit:h,observedAt:ls.generatedAt,rows,mermaids,public:false,permissionsGranted:false};
 }
+function lookupHistoricalId(query,model){
+  const c=model?.additionalCoverage;
+  if(!c||c.permissionsGranted!==false||c.historicalOnly!==true)return null;
+  if(![c.nodes,c.families,c.mapping,c.witnesses,model.work].every(Array.isArray)||!c.sources)return null;
+  const key=String(query).trim();
+  const result=(type,record,source)=>({type,record,source,historicalOnly:true,permissionsGranted:false});
+  if(key===c.rootId)return result('ROOT',key,c.sources.tree);
+  const node=c.nodes.find(n=>n?.id===key);
+  if(node)return result('NODE',node,c.sources.tree);
+  const family=c.families.find(f=>f?.name===key||f?.id===key);
+  if(family)return result('REGISTRY',family,c.sources.reg2);
+  const table=c.mapping.find(t=>t&&'TABLE:'+t.name===key);
+  if(table)return result('TABLE',table,c.sources.sql);
+  const witness=c.witnesses.find(w=>w&&(w.witness_id===key||(w.canonical_utl_ref&&w.canonical_utl_ref===key)));
+  if(witness)return result('UTL_WITNESS',witness,c.sources.wit);
+  const work=model.work.find(w=>w?.id===key&&w.instruction===c.instruction);
+  return work?result('WORK',work,c.instruction):null;
+}
 function frameworkContinuity(b,query,experience){
  const f=experience?.framework, id="WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01";
  if(!f||f.continuityId!==id||f.authorityIssue!==529||f.parentContinuityId!=="WT-PROJECT-MCP-001"||f.hierarchy?.chantierId!==id||f.hierarchy?.authorityIssue!==529||f.exposureBranch!=="mcp/state/current"||f.authority!=="DERIVED_READ_ONLY_PUBLIC_SOURCE"||experience.permissionsGranted!==false)return {status:"UNKNOWN",permissionsGranted:false};
  const src=b["SOURCE_INDEX.json"],files=new Map(src.files.map(x=>[x.path,x.sha]));
  const references=(f.sources??[]).filter(x=>typeof x.path==="string"&&/^[a-f0-9]{40}$/.test(x.blobSha)&&x.url==="https://github.com/Patricked-code/MCP/blob/"+experience.sourceCommit+"/"+x.path).map(x=>({...x,sourceStatus:files.get(x.path)===x.blobSha?"BLOB_UNCHANGED_IN_INDEX":"CHANGED_OR_UNKNOWN"}));
  const direct=String(query).toUpperCase().includes(id)||/universal intelligent knowledge osint framework/i.test(query)||/(?:\bissue\s*#?\s*529\b|https:\/\/github\.com\/Patricked-code\/MCP\/issues\/529\b)/i.test(query);
- return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,hierarchy:f.hierarchy??null,authorityIssue:529,authorityUrl:"https://github.com/Patricked-code/MCP/issues/529",relatedWorkstreams:f.relatedWorkstreams??[],transfer:f.continuity?.transfer??null,directMatch:direct,identityAndTracking:direct?(f.identityAndTracking??null):null,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
+ return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,hierarchy:f.hierarchy??null,authorityIssue:529,authorityUrl:"https://github.com/Patricked-code/MCP/issues/529",relatedWorkstreams:f.relatedWorkstreams??[],transfer:f.continuity?.transfer??null,historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,directMatch:direct,identityAndTracking:direct?(f.identityAndTracking??null):null,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
 }
 function historicalKnowledge(b,query,experience){
  const unknown={status:"MISSING_OR_INVALID",permissionsGranted:false,historicalOnly:true,methods:[],issues:[],candidatePaths:[],requiresCurrentVerification:true};
@@ -205,7 +223,14 @@ function prepare(b,query,links,work,live=null,experience=null){
  if(typeof query!=="string"||!query.trim()||query.length>500)throw Error("INVALID_QUERY");
  const a=b["ARCHITECTURE_INDEX.json"],s=b["SOURCE_INDEX.json"],c=b["CAPABILITY_INDEX.json"],g=b["GITHUB_WORK_INDEX.json"],d=b["CONTINUITY_INDEX.json"],h=a.sourceCommit;
  const scope=exactScope(b,query,experience);
- if(scope&&!scope.repository)return unobservedScope(scope,query);
+ if(scope&&!scope.repository){
+  const unknown=unobservedScope(scope,query);
+  if(scope.status!=="SOURCE_MISMATCH"&&/^WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-[0-9]{2}$/.test(query)){
+    const historicalMatch=frameworkContinuity(b,query,experience).historicalMatch;
+    if(historicalMatch?.type==="WORK")unknown.frameworkContinuity.historicalMatch=historicalMatch;
+  }
+  return unknown;
+ }
  const normalize=x=>String(x??"").replace(/([a-z0-9])([A-Z])/g,"$1 $2").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ");
  const stop=new Set("a au aux avec ce cet cette ces comment dans de des du en et il je la le les leur lui me moi on ou par pas pour que qui se si sur un une vous veut veux ajouter faire creer integrer modifier corriger developper fonctionnalite fonction fonctions outil outils nouveau nouvelle mcp".split(" "));
  const aliases={connexion:["connect","connection","auth"],authentification:["auth","oauth","identity"],deploiement:["deploy","deployment"],gouvernance:["governance","governed"],memoire:["memory","continuity"],tache:["task"],taches:["task"],serveur:["server","runtime"],reprise:["resume","continuity"],registre:["registry"],securite:["security","auth"],recherche:["search","discovery"]};
@@ -302,7 +327,7 @@ function osintRelations(experience){
  for(const m of experience.methods){add(method(m.id),"method",m.title,m.status);edge(root,method(m.id),"methode_capitalisee");for(const n of m.issueNumbers)edge(method(m.id),issue(n),"source_issue");for(const n of m.prNumbers)edge(method(m.id),pr(n),"source_pr");for(const u of m.provenance)evidence(method(m.id),u);for(const p of m.paths){add(source(p),"source",p,"STATIC_PATH_CANDIDATE");edge(method(m.id),source(p),"positionnement_candidat");}}
  for(const m of g.methodRelations){for(const l of m.lotIds)edge(l,method(m.methodId),"methode_candidate");for(const s of m.stateIds)edge(s,method(m.methodId),"methode_candidate");for(const f of m.familyIds)edge(f,method(m.methodId),"methode_candidate");}
  for(const n of nodes.values()){if(n.kind==="source")edge(root,n.id,"source_referencee");if(n.kind==="entry")edge(root,n.id,"point_entree");if(n.kind==="issue"&&n.id!==issue(529)&&n.id!==issue(441))edge(root,n.id,"issue_observee_ou_reference");if(n.kind==="pr")edge(root,n.id,"pr_referencee");}
- add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan","19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validat","PENDING");edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
+ add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",(r.resume.nextAction||"Prochain checkpoint").slice(0,80),g.additionalCoverage?.historicalDecision?"HISTORICAL":r.resume.nextTechnicalCheckpoint==="TC-35-TERMINAL-CERTIFICATION"?"PENDING":"TO_DO");edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
  const allNodes=[...nodes.values()],allEdges=[...edges.values()];
  const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
  const mermaid=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};

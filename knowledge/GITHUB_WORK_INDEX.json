@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6ec71b6bc8c15fa3b8ef224e389398670f8cea73",
+  "sourceCommit": "20c0d84a374bf15a0cff645b56cb59be67401607",
   "prs": [
     {
       "number": 1,
@@ -4239,6 +4239,15 @@
       "updatedAt": "2026-12-27T22:23:34Z",
       "head": "8b4445b9e20a23301b4cbabe60df46dc62c01849",
       "url": "https://github.com/Patricked-code/MCP/pull/626"
+    },
+    {
+      "number": 627,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-27T22:34:04Z",
+      "updatedAt": "2026-12-27T22:34:04Z",
+      "head": "1cd8f3cf5cf2652c14f3f19ed501de401f214121",
+      "url": "https://github.com/Patricked-code/MCP/pull/627"
     }
   ],
   "issues": [
@@ -5233,7 +5242,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T02:13:51Z",
+      "updatedAt": "2026-12-27T22:28:37Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5289,7 +5298,7 @@
       "number": 606,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T22:04:12Z",
+      "updatedAt": "2026-12-27T22:28:28Z",
       "url": "https://github.com/Patricked-code/MCP/issues/606"
     },
     {
@@ -5639,7 +5648,7 @@
     },
     {
       "name": "main",
-      "sha": "6ec71b6bc8c15fa3b8ef224e389398670f8cea73",
+      "sha": "20c0d84a374bf15a0cff645b56cb59be67401607",
       "protected": true
     },
     {
@@ -6770,6 +6779,11 @@
     {
       "name": "mcp/onboarding-engine-spec-20260708",
       "sha": "c4baaddf8da02bee2e8c5a8f4a58334b11658df3",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-529-maintenance-20261227",
+      "sha": "1cd8f3cf5cf2652c14f3f19ed501de401f214121",
       "protected": false
     },
     {
