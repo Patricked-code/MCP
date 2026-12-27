@@ -101,3 +101,65 @@ test('#606 explicit owner scope resolves multiple repositories and owner-only ta
   await assert.rejects(denied.resolver('test-account','repo',auth),/GITHUB_CONTROL_ORG_NOT_ALLOWED/);
   assert.deepEqual(denied.reads,[]);
 });
+
+test('#606 the real registry pins each control request to its owner independently of S2', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { loadGithubIdentityPolicy } = await import('../src/github/identityPolicy.js');
+  const { createDurableGithubControlTargetResolver, collectDurableGithubObservationBatch } =
+    await import('../src/tools/durableAccounts.js');
+  const { registerGithubControlPlaneReadTools } = await import('../src/tools/githubControlPlaneRead.js');
+  const registry = JSON.parse(await readFile(new URL('../data/github-accounts.json', import.meta.url), 'utf8'));
+  const loaded = await loadGithubIdentityPolicy(new URL('../.mcp/identity-policy.json', import.meta.url).pathname);
+  assert.equal(loaded.parse.ok, true);
+  const primary = registry.accounts.find((a: DurableGithubAccountConfig) => a.owner === 'Patricked-code');
+  const secondary = registry.accounts.find((a: DurableGithubAccountConfig) => a.owner === 'Wealthtechinnovations');
+  assert.notEqual(secondary.tokenFile, primary.tokenFile);
+  assert.notEqual(secondary.tokenFile, primary.e2JournalTokenFile);
+  const reads: string[] = [];
+  const calls: string[] = [];
+  const resolveTarget = createDurableGithubControlTargetResolver({
+    loadAccounts: async () => registry,
+    loadPolicy: async () => loaded,
+    readCredential: async path => {
+      reads.push(path);
+      if (path === secondary.tokenFile) return 'secondary-fixture';
+      if (path === primary.tokenFile) return 'primary-fixture';
+      throw Error('unexpected credential');
+    },
+    observeAccounts: (entries, deps) => collectDurableGithubObservationBatch(entries, {
+      ...deps,
+      observePrincipal: async value => ({
+        status:'VERIFIED', observedAt:new Date().toISOString(), freshness:'CURRENT', accountType:'user',
+        login:value === 'secondary-fixture' ? 'Wealthtechinnovations' : 'Patricked-code', reasonCode:null
+      }),
+      verifyAccountContext: async (value, owner, type, principal) => type === 'user'
+        ? owner === principal.login : owner === 'chainsolutions-wealthtech' && value === 'primary-fixture'
+    }),
+    request: async (value, endpoint) => {
+      calls.push(value + ':' + endpoint);
+      return {ok:true, status:200, json:{full_name:endpoint.slice(7)}, tokenExpiresAt:null, oauthScopes:[]};
+    }
+  });
+  const principal = {authInfo:{extra:{identityAssurance:'oauth_subject',governedPrincipalId:'oauth:wealthtech-mcp-admin'}}};
+  const handlers = new Map<string, Function>();
+  const server = {tool:(name:string, _description:string, _schema:unknown, handler:Function) =>
+    handlers.set(name,handler)} as any;
+  registerGithubControlPlaneReadTools(server, {configuredOrg:'chainsolutions-wealthtech',resolveTarget,
+    request:async () => {throw Error('legacy transport must not run');}});
+  const get = handlers.get('github_get_repository_state')!;
+  const cases = ['Patricked-code/MCP','Wealthtechinnovations/api_opcv','chainsolutions-wealthtech/Looping-',
+    'Wealthtechinnovations/front_end_opcvm','Patricked-code/financialdata','chainsolutions-wealthtech/chkc-universal'];
+  await Promise.all(cases.map(path => {
+    const [organization,repository] = path.split('/');
+    return get({organization,repository},principal);
+  }));
+  assert.deepEqual(calls.sort(),cases.map(path =>
+    (path.startsWith('Wealthtechinnovations/') ? 'secondary' : 'primary') + '-fixture:/repos/' + path).sort());
+  assert.equal(reads.length,6);
+  assert.equal(reads.filter(path => path === secondary.tokenFile).length,2);
+  assert.equal(reads.filter(path => path === primary.tokenFile).length,4);
+  await assert.rejects(get({organization:'unknown-owner',repository:'MCP'},principal), /GITHUB_CONTROL_ORG_NOT_ALLOWED/);
+  await assert.rejects(get({organization:secondary.owner,repository:'api_opcv'},undefined), /GITHUB_CONTROL_ORG_NOT_ALLOWED/);
+  assert.equal(reads.length,6);
+  assert.equal(calls.length,6);
+});
