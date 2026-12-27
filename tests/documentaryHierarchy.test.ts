@@ -337,3 +337,26 @@ test('runtime evidence changes route to existing program and production document
   }
   assert.equal(plan.closureAttested,false);
 });
+
+test('OSINT #529 routes each publisher change to read local documents without certifying them',()=>{
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const dir='docs/projects/WT-PROJECT-MCP-001/chantiers/'+id;
+  const docs=['SOURCE_OF_TRUTH','DOCUMENT_AUTHORITIES','EVIDENCE_INDEX','SUIVI'].map(t=>p(dir,t));
+  for(const path of ['scripts/knowledge-projection.mjs','scripts/knowledge-osint-maintenance.mjs',
+    'scripts/knowledge-osint-snapshot.mjs','tests/knowledge-projection.test.mjs']){
+    for(const complete of [false,true]){
+      const {input}=fixture(complete?docs:docs.slice(1),[path]);
+      const entries=[...input.entries,{path,mode:'100644',type:'blob',oid:sha,size:10}];
+      const plan=buildCommonDocumentaryPlan({...input,entries});
+      const unresolved=plan.issues.some((i:{path?:string,code:string})=>
+        i.path===path&&i.code==='CHANGE_IMPACT_UNRESOLVED');
+      assert.equal(unresolved,!complete,path);
+      if(complete)for(const doc of docs){
+        const row=plan.documents.find((d:{path:string})=>d.path===doc);
+        assert.equal(row.impactReviewRequired,true,doc);
+        assert.equal(row.semanticStatus,'UNVERIFIED',doc);
+      }
+      assert.equal(plan.closureAttested,false);
+    }
+  }
+});
