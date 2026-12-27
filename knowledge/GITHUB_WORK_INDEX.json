@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "f229298f563701a7ff0b453660548cca72d7c19c",
+  "sourceCommit": "9236640fd60bd10c9e5481096d3f94b3c89ccbd8",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-27T17:16:38Z",
+      "updatedAt": "2026-12-27T18:13:59Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4221,6 +4221,15 @@
       "updatedAt": "2026-12-27T17:16:42Z",
       "head": "0754f91d36702d37823c5c8212dc5b3245c37ea9",
       "url": "https://github.com/Patricked-code/MCP/pull/624"
+    },
+    {
+      "number": 625,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-27T21:28:21Z",
+      "updatedAt": "2026-12-27T21:28:21Z",
+      "head": "d5a3817a2169ceb5d827f37d43a913d8d08dc216",
+      "url": "https://github.com/Patricked-code/MCP/pull/625"
     }
   ],
   "issues": [
@@ -5271,7 +5280,7 @@
       "number": 606,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T17:10:07Z",
+      "updatedAt": "2026-12-27T21:28:03Z",
       "url": "https://github.com/Patricked-code/MCP/issues/606"
     },
     {
@@ -5621,7 +5630,7 @@
     },
     {
       "name": "main",
-      "sha": "f229298f563701a7ff0b453660548cca72d7c19c",
+      "sha": "9236640fd60bd10c9e5481096d3f94b3c89ccbd8",
       "protected": true
     },
     {
@@ -7202,6 +7211,11 @@
     {
       "name": "mcp/wt-iam-20261205-01",
       "sha": "72d0bfb7b7b663ae1642f6539eaee7d6c2434adc",
+      "protected": false
+    },
+    {
+      "name": "mcp/wt-mcp-606-documentary-authorities",
+      "sha": "d5a3817a2169ceb5d827f37d43a913d8d08dc216",
       "protected": false
     },
     {
