@@ -33,3 +33,17 @@ Si le consommateur a besoin d’un provisionnement, l’autorité doit valider l
 Obtenir par l’interface IAM habilitée de S2, pour chaque destination, un reçu récent avec date UTC, provenance vérifiable, référence logique, identité GitHub et ID, dépôt et ID, opération de lecture et résultat. Vérifier le routage pour les deux comptes et le refus d’un contexte différent sans repli. Écarter une preuve incomplète, contradictoire ou périmée. Après un refus ou une divergence, suspendre toute nouvelle opération et faire appliquer le retour arrière par l’autorité ayant effectué le changement.
 
 Conserver séparément les résultats d’installation, d’authentification et d’égalité inter-hôtes. Un même login ne démontre pas l’égalité de deux credentials. Sans preuve indépendante, laisser les champs IAM-09 concernés à `UNVERIFIED`. Consigner les résultats expurgés et les liens aux reçus autorisés dans [#606](https://github.com/Patricked-code/MCP/issues/606). Ne publier ni valeur, empreinte de jeton, chemin privé ou identifiant de session.
+
+## 6. Contrôler les reçus indépendants S2
+
+Suivre la [demande adressée à l’autorité IAM](https://github.com/Patricked-code/MCP/issues/441#issuecomment-8085852439). Attendre qu’elle identifie le mécanisme habilité et ses destinations avant tout provisionnement. Pour chaque consommateur de la section 3, comparer les résultats à la configuration en vigueur. Ne pas déduire le compte authentifié du propriétaire du dépôt.
+
+| Contrôle | Preuve à confronter à la politique | Motif de suspension |
+|---|---|---|
+| Installation | Reçu S2 de l’autorité de provisionnement pour deux références logiques distinctes, avec le périmètre et le compte d’exécution autorisés | Destination non approuvée, commune ou indéterminée |
+| Identité | Observation GitHub depuis S2 pour chaque référence, avec login, identifiant numérique et horodatage | Réponse non authentifiée, identité différente ou preuve périmée |
+| Routage | Référence effectivement choisie par le consommateur pour le dépôt exact et résultat de lecture, avec identifiant GitHub du dépôt | Sélection générique, plusieurs références possibles ou dépôt inattendu |
+| Refus | Décision IAM sur un contexte interdit, sans recours à une seconde référence | Substitution de compte ou opération inattendue |
+| Concordance entre hôtes | Verdict distinct de l’autorité IAM, uniquement si une égalité est requise | Aucune comparaison indépendante disponible |
+
+Une autorisation de synchroniser définit le périmètre du travail. L’autorité d’environnement détermine les destinations. En l’absence de reçus, conserver les valeurs inconnues, inscrire la dépendance dans #606 et préserver l’installation existante. Ne joindre au journal public que le verdict expurgé et une référence non sensible.
