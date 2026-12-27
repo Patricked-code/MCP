@@ -1,4 +1,5 @@
 // Global knowledge: public-source adapter of the existing Current State collector.
+import {extendReader,linkMaintenance} from './knowledge-osint-maintenance.mjs';
 import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowledge-publication-integrity.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -287,7 +288,7 @@ export function renderOsintMermaid(experienceJson){
     for(const m of exp.methods){add(method(m.id),"method",m.title,m.status);edge(root,method(m.id),"methode_capitalisee");for(const n of m.issueNumbers)edge(method(m.id),issue(n),"source_issue");for(const n of m.prNumbers)edge(method(m.id),pr(n),"source_pr");for(const u of m.provenance)evidence(method(m.id),u);for(const p of m.paths){add(source(p),"source",p,"STATIC_PATH_CANDIDATE");edge(method(m.id),source(p),"positionnement_candidat");}}
     for(const m of g.methodRelations){for(const l of m.lotIds)edge(l,method(m.methodId),"methode_candidate");for(const s of m.stateIds)edge(s,method(m.methodId),"methode_candidate");for(const fam of m.familyIds)edge(fam,method(m.methodId),"methode_candidate");}
     for(const n of nodes.values()){if(n.kind==="source")edge(root,n.id,"source_referencee");if(n.kind==="entry")edge(root,n.id,"point_entree");if(n.kind==="issue"&&n.id!==issue(529)&&n.id!==issue(441))edge(root,n.id,"issue_observee_ou_reference");if(n.kind==="pr")edge(root,n.id,"pr_referencee");}
-    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",cpLabel,r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO');edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
+    add(prompt,"prompt","Prompt permanent de continuation","ACTIVE");edge(root,prompt,"continuation");edge(prompt,issue(529),"relire_autorite");for(const checkpointId of new Set([...(r.resume.previousResumeRefs??[]),r.resume.latestVerifiedBeforeThisUpdate]))edge(prompt,checkpointId,"point_reprise_historique");edge(prompt,r.resume.latestVerifiedBeforeThisUpdate,"dernier_point_reprise_snapshot");const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",cpLabel,g.additionalCoverage?.historicalDecision?'HISTORICAL':r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO');edge(prompt,r.resume.nextTechnicalCheckpoint,"prochaine_action");
     const allNodes=[...nodes.values()],allEdges=[...edges.values()];
     const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
     const mermaidFmt=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};
@@ -305,6 +306,7 @@ export function enrichExperienceLots(exp){
   if(plans)for(const p of plans){const k=p.lotId?.replace(/.*LOT-/,'LOT-');if(!p.description&&names[k])p.description=names[k];}
   if(updated)exp.framework.identityAndTracking.lotEnrichmentPerformed=true;
   const resume=exp.framework?.identityAndTracking?.resume;
+  if(exp.framework?.identityAndTracking?.relationalModel?.additionalCoverage?.historicalDecision)return exp;
   if(resume){
     const certified=lots.filter(l=>l.certificationCriteria?.length>0).length;
     const total=lots.length;
@@ -520,7 +522,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
@@ -531,6 +533,10 @@ async function publish(output){
   const patchBlob=async(path)=>{const b=prevTree.tree?.find(e=>e.path===path);if(!b||!SHA.test(b.sha))return null;try{const r=await api('/git/blobs/'+b.sha);return r.content?Buffer.from(r.content,'base64').toString('utf8'):null;}catch{return null;}};
   const queryJs=await patchBlob('knowledge/discovery/query.mjs');
   if(queryJs&&mermaidResult.status==='OK'){const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;const r=exp?.framework?.identityAndTracking;if(r?.resume){const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';const cpStatus=r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO';let p=queryJs.replace(/"CP-004 recette et enrichissement"/g,JSON.stringify(cpLabel));const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');p=p.replace(new RegExp(esc(JSON.stringify(cpLabel))+',"(?:TO_DO|PENDING)"'),JSON.stringify(cpLabel)+',"'+cpStatus+'"');if(p!==queryJs){out['discovery/query.mjs']=p;console.log('QUERY_MJS_CHECKPOINT_LABEL_PATCHED');}}}
+  if(mermaidResult.status==='OK'&&JSON.parse(out['discovery/EXPERIENCE_PATHS.json']).framework?.identityAndTracking?.relationalModel?.additionalCoverage){
+    check(queryJs,'OSINT_QUERY_REQUIRED');
+    out['discovery/query.mjs']=extendReader(out['discovery/query.mjs']??queryJs);
+  }
   const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
   if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}
   // Recheck the ten indexed files after all optional enrichments and before upload.

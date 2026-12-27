@@ -47,3 +47,11 @@ Le bloc du 19 décembre ci-dessus est conservé comme historique. La [PR #539](h
 - Sur la projection, neuf empreintes concordent. Les 71 liens d’outils actualisés reproduisent exactement l’empreinte initiale. La fusion conserve 101 entrées historiques supplémentaires. Le contrôle local des octets enrichis a rétabli les dix empreintes sans modifier les données. Le graphe restitué est stable sur deux lectures, 72 208 entités et 76 848 relations. Ce résultat local ne certifie aucune nouvelle publication.
 
 NEXT_ACTION_CURRENT: Lire le dernier checkpoint vérifié de #529. Contrôler la revue et le SHA de #613 puis le raccordement des contrôles d’intégrité avant publication. Revalider sur la source exacte de main les dix empreintes, les recettes, la couverture du catalogue et les écarts de continuité. Conserver les réserves jusqu’aux preuves correspondantes.
+
+## CP-070 — Maintenance de la projection et reprise du 27 décembre 2026
+
+Les PR #613, #615, #616 et #626 ont été intégrées. Les dix empreintes de la [projection](https://github.com/Patricked-code/MCP/tree/10f1627ae943cd8589daf6fcfcafaa00e9e104a3/knowledge) correspondent à la source `6ec71b6bc8c15fa3b8ef224e389398670f8cea73`. L’observation MCP V2033 a retrouvé GitHub, S1, runtime et documentation alignés.
+
+Le [rapport de clôture](https://github.com/Patricked-code/MCP/actions/runs/52180703769/job/161358608165) identifie deux lacunes locales parmi 22 obligations du dépôt. Les rubriques architecture et cartographie sont maintenant décrites dans les documents du chantier et référencées par DOCUMENT_AUTHORITIES. Cette correction ne valide pas les obligations des autres chantiers. [CP-070](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515) conserve la recette du candidat.
+
+NEXT_ACTION_CURRENT: Relire le dernier checkpoint de #529 et le statut de #627. Vérifier la révision publiée, les dix empreintes, les identifiants historiques, la stabilité de réingestion, le rapport documentaire et les attestations indépendantes avant toute certification supplémentaire.

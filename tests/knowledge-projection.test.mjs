@@ -712,3 +712,88 @@ test('#606 / #529: oversized artifact is denied distinctly from a digest mismatc
   assert.throws(()=>verifyBundle({...b,'ARCHITECTURE_INDEX.json':'x'.repeat(8*1024*1024+1)}),/INDEX_SIZE_LIMIT_EXCEEDED:ARCHITECTURE_INDEX.json/);
   assert.throws(()=>verifyBundle({...b,'ARCHITECTURE_INDEX.json':'{}'}),/INDEX_DIGEST_INVALID/);
 });
+
+import {linkMaintenance,extendReader,historicalCoverage,lookupHistoricalId} from '../scripts/knowledge-osint-maintenance.mjs';
+import {snapshot} from '../scripts/knowledge-osint-snapshot.mjs';
+import {execFileSync as gitRead} from 'node:child_process';
+const projectionRef=gitRead('git',['rev-parse','origin/mcp/state/current'],{encoding:'utf8'}).trim();
+const readDiscovery=name=>gitRead('git',['show',projectionRef+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:4*1024*1024});
+const currentExperience=()=>JSON.parse(readDiscovery('EXPERIENCE_PATHS.json'));
+
+test('OSINT #529: second ingestion preserves original work, validations and all 20 plans',()=>{
+  const exp=currentExperience(),r=exp.framework.identityAndTracking,g=r.relationalModel;
+  const initial=structuredClone(g.work),lots=structuredClone(r.logicalLots),prior=structuredClone(g.validationRecords);
+  linkMaintenance(exp);
+  assert.deepEqual(g.work.slice(0,initial.length),initial);
+  assert.deepEqual(r.logicalLots,lots);
+  assert.deepEqual(g.validationRecords,prior);
+  assert.equal(g.lotPlans.length,20);
+  const added=g.work.filter(w=>w.instruction===g.additionalCoverage.instruction);
+  assert.equal(added.length,18);
+  for(const w of added){
+    const p=g.lotPlans.find(p=>p.id===w.planId);
+    assert.ok(p.additionalWorkIds.includes(w.id));
+    assert.equal(w.lotId,p.lotId);
+    assert.equal(w.kind,'LOGICAL_ACTION_NOT_RUNTIME_TASK');
+  }
+  assert.equal(renderOsintMermaid(exp).status,'OK');
+  added[0].status='REALIZED_PARTIAL_COVERAGE';
+  const first=JSON.stringify(exp);
+  linkMaintenance(exp);
+  assert.equal(JSON.stringify(exp),first);
+});
+
+test('OSINT #529: no silent overwrite of foreign work or invalid plans',()=>{
+  const exp=currentExperience(),g=exp.framework.identityAndTracking.relationalModel;
+  linkMaintenance(exp);
+  const work=g.work.find(w=>w.instruction===g.additionalCoverage.instruction);
+  work.instruction='different';
+  assert.throws(()=>linkMaintenance(exp),/WORK_COLLISION/);
+  work.instruction=g.additionalCoverage.instruction;
+  g.lotPlans[0].objectiveIds=['absent'];
+  assert.throws(()=>linkMaintenance(exp),/PLAN_00/);
+});
+
+test('OSINT #529: reject a broken tree, duplicate path or untracked SQL target',()=>{
+  const tables=currentExperience().framework.identityAndTracking.relationalModel.tables;
+  for(const [mutate,code] of [
+    [s=>s.paths[0][1]=s.paths[0][0],/PARENT/],
+    [s=>s.paths[0][2].push('absent'),/REFERENCE/],
+    [s=>s.paths.push(s.paths[0]),/NODE_COUNT/],
+    [s=>s.schema.pop(),/SCHEMA/]
+  ]){
+    const copy=structuredClone(snapshot);
+    mutate(copy);
+    assert.throws(()=>historicalCoverage(tables,copy),code);
+  }
+  const index=historicalCoverage(tables);
+  assert.equal(index.mapping.length,42);
+  assert.equal(index.families.length,30);
+  assert.equal(index.nodes.filter(n=>n.leaf).length,109);
+  assert.equal(index.nodes.flatMap(n=>n.crossReferences).length,184);
+});
+
+test('OSINT #529: standalone reader extension is repeatable and rejects unknown structure',()=>{
+  const js=extendReader(readDiscovery('query.mjs'));
+  assert.equal(extendReader(js),js);
+  assert.throws(()=>extendReader('unrecognized'),/READER_DRIFT/);
+});
+
+test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays unknown',()=>{
+  const exp=currentExperience();
+  linkMaintenance(exp);
+  const model=exp.framework.identityAndTracking.relationalModel,c=model.additionalCoverage;
+  const keys=[c.rootId,...c.nodes.map(n=>n.id),...c.families.flatMap(f=>[f.id,f.name]),
+    ...c.mapping.map(t=>'TABLE:'+t.name),...c.witnesses.map(w=>w.witness_id),
+    ...model.work.filter(w=>w.instruction===c.instruction).map(w=>w.id)];
+  assert.equal(new Set(keys).size,256);
+  for(const key of keys){
+    const hit=lookupHistoricalId(key,model);
+    assert.equal(hit?.permissionsGranted,false,key);
+    assert.equal(hit.historicalOnly,true);
+    if(hit.type==='UTL_WITNESS')assert.equal(hit.record.canonical_utl_ref,null);
+  }
+  assert.equal(lookupHistoricalId(c.rootId+'/NODE/0',model),null);
+  c.permissionsGranted=true;
+  assert.equal(lookupHistoricalId(c.rootId,model),null);
+});
