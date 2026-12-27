@@ -404,7 +404,7 @@ async function readCanonicalCheckpoints(
         }
         seen.add(id);
         items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
-          (journalIssue===529?'/issues/529':'/pull/430')+'#issuecomment-'+id,createdAt:at,author:'Patricked-code',
+          (journalIssue===430?'/pull/430':'/issues/'+journalIssue)+'#issuecomment-'+id,createdAt:at,author:'Patricked-code',
           sourceVerification:'VERIFIED',claimsVerification:'DECLARED',
           documentaryNextAction:action?action.trim().slice(0,1000):null});
       }

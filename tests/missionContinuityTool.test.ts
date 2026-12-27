@@ -720,3 +720,19 @@ test('cold restart Rejoin Continuity: full pipeline with selector, alias, journa
   assert.equal(selected.continuityId, REJOIN_ID);
   assert.match(selected.documentaryNextAction?.text ?? '', /Resume from CP-010/);
 });
+
+test('#606 a declared issue keeps its own checkpoint URL without inheriting PR #430', async () => {
+  const id = 'WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01';
+  const base = reader([{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__CONTINUITY.md',
+    content:'# Mission\n<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":606} -->\n'}]);
+  const read: GithubContinuityReader = async endpoint => {
+    assert.ok(!endpoint.includes('/issues/430/'));
+    if (!endpoint.startsWith('/repos/Patricked-code/MCP/issues/606/comments?')) return base(endpoint);
+    return {ok:true,status:200,json:[{id:123,user:{login:'Patricked-code'},created_at:'2026-12-26T19:00:00Z',
+      body:'# Checkpoint — '+id+'\nNEXT_ACTION_CURRENT: vérifier la revue'}]};
+  };
+  const result = await recoverMissionFromGithub(id, read, {observedAt:'2026-12-27T00:00:00Z'});
+  assert.equal(result.latestVerifiedCheckpoint?.source, 'https://github.com/Patricked-code/MCP/issues/606#issuecomment-123');
+  assert.equal(result.latestVerifiedCheckpoint?.claimsVerification, 'DECLARED');
+  assert.equal(result.automaticExecutionAuthorized, false);
+});
