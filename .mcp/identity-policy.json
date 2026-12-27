@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T05:39:20Z",
+  "updatedAt": "2026-12-27T01:57:32.440Z",
   "goal": "link every MCP or Git intervention to actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise",
   "currentSignals": [
     "mcp tool called",
@@ -100,6 +100,22 @@
       "expectedAuthenticatedLogin": "Patricked-code",
       "context": {
         "owner": "chainsolutions-wealthtech"
+      },
+      "effect": "IDENTITY_ONLY",
+      "enabled": true
+    },
+    {
+      "bindingId": "oauth-wealthtech-mcp-admin__wealthtechinnovations__owner-scope",
+      "oauthPrincipalId": "oauth:wealthtech-mcp-admin",
+      "provider": "github",
+      "connectionSelector": {
+        "owner": "Wealthtechinnovations",
+        "type": "user",
+        "credentialRef": "WT-CRED-GITHUB-S1-SECONDARY"
+      },
+      "expectedAuthenticatedLogin": "Wealthtechinnovations",
+      "context": {
+        "owner": "Wealthtechinnovations"
       },
       "effect": "IDENTITY_ONLY",
       "enabled": true

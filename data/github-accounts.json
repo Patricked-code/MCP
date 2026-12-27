@@ -25,7 +25,7 @@
       "type": "user",
       "role": "source_or_secondary_target",
       "tokenFile": "/app/secrets/github_token_wealthtechinnovations",
-      "status": "pending_s2_token_sync",
+      "status": "active",
       "credentialRef": "WT-CRED-GITHUB-S1-SECONDARY"
     }
   ]
