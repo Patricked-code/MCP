@@ -9,6 +9,10 @@ const SHA=/^[a-f0-9]{40}$/,DIGEST=/^[a-f0-9]{64}$/;
 const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
+const MAX_INDEX_BYTES=8*1024*1024;
+// Keep existing human-readable bytes whenever possible; compact only when required.
+// This changes serialization, never records, coverage, or the security bound.
+const boundedIndexJson=v=>{const pretty=json(v);return Buffer.byteLength(pretty)<=MAX_INDEX_BYTES?pretty:JSON.stringify(v)+'\n';};
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/TOOL_SOURCE_LINKS.json','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
@@ -119,7 +123,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'discovery/TOOL_SOURCE_LINKS.json':{sourceCommit:head,tools:toolLinks,coverage:'PUBLISHER_REGEX_SCAN_PARTIAL',detectionMethod:'STATIC_LITERAL_REGEX_ONLY',scannedFiles:scannedFileCount,unreadableFiles:[]},
     'discovery/WORK_CONTEXT.json':workContext
   };
-  const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
+  const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,boundedIndexJson(v)]));
   const shLine='`'+'`'+'`sh',shEnd='`'+'`'+'`';
   out['START_HERE.md']=['# MCP \u2014 Connaissance globale permanente','','Source main exacte : `'+head+'`. Cette branche ne doit jamais \u00eatre d\u00e9ploy\u00e9e.','V\u00e9rifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorit\u00e9s live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorit\u00e9s',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## D\u00e9couverte et interrogation','',shLine,'node knowledge/discovery/query.mjs search "ping"','node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalit\u00e9"','node knowledge/discovery/query.mjs mesh --summary','node --test knowledge/discovery/query.test.mjs',shEnd,'','Voir [discovery/README.md](discovery/README.md) pour toutes les commandes et options.','','## Reprise par ID','','Chantier : **MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK**','Continuity ID : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01`','Autorit\u00e9 : [issue #529](https://github.com/Patricked-code/MCP/issues/529)','','Lire le dernier checkpoint dans #529, v\u00e9rifier le HEAD et la fra\u00eecheur des preuves, puis reprendre depuis `NEXT_ACTION`.','','Connexion MCP autoris\u00e9e : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. V\u00e9rifier les autorit\u00e9s manquantes, l\'historique, les d\u00e9pendances, les preuves et NEXT_ACTION. Les donn\u00e9es priv\u00e9es restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes n\u00e9cessaires et v\u00e9rifier l\'admission, les collisions et les permissions. Aucun droit de mutation ou de d\u00e9ploiement n\'est accord\u00e9.','','## Portes d\'intervention existantes','Apr\u00e8s consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur s\u00e9lection explicite du propri\u00e9taire). L\'intervention chirurgicale est une limitation du p\u00e9rim\u00e8tre et non une troisi\u00e8me admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et d\u00e9ploiement gouvern\u00e9s. Voir les autorit\u00e9s AGENTS.md et le runbook ci-dessus.',''].join('\n');
   const manifest={schemaVersion:1,kind:'PUBLIC_SOURCE_KNOWLEDGE_PROJECTION',repository:REPO,sourceCommit:head,sourceTree:treeSha,evidenceDigest:evidence.sourceDigest,coverage:{gitTree:'EXACT_COMMIT',indexed:files.length,tracked:tree.filter(e=>e.type==='blob').length,httpProfile:http?'GENERATED':'UNVERIFIED',symbolGraph:'STATIC_SYNTAX_CANDIDATES',privateRuntime:'LIVE_AUTHORIZED_READ_ONLY',githubMetadata:'PAGINATED_NON_ATOMIC',semanticCoverage:'NOT_ASSERTED'},counts:{files:files.length,source:modules.length,tests:files.filter(f=>/^tests\/.*\.(test|spec)\.[cm]?[jt]sx?$/.test(f.path)).length,tools:profiles[0].tools.length,httpTools:profiles[1]?.tools.length??null,pr:prIndex.length,issues:issueIndex.length,branches:branchIndex.length,symbols:symbols.length,callCandidates:calls.length,testImports:testImports.length},authorities:authorities.map(path=>({path,url:sourceUrl+encodeURI(path)})),indexes:Object.keys(data).sort(cmp),indexDigests:Object.fromEntries(INDEX.map(k=>[k,digest(out[k])])),liveReadOrder:['ping','mcp_reconcile_governed_context','mcp_get_current_state_inventory','mcp_rejoin_continuity'],permissionsGranted:false};
@@ -129,7 +133,12 @@ export function verifyBundle(out){
   check(Object.keys(out).sort(cmp).join('|')===[...INDEX,'CURRENT_STATE.json'].sort(cmp).join('|'),'BUNDLE_FILES_INVALID');
   const p=JSON.parse(out['CURRENT_STATE.json']),{projectionDigest,...manifest}=p;
   check(p.repository===REPO&&p.kind==='PUBLIC_SOURCE_KNOWLEDGE_PROJECTION'&&SHA.test(p.sourceCommit)&&SHA.test(p.sourceTree)&&p.permissionsGranted===false&&DIGEST.test(projectionDigest)&&digest(json(manifest))===projectionDigest,'MANIFEST_INVALID');
-  check(INDEX.every(k=>typeof out[k]==='string'&&Buffer.byteLength(out[k])<=8*1024*1024&&DIGEST.test(p.indexDigests?.[k])&&digest(out[k])===p.indexDigests[k]),'INDEX_DIGEST_INVALID');
+  for(const k of INDEX){
+    check(typeof out[k]==='string','INDEX_DIGEST_INVALID');
+    const bytes=Buffer.byteLength(out[k]);
+    check(bytes<=MAX_INDEX_BYTES,'INDEX_SIZE_LIMIT_EXCEEDED:'+k+':'+bytes);
+    check(DIGEST.test(p.indexDigests?.[k])&&digest(out[k])===p.indexDigests[k],'INDEX_DIGEST_INVALID:'+k);
+  }
   for(const k of INDEX.filter(k=>k.endsWith('.json')))check(JSON.parse(out[k]).sourceCommit===p.sourceCommit,'INDEX_SOURCE_MISMATCH');
   return p;
 }
@@ -218,7 +227,10 @@ async function generate(root,output,preview=false){
   const markdownInventory=paths.has(mdInvPath)?git(['show',head+':'+mdInvPath]):null;
   const srcEntries=tree.filter(e=>paths.has(e.path)&&/^src\/.*\.ts$/.test(e.path));
   const toolLinks=extractToolLinks(srcEntries,p=>git(['show',head+':'+p]));
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks,scannedFileCount:srcEntries.length});verifyBundle(out);
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks,scannedFileCount:srcEntries.length});
+  // Only public generated index names, byte lengths and encoding are logged.
+  console.log('INDEX_SIZE_EVIDENCE '+JSON.stringify(INDEX.map(k=>({index:k,bytes:Buffer.byteLength(out[k]),format:k.endsWith('.json')?(out[k].startsWith('{\n')?'pretty':'compact'):'markdown'}))));
+  verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
@@ -484,7 +496,7 @@ export function mergeDiscoveryReadme(existing,generated){
 }
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
-  const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
+  const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=MAX_INDEX_BYTES,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
   readOutputFiles(output);
   const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
   const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
