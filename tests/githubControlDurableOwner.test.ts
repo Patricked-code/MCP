@@ -163,3 +163,36 @@ test('#606 the real registry pins each control request to its owner independentl
   assert.equal(reads.length,6);
   assert.equal(calls.length,6);
 });
+
+test('#606 the declared Git user reconciles in IAM-13 without attesting S2 or granting access', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { dryRunGitRegistryV2 } = await import('../src/github/registryV2.js');
+  const { projectGithubCredentialAccess, projectGithubRegistryCredentialReconciliation,
+    projectGithubCredentialLifecycle, projectGithubCredentialHostReferences } =
+    await import('../src/github/credentialAccessProjection.js');
+  const data = async (name:string) => JSON.parse(await readFile(new URL('../data/'+name, import.meta.url), 'utf8'));
+  const { candidate } = dryRunGitRegistryV2(await data('mcp-git-registry.json'));
+  const { accounts } = await data('github-accounts.json');
+  const at = '2026-12-27T02:16:12.797Z';
+  const access = projectGithubCredentialAccess(accounts, [], at);
+  const review = projectGithubRegistryCredentialReconciliation(candidate.connections, access);
+  const secondary = review.rows.find(x => x.accountOwner === 'Wealthtechinnovations');
+  assert.ok(secondary);
+  assert.equal(secondary.accountType, 'user');
+  // The legacy dry-run intentionally emits null credentialRefs. Only a hint is admissible.
+  assert.equal(secondary?.state, 'REFERENCE_MISSING');
+  assert.equal(secondary?.candidateCredentialRef, 'WT-CRED-GITHUB-S1-SECONDARY');
+  assert.equal(secondary?.effectivePermissions, 'UNVERIFIED');
+  assert.equal(review.grantsPermission, false);
+  assert.equal(review.writesPerformed, false);
+  const lifecycle = projectGithubCredentialLifecycle(access, [], at);
+  const hosts = projectGithubCredentialHostReferences(accounts, access, lifecycle, at);
+  const account = hosts.bindings.find(b => b.credentialRef === secondary.candidateCredentialRef
+    && b.accountOwner === secondary.accountOwner && b.purpose === 'account');
+  assert.equal(account?.configuredState, 'ACTIVE_DECLARED');
+  assert.equal(account?.s2Installation, 'UNVERIFIED');
+  assert.equal(account?.s2Authentication, 'UNVERIFIED');
+  assert.equal(account?.crossHostCredentialEquality, 'UNVERIFIED');
+  assert.equal(hosts.grantsPermission, false);
+  assert.equal(hosts.writesPerformed, false);
+});

@@ -88,3 +88,24 @@ test('#606 organization-only and invalid repository operations stop before provi
   await assert.rejects(bindGithubControlTarget(deps,user,null,{},true), /GITHUB_CONTROL_OWNER_TYPE_NOT_ALLOWED/);
   await assert.rejects(bindGithubControlTarget(deps,user,'..',{}), /GITHUB_CONTROL_REPOSITORY_NOT_ALLOWED/);
 });
+
+test('#606 the Git project registry agrees on the secondary account type without claiming S2 access', () => {
+  const registry = read('data/mcp-git-registry.json');
+  const matches = registry.accounts.filter((a: {login:string}) => a.login === user);
+  assert.equal(matches.length, 1);
+  const secondaryAccount = matches[0];
+  assert.equal(secondaryAccount.accountType, accounts.find(a => a.owner === user)!.type);
+  assert.equal(secondaryAccount.accountType, 'user');
+  assert.equal(secondaryAccount.enabledOnPublicMcpDomain, false);
+  assert.equal(secondaryAccount.canWriteReposHint, false);
+  assert.equal(secondaryAccount.canAdminOrgHint, false);
+  assert.equal(secondaryAccount.status, 'warning');
+  assert.doesNotMatch(secondaryAccount.warnings.join(' '), /attente de synchronisation du token S2/i);
+  const consumers = registry.repoMappings.filter((m: {serverId:string;githubOwner:string}) =>
+    m.serverId === 'S2' && m.githubOwner === user);
+  assert.ok(consumers.length > 0);
+  for (const consumer of consumers) {
+    assert.equal(consumer.allowedAccess, 'read');
+    assert.equal(consumer.deployEnabled, false);
+  }
+});
