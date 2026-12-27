@@ -1,4 +1,5 @@
 // Global knowledge: public-source adapter of the existing Current State collector.
+import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowledge-publication-integrity.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,realpathSync} from 'node:fs';
@@ -9,6 +10,10 @@ const SHA=/^[a-f0-9]{40}$/,DIGEST=/^[a-f0-9]{64}$/;
 const check=(v,c)=>{if(!v)throw Error(c);};
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const json=v=>JSON.stringify(v,null,2)+'\n';
+const MAX_INDEX_BYTES=8*1024*1024;
+// Keep existing human-readable bytes whenever possible; compact only when required.
+// This changes serialization, never records, coverage, or the security bound.
+const boundedIndexJson=v=>{const pretty=json(v);return Buffer.byteLength(pretty)<=MAX_INDEX_BYTES?pretty:JSON.stringify(v)+'\n';};
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const INDEX=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json','CONTINUITY_INDEX.json','GITHUB_WORK_INDEX.json','HISTORY_INDEX.json','MARKDOWN_INVENTORY.json','SOURCE_INDEX.json','START_HERE.md','discovery/TOOL_SOURCE_LINKS.json','discovery/WORK_CONTEXT.json'];
 const safeName=s=>typeof s==='string'&&/^[A-Za-z_$][A-Za-z0-9_$.-]{0,159}$/.test(s);
@@ -102,7 +107,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
   const openPrs=prs.filter(p=>p.state==='open');
   const workPullRequests=openPrs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'WORK_PR_INVALID');return {number:p.number,title:typeof p.title==='string'?p.title:'',state:'open',head:typeof p.head?.ref==='string'?p.head.ref:'unknown',headSha:p.head.sha,updatedAt:timeOrNull(p.updated_at),base:typeof p.base?.ref==='string'?p.base.ref:'unknown',draft:p.draft===true};}).sort((a,b)=>a.number-b.number);
   const targetBranches=[...new Set(workPullRequests.map(p=>p.base))].sort(cmp);
-  const stableDate=commitDate?new Date(commitDate).toISOString().replace(/\.\d+Z$/,'Z'):new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  const stableDate=observationTime(commitDate,workPullRequests);
   const workContext={sourceCommit:head,pullRequests:workPullRequests,coverage:{openPullRequests:workPullRequests.length,targetBranches,draftCount:workPullRequests.filter(p=>p.draft).length,observedAt:stableDate}};
   check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
   const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
@@ -119,7 +124,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
     'discovery/TOOL_SOURCE_LINKS.json':{sourceCommit:head,tools:toolLinks,coverage:'PUBLISHER_REGEX_SCAN_PARTIAL',detectionMethod:'STATIC_LITERAL_REGEX_ONLY',scannedFiles:scannedFileCount,unreadableFiles:[]},
     'discovery/WORK_CONTEXT.json':workContext
   };
-  const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,json(v)]));
+  const out=Object.fromEntries(Object.entries(data).map(([k,v])=>[k,boundedIndexJson(v)]));
   const shLine='`'+'`'+'`sh',shEnd='`'+'`'+'`';
   out['START_HERE.md']=['# MCP \u2014 Connaissance globale permanente','','Source main exacte : `'+head+'`. Cette branche ne doit jamais \u00eatre d\u00e9ploy\u00e9e.','V\u00e9rifier le SHA et les empreintes ; une observation GitHub non atomique ne remplace pas les autorit\u00e9s live.','','## Index',...Object.keys(data).sort(cmp).map(k=>'- ['+k+']('+k+')'),'','## Autorit\u00e9s',...authorities.map(p=>'- ['+p+']('+sourceUrl+encodeURI(p)+')'),'','## D\u00e9couverte et interrogation','',shLine,'node knowledge/discovery/query.mjs search "ping"','node knowledge/discovery/query.mjs prepare "ajouter une fonctionnalit\u00e9"','node knowledge/discovery/query.mjs mesh --summary','node --test knowledge/discovery/query.test.mjs',shEnd,'','Voir [discovery/README.md](discovery/README.md) pour toutes les commandes et options.','','## Reprise par ID','','Chantier : **MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK**','Continuity ID : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01`','Autorit\u00e9 : [issue #529](https://github.com/Patricked-code/MCP/issues/529)','','Lire le dernier checkpoint dans #529, v\u00e9rifier le HEAD et la fra\u00eecheur des preuves, puis reprendre depuis `NEXT_ACTION`.','','Connexion MCP autoris\u00e9e : ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory, puis mcp_rejoin_continuity pour chaque Continuity ID. V\u00e9rifier les autorit\u00e9s manquantes, l\'historique, les d\u00e9pendances, les preuves et NEXT_ACTION. Les donn\u00e9es priv\u00e9es restent dans les services existants.','Localiser les fichiers, symboles et tests candidats, puis lire les sources exactes n\u00e9cessaires et v\u00e9rifier l\'admission, les collisions et les permissions. Aucun droit de mutation ou de d\u00e9ploiement n\'est accord\u00e9.','','## Portes d\'intervention existantes','Apr\u00e8s consultation de la connaissance, choisir INITIAL_GOVERNED_ENTRY (attribution interne MCP) ou EXTERNAL_GOVERNED_RECOVERY (GitHub-first sur s\u00e9lection explicite du propri\u00e9taire). L\'intervention chirurgicale est une limitation du p\u00e9rim\u00e8tre et non une troisi\u00e8me admission. Les deux portes conservent leur cycle commun : ownership, SHA, tests, CI, revue, fusion et d\u00e9ploiement gouvern\u00e9s. Voir les autorit\u00e9s AGENTS.md et le runbook ci-dessus.',''].join('\n');
   const manifest={schemaVersion:1,kind:'PUBLIC_SOURCE_KNOWLEDGE_PROJECTION',repository:REPO,sourceCommit:head,sourceTree:treeSha,evidenceDigest:evidence.sourceDigest,coverage:{gitTree:'EXACT_COMMIT',indexed:files.length,tracked:tree.filter(e=>e.type==='blob').length,httpProfile:http?'GENERATED':'UNVERIFIED',symbolGraph:'STATIC_SYNTAX_CANDIDATES',privateRuntime:'LIVE_AUTHORIZED_READ_ONLY',githubMetadata:'PAGINATED_NON_ATOMIC',semanticCoverage:'NOT_ASSERTED'},counts:{files:files.length,source:modules.length,tests:files.filter(f=>/^tests\/.*\.(test|spec)\.[cm]?[jt]sx?$/.test(f.path)).length,tools:profiles[0].tools.length,httpTools:profiles[1]?.tools.length??null,pr:prIndex.length,issues:issueIndex.length,branches:branchIndex.length,symbols:symbols.length,callCandidates:calls.length,testImports:testImports.length},authorities:authorities.map(path=>({path,url:sourceUrl+encodeURI(path)})),indexes:Object.keys(data).sort(cmp),indexDigests:Object.fromEntries(INDEX.map(k=>[k,digest(out[k])])),liveReadOrder:['ping','mcp_reconcile_governed_context','mcp_get_current_state_inventory','mcp_rejoin_continuity'],permissionsGranted:false};
@@ -129,7 +134,12 @@ export function verifyBundle(out){
   check(Object.keys(out).sort(cmp).join('|')===[...INDEX,'CURRENT_STATE.json'].sort(cmp).join('|'),'BUNDLE_FILES_INVALID');
   const p=JSON.parse(out['CURRENT_STATE.json']),{projectionDigest,...manifest}=p;
   check(p.repository===REPO&&p.kind==='PUBLIC_SOURCE_KNOWLEDGE_PROJECTION'&&SHA.test(p.sourceCommit)&&SHA.test(p.sourceTree)&&p.permissionsGranted===false&&DIGEST.test(projectionDigest)&&digest(json(manifest))===projectionDigest,'MANIFEST_INVALID');
-  check(INDEX.every(k=>typeof out[k]==='string'&&Buffer.byteLength(out[k])<=8*1024*1024&&DIGEST.test(p.indexDigests?.[k])&&digest(out[k])===p.indexDigests[k]),'INDEX_DIGEST_INVALID');
+  for(const k of INDEX){
+    check(typeof out[k]==='string','INDEX_DIGEST_INVALID');
+    const bytes=Buffer.byteLength(out[k]);
+    check(bytes<=MAX_INDEX_BYTES,'INDEX_SIZE_LIMIT_EXCEEDED:'+k+':'+bytes);
+    check(DIGEST.test(p.indexDigests?.[k])&&digest(out[k])===p.indexDigests[k],'INDEX_DIGEST_INVALID:'+k);
+  }
   for(const k of INDEX.filter(k=>k.endsWith('.json')))check(JSON.parse(out[k]).sourceCommit===p.sourceCommit,'INDEX_SOURCE_MISMATCH');
   return p;
 }
@@ -218,7 +228,10 @@ async function generate(root,output,preview=false){
   const markdownInventory=paths.has(mdInvPath)?git(['show',head+':'+mdInvPath]):null;
   const srcEntries=tree.filter(e=>paths.has(e.path)&&/^src\/.*\.ts$/.test(e.path));
   const toolLinks=extractToolLinks(srcEntries,p=>git(['show',head+':'+p]));
-  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks,scannedFileCount:srcEntries.length});verifyBundle(out);
+  const out=buildBundle({head,treeSha,tree,evidence,standalone,http,syntax,prs,issues,branches,history,commitDate,markdownInventory,toolLinks,scannedFileCount:srcEntries.length});
+  // Only public generated index names, byte lengths and encoding are logged.
+  console.log('INDEX_SIZE_EVIDENCE '+JSON.stringify(INDEX.map(k=>({index:k,bytes:Buffer.byteLength(out[k]),format:k.endsWith('.json')?(out[k].startsWith('{\n')?'pretty':'compact'):'markdown'}))));
+  verifyBundle(out);
   check(!output.startsWith(root+'/')&&output!==root,'OUTPUT_INSIDE_REPO');mkdirSync(output,{recursive:true});
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
@@ -484,7 +497,7 @@ export function mergeDiscoveryReadme(existing,generated){
 }
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
-  const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=8*1024*1024,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
+  const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=MAX_INDEX_BYTES,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
   readOutputFiles(output);
   const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
   const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
@@ -497,8 +510,12 @@ async function publish(output){
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
   // Merge TOOL_SOURCE_LINKS with existing published version to preserve tools not detected by regex
   const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
-  const tslBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/TOOL_SOURCE_LINKS.json');
-  if(tslBlob&&SHA.test(tslBlob.sha)&&out['discovery/TOOL_SOURCE_LINKS.json']){try{const raw=await api('/git/blobs/'+tslBlob.sha);if(raw.content){const prev=JSON.parse(Buffer.from(raw.content,'base64').toString('utf8'));const curr=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);const merged=mergeToolSourceLinks(prev,curr);out['discovery/TOOL_SOURCE_LINKS.json']=json(merged);}}catch(e){console.error('TOOL_SOURCE_LINKS_MERGE_FAILED',e.message||'UNKNOWN');}}
+  const previousSha=previousToolLinks(prevTree);
+  if(previousSha){
+    const raw=await api('/git/blobs/'+previousSha);
+    const sealed=finalizeToolSourceLinks(out,raw,previousSha,{verifyBundle,mergeToolSourceLinks});
+    Object.assign(out,sealed);
+  }
   // Merge README with existing published version to preserve historical sections
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
@@ -516,6 +533,8 @@ async function publish(output){
   if(queryJs&&mermaidResult.status==='OK'){const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;const r=exp?.framework?.identityAndTracking;if(r?.resume){const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';const cpStatus=r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO';let p=queryJs.replace(/"CP-004 recette et enrichissement"/g,JSON.stringify(cpLabel));const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');p=p.replace(new RegExp(esc(JSON.stringify(cpLabel))+',"(?:TO_DO|PENDING)"'),JSON.stringify(cpLabel)+',"'+cpStatus+'"');if(p!==queryJs){out['discovery/query.mjs']=p;console.log('QUERY_MJS_CHECKPOINT_LABEL_PATCHED');}}}
   const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
   if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}
+  // Recheck the ten indexed files after all optional enrichments and before upload.
+  verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
