@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
+  "sourceCommit": "aa4061d78bfcb7a8e35beb40898eb3d774ae0c7f",
   "pullRequests": [
     {
       "number": 85,
@@ -452,24 +452,34 @@
       "draft": false
     },
     {
-      "number": 578,
-      "title": "docs(mcp): réconcilier l’état de production 20944b6e05e3",
+      "number": 616,
+      "title": "[OSINT #529] Contrôler le manifeste enrichi et la reprise après #615",
       "state": "open",
-      "head": "mcp/docs-reconcile-20944b6e05e3844459fa04aab0412b41165fc7ee",
-      "headSha": "699610139a825c981c059791f570d836b3140ad6",
-      "updatedAt": "2026-12-24T16:47:22Z",
+      "head": "mcp/osint-529-publication-integrity",
+      "headSha": "a87bdf299cb51a5fdeb4e9509751a526636b0ba2",
+      "updatedAt": "2026-12-26T21:05:32Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 622,
+      "title": "docs(lab): #621 native continuity documentary foundation",
+      "state": "open",
+      "head": "lab/uew-methodology-621",
+      "headSha": "88ea57ad7712bfe117ce684856f4570532b799aa",
+      "updatedAt": "2026-12-27T04:23:23Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 46,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 28,
-    "observedAt": "2026-12-24T19:11:36Z"
+    "draftCount": 29,
+    "observedAt": "2026-12-27T17:09:12Z"
   }
 }

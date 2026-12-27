@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
-  "trackedCount": 326,
+  "sourceCommit": "aa4061d78bfcb7a8e35beb40898eb3d774ae0c7f",
+  "trackedCount": 340,
   "categories": {
     "root-documentation": 50,
     "canonical": 7,
     "migration-history": 7,
-    "documentation": 175,
+    "documentation": 189,
     "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
@@ -631,6 +631,62 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__AGENTS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__DECISIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__DOCUMENT_AUTHORITIES.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__EVIDENCE_INDEX.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__IMPLEMENTATION_PLAN.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__INTENTIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__MEMORY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__MISSION.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__ROADMAP.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SOURCE_OF_TRUTH.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SUIVI.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TASKS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TODO.md",
       "category": "documentation"
     },
     {

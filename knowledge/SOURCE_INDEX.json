@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
-  "sourceTree": "321162cfc53868331e580cc917b4acaeb03fd9c9",
+  "sourceCommit": "aa4061d78bfcb7a8e35beb40898eb3d774ae0c7f",
+  "sourceTree": "25cb7c387df2709b3578362b8eb1f2655899776b",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -94,9 +94,9 @@
     },
     {
       "path": ".mcp/function-cartography.json",
-      "sha": "ee55c8c9dc9a82dcbc88555ebda0c2b9f27dba08",
+      "sha": "56d5c78ff5b134d276b79250f2a6d2269ec47166",
       "mode": "100644",
-      "size": 184217
+      "size": 269684
     },
     {
       "path": ".mcp/github-first-operational-policy.json",
@@ -148,9 +148,9 @@
     },
     {
       "path": ".mcp/identity-policy.json",
-      "sha": "1b600bb32a35fc83e14c61b11668ae4413d82a1a",
+      "sha": "cd01982299d913565292844718bf64ce359564a5",
       "mode": "100644",
-      "size": 1585
+      "size": 3699
     },
     {
       "path": ".mcp/manifest.json",
@@ -172,9 +172,9 @@
     },
     {
       "path": ".mcp/provisioning-contracts.json",
-      "sha": "40439cd671b1485d1b69a2507bc03be390a331f6",
+      "sha": "9567521df8e74ff87f54899cd05cbe9c2a5f35ef",
       "mode": "100644",
-      "size": 41056
+      "size": 54379
     },
     {
       "path": ".mcp/server-map.json",
@@ -526,9 +526,9 @@
     },
     {
       "path": "PRODUCTION_STATE.json",
-      "sha": "528a552f39155fce58dd0eca4cc54794d87b800a",
+      "sha": "ceb1aa3e58e5d556821741e264e677a8ac816f41",
       "mode": "100644",
-      "size": 34436
+      "size": 34317
     },
     {
       "path": "PROJECT_BRIEF.md",
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "53488c65d4b8fc302d46b2d40189e129865982a7",
+      "sha": "61b124661299a1fe4ae655eb00778cfd877903e0",
       "mode": "100644",
-      "size": 349719
+      "size": 353609
     },
     {
       "path": "TASKS.md",
@@ -634,15 +634,15 @@
     },
     {
       "path": "data/github-accounts.json",
-      "sha": "76e03dc409b11a57a47d0f875e6d851900c832a1",
+      "sha": "8190e189ddd8fd217383220935987ed70b33e609",
       "mode": "100644",
-      "size": 960
+      "size": 945
     },
     {
       "path": "data/mcp-git-registry.json",
-      "sha": "5c13f76438369b99d8581945f077d41c2b65e36e",
+      "sha": "698bed45108f6c5dced8beb58be1809a5fc420f6",
       "mode": "100644",
-      "size": 11508
+      "size": 11598
     },
     {
       "path": "docker-compose.yml",
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "docs/governance/markdown-inventory.json",
-      "sha": "0e443d6961854fdda3657dc10ea70670169cd533",
+      "sha": "9e6f27b2c7b7eb70e7ec96ee86f4f03002320562",
       "mode": "100644",
-      "size": 44628
+      "size": 47509
     },
     {
       "path": "docs/governance/mcp-capability-requirements-index-20261202.json",
@@ -2083,6 +2083,90 @@
       "sha": "cf1ab3097165059d1c928fdfae37f25df47f2220",
       "mode": "100644",
       "size": 2853
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__AGENTS.md",
+      "sha": "42998ba2228df184d3e55f78f83b44e973b7eb24",
+      "mode": "100644",
+      "size": 695
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__CONTINUITY.md",
+      "sha": "04f64d4f48aa822bec052d0049763e8d370377a0",
+      "mode": "100644",
+      "size": 980
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__DECISIONS.md",
+      "sha": "f9604a0c05417837e9e19939fb30e40ef9a76653",
+      "mode": "100644",
+      "size": 966
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__DOCUMENT_AUTHORITIES.md",
+      "sha": "a5d2e81c7d1a4953e0e7fe3db8011446a0429907",
+      "mode": "100644",
+      "size": 718
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__EVIDENCE_INDEX.md",
+      "sha": "bef30672c3475d07cd2f0946ae6b9e8ee982e89e",
+      "mode": "100644",
+      "size": 978
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__IMPLEMENTATION_PLAN.md",
+      "sha": "e12eb4813b6894050010dd20f2789c57bc7eca53",
+      "mode": "100644",
+      "size": 4269
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__INTENTIONS.md",
+      "sha": "dbddb7781994cf16219dd370a81041d919e285e2",
+      "mode": "100644",
+      "size": 457
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__MEMORY.md",
+      "sha": "914f1ee0363f45d304101899dc201e9932f49eeb",
+      "mode": "100644",
+      "size": 699
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__MISSION.md",
+      "sha": "01c2a021c71f45aaa2290fe56461b59d4ad46e42",
+      "mode": "100644",
+      "size": 685
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__ROADMAP.md",
+      "sha": "e073707982ff599c3a0178b4d0d9a3d730b326f9",
+      "mode": "100644",
+      "size": 630
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SOURCE_OF_TRUTH.md",
+      "sha": "82c6b86bcd6d2df0535a98a4767a54fe1e290837",
+      "mode": "100644",
+      "size": 862
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SUIVI.md",
+      "sha": "905dc21c1909e48dad010db0c9bab783f2d8af38",
+      "mode": "100644",
+      "size": 612
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TASKS.md",
+      "sha": "311d2543a5c9478d3c06ec36f27d28e58b64b3e4",
+      "mode": "100644",
+      "size": 682
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TODO.md",
+      "sha": "63bf88923a23be32a3b0675373d47a2dddacb550",
+      "mode": "100644",
+      "size": 452
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__AGENTS.md",
@@ -3190,9 +3274,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "3b4465147864fdaf0194499ab38dd9f6817f6df9",
+      "sha": "f48495ad68588eacd418bd267745d938dae2fbc1",
       "mode": "100644",
-      "size": 59705
+      "size": 60460
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -3405,16 +3489,28 @@
       "size": 5249
     },
     {
-      "path": "src/currentState/service.ts",
-      "sha": "c2ae55f7953cda602f40789644c56a33d6e374ba",
+      "path": "src/currentState/capabilityGroups.ts",
+      "sha": "0f67943ef3b06f03d71d3ea81529d7794e610f5c",
       "mode": "100644",
-      "size": 12710
+      "size": 17313
+    },
+    {
+      "path": "src/currentState/service.ts",
+      "sha": "782d78bbb374d9f419f48eb617ba6103db07fd31",
+      "mode": "100644",
+      "size": 13130
     },
     {
       "path": "src/currentState/toolCatalog.ts",
       "sha": "61e2a17831467a08dbc42e15cdb1f40cd317030f",
       "mode": "100644",
       "size": 8607
+    },
+    {
+      "path": "src/currentState/traceEvidenceInventory.ts",
+      "sha": "db38f32bc73666ef6e3674cdd4e2964eaf1f4705",
+      "mode": "100644",
+      "size": 7355
     },
     {
       "path": "src/deploy/documentaryRuntimeEvidence.ts",
@@ -3490,9 +3586,15 @@
     },
     {
       "path": "src/github/connection.ts",
-      "sha": "687c97c14f7d293a01a7bb8302df95607fcb2354",
+      "sha": "ab31e218bb0ea085009ccf225aac859fb77b1f7c",
       "mode": "100644",
-      "size": 17679
+      "size": 17690
+    },
+    {
+      "path": "src/github/controlOwner.ts",
+      "sha": "d7a7cb01e88a519784769b34abff258cd9ca7fb0",
+      "mode": "100644",
+      "size": 1851
     },
     {
       "path": "src/github/credentialAccessProjection.ts",
@@ -3532,15 +3634,15 @@
     },
     {
       "path": "src/github/identityPolicy.ts",
-      "sha": "80e15d7b84ecda925ccfc37bb05282e5e50bb510",
+      "sha": "fdee3437acdadb3c6107a53b7d2d7f02ef1e05d4",
       "mode": "100644",
-      "size": 4428
+      "size": 4737
     },
     {
       "path": "src/github/identityResolution.ts",
-      "sha": "dc2b7cc9a5d261389e48a22de5980122388e84c0",
+      "sha": "22abb0b85835dc621d73d40b096a3e5fb585bf83",
       "mode": "100644",
-      "size": 10203
+      "size": 12107
     },
     {
       "path": "src/github/installationCapabilityReadiness.ts",
@@ -3609,6 +3711,12 @@
       "size": 5065
     },
     {
+      "path": "src/governance/boundedTraceContext.ts",
+      "sha": "0724893f9864943eb02d9408e5fd09ea9d5ebd64",
+      "mode": "100644",
+      "size": 3290
+    },
+    {
       "path": "src/governance/branchGovernance.ts",
       "sha": "4aedf24da4e9b54b9da5d1b4235790b92d6c6d43",
       "mode": "100644",
@@ -3675,6 +3783,12 @@
       "size": 8842
     },
     {
+      "path": "src/governance/oauthWriteScopeEnforcement.ts",
+      "sha": "b758a6dab22a23c0562d16e75241d89802ebfa59",
+      "mode": "100644",
+      "size": 2962
+    },
+    {
       "path": "src/governance/operationalDecision.ts",
       "sha": "aa8e47f6ebc7722b164424330053a0829b2a70b6",
       "mode": "100644",
@@ -3691,6 +3805,12 @@
       "sha": "a059aa8f05f0b43a17a016e7cdd015939d7fc3e1",
       "mode": "100644",
       "size": 15330
+    },
+    {
+      "path": "src/governance/resourceClassification.ts",
+      "sha": "d93f74034d75edd70dc500b789080e51a40d0a09",
+      "mode": "100644",
+      "size": 3833
     },
     {
       "path": "src/governance/scopedWriteGate.ts",
@@ -3885,6 +4005,12 @@
       "size": 513
     },
     {
+      "path": "src/infrastructure/resourceClassification.ts",
+      "sha": "db2d54f3cc5fd2562eec377ebd6f518a575a749d",
+      "mode": "100644",
+      "size": 2955
+    },
+    {
       "path": "src/infrastructureLifecycle/backupAutomation.ts",
       "sha": "2373ffd4bac322cea769c45bff32c07ba746d199",
       "mode": "100644",
@@ -3931,6 +4057,12 @@
       "sha": "41c3b46bc5c500803cf926ada3a53fb35bea3958",
       "mode": "100644",
       "size": 10569
+    },
+    {
+      "path": "src/infrastructureLifecycle/scriptCatalog.ts",
+      "sha": "df7bac6b8bd40cc7bc11af1fcbb8d9542b44d5f9",
+      "mode": "100644",
+      "size": 5942
     },
     {
       "path": "src/infrastructureLifecycle/scriptRevision.ts",
@@ -4012,9 +4144,9 @@
     },
     {
       "path": "src/oauth.ts",
-      "sha": "63577e4ac06a8ff7707481292bde320092f110cc",
+      "sha": "d3187b7eeadfcf06c8820f241ee7d4196bb167aa",
       "mode": "100644",
-      "size": 31964
+      "size": 32709
     },
     {
       "path": "src/oauthAuthorizationCodes.ts",
@@ -4372,9 +4504,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "f9685358788b4e1b4ea7750018f9c05f9ee7161b",
+      "sha": "4d68f1b157945bf2672195fec61be5eabde691bc",
       "mode": "100644",
-      "size": 53751
+      "size": 55423
     },
     {
       "path": "src/ssh/client.ts",
@@ -4443,6 +4575,12 @@
       "size": 4428
     },
     {
+      "path": "src/tools/boundedTrace.ts",
+      "sha": "114cc83920ec2417f4f5c7c19100f730e29c09e0",
+      "mode": "100644",
+      "size": 2536
+    },
+    {
       "path": "src/tools/cleanupCacheFunds.ts",
       "sha": "a6ba9a4651c3c3e2db9a696ee9058160faceae38",
       "mode": "100644",
@@ -4462,9 +4600,9 @@
     },
     {
       "path": "src/tools/durableAccounts.ts",
-      "sha": "cdaef4a2ff9611b44b68083594004c4925bad1cc",
+      "sha": "de0864d3e86901af115cd2513fb02efe6fb2c70f",
       "mode": "100644",
-      "size": 50923
+      "size": 56570
     },
     {
       "path": "src/tools/e2Activation.ts",
@@ -4491,6 +4629,30 @@
       "size": 488
     },
     {
+      "path": "src/tools/ggccCoverage.ts",
+      "sha": "7c7b76a52e07174017aec3310f805b7a2447cbb4",
+      "mode": "100644",
+      "size": 4136
+    },
+    {
+      "path": "src/tools/gitBranchCommitCapability.ts",
+      "sha": "95618d5abf16fdcd632ebcc4b9ce2294894e8c0c",
+      "mode": "100644",
+      "size": 4699
+    },
+    {
+      "path": "src/tools/gitReadCapability.ts",
+      "sha": "ac9267ee565498250962a191ed5977dc3582ff23",
+      "mode": "100644",
+      "size": 9136
+    },
+    {
+      "path": "src/tools/gitSyncCapability.ts",
+      "sha": "12778fa40233236107fa3977e198e87ac5b1aa2e",
+      "mode": "100644",
+      "size": 6282
+    },
+    {
       "path": "src/tools/githubAuthorization.ts",
       "sha": "fb0592500fa340665e323f37e1e906878768a15f",
       "mode": "100644",
@@ -4498,9 +4660,9 @@
     },
     {
       "path": "src/tools/githubControlPlaneRead.ts",
-      "sha": "c5e628e7fd007b50592a50a97e0693a5da388872",
+      "sha": "f24fb704f03f889861976bcec9246f24de2d54ca",
       "mode": "100644",
-      "size": 19927
+      "size": 46323
     },
     {
       "path": "src/tools/githubInventory.ts",
@@ -4510,9 +4672,9 @@
     },
     {
       "path": "src/tools/githubLifecycle.ts",
-      "sha": "201236ae9c97776f0dde33010965d4c28bf97791",
+      "sha": "67cbbf8d0a0a5fcef327aceb5eb8ca5a3e23701b",
       "mode": "100644",
-      "size": 22821
+      "size": 55500
     },
     {
       "path": "src/tools/githubProjectAccess.ts",
@@ -4606,15 +4768,33 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "sha": "50e029a64136f6a34fc3f17b245472c99b1baad9",
+      "sha": "9e6722599e7e3f6eba78aac869be29c2dc73b638",
       "mode": "100644",
-      "size": 35897
+      "size": 35907
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
       "sha": "fa08aa18049f37085ff13cb52921b446652fbf39",
       "mode": "100644",
       "size": 6194
+    },
+    {
+      "path": "src/tools/oauthCorrelation.ts",
+      "sha": "767d450894fcda7e6fe9ebc58e5014ee86d01398",
+      "mode": "100644",
+      "size": 4154
+    },
+    {
+      "path": "src/tools/oauthWriteScope.ts",
+      "sha": "5dffd901db1bd11dc4f3e031778e9a68d891f6bc",
+      "mode": "100644",
+      "size": 1400
+    },
+    {
+      "path": "src/tools/observability.ts",
+      "sha": "b5b25f8cbc44ecb5215e351737c27b1f708cc756",
+      "mode": "100644",
+      "size": 1823
     },
     {
       "path": "src/tools/pleskProvisioning.ts",
@@ -4624,15 +4804,21 @@
     },
     {
       "path": "src/tools/readOnly.ts",
-      "sha": "a37e56d525d29c4f21fbac4655e70cabad6740d9",
+      "sha": "276708ddcb0ba91d9ae7eaefe91052df0a352113",
       "mode": "100644",
-      "size": 8820
+      "size": 9836
     },
     {
       "path": "src/tools/registrationPolicy.ts",
-      "sha": "06c76dab421aa48ebbe8fc5db194bc5d8b9a29b4",
+      "sha": "563672235c0c76889e5ad94a3ef3ffd7cbd5d048",
       "mode": "100644",
-      "size": 2300
+      "size": 2937
+    },
+    {
+      "path": "src/tools/resourceClassificationTools.ts",
+      "sha": "ae4c9ccfb07df03afb1e78b3c99c964b349117d2",
+      "mode": "100644",
+      "size": 1656
     },
     {
       "path": "src/tools/runtimeAttestation.ts",
@@ -4666,9 +4852,15 @@
     },
     {
       "path": "src/tools/writeScoped.ts",
-      "sha": "acf08c61e6a7bfa9c13540c5f5e5d6fc439a96b9",
+      "sha": "a37c736daf6f4b87bd811320fe4201167fb9f291",
       "mode": "100644",
-      "size": 14989
+      "size": 15094
+    },
+    {
+      "path": "src/tracing/boundedTraceContext.ts",
+      "sha": "3493fd7ee29a9680f1e485627a1bb3a558fd093b",
+      "mode": "100644",
+      "size": 2639
     },
     {
       "path": "src/web/admissionCatalogue.ts",
@@ -4683,10 +4875,52 @@
       "size": 7399
     },
     {
+      "path": "src/web/cockpitDeployments.ts",
+      "sha": "212804bc8821d919f9d723c0cbcade8981b54c4c",
+      "mode": "100644",
+      "size": 3077
+    },
+    {
       "path": "src/web/cockpitExplorers.ts",
       "sha": "46603e09336ea4829784ab616c6a9a1663f19795",
       "mode": "100644",
       "size": 8079
+    },
+    {
+      "path": "src/web/cockpitIam.ts",
+      "sha": "86129f6bb2fdec7fd237fe38d9309d692d888698",
+      "mode": "100644",
+      "size": 8519
+    },
+    {
+      "path": "src/web/cockpitInfra.ts",
+      "sha": "81de9762aac4cda99fc818f295877cc8c0229c93",
+      "mode": "100644",
+      "size": 3895
+    },
+    {
+      "path": "src/web/cockpitObservability.ts",
+      "sha": "f427da05de91dd48b65dad1661bb7c864bc9d79b",
+      "mode": "100644",
+      "size": 5512
+    },
+    {
+      "path": "src/web/cockpitPrCi.ts",
+      "sha": "ad7795a3c9edb667ffe3eddf353a9bdf3df4b180",
+      "mode": "100644",
+      "size": 3093
+    },
+    {
+      "path": "src/web/cockpitProgram.ts",
+      "sha": "17081623cfa65514e43190ef2ea3485dd7a9cfe1",
+      "mode": "100644",
+      "size": 5049
+    },
+    {
+      "path": "src/web/cockpitProjectReality.ts",
+      "sha": "f8320885f01711f7b0f51c06c37ae90dd5068c08",
+      "mode": "100644",
+      "size": 2298
     },
     {
       "path": "src/web/cockpitRoutes.ts",
@@ -4696,9 +4930,15 @@
     },
     {
       "path": "src/web/cockpitShell.ts",
-      "sha": "6c9086e97c218225e42ba709ae4d0a55d4d262fc",
+      "sha": "65cae1de1e7927f754b337f026423ddf70becb8a",
       "mode": "100644",
-      "size": 9895
+      "size": 15145
+    },
+    {
+      "path": "src/web/cockpitToolInspector.ts",
+      "sha": "1711a772240fda2abbb6e199a739cebe94d208e0",
+      "mode": "100644",
+      "size": 2873
     },
     {
       "path": "src/web/consoleUi.ts",
@@ -4755,6 +4995,12 @@
       "size": 14864
     },
     {
+      "path": "tests/boundedTraceContext.test.ts",
+      "sha": "f5360872db06f1ce066e6881d3044965171dd090",
+      "mode": "100644",
+      "size": 2654
+    },
+    {
       "path": "tests/candidateContinuity.test.ts",
       "sha": "6574e6567d04b87510fbf29135b5cd17654078cc",
       "mode": "100644",
@@ -4771,6 +5017,12 @@
       "sha": "95f89113b933af370ce0056da990b64a04ec55c2",
       "mode": "100644",
       "size": 3530
+    },
+    {
+      "path": "tests/capabilityGroups.test.ts",
+      "sha": "43ba1003ba7bfaaf0d5254d22425c33e873e5806",
+      "mode": "100644",
+      "size": 2601
     },
     {
       "path": "tests/cleanupCacheFunds.test.ts",
@@ -4845,16 +5097,64 @@
       "size": 12640
     },
     {
+      "path": "tests/cockpitDeployments.test.ts",
+      "sha": "e7ca27379b5b1773338e7d974ae4f05a9b57b0c5",
+      "mode": "100644",
+      "size": 2293
+    },
+    {
       "path": "tests/cockpitExplorers.test.ts",
       "sha": "3b559a8748e503e6e4105205a5b8feb71df2ed23",
       "mode": "100644",
       "size": 5410
     },
     {
+      "path": "tests/cockpitIam.test.ts",
+      "sha": "3aa60328088bc2bae4326e000b86ec1db6934dce",
+      "mode": "100644",
+      "size": 3457
+    },
+    {
+      "path": "tests/cockpitInfra.test.ts",
+      "sha": "b462f14eec25714d3824da342cf68f768368ff0e",
+      "mode": "100644",
+      "size": 2730
+    },
+    {
+      "path": "tests/cockpitObservability.test.ts",
+      "sha": "8e62e2b26f0ae524f4bb8b76eeb331ac1b908916",
+      "mode": "100644",
+      "size": 2417
+    },
+    {
+      "path": "tests/cockpitPrCi.test.ts",
+      "sha": "457487fa27f7b098aa09b8d95e23104f85ec8cf8",
+      "mode": "100644",
+      "size": 2104
+    },
+    {
+      "path": "tests/cockpitProgram.test.ts",
+      "sha": "83f395a12d8786949096a5941da4d9dcd9001c10",
+      "mode": "100644",
+      "size": 2008
+    },
+    {
+      "path": "tests/cockpitProjectReality.test.ts",
+      "sha": "63e9e21b26aa2f0f05ee19754e97254732a36781",
+      "mode": "100644",
+      "size": 1742
+    },
+    {
       "path": "tests/cockpitShell.test.ts",
       "sha": "2061cd6628b30402a7e2e6b5135b9211b1da955d",
       "mode": "100644",
       "size": 5706
+    },
+    {
+      "path": "tests/cockpitToolInspector.test.ts",
+      "sha": "587d4c35cbc485e0682e35678eaddbffeb1875d2",
+      "mode": "100644",
+      "size": 1501
     },
     {
       "path": "tests/connectConsent.test.ts",
@@ -5271,6 +5571,24 @@
       "size": 2758
     },
     {
+      "path": "tests/ggccCoverage.test.ts",
+      "sha": "0fc062e418804869ed844e0a97fada2e95fddd65",
+      "mode": "100644",
+      "size": 4218
+    },
+    {
+      "path": "tests/gitBranchCommitCapability.test.ts",
+      "sha": "39663d674550d427b9f54d4e519576a701176689",
+      "mode": "100644",
+      "size": 2907
+    },
+    {
+      "path": "tests/gitReadCapability.test.ts",
+      "sha": "6e47709f223b2fdaa594e19c16a9dff20701ca2a",
+      "mode": "100644",
+      "size": 2990
+    },
+    {
       "path": "tests/gitRegistryProjectCompatibility.test.ts",
       "sha": "b6d09775e8327a31df596ebe9beae19fc997be4a",
       "mode": "100644",
@@ -5295,6 +5613,12 @@
       "size": 6049
     },
     {
+      "path": "tests/gitSyncCapability.test.ts",
+      "sha": "79d43ac0e8f04af0848ecc11d1b63e681a4c844f",
+      "mode": "100644",
+      "size": 3630
+    },
+    {
       "path": "tests/githubAppInstallationToken.test.ts",
       "sha": "45834b5acf29d1f11957144f1870ca75656f352d",
       "mode": "100644",
@@ -5313,10 +5637,28 @@
       "size": 15254
     },
     {
+      "path": "tests/githubControlDurableOwner.test.ts",
+      "sha": "1efadb62ae9cc1b8c9ebbc6a451fb87625e5a156",
+      "mode": "100644",
+      "size": 12744
+    },
+    {
+      "path": "tests/githubControlOwnerResolution.test.ts",
+      "sha": "8db12d6c75ef77f7e933818623f47a94c35c7954",
+      "mode": "100644",
+      "size": 1984
+    },
+    {
       "path": "tests/githubControlPlaneReadComplements.test.ts",
       "sha": "b61d6c8ea692fa16cf66bbdac49d8cd65439d69a",
       "mode": "100644",
       "size": 8208
+    },
+    {
+      "path": "tests/githubControlRegistry.test.ts",
+      "sha": "ae5b4da45abfe3aed81dc632bd4c37759550fbda",
+      "mode": "100644",
+      "size": 6356
     },
     {
       "path": "tests/githubCredentialAccessProjection.test.ts",
@@ -5332,9 +5674,9 @@
     },
     {
       "path": "tests/githubIdentityResolution.test.ts",
-      "sha": "a4c4d0636f62b039a9c4289d8f3139ea05570453",
+      "sha": "04366b5f8839373e8d6812776c70faec788ae5b8",
       "mode": "100644",
-      "size": 18054
+      "size": 24969
     },
     {
       "path": "tests/githubInstallationCapabilityReadiness.test.ts",
@@ -5344,9 +5686,9 @@
     },
     {
       "path": "tests/githubLifecycleControl.test.ts",
-      "sha": "bb3b411b81f5c7b09b0ae3a1d0de27aec54edbaa",
+      "sha": "94718b6900c93f119ae0f4f43bb8d46e003cd2bf",
       "mode": "100644",
-      "size": 20107
+      "size": 20635
     },
     {
       "path": "tests/githubOidc.test.ts",
@@ -5511,6 +5853,12 @@
       "size": 13649
     },
     {
+      "path": "tests/governedRepoCreation.test.ts",
+      "sha": "75cb181125311c4bcd635cba4434ff7f2ec99fb6",
+      "mode": "100644",
+      "size": 2803
+    },
+    {
       "path": "tests/governedSessionService.test.ts",
       "sha": "fdb888baa423c669d5aa8fb6b3973668cf310ad5",
       "mode": "100644",
@@ -5662,9 +6010,9 @@
     },
     {
       "path": "tests/gwcGithubCapabilitySplit.test.ts",
-      "sha": "b4c91a60d59e8fc6727f26972af8674301a31e46",
+      "sha": "0c1dafb0e568c9b6100f6738100dd8870a5c62a6",
       "mode": "100644",
-      "size": 4547
+      "size": 5830
     },
     {
       "path": "tests/helpers/captureToolContracts.ts",
@@ -5794,9 +6142,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "30c4b32242f6559a49139b6d04c4b7bc6d2b0e6b",
+      "sha": "32685457dc2d659a597128682253b85934beab4f",
       "mode": "100644",
-      "size": 47599
+      "size": 48669
     },
     {
       "path": "tests/liveStateCollectors.test.ts",
@@ -5950,9 +6298,9 @@
     },
     {
       "path": "tests/missionContinuityTool.test.ts",
-      "sha": "19e13015ab1698fac3dc0752d9b8f5e36b128834",
+      "sha": "d0c432552ad149d312d99d3028bde29d593a3178",
       "mode": "100644",
-      "size": 40985
+      "size": 42105
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
@@ -5997,6 +6345,12 @@
       "size": 1588
     },
     {
+      "path": "tests/oauthCorrelation.test.ts",
+      "sha": "9ec925e5924822fde46bf179116284e06400e9f5",
+      "mode": "100644",
+      "size": 3733
+    },
+    {
       "path": "tests/oauthCorrelationInventory.test.ts",
       "sha": "206324cf1c5b7ebcca0ce2d191310453a4f55b04",
       "mode": "100644",
@@ -6025,6 +6379,12 @@
       "sha": "ffdaf46068e47f31664ff9a611819e4a4f658ecb",
       "mode": "100644",
       "size": 7321
+    },
+    {
+      "path": "tests/oauthWriteScopeEnforcement.test.ts",
+      "sha": "95edc5c58fc7b130e26fefcd88dada10cbcb5714",
+      "mode": "100644",
+      "size": 3708
     },
     {
       "path": "tests/observeGithubReviewAndCi.test.ts",
@@ -6171,6 +6531,12 @@
       "size": 12050
     },
     {
+      "path": "tests/prWriteExtensions.test.ts",
+      "sha": "3c7338363eefc8d2c90cb18cd2630b53206aa23a",
+      "mode": "100644",
+      "size": 3934
+    },
+    {
       "path": "tests/programBacklogAutomation.test.ts",
       "sha": "3383963e2ce5ac886867d5b0f7287406af1dbb44",
       "mode": "100644",
@@ -6309,6 +6675,12 @@
       "size": 7128
     },
     {
+      "path": "tests/resourceClassification.test.ts",
+      "sha": "62661092240142edcb4146041d46dd00b15bd6a2",
+      "mode": "100644",
+      "size": 2940
+    },
+    {
       "path": "tests/resumeOwnedFirstClaim.test.ts",
       "sha": "fd5a7df58731c8c42ea738a438b58e1088adc323",
       "mode": "100644",
@@ -6355,6 +6727,12 @@
       "sha": "8aabf4e5b8c3b01d1c8e04e29783a05403e3ede2",
       "mode": "100644",
       "size": 12970
+    },
+    {
+      "path": "tests/scriptCatalog.test.ts",
+      "sha": "5707e74bb07ade15ea4088b3a49a7f5b94800678",
+      "mode": "100644",
+      "size": 6293
     },
     {
       "path": "tests/servedDomainObservation.test.ts",
@@ -6439,6 +6817,12 @@
       "sha": "2f75c9da20c909dc9cf520b655143eecf2b566fd",
       "mode": "100644",
       "size": 1448
+    },
+    {
+      "path": "tests/traceEvidenceInventory.test.ts",
+      "sha": "8dbeae23870415c533f62e7f50062bbca11cefaa",
+      "mode": "100644",
+      "size": 3323
     },
     {
       "path": "tests/unifiedOperationalWorkState.test.ts",

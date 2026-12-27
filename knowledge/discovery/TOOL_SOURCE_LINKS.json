@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "9fb390c2f4a59cbf493677c705b097c1c6a0e9b2",
+  "sourceCommit": "aa4061d78bfcb7a8e35beb40898eb3d774ae0c7f",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
-  "scannedFiles": 242,
+  "scannedFiles": 268,
   "unreadableFiles": [],
   "additionalResolvedConstantFiles": [
     "src/infrastructureLifecycle/service.ts"
@@ -89,7 +89,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 86
+          "line": 95
         }
       ],
       "refreshed": true
@@ -99,7 +99,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 87
+          "line": 96
         }
       ],
       "refreshed": true
@@ -159,7 +159,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 104
+          "line": 113
         }
       ],
       "refreshed": true
@@ -169,7 +169,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 435
+          "line": 436
         }
       ],
       "refreshed": true
@@ -179,7 +179,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 428
+          "line": 429
         }
       ],
       "refreshed": true
@@ -207,7 +207,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 92
+          "line": 101
         }
       ],
       "refreshed": true
@@ -217,7 +217,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 93
+          "line": 102
         }
       ],
       "refreshed": true
@@ -227,7 +227,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 394
+          "line": 395
         }
       ],
       "refreshed": true
@@ -237,7 +237,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 45
+          "line": 54
         }
       ],
       "refreshed": true
@@ -247,7 +247,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 295
+          "line": 296
         }
       ],
       "refreshed": true
@@ -257,7 +257,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 421
+          "line": 422
         }
       ],
       "refreshed": true
@@ -267,7 +267,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 313
+          "line": 314
         }
       ],
       "refreshed": true
@@ -287,7 +287,7 @@
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 222
+          "line": 226
         }
       ],
       "refreshed": true
@@ -385,6 +385,17 @@
       "refreshed": false
     },
     {
+      "name": "github_get_branch_protection",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 867
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
       "name": "github_get_branch_state",
       "locations": [
         {
@@ -395,11 +406,22 @@
       "refreshed": true
     },
     {
+      "name": "github_get_collaborators",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 1060
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
       "name": "github_get_commit_checks",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 259
+          "line": 269
         }
       ],
       "refreshed": true
@@ -409,7 +431,7 @@
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 213
+          "line": 215
         }
       ],
       "refreshed": true
@@ -419,7 +441,7 @@
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 281
+          "line": 293
         }
       ],
       "refreshed": true
@@ -429,17 +451,138 @@
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 527
+          "line": 665
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_environment_secrets_names",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 727
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_environment_variables",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 706
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_environments",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 685
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_issue_comments",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 955
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_issue_detail",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 930
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_issues",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 905
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_job_logs",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 837
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_labels",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 1018
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_milestones",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 1035
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_organization_state",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 1084
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_pull_request_files",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 975
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_pull_request_reviews",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 241
+          "line": 249
         }
       ],
       "refreshed": true
@@ -449,37 +592,81 @@
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 233
+          "line": 239
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_release_detail",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 633
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_releases",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 509
+          "line": 613
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_repository_secrets_names",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 768
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_repository_state",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 199
+          "line": 197
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_repository_topics",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 895
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_repository_variables",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 751
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_required_checks",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 390
+          "line": 406
         }
       ],
       "refreshed": true
@@ -495,41 +682,96 @@
       "refreshed": false
     },
     {
+      "name": "github_get_ruleset_detail",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 515
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
       "name": "github_get_rulesets",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 475
+          "line": 495
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_teams",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 996
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_tree",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 335
+          "line": 349
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_webhook_deliveries",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 588
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
+      "name": "github_get_webhook_detail",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 558
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_webhooks",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 493
+          "line": 540
         }
       ],
       "refreshed": true
+    },
+    {
+      "name": "github_get_workflow_run_detail",
+      "locations": [
+        {
+          "path": "src/tools/githubControlPlaneRead.ts",
+          "line": 788
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
     },
     {
       "name": "github_get_workflow_runs",
       "locations": [
         {
           "path": "src/tools/githubControlPlaneRead.ts",
-          "line": 449
+          "line": 467
         }
       ],
       "refreshed": true
@@ -945,7 +1187,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 101
+          "line": 110
         }
       ],
       "refreshed": true
@@ -955,7 +1197,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 102
+          "line": 111
         }
       ],
       "refreshed": true
@@ -965,7 +1207,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 95
+          "line": 104
         }
       ],
       "refreshed": true
@@ -975,7 +1217,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 96
+          "line": 105
         }
       ],
       "refreshed": true
@@ -985,7 +1227,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 98
+          "line": 107
         }
       ],
       "refreshed": true
@@ -995,7 +1237,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 99
+          "line": 108
         }
       ],
       "refreshed": true
@@ -1699,7 +1941,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 43
+          "line": 52
         }
       ],
       "refreshed": true
@@ -1719,7 +1961,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 89
+          "line": 98
         }
       ],
       "refreshed": true
@@ -1729,7 +1971,7 @@
       "locations": [
         {
           "path": "src/tools/readOnly.ts",
-          "line": 90
+          "line": 99
         }
       ],
       "refreshed": true
@@ -1797,7 +2039,7 @@
       "locations": [
         {
           "path": "src/tools/writeScoped.ts",
-          "line": 304
+          "line": 305
         }
       ],
       "refreshed": true
@@ -2016,8 +2258,8 @@
     }
   ],
   "toolCounts": {
-    "total": 172,
-    "refreshedByPublisher": 71,
+    "total": 194,
+    "refreshedByPublisher": 93,
     "preservedFromPrevious": 101
   }
 }
