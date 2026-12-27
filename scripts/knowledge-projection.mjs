@@ -1,4 +1,5 @@
 // Global knowledge: public-source adapter of the existing Current State collector.
+import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowledge-publication-integrity.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,realpathSync} from 'node:fs';
@@ -106,7 +107,7 @@ export function buildBundle({head,treeSha,tree,evidence,standalone,http,syntax=[
   const openPrs=prs.filter(p=>p.state==='open');
   const workPullRequests=openPrs.map(p=>{check(validNumber(p.number)&&SHA.test(p.head?.sha),'WORK_PR_INVALID');return {number:p.number,title:typeof p.title==='string'?p.title:'',state:'open',head:typeof p.head?.ref==='string'?p.head.ref:'unknown',headSha:p.head.sha,updatedAt:timeOrNull(p.updated_at),base:typeof p.base?.ref==='string'?p.base.ref:'unknown',draft:p.draft===true};}).sort((a,b)=>a.number-b.number);
   const targetBranches=[...new Set(workPullRequests.map(p=>p.base))].sort(cmp);
-  const stableDate=commitDate?new Date(commitDate).toISOString().replace(/\.\d+Z$/,'Z'):new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  const stableDate=observationTime(commitDate,workPullRequests);
   const workContext={sourceCommit:head,pullRequests:workPullRequests,coverage:{openPullRequests:workPullRequests.length,targetBranches,draftCount:workPullRequests.filter(p=>p.draft).length,observedAt:stableDate}};
   check(history.length<=10000&&history.every(h=>SHA.test(h)),'HISTORY_INVALID');
   const continuity=files.filter(e=>/__(CONTINUITY|MISSION|MANDATE|ROADMAP|IMPLEMENTATION_PLAN|DOCUMENT_AUTHORITIES)\.md$/.test(e.path)).map(e=>({id:e.path.split('/').at(-1).split('__')[0],kind:e.path.split('__').at(-1).replace('.md',''),path:e.path,sha:e.sha}));
@@ -509,8 +510,12 @@ async function publish(output){
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
   // Merge TOOL_SOURCE_LINKS with existing published version to preserve tools not detected by regex
   const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
-  const tslBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/TOOL_SOURCE_LINKS.json');
-  if(tslBlob&&SHA.test(tslBlob.sha)&&out['discovery/TOOL_SOURCE_LINKS.json']){try{const raw=await api('/git/blobs/'+tslBlob.sha);if(raw.content){const prev=JSON.parse(Buffer.from(raw.content,'base64').toString('utf8'));const curr=JSON.parse(out['discovery/TOOL_SOURCE_LINKS.json']);const merged=mergeToolSourceLinks(prev,curr);out['discovery/TOOL_SOURCE_LINKS.json']=json(merged);}}catch(e){console.error('TOOL_SOURCE_LINKS_MERGE_FAILED',e.message||'UNKNOWN');}}
+  const previousSha=previousToolLinks(prevTree);
+  if(previousSha){
+    const raw=await api('/git/blobs/'+previousSha);
+    const sealed=finalizeToolSourceLinks(out,raw,previousSha,{verifyBundle,mergeToolSourceLinks});
+    Object.assign(out,sealed);
+  }
   // Merge README with existing published version to preserve historical sections
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
@@ -528,6 +533,8 @@ async function publish(output){
   if(queryJs&&mermaidResult.status==='OK'){const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;const r=exp?.framework?.identityAndTracking;if(r?.resume){const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';const cpStatus=r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO';let p=queryJs.replace(/"CP-004 recette et enrichissement"/g,JSON.stringify(cpLabel));const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');p=p.replace(new RegExp(esc(JSON.stringify(cpLabel))+',"(?:TO_DO|PENDING)"'),JSON.stringify(cpLabel)+',"'+cpStatus+'"');if(p!==queryJs){out['discovery/query.mjs']=p;console.log('QUERY_MJS_CHECKPOINT_LABEL_PATCHED');}}}
   const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
   if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}
+  // Recheck the ten indexed files after all optional enrichments and before upload.
+  verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
   const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
