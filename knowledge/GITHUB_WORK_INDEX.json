@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6cd32cf5bde995b6788dd2cad40c75cd0620c9e2",
+  "sourceCommit": "8aa0a7af724e84df6a09747672b8ec21c3d49405",
   "prs": [
     {
       "number": 1,
@@ -4257,6 +4257,15 @@
       "updatedAt": "2026-12-27T22:41:34Z",
       "head": "ca26136ddeb8e68fb58514e91fcc64deeb5c242e",
       "url": "https://github.com/Patricked-code/MCP/pull/628"
+    },
+    {
+      "number": 629,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-27T22:49:27Z",
+      "updatedAt": "2026-12-27T22:49:27Z",
+      "head": "5f7f0a4349eb6a6e74ab67c0a445d94fd5383e8d",
+      "url": "https://github.com/Patricked-code/MCP/pull/629"
     }
   ],
   "issues": [
@@ -5251,7 +5260,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T22:28:37Z",
+      "updatedAt": "2026-12-27T22:46:42Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5657,7 +5666,7 @@
     },
     {
       "name": "main",
-      "sha": "6cd32cf5bde995b6788dd2cad40c75cd0620c9e2",
+      "sha": "8aa0a7af724e84df6a09747672b8ec21c3d49405",
       "protected": true
     },
     {
@@ -6793,6 +6802,11 @@
     {
       "name": "mcp/onboarding-engine-spec-20260708",
       "sha": "c4baaddf8da02bee2e8c5a8f4a58334b11658df3",
+      "protected": false
+    },
+    {
+      "name": "mcp/osint-529-documentary-impact",
+      "sha": "5f7f0a4349eb6a6e74ab67c0a445d94fd5383e8d",
       "protected": false
     },
     {

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "6cd32cf5bde995b6788dd2cad40c75cd0620c9e2",
-  "sourceTree": "2cbd6a08210e1d813bde499442a1dae39052b404",
+  "sourceCommit": "8aa0a7af724e84df6a09747672b8ec21c3d49405",
+  "sourceTree": "e3569efd49821be048502f260850deaccaa4aece",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3214,9 +3214,9 @@
     },
     {
       "path": "scripts/documentary-hierarchy.mjs",
-      "sha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
+      "sha": "f57bbc76c4b23108bee5cd881b029b5fded2b7e9",
       "mode": "100644",
-      "size": 37909
+      "size": 38713
     },
     {
       "path": "scripts/documentary-loopback-publisher.mjs",
@@ -5344,9 +5344,9 @@
     },
     {
       "path": "tests/documentaryHierarchy.test.ts",
-      "sha": "bc269b8e4d226f9aea900f31675ffbedf80de3b1",
+      "sha": "614cc4865a55a244f7016b163bce5aa79de529df",
       "mode": "100644",
-      "size": 23178
+      "size": 24424
     },
     {
       "path": "tests/documentaryLoopback.test.ts",
