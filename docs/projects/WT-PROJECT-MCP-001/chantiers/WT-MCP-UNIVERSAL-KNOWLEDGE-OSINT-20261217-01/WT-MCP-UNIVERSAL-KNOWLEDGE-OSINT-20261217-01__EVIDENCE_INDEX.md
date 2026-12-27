@@ -98,3 +98,18 @@
 | mcp_rejoin_continuity | Continuity resolution | PARTIAL | 14 docs VERIFIED, 6 checkpoints, 2 decisions |
 | CP-009 | Pre-delivery status | GitHub #529 | Posted, ID 7860842719 |
 | Publisher analysis | Cold-start path | scripts/knowledge-projection.mjs | 5 OSINT docs match CONTINUITY_INDEX pattern |
+
+## Cartographie des compléments du 27 décembre 2026
+
+[Instruction](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750) et [recette CP-070](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515). Chaque suffixe NN ci-dessous identifie le plan `PLAN-NN` et le travail logique `WORK-529-20261227-NN` sous le préfixe du chantier. Les plans 10 et 11 restent inchangés.
+
+| Plans | Source | Contrôle et limites |
+| --- | --- | --- |
+| 00, 01, 02 | [Registres](https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md), [schéma UTL](https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql), [arbre](https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json) | 30 familles, 42 tables logiques, 10 tables SQL candidates, 133 nœuds, 109 feuilles et 184 références |
+| 03, 15, 16 | #617, #618, #619 et #555 | Distinguer parent documentaire, identité, session et preuve de persistance |
+| 04, 05, 06 | Contributions de #529 et révisions épinglées | Préserver le lien au commentaire et au blob historique sans fusionner les brouillons |
+| 07, 08, 14 | [Témoins historiques](https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json) et lecteur Discovery | Rechercher par identifiant exact. Les deux témoins ont une référence UTL canonique nulle |
+| 09 | [Programme](https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json), [MCPWork](https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json), [GWC](https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json) | Comparer les 42 travaux et 107 propositions de tâches au périmètre des 37 lots et 159 sous-lots sans assimiler les décomptes |
+| 12, 13, 17, 18, 19 | [Publication de référence](https://github.com/Patricked-code/MCP/actions/runs/52180703786) et [PR #627](https://github.com/Patricked-code/MCP/pull/627) | Comparer deux ingestions, les empreintes, le rendu des relations et le delta du maillage. Contrôler séparément CI, intégration et déploiement |
+
+Après publication, interroger par exemple `node knowledge/discovery/query.mjs prepare MCP-CONV-CONT-20261104-ROOT-01/NODE/1.B` puis vérifier la provenance dans `frameworkContinuity.historicalMatch`. Pour le schéma, utiliser `TABLE:WORK`. Les correspondances sont des pistes à vérifier.
