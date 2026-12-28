@@ -451,7 +451,11 @@ jobs:
           REMOTE
           )"
               ;;
-            mcp_governed_tasks|mcp_governed_sessions|mcp_governed_locks|mcp_git_registry_readiness|mcp_oauth_consent_provenance|mcp_iam09_s2_credential_routes)
+            mcp_iam09_s2_credential_routes)
+              printf '%s\n' 'operational_probe_requires_oidc_endpoint' >&2
+              exit 34
+              ;;
+            mcp_governed_tasks|mcp_governed_sessions|mcp_governed_locks|mcp_git_registry_readiness|mcp_oauth_consent_provenance)
               printf '%s\n' 'operational_probe_requires_oidc_endpoint' >&2
               exit 34
               ;;
