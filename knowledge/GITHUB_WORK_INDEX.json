@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
+  "sourceCommit": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-27T23:15:44Z",
+      "updatedAt": "2026-12-28T21:15:29Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4278,11 +4278,11 @@
     },
     {
       "number": 631,
-      "state": "open",
+      "state": "closed",
       "draft": false,
-      "mergedAt": null,
-      "updatedAt": "2026-12-28T17:47:29Z",
-      "head": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
+      "mergedAt": "2026-12-28T21:41:50Z",
+      "updatedAt": "2026-12-28T21:41:50Z",
+      "head": "9a7b9673b7a58f4796c9b0510b0c60c6572e55a7",
       "url": "https://github.com/Patricked-code/MCP/pull/631"
     },
     {
@@ -5296,7 +5296,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-28T19:59:07Z",
+      "updatedAt": "2026-12-28T21:42:16Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5716,7 +5716,7 @@
     },
     {
       "name": "main",
-      "sha": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
+      "sha": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
       "protected": true
     },
     {
@@ -6866,7 +6866,7 @@
     },
     {
       "name": "mcp/osint-529-cp073-evidence",
-      "sha": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
+      "sha": "9a7b9673b7a58f4796c9b0510b0c60c6572e55a7",
       "protected": false
     },
     {

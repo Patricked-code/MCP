@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
+  "sourceCommit": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
   "coverage": {
     "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
     "issueCount": 142,
@@ -2335,57 +2335,57 @@
       {
         "path": "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
         "blobSha": "925786ea3bc20089d508f86ffe104d12a575d94f",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
       },
       {
         "path": "docs/governance/architecture-chronology-issue65-20261009.json",
         "blobSha": "af0d8782df887a3adc541227ca53f7fa034ebda7",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/architecture-chronology-issue65-20261009.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/architecture-chronology-issue65-20261009.json"
       },
       {
         "path": "docs/governance/gwb02-review-coverage-manifest-20261015.json",
         "blobSha": "7e7bcb664d1d3107601658e97fd7adbdf4d63ec5",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/gwb02-review-coverage-manifest-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb02-review-coverage-manifest-20261015.json"
       },
       {
         "path": "docs/governance/gwb03-pr-review-findings-triage-20261015.json",
         "blobSha": "8a07d2091feecc55e3d2356a04a459c786f4d409",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
       },
       {
         "path": "docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json",
         "blobSha": "e168a33b8e43d14b63b0ee9e120334d6741a28aa",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
       },
       {
         "path": "docs/governance/program-backlog-convergence.json",
         "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/governance/program-backlog-convergence.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/program-backlog-convergence.json"
       },
       {
         "path": "docs/gwc/canonical-memory/current.json",
         "blobSha": "c12b0ff7331ec4a311d7110953ef1b06e2a9c266",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/docs/gwc/canonical-memory/current.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/gwc/canonical-memory/current.json"
       },
       {
         "path": "scripts/documentary-hierarchy.mjs",
         "blobSha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/scripts/documentary-hierarchy.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/scripts/documentary-hierarchy.mjs"
       },
       {
         "path": "src/governance/workEntryTrace.ts",
         "blobSha": "e7c999f6786ed583512bb8ce8790e30d15dab3f2",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/src/governance/workEntryTrace.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/src/governance/workEntryTrace.ts"
       },
       {
         "path": "src/governance/workEntryContinuityIndex.ts",
         "blobSha": "bb547a07873075add76bcc4e3208462b5c9cf932",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/src/governance/workEntryContinuityIndex.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/src/governance/workEntryContinuityIndex.ts"
       },
       {
         "path": "capsules/grt-repository-creation/src/resume.mjs",
         "blobSha": "f581f4ac19930fded392c512fbf699b0620b0aca",
-        "url": "https://github.com/Patricked-code/MCP/blob/b79e3f1943a1ad0c52b88643bf63132f6debdc03/capsules/grt-repository-creation/src/resume.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/capsules/grt-repository-creation/src/resume.mjs"
       }
     ],
     "archiveCoverage": [
@@ -6844,12 +6844,21 @@
             "prerequisiteLotIds": [],
             "executionOrder": 1,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "30 familles avec ligne source et portée historique",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "30 familles avec ligne source et portée historique",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-01",
@@ -6867,12 +6876,21 @@
             ],
             "executionOrder": 3,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "42 tables logiques qualifiées, correspondances SQL explicites",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "nextAction": "Comparer les clés encore sans correspondance aux autorités de chaque domaine.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "42 tables logiques qualifiées, correspondances SQL explicites",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-02",
@@ -6890,12 +6908,21 @@
             ],
             "executionOrder": 4,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "133 nœuds, 109 feuilles et 184 références résolues",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "133 nœuds, 109 feuilles et 184 références résolues",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-03",
@@ -6913,12 +6940,21 @@
             ],
             "executionOrder": 5,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Attestations indépendantes S1 et S2 avec révisions et périmètre",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "nextAction": "Attester la persistance et la restauration S1/S2 dans le périmètre de #617.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Attestations indépendantes S1 et S2 avec révisions et périmètre",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-04",
@@ -6936,8 +6972,8 @@
             ],
             "executionOrder": 6,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Branches et blobs épinglés sans fusion des brouillons",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
@@ -6945,8 +6981,17 @@
               "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
               "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
               "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json",
-              "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Branches et blobs épinglés sans fusion des brouillons",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-05",
@@ -6965,8 +7010,8 @@
             ],
             "executionOrder": 7,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Six contributions reliées à leur instruction dans #529",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
@@ -6975,8 +7020,17 @@
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109286512",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109396077",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109448433",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906"
-            ]
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Six contributions reliées à leur instruction dans #529",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-06",
@@ -6995,14 +7049,23 @@
             ],
             "executionOrder": 8,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Rapprocher les versions épinglées des révisions ultérieures",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
               "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
-              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Rapprocher les versions épinglées des révisions ultérieures",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-07",
@@ -7021,13 +7084,22 @@
             ],
             "executionOrder": 9,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Recherche exacte des chemins et des familles, sans attribution runtime",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
-              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Recherche exacte des chemins et des familles, sans attribution runtime",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-08",
@@ -7045,13 +7117,22 @@
             ],
             "executionOrder": 10,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Distinguer préparation U0, production T, développement D et livraison L des preuves effectives",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Distinguer préparation U0, production T, développement D et livraison L des preuves effectives",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-09",
@@ -7071,14 +7152,23 @@
             ],
             "executionOrder": 11,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Tracer les correspondances #235 et #555 sans assimilation des candidats aux capacités natives",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "nextAction": "Vérifier les correspondances sémantiques restantes et le raccordement privé à #555.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
               "https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json",
-              "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Tracer les correspondances #235 et #555 sans assimilation des candidats aux capacités natives",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-12",
@@ -7097,13 +7187,22 @@
             ],
             "executionOrder": 14,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Tester les liens absents, doublons, cycles et la stabilité au second passage",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Tester les liens absents, doublons, cycles et la stabilité au second passage",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-13",
@@ -7124,12 +7223,21 @@
             ],
             "executionOrder": 15,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "CI, revue et publication au SHA intégré, lecture du manifeste et du runtime",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "CI, revue et publication au SHA intégré, lecture du manifeste et du runtime",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-14",
@@ -7156,12 +7264,21 @@
             ],
             "executionOrder": 16,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Retourner la référence canonique seulement si attestée",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Retourner la référence canonique seulement si attestée",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-15",
@@ -7179,13 +7296,22 @@
             ],
             "executionOrder": 17,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Identifier UAT, périmètres et attestations restant inconnus",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "nextAction": "Rapprocher les preuves de recette utilisateur et les rattachements projet, CUG et tâche.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/95c5c0562bfeb23a60d78971392322113c4fc5b8/docs/governance/global-work-continuity-discovery-v2.json",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Identifier UAT, périmètres et attestations restant inconnus",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-16",
@@ -7203,12 +7329,21 @@
             ],
             "executionOrder": 2,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Contrôler parents, références et liens #618/#619 sans attribuer de session",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Contrôler parents, références et liens #618/#619 sans attribuer de session",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-17",
@@ -7232,13 +7367,22 @@
             ],
             "executionOrder": 18,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Deux passages identiques sans perte des travaux antérieurs",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
-              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Deux passages identiques sans perte des travaux antérieurs",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-18",
@@ -7274,12 +7418,21 @@
             ],
             "executionOrder": 20,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Intégrité, Discovery, exploitation et couverture additionnelle vérifiées séparément",
+            "status": "REALIZED",
+            "nextAction": "Revalider ce résultat historique si la source ou le critère change.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
-              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/aec69a5f4f8b972392566f2e12fb4bdd034115b2/docs/governance/program-backlog-convergence.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Intégrité, Discovery, exploitation et couverture additionnelle vérifiées séparément",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           },
           {
             "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-19",
@@ -7297,14 +7450,23 @@
             ],
             "executionOrder": 19,
             "kind": "LOGICAL_ACTION_NOT_RUNTIME_TASK",
-            "status": "PLANNED",
-            "nextAction": "Comparer sources et empreintes à chaque évolution des références",
+            "status": "REALIZED_PARTIAL_COVERAGE",
+            "nextAction": "Comparer les sept blobs aux révisions suivantes à chaque évolution.",
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
               "https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
               "https://github.com/Patricked-code/MCP/blob/7e5b6a2c623684cdecdd7a917d6c4b7871f97674/docs/governance/conversation-continuity/canonical-tree.json",
-              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json"
-            ]
+              "https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_v03_historical_witnesses.json",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            ],
+            "cp073": {
+              "previousStatus": "PLANNED",
+              "previousNextAction": "Comparer sources et empreintes à chaque évolution des références",
+              "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+              "previousBlob": "8535c907134214a26f8c51a5f124ed766322ced1",
+              "proof": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
+            }
           }
         ],
         "lotPlans": [

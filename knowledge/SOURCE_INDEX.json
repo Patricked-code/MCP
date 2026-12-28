@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
-  "sourceTree": "035119245fb42919c67646897d43527cb0cf953e",
+  "sourceCommit": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
+  "sourceTree": "ae3e022d57cd769246536db8d1a600a6a6f4b9e8",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3274,9 +3274,9 @@
     },
     {
       "path": "scripts/knowledge-osint-maintenance.mjs",
-      "sha": "0a25af8bfd2ffedc41b8d03b5a32609f6e579695",
+      "sha": "0924cbd93e948e75c26d31f6307c5b99eada6346",
       "mode": "100644",
-      "size": 10583
+      "size": 12480
     },
     {
       "path": "scripts/knowledge-osint-snapshot.mjs",
@@ -3286,9 +3286,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "f02da4366c9d2deb3302796ffc8bd53c7e476d80",
+      "sha": "dbabaefdb6c44773ced86c7086f2c7f27a86e167",
       "mode": "100644",
-      "size": 60966
+      "size": 61010
     },
     {
       "path": "scripts/knowledge-publication-integrity.mjs",
@@ -6166,9 +6166,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "2b1e8ee36e8472f49554f045032d8f3c39bb89fe",
+      "sha": "554a679be20689d8fd0523390ffc5d8cd049591c",
       "mode": "100644",
-      "size": 52776
+      "size": 54604
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",

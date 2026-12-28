@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
+  "sourceCommit": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
   "pullRequests": [
     {
       "number": 85,
@@ -460,26 +460,16 @@
       "updatedAt": "2026-12-27T04:23:23Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 631,
-      "title": "[OSINT #529] Réconcilier les 18 travaux avec les preuves de CP-073",
-      "state": "open",
-      "head": "mcp/osint-529-cp073-evidence",
-      "headSha": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
-      "updatedAt": "2026-12-28T17:47:29Z",
-      "base": "main",
-      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 46,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 28,
-    "observedAt": "2026-12-28T20:53:14Z"
+    "observedAt": "2026-12-28T21:41:50Z"
   }
 }
