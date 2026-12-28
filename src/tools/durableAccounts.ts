@@ -42,7 +42,7 @@ export type DurableGithubAccountConfig = {
   tokenFile?: string;
   credentialRef?: string;
   additionalAccountCredentials?: Array<{credentialRef:string;tokenFile:string}>;
-  s2GithubCli?: {credentialRef:string;githubUserId:number;configDirectory:string};
+  s2GithubCli?: {credentialRef:string;githubUserId:number;configProfile:string};
   e2JournalTokenFile?: string;
   e2JournalCredentialRef?: string;
   status?: string;
