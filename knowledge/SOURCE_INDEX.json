@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
-  "sourceTree": "0c5f62cca782a0c44791e07af4a8b37849634af6",
+  "sourceCommit": "14e66e5f1579794f023986adc7acf14e98aae27c",
+  "sourceTree": "6d692abcc348e93b21194e8018986181e6cfeabe",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -46,9 +46,9 @@
     },
     {
       "path": ".github/workflows/mcp-readonly-evidence.yml",
-      "sha": "0383e5b056c1463e867835028982964ebcc012e1",
+      "sha": "e8a35a101f13ad9812ce8f0b8c62790a247845fc",
       "mode": "100644",
-      "size": 26145
+      "size": 26412
     },
     {
       "path": ".github/workflows/repository-creation-capsule-ci.yml",
@@ -100,9 +100,9 @@
     },
     {
       "path": ".mcp/github-first-operational-policy.json",
-      "sha": "8b12cc7d5c4fec12970f57e14680f6f2bacc4b12",
+      "sha": "4a1929b4c70094ffc020ba951ae8bb1ff99e954e",
       "mode": "100644",
-      "size": 12646
+      "size": 13077
     },
     {
       "path": ".mcp/gwc-blueprints.json",
@@ -2152,9 +2152,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SUIVI.md",
-      "sha": "247aa61a0172919fbc4528d7df4e997ac95494c4",
+      "sha": "699c19959802ef62b42e2a5495f4fcd503560468",
       "mode": "100644",
-      "size": 2589
+      "size": 4232
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TASKS.md",
@@ -3580,9 +3580,15 @@
     },
     {
       "path": "src/evidence/githubReadonlyRoutes.ts",
-      "sha": "b33e5b9257750c60f637bf9e30b019aef1bad7e6",
+      "sha": "ef0477e16640df19ab2527339df6f5e017586a1c",
       "mode": "100644",
-      "size": 18705
+      "size": 20312
+    },
+    {
+      "path": "src/evidence/s2CredentialRouteProbe.ts",
+      "sha": "0443c33b9ee3508f424f8c6144d4794c2534cf41",
+      "mode": "100644",
+      "size": 6103
     },
     {
       "path": "src/github/appInstallationToken.ts",
@@ -5740,9 +5746,9 @@
     },
     {
       "path": "tests/githubReadonlyEvidenceWorkflow.test.ts",
-      "sha": "b2b45b368ffca7aac418ce4228421a8362bbd44b",
+      "sha": "fed705a433e7ee6d8ce35e8acdffcfa52cdc2ec4",
       "mode": "100644",
-      "size": 4998
+      "size": 5522
     },
     {
       "path": "tests/githubReadonlyOidc.test.ts",
@@ -5752,9 +5758,9 @@
     },
     {
       "path": "tests/githubReadonlyRoutes.test.ts",
-      "sha": "21cf06ffcda2fe5a4ecf15a815a130aa9dc7d37e",
+      "sha": "e8d1d2b520ba6766c27cdf4e57ba46071a8fbe32",
       "mode": "100644",
-      "size": 12977
+      "size": 14965
     },
     {
       "path": "tests/githubRegistryEvidence.test.ts",
@@ -6739,6 +6745,12 @@
       "sha": "158a6c3f5b61e184820bf68c208c49017ef54a0e",
       "mode": "100644",
       "size": 9021
+    },
+    {
+      "path": "tests/s2CredentialRouteProbe.test.ts",
+      "sha": "c597160872987e22aebd90d98d1799360503615a",
+      "mode": "100644",
+      "size": 4280
     },
     {
       "path": "tests/s2LeafCleanup.test.ts",

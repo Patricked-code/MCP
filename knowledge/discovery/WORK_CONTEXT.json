@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "cd8ee82ef370f33a7a6c37ca6e1845a710709cd4",
+  "sourceCommit": "14e66e5f1579794f023986adc7acf14e98aae27c",
   "pullRequests": [
     {
       "number": 85,
@@ -470,26 +470,16 @@
       "updatedAt": "2026-12-28T17:47:29Z",
       "base": "main",
       "draft": false
-    },
-    {
-      "number": 632,
-      "title": "[IAM-09 / #606] Collecte bornée des preuves de routage S2",
-      "state": "open",
-      "head": "mcp/wt-mcp-606-iam09-s2-evidence",
-      "headSha": "7ae8177651f241915c075dd4b65f086d24070076",
-      "updatedAt": "2026-12-28T17:58:41Z",
-      "base": "main",
-      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 28,
-    "observedAt": "2026-12-27T22:57:40Z"
+    "observedAt": "2026-12-28T20:45:18Z"
   }
 }
