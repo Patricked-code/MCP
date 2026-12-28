@@ -5,12 +5,10 @@ import type { GitRegistry } from '../github/registry.js';
 import { planS2CredentialRouteEvidence } from './s2CredentialRouteProbe.js';
 
 type Route = NonNullable<ReturnType<typeof planS2CredentialRouteEvidence>>[number];
-type HostSlot = { credentialRef: string; githubUserId: number; configDirectory: string };
+type HostSlot = { credentialRef: string; githubUserId: number; configProfile: string };
 export type S2GithubCliScope = Route & HostSlot;
 const ref = /^WT-CRED-GITHUB-S2-[A-Z0-9][A-Z0-9-]{0,40}$/;
-const path = /^\/root\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/;
-const safeDir = (v:unknown): v is string => typeof v==='string' && v.length<=260
-  && path.test(v) && !v.split('/').some(x=>x==='.'||x==='..');
+const safeProfile = (v:unknown): v is string => typeof v==='string' && /^[a-z0-9][a-z0-9-]{0,38}$/.test(v);
 const object = (v:unknown): v is Record<string,unknown> => !!v && typeof v==='object' && !Array.isArray(v);
 const digest = (v:string) => createHash('sha256').update(v).digest('hex');
 
@@ -27,12 +25,12 @@ export function planS2GithubCliScopes(registry:Pick<GitRegistry,'repoMappings'>,
     if(a.s2GithubCli===undefined)continue;
     const s=a.s2GithubCli;
     if(a.type!=='user'||a.status!=='active'||typeof a.owner!=='string'||!object(s)
-      ||Object.keys(s).sort().join(',')!=='configDirectory,credentialRef,githubUserId'
-      ||typeof s.credentialRef!=='string'||!ref.test(s.credentialRef)||!safeDir(s.configDirectory)
+      ||Object.keys(s).sort().join(',')!=='configProfile,credentialRef,githubUserId'
+      ||typeof s.credentialRef!=='string'||!ref.test(s.credentialRef)||!safeProfile(s.configProfile)||s.configProfile!==a.owner.toLowerCase()
       ||typeof s.githubUserId!=='number'||!Number.isSafeInteger(s.githubUserId)||s.githubUserId<=0
-      ||slots.has(a.owner.toLowerCase())||refs.has(s.credentialRef)||dirs.has(s.configDirectory)||ids.has(s.githubUserId))return null;
-    slots.set(a.owner.toLowerCase(),{credentialRef:s.credentialRef,githubUserId:s.githubUserId,configDirectory:s.configDirectory});
-    refs.add(s.credentialRef);dirs.add(s.configDirectory);ids.add(s.githubUserId);
+      ||slots.has(a.owner.toLowerCase())||refs.has(s.credentialRef)||dirs.has(s.configProfile)||ids.has(s.githubUserId))return null;
+    slots.set(a.owner.toLowerCase(),{credentialRef:s.credentialRef,githubUserId:s.githubUserId,configProfile:s.configProfile});
+    refs.add(s.credentialRef);dirs.add(s.configProfile);ids.add(s.githubUserId);
   }
   // No partial scope or fallback: every mapped owner must have exactly one host slot.
   const scopes:S2GithubCliScope[]=[];
@@ -80,7 +78,7 @@ def secure_dir(p):
     except OSError:return False
 def run():
     if os.geteuid()!=0:return ('EXECUTION_IDENTITY_MISMATCH',None,None)
-    p=s['configDirectory']
+    p=os.path.join(os.path.expanduser('~root'),'.config','gh',s['configProfile'])
     if not secure_dir(p) or not safefile(p+'/hosts.yml',0o600):return ('CONFIG_UNAVAILABLE',None,None)
     if os.path.lexists(p+'/config.yml') and not safefile(p+'/config.yml',0o600):return ('CONFIG_UNAVAILABLE',None,None)
     gh='/usr/bin/gh'
