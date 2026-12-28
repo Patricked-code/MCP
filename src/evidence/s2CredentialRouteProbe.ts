@@ -93,9 +93,10 @@ export function projectS2CredentialRouteEvidence(scopes: readonly Scope[], raw: 
   const rows = scopes.map(s => {
     const matches = (value.rows as unknown[]).filter((r): r is Record<string,unknown> =>
       !!r && typeof r === 'object' && !Array.isArray(r) && (r as Record<string,unknown>).mappingDigest === s.mappingDigest);
-    if (matches.length !== 1 || Object.keys(matches[0]).sort().join(',') !== 'mappingDigest,routing'
-      || !statuses.includes(matches[0].routing as RoutingStatus)) throw new Error('S2_ROUTE_OUTPUT_INVALID');
-    return {mappingDigest:s.mappingDigest, routing:matches[0].routing as RoutingStatus};
+    const row = matches[0];
+    if (matches.length !== 1 || !row || Object.keys(row).sort().join(',') !== 'mappingDigest,routing'
+      || !statuses.includes(row.routing as RoutingStatus)) throw new Error('S2_ROUTE_OUTPUT_INVALID');
+    return {mappingDigest:s.mappingDigest, routing:row.routing as RoutingStatus};
   });
   return JSON.stringify({
     schemaVersion:1, authority:'IAM-09', target:'s2',
