@@ -153,3 +153,31 @@ export function extendReader(js){
   check(!js.includes('lookupHistoricalId')&&js.split(anchor).length===2&&js.split(field).length===2,'READER_DRIFT');
   return js.replace(anchor,()=>fn+anchor).replace(field,()=>extra+field).replace(early,()=>fallback);
 }
+
+// One historical reconciliation. Never infer that a later projection is certified.
+export function applyCp073(exp,previousBlob){
+  // These two inputs differ only by source revision and its URLs.
+  if(!['3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c','8535c907134214a26f8c51a5f124ed766322ced1'].includes(previousBlob))return;
+  const g=exp?.framework?.identityAndTracking?.relationalModel;
+  check(g?.rootId===root&&exp.permissionsGranted===false&&exp.framework.authorityIssue===529,'CP073_SCOPE');
+  const pending=new Map([
+    ['01','Comparer les clés encore sans correspondance aux autorités de chaque domaine.'],
+    ['03','Attester la persistance et la restauration S1/S2 dans le périmètre de #617.'],
+    ['09','Vérifier les correspondances sémantiques restantes et le raccordement privé à #555.'],
+    ['15','Rapprocher les preuves de recette utilisateur et les rattachements projet, CUG et tâche.'],
+    ['19','Comparer les sept blobs aux révisions suivantes à chaque évolution.']
+  ]);
+  const proof=issue+'8155739683';
+  const actions=new Map(g.work.map(w=>[w.id,w]));
+  for(const [suffix,action,acceptance] of scope){
+    const w=actions.get(root+'-WORK-529-20261227-'+suffix);
+    if(!w||w.status!=='PLANNED'||w.instruction!==instruction||w.action!==action||
+       w.acceptance!==acceptance||w.nextAction!==acceptance||w.kind!=='LOGICAL_ACTION_NOT_RUNTIME_TASK'||
+       w.planId!==root+'-PLAN-'+suffix||w.lotId!==root+'-LOT-'+suffix||w.cp073)continue;
+    w.cp073={previousStatus:w.status,previousNextAction:w.nextAction,
+      sourceCommit:'cd8ee82ef370f33a7a6c37ca6e1845a710709cd4',previousBlob,proof};
+    w.status=pending.has(suffix)?'REALIZED_PARTIAL_COVERAGE':'REALIZED';
+    w.nextAction=pending.get(suffix)??'Revalider ce résultat historique si la source ou le critère change.';
+    w.evidenceRefs=[...new Set([...w.evidenceRefs,issue+'8132740306',proof])];
+  }
+}
