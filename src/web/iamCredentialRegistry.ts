@@ -1,4 +1,5 @@
 import { Router, type Request, type RequestHandler } from 'express';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
@@ -139,10 +140,15 @@ export function createIamCredentialRegistryRouter(
   if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
     throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
   const router=Router();
+  // Enforce a shared local budget in addition to the injected server policy.
+  const limitIamObservation=rateLimit({identifier:'iam-observation',limit:10,windowMs:60_000,
+    standardHeaders:'draft-8',legacyHeaders:false,
+    keyGenerator:req=>ipKeyGenerator(req.socket.remoteAddress??'unknown'),
+    message:{error:'temporarily_unavailable'}});
   router.get('/iam/credential-registry',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
     next();
-  },security.limitRead,security.requireLogin,async(req,res)=>{
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'){res.sendStatus(405);return;}
     if(Object.keys(req.query).length){res.status(400).type('text').send('Paramètres non admis.');return;}
     let scope:IamRegistryReadScope|null;
@@ -163,7 +169,7 @@ export function createIamCredentialRegistryRouter(
   router.get('/iam/credential-registry/s2',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
     next();
-  },security.limitRead,security.requireLogin,async(req,res)=>{
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'||Object.keys(req.query).length){res.sendStatus(400);return;}
     let scope:IamRegistryReadScope|null;
     try{scope=await authorizeRead(req);}catch{scope=null;}
