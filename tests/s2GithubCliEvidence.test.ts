@@ -12,8 +12,8 @@ const registry={repoMappings:[
  {id:'b',githubOwner:'OwnerB',githubRepo:'Repo2',serverId:'S2',allowedAccess:'read',serverPath:'/opt/apps/example2'}
 ]} as unknown as Pick<GitRegistry,'repoMappings'>;
 const declarations={accounts:[
- {owner:'OwnerA',type:'user',status:'active',s2GithubCli:{credentialRef:'WT-CRED-GITHUB-S2-PRIMARY',githubUserId:111,configDirectory:'/root/.config/gh-a'}},
- {owner:'OwnerB',type:'user',status:'active',s2GithubCli:{credentialRef:'WT-CRED-GITHUB-S2-SECONDARY',githubUserId:222,configDirectory:'/root/.config/gh-b'}}
+ {owner:'OwnerA',type:'user',status:'active',s2GithubCli:{credentialRef:'WT-CRED-GITHUB-S2-PRIMARY',githubUserId:111,configProfile:'ownera'}},
+ {owner:'OwnerB',type:'user',status:'active',s2GithubCli:{credentialRef:'WT-CRED-GITHUB-S2-SECONDARY',githubUserId:222,configProfile:'ownerb'}}
 ]};
 test('exact separate S2 host binding for every read mapping, no fallbacks',()=>{
  const scopes=planS2GithubCliScopes(registry,access,declarations)!;
@@ -21,9 +21,9 @@ test('exact separate S2 host binding for every read mapping, no fallbacks',()=>{
  assert.equal(scopes[0]?.githubUserId,111);
  assert.equal(scopes[1]?.githubUserId,222);
  assert.equal(planS2GithubCliScopes(registry,access,{accounts:[declarations.accounts[0]]}),null);
- const bad=structuredClone(declarations);bad.accounts[1]!.s2GithubCli.configDirectory=bad.accounts[0]!.s2GithubCli.configDirectory;
+ const bad=structuredClone(declarations);bad.accounts[1]!.s2GithubCli.configProfile=bad.accounts[0]!.s2GithubCli.configProfile;
  assert.equal(planS2GithubCliScopes(registry,access,bad),null);
- bad.accounts[1]!.s2GithubCli.configDirectory='/root/../etc';
+ bad.accounts[1]!.s2GithubCli.configProfile='../etc';
  assert.equal(planS2GithubCliScopes(registry,access,bad),null);
 });
 test('no caller command or secret and wrong principal denied before repo GET',()=>{
