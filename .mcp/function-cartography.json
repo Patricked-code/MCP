@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "60b9bf2601006b1b7abaa80a729819d0f73408d2f84d6e3a4b75d37a030bb926",
-  "registeredToolCount": 244,
-  "readOnlyToolCount": 165,
+  "catalogueDigest": "04218d0c6ba3f1f3617c320ceea8010b9a9dfb7ec72d375d2d3f4bbae8ad6a1e",
+  "registeredToolCount": 245,
+  "readOnlyToolCount": 166,
   "writeToolCount": 79,
   "resourceCount": 2,
   "tools": [
@@ -6578,6 +6578,23 @@
         "additionalProperties": false
       },
       "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
+    },
+    {
+      "name": "mcp_iam_get_s2_github_cli_evidence",
+      "title": null,
+      "description": "Observe uniquement les lectures GitHub CLI S2 des correspondances IAM approuvees. Aucun secret, aucun parametre de chemin, aucun effet sur les droits.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62"
     },
     {
       "name": "mcp_infrastructure_lifecycle",
