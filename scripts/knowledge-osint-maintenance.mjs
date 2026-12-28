@@ -156,7 +156,8 @@ export function extendReader(js){
 
 // One historical reconciliation. Never infer that a later projection is certified.
 export function applyCp073(exp,previousBlob){
-  if(previousBlob!=='3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c')return;
+  // These two inputs differ only by source revision and its URLs.
+  if(!['3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c','8535c907134214a26f8c51a5f124ed766322ced1'].includes(previousBlob))return;
   const g=exp?.framework?.identityAndTracking?.relationalModel;
   check(g?.rootId===root&&exp.permissionsGranted===false&&exp.framework.authorityIssue===529,'CP073_SCOPE');
   const pending=new Map([

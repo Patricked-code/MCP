@@ -801,7 +801,7 @@ test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays
 import {applyCp073} from '../scripts/knowledge-osint-maintenance.mjs';
 test('OSINT CP-073: evidence stays scoped to the reviewed input and never replaces subsequent decisions',()=>{
   const exp=currentExperience(),r=exp.framework.identityAndTracking,g=r.relationalModel;
-  const input='3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c';
+  const input='8535c907134214a26f8c51a5f124ed766322ced1';
   const actions=g.work.filter(w=>w.instruction===g.additionalCoverage.instruction);
   assert.equal(actions.length,18);
   const old=structuredClone(g.work.filter(w=>!actions.includes(w)));
