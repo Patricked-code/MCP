@@ -460,10 +460,30 @@
       "updatedAt": "2026-12-27T04:23:23Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 631,
+      "title": "[OSINT #529] Réconcilier les 18 travaux avec les preuves de CP-073",
+      "state": "open",
+      "head": "mcp/osint-529-cp073-evidence",
+      "headSha": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
+      "updatedAt": "2026-12-28T17:47:29Z",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "number": 632,
+      "title": "[IAM-09 / #606] Collecte bornée des preuves de routage S2",
+      "state": "open",
+      "head": "mcp/wt-mcp-606-iam09-s2-evidence",
+      "headSha": "7ae8177651f241915c075dd4b65f086d24070076",
+      "updatedAt": "2026-12-28T17:58:41Z",
+      "base": "main",
+      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 46,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",

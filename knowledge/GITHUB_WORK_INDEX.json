@@ -4275,6 +4275,24 @@
       "updatedAt": "2026-12-27T22:57:41Z",
       "head": "84cc64b1b25164431ca1cc9a658915e1e0c8c8ab",
       "url": "https://github.com/Patricked-code/MCP/pull/630"
+    },
+    {
+      "number": 631,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-28T17:47:29Z",
+      "head": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
+      "url": "https://github.com/Patricked-code/MCP/pull/631"
+    },
+    {
+      "number": 632,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-28T17:58:41Z",
+      "head": "7ae8177651f241915c075dd4b65f086d24070076",
+      "url": "https://github.com/Patricked-code/MCP/pull/632"
     }
   ],
   "issues": [
@@ -5234,7 +5252,7 @@
       "number": 441,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-26T05:46:18Z",
+      "updatedAt": "2026-12-28T17:58:04Z",
       "url": "https://github.com/Patricked-code/MCP/issues/441"
     },
     {
@@ -5269,7 +5287,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T23:05:10Z",
+      "updatedAt": "2026-12-28T18:14:16Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5325,7 +5343,7 @@
       "number": 606,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T22:28:28Z",
+      "updatedAt": "2026-12-28T17:57:45Z",
       "url": "https://github.com/Patricked-code/MCP/issues/606"
     },
     {
@@ -6819,6 +6837,11 @@
       "protected": false
     },
     {
+      "name": "mcp/osint-529-cp073-evidence",
+      "sha": "4e3dcb17deca024ecc2374fc6b4b8ba157326e53",
+      "protected": false
+    },
+    {
       "name": "mcp/osint-529-documentary-impact",
       "sha": "5f7f0a4349eb6a6e74ab67c0a445d94fd5383e8d",
       "protected": false
@@ -7286,6 +7309,11 @@
     {
       "name": "mcp/wt-mcp-606-documentary-authorities",
       "sha": "d5a3817a2169ceb5d827f37d43a913d8d08dc216",
+      "protected": false
+    },
+    {
+      "name": "mcp/wt-mcp-606-iam09-s2-evidence",
+      "sha": "7ae8177651f241915c075dd4b65f086d24070076",
       "protected": false
     },
     {
