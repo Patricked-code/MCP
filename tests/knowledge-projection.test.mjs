@@ -797,3 +797,39 @@ test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays
   c.permissionsGranted=true;
   assert.equal(lookupHistoricalId(c.rootId,model),null);
 });
+
+import {applyCp073} from '../scripts/knowledge-osint-maintenance.mjs';
+test('OSINT CP-073: evidence stays scoped to the reviewed input and never replaces subsequent decisions',()=>{
+  const exp=currentExperience(),r=exp.framework.identityAndTracking,g=r.relationalModel;
+  const input='3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c';
+  const actions=g.work.filter(w=>w.instruction===g.additionalCoverage.instruction);
+  assert.equal(actions.length,18);
+  const old=structuredClone(g.work.filter(w=>!actions.includes(w)));
+  const validation=structuredClone(g.validationRecords);
+  const lots=structuredClone(r.logicalLots);
+  const original=JSON.stringify(exp);
+  applyCp073(exp,'0'.repeat(40));
+  assert.equal(JSON.stringify(exp),original);
+  const conflict=structuredClone(exp);
+  const rows=conflict.framework.identityAndTracking.relationalModel.work;
+  const w=rows.find(x=>x.id===actions[0].id);
+  w.status='BLOCKED_READBACK';
+  const prior=JSON.stringify(w);
+  applyCp073(conflict,input);
+  assert.equal(JSON.stringify(w),prior);
+  applyCp073(exp,input);
+  assert.equal(actions.filter(w=>w.status==='REALIZED').length,13);
+  assert.deepEqual(actions.filter(w=>w.status==='REALIZED_PARTIAL_COVERAGE').map(w=>w.id.slice(-2)).sort(),['01','03','09','15','19']);
+  for(const w of actions){
+    assert.ok(w.evidenceRefs.includes('https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683'));
+    assert.equal(w.kind,'LOGICAL_ACTION_NOT_RUNTIME_TASK');
+  }
+  const once=JSON.stringify(exp);
+  applyCp073(exp,input);
+  assert.equal(JSON.stringify(exp),once);
+  assert.deepEqual(g.work.filter(w=>!actions.includes(w)),old);
+  assert.deepEqual(g.validationRecords,validation);
+  assert.deepEqual(r.logicalLots,lots);
+  assert.equal(exp.permissionsGranted,false);
+  assert.equal(renderOsintMermaid(exp).status,'OK');
+});
