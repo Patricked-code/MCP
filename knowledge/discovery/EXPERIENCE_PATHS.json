@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "d43434e21fa916f09591ef5c6b37c9f0fa5abe06",
+  "sourceCommit": "c128e00790f1b22fe1e577cf0ab6e078b8ce894f",
   "coverage": {
     "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
     "issueCount": 142,
@@ -2335,57 +2335,57 @@
       {
         "path": "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
         "blobSha": "925786ea3bc20089d508f86ffe104d12a575d94f",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
       },
       {
         "path": "docs/governance/architecture-chronology-issue65-20261009.json",
         "blobSha": "af0d8782df887a3adc541227ca53f7fa034ebda7",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/architecture-chronology-issue65-20261009.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/architecture-chronology-issue65-20261009.json"
       },
       {
         "path": "docs/governance/gwb02-review-coverage-manifest-20261015.json",
         "blobSha": "7e7bcb664d1d3107601658e97fd7adbdf4d63ec5",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb02-review-coverage-manifest-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/gwb02-review-coverage-manifest-20261015.json"
       },
       {
         "path": "docs/governance/gwb03-pr-review-findings-triage-20261015.json",
         "blobSha": "8a07d2091feecc55e3d2356a04a459c786f4d409",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
       },
       {
         "path": "docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json",
         "blobSha": "e168a33b8e43d14b63b0ee9e120334d6741a28aa",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
       },
       {
         "path": "docs/governance/program-backlog-convergence.json",
         "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/governance/program-backlog-convergence.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/governance/program-backlog-convergence.json"
       },
       {
         "path": "docs/gwc/canonical-memory/current.json",
         "blobSha": "c12b0ff7331ec4a311d7110953ef1b06e2a9c266",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/docs/gwc/canonical-memory/current.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/docs/gwc/canonical-memory/current.json"
       },
       {
         "path": "scripts/documentary-hierarchy.mjs",
         "blobSha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/scripts/documentary-hierarchy.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/scripts/documentary-hierarchy.mjs"
       },
       {
         "path": "src/governance/workEntryTrace.ts",
         "blobSha": "e7c999f6786ed583512bb8ce8790e30d15dab3f2",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/src/governance/workEntryTrace.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/src/governance/workEntryTrace.ts"
       },
       {
         "path": "src/governance/workEntryContinuityIndex.ts",
         "blobSha": "bb547a07873075add76bcc4e3208462b5c9cf932",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/src/governance/workEntryContinuityIndex.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/src/governance/workEntryContinuityIndex.ts"
       },
       {
         "path": "capsules/grt-repository-creation/src/resume.mjs",
         "blobSha": "f581f4ac19930fded392c512fbf699b0620b0aca",
-        "url": "https://github.com/Patricked-code/MCP/blob/d43434e21fa916f09591ef5c6b37c9f0fa5abe06/capsules/grt-repository-creation/src/resume.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/c128e00790f1b22fe1e577cf0ab6e078b8ce894f/capsules/grt-repository-creation/src/resume.mjs"
       }
     ],
     "archiveCoverage": [
@@ -7485,7 +7485,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Identité et autorité",
             "additionalWorkIds": [
@@ -7509,7 +7511,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Inventaire source et manifeste",
             "additionalWorkIds": [
@@ -7533,7 +7537,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792355978",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Graphe multi-échelle",
             "additionalWorkIds": [
@@ -7557,7 +7563,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792477868",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Observation live et alignement",
             "additionalWorkIds": [
@@ -7581,7 +7589,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789480333",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Issues et PR indexées",
             "additionalWorkIds": [
@@ -7611,7 +7621,9 @@
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109286512",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109396077",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109448433",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109506906",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Références fondatrices et commentaires",
             "additionalWorkIds": [
@@ -7636,7 +7648,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Historique commits et SHA",
             "additionalWorkIds": [
@@ -7661,7 +7675,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Parcours et Discovery",
             "additionalWorkIds": [
@@ -7684,7 +7700,9 @@
             ],
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Méthodes et modèles",
             "additionalWorkIds": [
@@ -7710,7 +7728,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Raccordements source/outils",
             "additionalWorkIds": [
@@ -7778,7 +7798,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792670687",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Tests et recettes natives",
             "additionalWorkIds": [
@@ -7805,7 +7827,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790964163",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Livraison et intégration gouvernée",
             "additionalWorkIds": [
@@ -7838,7 +7862,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792868028",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Restitution par intention cold-start",
             "additionalWorkIds": [
@@ -7863,7 +7889,9 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323",
               "https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797384714",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Résolution des inconnues",
             "additionalWorkIds": [
@@ -7888,7 +7916,9 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7790388497",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Traçabilité et complément 123",
             "additionalWorkIds": [
@@ -7919,7 +7949,9 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789342868",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Publisher et maintenance différentielle",
             "additionalWorkIds": [
@@ -7963,7 +7995,9 @@
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7789682694",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Certification terminale",
             "additionalWorkIds": [
@@ -7987,7 +8021,9 @@
             "evidenceRefs": [
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7791066466",
               "https://github.com/Patricked-code/MCP/issues/441#issuecomment-7792309748",
-              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750"
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306",
+              "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683"
             ],
             "description": "Maintenance autonome continue",
             "additionalWorkIds": [
