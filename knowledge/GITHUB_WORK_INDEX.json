@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "14e66e5f1579794f023986adc7acf14e98aae27c",
+  "sourceCommit": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
   "prs": [
     {
       "number": 1,
@@ -4293,6 +4293,15 @@
       "updatedAt": "2026-12-28T20:45:19Z",
       "head": "dfaee6fed6149f7ff6e3cb7907b0f0f6f1cc6ecf",
       "url": "https://github.com/Patricked-code/MCP/pull/632"
+    },
+    {
+      "number": 634,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-28T20:53:15Z",
+      "updatedAt": "2026-12-28T20:53:15Z",
+      "head": "5d02d7d25df4f80e5abb764abeecec38c66df260",
+      "url": "https://github.com/Patricked-code/MCP/pull/634"
     }
   ],
   "issues": [
@@ -5343,7 +5352,7 @@
       "number": 606,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-28T20:45:27Z",
+      "updatedAt": "2026-12-28T20:53:46Z",
       "url": "https://github.com/Patricked-code/MCP/issues/606"
     },
     {
@@ -5380,6 +5389,13 @@
       "closedAt": null,
       "updatedAt": "2026-12-28T19:59:03Z",
       "url": "https://github.com/Patricked-code/MCP/issues/633"
+    },
+    {
+      "number": 635,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2026-12-28T20:50:40Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/635"
     }
   ],
   "branches": [
@@ -5700,7 +5716,7 @@
     },
     {
       "name": "main",
-      "sha": "14e66e5f1579794f023986adc7acf14e98aae27c",
+      "sha": "b79e3f1943a1ad0c52b88643bf63132f6debdc03",
       "protected": true
     },
     {
@@ -6086,6 +6102,11 @@
     {
       "name": "mcp/docs-reconcile-0d7569e2d7f41596726fbcb76f42e471099c035c",
       "sha": "c7ec20bac38eb1a2427cac4a8c3d88e40b62a321",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-14e66e5f1579794f023986adc7acf14e98aae27c",
+      "sha": "5d02d7d25df4f80e5abb764abeecec38c66df260",
       "protected": false
     },
     {
