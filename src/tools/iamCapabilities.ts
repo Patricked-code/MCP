@@ -3,6 +3,13 @@ import { asText } from './format.js';
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
 
 export function registerIamCapabilityReadTools(server: McpServer): void {
+  server.tool('mcp_iam_get_s2_github_cli_evidence',
+    'Observe uniquement les lectures GitHub CLI S2 des correspondances IAM approuvees. Aucun secret, aucun parametre de chemin, aucun effet sur les droits.',
+    {}, async () => {
+      const {collectS2GithubCliEvidence}=await import('../evidence/s2GithubCliEvidence.js');
+      return asText(JSON.stringify(await collectS2GithubCliEvidence()));
+    });
+
   server.tool(
     'mcp_iam_get_capability_state',
     'Retourne l\'etat IAM courant : capacites enregistrees, credential registry, permission evidence, refresh token rotation et attestation.',

@@ -192,6 +192,16 @@
         "authenticationAttested": false,
         "sshFallback": "FAIL_CLOSED_OIDC_ENDPOINT_REQUIRED"
       },
+      "iam09S2GithubCliEvidenceProbe": "mcp_iam09_s2_github_cli",
+      "iam09S2GithubCliEvidencePolicy": {
+        "target": "s2",
+        "authority": "IAM-09 existing durable account registry and GitRegistry",
+        "scope": "explicit S2 user host slots only",
+        "readMethods": ["GET user", "GET mapped repository"],
+        "noFallback": true,
+        "localGitRoutingAttested": false,
+        "sshFallback": "FAIL_CLOSED_OIDC_ENDPOINT_REQUIRED"
+      },
       "registryEvidenceProbes": [
         "mcp_git_registry_readiness"
       ],
