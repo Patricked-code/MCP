@@ -287,5 +287,10 @@ test('IAM S2 frontend authorizes existing scope before probe and refuses caller 
     assert.equal((await fetch(url+'?configDirectory=/root/private')).status,400);assert.equal(reads,0);
     const res=await fetch(url);assert.equal(res.status,200);assert.equal(reads,1);
     assert.match(await res.text(),/UNVERIFIED/);
+    for(let i=0;i<7;i++){
+      const allowedResponse=await fetch(url);assert.equal(allowedResponse.status,200);await allowedResponse.text();
+    }
+    const limited=await fetch(url);assert.equal(limited.status,429);await limited.text();
+    assert.equal(reads,8);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });
