@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 340,
+  "trackedCount": 345,
   "categories": {
     "canonical": 7,
-    "documentation": 189,
+    "documentation": 194,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -824,6 +824,26 @@
     },
     {
       "path": "docs/SUIVI.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/subprojects/WT-MCP-SUBPROJECT-UTE-20261229-01/CATALOGUE/UNIVERSAL_TEMPLATE_CATALOGUE_V001.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/subprojects/WT-MCP-SUBPROJECT-UTE-20261229-01/CHECKPOINTS/CP-001.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/subprojects/WT-MCP-SUBPROJECT-UTE-20261229-01/HISTORY/ACTIVITY_LOG.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/subprojects/WT-MCP-SUBPROJECT-UTE-20261229-01/SOURCE_REFERENCES.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/subprojects/WT-MCP-SUBPROJECT-UTE-20261229-01/START_HERE.md",
       "category": "documentation"
     },
     {

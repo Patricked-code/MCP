@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "projectId": "WT-PROJECT-MCP-001",
+  "subprojectId": "WT-MCP-SUBPROJECT-UTE-20261229-01",
+  "continuityId": "WT-MCP-UTE-CONT-20261229-01",
+  "repository": "Patricked-code/MCP",
+  "branch": "mcp/subproject/wt-mcp-ute-cont-20261229-01",
+  "issue": "https://github.com/Patricked-code/MCP/issues/648",
+  "name": "MCP UNIVERSAL TEMPLATE ENGINEERING",
+  "kind": "SUB_PROJECT",
+  "parentProjectId": "WT-PROJECT-MCP-001",
+  "scope": "DOCUMENTARY_ARCHIVE",
+  "authority": "GITHUB_ISSUE",
+  "createdOn": "2026-12-29",
+  "entrypoint": "START_HERE.md",
+  "baseCommit": "025dd1f9c0576dca11796c31996a9b7e33518ff8"
+}

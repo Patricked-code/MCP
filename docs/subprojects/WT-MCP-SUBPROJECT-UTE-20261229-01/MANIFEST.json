@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "projectId": "WT-PROJECT-MCP-001",
+  "subprojectId": "WT-MCP-SUBPROJECT-UTE-20261229-01",
+  "continuityId": "WT-MCP-UTE-CONT-20261229-01",
+  "repository": "Patricked-code/MCP",
+  "branch": "mcp/subproject/wt-mcp-ute-cont-20261229-01",
+  "issue": "https://github.com/Patricked-code/MCP/issues/648",
+  "version": "V001",
+  "files": [
+    "CATALOGUE/UNIVERSAL_TEMPLATE_CATALOGUE_V001.md",
+    "CHECKPOINTS/CP-001.md",
+    "CONTINUITY.json",
+    "HISTORY/ACTIVITY_LOG.md",
+    "IDENTITY.json",
+    "MANIFEST.json",
+    "SOURCE_REFERENCES.md",
+    "START_HERE.md"
+  ],
+  "sourceTitle": "Catalogue cumulatif des templates étudiés au cours de notre conversation",
+  "catalogue": {
+    "path": "CATALOGUE/UNIVERSAL_TEMPLATE_CATALOGUE_V001.md",
+    "gitBlobSha": "4d2d073ce3f494f024dd9408a13bf275e59bcd21",
+    "utf8Bytes": 65181,
+    "lines": 2130,
+    "sourceFormat": "REFORMATTED_MARKDOWN",
+    "verbatimVerified": false,
+    "sections": [
+      {
+        "part": "I",
+        "title": "Le catalogue directeur des 60 familles",
+        "line": 15
+      },
+      {
+        "part": "II",
+        "title": "Templates Git, GitHub, GitHub CLI et administration des repositories",
+        "line": 145
+      },
+      {
+        "part": "III",
+        "title": "Les 15 métatemplates universels",
+        "line": 409
+      },
+      {
+        "part": "IV",
+        "title": "Les 25 templates prioritaires de constitution d'un projet",
+        "line": 433
+      },
+      {
+        "part": "V",
+        "title": "Les 12 templates fondamentaux du START_HERE universel",
+        "line": 465
+      },
+      {
+        "part": "VI",
+        "title": "Les 20 templates d'initialisation récursive",
+        "line": 509
+      },
+      {
+        "part": "VII",
+        "title": "Les templates d'identité, de sessions et de continuité",
+        "line": 536
+      },
+      {
+        "part": "VIII",
+        "title": "Templates de registres, sous-registres et taxonomie",
+        "line": 643
+      },
+      {
+        "part": "IX",
+        "title": "Les 72 profils de templates d'agents",
+        "line": 912
+      },
+      {
+        "part": "X",
+        "title": "Les 24 templates de mémoire des agents",
+        "line": 1075
+      },
+      {
+        "part": "XI",
+        "title": "Les 35 familles de templates méthodologiques",
+        "line": 1127
+      },
+      {
+        "part": "XII",
+        "title": "Templates provenant de Superpowers",
+        "line": 1167
+      },
+      {
+        "part": "XIII",
+        "title": "Templates AI Software Architect",
+        "line": 1234
+      },
+      {
+        "part": "XIV",
+        "title": "Les 36 familles de templates de planification",
+        "line": 1251
+      },
+      {
+        "part": "XV",
+        "title": "Les 18 templates de backlogs permanents",
+        "line": 1311
+      },
+      {
+        "part": "XVI",
+        "title": "Les 30 templates de registres des processus",
+        "line": 1336
+      },
+      {
+        "part": "XVII",
+        "title": "Les 35 familles initiales de templates Loop Engineering",
+        "line": 1371
+      },
+      {
+        "part": "XVIII",
+        "title": "Les 24 templates structurels de Loop Engineering",
+        "line": 1411
+      },
+      {
+        "part": "XIX",
+        "title": "Les 60 familles de templates documentaires",
+        "line": 1516
+      },
+      {
+        "part": "XX",
+        "title": "Les 12 templates de compréhension progressive",
+        "line": 1598
+      },
+      {
+        "part": "XXI",
+        "title": "Les 16 templates de phases du cycle de vie",
+        "line": 1617
+      },
+      {
+        "part": "XXII",
+        "title": "Les 9 familles de templates de checkpoints",
+        "line": 1642
+      },
+      {
+        "part": "XXIII",
+        "title": "Les 20 templates d'événements documentaires",
+        "line": 1660
+      },
+      {
+        "part": "XXIV",
+        "title": "Les 24 templates de relations et de maillage",
+        "line": 1687
+      },
+      {
+        "part": "XXV",
+        "title": "Les 18 modes d'alimentation des templates",
+        "line": 1718
+      },
+      {
+        "part": "XXVI",
+        "title": "Les templates CLI, CI/CD et capacités d'ingénierie",
+        "line": 1743
+      },
+      {
+        "part": "XXVII",
+        "title": "Les 20 catalogues logiques universels de templates",
+        "line": 1875
+      },
+      {
+        "part": "XXVIII",
+        "title": "Classification de l'origine des templates",
+        "line": 1902
+      },
+      {
+        "part": "XXIX",
+        "title": "Architecture d'ensemble de notre patrimoine de templates",
+        "line": 1922
+      },
+      {
+        "part": "XXX",
+        "title": "Tableau de conservation de tous les catalogues abordés",
+        "line": 1949
+      },
+      {
+        "part": "XXXI",
+        "title": "Les patrimoines existants à exploiter avant de créer ces templates",
+        "line": 1995
+      },
+      {
+        "part": "XXXII",
+        "title": "Organisation proposée du package universel de templates",
+        "line": 2031
+      }
+    ]
+  },
+  "references": {
+    "path": "SOURCE_REFERENCES.md",
+    "gitBlobSha": "2c4e5287673d1aeb593b6d9242e3d7139366a892",
+    "githubRange": [
+      349,
+      378
+    ],
+    "issues": 2,
+    "pullRequests": 28,
+    "mentions": 112,
+    "withinRange": 75,
+    "sources": [
+      {
+        "pullRequest": 356,
+        "path": "docs/history/governed-deploy-integral/10_REGISTRE_EXHAUSTIF_COMMENTAIRES_349.md",
+        "commit": "c7d7b44b1fedf1954e63b0d921f992362daae4b3",
+        "gitBlobSha": "dc2af227951338b5cf0a49f2d4d58e078f983fdb"
+      },
+      {
+        "pullRequest": 356,
+        "path": "docs/history/governed-deploy-integral/inventaires/GD_U_CONTINUITY_RELATIONS_20261030.json",
+        "commit": "c7d7b44b1fedf1954e63b0d921f992362daae4b3",
+        "gitBlobSha": "8089432db32a7efd424db2cd82621d65935fcbce"
+      },
+      {
+        "pullRequest": 372,
+        "path": "docs/audits/MCP_HISTORICAL_MERGE_MATRIX.md",
+        "commit": "6516b4ab6d320739016f0229e75afbf51de324c5",
+        "gitBlobSha": "057ae454055b5c3ed5554112ec2c94ce2a247e7b"
+      },
+      {
+        "pullRequest": 373,
+        "path": "docs/governance/conversation-continuity/canonical-tree.json",
+        "commit": "7e5b6a2c623684cdecdd7a917d6c4b7871f97674",
+        "gitBlobSha": "be82cdb079b234b902f4f1f4a6b2d4be238006a6"
+      },
+      {
+        "pullRequest": 373,
+        "path": "docs/governance/conversation-continuity/conversation-event-log.json",
+        "commit": "7e5b6a2c623684cdecdd7a917d6c4b7871f97674",
+        "gitBlobSha": "245a19b4f3c82f03cda65daa39ce2b8cc61505ee"
+      },
+      {
+        "pullRequest": 373,
+        "path": "docs/governance/conversation-continuity/continuity-node-matrix.csv",
+        "commit": "7e5b6a2c623684cdecdd7a917d6c4b7871f97674",
+        "gitBlobSha": "fb4649b966596d8da77dd52ece10c874f296e448"
+      },
+      {
+        "pullRequest": 374,
+        "path": "docs/governance/global-work-continuity-discovery-v2.json",
+        "commit": "95c5c0562bfeb23a60d78971392322113c4fc5b8",
+        "gitBlobSha": "e32da1f99871340e53df39a4ec97d4141fe0ac4b"
+      },
+      {
+        "pullRequest": 378,
+        "path": "docs/governance/architecture-registry/checkpoints/current.json",
+        "commit": "9221acf071b9a1fd697fdfccc29f76d0b87b0a69",
+        "gitBlobSha": "653b3900f454f23beb1551746da97caee277447e"
+      },
+      {
+        "pullRequest": 389,
+        "path": "docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md",
+        "commit": "23337610a33300e395bd869388c3bbb0f1a1e37c",
+        "gitBlobSha": "ac34bca8cd2f56280f688d4c2cca13707dffe1df"
+      },
+      {
+        "pullRequest": 389,
+        "path": "docs/governance/canonical-project/04-continuity/POINT_OF_REPRISE_TEMPLATE.md",
+        "commit": "23337610a33300e395bd869388c3bbb0f1a1e37c",
+        "gitBlobSha": "79cc7fdb552ad7cf92db1bbaffbccc4c0068a347"
+      },
+      {
+        "pullRequest": 389,
+        "path": "docs/governance/canonical-project/04-continuity/ROOTS_AND_CHECKPOINTS.md",
+        "commit": "23337610a33300e395bd869388c3bbb0f1a1e37c",
+        "gitBlobSha": "4552b7b73feb9b9c61d6e9305d0a9e35bea66440"
+      },
+      {
+        "pullRequest": 430,
+        "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__COVERAGE_AUDIT.md",
+        "commit": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
+        "gitBlobSha": "e39a46e5568a77d38348c7f9547ca9025240ff06"
+      },
+      {
+        "pullRequest": 431,
+        "path": "src/registryFederation/fromAuthorities.ts",
+        "commit": "2da41e1792bce2fae1bf1bfe9b09badbc272f1d0",
+        "gitBlobSha": "9c19ac7531701d7aee50c22b9b08f6d512b26023"
+      },
+      {
+        "pullRequest": 379,
+        "path": "docs/governance/mcp-program-document-index-20261107.json",
+        "commit": "b7b07daae5b0daa558832bd344d1e48826465b52",
+        "gitBlobSha": "b36eb3a73e81667fd186a242868b23582a97afa0"
+      }
+    ]
+  }
+}

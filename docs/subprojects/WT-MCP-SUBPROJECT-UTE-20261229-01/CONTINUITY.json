@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "projectId": "WT-PROJECT-MCP-001",
+  "subprojectId": "WT-MCP-SUBPROJECT-UTE-20261229-01",
+  "continuityId": "WT-MCP-UTE-CONT-20261229-01",
+  "repository": "Patricked-code/MCP",
+  "branch": "mcp/subproject/wt-mcp-ute-cont-20261229-01",
+  "issue": "https://github.com/Patricked-code/MCP/issues/648",
+  "entryProfile": "EXTERNAL_GOVERNED_RECOVERY",
+  "scope": "GITHUB_DOCUMENTARY",
+  "checkpoint": "CP-001",
+  "checkpointFile": "CHECKPOINTS/CP-001.md",
+  "log": "HISTORY/ACTIVITY_LOG.md",
+  "manifest": "MANIFEST.json",
+  "catalogue": "CATALOGUE/UNIVERSAL_TEMPLATE_CATALOGUE_V001.md",
+  "sourceReferences": "SOURCE_REFERENCES.md",
+  "verificationRecord": "https://github.com/Patricked-code/MCP/issues/648",
+  "sourceFidelity": "REFORMATTED_FROM_CONVERSATION_CONTEXT",
+  "runtimeRegistration": "UNVERIFIED",
+  "nextAction": "Consulter le dernier commentaire de contrôle de l’Issue puis comparer V001 à un export natif du message si disponible. Conserver cette version lors de toute évolution."
+}
