@@ -217,11 +217,11 @@ export function createIamCredentialRegistryRouter(
         const rows=evidence.rows.filter(r=>r.githubRepositoryId===scope.githubRepositoryId||r.githubRepositoryId===null);
         const status=rows.length===1&&rows[0]?.status==='OBSERVED_READ'&&rows[0].githubRepositoryId===scope.githubRepositoryId
           ?'OBSERVED_READ':'UNVERIFIED';
-        return `<tr><td>${escapeHtml(scope.accountOwner)}</td><td>${escapeHtml(scope.repositoryFullName)}</td><td>${status}</td><td>${status==='OBSERVED_READ'&&rows[0]?.gitCommandRouting==='OBSERVED_ISOLATED_HELPER'?'OBSERVED_ISOLATED_HELPER':'UNVERIFIED'}</td><td>${escapeHtml(evidence.observedAt)}</td></tr>`;
+        return `<tr><td>${escapeHtml(scope.accountOwner)}</td><td>${escapeHtml(scope.repositoryFullName)}</td><td>${status}</td><td>${status==='OBSERVED_READ'&&rows[0]?.gitCommandRouting==='OBSERVED_ISOLATED_HELPER'?'OBSERVED_ISOLATED_HELPER':'UNVERIFIED'}</td><td>${evidence.hostTransportAttestation==='VERIFIED_PIN'?'VERIFIED_PIN':'UNVERIFIED'}</td><td>${escapeHtml(evidence.observedAt)}</td></tr>`;
       }));
       res.type('html').send(consoleDocument('Attestation S2 · WealthTech MCP',
         `<h1>Attestation GitHub CLI S2</h1><p><a href="/iam/credential-registry">Registre IAM</a></p>
-        <section class="wt-card"><h2>Consultations autorisées</h2><div class="wt-table"><table><thead><tr><th>Compte</th><th>Dépôt</th><th>Lecture</th><th>Helper Git isolé</th><th>Observation UTC</th></tr></thead><tbody>${views.join('')}</tbody></table></div><p>Routage Git local : UNVERIFIED. Transport indépendant : UNVERIFIED.</p></section>
+        <section class="wt-card"><h2>Consultations autorisées</h2><div class="wt-table"><table><thead><tr><th>Compte</th><th>Dépôt</th><th>Lecture</th><th>Helper Git isolé</th><th>Transport SSH</th><th>Observation UTC</th></tr></thead><tbody>${views.join('')}</tbody></table></div><p>Routage Git local : UNVERIFIED. Le transport vérifié suppose une empreinte publique approuvée indépendamment.</p></section>
         <section class="wt-notice"><p>Aucun secret affiché, aucun droit accordé, aucune écriture exécutée.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve S2 indisponible.');}
   });

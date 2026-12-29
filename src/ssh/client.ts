@@ -4,6 +4,8 @@ import { managedServers, type ServerId } from '../config/servers.js';
 import { logger } from '../logger.js';
 import { assertReadOnlyCommand } from './safety.js';
 import { assertNoCatastrophicCommand } from './writeSafety.js';
+import { env } from '../config/env.js';
+import { makeSshHostKeyVerifier } from './hostKeyPin.js';
 
 export interface CommandResult {
   server: ServerId;
@@ -30,7 +32,7 @@ function appendLimited(current: string, data: Buffer, maxOutputBytes: number): s
   return `${next.slice(0, maxOutputBytes)}\n...[sortie plafonnée par le MCP]`;
 }
 
-async function runCommand(serverId: ServerId, command: string, options: GuardedCommandOptions = {}): Promise<CommandResult> {
+async function runCommand(serverId: ServerId, command: string, options: GuardedCommandOptions = {}, hostVerifier?: (key: Buffer) => boolean): Promise<CommandResult> {
   const server = managedServers[serverId];
   const timeoutMs = options.timeoutMs ?? 30_000;
   const maxOutputBytes = options.maxOutputBytes ?? 200_000;
@@ -93,7 +95,8 @@ async function runCommand(serverId: ServerId, command: string, options: GuardedC
         host: server.host,
         port: server.port,
         username: server.username,
-        privateKey: readFileSync(server.privateKeyPath)
+        privateKey: readFileSync(server.privateKeyPath),
+        ...(hostVerifier ? { hostVerifier, algorithms: { serverHostKey: ['ssh-ed25519'] as ['ssh-ed25519'] } } : {})
       });
   });
 }
@@ -125,4 +128,21 @@ export async function runReadOnlyCommand(
 export async function runGuardedCommand(serverId: ServerId, command: string, options: GuardedCommandOptions = {}): Promise<CommandResult> {
   assertNoCatastrophicCommand(command);
   return runCommand(serverId, command, options);
+}
+
+/** IAM-09 only. No configured pin means the existing observation is explicitly
+ * unverified. An invalid or mismatching configured pin refuses the probe;
+ * there is no fallback to the unpinned path. Other tools keep their contracts. */
+export async function runIamS2ReadOnlyCommand(command: string, timeoutMs = 30_000, maxOutputBytes = 1_024):
+  Promise<CommandResult & { hostTransportAttestation: 'VERIFIED_PIN' | 'UNVERIFIED' }> {
+  const pin = env.S2_HOST_KEY_SHA256;
+  if (!pin) return { ...await runReadOnlyCommand('s2', command, timeoutMs, maxOutputBytes), hostTransportAttestation: 'UNVERIFIED' };
+  const hostVerifier = makeSshHostKeyVerifier(pin);
+  assertReadOnlyCommand(command);
+  const result = await runCommand('s2', command, {
+    intent: 'iam09_pinned_read_only',
+    timeoutMs: boundedReadTimeout(timeoutMs),
+    maxOutputBytes: boundedReadOutput(maxOutputBytes)
+  }, hostVerifier);
+  return { ...result, hostTransportAttestation: 'VERIFIED_PIN' };
 }

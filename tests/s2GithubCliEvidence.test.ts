@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {planS2GithubCliScopes,buildS2GithubCliCommand,parseS2CliRow} from '../src/evidence/s2GithubCliEvidence.js';
+import {planS2GithubCliScopes,buildS2GithubCliCommand,parseS2CliRow,projectS2HostTransport} from '../src/evidence/s2GithubCliEvidence.js';
 import type {GitRegistry} from '../src/github/registry.js';
 import type {GithubCredentialAccessProjection} from '../src/github/credentialAccessProjection.js';
 const access={status:'PARTIAL',grantsPermission:false,writesPerformed:false,bindings:[
@@ -49,4 +49,10 @@ test('isolated Git helper receipt is independent of persistent routing, rejects 
  const row=parseS2CliRow(scope,JSON.stringify({status:'OBSERVED_READ',githubUserId:111,githubRepositoryId:999,gitCommandRouting:'OBSERVED_ISOLATED_HELPER'}));
  assert.equal(row.gitCommandRouting,'OBSERVED_ISOLATED_HELPER');
  assert.throws(()=>parseS2CliRow(scope,JSON.stringify({status:'IDENTITY_MISMATCH',githubUserId:null,githubRepositoryId:null,gitCommandRouting:'OBSERVED_ISOLATED_HELPER'})));
+});
+
+ test('transport attestation requires every observed scope to use the verified pin',()=>{
+ assert.equal(projectS2HostTransport([]),'UNVERIFIED');
+ assert.equal(projectS2HostTransport([{pinned:true},{pinned:false}]),'UNVERIFIED');
+ assert.equal(projectS2HostTransport([{pinned:true},{pinned:true}]),'VERIFIED_PIN');
 });
