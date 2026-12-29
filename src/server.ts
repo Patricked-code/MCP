@@ -5,6 +5,7 @@ import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { HttpHostTransportRegistry } from './transports/httpRegistry.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
@@ -1202,20 +1203,22 @@ export async function startHttpServer(): Promise<void> {
     next();
   });
 
-  const transports: Record<string, StreamableHTTPServerTransport> = {};
+  // Bound live transport instances; governed work sessions remain independent.
+  const transports = new HttpHostTransportRegistry(10_000);
 
   app.post('/mcp', async (req, res) => {
     try {
       const sessionId = req.header('mcp-session-id') ?? undefined;
       let transport: StreamableHTTPServerTransport;
 
-      if (sessionId && transports[sessionId]) {
-        transport = transports[sessionId];
+      const existingTransport = sessionId ? transports.get(sessionId) : undefined;
+      if (existingTransport) {
+        transport = existingTransport;
       } else if (!sessionId && isInitializeRequest(req.body)) {
         transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId: string) => {
-            transports[newSessionId] = transport;
+            transports.register(newSessionId, transport);
             // OAuth authenticates the caller, but never selects a governed work session.
             // A client must explicitly call mcp_open_governed_session or
             // mcp_resume_governed_session to bind this transport.
@@ -1224,8 +1227,7 @@ export async function startHttpServer(): Promise<void> {
         });
 
         transport.onclose = () => {
-          if (transport.sessionId) {
-            delete transports[transport.sessionId];
+          if (transport.sessionId && transports.remove(transport.sessionId, transport)) {
             if (operationalMemoryConfig.enabled) {
               getGovernedSessionToolDependencies().sessions.unbindTransport(transport.sessionId);
             }
@@ -1251,12 +1253,13 @@ export async function startHttpServer(): Promise<void> {
   const handleSessionRequest = async (req: express.Request, res: express.Response) => {
     const sessionId = req.header('mcp-session-id') ?? undefined;
 
-    if (!sessionId || !transports[sessionId]) {
+    const transport = sessionId ? transports.get(sessionId) : undefined;
+    if (!transport) {
       res.status(400).json({ error: 'Invalid or missing MCP session' });
       return;
     }
 
-    await transports[sessionId].handleRequest(req, res);
+    await transport.handleRequest(req, res);
   };
 
   app.get('/mcp', handleSessionRequest);
