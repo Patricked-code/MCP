@@ -5,7 +5,7 @@ import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { createTransportHistory } from './transports/history.js';
+import { createTransportHistory, createTransportHistorySink } from './transports/history.js';
 import { HttpHostTransportRegistry } from './transports/httpRegistry.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
@@ -1207,8 +1207,9 @@ export async function startHttpServer(): Promise<void> {
   // Bound live transport instances; governed work sessions remain independent.
   const transportHistory = operationalMemoryConfig.enabled
     ? createTransportHistory('/app/data/mcp-transport-history.json') : undefined;
+  const historySink = transportHistory ? createTransportHistorySink(event => transportHistory.append(event)) : undefined;
   const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY, event => {
-    if (transportHistory) void transportHistory.append(event).catch(() => {
+    if (historySink) void historySink.enqueue(event).catch(() => {
       logger.error({ reasonCode: 'transport_history_write_failed' }, 'Transport history observation not persisted');
     });
   });
