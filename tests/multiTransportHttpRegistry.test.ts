@@ -25,3 +25,18 @@ test('HTTP host registry rejects stale close and retains replacement', async () 
     await b.close();
   }
 });
+
+test('pending HTTP initialization reserves capacity and releases exactly once', () => {
+  const registry = new HttpHostTransportRegistry(1);
+  const release = registry.reserve();
+  assert.ok(release);
+  assert.equal(registry.hasCapacity(), false);
+  assert.equal(registry.reserve(), undefined);
+  release();
+  release();
+  const next = registry.reserve();
+  assert.ok(next);
+  assert.equal(registry.reserve(), undefined);
+  next();
+  assert.equal(registry.hasCapacity(), true);
+});
