@@ -22,7 +22,8 @@ export type GithubReadonlyEvidenceProbe =
   | 'mcp_governed_locks'
   | 'mcp_git_registry_readiness'
   | 'mcp_oauth_consent_provenance'
-  | 'mcp_iam09_s2_credential_routes';
+  | 'mcp_iam09_s2_credential_routes'
+  | 'mcp_iam09_s2_github_cli';
 
 export type GithubOperationalAuthorityProbe =
   | 'mcp_governed_tasks'
@@ -98,6 +99,7 @@ function exactRequest(value: unknown): {
     && probe !== 'mcp_git_registry_readiness'
     && probe !== 'mcp_oauth_consent_provenance'
     && probe !== 'mcp_iam09_s2_credential_routes'
+    && probe !== 'mcp_iam09_s2_github_cli'
   ) return null;
   if (typeof requestId !== 'string' || !REQUEST_ID_PATTERN.test(requestId)) return null;
   if (probe === 'mcp_git_status' && target !== 's1') return null;
@@ -118,6 +120,7 @@ function exactRequest(value: unknown): {
       || probe === 'stablecoin_backend_inventory'
       || probe === 'stablecoin_runtime_status'
       || probe === 'mcp_iam09_s2_credential_routes'
+      || probe === 'mcp_iam09_s2_github_cli'
     )
     && target !== 's2'
   ) return null;
@@ -461,6 +464,17 @@ export function createGithubReadonlyEvidenceRouter(
       await dependencies.verifyOidc(token, body.sha);
     } catch {
       return jsonError(response, 403, 'github_oidc_invalid');
+    }
+
+    if (body.probe === 'mcp_iam09_s2_github_cli') {
+      try {
+        const {collectS2GithubCliEvidence}=await import('./s2GithubCliEvidence.js');
+        const output=JSON.stringify(await collectS2GithubCliEvidence(dependencies.runRead));
+        return response.status(200).json({schemaVersion:1,requestId:body.requestId,target:body.target,
+          probe:body.probe,sha:body.sha,mutationAllowed:false,output});
+      } catch {
+        return response.status(502).json({error:'readonly_evidence_collection_failed',reasonCode:'read_transport_failed'});
+      }
     }
 
     if (body.probe === 'mcp_iam09_s2_credential_routes') {

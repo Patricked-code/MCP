@@ -1,4 +1,5 @@
 import { Router, type Request, type RequestHandler } from 'express';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
@@ -132,15 +133,22 @@ export function createIamCredentialRegistryRouter(
   security:Readonly<{limitRead:RequestHandler;requireLogin:RequestHandler}>,
   authorizeRead:(req:Request)=>Promise<IamRegistryReadScope|null>,
   readProjection:(scope:IamRegistryReadScope)=>Promise<IamRegistryReadProjection>,
-  now:()=>Date=()=>new Date()
+  now:()=>Date=()=>new Date(),
+  readS2Evidence: (scope:IamRegistryReadScope)=>Promise<import('../evidence/s2GithubCliEvidence.js').S2CliEvidence> = async scope =>
+    (await import('../evidence/s2GithubCliEvidence.js')).collectS2GithubCliEvidence(undefined,{owner:scope.accountOwner,repositoryFullName:scope.repositoryFullName})
 ){
   if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
     throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
   const router=Router();
+  // Enforce a shared local budget in addition to the injected server policy.
+  const limitIamObservation=rateLimit({identifier:'iam-observation',limit:10,windowMs:60_000,
+    standardHeaders:'draft-8',legacyHeaders:false,
+    keyGenerator:req=>ipKeyGenerator(req.socket.remoteAddress??'unknown'),
+    message:{error:'temporarily_unavailable'}});
   router.get('/iam/credential-registry',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
     next();
-  },security.limitRead,security.requireLogin,async(req,res)=>{
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'){res.sendStatus(405);return;}
     if(Object.keys(req.query).length){res.status(400).type('text').send('Paramètres non admis.');return;}
     let scope:IamRegistryReadScope|null;
@@ -155,8 +163,28 @@ export function createIamCredentialRegistryRouter(
         `<h1>Registre des identités et des accès</h1><p class="wt-copy">Périmètre de lecture explicitement autorisé. Une observation ne confère aucun droit.</p>
         <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd><dt>Inventaire</dt><dd>${e(view.slotHealth)}</dd><dt>Transport</dt><dd>${e(view.transportHealth)}</dd></dl></section>
         <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. La lecture du contenu correspond uniquement à la liste racine du dépôt. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-        <section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
+        <section class="wt-card"><h2>Attestation GitHub CLI S2</h2><p class="wt-copy">Consultation IAM-09 du périmètre déjà autorisé.</p><p><a href="/iam/credential-registry/s2">Observer la lecture S2</a></p></section><section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve IAM indisponible.');}
+  });
+  router.get('/iam/credential-registry/s2',(_req,res,next)=>{
+    res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
+    next();
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
+    if(req.method!=='GET'||Object.keys(req.query).length){res.sendStatus(400);return;}
+    let scope:IamRegistryReadScope|null;
+    try{scope=await authorizeRead(req);}catch{scope=null;}
+    if(!validScope(scope)){res.sendStatus(403);return;}
+    try{
+      const evidence=await readS2Evidence(scope);
+      const rows=evidence.rows.filter(r=>r.githubRepositoryId===scope.githubRepositoryId||r.githubRepositoryId===null);
+      // Do not display another repository even if a dependency returns it.
+      const status=rows.length===1&&rows[0]?.status==='OBSERVED_READ'&&rows[0].githubRepositoryId===scope.githubRepositoryId
+        ?'OBSERVED_READ':'UNVERIFIED';
+      res.type('html').send(consoleDocument('Attestation S2 · WealthTech MCP',
+        `<h1>Attestation GitHub CLI S2</h1><p><a href="/iam/credential-registry">Registre IAM</a></p>
+        <section class="wt-card"><h2>Consultation autorisée</h2><dl><dt>Dépôt</dt><dd>${escapeHtml(scope.repositoryFullName)}</dd><dt>Lecture</dt><dd>${status}</dd><dt>Observation UTC</dt><dd>${escapeHtml(evidence.observedAt)}</dd><dt>Routage Git local</dt><dd>UNVERIFIED</dd><dt>Transport indépendant</dt><dd>UNVERIFIED</dd></dl></section>
+        <section class="wt-notice"><p>Aucun secret affiché, aucun droit accordé, aucune écriture exécutée.</p></section>`));
+    }catch{res.status(503).type('text').send('Preuve S2 indisponible.');}
   });
   return router;
 }

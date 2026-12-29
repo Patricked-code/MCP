@@ -28,7 +28,7 @@ describe('iamCapabilities module', () => {
 
   it('all tool names follow mcp_iam_ convention', () => {
     const toolNames = [...src.matchAll(/server\.tool\(\s*'([^']+)'/g)].map(m => m[1]);
-    assert.equal(toolNames.length, 3);
+    assert.equal(toolNames.length, 4);
     for (const name of toolNames) {
       assert.ok(name.startsWith('mcp_iam_'), `${name} should start with mcp_iam_`);
     }
