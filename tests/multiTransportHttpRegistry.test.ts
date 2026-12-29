@@ -40,3 +40,19 @@ test('pending HTTP initialization reserves capacity and releases exactly once', 
   next();
   assert.equal(registry.hasCapacity(), true);
 });
+
+test('HTTP history observes only successful transitions without raw transport ID', async () => {
+  const events: import('../src/transports/history.js').TransportObservation[] = [];
+  const registry = new HttpHostTransportRegistry(1, event => events.push(event));
+  const a = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  const b = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  try {
+    registry.register('private-session', a);
+    assert.equal(registry.remove('private-session', b), false);
+    assert.equal(registry.remove('private-session', a), true);
+    assert.deepEqual(events.map(event => event.observation), ['OPENED', 'CLOSED']);
+    assert.equal(events[0].fingerprint, events[1].fingerprint);
+    assert.match(events[0].fingerprint, /^[a-f0-9]{64}$/);
+    assert.ok(!JSON.stringify(events).includes('private-session'));
+  } finally { await a.close(); await b.close(); }
+});
