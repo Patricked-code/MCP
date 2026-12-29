@@ -4,10 +4,11 @@ import type { TransportAdapter } from './manager.js';
 
 /** The caller must supply an explicitly authorized local server profile.
  * No HTTP OAuth identity is inferred from local process access.
- * One STDIO instance per adapter; never attach two readers to process.stdin.
+ * One STDIO instance per process; never attach two readers to process.stdin.
  */
+let active = false;
+
 export function createStdioAdapter(createAuthorizedServer: () => McpServer): TransportAdapter {
-  let active = false;
   return {
     type: 'stdio',
     create() {
