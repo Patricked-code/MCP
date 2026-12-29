@@ -166,6 +166,8 @@ export type ClientToolSurfaceAttestation = z.infer<typeof ClientToolSurfaceAttes
 export const GovernedSessionRecordSchema = z.object({
   schemaVersion: z.literal(1),
   governedSessionId: GovernedIdSchema,
+  parentSessionId: GovernedIdSchema.optional(),
+  permanent: z.boolean().optional(),
   repository: RepositoryTargetSchema,
   taskScope: z.string().trim().min(1).max(200),
   workBranch: BranchSchema.nullable(),
