@@ -6,13 +6,22 @@ import { TransportRegistry } from './registry.js';
  */
 export class HttpHostTransportRegistry {
   private readonly registry: TransportRegistry<StreamableHTTPServerTransport>;
-  constructor(capacity: number) {
+  private pending = 0;
+  constructor(private readonly capacity: number) {
     this.registry = new TransportRegistry(capacity);
   }
   register(id: string, transport: StreamableHTTPServerTransport): void {
     this.registry.register(id, 'streamable-http', transport);
   }
-  hasCapacity(): boolean { return this.registry.hasCapacity(); }
+  hasCapacity(): boolean { return this.registry.inventory().length + this.pending < this.capacity; }
+  reserve(): (() => void) | undefined {
+    if (!this.hasCapacity()) return undefined;
+    this.pending++;
+    let released = false;
+    return () => {
+      if (!released) { released = true; this.pending--; }
+    };
+  }
   get(id: string): StreamableHTTPServerTransport | undefined {
     return this.registry.get(id);
   }
