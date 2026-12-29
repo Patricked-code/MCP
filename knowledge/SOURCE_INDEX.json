@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "edea5bba08040431325ad5870c411980ffdc2b7a",
-  "sourceTree": "6f3d461005d0e053bf341656e7020734dd8bb244",
+  "sourceCommit": "ff93fa13f35bcd9065ae4d32f6c2a8b896e7e405",
+  "sourceTree": "52ef48ef0ebd1afb4384817961fce2a08b236408",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -3592,9 +3592,9 @@
     },
     {
       "path": "src/evidence/s2GithubCliEvidence.ts",
-      "sha": "a4c94c63e6f6510a76e821d8ef2bdbcf7ee8201a",
+      "sha": "8ce0011562b9485f006ec6b38831541e478e227f",
       "mode": "100644",
-      "size": 10662
+      "size": 14400
     },
     {
       "path": "src/github/appInstallationToken.ts",
@@ -4534,9 +4534,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "4d68f1b157945bf2672195fec61be5eabde691bc",
+      "sha": "e133fd597b92ca930926a2b6f3feb11bed06cba9",
       "mode": "100644",
-      "size": 55423
+      "size": 55141
     },
     {
       "path": "src/ssh/client.ts",
@@ -4984,9 +4984,9 @@
     },
     {
       "path": "src/web/iamCredentialRegistry.ts",
-      "sha": "c1b987cc58e93e6762307ac40af722b10bf4109d",
+      "sha": "000528b4406f655aa39789ed7cd36f2b823ba68c",
       "mode": "100644",
-      "size": 14619
+      "size": 17537
     },
     {
       "path": "src/web/infrastructureLifecycle.ts",
@@ -6058,9 +6058,9 @@
     },
     {
       "path": "tests/iamCredentialRegistry.test.ts",
-      "sha": "1d43e554bae9c96a808b089baf3bce26063b57be",
+      "sha": "a870570fd024d07676dfcb0155ec484d1e2f5748",
       "mode": "100644",
-      "size": 20582
+      "size": 22076
     },
     {
       "path": "tests/iamRegistryRoute.test.ts",
@@ -6760,9 +6760,9 @@
     },
     {
       "path": "tests/s2GithubCliEvidence.test.ts",
-      "sha": "071641db3bd5ec707c04b9f256e330a0971edc85",
+      "sha": "80f72a67b6e6eca110fadc92c4986f44da14b028",
       "mode": "100644",
-      "size": 2777
+      "size": 3662
     },
     {
       "path": "tests/s2LeafCleanup.test.ts",
