@@ -5,6 +5,8 @@ import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
   summarizeCredentialSlotInventory, summarizeTransportObservability,
   type CredentialPermissionOperation,
+  type CredentialRepositoryTarget,
+  type GithubCredentialResourceInventory,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
   type GithubCredentialPermissionEvidence
@@ -23,6 +25,36 @@ export type IamRegistryReadProjection = Readonly<{
   lifecycle:GithubCredentialLifecycleProjection;
   permissionEvidence:GithubCredentialPermissionEvidence|null;
 }>;
+import type { GitRegistry } from '../github/registry.js';
+import { planS2CredentialRouteEvidence } from '../evidence/s2CredentialRouteProbe.js';
+
+/** Only existing S2 read mappings, linked to one declared account slot. */
+export function planIamS2RegistryTargets(registry:Pick<GitRegistry,'repoMappings'>,access:GithubCredentialAccessProjection):CredentialRepositoryTarget[]{
+  const routes=planS2CredentialRouteEvidence(registry,access);
+  if(!routes)return [];
+  const targets:CredentialRepositoryTarget[]=[];
+  for(const r of routes){
+    const matches=access.bindings.filter(b=>b.purpose==='account'&&b.accountType==='user'&&b.owner.toLowerCase()===r.owner.toLowerCase());
+    if(matches.length!==1)return [];
+    const b=matches[0]!;
+    targets.push({accountOwner:b.owner,accountType:b.accountType,credentialRef:b.credentialRef,repositoryFullName:r.owner+'/'+r.repository});
+  }
+  return targets;
+}
+export function selectIamS2RegistryScopes(targets:readonly CredentialRepositoryTarget[],access:GithubCredentialAccessProjection,inventory:GithubCredentialResourceInventory|null):IamRegistryReadScope[]{
+  if(!inventory||inventory.status==='CONFLICT'||access.status==='CONFLICT'||inventory.grantsPermission!==false||inventory.writesPerformed!==false)return [];
+  const result:IamRegistryReadScope[]=[];
+  for(const t of targets){
+    const b=access.bindings.filter(b=>b.purpose==='account'&&b.status==='VERIFIED'&&b.accountType===t.accountType&&b.credentialRef===t.credentialRef&&b.owner.toLowerCase()===t.accountOwner.toLowerCase());
+    const rows=inventory.observations.filter(o=>o.status==='VISIBLE'&&o.accountType===t.accountType&&o.credentialRef===t.credentialRef&&o.accountOwner.toLowerCase()===t.accountOwner.toLowerCase()&&o.requestedFullName.toLowerCase()===t.repositoryFullName.toLowerCase());
+    if(b.length!==1||rows.length!==1)continue;
+    const id=rows[0]!.githubRepositoryId;
+    if(id===null||inventory.resources.filter(r=>r.githubRepositoryId===id&&r.fullName.toLowerCase()===t.repositoryFullName.toLowerCase()).length!==1)continue;
+    const scope={...t,githubRepositoryId:id};
+    if(validScope(scope))result.push(scope);
+  }
+  return result;
+}
 const login=/^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/;
 const ref=/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/;
 const repo=/^[A-Za-z0-9_.-]{1,100}$/;
@@ -135,7 +167,8 @@ export function createIamCredentialRegistryRouter(
   readProjection:(scope:IamRegistryReadScope)=>Promise<IamRegistryReadProjection>,
   now:()=>Date=()=>new Date(),
   readS2Evidence: (scope:IamRegistryReadScope)=>Promise<import('../evidence/s2GithubCliEvidence.js').S2CliEvidence> = async scope =>
-    (await import('../evidence/s2GithubCliEvidence.js')).collectS2GithubCliEvidence(undefined,{owner:scope.accountOwner,repositoryFullName:scope.repositoryFullName})
+    (await import('../evidence/s2GithubCliEvidence.js')).collectS2GithubCliEvidence(undefined,{owner:scope.accountOwner,repositoryFullName:scope.repositoryFullName}),
+  authorizeS2Reads?: (req:Request)=>Promise<readonly IamRegistryReadScope[]>
 ){
   if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
     throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
@@ -171,18 +204,24 @@ export function createIamCredentialRegistryRouter(
     next();
   },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'||Object.keys(req.query).length){res.sendStatus(400);return;}
-    let scope:IamRegistryReadScope|null;
-    try{scope=await authorizeRead(req);}catch{scope=null;}
-    if(!validScope(scope)){res.sendStatus(403);return;}
+    let scopes:readonly IamRegistryReadScope[];
+    try {
+      if(authorizeS2Reads)scopes=await authorizeS2Reads(req);
+      else {const scope=await authorizeRead(req);scopes=scope?[scope]:[];}
+    }catch{scopes=[];}
+    if(!Array.isArray(scopes)||scopes.length<1||scopes.length>12||!scopes.every(validScope)
+      ||new Set(scopes.map(s=>s.repositoryFullName.toLowerCase())).size!==scopes.length){res.sendStatus(403);return;}
     try{
-      const evidence=await readS2Evidence(scope);
-      const rows=evidence.rows.filter(r=>r.githubRepositoryId===scope.githubRepositoryId||r.githubRepositoryId===null);
-      // Do not display another repository even if a dependency returns it.
-      const status=rows.length===1&&rows[0]?.status==='OBSERVED_READ'&&rows[0].githubRepositoryId===scope.githubRepositoryId
-        ?'OBSERVED_READ':'UNVERIFIED';
+      const views=await Promise.all(scopes.map(async scope=>{
+        const evidence=await readS2Evidence(scope);
+        const rows=evidence.rows.filter(r=>r.githubRepositoryId===scope.githubRepositoryId||r.githubRepositoryId===null);
+        const status=rows.length===1&&rows[0]?.status==='OBSERVED_READ'&&rows[0].githubRepositoryId===scope.githubRepositoryId
+          ?'OBSERVED_READ':'UNVERIFIED';
+        return `<tr><td>${escapeHtml(scope.accountOwner)}</td><td>${escapeHtml(scope.repositoryFullName)}</td><td>${status}</td><td>${status==='OBSERVED_READ'&&rows[0]?.gitCommandRouting==='OBSERVED_ISOLATED_HELPER'?'OBSERVED_ISOLATED_HELPER':'UNVERIFIED'}</td><td>${escapeHtml(evidence.observedAt)}</td></tr>`;
+      }));
       res.type('html').send(consoleDocument('Attestation S2 · WealthTech MCP',
         `<h1>Attestation GitHub CLI S2</h1><p><a href="/iam/credential-registry">Registre IAM</a></p>
-        <section class="wt-card"><h2>Consultation autorisée</h2><dl><dt>Dépôt</dt><dd>${escapeHtml(scope.repositoryFullName)}</dd><dt>Lecture</dt><dd>${status}</dd><dt>Observation UTC</dt><dd>${escapeHtml(evidence.observedAt)}</dd><dt>Routage Git local</dt><dd>UNVERIFIED</dd><dt>Transport indépendant</dt><dd>UNVERIFIED</dd></dl></section>
+        <section class="wt-card"><h2>Consultations autorisées</h2><div class="wt-table"><table><thead><tr><th>Compte</th><th>Dépôt</th><th>Lecture</th><th>Helper Git isolé</th><th>Observation UTC</th></tr></thead><tbody>${views.join('')}</tbody></table></div><p>Routage Git local : UNVERIFIED. Transport indépendant : UNVERIFIED.</p></section>
         <section class="wt-notice"><p>Aucun secret affiché, aucun droit accordé, aucune écriture exécutée.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve S2 indisponible.');}
   });

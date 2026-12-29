@@ -46,20 +46,22 @@ const statuses = ['OBSERVED_READ','CONFIG_UNAVAILABLE','EXECUTION_IDENTITY_MISMA
   'CHECKOUT_MISMATCH','AUTHENTICATION_REFUSED','IDENTITY_MISMATCH','REPOSITORY_READ_REFUSED',
   'REPOSITORY_IDENTITY_MISMATCH','READ_PERMISSION_UNVERIFIED','PROBE_FAILED'] as const;
 type Status = typeof statuses[number];
+const gitRouteStates=['OBSERVED_ISOLATED_HELPER','HELPER_REFUSED','HELPER_IDENTITY_MISMATCH','REMOTE_READ_REFUSED','UNVERIFIED'] as const;
+type GitRouteState=typeof gitRouteStates[number];
 export type S2CliEvidenceRow = {mappingDigest:string;credentialRefDigest:string;status:Status;
-  githubUserId:number|null;githubRepositoryId:number|null};
+  githubUserId:number|null;githubRepositoryId:number|null;gitCommandRouting?:GitRouteState};
 export type S2CliEvidence = {schemaVersion:1;authority:'IAM-09';target:'s2';observedAt:string;
   status:'PARTIAL'|'OBSERVED';coverage:'GH_CLI_REPOSITORY_READ_ONLY';rows:S2CliEvidenceRow[];
   reasons:string[];grantsPermission:false;writesPerformed:false;localGitRouting:'UNVERIFIED';
-  crossHostCredentialEquality:'UNVERIFIED';hostTransportAttestation:'UNVERIFIED'};
+  crossHostCredentialEquality:'UNVERIFIED';hostTransportAttestation:'UNVERIFIED';gitCommandRouting?:'OBSERVED'|'PARTIAL'};
 type RunRead=(target:'s2',command:string)=>Promise<{code:number|null;stdout:string;stderr:string}>;
 
-/** Fixed GET-only command. No credential value leaves the machine; no helper
- * invocation, no login, no CLI account switch and no repository write. */
+/** Fixed GET-only command. Git's credential protocol is consumed locally;
+ * no secret leaves the machine, no login, account switch or repository write. */
 export function buildS2GithubCliCommand(s:S2GithubCliScope):string{
   const input=JSON.stringify(JSON.stringify(s));
   return `python3 -I -B - <<'WT_IAM09_CLI'
-import json, os, stat, subprocess
+import json, os, stat, subprocess, http.client
 s=json.loads(${input})
 def safefile(p,mode):
     try:
@@ -113,21 +115,65 @@ def run():
     permissions=r.get('permissions')
     if not isinstance(permissions,dict) or permissions.get('pull') is not True:
         return ('READ_PERMISSION_UNVERIFIED',s['githubUserId'],rid)
-    return ('OBSERVED_READ',s['githubUserId'],rid)
-try: status,uid,rid=run()
-except Exception: status,uid,rid='PROBE_FAILED',None,None
-print(json.dumps({'status':status,'githubUserId':uid,'githubRepositoryId':rid},separators=(',',':')))
+    # Separate Git proof: exact credential context, no global/local helper,
+    # no credential store/erase, no checkout or persistent config mutation.
+    gitroute='UNVERIFIED'
+    try:
+        genv=dict(env,GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_ASKPASS='/bin/false')
+        helper='!f() { if [ "$1" = get ]; then '+gh+' auth git-credential get; fi; }; f'
+        git=['/usr/bin/git','-c','credential.helper=','-c','credential.helper='+helper,
+             '-c','credential.useHttpPath=true','-c','credential.username='+s['owner']]
+        context=('protocol=https\\nhost=github.com\\npath='+s['owner']+'/'+s['repository']+'.git\\nusername='+s['owner']+'\\n\\n').encode()
+        # Git protocol output is consumed locally only. Never emit it or log exceptions.
+        filled=subprocess.run(git+['credential','fill'],input=context,cwd='/',env=genv,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=4)
+        values={}
+        if filled.returncode==0 and len(filled.stdout)<=16384:
+            for line in filled.stdout.splitlines():
+                key,sep,value=line.partition(b'=')
+                if sep:
+                    if key in values:raise ValueError()
+                    values[key]=value
+        if not values.get(b'password') or values.get(b'username',b'').decode('utf-8','strict').lower()!=s['owner'].lower():
+            gitroute='HELPER_REFUSED'
+        else:
+            # Verify the credential returned by Git itself, not just the CLI login.
+            # TLS peer is fixed; no redirect or external process argument contains the secret.
+            conn=http.client.HTTPSConnection('api.github.com',timeout=4)
+            try:
+                conn.request('GET','/user',headers={'Authorization':'Bearer '+values[b'password'].decode('ascii'),'User-Agent':'WealthTech-IAM09','Accept':'application/vnd.github+json'})
+                response=conn.getresponse()
+                raw=response.read(65537)
+                identity=json.loads(raw) if response.status==200 and len(raw)<=65536 else {}
+            finally:
+                conn.close()
+            if not isinstance(identity,dict) or identity.get('id')!=s['githubUserId'] or str(identity.get('login','')).lower()!=s['owner'].lower():
+                gitroute='HELPER_IDENTITY_MISMATCH'
+            else:
+                remote=subprocess.run(git+['ls-remote','--exit-code',url+'.git','HEAD'],cwd='/',env=genv,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=5)
+                line=remote.stdout.strip().split()
+                gitroute='OBSERVED_ISOLATED_HELPER' if remote.returncode==0 and len(line)==2 and len(line[0]) in (40,64) and all(c in b'0123456789abcdef' for c in line[0]) and line[1]==b'HEAD' else 'REMOTE_READ_REFUSED'
+        del values,filled
+    except Exception:gitroute='UNVERIFIED'
+    return ('OBSERVED_READ',s['githubUserId'],rid,gitroute)
+try:
+    result=run()
+    status,uid,rid=result[:3]
+    gitroute=result[3] if len(result)==4 else 'UNVERIFIED'
+except Exception: status,uid,rid,gitroute='PROBE_FAILED',None,None,'UNVERIFIED'
+print(json.dumps({'status':status,'githubUserId':uid,'githubRepositoryId':rid,'gitCommandRouting':gitroute},separators=(',',':')))
 WT_IAM09_CLI`;
 }
 export function parseS2CliRow(s:S2GithubCliScope,raw:string):S2CliEvidenceRow{
   if(typeof raw!=='string'||Buffer.byteLength(raw,'utf8')>1024)throw new Error('S2_CLI_OUTPUT_INVALID');
   const r:unknown=JSON.parse(raw);
-  if(!object(r)||Object.keys(r).sort().join(',')!=='githubRepositoryId,githubUserId,status'
+  if(!object(r)||!['githubRepositoryId,githubUserId,status','gitCommandRouting,githubRepositoryId,githubUserId,status'].includes(Object.keys(r).sort().join(','))
+    ||(r.gitCommandRouting!==undefined&&!gitRouteStates.includes(r.gitCommandRouting as GitRouteState))
+    ||(r.gitCommandRouting==='OBSERVED_ISOLATED_HELPER'&&r.status!=='OBSERVED_READ')
     ||!statuses.includes(r.status as Status)||!(r.githubUserId===null||r.githubUserId===s.githubUserId)
     ||!(r.githubRepositoryId===null||(typeof r.githubRepositoryId==='number'&&Number.isSafeInteger(r.githubRepositoryId)&&r.githubRepositoryId>0))
     ||(r.status==='OBSERVED_READ'&&(r.githubUserId!==s.githubUserId||r.githubRepositoryId===null)))throw new Error('S2_CLI_OUTPUT_INVALID');
   return {mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:r.status as Status,
-    githubUserId:r.githubUserId as number|null,githubRepositoryId:r.githubRepositoryId as number|null};
+    githubUserId:r.githubUserId as number|null,githubRepositoryId:r.githubRepositoryId as number|null,...(r.gitCommandRouting===undefined?{}:{gitCommandRouting:r.gitCommandRouting as GitRouteState})};
 }
 export async function collectS2GithubCliEvidence(runRead?:RunRead,
   filter?:{owner:string;repositoryFullName:string}):Promise<S2CliEvidence>{
@@ -147,15 +193,15 @@ export async function collectS2GithubCliEvidence(runRead?:RunRead,
     if(filter)scopes=scopes.filter(s=>s.owner.toLowerCase()===filter.owner.toLowerCase()&&
       (s.owner+'/'+s.repository).toLowerCase()===filter.repositoryFullName.toLowerCase());
     if(!scopes.length)return empty('S2_SCOPE_NOT_MAPPED');
-    const read=runRead??(async(t,c)=>(await import('../ssh/client.js')).runReadOnlyCommand(t,c,15000,1024));
+    const read=runRead??(async(t,c)=>(await import('../ssh/client.js')).runReadOnlyCommand(t,c,30000,1024));
     const rows=await Promise.all(scopes.map(async s=>{
       try{
         const r=await read('s2',buildS2GithubCliCommand(s));
         if(r.code!==0)throw new Error('S2_REMOTE_FAILED');
         return parseS2CliRow(s,r.stdout);
-      }catch{return {mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:'PROBE_FAILED' as const,githubUserId:null,githubRepositoryId:null};}
+      }catch{return {mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:'PROBE_FAILED' as const,githubUserId:null,githubRepositoryId:null,gitCommandRouting:'UNVERIFIED' as const};}
     }));
     return {...base,observedAt:new Date().toISOString(),status:rows.every(r=>r.status==='OBSERVED_READ')?'OBSERVED':'PARTIAL',
-      rows,reasons:['LOCAL_GIT_ROUTING_UNVERIFIED','HOST_TRANSPORT_ATTESTATION_REQUIRED','CROSS_HOST_EQUALITY_UNVERIFIED']};
+      rows,gitCommandRouting:rows.every(r=>r.gitCommandRouting==='OBSERVED_ISOLATED_HELPER')?'OBSERVED':'PARTIAL',reasons:['LOCAL_GIT_ROUTING_UNVERIFIED','HOST_TRANSPORT_ATTESTATION_REQUIRED','CROSS_HOST_EQUALITY_UNVERIFIED']};
   }catch{return empty('S2_PROBE_UNAVAILABLE');}
 }

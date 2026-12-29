@@ -30,11 +30,23 @@ test('no caller command or secret and wrong principal denied before repo GET',()
  const scope=planS2GithubCliScopes(registry,access,declarations)![0]!;
  const cmd=buildS2GithubCliCommand(scope);
  assert.match(cmd,/GH_CONFIG_DIR/);
- assert.doesNotMatch(cmd,/GH_TOKEN|auth login|auth switch|credential fill/);
+ assert.doesNotMatch(cmd,/GH_TOKEN|auth login|auth switch/);
+ assert.match(cmd,/credential\.helper=/);
+ assert.match(cmd,/GIT_CONFIG_GLOBAL='\/dev\/null'/);
+ assert.match(cmd,/HTTPSConnection\('api\.github\.com'/);
+ assert.ok(cmd.indexOf('HELPER_IDENTITY_MISMATCH')<cmd.indexOf('ls-remote'));
+ assert.doesNotMatch(cmd,/git config --(global|local)|credential approve|credential reject/);
  assert.ok(cmd.indexOf("IDENTITY_MISMATCH")<cmd.indexOf("get('repos/"));
  assert.throws(()=>parseS2CliRow(scope,JSON.stringify({status:'OBSERVED_READ',githubUserId:222,githubRepositoryId:999})));
  const row=parseS2CliRow(scope,JSON.stringify({status:'OBSERVED_READ',githubUserId:111,githubRepositoryId:999}));
  assert.equal(row.status,'OBSERVED_READ');
  assert.equal(JSON.stringify(row).includes('/root'),false);
  assert.throws(()=>parseS2CliRow(scope,JSON.stringify({status:'OBSERVED_READ',githubUserId:111,githubRepositoryId:999,secret:'x'})));
+});
+
+test('isolated Git helper receipt is independent of persistent routing, rejects invalid proof',()=>{
+ const scope=planS2GithubCliScopes(registry,access,declarations)![0]!;
+ const row=parseS2CliRow(scope,JSON.stringify({status:'OBSERVED_READ',githubUserId:111,githubRepositoryId:999,gitCommandRouting:'OBSERVED_ISOLATED_HELPER'}));
+ assert.equal(row.gitCommandRouting,'OBSERVED_ISOLATED_HELPER');
+ assert.throws(()=>parseS2CliRow(scope,JSON.stringify({status:'IDENTITY_MISMATCH',githubUserId:null,githubRepositoryId:null,gitCommandRouting:'OBSERVED_ISOLATED_HELPER'})));
 });
