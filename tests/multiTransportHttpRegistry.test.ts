@@ -9,9 +9,13 @@ test('HTTP host registry rejects stale close and retains replacement', async () 
   const a = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
   const b = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
   try {
+    assert.equal(registry.hasCapacity(), true);
     registry.register('session-a', a);
+    assert.equal(registry.hasCapacity(), false);
+    assert.throws(() => registry.register('session-b', b), /TRANSPORT_CAPACITY/);
     assert.equal(registry.get('session-a'), a);
     assert.equal(registry.remove('session-a', a), true);
+    assert.equal(registry.hasCapacity(), true);
     registry.register('session-a', b);
     assert.equal(registry.remove('session-a', a), false);
     assert.equal(registry.get('session-a'), b);
