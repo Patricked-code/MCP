@@ -218,19 +218,26 @@ export function startCugPilotReceiptPolling(input: {
   run: () => Promise<CugPilotReceiptSummary>;
   onSummary: (summary: CugPilotReceiptSummary) => void;
   onError: () => void;
-}): () => void {
-  let active = false;
+}): () => Promise<void> {
+  let active: Promise<void> | undefined;
+  let stopped = false;
   const tick = () => {
-    if (active) return;
-    active = true;
-    void Promise.resolve().then(input.run).then(input.onSummary).catch(() => {
+    if (stopped || active) return;
+    active = Promise.resolve().then(input.run).then(input.onSummary).finally(() => { active = undefined; });
+    void active.catch(() => {
       try { input.onError(); } catch { /* reporting must not stop subsequent polls */ }
-    }).finally(() => { active = false; });
+    });
   };
   const timer = setInterval(tick, POLL_MS);
   timer.unref();
   tick();
-  return () => clearInterval(timer);
+  return () => {
+    if (!stopped) {
+      stopped = true;
+      clearInterval(timer);
+    }
+    return active ?? Promise.resolve();
+  };
 }
 
 /** No configuration can broaden the pilot repository beyond the existing collector. */

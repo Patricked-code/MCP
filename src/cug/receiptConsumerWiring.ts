@@ -5,17 +5,19 @@ import { readCugPilotPrivateKey } from './pilotCredentials.js';
 import { collectCugPilotInventory } from './pilotInventory.js';
 import { CUG_PILOT_RECEIPT_DIRECTORIES, configureCugPilotReceiptConsumer, createCugPilotReceiptConsumer, startCugPilotReceiptPolling } from './receiptConsumer.js';
 
-export function startConfiguredCugPilotReceiptConsumer(): void {
+export function startConfiguredCugPilotReceiptConsumer(): () => Promise<void> {
+  let stop: () => Promise<void> = () => Promise.resolve();
   const status = configureCugPilotReceiptConsumer({
     enabled: env.MCP_CUG_RECEIPT_CONSUMER_ENABLED, webhookEnabled: env.MCP_CUG_WEBHOOK_ENABLED,
     rawInstallationId: env.MCP_CUG_WEBHOOK_PILOT_INSTALLATION_ID
-  }, start);
+  }, installationId => { stop = start(installationId); });
   if (status === 'invalid') {
     logger.warn({ reasonCode: 'CUG_RECEIPT_CONSUMER_SCOPE_UNAVAILABLE' }, 'Consommateur CUG inactif');
   }
+  return stop;
 }
 
-function start(installationId: number): void {
+function start(installationId: number): () => Promise<void> {
   const consumer = createCugPilotReceiptConsumer({
     ...CUG_PILOT_RECEIPT_DIRECTORIES,
     installationId,
@@ -24,7 +26,7 @@ function start(installationId: number): void {
       now: () => new Date()
     })
   });
-  startCugPilotReceiptPolling({
+  return startCugPilotReceiptPolling({
     run: consumer.run,
     onSummary: ({ stored, coverageUnverified, failed }) => {
       if (coverageUnverified) logger.warn({ reasonCode: 'CUG_RECEIPT_COVERAGE_UNVERIFIED', coverageUnverified }, 'Couverture CUG non vérifiée');

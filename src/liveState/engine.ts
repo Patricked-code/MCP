@@ -17,12 +17,15 @@ export type LiveStateEngineDependencies = {
   write: (snapshot: LiveStateSnapshot) => Promise<void>;
   now?: () => Date;
   schedule?: Schedule;
+  cancelSchedule?: (timer: NodeJS.Timeout) => void;
 };
 
 export type LiveStateEngine = {
   reconcileNow: () => Promise<LiveStateSnapshot>;
   getCurrent: () => Promise<LiveStateSnapshot | null>;
   start: () => void;
+  stopPolling: () => void;
+  drain: () => Promise<void>;
 };
 
 function unavailableObservations(): LiveStateObservations {
@@ -89,6 +92,9 @@ export function createLiveStateEngine(dependencies: LiveStateEngineDependencies)
   let current: LiveStateSnapshot | null = null;
   let inFlight: Promise<LiveStateSnapshot> | null = null;
   let started = false;
+  let stopped = false;
+  let timer: NodeJS.Timeout | undefined;
+  const cancel = dependencies.cancelSchedule ?? ((handle: NodeJS.Timeout) => clearInterval(handle));
 
   async function reconcileWork(): Promise<LiveStateSnapshot> {
     const previous = current ?? await dependencies.read();
@@ -120,17 +126,31 @@ export function createLiveStateEngine(dependencies: LiveStateEngineDependencies)
   }
 
   function start(): void {
-    if (started) return;
+    if (started || stopped) return;
     started = true;
 
     void reconcileNow().catch(() => undefined);
-    const timer = schedule(() => {
+    timer = schedule(() => {
+      if (stopped) return;
       void reconcileNow().catch(() => undefined);
     }, REFRESH_INTERVAL_MS);
     timer.unref?.();
   }
 
-  return { reconcileNow, getCurrent, start };
+  function stopPolling(): void {
+    if (stopped) return;
+    stopped = true;
+    if (timer !== undefined) cancel(timer);
+    timer = undefined;
+  }
+
+  // Explicit reconciliation remains available to already accepted requests
+  // until the host finishes its ingress/transport drain.
+  async function drain(): Promise<void> {
+    await inFlight;
+  }
+
+  return { reconcileNow, getCurrent, start, stopPolling, drain };
 }
 
 export const liveStateEngine = createLiveStateEngine({

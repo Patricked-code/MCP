@@ -7,6 +7,7 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { createTransportHistory, createTransportHistorySink } from './transports/history.js';
 import { HttpHostTransportRegistry } from './transports/httpRegistry.js';
+import { createGracefulShutdown } from './transports/shutdown.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
@@ -406,7 +407,7 @@ async function renderDashboardPage(): Promise<string> {
 </html>`;
 }
 
-function startGovernedOperationalMemoryMaintenance(): void {
+function startGovernedOperationalMemoryMaintenance(): ReturnType<typeof startOperationalMemoryMaintenance> | undefined {
   if (!operationalMemoryConfig.enabled) return;
   const operational = getGovernedSessionToolDependencies();
   const tasks = getGovernedTaskToolDependencies();
@@ -415,7 +416,7 @@ function startGovernedOperationalMemoryMaintenance(): void {
     maxBytes: operationalMemoryConfig.eventMaxBytes,
     archives: operationalMemoryConfig.eventArchives
   });
-  startOperationalMemoryMaintenance({
+  return startOperationalMemoryMaintenance({
     expireSessions: () => operational.sessions.expireIdleSessions(),
     expireLocks: () => operational.locks.expireLocks(),
     reconcileSessionLockIds: () => operational.locks.reconcileSessionLockIds(),
@@ -528,11 +529,13 @@ export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing): (
   };
 }
 
-export async function startHttpServer(): Promise<void> {
+export async function startHttpServer(options: {
+  stopBackground?: () => void | Promise<void>;
+  drainBackground?: () => void | Promise<void>;
+} = {}): Promise<void> {
   if (operationalMemoryConfig.enabled) {
     await getGovernedTaskToolDependencies().ready();
   }
-  startGovernedOperationalMemoryMaintenance();
   const pairing=createPleskWebTransportPairing({
     now:()=>Date.now(),
     lookupSessionId:id=>getGovernedSessionToolDependencies().sessions.lookupGovernedSessionId(id),
@@ -540,6 +543,14 @@ export async function startHttpServer(): Promise<void> {
   });
   const createTransportServer = createHttpMcpServerFactory(pairing);
   const app = express();
+  let stopping = false;
+  app.use((_req, res, next) => {
+    if (stopping) {
+      res.status(503).json({ error: 'server_shutting_down' });
+      return;
+    }
+    next();
+  });
   app.use(createGithubDeployRouter({
     verifyOidc: verifyGithubOidcToken,
     readG1Evidence: async (sha) => {
@@ -1292,30 +1303,36 @@ export async function startHttpServer(): Promise<void> {
   const listener = app.listen(env.PORT, listenHost, () => {
     logger.info({ port: env.PORT, host: listenHost, writeToolsEnabled: env.ENABLE_WRITE_TOOLS }, 'wealthtech_ssh_bridge démarré');
   });
-  let stopping = false;
-  const shutdown = async () => {
+  const maintenance = startGovernedOperationalMemoryMaintenance();
+  const shutdown = createGracefulShutdown({
+    timeoutMs: 15000,
+    quiesce: [
+      () => new Promise<void>((resolve, reject) => {
+        listener.close(error => error ? reject(error) : resolve());
+      }),
+      // Close streaming transports concurrently with HTTP connection drainage.
+      () => transports.closeAll(),
+      () => maintenance?.stop(),
+      () => options.stopBackground?.()
+    ],
+    drain: [
+      () => historySink?.close(),
+      () => options.drainBackground?.()
+    ]
+  });
+  const requestShutdown = () => {
     if (stopping) return;
     stopping = true;
-    const deadline = setTimeout(() => {
-      logger.error({ reasonCode: 'http_shutdown_timeout' }, 'MCP shutdown deadline exceeded');
-      process.exit(1);
-    }, 15000);
-    try {
-      const listenerClosed = new Promise<void>((resolve, reject) => {
-        listener.close(error => error ? reject(error) : resolve());
-      });
-      // Close streaming transports before awaiting HTTP connection drainage.
-      const results = await Promise.allSettled([transports.closeAll(), listenerClosed]);
-      await historySink?.close();
-      if (results.some(result => result.status === 'rejected')) throw new Error('HTTP_SHUTDOWN_FAILED');
-      clearTimeout(deadline);
-      process.exit(0);
-    } catch {
-      clearTimeout(deadline);
-      logger.error({ reasonCode: 'http_shutdown_failed' }, 'MCP shutdown failed');
-      process.exit(1);
-    }
+    void shutdown().then(result => {
+      if (result === 'timeout') {
+        logger.error({ reasonCode: 'http_shutdown_timeout' }, 'MCP shutdown deadline exceeded');
+      } else if (result === 'failed') {
+        logger.error({ reasonCode: 'http_shutdown_failed' }, 'MCP shutdown failed');
+      }
+      process.exit(result === 'closed' ? 0 : 1);
+    });
   };
-  process.once('SIGTERM', () => { void shutdown(); });
-  process.once('SIGINT', () => { void shutdown(); });
+  // Repeated signals share the same deadline rather than interrupting a drain.
+  process.on('SIGTERM', requestShutdown);
+  process.on('SIGINT', requestShutdown);
 }
