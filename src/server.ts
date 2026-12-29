@@ -1289,7 +1289,33 @@ export async function startHttpServer(): Promise<void> {
   app.delete('/mcp', handleSessionRequest);
 
   const listenHost = '0.0.0.0';
-  app.listen(env.PORT, listenHost, () => {
+  const listener = app.listen(env.PORT, listenHost, () => {
     logger.info({ port: env.PORT, host: listenHost, writeToolsEnabled: env.ENABLE_WRITE_TOOLS }, 'wealthtech_ssh_bridge démarré');
   });
+  let stopping = false;
+  const shutdown = async () => {
+    if (stopping) return;
+    stopping = true;
+    const deadline = setTimeout(() => {
+      logger.error({ reasonCode: 'http_shutdown_timeout' }, 'MCP shutdown deadline exceeded');
+      process.exit(1);
+    }, 15000);
+    try {
+      const listenerClosed = new Promise<void>((resolve, reject) => {
+        listener.close(error => error ? reject(error) : resolve());
+      });
+      // Close streaming transports before awaiting HTTP connection drainage.
+      const results = await Promise.allSettled([transports.closeAll(), listenerClosed]);
+      await historySink?.close();
+      if (results.some(result => result.status === 'rejected')) throw new Error('HTTP_SHUTDOWN_FAILED');
+      clearTimeout(deadline);
+      process.exit(0);
+    } catch {
+      clearTimeout(deadline);
+      logger.error({ reasonCode: 'http_shutdown_failed' }, 'MCP shutdown failed');
+      process.exit(1);
+    }
+  };
+  process.once('SIGTERM', () => { void shutdown(); });
+  process.once('SIGINT', () => { void shutdown(); });
 }
