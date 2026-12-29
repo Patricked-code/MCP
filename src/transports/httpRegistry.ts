@@ -1,4 +1,6 @@
 import type { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { createHash } from 'node:crypto';
+import type { TransportObservation } from './history.js';
 import { TransportRegistry } from './registry.js';
 
 /** Bridge for the existing authenticated HTTP host. No session binding,
@@ -7,11 +9,12 @@ import { TransportRegistry } from './registry.js';
 export class HttpHostTransportRegistry {
   private readonly registry: TransportRegistry<StreamableHTTPServerTransport>;
   private pending = 0;
-  constructor(private readonly capacity: number) {
+  constructor(private readonly capacity: number, private readonly observe?: (event: TransportObservation) => void) {
     this.registry = new TransportRegistry(capacity);
   }
   register(id: string, transport: StreamableHTTPServerTransport): void {
     this.registry.register(id, 'streamable-http', transport);
+    this.record(id, 'OPENED');
   }
   hasCapacity(): boolean { return this.registry.size + this.pending < this.capacity; }
   reserve(): (() => void) | undefined {
@@ -26,7 +29,12 @@ export class HttpHostTransportRegistry {
     return this.registry.get(id);
   }
   remove(id: string, transport: StreamableHTTPServerTransport): boolean {
-    return this.registry.remove(id, transport);
+    const removed = this.registry.remove(id, transport);
+    if (removed) this.record(id, 'CLOSED');
+    return removed;
+  }
+  private record(id: string, observation: TransportObservation['observation']): void {
+    this.observe?.({ fingerprint: createHash('sha256').update('mcp-transport-v1\0').update(id).digest('hex'), type: 'streamable-http', observedAt: new Date().toISOString(), observation });
   }
   inventory() { return this.registry.inventory(); }
 }
