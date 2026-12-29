@@ -56,3 +56,19 @@ test('HTTP history observes only successful transitions without raw transport ID
     assert.ok(!JSON.stringify(events).includes('private-session'));
   } finally { await a.close(); await b.close(); }
 });
+
+test('HTTP shutdown closes registered transports and rejects late admission', async () => {
+  const events: string[] = [];
+  const registry = new HttpHostTransportRegistry(2, event => events.push(event.observation));
+  const a = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  const b = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  registry.register('a', a);
+  registry.register('b', b);
+  await registry.closeAll();
+  assert.equal(registry.inventory().length, 0);
+  assert.equal(registry.reserve(), undefined);
+  assert.throws(() => registry.register('late', a), /REGISTRY_CLOSED/);
+  assert.deepEqual(events, ['OPENED', 'OPENED', 'CLOSED', 'CLOSED']);
+  await registry.closeAll();
+  assert.equal(events.length, 4);
+});
