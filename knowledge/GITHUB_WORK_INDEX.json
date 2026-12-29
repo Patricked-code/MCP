@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-29T05:14:26Z",
+      "updatedAt": "2026-12-29T13:14:32Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4380,8 +4380,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-29T05:02:06Z",
-      "head": "afdb782b2ad217e7c02941a50467f08507cd7394",
+      "updatedAt": "2026-12-29T13:15:49Z",
+      "head": "4f0f692bf33e5ed3ba880f8b194846614bdc4f9d",
       "url": "https://github.com/Patricked-code/MCP/pull/647"
     }
   ],
@@ -5496,8 +5496,15 @@
       "number": 646,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-29T05:04:20Z",
+      "updatedAt": "2026-12-29T13:18:58Z",
       "url": "https://github.com/Patricked-code/MCP/issues/646"
+    },
+    {
+      "number": 648,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2026-12-29T17:28:26Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/648"
     }
   ],
   "branches": [
@@ -7382,6 +7389,11 @@
       "protected": false
     },
     {
+      "name": "mcp/subproject/wt-mcp-ute-cont-20261229-01",
+      "sha": "1c97fa28d171a8a47a0624df183c9f6e1afa335d",
+      "protected": false
+    },
+    {
       "name": "mcp/task-dependency-capabilities-20261202",
       "sha": "157cb5e87fcf82137939115908b1b037af36dfa3",
       "protected": false
@@ -7513,7 +7525,7 @@
     },
     {
       "name": "mcp/wt-multi-client-transport-session-20261229-01",
-      "sha": "afdb782b2ad217e7c02941a50467f08507cd7394",
+      "sha": "4f0f692bf33e5ed3ba880f8b194846614bdc4f9d",
       "protected": false
     },
     {

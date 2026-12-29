@@ -466,8 +466,8 @@
       "title": "feat(#646): isolated multi-transport registry foundation",
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
-      "headSha": "afdb782b2ad217e7c02941a50467f08507cd7394",
-      "updatedAt": "2026-12-29T05:02:06Z",
+      "headSha": "4f0f692bf33e5ed3ba880f8b194846614bdc4f9d",
+      "updatedAt": "2026-12-29T13:15:49Z",
       "base": "main",
       "draft": true
     }
