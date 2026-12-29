@@ -31,3 +31,30 @@ export function createTransportHistory(filePath: string) {
     async read() { return { authoritative: false as const, ...(await store.read()) }; }
   };
 }
+
+/** Bounded asynchronous observation sink; never blocks transport admission.
+ * Rejections are reported to the caller, including overload. */
+export function createTransportHistorySink(
+  append: (event: TransportObservation) => Promise<void>,
+  capacity = 256
+) {
+  if (!Number.isSafeInteger(capacity) || capacity < 1) throw new Error('TRANSPORT_HISTORY_QUEUE_CAPACITY_INVALID');
+  let pending = 0;
+  let accepting = true;
+  let tail: Promise<void> = Promise.resolve();
+  return {
+    enqueue(event: TransportObservation): Promise<void> {
+      if (!accepting) return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_CLOSED'));
+      if (pending >= capacity) return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_FULL'));
+      const validated = record.safeParse(event);
+      if (!validated.success) return Promise.reject(new Error('TRANSPORT_HISTORY_INVALID_EVENT'));
+      pending++;
+      const work = tail.then(() => append(validated.data)).finally(() => { pending--; });
+      tail = work.catch(() => {});
+      return work;
+    },
+    get pending() { return pending; },
+    async drain(): Promise<void> { await tail; },
+    async close(): Promise<void> { accepting = false; await tail; }
+  };
+}
