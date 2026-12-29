@@ -1383,3 +1383,20 @@ test('session collision evidence excludes principal, agent and task text', async
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test('explicit child sessions preserve independent IDs and reject foreign parent access', async () => {
+  const { directory, store, service, bindings } = await fixture();
+  try {
+    const parent = await service.openSession({ ...OPEN_INPUT, permanent: true }, { transportSessionId: 'parent', identity: OAUTH_IDENTITY });
+    const childInput = { ...OPEN_INPUT, parentSessionId: parent.session.governedSessionId, permanent: true };
+    await assert.rejects(service.openSession(childInput, { transportSessionId: 'foreign', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' } }), /SESSION_PARENT_UNAVAILABLE/);
+    assert.equal(bindings.lookup('foreign'), null);
+    const child = await service.openSession(childInput, { transportSessionId: 'child', identity: OAUTH_IDENTITY });
+    const grandchild = await service.openSession({ ...childInput, parentSessionId: child.session.governedSessionId }, { transportSessionId: 'grandchild', identity: OAUTH_IDENTITY });
+    assert.notEqual(child.session.governedSessionId, parent.session.governedSessionId);
+    assert.equal(child.session.parentSessionId, parent.session.governedSessionId);
+    assert.equal(grandchild.session.parentSessionId, child.session.governedSessionId);
+    assert.equal((await store.read()).sessions.length, 3);
+    assert.equal((await store.read()).sessions.every(s => s.permanent === true), true);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
