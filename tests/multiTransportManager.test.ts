@@ -42,3 +42,16 @@ test('rejects concurrent close during start', async () => {
   await opening;
   assert.equal(await manager.close('a'), true);
 });
+
+test('failed cleanup reserves capacity until explicit close succeeds', async () => {
+  const manager = new TransportManager(1);
+  let attempts = 0;
+  manager.addAdapter({ type: 'stdio', create: () => ({
+    async start() { throw new Error('start failed'); },
+    async close() { if (++attempts === 1) throw new Error('cleanup failed'); }
+  }) });
+  await assert.rejects(manager.open('a', 'stdio'), /cleanup failed/);
+  assert.deepEqual(manager.inventory(), [{ id: 'a', type: 'stdio' }]);
+  assert.equal(await manager.close('a'), true);
+  assert.deepEqual(manager.inventory(), []);
+});
