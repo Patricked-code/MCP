@@ -13,7 +13,7 @@ export class HttpHostTransportRegistry {
   register(id: string, transport: StreamableHTTPServerTransport): void {
     this.registry.register(id, 'streamable-http', transport);
   }
-  hasCapacity(): boolean { return this.registry.inventory().length + this.pending < this.capacity; }
+  hasCapacity(): boolean { return this.registry.size + this.pending < this.capacity; }
   reserve(): (() => void) | undefined {
     if (!this.hasCapacity()) return undefined;
     this.pending++;
