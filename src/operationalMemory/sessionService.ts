@@ -46,6 +46,8 @@ export type SessionRequest = {
 };
 
 export type OpenSessionInput = {
+  parentSessionId?: string;
+  permanent?: boolean;
   repository: GovernedRepositoryTarget;
   targetScope?: TargetScope;
   /** B3.2: mapping ids resolved server-side against the Live State TargetContext. */
@@ -284,7 +286,9 @@ function retainSessionsForAppend(
   const requiredSlots = sessions.length + 1 - MAX_GOVERNED_SESSION_RECORDS;
   if (requiredSlots <= 0) return sessions;
 
+  const parents = new Set(sessions.map(session => session.parentSessionId).filter(Boolean));
   const removable = sessions.filter((session) => {
+    if (session.permanent || parents.has(session.governedSessionId)) return false;
     const expiredAt = session.expiredAt ? Date.parse(session.expiredAt) : Number.NaN;
     const permanentlyExpired = session.status === 'EXPIRED' && (
       !Number.isFinite(expiredAt)
@@ -416,6 +420,8 @@ export function createGovernedSessionService(
       const record: GovernedSessionRecord = {
         schemaVersion: 1,
         governedSessionId,
+        ...(input.parentSessionId ? { parentSessionId: input.parentSessionId } : {}),
+        ...(input.permanent !== undefined ? { permanent: input.permanent } : {}),
         repository: input.repository,
         ...(targetScope ? { targetScope } : {}),
         taskScope: input.taskScope,
@@ -444,7 +450,13 @@ export function createGovernedSessionService(
       };
 
       try {
-        await options.store.update((document) => ({
+        await options.store.update((document) => {
+          if (input.parentSessionId) {
+            const parent = document.sessions.find(s => s.governedSessionId === input.parentSessionId);
+            if (!parent || !canAccess(parent, request) || parent.repository !== input.repository || parent.status === 'CLOSED' || parent.status === 'EXPIRED') fail('SESSION_PARENT_UNAVAILABLE');
+            if (!targetScopeEquals(parent.targetScope, targetScope)) fail('SESSION_PARENT_SCOPE_MISMATCH');
+          }
+          return {
           ...document,
           storeRevision: document.storeRevision + 1,
           sessions: [
@@ -455,7 +467,7 @@ export function createGovernedSessionService(
             ),
             record
           ]
-        }));
+        }; });
       } catch (error) {
         options.bindings.unbind(request.transportSessionId);
         throw error;
