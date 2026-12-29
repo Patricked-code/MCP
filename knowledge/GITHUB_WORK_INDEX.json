@@ -1194,7 +1194,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-12-23T22:19:41Z",
-      "updatedAt": "2026-12-23T22:19:41Z",
+      "updatedAt": "2026-12-29T05:02:59Z",
       "head": "8ce2838392e981033ebade790912edb9ee258610",
       "url": "https://github.com/Patricked-code/MCP/pull/207"
     },
@@ -2346,7 +2346,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-11-24T11:58:19Z",
+      "updatedAt": "2026-12-29T04:18:28Z",
       "head": "d15fb8762f22d6bab46c251e1bb1b159589dbee4",
       "url": "https://github.com/Patricked-code/MCP/pull/395"
     },
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-29T00:14:27Z",
+      "updatedAt": "2026-12-29T05:14:26Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -3417,7 +3417,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-12-23T22:24:34Z",
-      "updatedAt": "2026-12-23T22:24:34Z",
+      "updatedAt": "2026-12-29T05:02:58Z",
       "head": "72d0bfb7b7b663ae1642f6539eaee7d6c2434adc",
       "url": "https://github.com/Patricked-code/MCP/pull/518"
     },
@@ -4374,6 +4374,15 @@
       "updatedAt": "2026-12-29T01:21:29Z",
       "head": "55d4af7ea8c05de663d9870fb5c4eac87776fb8d",
       "url": "https://github.com/Patricked-code/MCP/pull/645"
+    },
+    {
+      "number": 647,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-29T05:02:06Z",
+      "head": "afdb782b2ad217e7c02941a50467f08507cd7394",
+      "url": "https://github.com/Patricked-code/MCP/pull/647"
     }
   ],
   "issues": [
@@ -5312,7 +5321,7 @@
       "number": 359,
       "state": "closed",
       "closedAt": "2026-10-30T06:07:07Z",
-      "updatedAt": "2026-12-26T03:37:12Z",
+      "updatedAt": "2026-12-29T03:05:03Z",
       "url": "https://github.com/Patricked-code/MCP/issues/359"
     },
     {
@@ -5445,7 +5454,7 @@
       "number": 619,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-27T04:32:31Z",
+      "updatedAt": "2026-12-29T03:27:25Z",
       "url": "https://github.com/Patricked-code/MCP/issues/619"
     },
     {
@@ -5482,6 +5491,13 @@
       "closedAt": null,
       "updatedAt": "2026-12-29T00:47:00Z",
       "url": "https://github.com/Patricked-code/MCP/issues/642"
+    },
+    {
+      "number": 646,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2026-12-29T05:04:20Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/646"
     }
   ],
   "branches": [
@@ -7493,6 +7509,11 @@
     {
       "name": "mcp/wt-mcp-github-control-org-fix-20261225-01-owner-scope",
       "sha": "8e7c72bb40b7112c10ce2ab796b05f4dbce9431b",
+      "protected": false
+    },
+    {
+      "name": "mcp/wt-multi-client-transport-session-20261229-01",
+      "sha": "afdb782b2ad217e7c02941a50467f08507cd7394",
       "protected": false
     },
     {
