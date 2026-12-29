@@ -1415,3 +1415,16 @@ test('permanent expired session requires explicit authenticated recovery beyond 
     assert.equal(result.status, 'ACTIVE');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('session store rejects orphan, cycle and duplicate identities', async () => {
+  const { directory, store, service } = await fixture();
+  try {
+    await service.openSession(OPEN_INPUT, { transportSessionId: 'graph-root', identity: OAUTH_IDENTITY });
+    const doc = await store.read();
+    const root = doc.sessions[0];
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [{ ...root, parentSessionId: randomUUID() }] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [{ ...root, parentSessionId: root.governedSessionId }] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [root, root] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse(doc).success, true);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
