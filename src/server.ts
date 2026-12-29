@@ -7,6 +7,7 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { createTransportHistory, createTransportHistorySink } from './transports/history.js';
 import { HttpHostTransportRegistry } from './transports/httpRegistry.js';
+import { HttpActivity } from './transports/httpActivity.js';
 import { createGracefulShutdown } from './transports/shutdown.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
@@ -457,14 +458,15 @@ function renderAccountPage(account: string, githubPageHtml: string): string {
   );
 }
 
-export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
-  const server = new McpServer({
+export function buildMcpServer(pairing?:PleskWebTransportPairing, activity?: HttpActivity): McpServer {
+  const instance = new McpServer({
     name: 'wealthtech_ssh_bridge',
     version: '0.1.0'
   }, {
     instructions: governedContextInstructions(operationalMemoryConfig.enabled)
   });
 
+  const server = activity?.registrations(instance) ?? instance;
   registerReadOnlyTools(decorateRegistrationCatalogServer(server, 'read'));
   registerCugAdmissionTool(decorateRegistrationCatalogServer(server, 'read'), cugAdmission);
   registerGrtResumeTool(decorateRegistrationCatalogServer(server, 'read'), cugGrtResumeRead);
@@ -511,7 +513,7 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
     ));
   }
 
-  return server;
+  return instance;
 }
 
 /** Register the actual HTTP profile before accepting requests or collecting
@@ -519,17 +521,20 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
  * transports receive fresh SDK servers with the same registration contract.
  * No tool handler is invoked and no governed session or transport is created.
  */
-export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing): () => McpServer {
-  let first: McpServer | undefined = buildMcpServer(pairing);
-  return () => {
-    if (!first) return buildMcpServer(pairing);
+export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing) {
+  const activity = new HttpActivity();
+  let first: McpServer | undefined = buildMcpServer(pairing, activity);
+  return Object.assign(() => {
+    if (!first) return buildMcpServer(pairing, activity);
     const server = first;
     first = undefined;
     return server;
-  };
+  }, { activity });
 }
 
 export async function startHttpServer(options: {
+  /** Optional local-only profile. The OS assigns a free port on IPv4 loopback. */
+  onLoopbackListening?: (port: number) => void;
   stopBackground?: () => void | Promise<void>;
   drainBackground?: () => void | Promise<void>;
 } = {}): Promise<void> {
@@ -1227,6 +1232,12 @@ export async function startHttpServer(options: {
   });
 
   app.post('/mcp', async (req, res) => {
+    // Recheck after body parsing and authentication on already-open sockets.
+    if (stopping) {
+      res.status(503).json({ error: 'server_shutting_down' });
+      return;
+    }
+    createTransportServer.activity.trackResponse(res);
     let releaseReservation: (() => void) | undefined;
     let initializingTransport: StreamableHTTPServerTransport | undefined;
     try {
@@ -1301,7 +1312,15 @@ export async function startHttpServer(options: {
   app.delete('/mcp', handleSessionRequest);
 
   const listenHost = '0.0.0.0';
-  const listener = app.listen(env.PORT, listenHost, () => {
+  const listener = options.onLoopbackListening
+    ? app.listen(0, '127.0.0.1')
+    : app.listen(env.PORT, listenHost);
+  listener.once('listening', () => {
+    const address = listener.address();
+    if (options.onLoopbackListening && address && typeof address !== 'string') {
+      options.onLoopbackListening(address.port);
+      return;
+    }
     logger.info({ port: env.PORT, host: listenHost, writeToolsEnabled: env.ENABLE_WRITE_TOOLS }, 'wealthtech_ssh_bridge démarré');
   });
   const maintenance = startGovernedOperationalMemoryMaintenance();
@@ -1312,8 +1331,12 @@ export async function startHttpServer(options: {
       () => new Promise<void>((resolve, reject) => {
         listener.close(error => error ? reject(error) : resolve());
       }),
-      // Close streaming transports concurrently with HTTP connection drainage.
-      () => transports.closeAll(),
+      // Let accepted calls finish before closing the SDK streams. The listener
+      // drains in parallel so persistent GETs cannot deadlock the shutdown.
+      async () => {
+        await createTransportServer.activity.drain();
+        await transports.closeAll();
+      },
       () => maintenance?.stop(),
       () => options.stopBackground?.()
     ],
