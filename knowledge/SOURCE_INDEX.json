@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "2ba3008386f09366fe3a2a4c8792b7435e65044b",
-  "sourceTree": "e5cda9fef3737cf833a9a55fa89db08574019027",
+  "sourceCommit": "0cc56fd4e2a88d66cb7a045e3fefa3bfe909bd7a",
+  "sourceTree": "84be491e3c9f6655a2ab7c533901aabada47c9a7",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -16,9 +16,9 @@
     },
     {
       "path": ".env.example",
-      "sha": "ba38a37686b6f5058d67f0243e899fb8b2659f1e",
+      "sha": "d2b48b7e309b95577072b8cdf6b8436d4c921ddc",
       "mode": "100644",
-      "size": 1827
+      "size": 1936
     },
     {
       "path": ".github/workflows/mcp-auto-intake-discovery.yml",
@@ -2110,15 +2110,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__EVIDENCE_INDEX.md",
-      "sha": "9a5291929b65bd87fab9f7ff89394f889ce8cd3e",
+      "sha": "0e117bf25df3bf53102bb15249520b62bb7602ea",
       "mode": "100644",
-      "size": 5509
+      "size": 6436
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__IMPLEMENTATION_PLAN.md",
-      "sha": "010372f39a8b2a5214963c143fd06f2404a3c029",
+      "sha": "5e3965275b6a10bd0bfe27ef12237c203067e0ad",
       "mode": "100644",
-      "size": 7505
+      "size": 8756
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__INTENTIONS.md",
@@ -2152,9 +2152,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SUIVI.md",
-      "sha": "35fe3d84607ae188a65718557f1cb25e9d2924bc",
+      "sha": "5762bed1e115a45469dbfded2557157795a07791",
       "mode": "100644",
-      "size": 5716
+      "size": 6410
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TASKS.md",
@@ -3388,9 +3388,9 @@
     },
     {
       "path": "src/config/env.ts",
-      "sha": "db24f4fadca0b175816440bd9919d7deb18098b3",
+      "sha": "c9de87f3c265877890fc544e1fcbbc8c3e3159b0",
       "mode": "100644",
-      "size": 3892
+      "size": 4009
     },
     {
       "path": "src/config/servers.ts",
@@ -3592,9 +3592,9 @@
     },
     {
       "path": "src/evidence/s2GithubCliEvidence.ts",
-      "sha": "8ce0011562b9485f006ec6b38831541e478e227f",
+      "sha": "81ab97b6e96ebcb981c61f1766c74628fabb5bd9",
       "mode": "100644",
-      "size": 14400
+      "size": 14960
     },
     {
       "path": "src/github/appInstallationToken.ts",
@@ -4540,9 +4540,9 @@
     },
     {
       "path": "src/ssh/client.ts",
-      "sha": "e27e7708a557d8e9a36ccfdf19defcb8dd5890aa",
+      "sha": "4d73629060467414149354a1e6317f242cedf7ba",
       "mode": "100644",
-      "size": 3760
+      "size": 4988
     },
     {
       "path": "src/ssh/githubRepositoryAccessRoutes.ts",
@@ -4555,6 +4555,12 @@
       "sha": "a2349993efb6a651dce36d4ece25c9050bfd2e07",
       "mode": "100644",
       "size": 3447
+    },
+    {
+      "path": "src/ssh/hostKeyPin.ts",
+      "sha": "e5f58601daca4acf2901a49908e71ae15efdd50c",
+      "mode": "100644",
+      "size": 713
     },
     {
       "path": "src/ssh/repositoryAccess.ts",
@@ -4984,9 +4990,9 @@
     },
     {
       "path": "src/web/iamCredentialRegistry.ts",
-      "sha": "000528b4406f655aa39789ed7cd36f2b823ba68c",
+      "sha": "c1dc6cbe5a7d35f337633828ae1b231bb3e1a5e4",
       "mode": "100644",
-      "size": 17537
+      "size": 17694
     },
     {
       "path": "src/web/infrastructureLifecycle.ts",
@@ -6760,9 +6766,9 @@
     },
     {
       "path": "tests/s2GithubCliEvidence.test.ts",
-      "sha": "80f72a67b6e6eca110fadc92c4986f44da14b028",
+      "sha": "b8bb0720596fd0e0bded33774a447143e3ce5ed0",
       "mode": "100644",
-      "size": 3662
+      "size": 4005
     },
     {
       "path": "tests/s2LeafCleanup.test.ts",
@@ -6817,6 +6823,12 @@
       "sha": "bec178eb7ddebe75f15bdd0e3a7ced101a577f41",
       "mode": "100644",
       "size": 12866
+    },
+    {
+      "path": "tests/sshHostKeyPin.test.ts",
+      "sha": "c577cef273a33f905418209460d4fa36513779e5",
+      "mode": "100644",
+      "size": 875
     },
     {
       "path": "tests/stablecoinGithubFastForward.test.ts",

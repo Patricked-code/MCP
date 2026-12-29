@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "2ba3008386f09366fe3a2a4c8792b7435e65044b",
+  "sourceCommit": "0cc56fd4e2a88d66cb7a045e3fefa3bfe909bd7a",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -53,7 +53,7 @@
       "id": "WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01",
       "kind": "IMPLEMENTATION_PLAN",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__IMPLEMENTATION_PLAN.md",
-      "sha": "010372f39a8b2a5214963c143fd06f2404a3c029"
+      "sha": "5e3965275b6a10bd0bfe27ef12237c203067e0ad"
     },
     {
       "id": "WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01",
