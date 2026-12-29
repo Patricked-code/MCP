@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "601e500f4aeb7e32de2032e5d104b71ce15bd9f8",
-  "sourceTree": "576310d67d78c8bb33e620981794ad26cd728c16",
+  "sourceCommit": "edea5bba08040431325ad5870c411980ffdc2b7a",
+  "sourceTree": "6f3d461005d0e053bf341656e7020734dd8bb244",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2110,15 +2110,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__EVIDENCE_INDEX.md",
-      "sha": "88d8b57fbba7cfb46471beb5fba5aced4f79db34",
+      "sha": "9a5291929b65bd87fab9f7ff89394f889ce8cd3e",
       "mode": "100644",
-      "size": 3631
+      "size": 5509
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__IMPLEMENTATION_PLAN.md",
-      "sha": "f4ee269b7610cff35f1d522826b529b3722489f6",
+      "sha": "010372f39a8b2a5214963c143fd06f2404a3c029",
       "mode": "100644",
-      "size": 6093
+      "size": 7505
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__INTENTIONS.md",
@@ -2152,9 +2152,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__SUIVI.md",
-      "sha": "699c19959802ef62b42e2a5495f4fcd503560468",
+      "sha": "35fe3d84607ae188a65718557f1cb25e9d2924bc",
       "mode": "100644",
-      "size": 4232
+      "size": 5716
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TASKS.md",
