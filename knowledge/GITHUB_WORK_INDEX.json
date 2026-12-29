@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c128e00790f1b22fe1e577cf0ab6e078b8ce894f",
+  "sourceCommit": "fb40d02817dd889b505adc06bcabb86e22ff2bad",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-28T21:15:29Z",
+      "updatedAt": "2026-12-28T23:14:41Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4311,6 +4311,15 @@
       "updatedAt": "2026-12-28T21:50:02Z",
       "head": "77ee12c5aee5dfb26c002b475dc8ce5340af4fec",
       "url": "https://github.com/Patricked-code/MCP/pull/636"
+    },
+    {
+      "number": 637,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-29T00:01:48Z",
+      "updatedAt": "2026-12-29T00:01:48Z",
+      "head": "eaf9e137ab56533cc938e76252b2883e66fc3dc8",
+      "url": "https://github.com/Patricked-code/MCP/pull/637"
     }
   ],
   "issues": [
@@ -5270,7 +5279,7 @@
       "number": 441,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-28T17:58:04Z",
+      "updatedAt": "2026-12-28T23:08:04Z",
       "url": "https://github.com/Patricked-code/MCP/issues/441"
     },
     {
@@ -5305,7 +5314,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-28T21:50:55Z",
+      "updatedAt": "2026-12-28T21:53:38Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5361,7 +5370,7 @@
       "number": 606,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-28T20:53:46Z",
+      "updatedAt": "2026-12-29T00:01:59Z",
       "url": "https://github.com/Patricked-code/MCP/issues/606"
     },
     {
@@ -5725,7 +5734,7 @@
     },
     {
       "name": "main",
-      "sha": "c128e00790f1b22fe1e577cf0ab6e078b8ce894f",
+      "sha": "fb40d02817dd889b505adc06bcabb86e22ff2bad",
       "protected": true
     },
     {
@@ -7341,6 +7350,11 @@
     {
       "name": "mcp/w4-h01-trace-evidence-inventory-20261010",
       "sha": "6c1be281e1ed1a13879608b4274d0c0598156c18",
+      "protected": false
+    },
+    {
+      "name": "mcp/wt-606-iam09-s2-cli",
+      "sha": "eaf9e137ab56533cc938e76252b2883e66fc3dc8",
       "protected": false
     },
     {

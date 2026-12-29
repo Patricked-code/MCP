@@ -200,8 +200,8 @@ Ce résultat n'accorde aucun droit. Ne pas enregistrer de données live dans ce 
 - 24 dimensions de connaissance
 - 19 méthodes capitalisées
 - 46 PR ouvertes observées
-- 244 outils MCP référencés
-- 1163 fichiers indexés
+- 245 outils MCP référencés
+- 1165 fichiers indexés
 
 ## Reprise par ID
 

@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "c128e00790f1b22fe1e577cf0ab6e078b8ce894f",
+  "sourceCommit": "fb40d02817dd889b505adc06bcabb86e22ff2bad",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
-  "scannedFiles": 269,
+  "scannedFiles": 270,
   "unreadableFiles": [],
   "additionalResolvedConstantFiles": [
     "src/infrastructureLifecycle/service.ts"
@@ -1589,6 +1589,17 @@
       "refreshed": false
     },
     {
+      "name": "mcp_iam_get_s2_github_cli_evidence",
+      "locations": [
+        {
+          "path": "src/tools/iamCapabilities.ts",
+          "line": 6
+        }
+      ],
+      "refreshed": true,
+      "newlyDetected": true
+    },
+    {
       "name": "mcp_infrastructure_lifecycle",
       "locations": [
         {
@@ -2258,8 +2269,8 @@
     }
   ],
   "toolCounts": {
-    "total": 194,
-    "refreshedByPublisher": 93,
+    "total": 195,
+    "refreshedByPublisher": 94,
     "preservedFromPrevious": 101
   }
 }

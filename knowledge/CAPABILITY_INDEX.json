@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "c128e00790f1b22fe1e577cf0ab6e078b8ce894f",
+  "sourceCommit": "fb40d02817dd889b505adc06bcabb86e22ff2bad",
   "profiles": [
     {
       "profile": "standalone",
-      "catalogueDigest": "60b9bf2601006b1b7abaa80a729819d0f73408d2f84d6e3a4b75d37a030bb926",
+      "catalogueDigest": "04218d0c6ba3f1f3617c320ceea8010b9a9dfb7ec72d375d2d3f4bbae8ad6a1e",
       "tools": [
         {
           "name": "amf_registry_native_chunk",
@@ -720,6 +720,10 @@
         {
           "name": "mcp_iam_get_identity_resolution_state",
           "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
+        },
+        {
+          "name": "mcp_iam_get_s2_github_cli_evidence",
+          "contractDigest": "7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62"
         },
         {
           "name": "mcp_infrastructure_lifecycle",
@@ -986,7 +990,7 @@
     },
     {
       "profile": "http",
-      "catalogueDigest": "3329515749c872142a09e80bae28d732fc3ac5d4be6496465a9218b1b7123dbb",
+      "catalogueDigest": "e372c8c7c76105637d1381a9f4d8613855699e114aacefdeb849a7a70ee185b5",
       "tools": [
         {
           "name": "amf_registry_native_chunk",
@@ -1703,6 +1707,10 @@
         {
           "name": "mcp_iam_get_identity_resolution_state",
           "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
+        },
+        {
+          "name": "mcp_iam_get_s2_github_cli_evidence",
+          "contractDigest": "7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62"
         },
         {
           "name": "mcp_infrastructure_lifecycle",
