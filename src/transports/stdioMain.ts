@@ -3,7 +3,7 @@ import { TransportManager } from './manager.js';
 import { createStdioAdapter } from './stdio.js';
 
 /** Standalone local protocol smoke profile. No privileged tools are exposed.
- * Invoke explicitly with node dist/transports/stdioMain.js after build.
+ * Invoke explicitly with node dist/src/transports/stdioMain.js after build.
  */
 const manager = new TransportManager(1);
 manager.addAdapter(createStdioAdapter(() => new McpServer({
