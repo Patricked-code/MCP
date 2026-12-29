@@ -1204,7 +1204,7 @@ export async function startHttpServer(): Promise<void> {
   });
 
   // Bound live transport instances; governed work sessions remain independent.
-  const transports = new HttpHostTransportRegistry(10_000);
+  const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY);
 
   app.post('/mcp', async (req, res) => {
     try {
@@ -1215,6 +1215,10 @@ export async function startHttpServer(): Promise<void> {
       if (existingTransport) {
         transport = existingTransport;
       } else if (!sessionId && isInitializeRequest(req.body)) {
+        if (!transports.hasCapacity()) {
+          res.status(503).json({ error: 'transport_capacity_reached' });
+          return;
+        }
         transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId: string) => {
