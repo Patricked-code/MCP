@@ -1206,8 +1206,8 @@ export async function startHttpServer(): Promise<void> {
 
   // Bound live transport instances; governed work sessions remain independent.
   const transportHistory = operationalMemoryConfig.enabled
-    ? createTransportHistory('/app/data/mcp-transport-history.json') : undefined;
-  const historySink = transportHistory ? createTransportHistorySink(event => transportHistory.append(event)) : undefined;
+    ? createTransportHistory(operationalMemoryConfig.transportHistoryPath) : undefined;
+  const historySink = transportHistory ? createTransportHistorySink(event => transportHistory.append(event), operationalMemoryConfig.transportHistoryQueueCapacity) : undefined;
   const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY, event => {
     if (historySink) void historySink.enqueue(event).catch(() => {
       logger.error({ reasonCode: 'transport_history_write_failed' }, 'Transport history observation not persisted');
