@@ -29,3 +29,17 @@ Les identifiants suivants proviennent de la [recette du 27 décembre 2026 à 05:
 | Wealthtechinnovations | api_opcv · 895977310 | front_end_opcvm · 895972649 |
 
 Les refus réels documentés sont `GITHUB_CONTROL_ORG_NOT_ALLOWED` pour un propriétaire absent et `GITHUB_CONTROL_REPOSITORY_NOT_ALLOWED` pour le dépôt `..`. Le second contrôle est antérieur à #620. Les cas de principal incompatible, de référence ambiguë, de preuve périmée et d’opération réservée aux organisations sont couverts par la suite de tests.
+
+## 29 décembre 2026 · Reçu IAM-09 GitHub CLI S2
+
+- [PR #637](https://github.com/Patricked-code/MCP/pull/637) · CI [52412958494](https://github.com/Patricked-code/MCP/actions/runs/52412958494), [52412961985](https://github.com/Patricked-code/MCP/actions/runs/52412961985), CodeQL [52412960559](https://github.com/Patricked-code/MCP/actions/runs/52412960559), fusion `fb40d02817dd889b505adc06bcabb86e22ff2bad`.
+- [Deploy](https://github.com/Patricked-code/MCP/actions/runs/52413335109), [#638](https://github.com/Patricked-code/MCP/pull/638), [état réconcilié](https://github.com/Patricked-code/MCP/actions/runs/52414487505), V2068 : main, S1 et runtime `601e500f4aeb7e32de2032e5d104b71ce15bd9f8`.
+- [Preuve opérateur A-B-A-B](https://github.com/Patricked-code/MCP/issues/606#issuecomment-8167207400) puis [observation indépendante OIDC](https://github.com/Patricked-code/MCP/actions/runs/52415282797/artifacts/18100527464), SHA256 du reçu : `7742adc1d0d895c80631e3dfad338e2feedc9ba94b5521f51c62d1fbaaf34662`. Aucun droit accordé ou secret publié.
+
+| Identité GitHub authentifiée | Dépôt et ID GitHub | Lecture |
+|---|---|---|
+| Wealthtechinnovations · 94637590 | api_opcv · 895977310 | OBSERVED_READ |
+| Wealthtechinnovations · 94637590 | front_end_opcvm · 895972649 | OBSERVED_READ |
+| Patricked-code · 270385782 | Stablecoin · 1227251709 | OBSERVED_READ |
+
+Le workflow OIDC cible S2, sans fallback SSH du workflow. Il constate 3/3 lectures avec les références S2 isolées, et ne teste pas le helper Git local. Les refus de slot invalide, de substitution d'identité et de paramètre frontend sont testés en CI ; ils ne sont pas assimilés à des refus live supplémentaires. [Trace #606](https://github.com/Patricked-code/MCP/issues/606#issuecomment-8168898962) et [IAM #441](https://github.com/Patricked-code/MCP/issues/441#issuecomment-8168899239).

@@ -47,3 +47,9 @@ Suivre la [demande adressée à l’autorité IAM](https://github.com/Patricked-
 | Concordance entre hôtes | Verdict distinct de l’autorité IAM, uniquement si une égalité est requise | Aucune comparaison indépendante disponible |
 
 Une autorisation de synchroniser définit le périmètre du travail. L’autorité d’environnement détermine les destinations. En l’absence de reçus, conserver les valeurs inconnues, inscrire la dépendance dans #606 et préserver l’installation existante. Ne joindre au journal public que le verdict expurgé et une référence non sensible.
+
+## 7. Utiliser le mécanisme natif étendu (#637)
+
+Le registre durable existant déclare les références logiques S2 par compte, leur ID numérique GitHub attendu et leur profil canonique. Le chemin de configuration est résolu uniquement sur S2 et n'est pas retourné. Le collecteur refuse les profils non conformes, doublons, compte inactif, source non déclarée et correspondance hors périmètre. Il vérifie l'identité système, la propriété et les modes du stockage, l'origin du checkout, puis exécute uniquement les GET GitHub CLI `user` et `repos/{owner}/{repo}` avec environnement isolé et sans repli. Aucun token n'est lu par l'appelant, aucune valeur renvoyée, aucun Git config modifié.
+
+Utiliser `mcp_iam_get_s2_github_cli_evidence` ou l'interface OIDC read-only native avec `target=s2`, `probe=mcp_iam09_s2_github_cli`. Le résultat doit porter sur les mappings S2 admis ; comparer ID, statut et empreinte de reçu à l'[index de preuve](./WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__EVIDENCE_INDEX.md). La vue `/iam/credential-registry/s2` reste liée au périmètre IAM autorisé, à l'authentification web et à la limitation de lecture. Elle ne modifie aucun droit. Le contrat CLI ne doit pas être utilisé comme dispositif de configuration de helper Git ni de synchronisation des tokens. Pour ces opérations, conserver les conditions des sections 4–6 et l'autorité IAM existante.
