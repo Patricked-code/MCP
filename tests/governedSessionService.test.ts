@@ -1400,3 +1400,18 @@ test('explicit child sessions preserve independent IDs and reject foreign parent
     assert.equal((await store.read()).sessions.every(s => s.permanent === true), true);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('permanent expired session requires explicit authenticated recovery beyond grace', async () => {
+  let clock = new Date('2026-08-13T07:00:00Z');
+  const { directory, store, service } = await fixture({ now: () => clock, resumeGraceSeconds: 3600 });
+  try {
+    const opened = await service.openSession({ ...OPEN_INPUT, permanent: true }, { transportSessionId: 'original', identity: OAUTH_IDENTITY });
+    await store.update(doc => ({ ...doc, sessions: doc.sessions.map(s => ({ ...s, status: 'EXPIRED' as const, expiredAt: clock.toISOString(), currentTransport: null })) }));
+    clock = new Date('2026-08-20T07:00:00Z');
+    const input = { governedSessionId: opened.session.governedSessionId, repository: OPEN_INPUT.repository, taskScope: OPEN_INPUT.taskScope, expectedSessionRevision: opened.session.sessionRevision };
+    await assert.rejects(service.resumeSession(input, { transportSessionId: 'foreign', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' } }), /SESSION_RESUME_PROOF_REQUIRED/);
+    const result = await service.resumeSession(input, { transportSessionId: 'new', identity: OAUTH_IDENTITY });
+    assert.equal(result.governedSessionId, opened.session.governedSessionId);
+    assert.equal(result.status, 'ACTIVE');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
