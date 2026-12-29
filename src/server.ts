@@ -1207,6 +1207,8 @@ export async function startHttpServer(): Promise<void> {
   const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY);
 
   app.post('/mcp', async (req, res) => {
+    let releaseReservation: (() => void) | undefined;
+    let initializingTransport: StreamableHTTPServerTransport | undefined;
     try {
       const sessionId = req.header('mcp-session-id') ?? undefined;
       let transport: StreamableHTTPServerTransport;
@@ -1215,7 +1217,8 @@ export async function startHttpServer(): Promise<void> {
       if (existingTransport) {
         transport = existingTransport;
       } else if (!sessionId && isInitializeRequest(req.body)) {
-        if (!transports.hasCapacity()) {
+        releaseReservation = transports.reserve();
+        if (!releaseReservation) {
           res.status(503).json({ error: 'transport_capacity_reached' });
           return;
         }
@@ -1223,6 +1226,7 @@ export async function startHttpServer(): Promise<void> {
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId: string) => {
             transports.register(newSessionId, transport);
+            releaseReservation?.();
             // OAuth authenticates the caller, but never selects a governed work session.
             // A client must explicitly call mcp_open_governed_session or
             // mcp_resume_governed_session to bind this transport.
@@ -1230,6 +1234,7 @@ export async function startHttpServer(): Promise<void> {
           }
         });
 
+        initializingTransport = transport;
         transport.onclose = () => {
           if (transport.sessionId && transports.remove(transport.sessionId, transport)) {
             if (operationalMemoryConfig.enabled) {
@@ -1246,11 +1251,17 @@ export async function startHttpServer(): Promise<void> {
       }
 
       await transport.handleRequest(req, res, req.body);
+      if (initializingTransport && !initializingTransport.sessionId) await initializingTransport.close();
     } catch (error) {
+      if (initializingTransport) {
+        try { await initializingTransport.close(); } catch (closeError) { logger.error({ error: closeError }, 'Erreur fermeture transport MCP'); }
+      }
       logger.error({ error }, 'Erreur MCP POST');
       if (!res.headersSent) {
         res.status(500).json({ error: 'internal_server_error' });
       }
+    } finally {
+      releaseReservation?.();
     }
   });
 
