@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { randomUUID } from 'node:crypto';
+import { HttpHostTransportRegistry } from '../src/transports/httpRegistry.js';
+
+test('HTTP host registry rejects stale close and retains replacement', async () => {
+  const registry = new HttpHostTransportRegistry(1);
+  const a = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  const b = new StreamableHTTPServerTransport({ sessionIdGenerator: randomUUID });
+  try {
+    registry.register('session-a', a);
+    assert.equal(registry.get('session-a'), a);
+    assert.equal(registry.remove('session-a', a), true);
+    registry.register('session-a', b);
+    assert.equal(registry.remove('session-a', a), false);
+    assert.equal(registry.get('session-a'), b);
+    assert.deepEqual(registry.inventory(), [{ id: 'session-a', type: 'streamable-http' }]);
+  } finally {
+    await a.close();
+    await b.close();
+  }
+});
