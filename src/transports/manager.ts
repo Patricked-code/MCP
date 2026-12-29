@@ -31,7 +31,9 @@ export class TransportManager {
     try {
       await instance.start();
     } catch (error) {
-      try { await instance.close(); } finally { this.registry.remove(id, instance); }
+      // Retain the instance if cleanup fails; capacity remains reserved for retry.
+      await instance.close();
+      this.registry.remove(id, instance);
       throw error;
     } finally {
       this.starting.delete(id);
