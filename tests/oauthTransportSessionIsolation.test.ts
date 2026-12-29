@@ -28,7 +28,7 @@ test('OAuth initialize leaves the new transport unbound: no implicit work-sessio
   )?.[1];
 
   assert.ok(initialized, 'MCP transport initialize callback must be present');
-  assert.match(initialized, /transports\[newSessionId\]\s*=\s*transport/);
+  assert.match(initialized, /transports\.register\(newSessionId,\s*transport\)/);
   assert.doesNotMatch(initialized, /autoResume|resumeSession|bindTransport|governedSessionId/);
   assert.doesNotMatch(server, /autoResumeGovernedSessionForTransport\s*\(/);
   assert.doesNotMatch(server, /transportBootstraps\[/);
