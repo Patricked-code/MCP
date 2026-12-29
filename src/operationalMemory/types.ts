@@ -228,7 +228,23 @@ export const SessionStoreDocumentSchema = z.object({
   schemaVersion: z.literal(1),
   storeRevision: z.number().int().nonnegative(),
   sessions: z.array(GovernedSessionRecordSchema).max(MAX_GOVERNED_SESSION_RECORDS)
-}).strict();
+}).strict().superRefine((document, context) => {
+  const byId = new Map(document.sessions.map(s => [s.governedSessionId, s]));
+  if (byId.size !== document.sessions.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ['sessions'], message: 'Duplicate session identity' });
+  for (const session of document.sessions) {
+    const seen = new Set([session.governedSessionId]);
+    let parentId = session.parentSessionId;
+    while (parentId) {
+      const parent = byId.get(parentId);
+      if (!parent || seen.has(parentId) || parent.repository !== session.repository) {
+        context.addIssue({ code: z.ZodIssueCode.custom, path: ['sessions'], message: 'Invalid session ancestry' });
+        break;
+      }
+      seen.add(parentId);
+      parentId = parent.parentSessionId;
+    }
+  }
+});
 export type SessionStoreDocument = z.infer<typeof SessionStoreDocumentSchema>;
 
 export const GovernedLockStatusSchema = z.enum(['ACTIVE', 'RELEASED', 'EXPIRED']);
