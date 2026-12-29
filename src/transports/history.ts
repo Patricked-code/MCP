@@ -14,7 +14,7 @@ const record = z.object({
   observation: z.enum(['OPENED', 'CLOSED', 'FAILED'])
 }).strict();
 const observations = z.array(record).max(MAX_SEGMENT_OBSERVATIONS);
-const schema = z.discriminatedUnion('schemaVersion', [
+export const historyStateSchema = z.discriminatedUnion('schemaVersion', [
   z.object({ schemaVersion: z.literal(1), observations }).strict(),
   z.object({
     schemaVersion: z.literal(2), observations,
@@ -22,16 +22,16 @@ const schema = z.discriminatedUnion('schemaVersion', [
     archivedSegmentCount: z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
   }).strict()
 ]);
-const segmentSchema = z.object({
+export const segmentSchema = z.object({
   schemaVersion: z.literal(1),
   previous: digestSchema.nullable(),
   observations: observations.min(1)
 }).strict();
-type HistoryState = z.infer<typeof schema>;
+type HistoryState = z.infer<typeof historyStateSchema>;
 type ArchiveSegment = z.infer<typeof segmentSchema>;
 export type TransportObservation = z.infer<typeof record>;
 
-function segmentDigest(segment: ArchiveSegment): string {
+export function segmentDigest(segment: ArchiveSegment): string {
   return createHash('sha256').update(JSON.stringify(segment)).digest('hex');
 }
 
@@ -50,7 +50,7 @@ export function createTransportHistory(filePath: string, options: { segmentCapac
     throw new Error('TRANSPORT_HISTORY_SEGMENT_CAPACITY_INVALID');
   }
   const store = createAtomicJsonStore<HistoryState>({
-    filePath, schema, empty: () => ({ schemaVersion: 1, observations: [] }),
+    filePath, schema: historyStateSchema, empty: () => ({ schemaVersion: 1, observations: [] }),
     interprocessLock: true, durableWrites: true
   });
   const segmentPath = (digest: string) => {
@@ -125,14 +125,39 @@ export function createTransportHistorySink(
   let pending = 0;
   let accepting = true;
   let tail: Promise<void> = Promise.resolve();
+  const counts = { accepted: 0, persisted: 0, writeFailed: 0, queueFull: 0, closed: 0, invalid: 0, highWater: 0 };
+  function snapshot() {
+    return { ...counts, capacity, accepting, pending,
+      unconfirmed: counts.writeFailed + counts.queueFull + counts.closed + counts.invalid };
+  }
   return {
+    snapshot,
     enqueue(event: TransportObservation): Promise<void> {
-      if (!accepting) return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_CLOSED'));
-      if (pending >= capacity) return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_FULL'));
+      if (!accepting) {
+        counts.closed++;
+        return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_CLOSED'));
+      }
+      if (pending >= capacity) {
+        counts.queueFull++;
+        return Promise.reject(new Error('TRANSPORT_HISTORY_QUEUE_FULL'));
+      }
       const validated = record.safeParse(event);
-      if (!validated.success) return Promise.reject(new Error('TRANSPORT_HISTORY_INVALID_EVENT'));
+      if (!validated.success) {
+        counts.invalid++;
+        return Promise.reject(new Error('TRANSPORT_HISTORY_INVALID_EVENT'));
+      }
+      counts.accepted++;
       pending++;
-      const work = tail.then(() => append(validated.data)).finally(() => { pending--; });
+      counts.highWater = Math.max(counts.highWater, pending);
+      const work = tail.then(async () => {
+        try {
+          await append(validated.data);
+          counts.persisted++;
+        } catch (error) {
+          counts.writeFailed++;
+          throw error;
+        } finally { pending--; }
+      });
       tail = work.catch(() => {});
       return work;
     },

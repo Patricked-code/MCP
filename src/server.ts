@@ -1221,7 +1221,8 @@ export async function startHttpServer(options: {
   const historySink = transportHistory ? createTransportHistorySink(event => transportHistory.append(event), operationalMemoryConfig.transportHistoryQueueCapacity) : undefined;
   const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY, event => {
     if (historySink) void historySink.enqueue(event).catch(() => {
-      logger.error({ reasonCode: 'transport_history_write_failed' }, 'Transport history observation not persisted');
+      logger.error({ reasonCode: 'transport_history_write_failed', history: historySink.snapshot() },
+        'Transport history observation not confirmed');
     });
   });
 
@@ -1304,6 +1305,7 @@ export async function startHttpServer(options: {
     logger.info({ port: env.PORT, host: listenHost, writeToolsEnabled: env.ENABLE_WRITE_TOOLS }, 'wealthtech_ssh_bridge démarré');
   });
   const maintenance = startGovernedOperationalMemoryMaintenance();
+  let historyFailuresAtSignal = 0;
   const shutdown = createGracefulShutdown({
     timeoutMs: 15000,
     quiesce: [
@@ -1316,16 +1318,23 @@ export async function startHttpServer(options: {
       () => options.stopBackground?.()
     ],
     drain: [
-      () => historySink?.close(),
+      async () => {
+        if (!historySink) return;
+        await historySink.close();
+        const history = historySink.snapshot();
+        logger.info({ reasonCode: 'transport_history_drained', history }, 'Transport history drain complete');
+        if (history.unconfirmed > historyFailuresAtSignal) throw new Error('TRANSPORT_HISTORY_DRAIN_FAILED');
+      },
       () => options.drainBackground?.()
     ]
   });
   const requestShutdown = () => {
     if (stopping) return;
     stopping = true;
+    historyFailuresAtSignal = historySink?.snapshot().unconfirmed ?? 0;
     void shutdown().then(result => {
       if (result === 'timeout') {
-        logger.error({ reasonCode: 'http_shutdown_timeout' }, 'MCP shutdown deadline exceeded');
+        logger.error({ reasonCode: 'http_shutdown_timeout', history: historySink?.snapshot() }, 'MCP shutdown deadline exceeded');
       } else if (result === 'failed') {
         logger.error({ reasonCode: 'http_shutdown_failed' }, 'MCP shutdown failed');
       }
