@@ -497,7 +497,7 @@ export function createGovernedSessionService(
         if (!current) fail('SESSION_NOT_FOUND');
         previousTransportFingerprint = current.currentTransport?.fingerprint ?? null;
         if (current.status === 'CLOSED') fail('SESSION_CLOSED');
-        if (current.status === 'EXPIRED') {
+        if (current.status === 'EXPIRED' && !current.permanent) {
           const expiredAt = current.expiredAt ? Date.parse(current.expiredAt) : Number.NaN;
           if (
             !Number.isFinite(expiredAt)
@@ -584,7 +584,7 @@ export function createGovernedSessionService(
         if (session.repository !== input.repository) return false;
         if (!targetScopeEquals(session.targetScope, input.targetScope)) return false;
         if (session.ownerPrincipalId !== request.identity.principalId) return false;
-        if (session.status === 'CLOSED') return false;
+        if (session.status === 'CLOSED' || session.permanent) return false;
         if (session.status !== 'EXPIRED') return true;
         const expiredAt = session.expiredAt ? Date.parse(session.expiredAt) : Number.NaN;
         return Number.isFinite(expiredAt)
