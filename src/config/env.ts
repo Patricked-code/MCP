@@ -17,6 +17,7 @@ const EnvBooleanSchema = z.preprocess((value) => {
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(8787),
+  MCP_TRANSPORT_HISTORY_QUEUE_CAPACITY: z.coerce.number().int().min(1).max(4096).default(256),
   MCP_HTTP_TRANSPORT_CAPACITY: z.coerce.number().int().min(1).max(100_000).default(10_000),
   MCP_AUTH_TOKEN: z.string().min(24, 'MCP_AUTH_TOKEN doit être long et aléatoire en production'),
   LOG_LEVEL: z.string().default('info'),
