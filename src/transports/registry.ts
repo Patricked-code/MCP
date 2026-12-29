@@ -15,6 +15,7 @@ export class TransportRegistry<T extends object> {
     if (this.entries.size >= this.capacity) throw new Error('TRANSPORT_CAPACITY');
     this.entries.set(id, { type: type as TransportType, instance });
   }
+  hasCapacity(): boolean { return this.entries.size < this.capacity; }
   get(id: string): T | undefined {
     return this.entries.get(id)?.instance;
   }
