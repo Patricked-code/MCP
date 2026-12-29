@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { once } from 'node:events';
 import express, { type RequestHandler } from 'express';
-import { projectIamRegistryView, createIamCredentialRegistryRouter, type IamRegistryReadScope } from '../src/web/iamCredentialRegistry.js';
+import { projectIamRegistryView, createIamCredentialRegistryRouter, planIamS2RegistryTargets, selectIamS2RegistryScopes, type IamRegistryReadScope } from '../src/web/iamCredentialRegistry.js';
 import { projectGithubCredentialAccess, projectGithubCredentialLifecycle, projectGithubCredentialPermissionEvidence } from '../src/github/credentialAccessProjection.js';
 import type { DurableGithubIdentityObservation } from '../src/github/identityResolution.js';
 import type { CredentialRepositoryEvidence } from '../src/github/credentialAccessProjection.js';
@@ -293,4 +293,21 @@ test('IAM S2 frontend authorizes existing scope before probe and refuses caller 
     const limited=await fetch(url);assert.equal(limited.status,429);await limited.text();
     assert.equal(reads,8);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
+});
+
+
+test('IAM S2 derives explicit repository targets and refuses cross-owner joins',()=>{
+ const f=fixture();
+ const mapping={id:'fixture',serverId:'S2',allowedAccess:'read',githubOwner:'alice',githubRepo:'repo',serverPath:'/opt/apps/fixture'};
+ const targets=planIamS2RegistryTargets({repoMappings:[mapping] as any},f.access);
+ assert.deepEqual(targets,[{accountOwner:'alice',accountType:'user',credentialRef:scope.credentialRef,repositoryFullName:'alice/repo'}]);
+ assert.deepEqual(planIamS2RegistryTargets({repoMappings:[{...mapping,allowedAccess:'write'}] as any},f.access),[]);
+ const inventory={status:'OBSERVED' as const,observedAt:at,coverage:'EXPLICIT_TARGETS_ONLY' as const,
+   resources:[{githubRepositoryId:99,fullName:'alice/repo'}],
+   observations:[{...targets[0]!,requestedFullName:'alice/repo',githubRepositoryId:99,status:'VISIBLE' as const,observedAt:at,effectivePermissions:'UNVERIFIED' as const}],
+   reasons:[],grantsPermission:false as const,writesPerformed:false as const};
+ assert.deepEqual(selectIamS2RegistryScopes(targets,f.access,inventory),[scope]);
+ assert.deepEqual(selectIamS2RegistryScopes(targets,f.access,null),[]);
+ assert.deepEqual(selectIamS2RegistryScopes(targets,f.access,{...inventory,resources:[{githubRepositoryId:99,fullName:'bob/other'}]}),[]);
+ assert.deepEqual(selectIamS2RegistryScopes(targets,f.access,{...inventory,observations:[{...inventory.observations[0]!,accountOwner:'bob'}]}),[]);
 });

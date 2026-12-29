@@ -101,9 +101,9 @@ import {
 } from './provisioning/pleskWebTransportPairing.js';
 import { registerPleskWebMcpPairingTool } from './provisioning/pleskMcpPairingTool.js';
 import { createGovernPilotRouter } from './provisioning/governPilotRoutes.js';
-import { createIamCredentialRegistryRouter, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
+import { createIamCredentialRegistryRouter, planIamS2RegistryTargets, selectIamS2RegistryScopes, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
 import { createCockpitRouter } from './web/cockpitRoutes.js';
-import { loadDurableGithubCredentialRegistryProjection } from './tools/durableAccounts.js';
+import { loadDurableGithubCredentialRegistryProjection, loadDurableGithubCredentialDeclarationsProjection } from './tools/durableAccounts.js';
 import { mintGithubAppRepoToken } from './github/appInstallationToken.js';
 import { downloadGovernPilotArchive } from './github/governPilotArchiveSource.js';
 import { downloadGithubArchive } from './provisioning/sourceArchive.js';
@@ -699,31 +699,23 @@ export async function startHttpServer(): Promise<void> {
   // IAM-17 L07 CAP67/68: credential registry route — read-only, server-scoped, rate-limited.
   {
     let cachedRegistry:{access:IamRegistryReadProjection['access'];lifecycle:IamRegistryReadProjection['lifecycle'];
-      permissionEvidence:IamRegistryReadProjection['permissionEvidence'];scope:IamRegistryReadScope|null;at:number}|null=null;
+      permissionEvidence:IamRegistryReadProjection['permissionEvidence'];scopes:IamRegistryReadScope[];at:number}|null=null;
     const TTL=60_000;
     async function loadRegistry(){
       const now=Date.now();
       if(cachedRegistry&&now-cachedRegistry.at<TTL) return cachedRegistry;
-      const r=await loadDurableGithubCredentialRegistryProjection();
-      const access=r.access; const lifecycle=r.lifecycle; const pe=r.permissionEvidence??null;
-      let scope:IamRegistryReadScope|null=null;
-      if(access.status!=='CONFLICT'&&Array.isArray(access.bindings)&&access.bindings.length){
-        const ab=access.bindings.find(b=>b.purpose==='account'&&b.status==='VERIFIED');
-        if(ab){
-          const rid=r.resourceInventory?.resources?.find((x:{githubRepositoryId:number})=>x.githubRepositoryId>0);
-          scope={accountOwner:ab.owner,accountType:ab.accountType as 'user'|'organization',
-            credentialRef:ab.credentialRef,
-            repositoryFullName:rid?('fullName'in rid?String((rid as {fullName:string}).fullName):`${ab.owner}/MCP`):`${ab.owner}/MCP`,
-            githubRepositoryId:rid?rid.githubRepositoryId:0};
-        }
-      }
-      cachedRegistry={access,lifecycle,permissionEvidence:pe,scope,at:now};
+      const [registry,declarations]=await Promise.all([readGitRegistry(),loadDurableGithubCredentialDeclarationsProjection()]);
+      const targets=planIamS2RegistryTargets(registry,declarations);
+      const r=await loadDurableGithubCredentialRegistryProjection({},undefined,targets);
+      const scopes=selectIamS2RegistryScopes(targets,r.access,r.resourceInventory);
+      cachedRegistry={access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence??null,scopes,at:now};
       return cachedRegistry;
     }
     app.use(createIamCredentialRegistryRouter(
       {limitRead:createWebRateLimit('iam-registry-read',10),requireLogin:requireWebLogin},
-      async()=>(await loadRegistry()).scope,
-      async()=>{const r=await loadRegistry();return{access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence};}
+      async()=>(await loadRegistry()).scopes[0]??null,
+      async()=>{const r=await loadRegistry();return{access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence};},
+      undefined,undefined,async()=>(await loadRegistry()).scopes
     ));
   }
 
