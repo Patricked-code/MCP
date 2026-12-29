@@ -12,6 +12,7 @@ export class HttpHostTransportRegistry {
   register(id: string, transport: StreamableHTTPServerTransport): void {
     this.registry.register(id, 'streamable-http', transport);
   }
+  hasCapacity(): boolean { return this.registry.hasCapacity(); }
   get(id: string): StreamableHTTPServerTransport | undefined {
     return this.registry.get(id);
   }
