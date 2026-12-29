@@ -53,8 +53,8 @@ export type S2CliEvidenceRow = {mappingDigest:string;credentialRefDigest:string;
 export type S2CliEvidence = {schemaVersion:1;authority:'IAM-09';target:'s2';observedAt:string;
   status:'PARTIAL'|'OBSERVED';coverage:'GH_CLI_REPOSITORY_READ_ONLY';rows:S2CliEvidenceRow[];
   reasons:string[];grantsPermission:false;writesPerformed:false;localGitRouting:'UNVERIFIED';
-  crossHostCredentialEquality:'UNVERIFIED';hostTransportAttestation:'UNVERIFIED';gitCommandRouting?:'OBSERVED'|'PARTIAL'};
-type RunRead=(target:'s2',command:string)=>Promise<{code:number|null;stdout:string;stderr:string}>;
+  crossHostCredentialEquality:'UNVERIFIED';hostTransportAttestation:'UNVERIFIED'|'VERIFIED_PIN';gitCommandRouting?:'OBSERVED'|'PARTIAL'};
+type RunRead=(target:'s2',command:string)=>Promise<{code:number|null;stdout:string;stderr:string;hostTransportAttestation?:'UNVERIFIED'|'VERIFIED_PIN'}>;
 
 /** Fixed GET-only command. Git's credential protocol is consumed locally;
  * no secret leaves the machine, no login, account switch or repository write. */
@@ -175,6 +175,9 @@ export function parseS2CliRow(s:S2GithubCliScope,raw:string):S2CliEvidenceRow{
   return {mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:r.status as Status,
     githubUserId:r.githubUserId as number|null,githubRepositoryId:r.githubRepositoryId as number|null,...(r.gitCommandRouting===undefined?{}:{gitCommandRouting:r.gitCommandRouting as GitRouteState})};
 }
+export function projectS2HostTransport(observations: readonly {pinned:boolean}[]): 'VERIFIED_PIN'|'UNVERIFIED' {
+  return observations.length>0&&observations.every(o=>o.pinned===true)?'VERIFIED_PIN':'UNVERIFIED';
+}
 export async function collectS2GithubCliEvidence(runRead?:RunRead,
   filter?:{owner:string;repositoryFullName:string}):Promise<S2CliEvidence>{
   const base={schemaVersion:1 as const,authority:'IAM-09' as const,target:'s2' as const,
@@ -193,15 +196,19 @@ export async function collectS2GithubCliEvidence(runRead?:RunRead,
     if(filter)scopes=scopes.filter(s=>s.owner.toLowerCase()===filter.owner.toLowerCase()&&
       (s.owner+'/'+s.repository).toLowerCase()===filter.repositoryFullName.toLowerCase());
     if(!scopes.length)return empty('S2_SCOPE_NOT_MAPPED');
-    const read=runRead??(async(t,c)=>(await import('../ssh/client.js')).runReadOnlyCommand(t,c,30000,1024));
-    const rows=await Promise.all(scopes.map(async s=>{
+    const read=runRead??(async(_t,c)=>(await import('../ssh/client.js')).runIamS2ReadOnlyCommand(c,30000,1024));
+    const observations=await Promise.all(scopes.map(async s=>{
       try{
         const r=await read('s2',buildS2GithubCliCommand(s));
         if(r.code!==0)throw new Error('S2_REMOTE_FAILED');
-        return parseS2CliRow(s,r.stdout);
-      }catch{return {mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:'PROBE_FAILED' as const,githubUserId:null,githubRepositoryId:null,gitCommandRouting:'UNVERIFIED' as const};}
+        return {row:parseS2CliRow(s,r.stdout), pinned:r.hostTransportAttestation==='VERIFIED_PIN'};
+      }catch{return {row:{mappingDigest:s.mappingDigest,credentialRefDigest:digest(s.credentialRef),status:'PROBE_FAILED' as const,githubUserId:null,githubRepositoryId:null,gitCommandRouting:'UNVERIFIED' as const},pinned:false};}
     }));
+    const rows=observations.map(o=>o.row);
+    const transport=projectS2HostTransport(observations);
     return {...base,observedAt:new Date().toISOString(),status:rows.every(r=>r.status==='OBSERVED_READ')?'OBSERVED':'PARTIAL',
-      rows,gitCommandRouting:rows.every(r=>r.gitCommandRouting==='OBSERVED_ISOLATED_HELPER')?'OBSERVED':'PARTIAL',reasons:['LOCAL_GIT_ROUTING_UNVERIFIED','HOST_TRANSPORT_ATTESTATION_REQUIRED','CROSS_HOST_EQUALITY_UNVERIFIED']};
+      rows,hostTransportAttestation:transport,
+      gitCommandRouting:rows.every(r=>r.gitCommandRouting==='OBSERVED_ISOLATED_HELPER')?'OBSERVED':'PARTIAL',
+      reasons:['LOCAL_GIT_ROUTING_UNVERIFIED',...(transport!=='VERIFIED_PIN'?['HOST_TRANSPORT_ATTESTATION_REQUIRED']:[]),'CROSS_HOST_EQUALITY_UNVERIFIED']};
   }catch{return empty('S2_PROBE_UNAVAILABLE');}
 }

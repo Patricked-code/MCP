@@ -43,3 +43,7 @@ Les refus réels documentés sont `GITHUB_CONTROL_ORG_NOT_ALLOWED` pour un propr
 | Patricked-code · 270385782 | Stablecoin · 1227251709 | OBSERVED_READ |
 
 Le workflow OIDC cible S2, sans fallback SSH du workflow. Il constate 3/3 lectures avec les références S2 isolées, et ne teste pas le helper Git local. Les refus de slot invalide, de substitution d'identité et de paramètre frontend sont testés en CI ; ils ne sont pas assimilés à des refus live supplémentaires. [Trace #606](https://github.com/Patricked-code/MCP/issues/606#issuecomment-8168898962) et [IAM #441](https://github.com/Patricked-code/MCP/issues/441#issuecomment-8168899239).
+
+## 29 décembre 2026 · Delta #641–#643
+
+[PR #641](https://github.com/Patricked-code/MCP/pull/641), fusion `ff93fa13f35bcd9065ae4d32f6c2a8b896e7e405`. [Preuve indépendante #642](https://github.com/Patricked-code/MCP/actions/runs/52419590091/artifacts/18102820428), SHA256 `a7ec81dda509412811edc4e26c962a51112bf2fc9f4303b63d46679bd6ff050c` et output SHA256 `e50f5f6e06822065e43cecde5082a2611b16923ba7476cbdfa8d71822d215340` vérifiés. Les trois dépôts ci-dessus : OBSERVED_READ et OBSERVED_ISOLATED_HELPER. Recette web authentifiée positive à 00:47 UTC après correction du 403, trois lignes affichées. [#643](https://github.com/Patricked-code/MCP/pull/643), G1 V2078, GitHub/S1/runtime `2ba3008386f09366fe3a2a4c8792b7435e65044b`. [Checkpoint #606](https://github.com/Patricked-code/MCP/issues/606#issuecomment-8169721234). Aucun secret modifié ; aucune attestation de routage persistant ou d'égalité inter-hôtes.
