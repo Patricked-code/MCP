@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -9,7 +10,7 @@ import { createHttpAdapter } from '../src/transports/http.js';
 test('HTTP adapter initializes and pings through a loopback host', { timeout: 20000 }, async () => {
   const instance = createHttpAdapter(
     () => new McpServer({ name: 'http-smoke', version: '1.0.0' }),
-    { sessionIdGenerator: undefined }
+    { sessionIdGenerator: randomUUID }
   ).create();
   const host = createServer((req, res) => {
     void instance.transport.handleRequest(req, res).catch(() => {
@@ -27,9 +28,11 @@ test('HTTP adapter initializes and pings through a loopback host', { timeout: 20
     assert.equal(client.getServerVersion()?.name, 'http-smoke');
     await client.ping();
   } finally {
-    await client.close();
-    await instance.close();
-    host.closeAllConnections();
-    await new Promise<void>(resolve => host.close(() => resolve()));
+    try { await client.close(); } finally {
+      try { await instance.close(); } finally {
+        host.closeAllConnections();
+        await new Promise<void>(resolve => host.close(() => resolve()));
+      }
+    }
   }
 });
