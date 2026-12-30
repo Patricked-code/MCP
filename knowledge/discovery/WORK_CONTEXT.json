@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "d0e3337d5f2e1b88fbc124df1815924f67923ab9",
+  "sourceCommit": "c878a4cb68a4bee6828fcab6449e2c94be204767",
   "pullRequests": [
     {
       "number": 85,
@@ -470,16 +470,26 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 655,
+      "title": "feat(osint): afficher le principe PCCPP dans le cockpit",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "2a9b1b036deb037ccc823e4f31e250c43c86acc0",
+      "updatedAt": "2026-12-30T21:04:45Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-30T21:02:14Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-30T21:10:27Z"
   }
 }
