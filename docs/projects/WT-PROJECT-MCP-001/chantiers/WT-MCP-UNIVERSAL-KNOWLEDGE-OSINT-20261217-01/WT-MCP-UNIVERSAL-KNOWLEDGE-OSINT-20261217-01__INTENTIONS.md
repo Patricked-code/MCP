@@ -30,8 +30,8 @@ Découvrir, vérifier, relier et historiser les constructions documentaires et m
 | Méthodes de construction, incidents, corrections | 07, 08, 11 | Partiel, qualification hors échantillon ouverte |
 | Historique, versions et non-régression | 12, 16, 17 | Implémenté |
 | Actualisation permanente | 17, 19 | Implémenté, durée de surveillance à démontrer |
-| Résolution par ID | 00, 14 | Implémenté et déployé, recette sur le serveur à faire |
-| Visibilité dans le cockpit | 07, 14 | Implémenté sur la page OSINT, recette authentifiée après déploiement |
+| Résolution par ID | 00, 14 | Implémenté et vérifié sur le serveur |
+| Visibilité dans le cockpit | 07, 14 | Implémenté sur la page OSINT, parcours authentifié vérifié en local, recette en production à faire |
 
 ## Composante UNIMAP
 

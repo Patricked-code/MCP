@@ -8,6 +8,7 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { githubJsonRequestWithServerCredential } from '../github/connection.js';
 import { liveStateEngine } from '../liveState/engine.js';
+import { getGovernedTaskToolDependencies } from './governedTasks.js';
 import { PROGRAM_REPOSITORY } from '../governance/programBlueprintMaterialization.js';
 import {
   buildMissionContinuityReadProjection,
@@ -723,6 +724,25 @@ export function applyObservedMissionLiveState(
     automaticExecutionAuthorized:false as const};
 }
 
+type NativeTask=Readonly<{taskId:string;repository:string;intentKey:string;status:string;updatedAt:string;
+  ownerGovernedSessionId:string|null}>;
+
+/** Tasks whose intentKey carries this exact ID in the governed queue. The key is
+ *  declared by an agent: it locates the task, it does not attest a scope binding. */
+export function applyNativeTaskReferences<T extends {readonly continuityId:string}>(
+  result:T,tasks:readonly NativeTask[]|null
+){
+  const key=result.continuityId.toLowerCase();
+  const found=(tasks??[]).filter(t=>t.repository===REPOSITORY&&
+    (t.intentKey===key||t.intentKey.startsWith(key+':')));
+  return {...result,nativeTaskReferences:{
+    status:!tasks?'QUEUE_NOT_OBSERVED' as const:found.length?'OBSERVED' as const:'NONE_FOUND' as const,
+    verification:'DECLARED' as const, total:found.length,
+    tasks:found.slice(-20).map(t=>({taskId:t.taskId,status:t.status,updatedAt:t.updatedAt,
+      ownerPresent:t.ownerGovernedSessionId!==null}))
+  }};
+}
+
 export function registerMissionContinuityReadTools(
   server: McpServer, read: GithubContinuityReader = githubJsonRequestWithServerCredential
 ): void {
@@ -748,7 +768,8 @@ export function registerMissionContinuityReadTools(
         runtimeRevision:current.runtime.revision,
         runtimeHealth:current.runtime.health
       } : null;
-      const merged=applyObservedMissionLiveState(result,liveState);
+      const queue=await getGovernedTaskToolDependencies().queue.listVisibleTasks().catch(()=>null);
+      const merged=applyNativeTaskReferences(applyObservedMissionLiveState(result,liveState),queue?.tasks??null);
       return {content:[{type:'text' as const,text:JSON.stringify(merged)}]};
     } catch(error) {
       const code=error instanceof Error && /^[A-Z_]{6,80}$/.test(error.message)

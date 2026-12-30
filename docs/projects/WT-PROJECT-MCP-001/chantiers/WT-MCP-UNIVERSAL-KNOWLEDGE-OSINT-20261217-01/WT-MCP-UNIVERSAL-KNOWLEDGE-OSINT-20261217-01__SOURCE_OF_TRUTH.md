@@ -103,13 +103,95 @@ Ce contrôle prouve la cohérence interne du modèle, pas son équivalence avec 
 
 ### État des correspondances UTL
 
-La colonne « Candidat UTL » du tableau conserve les candidats déclarés. Les verdicts viennent de [CP-073](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683), fait sur l’archive #372 et non rejoué ici.
+La colonne « Candidat UTL » du tableau conserve les candidats déclarés. Les verdicts viennent de [CP-073](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683), fait sur l’archive #372. Les 38 tables non rapprochées ont été réexaminées le 30 décembre, voir la fiche ci-dessous.
 
 | Verdict | Tables | Portée |
 |---|---|---|
 | Rapprochées sur leur clé | PULL_REQUEST, COMMIT, ISSUE, EVIDENCE | 186 PR et 309 commits de l’archive. ISSUE seulement pour #349 et #359, EVIDENCE pour sept témoins |
 | Candidat écarté, aucune identité de clé | PROJECT, CHANTIER, METHOD, SOURCE, WORK, VALIDATION, OBSERVATION | Un mandat n’est pas un projet, un instantané n’est pas une validation |
-| Aucune correspondance démontrée | Les 31 autres | À confirmer avec l’autorité UTL. Ne pas créer d’équivalence par ressemblance de nom |
+| Aucune correspondance démontrée | Les 31 autres | Non-correspondance motivée ci-dessous, à confirmer par l’autorité UTL. Ne pas créer d’équivalence par ressemblance de nom |
+
+#### Fiche de rapprochement des 38 tables
+
+**Autorité UTL.** Le [registre des registres](https://github.com/Patricked-code/MCP/blob/23337610a33300e395bd869388c3bbb0f1a1e37c/docs/governance/canonical-project/01-authorities/REGISTRY_OF_REGISTRIES.md) (#389, brouillon) désigne la [PR #372](https://github.com/Patricked-code/MCP/pull/372), ouverte et en brouillon. Son seul auteur observé est le compte Patricked-code. Aucun autre responsable UTL n’est attesté. Ses documents se déclarent préparatoires.
+
+**Méthode.** Base UTL reconstruite en local par les quatre scripts de #372 au commit 6516b4ab, 32 tables et 10 vues, intégrité correcte, aucune clé étrangère cassée. Clés des 42 tables OSINT extraites de la projection de b840d29d par le script d’audit. Valeurs comparées à chaque colonne UTL, puis sens des objets relu. Une égalité entre petits entiers, par exemple un numéro d’issue et un rang, n’est pas une correspondance.
+
+**Résultat.** Aucune valeur de clé commune pour les 7 candidats écartés. Parmi les 31 autres, seules METHOD_PR, METHOD_EVIDENCE et METHOD_ISSUE offrent une jointure partielle sur une de leurs deux clés. L’archive UTL s’arrête au 31 octobre 2026, avant la création de #529. Une absence prouve donc l’état de l’archive, pas une impossibilité.
+
+| Table OSINT | Clé | Lignes | Candidat UTL | Constat | Preuve qui changerait le verdict |
+|---|---|---|---|---|---|
+| PROJECT | project_id | 1 | utl_mandates | 2 mandats, GD-U #349 et pilote E2 #359. Le projet MCP les contient, il n’est pas l’un d’eux | Un champ projet dans UTL |
+| CHANTIER | chantier_id | 1 | utl_continuities | 1 continuité, celle du pilote E2. #529 n’y est pas enregistré | Une ligne UTL pour la continuité #529 |
+| METHOD | method_id | 19 | utl_circuits | 1 circuit d’entrée E2. Un circuit décrit un parcours, pas une méthode | Une méthode déclarée comme circuit par l’autorité UTL |
+| SOURCE | source_path | 30 | utl_source_documents | 5 extraits de #370 et #371. Aucun chemin commun avec les 30 sources OSINT | Une source partagée, même chemin et même blob |
+| WORK | work_id | 32 | utl_work_items et ses deux tables de liaison | 3 travaux, TB-W3-F-03, GD-U-01 et PILOT-E2-01. Aucun ne relève de #529 | Un identifiant de travail UTL attribué à une opération de #529 |
+| VALIDATION | validation_id | 5 | utl_reconciliation_runs | 1 passage d’import daté. Un passage n’est pas une validation de périmètre | Une validation UTL avec périmètre et point de reprise |
+| OBSERVATION | observation_id | 27 | utl_runtime_observations | 1 relevé d’alignement. Les 27 observations OSINT portent sur le maillage | Une observation commune, même révision et même périmètre |
+| OBJECTIVE | objective_id | 6 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| DECISION | decision_id | 18 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| INSTRUCTION | instruction_id | 18 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| MESSAGE | message_id | 13 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| AXIS | axis_id | 12 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| LOT | lot_id | 20 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| STATE | state_id | 24 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| FAMILY | family_id | 40 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| ENTRY_POINT | path | 18 | Aucun | Chemins de fichiers d’entrée de #529. Aucune valeur commune | Une source partagée, même chemin |
+| PLAN | plan_id | 20 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| CHECKPOINT | checkpoint_id | 14 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| RISK | risk_id | 9 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| PROMPT | prompt_id | 1 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| OBJECTIVE_LOT | objective_id, lot_id | 20 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| OBJECTIVE_STATE | objective_id, state_id | 43 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| DECISION_OBJECTIVE | decision_id, objective_id | 39 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| METHOD_ISSUE | method_id, issue_number | 26 | Aucun | Association. Seules #349 et #359 existent comme issues canoniques dans UTL. METHOD n’a pas d’équivalent | Un équivalent UTL de METHOD. La jointure par issue reste utilisable sans lui |
+| METHOD_PR | method_id, pr_number | 40 | Aucun | Association. Seule la clé pr_number peut se joindre, 20 de ses 36 valeurs figurent dans l’archive. METHOD n’a pas d’équivalent | Un équivalent UTL de METHOD. La jointure par PR reste utilisable sans lui |
+| METHOD_EVIDENCE | method_id, url | 108 | Aucun | Association. Seule la clé url peut se joindre, 21 de ses 99 valeurs figurent dans l’archive. METHOD n’a pas d’équivalent. Ces URL sont des PR | Un équivalent UTL de METHOD. La jointure par URL reste utilisable sans lui |
+| ISSUE_REFERENCE | from_issue, target_kind, target_number | 41 | Aucun | Lien issue vers issue ou PR. UTL ne stocke pas les références entre issues. Une égalité de numéro ne prouve pas le lien | Une table UTL de références entre issues |
+| DIRECTION | direction_id | 6 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| DIRECTION_DECISION | direction_id, decision_id | 39 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| DELIVERABLE | deliverable_id | 8 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| METHOD_LOT | method_id, lot_id | 61 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| METHOD_STATE | method_id, state_id | 92 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| METHOD_FAMILY | method_id, family_id | 78 | Aucun | Association dont les deux clés sont propres à #529 | Dépend du verdict des deux tables reliées |
+| RELATION_TYPE | type | 16 | Aucun | Vocabulaire du maillage. UTL encode ses relations dans ses tables | Un vocabulaire de relations publié par UTL |
+| MESH_ENTITY | entity_id | 77806 | Aucun | Nœuds calculés à chaque publication. Aucune clé commune | Sans objet, table dérivée. Comparer les tables sources |
+| MESH_RELATION | from_id, to_id, predicate, provenance | 82717 | Aucun | Arêtes calculées à chaque publication | Sans objet, table dérivée. Comparer les tables sources |
+| CHANGE | change_id | 8 | Aucun | Clé propre au programme #529. Aucune colonne UTL ne porte ce type d’objet | Un identifiant UTL déclaré par son autorité pour le même objet |
+| UNRESOLVED_REFERENCE | entity_id | 0 | Aucun | Table vide à cette révision | Sans objet tant que la table est vide |
+
+Rejoué aussi pour les 4 tables rapprochées. PULL_REQUEST a 20 valeurs sur 37 dans l’archive, EVIDENCE 21 sur 137 en URL de PR, ISSUE 2 sur 142, #349 et #359. COMMIT en a 0 sur 46. La clé est la même, mais les commits de #529 sont postérieurs à l’archive ou restés sur des branches. Les 309 commits de CP-073 viennent d’un autre périmètre.
+
+### Couverture des 24 dimensions
+
+Lecture de la projection de b840d29d. Elle déclare chaque dimension INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED. Cette table ne relève pas ce niveau. Elle indique où chercher et ce qui manque.
+
+| Dimension | Nom dans le modèle | Source principale | Méthodes reliées | Limite ou lacune |
+|---|---|---|---|---|
+| STATE-01 | source code | SOURCE_INDEX | 2 | Dépôt MCP seulement |
+| STATE-02 | architecture | ARCHITECTURE_INDEX | 3 | Appels candidats, analyse statique |
+| STATE-03 | capabilities | CAPABILITY_INDEX | 4 | Un nom exposé ne prouve pas son contrat |
+| STATE-04 | dependencies | ARCHITECTURE_INDEX | 4 | Analyse statique |
+| STATE-05 | GitHub repository | GITHUB_WORK_INDEX | 3 | Lecture non atomique |
+| STATE-06 | servers | Lecture live autorisée | 6 | Rien n’est publié, volontaire |
+| STATE-07 | runtime | Lecture live autorisée | 4 | Rien n’est publié, volontaire |
+| STATE-08 | integrations | EXPERIENCE_PATHS | 8 | Raccordement privé à #555 ouvert |
+| STATE-09 | programs | WORK_CONTEXT | 1 | Correspondances sémantiques, lot 09 |
+| STATE-10 | work | WORK_CONTEXT | 4 | Lot 09 |
+| STATE-11 | candidate developments | GITHUB_WORK_INDEX | 3 | Existence prouvée, pas la valeur |
+| STATE-12 | historical developments | HISTORY_INDEX | 2 | Archives hors échantillon non qualifiées |
+| STATE-13 | discovery | query.mjs | 3 | Aucun signalé |
+| STATE-14 | understanding | EXPERIENCE_PATHS | 0 | Aucune méthode reliée |
+| STATE-15 | positioning | query.mjs | 5 | Attestations du lot 15 |
+| STATE-16 | intervention | INTERVENTION_FLOW | 1 | Une seule méthode reliée |
+| STATE-17 | audit | EXPERIENCE_PATHS | 4 | Rapports Actions expirables |
+| STATE-18 | alignment | CURRENT_STATE | 5 | Valable à une date seulement |
+| STATE-19 | tests | ARCHITECTURE_INDEX | 6 | Imports, pas la couverture exécutée |
+| STATE-20 | delivery | GITHUB_WORK_INDEX | 6 | Lot 13 pour l’historique ancien |
+| STATE-21 | governance | CURRENT_STATE | 5 | Obligations de deux autres chantiers |
+| STATE-22 | continuity | CONTINUITY_INDEX | 6 | 29 sujets sans liste source |
+| STATE-23 | incidents and resolutions | EXPERIENCE_PATHS | 5 | Incidents hors échantillon |
+| STATE-24 | knowledge coverage | EXPERIENCE_PATHS | 2 | Couverture sémantique non certifiée |
 
 ## Rapprochement du lot 09
 
