@@ -771,7 +771,8 @@ test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',asy
       reads++;
       if(outage)throw Error('internal detail');
       return readOsintTasks(async endpoint=>{
-        if(endpoint.includes('/contents/'))assert.ok(endpoint.endsWith('/'+id+'__TASKS.md?ref='+SHA));
+        if(endpoint.includes('/contents/'))assert.ok(
+          ['TASKS','INTENTIONS'].some(t=>endpoint.endsWith('/'+id+'__'+t+'.md?ref='+SHA)),'unexpected document or revision');
         return upstream(endpoint);
       });
     }
@@ -789,7 +790,9 @@ test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',asy
     assert.equal(ok.status,200);
     assert.match(ok.headers.get('cache-control')??'',/no-store/);
     assert.match(ok.headers.get('content-security-policy')??'',/default-src 'none'/);
-    assert.match(await ok.text(),/1 \/ 18 travaux/);
+    const page=await ok.text();
+    assert.match(page,/1 \/ 18 travaux/);
+    assert.match(page,/<details[^>]*id="pccpp"/);
     assert.equal((await fetch(url,{method:'POST'})).status,404);
     assert.equal(reads,1);
     outage=true;
