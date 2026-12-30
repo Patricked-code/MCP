@@ -85,6 +85,32 @@ flowchart TD
 
 Le [SQL examiné](https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016f0229e75afbf51de324c5/docs/audits/utl-reconciliation/utl_reconciliation_schema.sql) distingue mandate_id et project_id, continuity_id et chantier_id, work_item_id et WORK logique. utl_pr_links a pour clé composée pr_number, work_item_id et relation. Une correspondance sur le numéro de PR seul ne donne donc pas une relation 1:1. Les ponts item_continuities et item_circuits se testent par paire. Un snapshot_id de réconciliation ou un observation_id local ne suffit pas à identifier une validation ou un événement global. Conserver les références externes et toutes les non-correspondances.
 
+### Contrôle des 42 tables sur les données publiées
+
+[scripts/osint-dictionary-audit.mjs](../../../../../scripts/osint-dictionary-audit.mjs) lit la [projection a74a1d57](https://github.com/Patricked-code/MCP/tree/a74a1d5709c466b0656304de76421c308170ddb9/knowledge), source 5ce34e55, sans réseau ni écriture. Il construit en mémoire les lignes de chaque table et vérifie clé unique, type, champ obligatoire et existence de chaque référence.
+
+- 161 605 lignes contrôlées. 41 tables cohérentes, aucun doublon, aucun orphelin, aucun champ obligatoire vide, aucun type inattendu.
+- UNRESOLVED_REFERENCE est vide car le maillage publie zéro référence non résolue. S’il en publiait, la table deviendrait NOT_MATERIALIZED, car seul leur nombre est publié.
+- 73 contre-exemples injectés, un doublon par table non vide et un orphelin par table portant une référence. Tous détectés.
+
+Lignes par table : PROJECT 1 · CHANTIER 1 · OBJECTIVE 6 · DECISION 18 · INSTRUCTION 18 · MESSAGE 13 · AXIS 12 · LOT 20 · STATE 24 · FAMILY 40 · METHOD 19 · ISSUE 142 · PULL_REQUEST 37 · SOURCE 30 · ENTRY_POINT 18 · PLAN 20 · WORK 32 · CHECKPOINT 14 · COMMIT 46 · EVIDENCE 137 · RISK 9 · PROMPT 1 · OBJECTIVE_LOT 20 · OBJECTIVE_STATE 43 · DECISION_OBJECTIVE 39 · METHOD_ISSUE 26 · METHOD_PR 40 · METHOD_EVIDENCE 108 · ISSUE_REFERENCE 41 · DIRECTION 6 · DIRECTION_DECISION 39 · DELIVERABLE 8 · VALIDATION 5 · METHOD_LOT 61 · METHOD_STATE 92 · METHOD_FAMILY 78 · RELATION_TYPE 16 · MESH_ENTITY 77 700 · MESH_RELATION 82 590 · OBSERVATION 27 · CHANGE 8 · UNRESOLVED_REFERENCE 0.
+
+```sh
+node scripts/osint-dictionary-audit.mjs <copie locale de knowledge>
+```
+
+Ce contrôle prouve la cohérence interne du modèle, pas son équivalence avec UTL ni l’exhaustivité des sources.
+
+### État des correspondances UTL
+
+La colonne « Candidat UTL » du tableau conserve les candidats déclarés. Les verdicts viennent de [CP-073](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683), fait sur l’archive #372 et non rejoué ici.
+
+| Verdict | Tables | Portée |
+|---|---|---|
+| Rapprochées sur leur clé | PULL_REQUEST, COMMIT, ISSUE, EVIDENCE | 186 PR et 309 commits de l’archive. ISSUE seulement pour #349 et #359, EVIDENCE pour sept témoins |
+| Candidat écarté, aucune identité de clé | PROJECT, CHANTIER, METHOD, SOURCE, WORK, VALIDATION, OBSERVATION | Un mandat n’est pas un projet, un instantané n’est pas une validation |
+| Aucune correspondance démontrée | Les 31 autres | À confirmer avec l’autorité UTL. Ne pas créer d’équivalence par ressemblance de nom |
+
 ## Rapprochement du lot 09
 
 [Catalogue HTTP](https://github.com/Patricked-code/MCP/blob/ec9f83c3e35b2692c2fb00a8c250f57f6f118e21/knowledge/CAPABILITY_INDEX.json) confronté au [référentiel de #514](https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/docs/governance/mcp-capability-requirements-index-20261202.json) par égalité exacte du nom. Sur 246 outils HTTP, 120 noms se retrouvent dans les 120 natifs initiaux, 60 dans les 967 candidats et 66 sont hors de cet index. La colonne vide de correspondance est représentée par un tiret. Un nom ne prouve ni équivalence du contrat ni installation privée. Par exemple, mcp_rejoin_continuity est déjà exposé alors que sa clé historique est MCP-CAP-0718.

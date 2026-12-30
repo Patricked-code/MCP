@@ -2,6 +2,13 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-30 · Fusion de #651 et contrôle du lot 01
+
+- [#651](https://github.com/Patricked-code/MCP/pull/651) fusionnée sur accord du propriétaire, commit 5ce34e556e09e88596b2668c50dd0b6885b80980. CI et publication réussies. [Déploiement](https://github.com/Patricked-code/MCP/actions/runs/52836031262) : job `deploy` réussi. Rejoin sur le serveur non vérifié, session MCP coupée.
+- Lot 01 : dictionnaire contrôlé sur les données publiées, 41 tables cohérentes et une vide, 73 contre-exemples détectés. Le lot reste partiel, la confirmation UTL manque.
+
+NEXT_ACTION_CURRENT: Appeler Rejoin sur le serveur avec les trois identifiants et faire la recette authentifiée de /cockpit/osint avec le propriétaire. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
+
 ## 2026-12-30 · Après la fusion de #650
 
 - [#650](https://github.com/Patricked-code/MCP/pull/650) fusionnée sur accord du propriétaire, commit b4db02cd9d177c8c17eade175577addca78b3655. [CI](https://github.com/Patricked-code/MCP/actions/runs/52832176295) et [publication](https://github.com/Patricked-code/MCP/actions/runs/52832176299) réussies. Premier passage de `observe-osint-sources` : 7 sources MATCH.
@@ -10,7 +17,7 @@
 - Le code de main exécuté hors serveur sur GitHub réel rend 14 documents, 18 travaux et CP-079. Le rendu du cockpit donne 18 lignes, 5 partielles, 13 réalisées, CCKM 1. Ce contrôle ne remplace ni l’appel Rejoin sur le serveur, ni la recette authentifiée du propriétaire. La session MCP a été coupée par le redéploiement.
 - [#651](https://github.com/Patricked-code/MCP/pull/651) rend PCCPP et UNIMAP résolvables. Même contrôle hors serveur réussi sur sa branche.
 
-NEXT_ACTION_CURRENT: Vérifier le statut de #651 (réconciliation #652 intégrée). Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier le statut de #651 (réconciliation #652 intégrée). Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
 
 ## 2026-12-30 · [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
 
