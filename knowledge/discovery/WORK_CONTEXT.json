@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "025dd1f9c0576dca11796c31996a9b7e33518ff8",
+  "sourceCommit": "b4db02cd9d177c8c17eade175577addca78b3655",
   "pullRequests": [
     {
       "number": 85,
@@ -470,26 +470,16 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 650,
-      "title": "feat(osint): reprendre les travaux #529 dans le cockpit MCP et les autorités existantes",
-      "state": "open",
-      "head": "mcp/osint-529-cockpit-continuity-20261230",
-      "headSha": "ae4cca3c6fc8f73f3a203fe76f6996befbff4324",
-      "updatedAt": "2026-12-30T16:45:15Z",
-      "base": "main",
-      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 29,
-    "observedAt": "2026-12-29T01:21:28Z"
+    "observedAt": "2026-12-30T20:19:05Z"
   }
 }

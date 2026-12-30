@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "025dd1f9c0576dca11796c31996a9b7e33518ff8",
-  "sourceTree": "8f262548331cde40a48827a52c1bda1a1bbd58f9",
+  "sourceCommit": "b4db02cd9d177c8c17eade175577addca78b3655",
+  "sourceTree": "f138dd3846e0851f052386d43b5746d6a33d859e",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -40,9 +40,9 @@
     },
     {
       "path": ".github/workflows/mcp-knowledge-publication.yml",
-      "sha": "5b27329e1036ec8ee86a09de852c9b313656db9a",
+      "sha": "ffe5eee256c6a29f3c7a1864250c1cdaa29b23f5",
       "mode": "100644",
-      "size": 2950
+      "size": 3612
     },
     {
       "path": ".github/workflows/mcp-readonly-evidence.yml",
@@ -2530,87 +2530,87 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__AGENTS.md",
-      "sha": "f8027ff085c26105e4be45da5f58b2ccb4d769bc",
+      "sha": "01c062e8dface4f7e1c4b406985eb4389d326414",
       "mode": "100644",
-      "size": 941
+      "size": 2749
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__CONTINUITY.md",
-      "sha": "2a2691cf807aae85e4687e0795b716ecb555c640",
+      "sha": "a6e7f6c2c5b878720857eaa1690c2a68914746c1",
       "mode": "100644",
-      "size": 1926
+      "size": 4585
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DECISIONS.md",
-      "sha": "805914b799144a5ca28a84db7ec9aa01898dde79",
+      "sha": "459ad1742769603235b511e7dc29e43060a30292",
       "mode": "100644",
-      "size": 729
+      "size": 2156
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md",
-      "sha": "bd114bb2ceba4a277299d5d717825da847b60d32",
+      "sha": "c760f5dba9360a2f4de648221c0a6c1773574c2a",
       "mode": "100644",
-      "size": 1224
+      "size": 3891
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "d9e08bb16de0297e7684f82b5ef1d3cb8cc21564",
+      "sha": "9e0f2757b843c08d8d44239319cd0c25b6dc06e5",
       "mode": "100644",
-      "size": 7978
+      "size": 61076
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
-      "sha": "dd03760e233612a3d32b6113da39d049f7f15c02",
+      "sha": "9ab2a67bf8503904830178348b49c51c8943e7d2",
       "mode": "100644",
-      "size": 429
+      "size": 12836
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__INTENTIONS.md",
-      "sha": "2b71a7e3a6749d7af68dbc916da99cdfd80b11ed",
+      "sha": "4e39cabbdba83a816c57e5a76ba5b185f45fe17a",
       "mode": "100644",
-      "size": 1226
+      "size": 3299
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
-      "sha": "bb2415555180efa19e858cbbd1d3bf51bf48c16f",
+      "sha": "3178192a070808ee6f260e23fa9e620d33be8e37",
       "mode": "100644",
-      "size": 1145
+      "size": 3855
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
-      "sha": "d8be66304b172b9d520669bfd2f52fbe494e6aef",
+      "sha": "2bab7dbcacc1d4d734fa29bde7f112c9d532c4bd",
       "mode": "100644",
-      "size": 834
+      "size": 2370
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__ROADMAP.md",
-      "sha": "bfc324d1b94cf404c0bc42cc09beee7cef5f92d8",
+      "sha": "06e21ec737985d3a4e8968d39950e4d9d30b6090",
       "mode": "100644",
-      "size": 488
+      "size": 2616
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md",
-      "sha": "4cd1d25fa90a3dfce7fb0f275ea9e9f3b95f8cda",
+      "sha": "2c621c9d658981c6c88962192e35c0ba3f6aa910",
       "mode": "100644",
-      "size": 2223
+      "size": 27639
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "c4732de7f44648ee939758e4227f7ca15d107e55",
+      "sha": "c0281b3118fe988e7929f2d67cce3c11dede5029",
       "mode": "100644",
-      "size": 6185
+      "size": 8287
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
-      "sha": "1add4ff94c481702a9c2dfa09de0cbd159282066",
+      "sha": "00a12eaceabb8483c01795f8c9452443781c4c7f",
       "mode": "100644",
-      "size": 882
+      "size": 9875
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md",
-      "sha": "599323cbdaa6c803e642aa5a2589640aca52443e",
+      "sha": "0cdf00326766743816da4308835945f26202c98d",
       "mode": "100644",
-      "size": 787
+      "size": 7161
     },
     {
       "path": "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
@@ -3271,6 +3271,12 @@
       "sha": "066dc870eca151e53b381b7ebf85ae099de10096",
       "mode": "100644",
       "size": 34392
+    },
+    {
+      "path": "scripts/knowledge-osint-drift.mjs",
+      "sha": "71a708686a6dcefc9de85afbccb9eaddbb3aadb8",
+      "mode": "100644",
+      "size": 1952
     },
     {
       "path": "scripts/knowledge-osint-maintenance.mjs",
@@ -4804,9 +4810,9 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "sha": "9e6722599e7e3f6eba78aac869be29c2dc73b638",
+      "sha": "745f0be3e15db73056ac2856ddd30913bcad3bb1",
       "mode": "100644",
-      "size": 35907
+      "size": 36852
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -4941,6 +4947,12 @@
       "size": 5512
     },
     {
+      "path": "src/web/cockpitOsint.ts",
+      "sha": "c4978528e3d91cedf5ca259d15fbde8972116d5a",
+      "mode": "100644",
+      "size": 4309
+    },
+    {
       "path": "src/web/cockpitPrCi.ts",
       "sha": "ad7795a3c9edb667ffe3eddf353a9bdf3df4b180",
       "mode": "100644",
@@ -4960,15 +4972,15 @@
     },
     {
       "path": "src/web/cockpitRoutes.ts",
-      "sha": "364cc26a0cc86fb579f1388986f2c3896351447d",
+      "sha": "fbf308b55d934c05da6a2e8c3af48a01b41f31e5",
       "mode": "100644",
-      "size": 1584
+      "size": 2442
     },
     {
       "path": "src/web/cockpitShell.ts",
-      "sha": "65cae1de1e7927f754b337f026423ddf70becb8a",
+      "sha": "0d2aab71b3ac89bcd8935230812043eec3bde09e",
       "mode": "100644",
-      "size": 15145
+      "size": 15616
     },
     {
       "path": "src/web/cockpitToolInspector.ts",
@@ -5161,6 +5173,12 @@
       "sha": "8e62e2b26f0ae524f4bb8b76eeb331ac1b908916",
       "mode": "100644",
       "size": 2417
+    },
+    {
+      "path": "tests/cockpitOsint.test.ts",
+      "sha": "56f60f3ded8d9133176bdddcb28d2cfa9b7f17d3",
+      "mode": "100644",
+      "size": 2891
     },
     {
       "path": "tests/cockpitPrCi.test.ts",
@@ -6178,9 +6196,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "554a679be20689d8fd0523390ffc5d8cd049591c",
+      "sha": "d2011895c9803d05b5eff51908b12c76bb536aac",
       "mode": "100644",
-      "size": 54604
+      "size": 55352
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",
@@ -6340,9 +6358,9 @@
     },
     {
       "path": "tests/missionContinuityTool.test.ts",
-      "sha": "d0c432552ad149d312d99d3028bde29d593a3178",
+      "sha": "0715d4601518d2fc68a65570a23bba87004af29c",
       "mode": "100644",
-      "size": 42105
+      "size": 45140
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
