@@ -52,3 +52,11 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Conditions de la relecture** ([8237301320](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8237301320)) : prévoir une mise à jour gouvernée de l'image de base et des dépendances, inscrite dans [TODO](./WT-MCP-AILM-20261127-01__TODO.md). `package-lock.json` est versionné et cohérent (`npm ci --dry-run` réussit, une résolution à neuf ne le modifie pas). Le passage à `npm ci` reste une décision séparée.
 - **Limite** : ce correctif ralentit la croissance, il ne libère rien.
 - **Preuve** : `tests/dockerImageLayering.test.ts`.
+
+## D08 — Une session MCP perdue répond 404 — 30/12/2026
+- **Origine** : chaque déploiement redémarre le serveur et efface ses sessions de transport. Il répondait `400` à une session inconnue, et le connecteur restait bloqué jusqu'à une reconnexion manuelle du propriétaire.
+- **Décision** : `404` si `mcp-session-id` est présent mais inconnu, `400` inchangé s'il est absent. La norme MCP réserve `404` à ce cas : le client doit alors s'initialiser à nouveau.
+- **Périmètre** : composant transversal `src/server.ts`, modifié ici avec l'accord explicite du propriétaire. #207 ne touche pas ces routes.
+- **Sécurité** : l'authentification passe toujours avant ; l'identifiant reçu n'est pas renvoyé. La session gouvernée n'est pas reprise automatiquement : l'agent appelle `mcp_resume_governed_session`.
+- **Limite** : la reconnexion dépend du client. Elle reste à observer dans claude.ai et ChatGPT après déploiement.
+- **Preuves** : `tests/mcpTransportSession.test.ts` ; essai local avec le serveur réel et le client du SDK : redémarrage, `404`, nouvelle session, 153 outils listés.

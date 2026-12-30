@@ -41,6 +41,7 @@ L'empreinte du catalogue ignorait les arguments, le chemin, la taille et les dra
 
 - [8237301320](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8237301320) : avis favorable sous conditions sur D06 et D07, D03 à D05 jugées cohérentes. Remarques traitées : limite de compatibilité documentée, test avec un client MCP réel et le cockpit, cohérence du verrou npm vérifiée, mise à jour gouvernée des paquets inscrite au TODO.
 - `main` (`05d2b71`) réconcilié sans conflit.
+- Session MCP perdue après un redémarrage : réponse `404` au lieu de `400`, ajoutée avec l'accord du propriétaire (D08).
 - Communication : journal #492 déclaré à Rejoin ; réveil par la PR à prouver ; aucune livraison native Agent Bus.
 
 NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.

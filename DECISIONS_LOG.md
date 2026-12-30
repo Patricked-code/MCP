@@ -6,6 +6,8 @@
 
 **Décision** : `WT-MCP-AILM-20261127-01` est rattaché à `PLESK-FREEBOX-BACKUP-20261120-01` par le contrat `subchantiers/` déjà lu par Rejoin, sans changer le résolveur. Le code de #604, resté hors `main`, n'est pas repris tel quel : il rend supprimable par défaut une ressource inconnue. Détail : [DECISIONS AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__DECISIONS.md).
 
+**Décision, transport MCP** : une session inconnue répond `404`, comme le prévoit la norme MCP, au lieu de `400` (D08).
+
 ## 2026-12-02 — Mutualiser les projections CAT
 
 Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.

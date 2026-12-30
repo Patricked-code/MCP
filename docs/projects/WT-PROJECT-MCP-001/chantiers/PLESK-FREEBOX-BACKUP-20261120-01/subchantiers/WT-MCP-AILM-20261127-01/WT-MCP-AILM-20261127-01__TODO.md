@@ -6,6 +6,7 @@
 Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 
 - [ ] AILM-01 : observer en production l'inventaire et le stockage Docker.
+- [ ] D08 : dès le déploiement de #657, vérifier que claude.ai et ChatGPT se reconnectent sans intervention.
 - [ ] AILM-01 : inventorier les volumes et les sauvegardes, sans lire leur contenu.
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [ ] AILM-04 : proposer au Governed Deploy un contrôle d'espace libre avant construction ; il n'en a pas aujourd'hui.

@@ -6,6 +6,7 @@
 - Observé en direct à 21:15 UTC : S1 à 93 % d'octets (5,96 Go libres), S2 à 83 %. Inventaire Docker `INVENTORY_UNVERIFIED` sur les deux hôtes.
 - 22:43 UTC : 5,85 Go libres. Cause de croissance trouvée : chaque déploiement recréait `node_modules` ; corrigé dans le `Dockerfile`, non déployé.
 - Correctif : une image téléchargée par empreinte n'invalide plus l'inventaire ; cause précise dans `detail` ; limite à 200 ko ; mesure du stockage Docker par hôte. Lecture seule, aucune suppression.
+- Session MCP perdue après un déploiement : `404` au lieu de `400`, pour permettre la reconnexion automatique (candidat, non déployé).
 - `TASK-20261127-001` en cours. Aucun lot AILM certifié.
 - **NEXT_ACTION** : revue et fusion approuvées par le propriétaire, déploiement gouverné, puis audit AILM en direct pour confirmer la cause sur S1 et S2.
 
