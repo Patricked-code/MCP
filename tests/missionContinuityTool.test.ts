@@ -8,7 +8,7 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { recoverMissionFromGithub, applyObservedMissionLiveState } = await import('../src/tools/missionContinuity.js');
+const { recoverMissionFromGithub, applyObservedMissionLiveState, applyNativeTaskReferences } = await import('../src/tools/missionContinuity.js');
 
 const SHA='7f0ae4d35daec8d85a430b5280abd16eda6a42c8';
 const P='WT-MCP-REGISTRY-RESOLUTION-20261121-01';
@@ -256,6 +256,31 @@ test('live state clears NOT_OBSERVED on readback, never promotes task or action 
   assert.ok(stale.blockers.includes('LIVE_STATE_STALE'));
   assert.ok(stale.blockers.includes('GITHUB_LIVE_SHA_MISMATCH'));
   assert.equal(stale.automaticExecutionAuthorized,false);
+});
+
+test('native tasks naming the exact continuity are listed as declared references, never as a binding or a right',async()=>{
+  const result=await recoverMissionFromGithub(P,reader(),{observedAt:'2026-11-22T03:00:00.000Z'});
+  const task=(taskId:string,intentKey:string,more={})=>({taskId,intentKey,repository:'Patricked-code/MCP',
+    status:'READY',updatedAt:'2026-11-22T01:00:00.000Z',ownerGovernedSessionId:null as string|null,...more});
+  const key=P.toLowerCase();
+  const seen=applyNativeTaskReferences(result,[
+    task('TASK-20261122-001',key+':rec-03',{ownerGovernedSessionId:'41be8f93-f7ee-4a0f-95f8-4e5e8a7718a7'}),
+    task('TASK-20261122-002',key),
+    task('TASK-20261122-003',key+'-suite:rec'),
+    task('TASK-20261122-004','autre:'+key),
+    task('TASK-20261122-005',key+':rec',{repository:'Patricked-code/Autre'})
+  ]);
+  assert.equal(seen.nativeTaskReferences.status,'OBSERVED');
+  assert.deepEqual(seen.nativeTaskReferences.tasks.map(x=>[x.taskId,x.ownerPresent]),
+    [['TASK-20261122-001',true],['TASK-20261122-002',false]]);
+  assert.ok(!JSON.stringify(seen).includes('41be8f93'),'an owner session ID must not leak');
+  for(const x of [seen,applyNativeTaskReferences(result,[]),applyNativeTaskReferences(result,null)]){
+    assert.deepEqual(x.realTaskIds,[]);
+    assert.ok(x.missingAuthorities.includes('TASK_SCOPE_BINDINGS_NOT_ATTESTED'));
+    assert.equal(x.automaticExecutionAuthorized,false);
+  }
+  assert.equal(applyNativeTaskReferences(result,[]).nativeTaskReferences.status,'NONE_FOUND');
+  assert.equal(applyNativeTaskReferences(result,null).nativeTaskReferences.status,'QUEUE_NOT_OBSERVED');
 });
 
 test('scoped SUIVI current action takes precedence over an older checkpoint declaration',async()=>{
