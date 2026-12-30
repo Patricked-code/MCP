@@ -106,3 +106,30 @@ Dependencies: A09–A12 require discovery of existing index/reader contracts; A1
 - [CP-035 GREEN: exact HEAD afdb782b2ad217e7c02941a50467f08507cd7394, CI 52453276351 SUCCESS (validate job 162264273044). S](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174965258)
 - [Checkpoint CP-36 — Historique et restauration vérifiée](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8186739896)
 - [Checkpoint CP-037 — Arrêt HTTP avec deux clients et recette du processus STDIO](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8186827558)
+
+
+## CP-039 — Décomposition cumulative L08
+
+Chaque ID est un descendant documentaire de L08, rattaché à WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01, non une nouvelle tâche runtime. Cases ouvertes jusqu'à acceptation complète.
+
+| ID | Done | Exigence / opération |
+|---|---|---|
+| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants |
+| L08-02 | [ ] | Identifiant unique immuable et création/résolution idempotente |
+| L08-03 | [ ] | Indépendance constitutive agentIdentity: champ obligatoire actuel, migration compatible |
+| L08-04 | [ ] | Séparation principal IAM, client, agent facultatif, transport et session |
+| L08-05 | [ ] | Session projet racine et descendants récursifs; parentSessionId/permanent CP028 |
+| L08-06 | [ ] | Intégrité parent/enfant, cycles, doublons, périmètres et accès CP029–030 |
+| L08-07 | [ ] | Permanence, expiration, pause, fermeture, reprise explicite; rétention |
+| L08-08 | [ ] | Registre individuel: identité, origine, configuration, hiérarchie, ressources et documents |
+| L08-09 | [ ] | Registre individuel: instructions, décisions, tâches, activités, événements, résultats et preuves |
+| L08-10 | [ ] | Admission conditionnelle BIRTH→LIVE, contexte et attestation client; réutiliser CUG/IAM |
+| L08-11 | [ ] | Reprise interclient/intertransport, preuve stable, isolation; jamais restaurer socket |
+| L08-12 | [ ] | Historique connexions, révisions, checkpoints attendus/réels et audit CP026–037 |
+| L08-13 | [ ] | Migration non destructive, sauvegarde/restauration, quotas et rétention sessions |
+| L08-14 | [ ] | Tests positifs/négatifs, concurrence, droits, anciens clients et régression |
+| L08-15 | [ ] | Documentation, cartographie, revue, deploy et recette réelle |
+
+L04: qualifier SSH tunnel, QUIC/WebTransport et asynchrone (Redis Streams, NATS, AMQP, Kafka, MQTT, webhooks, PostgreSQL notifications, IPC fichiers/queues, callbacks) via bus existant; aucun broker implicitement autorisé. L06: ChatGPT, Claude, Codex, Cursor, VS Code et autres clients autorisés; SDK CLI, Python, TypeScript, web, serveur, diagnostic, workspace, session; négociation de capacités. L07: GitHub REST/GraphQL, Apps, OAuth Apps, Projects V2, Actions, webhooks, Git; Google Workspace, Plesk, Docker, données, cloud, communication, automation et apps WealthTech selon droits. Inventaire avant intégration.
+
+A05/A09/A11: native reader src/tools/missionContinuity.ts uses docs/governance/markdown-inventory.json and docs/projects/WT-PROJECT-MCP-001/chantiers/<continuityId>/<continuityId>__<TYPE>.md. Existing RG004 template has 14 documents; CONTINUITY marker MCP_CONTINUITY_JOURNAL_V1 issue 606. Reuse for #646; no second checklist. NEXT_ACTION_CURRENT: materialize native dossier and inventory atomically, verify reader, map commits, then L08-01/03. No production attestation.
