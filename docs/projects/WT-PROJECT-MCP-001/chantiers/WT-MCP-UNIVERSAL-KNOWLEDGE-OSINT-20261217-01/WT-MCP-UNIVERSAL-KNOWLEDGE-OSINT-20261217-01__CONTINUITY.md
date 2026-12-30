@@ -23,6 +23,12 @@ node --test knowledge/discovery/query.test.mjs
 
 **Consigne de continuation** Reprendre #529 depuis le dernier checkpoint vérifié après CP-078. Examiner uniquement le delta après #631, #636 et #650. Contrôler les cinq réserves de [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md), le front-end, les attestations et #633. Réconcilier toute nouvelle preuve avant d’agir. Conserver une seule action courante et consigner le prochain arrêt dans #529.
 
+## Identifiants rattachés
+
+<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01","aliases":["WT-PRINCIPLE-PCCPP-001","WT-OSINT-UNIMAP-20261228-01"],"qualifications":[{"id":"WT-PRINCIPLE-PCCPP-001","kind":"PRINCIPLE","authority":"https://github.com/Patricked-code/MCP/issues/529#issuecomment-8228531789"},{"id":"WT-OSINT-UNIMAP-20261228-01","kind":"COMPONENT","authority":"https://github.com/Patricked-code/MCP/issues/633"}]} -->
+
+`WT-PRINCIPLE-PCCPP-001` (principe) et `WT-OSINT-UNIMAP-20261228-01` (composante) mènent à ce dossier par Rejoin. Le champ `requestedAlias` rend leur type et leur autorité. Ils ne sont ni des chantiers, ni des tâches, et ne portent aucun droit. [Définition](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__INTENTIONS.md#principe-pccpp) · [maturité et décision](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DECISIONS.md).
+
 ## Historique conservé avant la réconciliation du 30 décembre
 
 - Project UID: `WT-PROJECT-MCP-001`.

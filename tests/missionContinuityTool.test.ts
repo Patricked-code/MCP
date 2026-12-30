@@ -801,3 +801,42 @@ test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',asy
     server.closeAllConnections();
   }
 });
+
+test('PCCPP and UNIMAP resolve to #529 with their own kind and authority, never as a chantier',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const base='docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/';
+  const docs=readdirSync(base).filter(n=>n.endsWith('.md')).map(name=>({
+    path:base+name,content:readFileSync(base+name,'utf8')
+  }));
+  const upstream=reader(docs);
+  const scope:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/529/comments?')
+    ?{ok:true,status:200,json:[]}:upstream(endpoint);
+  for(const [alias,kind,authority] of [
+    ['WT-PRINCIPLE-PCCPP-001','PRINCIPLE','issues/529#issuecomment-8228531789'],
+    ['WT-OSINT-UNIMAP-20261228-01','COMPONENT','issues/633']
+  ] as const){
+    const r=await recoverMissionFromGithub(alias,scope);
+    assert.equal(r.continuityId,id);
+    assert.equal(r.requestedAlias?.id,alias);
+    assert.equal(r.requestedAlias?.kind,kind);
+    assert.equal(r.requestedAlias?.authority,'https://github.com/Patricked-code/MCP/'+authority);
+    assert.equal(r.requestedAlias?.verification,'DECLARED');
+    assert.match(r.requestedAlias?.source??'',/__CONTINUITY\.md#L\d+$/);
+    assert.equal(r.automaticExecutionAuthorized,false);
+    assert.deepEqual(r.realTaskIds,[]);
+  }
+  assert.equal((await recoverMissionFromGithub(id,scope)).requestedAlias,undefined);
+});
+
+test('alias qualification is optional and an unsafe authority is dropped, not returned',async()=>{
+  const make=(extra:string)=>reader([{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-A-20261222-01/WT-TARGET-A-20261222-01__CONTINUITY.md',
+    content:'# C\n<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-A-20261222-01","aliases":["PLAIN-ALIAS"]'+extra+'} -->\n'}]);
+  const plain=await recoverMissionFromGithub('PLAIN-ALIAS',make(''));
+  assert.equal(plain.requestedAlias?.id,'PLAIN-ALIAS');
+  assert.equal(plain.requestedAlias?.kind,null);
+  const bad=await recoverMissionFromGithub('PLAIN-ALIAS',
+    make(',"qualifications":[{"id":"PLAIN-ALIAS","kind":"PRINCIPLE","authority":"https://evil.example/x"}]'));
+  assert.equal(bad.requestedAlias?.kind,null);
+  assert.equal(bad.requestedAlias?.authority,null);
+});
