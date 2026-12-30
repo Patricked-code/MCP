@@ -1,5 +1,24 @@
 # WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — INTENTIONS
 
+> WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
+
+## Cahier des charges vérifiable
+
+| Objectif du modèle | Exigence observable | Lots de contrôle |
+|---|---|---|
+| Connaissance universelle du MCP | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01 | 01, 02, 03, 04, 05, 06 |
+| Capitaliser le savoir-faire | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02 | 07, 08, 09, 10, 11, 12, 13 |
+| Réduire les redécouvertes | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03 | 14, 15 |
+| Maintenir continuité et autonomie technique | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04 | 00, 16 |
+| Actualiser durablement | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05 | 17, 19 |
+| Certifier sans régression | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-06 | 18 |
+
+La demande du 30 décembre étend la restitution à un front-end utilisable. Depuis le cockpit, retrouver un travail par ID ou vocabulaire, distinguer les réserves, ouvrir preuve et suite, identifier la révision, refuser les accès non authentifiés et rendre visible toute indisponibilité. [Parcours de recette](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md).
+
+Les 29 sujets évoqués dans [l’audit précédent](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8159774412) restent à rapprocher d’une liste source versionnée. Ni les 20 lots ni les 18 opérations ne justifient à eux seuls ce total. Conserver cet écart tant que les identifiants et descendants ne sont pas prouvés.
+
+## Historique conservé avant la réconciliation du 30 décembre
+
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
 
 ## Intention du chantier

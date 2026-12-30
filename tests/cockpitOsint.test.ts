@@ -27,3 +27,25 @@ test('OSINT escapes search and document content, including empty search results'
   assert.ok(!html.includes('<script>'));
   assert.match(renderOsint({sha,text:source},'zzzzzzzz',''),/Aucun résultat/);
 });
+
+import { inspectSources } from '../scripts/knowledge-osint-drift.mjs';
+import { snapshot } from '../scripts/knowledge-osint-snapshot.mjs';
+
+test('Observation is pinned, bounded and distinguishes drift from unavailability',async()=>{
+  const read = async (endpoint:string)=>{
+    if(endpoint.startsWith('/pulls/')) return {head:{sha,repo:{full_name:'Patricked-code/MCP'}}};
+    assert.ok(endpoint.endsWith('?ref='+sha));
+    const path = endpoint.slice('/contents/'.length).split('?')[0]!;
+    const src = Object.values(snapshot.sources).find(s=>s.url.endsWith('/'+path))!;
+    return {path,type:'file',sha:src.blob};
+  };
+  const rows = await inspectSources(read,sha);
+  assert.equal(rows.length,7);
+  assert.ok(rows.every(r=>r.status==='MATCH'));
+  const failed = await inspectSources(async (endpoint:string)=>{
+    if(endpoint.startsWith('/pulls/')) throw Error('offline');
+    return {...await read(endpoint),sha:'b'.repeat(40)};
+  },sha);
+  assert.equal(failed.filter(r=>r.status==='UNVERIFIED').length,6);
+  assert.equal(failed.filter(r=>r.status==='CHANGED').length,1);
+});

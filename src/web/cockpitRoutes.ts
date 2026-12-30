@@ -1,3 +1,5 @@
+import { readOsintTasks } from '../tools/missionContinuity.js';
+import { renderOsint } from './cockpitOsint.js';
 import { Router, type Request, type Response, type RequestHandler } from 'express';
 import { renderCockpitShell, cockpitCsp, type CockpitInventory } from './cockpitShell.js';
 import { createWebRateLimit } from './requestRateLimit.js';
@@ -23,6 +25,20 @@ export function createCockpitRouter(deps: CockpitDependencies): Router {
         .send(html);
     } catch {
       res.status(500).type('text').send('Erreur cockpit MCP.');
+    }
+  });
+
+  router.get('/cockpit/osint', cockpitRateLimit, deps.requireWebLogin, async (req: Request, res: Response) => {
+    res.type('html').set('Cache-Control', 'private, no-store')
+      .set('Content-Security-Policy', cockpitCsp)
+      .set('X-Content-Type-Options', 'nosniff')
+      .set('X-Frame-Options', 'DENY').set('Referrer-Policy', 'no-referrer');
+    try {
+      const doc = await readOsintTasks();
+      res.send(renderOsint(doc, typeof req.query.q === 'string' ? req.query.q : '',
+        typeof req.query.state === 'string' ? req.query.state : ''));
+    } catch {
+      res.status(503).send(renderOsint(null, '', ''));
     }
   });
 

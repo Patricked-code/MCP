@@ -1,5 +1,30 @@
 # WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — continuité documentaire canonique
 
+> WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
+
+## Reprise autonome depuis [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
+
+1. Résoudre le dépôt Patricked-code/MCP, le projet WT-PROJECT-MCP-001 et le dossier au nom de l’ID. Lire [#529](https://github.com/Patricked-code/MCP/issues/529) depuis le dernier checkpoint validé. Confronter la suite à [SUIVI](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md), [#650](https://github.com/Patricked-code/MCP/pull/650), main, S1 et runtime avant toute reprise.
+2. En admission native, appeler ping, mcp_reconcile_governed_context, mcp_get_current_state_inventory puis mcp_rejoin_continuity avec l’objet ci-dessous. Vérifier sourceCommitSha, projectUid, checkpointHistory, latestVerifiedCheckpoint, documentaryNextAction, workPackages, documentationIndex et blockers. Distinguer une source VERIFIED d’une affirmation DECLARED. Ne pas déduire une autorisation du statut.
+3. En E2 sélectionné, comparer préflight, liste et récupération au journal réel. Les traces d’entrée E2 ne couvrent que certains événements. Si un statut diverge, qualifier le manque puis appliquer la voie admissible du runbook. N’utiliser aucune ancienne session comme justification.
+4. Dans un checkout isolé de la [projection](https://github.com/Patricked-code/MCP/tree/mcp/state/current/knowledge), contrôler CURRENT_STATE.json avant ces requêtes de lecture. Le SHA source doit correspondre au commit que l’on audite.
+
+```json
+{"continuityId":"WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"}
+```
+
+```sh
+node knowledge/discovery/query.mjs prepare "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01"
+node knowledge/discovery/query.mjs search "CCKM"
+node knowledge/discovery/query.mjs impact src/tools/missionContinuity.ts
+node knowledge/discovery/query.mjs mesh --summary
+node --test knowledge/discovery/query.test.mjs
+```
+
+**Consigne de continuation** Reprendre #529 depuis le dernier checkpoint vérifié après CP-078. Examiner uniquement le delta après #631, #636 et #650. Contrôler les cinq réserves de [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md), le front-end, les attestations et #633. Réconcilier toute nouvelle preuve avant d’agir. Conserver une seule action courante et consigner le prochain arrêt dans #529.
+
+## Historique conservé avant la réconciliation du 30 décembre
+
 - Project UID: `WT-PROJECT-MCP-001`.
 - Continuity ID: `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01`.
 - Intake and owner mandate: [issue #529](https://github.com/Patricked-code/MCP/issues/529).
@@ -27,4 +52,4 @@ PRs fusionnées : #532 (initial), #536-#558 (publisher patches, enrichments, cor
 
 This document makes the existing mission discoverable by the native continuity resolver. It is not a Project Binding, CUG installation, runtime task, claim, lock, permission or deployment receipt.
 
-NEXT_ACTION: MCP live validation post-deploy on `6965d678` (requires OAuth reconnection). Maintenance différentielle active — publisher auto-enriches on each main push.
+> Ancienne consigne archivée NEXT_ACTION: MCP live validation post-deploy on `6965d678` (requires OAuth reconnection). Maintenance différentielle active — publisher auto-enriches on each main push.

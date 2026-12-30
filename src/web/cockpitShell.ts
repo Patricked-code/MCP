@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { consoleNav, consoleStyleTag, consoleStyleHash, viewportTag } from './consoleUi.js';
 import { escapeHtml, display } from './escapeHtml.js';
 import { renderSessionsExplorer, renderTasksExplorer, renderLocksExplorer, explorerCss, type ExplorerData, type SessionEntry, type TaskEntry, type LockEntry, type NextWorkProjection } from './cockpitExplorers.js';
@@ -108,7 +109,9 @@ export const cockpitCss = `
 .wt-observed{color:var(--wt-muted);font-size:.82rem;margin-top:.5rem}
 `;
 
-export const cockpitCsp = `default-src 'none'; style-src ${consoleStyleHash} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
+const cockpitStyles = `${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}${toolInspectorCss}${prCiCss}${projectRealityCss}${deploymentsCss}`;
+const cockpitStyleHash = "'sha256-" + createHash('sha256').update(cockpitStyles).digest('base64') + "'";
+export const cockpitCsp = `default-src 'none'; style-src ${consoleStyleHash} ${cockpitStyleHash} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
 
 export function renderCockpitShell(inventory: CockpitInventory | null): string {
   const inv = inventory;
@@ -176,7 +179,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}${toolInspectorCss}${prCiCss}${projectRealityCss}${deploymentsCss}</style>
+  <style>${cockpitStyles}</style>
   <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
 </head>
 <body>
@@ -189,6 +192,7 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
       <a href="#alignment">Alignement</a>
       <a href="#kpi">KPI</a>
       <a href="#program">Programme</a>
+      <a href="/cockpit/osint">Connaissance OSINT</a>
       <a href="#health">Health</a>
       <a href="#sessions">Sessions</a>
       <a href="#tasks">Tâches</a>
