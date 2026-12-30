@@ -5,6 +5,7 @@
 - `mcp_infrastructure_lifecycle` : ajoute `dockerStorage` par hôte (`docker system df`) ainsi que `digestOnlyReferences` et `governedDeploy` dans `dockerReferences`.
 - Corrige l'inventaire Docker : les images téléchargées par empreinte sont acceptées, la limite passe de 100 à 200 ko. Le motif commun `INVENTORY_UNVERIFIED` est remplacé par `MALFORMED_ROW`, `OUTPUT_TRUNCATED` et `ROW_LIMIT_EXCEEDED` ; il ne reste que pour une entrée ou une horloge invalide.
 - Ajoute le dossier documentaire du sous-chantier `WT-MCP-AILM-20261127-01`.
+- AILM-05 : l'empreinte du catalogue de scripts couvre toute l'entrée ; `catalogVerifiedScript` n'inscrit qu'un script dont la révision et la syntaxe sont vérifiées. Module non raccordé au runtime.
 
 ## 2026-12-02 — Candidat CAT : huit projections de lecture
 

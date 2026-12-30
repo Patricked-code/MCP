@@ -7,7 +7,7 @@ La Governed Task Queue est la seule autorité. Ce tableau la recopie au 30/12/20
 
 | Tâche | Blueprint | État observé |
 | --- | --- | --- |
-| `TASK-20261127-001` | `TB-W3-AILM-01` | IN_PROGRESS |
+| `TASK-20261127-001` | `TB-W3-AILM-01` | REVIEW, PR #657 |
 | `TASK-20261127-002` | `TB-W3-AILM-05` | READY, sans propriétaire |
 
 Les autres blueprints `TB-W3-AILM-*` n'ont pas de tâche runtime. Dépendances : [TASKS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__TASKS.md).

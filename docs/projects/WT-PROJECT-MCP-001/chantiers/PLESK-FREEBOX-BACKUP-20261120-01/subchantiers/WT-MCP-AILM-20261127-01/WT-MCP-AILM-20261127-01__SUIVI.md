@@ -20,4 +20,12 @@ Reçu de prise en charge : [8234945705](https://github.com/Patricked-code/MCP/is
 
 **Hypothèse à mesurer** : les images de déploiement jamais retirées contribuent à la saturation de S1.
 
+## AILM-05, catalogue de scripts — 30/12/2026
+
+L'empreinte du catalogue ignorait les arguments, le chemin, la taille et les drapeaux de vérification : on pouvait les modifier sans être détecté. Elle couvre désormais toute l'entrée. `catalogVerifiedScript` n'inscrit un script qu'après l'admission de révision et le contrôle Bash existants ; taille et drapeaux viennent de ce contrôle. Module non raccordé au runtime, aucune exécution autorisée.
+
+`TASK-20261127-002` n'a pas été réclamée : le transport MCP n'admet qu'une session gouvernée à la fois (`TRANSPORT_BINDING_CONFLICT`). Ce travail est donc resté sur GitHub.
+
+[PR #657](https://github.com/Patricked-code/MCP/pull/657) porte les deux incréments.
+
 NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.
