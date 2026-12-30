@@ -16,3 +16,93 @@ Client presence, transport lifecycle and work-session hierarchy are separate pro
 ## Status
 
 S1 targeted search for TransportRegistry returned no match; this is not an exhaustive inventory. Existing client presence and bindings were read from the development branch. Durable transport projection and session hierarchy remain implementation work. WebSocket and gRPC channels require real host integration and authenticated network recipes.
+
+
+## CP-038 — Programme directeur permanent (2026-12-30)
+
+Continuity ID: WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01. Parent: WT-PROJECT-MCP-001 (declared; native binding not attested). Authority [#646](https://github.com/Patricked-code/MCP/issues/646), [PR #647](https://github.com/Patricked-code/MCP/pull/647). Baseline 4f0f692bf33e5ed3ba880f8b194846614bdc4f9d, 78 commits, 55 files, CI 52528630233, 2478/2478. The earlier Status paragraph is historical, not current.
+
+This is the existing chantier document extended as a versioned planning projection, not a new task queue or permission authority. Stable local operation IDs are not runtime task IDs. Update the same rows after every intervention; append evidence to #646, preserve prior revisions in Git. Check only verified acceptance criteria. UI checkboxes in chat are not proof. Distinguish implemented, tested, deployed, certified. No new axis without reconciliation of existing rows.
+
+### Axis A — Documentation and continuity
+
+| ID | Done | Operation / acceptance | Evidence or remaining |
+|---|---|---|---|
+| A01 | [x] | Read existing governance entry and planning conventions | docs/governance/README.md; CP038 |
+| A02 | [ ] | Map all 78 commits to checkpoints | 37 checkpoints indexed below; individual commit mapping pending |
+| A03 | [ ] | Reconstruct original decisions and requirements | #646 mandate; conversation evidence incomplete |
+| A04 | [ ] | Reconcile authorities, dependencies, session and ownership | #395/#518/#207 coordination; native binding missing |
+| A05 | [ ] | Complete canonical documentary dossier using existing templates | this document extended; template discovery pending |
+| A06 | [x] | Consolidate remaining work into persistent plan | axes A/B below; update in place |
+| A07 | [ ] | Exhaustive test/evidence matrix | CP037 CI green; requirement coverage pending |
+| A08 | [ ] | Refresh PR description and technical documentation | this document updated; PR description pending |
+| A09 | [ ] | Index continuity ID in existing canonical index | live NOT_FOUND 2026-12-30 |
+| A10 | [ ] | Attest parent binding | PROJECT_BINDING_NOT_ATTESTED |
+| A11 | [ ] | Connect checkpoint history to native reader | journal exists; reader unresolved |
+| A12 | [ ] | Expose dossier via native entry | pending |
+| A13 | [ ] | Resolve by ID only | live NOT_FOUND |
+| A14 | [ ] | Resolve documents | live empty |
+| A15 | [ ] | Resolve latest checkpoint and next action | live null |
+| A16 | [ ] | Independent authorized agent cold rejoin | pending |
+
+### Axis B — Technical completion (existing L01–L12)
+
+| ID | Done | Acceptance / remaining | Evidence |
+|---|---|---|---|
+| L01 | [ ] | Exact final HEAD CI and independent regression review | CP037 green on prior baseline |
+| L02 | [ ] | HTTP production authenticated recipe, lifecycle | CP016–037 branch tested |
+| L03 | [ ] | STDIO/SSE/IPC activation and Windows recipe | CP008–014,037 local tests |
+| L04 | [ ] | WS/gRPC admitted network hosts, security and real recipes; assess SSH/QUIC/async scope | CP023–024 adapters only |
+| L05 | [ ] | Durable registers, archive capacity and production restoration | CP026–036 synthetic tests |
+| L06 | [ ] | Multi-client identity, capabilities, SDK profiles and isolation | CP037 two HTTP clients; broader catalogue pending |
+| L07 | [ ] | GitHub REST/GraphQL/Apps/Projects/Actions/webhooks and other authorized apps | original mandate #646; inventory/reuse first |
+| L08 | [ ] | Autonomous permanent recursive sessions, own registry, no constitutive agent identity, intertransport resume | CP028–030 partial |
+| L09 | [ ] | IAM/OAuth security and negative tests | preserve #518/#207; production recipe pending |
+| L10 | [ ] | Documentation, cartography, integration and cross-tests | Axis A; #395/#518/#207 reconciliation |
+| L11 | [ ] | Exact-head review, governed merge/deploy, G1 | draft PR; no deployment |
+| L12 | [ ] | Real recipes, evidence, certification and closure | not certified |
+
+Dependencies: A09–A12 require discovery of existing index/reader contracts; A13–A16 require A09–A12 and canonical publication. L11 requires exact-head CI/review and collision reconciliation; L12 requires L11 and real acceptance evidence. Independent compatible work may proceed in parallel. NEXT_ACTION_CURRENT: discover native continuity index and dossier templates, map commits and prepare A09–A12 without bypassing governance.
+
+### Checkpoint index (source journal #646, observed 2026-12-30)
+
+- [CP-001 — Intervention GitHub-first](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8172762570)
+- [CP-002 — Constat E2 et CLI, 2026-12-29 03:20 UTC](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8172831725)
+- [CP-003 — Reproduction réelle session_unbound](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8172878332)
+- [CP-004 — PCTG constat et coordination](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8172982792)
+- [CP-005 — Premier développement matériel multitransport](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173074537)
+- [CP-006 — extension du socle multitransport](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173099991)
+- [CP-007 — durcissement et point d'entrée STDIO restreint](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173122919)
+- [CP-008 — CI initiale verte et adaptateurs](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173141971)
+- [CP-009 — tests HTTP et compatibilité SSE](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173158710)
+- [CP-010 — recette SSE préparée](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173181772)
+- [CP-011 — CI intermédiaires vertes et IPC](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173206242)
+- [CP-012 — catalogue de capacités](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173227956)
+- [CP-013 — correction CI HTTP](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173253248)
+- [CP-014 — recette positive IPC](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173266230)
+- [CP-015 — pont registre HTTP](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173283777)
+- [CP-016 — intégration HTTP effective dans la branche](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173306580)
+- [CP-017 — régression syntaxique corrigée](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173333709)
+- [CP-018 — capacité HTTP configurable](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173351578)
+- [CP-019 — réservation concurrente HTTP](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173368950)
+- [CP-020 — non-régression et performance](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173387244)
+- [CP-021 — CI verte et socle duplex](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173544377)
+- [CP-022 — raccordement duplex au serveur MCP](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173562683)
+- [CP-023 — canal WebSocket](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173579931)
+- [CP-024 — canal gRPC et contrat protobuf](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173600085)
+- [CP-025 — réconciliation S1 et autorités de persistance](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173622167)
+- [CP-026 — persistance et correction documentaire](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173652493)
+- [CP-027 — raccordement HTTP historique durable](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173679417)
+- [CP-028 — hiérarchie dans autorité session existante](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173707990)
+- [CP-029 — reprise permanente explicite et intégrité hiérarchique](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173746654)
+- [CP-030 — correction cartographie et préparation livraison incrémentale](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173797418)
+- [CP-031 — bounded history queue](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173821018)
+- [CP-032 — HTTP shutdown lifecycle](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8173994115)
+- [CP-033 — configuration et coordination livraison](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174034855)
+- [CP-034 — segment archival, bounded verification and native checkpoint](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174491686)
+- [CP-034 verification append (no new mandate): exact HEAD a4ed6b9e8210b7d494eb893bfc3e17a6032ecab4, CI 52450418789 SUCCESS](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174524591)
+- [CP-035 — coordinated background shutdown](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174866175)
+- [CP-035 verification and correction: exact CI 52452876310 on 76fb25e43bec272d285228bd3322e50472a38a55 was RED, 2469 PASS ](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174922355)
+- [CP-035 GREEN: exact HEAD afdb782b2ad217e7c02941a50467f08507cd7394, CI 52453276351 SUCCESS (validate job 162264273044). S](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8174965258)
+- [Checkpoint CP-36 — Historique et restauration vérifiée](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8186739896)
+- [Checkpoint CP-037 — Arrêt HTTP avec deux clients et recette du processus STDIO](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8186827558)
