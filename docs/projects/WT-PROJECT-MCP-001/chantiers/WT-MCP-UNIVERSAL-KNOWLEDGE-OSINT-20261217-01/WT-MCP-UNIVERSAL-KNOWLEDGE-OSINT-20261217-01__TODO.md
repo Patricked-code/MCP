@@ -22,6 +22,8 @@ Référence de départ [CP-078](https://github.com/Patricked-code/MCP/issues/529
 - [ ] 10 et 11 · À vérifier. Comparer inventaire live, catalogue, publication et métadonnées au même SHA. Pour chaque incident, conserver tentative, erreur, correction, contrôle de non-régression et résultat. Rapprocher les obligations sémantiques du rapport documentaire de leur autorité.
 - [ ] 15 · Bloqué sur trois attestations. Vérifier projet réel, installation CUG et périmètre de tâche par lectures natives autorisées, puis confronter le résultat à Rejoin. Le lecteur actuel ajoute ces réserves par construction. Résoudre chaque réserve uniquement à partir d’une preuve positive, tester absence, divergence et expiration. Ne revendiquer aucune tâche de tiers.
 
+- [ ] 08 et 16 · PCCPP. Après déploiement, appeler Rejoin avec `WT-PRINCIPLE-PCCPP-001` puis `WT-OSINT-UNIMAP-20261228-01` et vérifier `requestedAlias`. Étendre ensuite la couverture aux autres dépôts du portefeuille selon accès et mandat, et rendre le principe visible dans le cockpit.
+
 ### 3. Livraison, cockpit et reprise indépendante
 
 - [x] 12 · Test initial en échec sur [#650](https://github.com/Patricked-code/MCP/actions/runs/52792809343). Le rendu isolé et la détection de dérive ont passé quatre tests locaux sur Node 24, imports TypeScript adaptés à l’exécution locale. Les tests de dépôt font foi pour l’intégration.

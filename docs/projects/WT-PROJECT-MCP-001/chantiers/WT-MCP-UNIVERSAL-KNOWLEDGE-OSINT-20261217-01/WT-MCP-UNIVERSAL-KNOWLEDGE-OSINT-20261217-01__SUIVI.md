@@ -2,13 +2,23 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-30 · Après la fusion de #650
+
+- [#650](https://github.com/Patricked-code/MCP/pull/650) fusionnée sur accord du propriétaire, commit b4db02cd9d177c8c17eade175577addca78b3655. [CI](https://github.com/Patricked-code/MCP/actions/runs/52832176295) et [publication](https://github.com/Patricked-code/MCP/actions/runs/52832176299) réussies. Premier passage de `observe-osint-sources` : 7 sources MATCH.
+- [Déploiement](https://github.com/Patricked-code/MCP/actions/runs/52832176330) : le job `deploy` a réussi. Le job `documentary-closure` a échoué avec DOCUMENTARY_CLOSURE_BLOCKED, même verdict que pour 025dd1f9. Détail des obligations non relu, artefact inaccessible depuis cette session.
+- En ligne sans connexion, `/cockpit/osint` redirige vers la page de connexion et refuse POST (404).
+- Le code de main exécuté hors serveur sur GitHub réel rend 14 documents, 18 travaux et CP-079. Le rendu du cockpit donne 18 lignes, 5 partielles, 13 réalisées, CCKM 1. Ce contrôle ne remplace ni l’appel Rejoin sur le serveur, ni la recette authentifiée du propriétaire. La session MCP a été coupée par le redéploiement.
+- [#651](https://github.com/Patricked-code/MCP/pull/651) rend PCCPP et UNIMAP résolvables. Même contrôle hors serveur réussi sur sa branche.
+
+NEXT_ACTION_CURRENT: Vérifier le statut de #651 (réconciliation #652 intégrée). Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
+
 ## 2026-12-30 · [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
 
 - 16:31 UTC. Inventaire 2086. GitHub, S1 et runtime alignés sur 025dd1f9c0576dca11796c31996a9b7e33518ff8. Rejoin PARTIAL, CP-077 reconnu, action de CP-077 non extraite, ancienne action locale #627, 14 documents et zéro travail documentaire avant correction. Trois attestations ouvertes. [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md).
 - [#615](https://github.com/Patricked-code/MCP/pull/615), [#627](https://github.com/Patricked-code/MCP/pull/627), [#631](https://github.com/Patricked-code/MCP/pull/631) et [#636](https://github.com/Patricked-code/MCP/pull/636) fusionnées. Les deux traces historiques [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) et [8103064461](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8103064461) ne décrivent pas la suite. Sélection E2 RESUME partielle. Branche mcp/osint-529-cockpit-continuity-20261230 et [PR #650](https://github.com/Patricked-code/MCP/pull/650) pour la correction. Aucune réattribution de tâche.
 - Observation bornée de l’extension au 30 décembre. [TASKS](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md) contient les 18 verdicts. Les 14 opérations héritées, la certification historique et les réserves de [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md) restent séparées.
 
-NEXT_ACTION_CURRENT: Lire le dernier checkpoint de #529 et vérifier le statut de #650. Sur son dernier SHA contrôler CI, revue et publication si intégrée, puis Rejoin, recette cockpit et réserves 01, 03, 09, 15 et 19 selon TODO.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Lire le dernier checkpoint de #529 et vérifier le statut de #650. Sur son dernier SHA contrôler CI, revue et publication si intégrée, puis Rejoin, recette cockpit et réserves 01, 03, 09, 15 et 19 selon TODO.
 
 ## Historique conservé avant la réconciliation du 30 décembre
 

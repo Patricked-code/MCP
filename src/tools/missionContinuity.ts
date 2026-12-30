@@ -259,6 +259,23 @@ type DocumentarySelection = Readonly<{
   selector:string;source:string;verification:'DECLARED';
   programReferences:readonly DocumentaryProgramReference[];
 }>;
+// How a declared alias relates to the canonical dossier it resolves to. A
+// principle or component is documentary: it never becomes a chantier or task.
+type RequestedAlias = Readonly<{
+  id:string;kind:'PRINCIPLE'|'COMPONENT'|null;authority:string|null;
+  source:string;verification:'DECLARED';
+}>;
+function aliasQualification(marker:unknown,id:string):Pick<RequestedAlias,'kind'|'authority'>{
+  const list=record(marker)?.qualifications;
+  const matches=Array.isArray(list)?list.map(record).filter(q=>q?.id===id):[];
+  const kind=matches[0]?.kind,authority=matches[0]?.authority;
+  if(matches.length!==1||(kind!=='PRINCIPLE'&&kind!=='COMPONENT')||typeof authority!=='string'
+    ||!authority.startsWith('https://github.com/'+REPOSITORY+'/')
+    ||!/^issues\/\d+(?:#issuecomment-\d+)?$/.test(authority.slice(('https://github.com/'+REPOSITORY+'/').length))){
+    return {kind:null,authority:null};
+  }
+  return {kind,authority};
+}
 type SelectorCheckpointScope = Readonly<{
   selector:string;currentCommentId:number;notBefore:string;
 }>;
@@ -450,7 +467,7 @@ async function readCanonicalCheckpoints(
 export type MissionColdReadResult=Readonly<{
   schemaVersion:1;status:'PARTIAL'|'UNVERIFIED'|'NOT_FOUND'|'BLOCKED';
   continuityId:string;sourceRepository:string;sourceCommitSha:string|null;
-  requestedSelector?:string;documentarySelection?:DocumentarySelection;
+  requestedSelector?:string;documentarySelection?:DocumentarySelection;requestedAlias?:RequestedAlias;
   observedAt:string;projectUid:string|null;parentContinuityId:string|null;
   documentationIndex:readonly Readonly<{type:string;path:string;url:string;blobSha:string;verification:'VERIFIED'}>[];
   inheritedDocumentationIndex:readonly InheritedDocument[];
@@ -513,7 +530,7 @@ export async function recoverMissionFromGithub(
     // Alias resolution: scan CONTINUITY docs for an aliases marker matching the queried ID.
     const ALIAS_RE=new RegExp('^<!--\\s*MCP_CONTINUITY_ALIAS_V1\\s+(.+?)\\s*-->','m');
     const ALIAS_BUDGET=50;
-    const candidates:Array<{canonical:string;source:string}>=[];
+    const candidates:Array<{canonical:string;alias:RequestedAlias}>=[];
     let scanned=0,fetchErrors=0;
     for(const entry of entries){
       if(scanned>=ALIAS_BUDGET)break;
@@ -531,10 +548,12 @@ export async function recoverMissionFromGithub(
       const canonical=record(parsed)?.canonical;
       if(typeof canonical!=='string'||!ID.test(canonical))continue;
       if(canonical===continuityId)continue; // self-alias cycle guard
-      candidates.push({canonical,source:epath});
+      candidates.push({canonical,alias:{id:continuityId,...aliasQualification(parsed,continuityId),
+        source:sourceUrl(sha,epath)+'#L'+text.slice(0,am.index).split('\n').length,verification:'DECLARED'}});
     }
     if(candidates.length===1){
-      return recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+      const resolved=await recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+      return {...resolved,requestedAlias:candidates[0]!.alias};
     }
     if(candidates.length>1){
       return notFound('CONTINUITY_ALIAS_AMBIGUOUS:'+candidates.map(c=>c.canonical).join(','));
