@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "d1ca31638a91e08e58c3a4606fb76772dc4916e8",
+  "sourceCommit": "5ce34e556e09e88596b2668c50dd0b6885b80980",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -179,7 +179,7 @@
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
       "kind": "CONTINUITY",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__CONTINUITY.md",
-      "sha": "a6e7f6c2c5b878720857eaa1690c2a68914746c1"
+      "sha": "6045c9e61a088110bacbff7eb45e6ffbf4a4f141"
     },
     {
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
