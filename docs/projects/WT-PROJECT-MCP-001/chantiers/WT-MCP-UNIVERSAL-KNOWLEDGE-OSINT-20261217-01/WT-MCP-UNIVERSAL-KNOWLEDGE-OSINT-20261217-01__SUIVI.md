@@ -10,7 +10,7 @@
 - Le code de main exécuté hors serveur sur GitHub réel rend 14 documents, 18 travaux et CP-079. Le rendu du cockpit donne 18 lignes, 5 partielles, 13 réalisées, CCKM 1. Ce contrôle ne remplace ni l’appel Rejoin sur le serveur, ni la recette authentifiée du propriétaire. La session MCP a été coupée par le redéploiement.
 - [#651](https://github.com/Patricked-code/MCP/pull/651) rend PCCPP et UNIMAP résolvables. Même contrôle hors serveur réussi sur sa branche.
 
-NEXT_ACTION_CURRENT: Vérifier le statut de #651 et de la réconciliation #652. Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
+NEXT_ACTION_CURRENT: Vérifier le statut de #651 (réconciliation #652 intégrée). Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
 
 ## 2026-12-30 · [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
 
