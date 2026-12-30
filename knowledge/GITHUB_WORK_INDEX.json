@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c878a4cb68a4bee6828fcab6449e2c94be204767",
+  "sourceCommit": "4150827a6dcaf3524e6f27fc85bf3972ef2a4675",
   "prs": [
     {
       "number": 1,
@@ -4431,11 +4431,11 @@
     },
     {
       "number": 655,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2026-12-30T21:04:45Z",
-      "head": "2a9b1b036deb037ccc823e4f31e250c43c86acc0",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-30T21:29:49Z",
+      "updatedAt": "2026-12-30T21:29:50Z",
+      "head": "aee505844c7111888d3a816faf79318977098018",
       "url": "https://github.com/Patricked-code/MCP/pull/655"
     },
     {
@@ -4446,6 +4446,15 @@
       "updatedAt": "2026-12-30T21:10:28Z",
       "head": "1b71356832d7ce4bbc02a64980e4104c28867728",
       "url": "https://github.com/Patricked-code/MCP/pull/656"
+    },
+    {
+      "number": 657,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-30T21:27:40Z",
+      "head": "c33faeed26d69248f91b22e373495463f076abbb",
+      "url": "https://github.com/Patricked-code/MCP/pull/657"
     }
   ],
   "issues": [
@@ -5412,7 +5421,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-30T20:05:14Z",
+      "updatedAt": "2026-12-30T21:27:41Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5700,7 +5709,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "2a9b1b036deb037ccc823e4f31e250c43c86acc0",
+      "sha": "aee505844c7111888d3a816faf79318977098018",
       "protected": false
     },
     {
@@ -5711,6 +5720,11 @@
     {
       "name": "claude/suivi-webhook-completion",
       "sha": "aa79d6194407fca3dd341176b4af20a191cd7c6d",
+      "protected": false
+    },
+    {
+      "name": "claude/tender-clarke-sqzuq6",
+      "sha": "c33faeed26d69248f91b22e373495463f076abbb",
       "protected": false
     },
     {
@@ -5900,7 +5914,7 @@
     },
     {
       "name": "main",
-      "sha": "c878a4cb68a4bee6828fcab6449e2c94be204767",
+      "sha": "4150827a6dcaf3524e6f27fc85bf3972ef2a4675",
       "protected": true
     },
     {

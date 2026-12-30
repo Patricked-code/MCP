@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c878a4cb68a4bee6828fcab6449e2c94be204767",
+  "sourceCommit": "4150827a6dcaf3524e6f27fc85bf3972ef2a4675",
   "pullRequests": [
     {
       "number": 85,
@@ -472,12 +472,12 @@
       "draft": true
     },
     {
-      "number": 655,
-      "title": "feat(osint): afficher le principe PCCPP dans le cockpit",
+      "number": 657,
+      "title": "fix(ailm): inventaire Docker lisible sur S1/S2, mesure du stockage, identité Rejoin (#492)",
       "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "2a9b1b036deb037ccc823e4f31e250c43c86acc0",
-      "updatedAt": "2026-12-30T21:04:45Z",
+      "head": "claude/tender-clarke-sqzuq6",
+      "headSha": "c33faeed26d69248f91b22e373495463f076abbb",
+      "updatedAt": "2026-12-30T21:27:40Z",
       "base": "main",
       "draft": true
     }
@@ -490,6 +490,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 30,
-    "observedAt": "2026-12-30T21:10:27Z"
+    "observedAt": "2026-12-30T21:29:49Z"
   }
 }
