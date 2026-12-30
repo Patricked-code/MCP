@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "5ce34e556e09e88596b2668c50dd0b6885b80980",
+  "sourceCommit": "0cfbf802f4c321323dda2bd61b059b16066e572a",
   "pullRequests": [
     {
       "number": 85,
@@ -470,16 +470,26 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 654,
+      "title": "feat(osint): contrôler les 42 tables du dictionnaire (lot 01)",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "210478faf0a4edc53d7344be6a2481115193bd9b",
+      "updatedAt": "2026-12-30T20:49:50Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-30T20:42:06Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-30T20:49:13Z"
   }
 }
