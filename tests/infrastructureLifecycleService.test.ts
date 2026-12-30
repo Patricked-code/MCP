@@ -60,3 +60,16 @@ test('AILM scopes destination capacity observation and never derives effect perm
   const result=await run('freebox','audit');assert.equal(reads,1);assert.equal(result.freebox.status,'OBSERVED');
   assert.equal(result.prc17.nextStep,'WAIT');assert.equal(result.effectAuthorized,false);
 });
+
+test('AILM reports Docker storage per host for audit and survives its failure',async()=>{
+  const seen:string[]=[];
+  const run=createInfrastructureLifecycleService(observed,async()=>null,()=>1000,undefined,undefined,undefined,undefined,undefined,async host=>{
+    seen.push(host);if(host==='s2')throw Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_79');
+    return {status:'UNVERIFIED',reason:'DOCKER_STORAGE_UNAVAILABLE',writesPerformed:false};
+  });
+  await run('all','status');assert.deepEqual(seen,[]);
+  const x=await run('all','audit');assert.deepEqual([...seen].sort(),['s1','s2']);
+  assert.ok(x.observations.every(o=>o.dockerStorage?.status==='UNVERIFIED'));
+  assert.ok(!JSON.stringify(x).includes('AILM_FIXTURE_CONFIDENTIAL_ERROR_79'));
+  assert.equal(x.effectAuthorized,false);
+});

@@ -1,5 +1,6 @@
 import { observeMcpCapacity, sameObservedFilesystem, type Host, type CapacityObservation } from './capacityProbe.js';
 import { observeDockerReferences, type DockerReferenceObservation } from './dockerInventory.js';
+import { observeDockerStorage, type DockerStorageObservation } from './dockerStorage.js';
 import { observeBackupAutomation, type BackupAutomationObservation } from './backupAutomation.js';
 import { observePrivateReceipts, type PrivateReceiptObservation } from './privateReceiptObservation.js';
 import { observeFreeboxCapacity, type FreeboxCapacityObservation } from './freeboxCapacity.js';
@@ -26,14 +27,14 @@ const unavailable = [
   'GOVERNED_EFFECT_EXECUTOR_REQUIRED'
 ] as const;
 export function createInfrastructureLifecycleService(
-  capacity:CapacityReader, cleanup:CleanupReader, now:()=>number=Date.now, docker?: (host:Host)=>Promise<DockerReferenceObservation>, backupAutomation?:()=>Promise<BackupAutomationObservation>, privateReceipts?:()=>Promise<PrivateReceiptObservation>, freeboxCapacity?:()=>Promise<FreeboxCapacityObservation>, scriptValidation?:()=>Promise<ScriptValidationObservation>
+  capacity:CapacityReader, cleanup:CleanupReader, now:()=>number=Date.now, docker?: (host:Host)=>Promise<DockerReferenceObservation>, backupAutomation?:()=>Promise<BackupAutomationObservation>, privateReceipts?:()=>Promise<PrivateReceiptObservation>, freeboxCapacity?:()=>Promise<FreeboxCapacityObservation>, scriptValidation?:()=>Promise<ScriptValidationObservation>, dockerStorage?:(host:Host)=>Promise<DockerStorageObservation>
 ) {
   // A single active read cycle per server. No queued or overlapping SSH scans.
   const active=new Set<Host>();
   let freeboxActive=false;
   let scriptValidationActive=false;
   async function observe(host:Host, operation:AilmOperation) {
-    if(active.has(host)) return {host,status:'BUSY' as const,measurements:[],aliases:[],cleanup:null,dockerReferences:null,privateReceipts:null};
+    if(active.has(host)) return {host,status:'BUSY' as const,measurements:[],aliases:[],cleanup:null,dockerReferences:null,dockerStorage:null,privateReceipts:null};
     active.add(host);
     try {
       const measurements:CapacityObservation[]=[];
@@ -53,6 +54,10 @@ export function createInfrastructureLifecycleService(
       if(docker) {
         try {dockerReferences=await docker(host);} catch {dockerReferences={status:'UNVERIFIED',reason:'DOCKER_INVENTORY_UNAVAILABLE',writesPerformed:false};}
       }
+      let storage:DockerStorageObservation|null=null;
+      if(dockerStorage) {
+        try {storage=await dockerStorage(host);} catch {storage={status:'UNVERIFIED',reason:'DOCKER_STORAGE_UNAVAILABLE',writesPerformed:false};}
+      }
       let receipts:PrivateReceiptObservation|null=null;
       if(host==='s2'&&privateReceipts){
         try{receipts=await privateReceipts();}catch{receipts={status:'UNVERIFIED',reason:'PRIVATE_EVIDENCE_PROBE_UNAVAILABLE',effectAuthorized:false,writesPerformed:false};}
@@ -62,7 +67,7 @@ export function createInfrastructureLifecycleService(
         try { review=await cleanup(host); } catch { review={status:'UNVERIFIED',reasonCode:'CLEANUP_OBSERVATION_UNAVAILABLE'}; }
       }
       return {host,status:measurements.every(x=>x.status==='OBSERVED')?'OBSERVED' as const:'PARTIAL' as const,
-        measurements,aliases,cleanup:review,dockerReferences,privateReceipts:receipts};
+        measurements,aliases,cleanup:review,dockerReferences,dockerStorage:storage,privateReceipts:receipts};
     } finally {active.delete(host);}
   }
   return async function run(scope:unknown,operation:unknown) {
@@ -106,5 +111,5 @@ export const runInfrastructureLifecycle=createInfrastructureLifecycleService(
   observeMcpCapacity,async host=>{
     const {observeServerCleanupPlan}=await import('../tools/cleanupPlan.js');
     return observeServerCleanupPlan(host);
-  },Date.now,observeDockerReferences,observeBackupAutomation,observePrivateReceipts,observeFreeboxCapacity,observeScriptValidation
+  },Date.now,observeDockerReferences,observeBackupAutomation,observePrivateReceipts,observeFreeboxCapacity,observeScriptValidation,observeDockerStorage
 );

@@ -1,0 +1,23 @@
+# WT-MCP-AILM-20261127-01 — SUIVI
+
+> Sous-chantier AILM · Parent : `PLESK-FREEBOX-BACKUP-20261120-01` · Project UID : `WT-PROJECT-MCP-001` · Programme : `PB-AILM` · Autorité : [issue #492](https://github.com/Patricked-code/MCP/issues/492).
+> Projection documentaire : elle ne crée ni tâche, ni session, ni verrou, ni permission de production.
+
+## Prise en charge et premier incrément — 30/12/2026
+
+Reçu de prise en charge : [8234945705](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8234945705). `TASK-20261127-001` (AILM-01) réclamée et en cours. `TASK-20261127-002` (AILM-05) reste READY.
+
+**Observé en direct à 21:15 UTC**, `main`, S1 et runtime sur `c878a4cb68a4` :
+
+| Hôte | Octets utilisés | Inodes utilisés | Inventaire Docker |
+| --- | --- | --- | --- |
+| S1 | 93 %, 5,96 Go libres | 65 % | `INVENTORY_UNVERIFIED` |
+| S2 | 83 % | 17 % | `INVENTORY_UNVERIFIED` |
+
+**Cause reproduite** sur un démon Docker local : une seule image téléchargée par empreinte invalidait tout l'inventaire. Seconde cause possible sur S1 : l'historique des étiquettes de déploiement dépasse l'ancienne limite de 100 ko. La cause exacte sur chaque hôte n'est **pas confirmée** ; les nouveaux motifs la donneront après déploiement.
+
+**Réalisé dans le code** (non déployé) : images par empreinte acceptées, motifs distincts, limite portée à 200 ko, comptage des étiquettes de déploiement et de retour arrière, mesure `dockerStorage` par hôte. Lecture seule, aucune suppression.
+
+**Hypothèse à mesurer** : les images de déploiement jamais retirées contribuent à la saturation de S1.
+
+NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.

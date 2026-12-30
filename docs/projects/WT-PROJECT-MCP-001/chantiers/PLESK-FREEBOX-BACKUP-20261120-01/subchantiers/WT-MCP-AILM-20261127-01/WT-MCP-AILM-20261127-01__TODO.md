@@ -1,0 +1,16 @@
+# WT-MCP-AILM-20261127-01 — TODO
+
+> Sous-chantier AILM · Parent : `PLESK-FREEBOX-BACKUP-20261120-01` · Project UID : `WT-PROJECT-MCP-001` · Programme : `PB-AILM` · Autorité : [issue #492](https://github.com/Patricked-code/MCP/issues/492).
+> Projection documentaire : elle ne crée ni tâche, ni session, ni verrou, ni permission de production.
+
+Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
+
+- [ ] AILM-01 : observer en production l'inventaire et le stockage Docker.
+- [ ] AILM-01 : inventorier les volumes et les sauvegardes, sans lire leur contenu.
+- [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
+- [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
+- [ ] AILM-02 : mesurer RAM, swap, CPU, E/S et OOM au lieu de les recevoir de l'appelant.
+- [ ] AILM-05 : reprendre `TASK-20261127-002`.
+- [ ] AILM-12 : pages du cockpit par projet et par périmètre.
+
+**Attendu du propriétaire** : configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.
