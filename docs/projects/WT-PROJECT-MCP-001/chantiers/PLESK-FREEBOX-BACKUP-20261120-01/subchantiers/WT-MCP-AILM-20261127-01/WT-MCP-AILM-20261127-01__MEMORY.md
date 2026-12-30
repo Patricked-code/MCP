@@ -7,6 +7,8 @@ Faits durables utiles à une reprise :
 
 - `docker image ls` affiche `depot<TAB><none>` pour une image téléchargée par empreinte. C'est une référence valide, pas une image orpheline.
 - Chaque déploiement gouverné ajoute deux étiquettes sur S1, `deploy-<sha>` et `rollback-<job>` (`src/deploy/s1Deploy.ts`). Rien ne les retire.
+- Avant D07, chaque déploiement recréait toute la couche `node_modules` sur S1 : environ 105 Mo et 7 800 inodes.
+- Un retour arrière réutilise l'image en service et n'ajoute qu'une étiquette.
 - Sur S1 et S2, les stockages Docker et relais sont sur le même système de fichiers que la racine : ne pas additionner ces mesures.
 - Une fusion vers `main` déclenche le déploiement de production sur S1.
 - `mcp_rejoin_continuity` lit `docs/governance/markdown-inventory.json` : régénérer cet inventaire après tout ajout de document.

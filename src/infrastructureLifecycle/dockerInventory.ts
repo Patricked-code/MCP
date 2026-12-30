@@ -1,7 +1,8 @@
 import type { Host, ReadOnlyTransport } from './capacityProbe.js';
 
+export type DockerInventoryDefect='MALFORMED_ROW'|'OUTPUT_TRUNCATED'|'ROW_LIMIT_EXCEEDED';
 export type DockerReferenceObservation =
-  | {status:'UNVERIFIED';reason:string;writesPerformed:false}
+  | {status:'UNVERIFIED';reason:string;detail?:DockerInventoryDefect;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;uniqueImageIds:number;taggedReferences:number;
       imagesWithMultipleTags:number;additionalTagReferences:number;untaggedImageIds:number;digestOnlyReferences:number;
       governedDeploy:{deployReferences:number;rollbackReferences:number;uniqueImageIds:number};
@@ -12,28 +13,31 @@ const MAX_BYTES=200_000, MAX_ROWS=1500;
 /** Repository tagged by src/deploy/s1Deploy.ts (CANDIDATE_REF and ROLLBACK_REF). */
 const GOVERNED_REPOSITORY='wealthtech-mcp-ssh-bridge';
 const unknown=(reason:string):DockerReferenceObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
+/** `reason` keeps the code already published to clients; `detail` adds the exact defect. */
+const defect=(detail:DockerInventoryDefect):DockerReferenceObservation=>
+  ({status:'UNVERIFIED',reason:'INVENTORY_UNVERIFIED',detail,writesPerformed:false});
 /** Group Docker reference aliases only. Shared layers, container use and rollback
  * protection are not inferred; an extra tag is not an extra physical image. */
 export function parseDockerReferenceInventory(stdout:string,observedAtMs:number):DockerReferenceObservation {
   if(typeof stdout!=='string'||stdout.includes('\0')||
      !Number.isSafeInteger(observedAtMs)||observedAtMs<0)return unknown('INVENTORY_UNVERIFIED');
-  if(stdout.includes('sortie plafonnée')||Buffer.byteLength(stdout,'utf8')>MAX_BYTES)return unknown('OUTPUT_TRUNCATED');
+  if(stdout.includes('sortie plafonnée')||Buffer.byteLength(stdout,'utf8')>MAX_BYTES)return defect('OUTPUT_TRUNCATED');
   const rows=stdout.trimEnd()===''?[]:stdout.trimEnd().split(/\r?\n/);
-  if(rows.length>MAX_ROWS)return unknown('ROW_LIMIT_EXCEEDED');
+  if(rows.length>MAX_ROWS)return defect('ROW_LIMIT_EXCEEDED');
   const byId=new Map<string,Set<string>>(), owners=new Map<string,string>();
   const digestOnly=new Set<string>(), governed=new Set<string>();
   let deployReferences=0, rollbackReferences=0;
   for(const row of rows){
     const parts=row.split('\t');
-    if(parts.length!==3)return unknown('MALFORMED_ROW');
+    if(parts.length!==3)return defect('MALFORMED_ROW');
     const [id,repo,tag]=parts;
-    if(!id||!/^sha256:[a-f0-9]{64}$/.test(id)||!repo||!tag)return unknown('MALFORMED_ROW');
+    if(!id||!/^sha256:[a-f0-9]{64}$/.test(id)||!repo||!tag)return defect('MALFORMED_ROW');
     if(!byId.has(id))byId.set(id,new Set());
     if(repo==='<none>'&&tag==='<none>')continue;
-    if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,255}$/.test(repo))return unknown('MALFORMED_ROW');
+    if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,255}$/.test(repo))return defect('MALFORMED_ROW');
     // Docker prints `repo<TAB><none>` for an image pulled by digest: referenced, not dangling.
     if(tag==='<none>'){digestOnly.add(id+'\t'+repo);continue;}
-    if(!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/.test(tag))return unknown('MALFORMED_ROW');
+    if(!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$/.test(tag))return defect('MALFORMED_ROW');
     const ref=repo+':'+tag;
     if(owners.has(ref)&&owners.get(ref)!==id)return unknown('REFERENCE_CONFLICT');
     if(!owners.has(ref)&&repo===GOVERNED_REPOSITORY){

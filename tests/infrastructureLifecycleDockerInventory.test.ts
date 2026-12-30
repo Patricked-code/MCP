@@ -10,12 +10,15 @@ test('Docker tag aliases are counted without inventing reclaimable bytes or perm
     physicalReclaimableBytes:null,deletionAllowed:false,writesPerformed:false});
 });
 test('Docker inventory rejects ambiguous references, truncated output and malformed IDs',()=>{
-  // Each defect keeps its own reason: a shared code hid the live cause on S1 and S2.
+  // `reason` keeps the published code for existing clients; `detail` names the exact defect,
+  // because the shared code hid the live cause on S1 and S2.
   for(const [value,reason] of [
     [a+'\tr\tt\n'+b+'\tr\tt','REFERENCE_CONFLICT'],['short\tr\tt','MALFORMED_ROW'],
     [a+'\tr\tt\n...[sortie plafonnée par le MCP]','OUTPUT_TRUNCATED'],[a+'\t<none>\tt','MALFORMED_ROW'],
     [Array(1501).fill(a+'\t<none>\t<none>').join('\n'),'ROW_LIMIT_EXCEEDED']
-  ] as const)assert.deepEqual(parseDockerReferenceInventory(value,1),{status:'UNVERIFIED',reason,writesPerformed:false});
+  ] as const)assert.deepEqual(parseDockerReferenceInventory(value,1),reason==='REFERENCE_CONFLICT'
+    ?{status:'UNVERIFIED',reason,writesPerformed:false}
+    :{status:'UNVERIFIED',reason:'INVENTORY_UNVERIFIED',detail:reason,writesPerformed:false});
 });
 test('Docker read uses bounded fixed command, refuses transport failures',async()=>{
   const result=await collectDockerReferences('s1',async(host,command,timeout,max)=>{

@@ -8,6 +8,7 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] AILM-01 : observer en production l'inventaire et le stockage Docker.
 - [ ] AILM-01 : inventorier les volumes et les sauvegardes, sans lire leur contenu.
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
+- [ ] AILM-04 : proposer au Governed Deploy un contrôle d'espace libre avant construction ; il n'en a pas aujourd'hui.
 - [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
 - [ ] AILM-02 : mesurer RAM, swap, CPU, E/S et OOM au lieu de les recevoir de l'appelant.
 - [ ] AILM-05 : réclamer `TASK-20261127-002`, puis raccorder le catalogue à l'observation des scripts.

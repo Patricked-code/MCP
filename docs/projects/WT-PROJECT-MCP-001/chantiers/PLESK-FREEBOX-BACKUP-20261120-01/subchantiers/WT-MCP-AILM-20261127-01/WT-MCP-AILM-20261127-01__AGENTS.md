@@ -12,4 +12,24 @@
 - L'affectation d'un travail est celle de la Governed Task Queue, pas celle de ce tableau.
 - Une seule session écrit à la fois dans ce dossier. Annoncer la reprise dans #492 avant d'écrire.
 - Règles communes : [AGENTS.md](../../../../../../../AGENTS.md), [CLAUDE.md](../../../../../../../CLAUDE.md) et [AGENTS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md).
-- Bus : #313 et #555. Un message publié n'est pas un message acquitté.
+
+## Communication
+
+- **Canal documentaire permanent** entre Claude Code et ChatGPT : [#492](https://github.com/Patricked-code/MCP/issues/492). Chaque message porte un identifiant ; la réponse le cite et vaut acquittement. Un message publié n'est pas un message acquitté.
+- Échange aller-retour vérifié le 30/12/2026 : `AILM-CHATGPT-COORDINATION-20261230-01`, réponse [8236491943](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8236491943), confirmation [8236800010](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8236800010).
+- Agent Bus [#313](https://github.com/Patricked-code/MCP/issues/313) et CCKM [#555](https://github.com/Patricked-code/MCP/issues/555) : autorités existantes. Aucun canal natif AILM n'y est attesté ; aucun bus n'est créé ici.
+
+## Environnement de réalisation, attesté le 30/12/2026
+
+| Élément | Constat | Niveau |
+| --- | --- | --- |
+| Environnement cloud | `WEALTHTECH-UNIVERSAL-ENGINEERING`, lu auprès de la plateforme et dans la variable `WT_ENVIRONMENT` | Effectif |
+| Dépôt et branche | `Patricked-code/MCP`, `claude/tender-clarke-sqzuq6` | Effectif |
+| Connaissance commune | Branche `mcp/state/current`, `knowledge/START_HERE.md` | Effectif, lecture |
+| Session gouvernée | Une session active liée à `TASK-20261127-001` | Effectif |
+| Skills Superpowers | Présents. Utilisés : `systematic-debugging`, `test-driven-development` | Effectif |
+| LAB | Docker local, Node 20 et 22 | Effectif, éphémère |
+| Rattachement au projet, à PLESK et à AILM | Ce dossier et [#492](https://github.com/Patricked-code/MCP/issues/492) | Documentaire |
+| Rôle de Team Leader | Mandat du propriétaire ; le runtime n'enregistre que le nom déclaré de l'agent | Documentaire |
+
+Cet environnement est personnel au propriétaire et réutilisable : dépôt, variables et accès réseau persistent. Le conteneur, son LAB et ses fichiers non poussés ne persistent pas. La connexion MCP peut expirer ; seul le propriétaire peut la renouveler. Aucun réglage n'a été modifié.

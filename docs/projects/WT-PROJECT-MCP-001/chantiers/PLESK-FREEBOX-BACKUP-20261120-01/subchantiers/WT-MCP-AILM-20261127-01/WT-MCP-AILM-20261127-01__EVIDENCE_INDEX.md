@@ -11,6 +11,7 @@
 | [#604](https://github.com/Patricked-code/MCP/pull/604) | Rétention, exécuteur borné | **Hors `main`** |
 | [8234945705](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8234945705) | Prise en charge et état en direct | Observé le 30/12/2026 |
 | `tests/infrastructureLifecycleDockerInventory.test.ts`, `…DockerStorage.test.ts`, `…Service.test.ts` | Correctif AILM-01 | Testé, non déployé |
+| `tests/dockerImageLayering.test.ts`, mesure LAB et relevés S1 (D07) | Croissance disque par déploiement | Testé et mesuré, non déployé |
 | `tests/scriptCatalog.test.ts` | Intégrité du catalogue AILM-05 | Testé, non déployé |
 | `tests/missionContinuityTool.test.ts` | Résolution par le seul identifiant AILM | Testé sur les fichiers du dépôt |
 

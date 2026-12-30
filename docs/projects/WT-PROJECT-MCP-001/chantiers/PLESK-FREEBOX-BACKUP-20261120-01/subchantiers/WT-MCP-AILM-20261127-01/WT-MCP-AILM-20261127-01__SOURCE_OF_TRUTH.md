@@ -11,6 +11,8 @@
 | Code, revue, CI | GitHub, SHA exact |
 | Version en production | Live State et Governed Deploy |
 | Capacités et stockage | `mcp_infrastructure_lifecycle`, observation datée |
+| Communication ChatGPT / Claude Code, checkpoints | [#492](https://github.com/Patricked-code/MCP/issues/492), canal documentaire permanent |
+| Environnement de réalisation | Plateforme Claude Code ; constat dans [AGENTS](./WT-MCP-AILM-20261127-01__AGENTS.md) |
 | Preuves privées, manifestes, clés | Hors Git, chez le propriétaire |
 
 Compléments : [SOURCE_OF_TRUTH parent](../../PLESK-FREEBOX-BACKUP-20261120-01__SOURCE_OF_TRUTH.md) et [DOCUMENT_AUTHORITIES parent](../../PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md). Une information absente reste `UNKNOWN`.

@@ -12,10 +12,40 @@ Décision du propriétaire, [8233116188](https://github.com/Patricked-code/MCP/i
 Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dossier utilise ce contrat et référence le patrimoine parent au lieu de le copier. MISSION, IMPLEMENTATION_PLAN et DOCUMENT_AUTHORITIES sont hérités du parent.
 
 ## D03 — Une cause par motif de refus — 30/12/2026
-Les inventaires en échec portent un motif distinct (`MALFORMED_ROW`, `OUTPUT_TRUNCATED`, `ROW_LIMIT_EXCEEDED`, `REFERENCE_CONFLICT`). Un motif commun rendait la panne de S1 et S2 indiagnosticable à distance.
+- **Origine** : l'audit de S1 et S2 renvoyait `INVENTORY_UNVERIFIED` pour cinq défauts différents ; la panne ne pouvait pas être diagnostiquée à distance.
+- **Alternatives** : renvoyer la ligne fautive (écarté, elle peut nommer une ressource privée) ; remplacer le motif publié (premier choix, corrigé par D06).
+- **Conséquence** : la cause est nommée `MALFORMED_ROW`, `OUTPUT_TRUNCATED` ou `ROW_LIMIT_EXCEEDED`. `REFERENCE_CONFLICT` existait déjà.
+- **Preuve** : `tests/infrastructureLifecycleDockerInventory.test.ts`.
+- **Exigence** : observations fiables et fraîches, AILM-01.
 
 ## D04 — Le stockage inutilisé n'est pas une autorisation de suppression — 30/12/2026
-Docker compte les images de retour arrière comme récupérables. La mesure garde donc `deletionAllowed: false`. Un plan de rétention devra protéger l'image en service et les retours arrière avant tout effet.
+- **Origine** : Docker compte les images de retour arrière comme récupérables.
+- **Alternative** : publier un volume « récupérable » (écarté, il serait lu comme une permission).
+- **Conséquence** : `unusedBytes` est accompagné de sa signification et de `deletionAllowed: false`. Un plan de rétention devra protéger l'image en service et les retours arrière avant tout effet.
+- **Contrats** : champ ajouté, aucun champ existant modifié.
+- **Preuve** : `tests/infrastructureLifecycleDockerStorage.test.ts`.
+- **Exigence** : ne rien supprimer sans admission démontrée, AILM-04 et AILM-09.
 
 ## D05 — La PR #604 n'est pas reprise telle quelle — 30/12/2026
-[#604](https://github.com/Patricked-code/MCP/pull/604) a été fusionnée dans `claude/unblocked-blueprints-603` après l'intégration de [#603](https://github.com/Patricked-code/MCP/pull/603) ; son code n'est pas sur `main`. Sa politique de rétention rend supprimable par défaut une ressource inconnue, ce que #492 interdit. AILM-04 sera réalisé avec un refus par défaut.
+- **Origine** : [#604](https://github.com/Patricked-code/MCP/pull/604) a été fusionnée dans `claude/unblocked-blueprints-603` après l'intégration de [#603](https://github.com/Patricked-code/MCP/pull/603) ; son code n'est pas sur `main`.
+- **Alternatives** : la reprendre puis la corriger (écarté : le défaut touche sa règle par défaut) ; la réécrire dès maintenant (reporté : AILM-04 dépend d'AILM-03 et des mesures réelles).
+- **Motif** : sa politique rend supprimable par défaut une ressource inconnue, ce que #492 interdit.
+- **Conséquence** : AILM-04 sera réalisé avec un refus par défaut. Rien n'est retiré de `main`.
+- **Preuve** : lecture du code de #604 ; aucun test, puisqu'aucun code n'est introduit.
+
+## D06 — Le motif publié est conservé, la cause va dans `detail` — 30/12/2026
+- **Origine** : demande du propriétaire de ne créer aucune rupture silencieuse. Corrige D03.
+- **Consommateurs vérifiés** : l'outil `mcp_infrastructure_lifecycle` et la page `/infrastructure-maintenance` affichent le JSON sans lire le motif ; aucun autre code, script, workflow ou document du dépôt ne le lit. Les clients externes ne peuvent pas être inventoriés.
+- **Décision** : `reason` reste `INVENTORY_UNVERIFIED` ; un champ facultatif `detail` porte la cause exacte. Ni alias ni période de transition nécessaires. Le schéma d'entrée de l'outil ne change pas.
+- **Limite** : un client qui refuserait tout champ inconnu verrait les champs ajoutés ; aucun n'est connu.
+- **Preuve** : `tests/infrastructureLifecycleDockerInventory.test.ts`.
+
+## D07 — La révision Git est déclarée en dernier dans le Dockerfile — 30/12/2026
+- **Origine** : `ARG GIT_REVISION` précédait `npm install`. Chaque déploiement invalidait donc le cache et stockait une nouvelle couche de dépendances sur S1.
+- **Mesure en LAB** (Docker 29.10.2, `overlay2`, étape `apk` neutralisée) : 105 Mo et 7 820 inodes par déploiement avant, 7 Mo et 669 inodes après.
+- **Recoupement sur S1** : 16 026 inodes de plus entre deux relevés séparés par exactement deux déploiements ; le LAB en prédit 15 640. Les octets ont baissé de 114 Mo seulement, au lieu d'environ 210 : écart non expliqué.
+- **Alternatives** : nettoyer après chaque déploiement (écarté, c'est une suppression) ; image de base séparée (écarté, plus complexe).
+- **Contrats** : l'étiquette de révision est toujours posée et attestée ; le déploiement gouverné n'est pas modifié.
+- **Contrepartie** : les paquets Alpine et npm ne sont plus réinstallés à chaque déploiement. Ils changent avec l'image de base ou, pour npm, avec `package*.json`. Leurs mises à jour de sécurité devront donc être déclenchées volontairement.
+- **Limite** : ce correctif ralentit la croissance, il ne libère rien.
+- **Preuve** : `tests/dockerImageLayering.test.ts`.

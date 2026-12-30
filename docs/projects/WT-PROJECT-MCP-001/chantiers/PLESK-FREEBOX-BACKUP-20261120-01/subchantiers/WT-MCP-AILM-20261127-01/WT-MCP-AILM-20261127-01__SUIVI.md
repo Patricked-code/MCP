@@ -28,4 +28,13 @@ L'empreinte du catalogue ignorait les arguments, le chemin, la taille et les dra
 
 [PR #657](https://github.com/Patricked-code/MCP/pull/657) porte les deux incréments.
 
+## Reprise MCP, compatibilité et budget disque — 30/12/2026, 22:43 UTC
+
+- Connecteur réactivé par le propriétaire ; la même session gouvernée est reprise. `main`, S1 et le runtime sont alignés sur `b840d29`.
+- **S1** : 5,85 Go libres (93 %), 1 758 193 inodes libres (66 % utilisés).
+- **Budget du déploiement** : environ 0,11 Go d'image, auxquels s'ajoutent les paquets Alpine et l'espace temporaire de construction, non mesurés ; prévoir 0,5 Go. **Retour arrière** : aucune nouvelle image. La marge est suffisante, mais le Governed Deploy ne vérifie pas l'espace libre : le relever juste avant la fusion.
+- **Compatibilité** : le motif `INVENTORY_UNVERIFIED` est conservé, la cause passe dans `detail` (D06).
+- **Croissance de S1** : une cause est trouvée et corrigée dans le `Dockerfile` (D07). Le premier déploiement coûtera encore une couche complète, les suivants environ 7 Mo.
+- **Confidentialité** : aucune donnée sensible trouvée dans les fichiers de la PR.
+
 NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.

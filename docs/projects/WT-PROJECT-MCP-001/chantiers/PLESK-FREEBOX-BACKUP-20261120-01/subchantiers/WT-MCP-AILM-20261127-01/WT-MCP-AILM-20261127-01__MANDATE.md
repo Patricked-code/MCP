@@ -9,8 +9,9 @@ Mandats applicables, cumulatifs, du plus ancien au plus récent :
 2. Mandat complémentaire du 27/12/2026, consolidation incrémentale S1/S2/Freebox : [8106328996](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8106328996).
 3. Décision propriétaire du 30/12/2026 sur l'identité et la filiation : [8233116188](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8233116188).
 4. Mandat permanent unifié du 30/12/2026, reproduit ci-dessous.
+5. Complément du 30/12/2026, reprise après réactivation du connecteur : maintient tout ce qui précède. Il demande #492 comme canal permanent avec ChatGPT, une revue de confidentialité, la justification de D03 à D05, la compatibilité des motifs Docker, le budget disque de S1, un message de jonction et l'attestation de l'environnement commun. La PR #657 reste en brouillon : **ni fusion ni déploiement sans décision finale du propriétaire**.
 
-Un nouvel agent n'a pas à redemander ce texte au propriétaire. Seul le lien du dossier privé a été retiré.
+Un nouvel agent n'a pas à redemander ce texte au propriétaire. Seul le lien du dossier privé a été retiré. Revue de confidentialité du 30/12/2026 : lecture du texte et recherche de clés, jetons, adresses IP, courriels, téléphones, chemins de serveur et liens privés ; aucun trouvé. Le texte décrit l'organisation interne du projet : le propriétaire peut demander son remplacement par une version résumée.
 
 ## Mandat permanent unifié du 30/12/2026 (texte du propriétaire)
 
