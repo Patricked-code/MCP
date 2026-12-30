@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "b840d29d0d7a1525b9ef2d9a731277881105d6f2",
-  "sourceTree": "b39711953081b2bf5fbfceadf30d09dd852062b4",
+  "sourceCommit": "05d2b71bacb3660c4ac634720e220d2b18f1d60d",
+  "sourceTree": "c630b93f743c7a222a41faff4658304e6fcd055e",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2554,9 +2554,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "9e0f2757b843c08d8d44239319cd0c25b6dc06e5",
+      "sha": "63155667a0467453051c32b561f7abe898c1ff0d",
       "mode": "100644",
-      "size": 61076
+      "size": 63019
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
@@ -2566,15 +2566,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__INTENTIONS.md",
-      "sha": "bb59170a2dc56d2458280344dc968379d24148b5",
+      "sha": "224d9c99406f90ffc9fa5c1e727580673629cb96",
       "mode": "100644",
-      "size": 5280
+      "size": 5293
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
-      "sha": "3178192a070808ee6f260e23fa9e620d33be8e37",
+      "sha": "79b985e6ee66b1afdd9608e5a409ae494d01822b",
       "mode": "100644",
-      "size": 3855
+      "size": 4570
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
@@ -2590,15 +2590,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md",
-      "sha": "f1f34748868e5118d3409286cf34377573b413b7",
+      "sha": "5857ec77d49b0b93048f085fe5fe1fe35918ebe5",
       "mode": "100644",
-      "size": 30279
+      "size": 41483
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "98a209c91404b47381c4613b703b7fa2c725aa77",
+      "sha": "967dd50ae0500935a4f487f0377ffd15020b246b",
       "mode": "100644",
-      "size": 11585
+      "size": 13349
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
@@ -2608,9 +2608,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md",
-      "sha": "7e2d990be8d586e2ec876078bce07c76575fe674",
+      "sha": "fdf9d79505f9ac507d35f5a4a98c3e64c401bf75",
       "mode": "100644",
-      "size": 7900
+      "size": 8965
     },
     {
       "path": "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
@@ -4816,9 +4816,9 @@
     },
     {
       "path": "src/tools/missionContinuity.ts",
-      "sha": "66fea11aafebe65e31098007b3621df5fa7e517d",
+      "sha": "d5f53f35d1aac1dd91e6fcff2346a91d06e132d0",
       "mode": "100644",
-      "size": 38400
+      "size": 39593
     },
     {
       "path": "src/tools/nigeriaScoped.ts",
@@ -6364,9 +6364,9 @@
     },
     {
       "path": "tests/missionContinuityTool.test.ts",
-      "sha": "a8844713c8b5e372153233730fe31004ee9b1371",
+      "sha": "e3b917b04d2341d6294f7ee1843e42a775b751cd",
       "mode": "100644",
-      "size": 48497
+      "size": 50152
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
