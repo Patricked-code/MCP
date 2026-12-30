@@ -466,14 +466,24 @@
       "title": "feat(#646): isolated multi-transport registry foundation",
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
-      "headSha": "4f0f692bf33e5ed3ba880f8b194846614bdc4f9d",
-      "updatedAt": "2026-12-29T13:15:49Z",
+      "headSha": "507cc99037e66882b49ce6b9bf6f650ae4708ebb",
+      "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 650,
+      "title": "feat(osint): reprendre les travaux #529 dans le cockpit MCP et les autorités existantes",
+      "state": "open",
+      "head": "mcp/osint-529-cockpit-continuity-20261230",
+      "headSha": "ae4cca3c6fc8f73f3a203fe76f6996befbff4324",
+      "updatedAt": "2026-12-30T16:45:15Z",
+      "base": "main",
+      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
