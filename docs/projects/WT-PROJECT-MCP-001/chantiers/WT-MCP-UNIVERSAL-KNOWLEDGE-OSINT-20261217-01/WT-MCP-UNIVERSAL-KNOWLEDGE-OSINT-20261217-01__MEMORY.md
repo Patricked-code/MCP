@@ -12,6 +12,10 @@ Le journal ne démontre ni l’identité individuelle derrière chaque publicati
 
 [Contrôle intermédiaire #650](https://github.com/Patricked-code/MCP/actions/runs/52793927995). Les tests complets ont révélé un accès trop précoce aux styles lors des imports circulaires et une constante de dépôt dupliquée. Calculer l’empreinte au rendu et réutiliser PROGRAM_REPOSITORY. Garder les tests des panneaux existants et l’inventaire multi-dépôts dans la recette.
 
+**CI figée de #655.** La CI utilise Node 20. Un `assert.ok` sans message qui échoue peut y bloquer indéfiniment la construction du message d’erreur, et le job est annulé après 15 minutes sans indiquer le test. Cause : un lecteur simulé n’autorisait pas la nouvelle lecture de INTENTIONS. Correction dans le test, avec message explicite. Aucun test retiré. Devant une CI muette, rejouer la suite avec Node 20 avant de chercher ailleurs.
+
+**Comparer des valeurs, pas des noms.** Le rapprochement UTL a montré qu’une clé commune peut n’avoir aucune valeur partagée, et qu’un petit entier peut coïncider par hasard. Vérifier aussi la date de fin d’une archive avant de conclure à une absence.
+
 ## Historique conservé avant la réconciliation du 30 décembre
 
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
