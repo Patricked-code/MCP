@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b4db02cd9d177c8c17eade175577addca78b3655",
+  "sourceCommit": "d1ca31638a91e08e58c3a4606fb76772dc4916e8",
   "prs": [
     {
       "number": 1,
@@ -4392,6 +4392,24 @@
       "updatedAt": "2026-12-30T20:19:06Z",
       "head": "ae4cca3c6fc8f73f3a203fe76f6996befbff4324",
       "url": "https://github.com/Patricked-code/MCP/pull/650"
+    },
+    {
+      "number": 651,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-30T20:26:33Z",
+      "head": "0d8e03194bfda7a9c027014f3821d6391a353c1e",
+      "url": "https://github.com/Patricked-code/MCP/pull/651"
+    },
+    {
+      "number": 652,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-30T20:27:21Z",
+      "updatedAt": "2026-12-30T20:27:21Z",
+      "head": "20fdc5932943655ad5b05a46436f8d364d623ab4",
+      "url": "https://github.com/Patricked-code/MCP/pull/652"
     }
   ],
   "issues": [
@@ -5645,6 +5663,11 @@
       "protected": false
     },
     {
+      "name": "claude/serene-goldberg-11pm9z",
+      "sha": "0d8e03194bfda7a9c027014f3821d6391a353c1e",
+      "protected": false
+    },
+    {
       "name": "claude/suivi-update-dec24",
       "sha": "1fc2b2bcddc8c662de05c72c13eb91098c9cfa7e",
       "protected": false
@@ -5841,7 +5864,7 @@
     },
     {
       "name": "main",
-      "sha": "b4db02cd9d177c8c17eade175577addca78b3655",
+      "sha": "d1ca31638a91e08e58c3a4606fb76772dc4916e8",
       "protected": true
     },
     {
@@ -6452,6 +6475,11 @@
     {
       "name": "mcp/docs-reconcile-b260bf73b2521cdcf7f0092187ad51f476316169",
       "sha": "de9e485761ccb1472ab6c2f4bbe3bfa27ce4da52",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-b4db02cd9d177c8c17eade175577addca78b3655",
+      "sha": "20fdc5932943655ad5b05a46436f8d364d623ab4",
       "protected": false
     },
     {

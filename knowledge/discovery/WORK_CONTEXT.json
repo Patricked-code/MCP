@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b4db02cd9d177c8c17eade175577addca78b3655",
+  "sourceCommit": "d1ca31638a91e08e58c3a4606fb76772dc4916e8",
   "pullRequests": [
     {
       "number": 85,
@@ -470,16 +470,26 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 651,
+      "title": "feat(osint): rendre PCCPP et UNIMAP résolvables par Rejoin",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "0d8e03194bfda7a9c027014f3821d6391a353c1e",
+      "updatedAt": "2026-12-30T20:26:33Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-30T20:19:05Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-30T20:27:19Z"
   }
 }
