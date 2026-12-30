@@ -2,12 +2,19 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-30 · PCCPP dans le cockpit
+
+- [#654](https://github.com/Patricked-code/MCP/pull/654) fusionnée sur accord du propriétaire, commit d0e3337d5f2e1b88fbc124df1815924f67923ab9.
+- `/cockpit/osint` affiche le principe PCCPP et la maturité de ses 7 exigences, lus dans INTENTIONS à la même révision que les travaux. Une source absente est signalée sans masquer les 18 travaux.
+
+NEXT_ACTION_CURRENT: Après déploiement et reconnexion du connecteur MCP, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire, section PCCPP comprise. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
+
 ## 2026-12-30 · Fusion de #651 et contrôle du lot 01
 
 - [#651](https://github.com/Patricked-code/MCP/pull/651) fusionnée sur accord du propriétaire, commit 5ce34e556e09e88596b2668c50dd0b6885b80980. CI et publication réussies. [Déploiement](https://github.com/Patricked-code/MCP/actions/runs/52836031262) : job `deploy` réussi. Rejoin sur le serveur non vérifié, session MCP coupée.
 - Lot 01 : dictionnaire contrôlé sur les données publiées, 41 tables cohérentes et une vide, 73 contre-exemples détectés. Le lot reste partiel, la confirmation UTL manque.
 
-NEXT_ACTION_CURRENT: Appeler Rejoin sur le serveur avec les trois identifiants et faire la recette authentifiée de /cockpit/osint avec le propriétaire. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Appeler Rejoin sur le serveur avec les trois identifiants et faire la recette authentifiée de /cockpit/osint avec le propriétaire. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
 
 ## 2026-12-30 · Après la fusion de #650
 

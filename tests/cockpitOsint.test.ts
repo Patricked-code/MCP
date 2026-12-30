@@ -52,3 +52,27 @@ test('Observation is pinned, bounded and distinguishes drift from unavailability
   assert.equal(failed.filter(r=>r.status==='UNVERIFIED').length,6);
   assert.equal(failed.filter(r=>r.status==='CHANGED').length,1);
 });
+
+import { parsePccpp } from '../src/web/cockpitOsint.js';
+const intentions = readFileSync('docs/projects/WT-PROJECT-MCP-001/chantiers/'+osintId+'/'+osintId+'__INTENTIONS.md','utf8');
+
+test('PCCPP is shown from its own document at the same revision, without changing the 18 rows',()=>{
+  const rows=parsePccpp(intentions);
+  assert.equal(rows.length,7);
+  assert.ok(rows.every(r=>/^\d{2}(, \d{2})*$/.test(r.lots)&&r.maturity));
+  const html=renderOsint({sha,text:source,intentions},'','');
+  assert.match(html,/id="pccpp"/);
+  assert.match(html,/WT-PRINCIPLE-PCCPP-001/);
+  assert.ok(html.includes('/blob/'+sha+'/docs/projects/WT-PROJECT-MCP-001/chantiers/'+osintId+'/'+osintId+'__INTENTIONS.md#principe-pccpp'));
+  assert.match(html,/18 \/ 18 travaux/);
+});
+test('a missing or malformed PCCPP table is announced and never hides the work rows',()=>{
+  assert.throws(()=>parsePccpp('## Autre'));
+  assert.throws(()=>parsePccpp(intentions.replace('| 01, 04, 05, 06 |','| 01, 99 |')));
+  for(const bad of [null,'## Autre']){
+    const html=renderOsint({sha,text:source,intentions:bad},'','');
+    assert.match(html,/PCCPP indisponible/);
+    assert.match(html,/18 \/ 18 travaux/);
+  }
+  assert.ok(!renderOsint({sha,text:source,intentions:intentions.replace('Provenance, distinction','<script>')},'','').includes('<script>'));
+});

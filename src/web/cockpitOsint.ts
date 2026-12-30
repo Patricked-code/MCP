@@ -28,7 +28,31 @@ export function parseOsintWork(text: string) {
   return rows;
 }
 
-export function renderOsint(doc: {sha:string;text:string}|null, query:string, state:string) {
+// PCCPP is a principle: its maturity is read from its table, never from the lots.
+export function parsePccpp(text: string) {
+  const [,section] = text.split(/^## Principe PCCPP\s*$/m);
+  const rows = (section?.split(/^## /m)[0] ?? '').split(/\r?\n/)
+    .filter(line=>line.startsWith('| ')).slice(1).map(line=>{
+      const [need,lots,maturity,...extra] = line.split('|').slice(1,-1).map(s=>s.trim());
+      if (!need || !lots || !maturity || extra.length || !/^[01][0-9](?:, [01][0-9])*$/.test(lots)) throw Error('PCCPP_ROW_INVALID');
+      return {need,lots,maturity};
+    });
+  if (!rows.length) throw Error('PCCPP_MISSING');
+  return rows;
+}
+
+function pccppSection(intentions: string|null|undefined, url: string) {
+  try {
+    const rows = parsePccpp(intentions ?? '');
+    return `<details class="wt-card" id="pccpp"><summary>Principe PCCPP · ${rows.length} exigences et leur maturité</summary>
+      <p><code>WT-PRINCIPLE-PCCPP-001</code> · principe, ni chantier ni tâche · <a href="${url}">Définition</a></p>
+      <dl>${rows.map(r=>`<dt><strong>${esc(r.need)}</strong> · lots ${esc(r.lots)}</dt><dd>${esc(r.maturity)}</dd>`).join('')}</dl></details>`;
+  } catch {
+    return '<p class="wt-notice" id="pccpp">Principe PCCPP indisponible ou incohérent à cette révision.</p>';
+  }
+}
+
+export function renderOsint(doc: {sha:string;text:string;intentions?:string|null}|null, query:string, state:string) {
   if (!doc || !/^[0-9a-f]{40}$/.test(doc.sha)) return consoleDocument(title,intro+
     '<p class="wt-notice" role="alert">Source indisponible ou incohérente. Consulter le journal avant toute reprise.</p>');
   const rows = parseOsintWork(doc.text);
@@ -53,6 +77,7 @@ export function renderOsint(doc: {sha:string;text:string}|null, query:string, st
     <p>Source GitHub <code>${doc.sha.slice(0,12)}</code> · <a href="${link('IMPLEMENTATION_PLAN')}">20 lots</a> ·
     <a href="${link('SOURCE_OF_TRUTH')}">Architecture</a> · <a href="${link('TODO')}">Recette</a> ·
     <a href="${link('CONTINUITY')}">Reprise</a> · <a href="${repo}/tree/mcp/state/current/knowledge">Discovery</a></p>
+    ${pccppSection(doc.intentions,link('INTENTIONS')+'#principe-pccpp')}
     <form method="get" action="/cockpit/osint" class="wt-notice" role="search">
       <div class="wt-grid"><div><label for="q">Identifiant, action ou critère</label>
       <input id="q" name="q" type="search" maxlength="120"></div>

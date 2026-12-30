@@ -840,3 +840,18 @@ test('alias qualification is optional and an unsafe authority is dropped, not re
   assert.equal(bad.requestedAlias?.kind,null);
   assert.equal(bad.requestedAlias?.authority,null);
 });
+
+test('the reader keeps the work rows when only the PCCPP source fails',async()=>{
+  const {readOsintTasks}=await import('../src/tools/missionContinuity.js');
+  const sha='a'.repeat(40),source='| tasks |\n';
+  const read=async(endpoint:string)=>{
+    if(endpoint.endsWith('/git/ref/heads/main'))return {ok:true,status:200,json:{object:{sha}}};
+    if(!endpoint.includes('/contents/'))return {ok:true,status:200,json:{private:false,id:1285534440,full_name:'Patricked-code/MCP'}};
+    if(endpoint.includes('__INTENTIONS'))return {ok:false,status:404,json:null};
+    const path=decodeURIComponent(endpoint.split('/contents/')[1]!.split('?')[0]!);
+    return {ok:true,status:200,json:{type:'file',path,sha,size:Buffer.byteLength(source),encoding:'base64',content:Buffer.from(source).toString('base64')}};
+  };
+  const doc=await readOsintTasks(read as Parameters<typeof readOsintTasks>[0]);
+  assert.equal(doc.text,source);
+  assert.equal(doc.intentions,null);
+});
