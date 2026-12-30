@@ -1,5 +1,19 @@
 # WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — MEMORY
 
+> WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
+
+## Acquis et erreurs à ne pas reproduire
+
+[CP-003-B](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809) fixe l’autonomie. [72 opérations](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993) documente le rejeu du patch historique. [CP-046](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943622677) conserve TC-35. [Bilan historique](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7950157161) rapporte 34 tests sur 35 et une réserve TC-20. Les 60 critères sur 61 rapportés dans [l’audit](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8159774412) n’établissent aucun taux actuel.
+
+[CP-072](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132740306) et [CP-073](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8155739683) expliquent les preuves du modèle. Après [CP-074](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8159079971), [CP-075](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165212810), [CP-076](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165432095) et [CP-077](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165500266) documentent les fusions et la projection. Le dernier rapporte 187 tests, 10 empreintes, 77 218 nœuds et 82 308 relations. Ces nombres sont datés. L’échec TLS sur 52392942534 est historique. [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630) apporte une nouvelle preuve d’alignement et distingue le blocage documentaire. Ne pas relancer ce déploiement ancien.
+
+Le journal ne démontre ni l’identité individuelle derrière chaque publication ni la disponibilité de toutes les archives privées. #552 est fusionnée à la vérification. Préserver son historique et utiliser le bus #313 selon ses règles. Toute lacune reste dans [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md).
+
+[Contrôle intermédiaire #650](https://github.com/Patricked-code/MCP/actions/runs/52793927995). Les tests complets ont révélé un accès trop précoce aux styles lors des imports circulaires et une constante de dépôt dupliquée. Calculer l’empreinte au rendu et réutiliser PROGRAM_REPOSITORY. Garder les tests des panneaux existants et l’inventaire multi-dépôts dans la recette.
+
+## Historique conservé avant la réconciliation du 30 décembre
+
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
 
 ## Observations clés

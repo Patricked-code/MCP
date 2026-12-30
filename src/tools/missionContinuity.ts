@@ -186,6 +186,32 @@ function decisionIndex(
 }
 
 
+const OSINT_ROOT = 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+const OSINT_TASKS = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+OSINT_ROOT+'/'+OSINT_ROOT+'__TASKS.md';
+
+async function publicMainSha(read: GithubContinuityReader): Promise<string> {
+  const meta = await fetchJson(read, BASE);
+  // This first transport adapter must not accidentally return private
+  // repository content to arbitrary OAuth clients via a shared server PAT.
+  if (meta.private !== false || meta.id !== REPO_ID || meta.full_name !== REPOSITORY) {
+    throw new Error('CONTINUITY_REPOSITORY_AUTHORITY_UNVERIFIED');
+  }
+  const ref = await fetchJson(read, BASE + '/git/ref/heads/main');
+  const gitRef = record(ref.object);
+  const sha = gitRef?.sha;
+  if (typeof sha !== 'string' || !SHA.test(sha)) {
+    throw new Error('CONTINUITY_MAIN_SHA_UNVERIFIED');
+  }
+  return sha;
+}
+
+// Same repository, fixed file and revision checks as Rejoin. No client-supplied path.
+export async function readOsintTasks(read: GithubContinuityReader = githubJsonRequestWithServerCredential) {
+  const sha = await publicMainSha(read);
+  const {text} = await fetchText(read, OSINT_TASKS, sha);
+  return {sha, text};
+}
+
 function documentedWork(
   sha:string,observations:readonly MissionDocumentObservation[]
 ):Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>{
@@ -197,9 +223,12 @@ function documentedWork(
     for(let i=0;i<lines.length;i++){
       const line=lines[i]!;
       const match=/^\|\s*\x60?([A-Z][A-Z0-9_-]{4,80})\x60?\s*\|/.exec(line);
-      if(!match||!/\bRG-\d{3}\b/.test(line))continue;
+      if(!match)continue;
       const id=match[1]!;
-      if(!/^REG-WP-\d{2}$/.test(id)&&!/^[A-Z][A-Z_]+$/.test(id))continue;
+      if(doc.path===OSINT_TASKS){
+        if(!id.startsWith(OSINT_ROOT+'-WORK-529-20261227-')||!/^.+-(?:0[0-9]|1[2-9])$/.test(id)
+          ||id.length!==OSINT_ROOT.length+'-WORK-529-20261227-00'.length)continue;
+      }else if(!/\bRG-\d{3}\b/.test(line)||(!/^REG-WP-\d{2}$/.test(id)&&!/^[A-Z][A-Z_]+$/.test(id)))continue;
       if(seen.has(id))continue;
       seen.add(id);
       result.push({id,source:sourceUrl(sha,doc.path)+'#L'+(i+1),classification:'DOCUMENTARY_ONLY'});
@@ -400,7 +429,8 @@ async function readCanonicalCheckpoints(
           if(!body.slice(0,900).includes(continuityId)
             ||!/\b(?:checkpoint|CP-\d{1,4})\b/i.test(body.slice(0,250)))continue;
           action=body.split(/\r?\n/).find(line=>
-            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line))??null;
+            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line)
+            ||(continuityId===OSINT_ROOT && /^\s*NEXT_ACTION_CURRENT\s+—\s+\S/i.test(line)))??null;
         }
         seen.add(id);
         items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
@@ -452,18 +482,7 @@ export async function recoverMissionFromGithub(
   }
   const observedAt = options.observedAt ?? new Date().toISOString();
   if (!Number.isFinite(Date.parse(observedAt))) throw new Error('CONTINUITY_OBSERVED_AT_INVALID');
-  const meta = await fetchJson(read, BASE);
-  // This first transport adapter must not accidentally return private
-  // repository content to arbitrary OAuth clients via a shared server PAT.
-  if (meta.private !== false || meta.id !== REPO_ID || meta.full_name !== REPOSITORY) {
-    throw new Error('CONTINUITY_REPOSITORY_AUTHORITY_UNVERIFIED');
-  }
-  const ref = await fetchJson(read, BASE + '/git/ref/heads/main');
-  const gitRef = record(ref.object);
-  const sha = gitRef?.sha;
-  if (typeof sha !== 'string' || !SHA.test(sha)) {
-    throw new Error('CONTINUITY_MAIN_SHA_UNVERIFIED');
-  }
+  const sha = await publicMainSha(read);
   const index = await fetchText(read, INVENTORY, sha);
   let inventory: unknown;
   try {inventory = JSON.parse(index.text);} catch {throw new Error('CONTINUITY_INDEX_INVALID');}

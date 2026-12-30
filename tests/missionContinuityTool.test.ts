@@ -472,9 +472,11 @@ test('actual registered MCP tool accepts the exact documentary selector via SDK 
 
 test('OSINT exact root reads #529 only and preserves declared claims and no grants',async()=>{
   const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
-  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__MISSION.md',content:'# OSINT'}];
+  const work=id+'-WORK-529-20261227-01';
+  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__TASKS.md',
+    content:['| '+work+' | Comparer |','| '+work+' | doublon |','| '+id+'-WORK-529-20261227-99 | interdit |'].join('\n')}];
   const upstream=reader(docs);
-  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\n**NEXT_ACTION_CURRENT** : certify publisher'};
+  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\nNEXT_ACTION_CURRENT — certify publisher'};
   const calls:string[]=[];
   const scoped:GithubContinuityReader=async endpoint=>{
     calls.push(endpoint);
@@ -482,6 +484,9 @@ test('OSINT exact root reads #529 only and preserves declared claims and no gran
     return upstream(endpoint);
   };
   const result=await recoverMissionFromGithub(id,scoped,{observedAt:'2026-12-19T03:00:00Z'});
+  assert.deepEqual(result.workPackages.map(w=>w.id),[work]);
+  assert.equal(result.workPackages[0]?.classification,'DOCUMENTARY_ONLY');
+  assert.match(result.latestVerifiedCheckpoint?.documentaryNextAction??'',/certify publisher/);
   assert.equal(result.latestVerifiedCheckpoint?.id,'7859286576');
   assert.equal(result.checkpointHistory.length,1);
   assert.match(result.latestVerifiedCheckpoint?.source??'',/issues\/529#issuecomment-/);
@@ -735,4 +740,64 @@ test('#606 a declared issue keeps its own checkpoint URL without inheriting PR #
   assert.equal(result.latestVerifiedCheckpoint?.source, 'https://github.com/Patricked-code/MCP/issues/606#issuecomment-123');
   assert.equal(result.latestVerifiedCheckpoint?.claimsVerification, 'DECLARED');
   assert.equal(result.automaticExecutionAuthorized, false);
+});
+
+test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const {once}=await import('node:events');
+  const {default:express}=await import('express');
+  const {readOsintTasks}=await import('../src/tools/missionContinuity.js');
+  const {createCockpitRouter}=await import('../src/web/cockpitRoutes.js');
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const base='docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/';
+  const docs=readdirSync(base).filter(n=>n.endsWith('.md')).map(name=>({
+    path:base+name,content:readFileSync(base+name,'utf8')
+  }));
+  const upstream=reader(docs);
+  const scope:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/529/comments?')
+    ?{ok:true,status:200,json:[]}:upstream(endpoint);
+  const result=await recoverMissionFromGithub(id,scope);
+  assert.equal(result.documentationIndex.length,14);
+  assert.equal(result.workPackages.length,18);
+  assert.match(result.documentaryNextAction?.text??'',/NEXT_ACTION_CURRENT:/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  await assert.rejects(readOsintTasks(reader(docs,true)),/AUTHORITY_UNVERIFIED/);
+  let reads=0, allow=false, outage=false;
+  const app=express();
+  app.use(createCockpitRouter({
+    getInventory:async()=>null,
+    requireWebLogin:(_req,res,next)=>{if(allow)next();else res.sendStatus(401);},
+    getOsintTasks:async()=>{
+      reads++;
+      if(outage)throw Error('internal detail');
+      return readOsintTasks(async endpoint=>{
+        if(endpoint.includes('/contents/'))assert.ok(endpoint.endsWith('/'+id+'__TASKS.md?ref='+SHA));
+        return upstream(endpoint);
+      });
+    }
+  }));
+  const server=app.listen(0,'127.0.0.1');
+  try {
+    await once(server,'listening');
+    const address=server.address();
+    assert.ok(address&&typeof address!=='string');
+    const url='http://127.0.0.1:'+address.port+'/cockpit/osint';
+    assert.equal((await fetch(url)).status,401);
+    assert.equal(reads,0);
+    allow=true;
+    const ok=await fetch(url+'?q=CCKM&state=partial');
+    assert.equal(ok.status,200);
+    assert.match(ok.headers.get('cache-control')??'',/no-store/);
+    assert.match(ok.headers.get('content-security-policy')??'',/default-src 'none'/);
+    assert.match(await ok.text(),/1 \/ 18 travaux/);
+    assert.equal((await fetch(url,{method:'POST'})).status,404);
+    assert.equal(reads,1);
+    outage=true;
+    const bad=await fetch(url);
+    assert.equal(bad.status,503);
+    assert.doesNotMatch(await bad.text(),/internal detail/);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
 });

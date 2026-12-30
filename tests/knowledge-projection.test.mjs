@@ -833,3 +833,16 @@ test('OSINT CP-073: evidence stays scoped to the reviewed input and never replac
   assert.equal(exp.permissionsGranted,false);
   assert.equal(renderOsintMermaid(exp).status,'OK');
 });
+
+test('OSINT cockpit table agrees with the dated CP-073 cohort in the publication',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const exp=currentExperience();
+  applyCp073(exp,'8535c907134214a26f8c51a5f124ed766322ced1');
+  const g=exp.framework.identityAndTracking.relationalModel;
+  const id=g.rootId;
+  const tasks=readFileSync('docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__TASKS.md','utf8');
+  const lines=tasks.split(/\r?\n/).filter(s=>s.startsWith('| '+id+'-WORK-529-20261227-'));
+  assert.equal(lines.length,18);
+  assert.deepEqual(lines.sort(),g.work.filter(w=>w.cp073&&w.id.startsWith(id+'-WORK-529-20261227-'))
+    .map(w=>'| '+[w.id,w.action,w.status,w.acceptance,w.nextAction].join(' | ')+' |').sort());
+});

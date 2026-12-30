@@ -1,5 +1,17 @@
 # WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — SUIVI
 
+> WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
+
+## 2026-12-30 · [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
+
+- 16:31 UTC. Inventaire 2086. GitHub, S1 et runtime alignés sur 025dd1f9c0576dca11796c31996a9b7e33518ff8. Rejoin PARTIAL, CP-077 reconnu, action de CP-077 non extraite, ancienne action locale #627, 14 documents et zéro travail documentaire avant correction. Trois attestations ouvertes. [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md).
+- [#615](https://github.com/Patricked-code/MCP/pull/615), [#627](https://github.com/Patricked-code/MCP/pull/627), [#631](https://github.com/Patricked-code/MCP/pull/631) et [#636](https://github.com/Patricked-code/MCP/pull/636) fusionnées. Les deux traces historiques [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) et [8103064461](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8103064461) ne décrivent pas la suite. Sélection E2 RESUME partielle. Branche mcp/osint-529-cockpit-continuity-20261230 et [PR #650](https://github.com/Patricked-code/MCP/pull/650) pour la correction. Aucune réattribution de tâche.
+- Observation bornée de l’extension au 30 décembre. [TASKS](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md) contient les 18 verdicts. Les 14 opérations héritées, la certification historique et les réserves de [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md) restent séparées.
+
+NEXT_ACTION_CURRENT: Lire le dernier checkpoint de #529 et vérifier le statut de #650. Sur son dernier SHA contrôler CI, revue et publication si intégrée, puis Rejoin, recette cockpit et réserves 01, 03, 09, 15 et 19 selon TODO.
+
+## Historique conservé avant la réconciliation du 30 décembre
+
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
 
 ## Progression
@@ -46,7 +58,7 @@ Le bloc du 19 décembre ci-dessus est conservé comme historique. La [PR #539](h
 - Le contrôle de [main b55d76f7](https://github.com/Patricked-code/MCP/commit/b55d76f7cbc9461b44e7a9f7df30c6b4db7f7113) a reconstitué la racine Git `529068f7e551571bc5ed111bf22e46971076f373` avec 1 142 fichiers, contre 1 093 pour la projection de source `9fb390c2`. Sept périmètres documentaires y sont qualifiés par chemins et empreintes. Cette couverture reste partielle.
 - Sur la projection, neuf empreintes concordent. Les 71 liens d’outils actualisés reproduisent exactement l’empreinte initiale. La fusion conserve 101 entrées historiques supplémentaires. Le contrôle local des octets enrichis a rétabli les dix empreintes sans modifier les données. Le graphe restitué est stable sur deux lectures, 72 208 entités et 76 848 relations. Ce résultat local ne certifie aucune nouvelle publication.
 
-NEXT_ACTION_CURRENT: Lire le dernier checkpoint vérifié de #529. Contrôler la revue et le SHA de #613 puis le raccordement des contrôles d’intégrité avant publication. Revalider sur la source exacte de main les dix empreintes, les recettes, la couverture du catalogue et les écarts de continuité. Conserver les réserves jusqu’aux preuves correspondantes.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Lire le dernier checkpoint vérifié de #529. Contrôler la revue et le SHA de #613 puis le raccordement des contrôles d’intégrité avant publication. Revalider sur la source exacte de main les dix empreintes, les recettes, la couverture du catalogue et les écarts de continuité. Conserver les réserves jusqu’aux preuves correspondantes.
 
 ## CP-070 — Maintenance de la projection et reprise du 27 décembre 2026
 
@@ -54,4 +66,4 @@ Les PR #613, #615, #616 et #626 ont été intégrées. Les dix empreintes de la 
 
 Le [rapport de clôture](https://github.com/Patricked-code/MCP/actions/runs/52180703769/job/161358608165) identifie deux lacunes locales parmi 22 obligations du dépôt. Les rubriques architecture et cartographie sont maintenant décrites dans les documents du chantier et référencées par DOCUMENT_AUTHORITIES. Cette correction ne valide pas les obligations des autres chantiers. [CP-070](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515) conserve la recette du candidat.
 
-NEXT_ACTION_CURRENT: Relire le dernier checkpoint de #529 et le statut de #627. Vérifier la révision publiée, les dix empreintes, les identifiants historiques, la stabilité de réingestion, le rapport documentaire et les attestations indépendantes avant toute certification supplémentaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Relire le dernier checkpoint de #529 et le statut de #627. Vérifier la révision publiée, les dix empreintes, les identifiants historiques, la stabilité de réingestion, le rapport documentaire et les attestations indépendantes avant toute certification supplémentaire.
