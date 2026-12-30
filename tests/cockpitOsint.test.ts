@@ -25,7 +25,10 @@ test('OSINT escapes search and document content, including empty search results'
   const html = renderOsint({sha,text:source.replaceAll('CCKM','<script>')},'<script>','');
   assert.ok(html.includes('&lt;script&gt;'));
   assert.ok(!html.includes('<script>'));
-  assert.match(renderOsint({sha,text:source},'zzzzzzzz',''),/Aucun résultat/);
+  const empty=renderOsint({sha,text:source},'zzzzzzzz','');
+  assert.match(empty,/Aucun résultat/);
+  assert.doesNotMatch(empty,/zzzzzzzz/);
+  assert.doesNotMatch(renderOsint({sha,text:source},'"><svg/onload=bad>',''),/onload=bad/);
 });
 
 import { inspectSources } from '../scripts/knowledge-osint-drift.mjs';

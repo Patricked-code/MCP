@@ -34,6 +34,7 @@ export function renderOsint(doc: {sha:string;text:string}|null, query:string, st
   const rows = parseOsintWork(doc.text);
   const partial = rows.filter(r=>r.partial).length;
   const link = (name:string) => repo+'/blob/'+doc.sha+'/'+path+name+'.md';
+  // Use the term only as a predicate. Never reflect request bytes into the document.
   const q = query.trim().slice(0,120);
   const norm = (v:string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const results = rows.filter(r=>(state==='partial'?r.partial:state==='done'?!r.partial:true)
@@ -54,7 +55,7 @@ export function renderOsint(doc: {sha:string;text:string}|null, query:string, st
     <a href="${link('CONTINUITY')}">Reprise</a> · <a href="${repo}/tree/mcp/state/current/knowledge">Discovery</a></p>
     <form method="get" action="/cockpit/osint" class="wt-notice" role="search">
       <div class="wt-grid"><div><label for="q">Identifiant, action ou critère</label>
-      <input id="q" name="q" type="search" maxlength="120" value="${esc(q)}"></div>
+      <input id="q" name="q" type="search" maxlength="120"></div>
       <div><label for="state">Couverture</label><select name="state" id="state">
       <option value="">Tous les travaux</option>
       <option value="partial"${state==='partial'?' selected':''}>Partielle</option>
