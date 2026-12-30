@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "0cfbf802f4c321323dda2bd61b059b16066e572a",
-  "sourceTree": "188be8e222d2a05779b75f005ab46f6cc0f85cf9",
+  "sourceCommit": "d0e3337d5f2e1b88fbc124df1815924f67923ab9",
+  "sourceTree": "38ef1bcf4c284e4938861307f6881140e55c4cd3",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -40,9 +40,9 @@
     },
     {
       "path": ".github/workflows/mcp-knowledge-publication.yml",
-      "sha": "ffe5eee256c6a29f3c7a1864250c1cdaa29b23f5",
+      "sha": "b94a7554778e7255493c44f75fd993e5c4de9825",
       "mode": "100644",
-      "size": 3612
+      "size": 3650
     },
     {
       "path": ".github/workflows/mcp-readonly-evidence.yml",
@@ -2590,15 +2590,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md",
-      "sha": "2c621c9d658981c6c88962192e35c0ba3f6aa910",
+      "sha": "f1f34748868e5118d3409286cf34377573b413b7",
       "mode": "100644",
-      "size": 27639
+      "size": 30279
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "c6f71c062f9cda1b3b00a8f32be225ad1616795d",
+      "sha": "7010149d606deff1735f21baf11db548a1ddf472",
       "mode": "100644",
-      "size": 9931
+      "size": 10809
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
@@ -2608,9 +2608,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md",
-      "sha": "af5659435b08522bb4abe64f0d748d197a9e1530",
+      "sha": "1b059ca867bd3ca72a042e5cc260df7f442dfb90",
       "mode": "100644",
-      "size": 7457
+      "size": 7850
     },
     {
       "path": "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
@@ -3361,6 +3361,12 @@
       "sha": "d8612d34c0d9d70366ca7254a19b018f5ff174b0",
       "mode": "100644",
       "size": 3789
+    },
+    {
+      "path": "scripts/osint-dictionary-audit.mjs",
+      "sha": "ae74b36adce889d210e7bf91fcff2e084fe09c48",
+      "mode": "100644",
+      "size": 12135
     },
     {
       "path": "scripts/program-backlog-convergence-lib.mjs",
@@ -6469,6 +6475,12 @@
       "sha": "67d31939ea6c7b31b2f15c5e661b80101e1c56e7",
       "mode": "100644",
       "size": 5080
+    },
+    {
+      "path": "tests/osint-dictionary-audit.test.mjs",
+      "sha": "81bdae5032db8ed6b6590995e07040c98b063c54",
+      "mode": "100644",
+      "size": 2264
     },
     {
       "path": "tests/pleskE3GovernedConsumption.test.ts",
