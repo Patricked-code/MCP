@@ -6,12 +6,12 @@
 
 | Objectif du modèle | Exigence observable | Lots de contrôle |
 |---|---|---|
-| Connaissance universelle du MCP | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-01 | 01, 02, 03, 04, 05, 06 |
-| Capitaliser le savoir-faire | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-02 | 07, 08, 09, 10, 11, 12, 13 |
-| Réduire les redécouvertes | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-03 | 14, 15 |
-| Maintenir continuité et autonomie technique | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-04 | 00, 16 |
-| Actualiser durablement | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-05 | 17, 19 |
-| Certifier sans régression | WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-OBJ-06 | 18 |
+| Connaissance universelle du MCP | Connaître code, architecture, contrats, runtime, travaux et dépendances présents, passés et futurs | 01, 02, 03, 04, 05, 06 |
+| Capitaliser le savoir-faire | Retrouver les démarches réellement utilisées, erreurs, décisions, tests et modèles d’intégration | 07, 08, 09, 10, 11, 12, 13 |
+| Réduire les redécouvertes | Restituer les acquis applicables, identifier le delta et préparer une intervention ciblée | 14, 15 |
+| Maintenir continuité et autonomie technique | Identité propre, filiation, décisions, messages, historique, preuves et prompt permanent | 00, 16 |
+| Actualiser durablement | Observer les changements, invalider seulement les éléments affectés et maintenir les projections | 17, 19 |
+| Certifier sans régression | Prouver couverture et comportement, distinguer hypothèses, candidats, résultats et limites | 18 |
 
 La demande du 30 décembre étend la restitution à un front-end utilisable. Depuis le cockpit, retrouver un travail par ID ou vocabulaire, distinguer les réserves, ouvrir preuve et suite, identifier la révision, refuser les accès non authentifiés et rendre visible toute indisponibilité. [Parcours de recette](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md).
 

@@ -109,9 +109,10 @@ export const cockpitCss = `
 .wt-observed{color:var(--wt-muted);font-size:.82rem;margin-top:.5rem}
 `;
 
-const cockpitStyles = `${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}${toolInspectorCss}${prCiCss}${projectRealityCss}${deploymentsCss}`;
-const cockpitStyleHash = "'sha256-" + createHash('sha256').update(cockpitStyles).digest('base64') + "'";
-export const cockpitCsp = `default-src 'none'; style-src ${consoleStyleHash} ${cockpitStyleHash} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
+const cockpitStyles = () => `${cockpitCss}${explorerCss}${iamCockpitCss}${infraCockpitCss}${programExplorerCss}${toolInspectorCss}${prCiCss}${projectRealityCss}${deploymentsCss}`;
+const cockpitStyleHash = () => "'sha256-" + createHash('sha256').update(cockpitStyles()).digest('base64') + "'";
+export const cockpitCsp = `default-src 'none'; style-src ${consoleStyleHash} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
+export const cockpitShellCsp = () => `default-src 'none'; style-src ${consoleStyleHash} ${cockpitStyleHash()} 'unsafe-hashes'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'`;
 
 export function renderCockpitShell(inventory: CockpitInventory | null): string {
   const inv = inventory;
@@ -179,8 +180,8 @@ export function renderCockpitShell(inventory: CockpitInventory | null): string {
   ${viewportTag}
   <title>MCP WealthTech — Super Admin Cockpit</title>
   ${consoleStyleTag}
-  <style>${cockpitStyles}</style>
-  <meta http-equiv="Content-Security-Policy" content="${cockpitCsp}">
+  <style>${cockpitStyles()}</style>
+  <meta http-equiv="Content-Security-Policy" content="${cockpitShellCsp()}">
 </head>
 <body>
   ${consoleNav()}

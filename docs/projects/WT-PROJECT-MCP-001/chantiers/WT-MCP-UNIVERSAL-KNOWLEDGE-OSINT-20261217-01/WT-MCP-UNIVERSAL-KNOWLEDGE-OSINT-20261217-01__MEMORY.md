@@ -10,6 +10,8 @@
 
 Le journal ne démontre ni l’identité individuelle derrière chaque publication ni la disponibilité de toutes les archives privées. #552 est fusionnée à la vérification. Préserver son historique et utiliser le bus #313 selon ses règles. Toute lacune reste dans [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md).
 
+[Contrôle intermédiaire #650](https://github.com/Patricked-code/MCP/actions/runs/52793927995). Les tests complets ont révélé un accès trop précoce aux styles lors des imports circulaires et une constante de dépôt dupliquée. Calculer l’empreinte au rendu et réutiliser PROGRAM_REPOSITORY. Garder les tests des panneaux existants et l’inventaire multi-dépôts dans la recette.
+
 ## Historique conservé avant la réconciliation du 30 décembre
 
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.

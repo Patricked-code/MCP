@@ -1,8 +1,9 @@
+import { PROGRAM_REPOSITORY } from '../governance/programBlueprintMaterialization.js';
 import { consoleDocument } from './consoleUi.js';
 import { escapeHtml as esc } from './escapeHtml.js';
 
 export const osintId = 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
-const repo = 'https://github.com/Patricked-code/MCP';
+const repo = 'https://github.com/'+PROGRAM_REPOSITORY;
 const prefix = osintId+'-WORK-529-20261227-';
 const path = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+osintId+'/'+osintId+'__';
 const title = 'Connaissance OSINT';
