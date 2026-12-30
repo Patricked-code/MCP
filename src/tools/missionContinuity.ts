@@ -187,6 +187,7 @@ function decisionIndex(
 
 
 const OSINT_ROOT = 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+const OSINT_INTENTIONS = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+OSINT_ROOT+'/'+OSINT_ROOT+'__INTENTIONS.md';
 const OSINT_TASKS = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+OSINT_ROOT+'/'+OSINT_ROOT+'__TASKS.md';
 
 async function publicMainSha(read: GithubContinuityReader): Promise<string> {
@@ -205,11 +206,15 @@ async function publicMainSha(read: GithubContinuityReader): Promise<string> {
   return sha;
 }
 
-// Same repository, fixed file and revision checks as Rejoin. No client-supplied path.
+// Same repository, fixed files and revision checks as Rejoin. No client-supplied path.
 export async function readOsintTasks(read: GithubContinuityReader = githubJsonRequestWithServerCredential) {
   const sha = await publicMainSha(read);
-  const {text} = await fetchText(read, OSINT_TASKS, sha);
-  return {sha, text};
+  const [tasks, intentions] = await Promise.all([
+    fetchText(read, OSINT_TASKS, sha),
+    // The principle is secondary: its absence is reported, never hides the work rows.
+    fetchText(read, OSINT_INTENTIONS, sha).then(d => d.text, () => null)
+  ]);
+  return {sha, text: tasks.text, intentions};
 }
 
 function documentedWork(
