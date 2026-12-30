@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "05d2b71bacb3660c4ac634720e220d2b18f1d60d",
+  "sourceCommit": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
   "prs": [
     {
       "number": 1,
@@ -4473,6 +4473,15 @@
       "updatedAt": "2026-12-30T22:56:11Z",
       "head": "7c9c5736b021c14c969eb3c7a76b6334f4e42c25",
       "url": "https://github.com/Patricked-code/MCP/pull/659"
+    },
+    {
+      "number": 660,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-30T23:04:05Z",
+      "updatedAt": "2026-12-30T23:04:05Z",
+      "head": "e1176e3582bc1bda6fbc510d138a64d5d7dcd2c3",
+      "url": "https://github.com/Patricked-code/MCP/pull/660"
     }
   ],
   "issues": [
@@ -5439,7 +5448,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-30T22:54:25Z",
+      "updatedAt": "2026-12-30T23:04:43Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5742,7 +5751,7 @@
     },
     {
       "name": "claude/tender-clarke-sqzuq6",
-      "sha": "e8b7fcbca881a185df87546b0085e0e70f6f94c2",
+      "sha": "f35e5768ac229a4efa9f6c0f72a6d9bbec73954f",
       "protected": false
     },
     {
@@ -5932,7 +5941,7 @@
     },
     {
       "name": "main",
-      "sha": "05d2b71bacb3660c4ac634720e220d2b18f1d60d",
+      "sha": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
       "protected": true
     },
     {
@@ -6313,6 +6322,11 @@
     {
       "name": "mcp/docs-reconcile-01ca64444bca9f8ce30a68bb7c2a9999c2f656d9",
       "sha": "e7daf03798e24ec5c643b3bb538540ba970ea3c3",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-05d2b71bacb3660c4ac634720e220d2b18f1d60d",
+      "sha": "e1176e3582bc1bda6fbc510d138a64d5d7dcd2c3",
       "protected": false
     },
     {
