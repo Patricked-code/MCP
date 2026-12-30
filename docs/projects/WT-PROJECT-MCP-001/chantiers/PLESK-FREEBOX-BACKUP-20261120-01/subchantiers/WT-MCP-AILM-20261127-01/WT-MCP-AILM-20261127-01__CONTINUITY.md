@@ -7,7 +7,9 @@
 - **Parent** : `PLESK-FREEBOX-BACKUP-20261120-01`, [CONTINUITY parent](../../PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md).
 - **Ordre de lecture** : [SUIVI](./WT-MCP-AILM-20261127-01__SUIVI.md), [TASKS](./WT-MCP-AILM-20261127-01__TASKS.md), [DECISIONS](./WT-MCP-AILM-20261127-01__DECISIONS.md), [EVIDENCE_INDEX](./WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md), puis [MANDATE](./WT-MCP-AILM-20261127-01__MANDATE.md) si nécessaire.
 - **Avant d'écrire** : relire `main`, les PR ouvertes, la file de tâches, les sessions et les verrous. Si le HEAD a bougé : arrêter, réobserver, réconcilier, vérifier, puis écrire.
-- **Checkpoints** : publiés en commentaires de #492. Rejoin ne lit pas encore les checkpoints d'un sous-chantier ; les retrouver dans l'issue.
+- **Checkpoints** : publiés en commentaires de #492, avec l'identifiant AILM, le mot « checkpoint » au début et une ligne `NEXT_ACTION_CURRENT:`. Le marqueur ci-dessous déclare ce journal. Rejoin ignore encore ce marqueur pour un sous-chantier ; l'évolution est demandée au chantier Rejoin (#430).
+
+<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":492} -->
 
 ## Message de jonction permanent
 

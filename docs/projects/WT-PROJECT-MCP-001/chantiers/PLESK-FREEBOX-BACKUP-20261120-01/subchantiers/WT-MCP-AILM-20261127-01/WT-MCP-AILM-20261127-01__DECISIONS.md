@@ -37,8 +37,10 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Origine** : demande du propriétaire de ne créer aucune rupture silencieuse. Corrige D03.
 - **Consommateurs vérifiés** : l'outil `mcp_infrastructure_lifecycle` et la page `/infrastructure-maintenance` affichent le JSON sans lire le motif ; aucun autre code, script, workflow ou document du dépôt ne le lit. Les clients externes ne peuvent pas être inventoriés.
 - **Décision** : `reason` reste `INVENTORY_UNVERIFIED` ; un champ facultatif `detail` porte la cause exacte. Ni alias ni période de transition nécessaires. Le schéma d'entrée de l'outil ne change pas.
-- **Limite** : un client qui refuserait tout champ inconnu verrait les champs ajoutés ; aucun n'est connu.
-- **Preuve** : `tests/infrastructureLifecycleDockerInventory.test.ts`.
+- **Champs ajoutés** : `detail` en cas d'échec ; `digestOnlyReferences` et `governedDeploy` en cas de succès ; `dockerStorage` par hôte.
+- **Limite** : la compatibilité n'est pas universelle. L'outil ne publie aucun schéma de sortie, donc rien n'interdit un champ nouveau, mais un client externe à schéma strict pourrait refuser la réponse. Aucun n'est connu. Un futur changement de `reason` exigera une migration.
+- **Preuves** : `tests/infrastructureLifecycleDockerInventory.test.ts` ; `tests/infrastructureLifecycleSurfaces.test.ts` avec un client MCP réel et la page du cockpit.
+- **Relecture** : avis favorable sous réserve de ChatGPT, [8237301320](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8237301320).
 
 ## D07 — La révision Git est déclarée en dernier dans le Dockerfile — 30/12/2026
 - **Origine** : `ARG GIT_REVISION` précédait `npm install`. Chaque déploiement invalidait donc le cache et stockait une nouvelle couche de dépendances sur S1.
@@ -47,5 +49,6 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Alternatives** : nettoyer après chaque déploiement (écarté, c'est une suppression) ; image de base séparée (écarté, plus complexe).
 - **Contrats** : l'étiquette de révision est toujours posée et attestée ; le déploiement gouverné n'est pas modifié.
 - **Contrepartie** : les paquets Alpine et npm ne sont plus réinstallés à chaque déploiement. Ils changent avec l'image de base ou, pour npm, avec `package*.json`. Leurs mises à jour de sécurité devront donc être déclenchées volontairement.
+- **Conditions de la relecture** ([8237301320](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8237301320)) : prévoir une mise à jour gouvernée de l'image de base et des dépendances, inscrite dans [TODO](./WT-MCP-AILM-20261127-01__TODO.md). `package-lock.json` est versionné et cohérent (`npm ci --dry-run` réussit, une résolution à neuf ne le modifie pas). Le passage à `npm ci` reste une décision séparée.
 - **Limite** : ce correctif ralentit la croissance, il ne libère rien.
 - **Preuve** : `tests/dockerImageLayering.test.ts`.
