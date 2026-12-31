@@ -8,6 +8,8 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { githubJsonRequestWithServerCredential } from '../github/connection.js';
 import { liveStateEngine } from '../liveState/engine.js';
+import { readGitRegistryProjectEvidence, type GitRegistryProjectEvidence } from '../github/registry.js';
+import { getGovernedTaskToolDependencies } from './governedTasks.js';
 import { PROGRAM_REPOSITORY } from '../governance/programBlueprintMaterialization.js';
 import {
   buildMissionContinuityReadProjection,
@@ -186,6 +188,37 @@ function decisionIndex(
 }
 
 
+const OSINT_ROOT = 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+const OSINT_INTENTIONS = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+OSINT_ROOT+'/'+OSINT_ROOT+'__INTENTIONS.md';
+const OSINT_TASKS = 'docs/projects/WT-PROJECT-MCP-001/chantiers/'+OSINT_ROOT+'/'+OSINT_ROOT+'__TASKS.md';
+
+async function publicMainSha(read: GithubContinuityReader): Promise<string> {
+  const meta = await fetchJson(read, BASE);
+  // This first transport adapter must not accidentally return private
+  // repository content to arbitrary OAuth clients via a shared server PAT.
+  if (meta.private !== false || meta.id !== REPO_ID || meta.full_name !== REPOSITORY) {
+    throw new Error('CONTINUITY_REPOSITORY_AUTHORITY_UNVERIFIED');
+  }
+  const ref = await fetchJson(read, BASE + '/git/ref/heads/main');
+  const gitRef = record(ref.object);
+  const sha = gitRef?.sha;
+  if (typeof sha !== 'string' || !SHA.test(sha)) {
+    throw new Error('CONTINUITY_MAIN_SHA_UNVERIFIED');
+  }
+  return sha;
+}
+
+// Same repository, fixed files and revision checks as Rejoin. No client-supplied path.
+export async function readOsintTasks(read: GithubContinuityReader = githubJsonRequestWithServerCredential) {
+  const sha = await publicMainSha(read);
+  const [tasks, intentions] = await Promise.all([
+    fetchText(read, OSINT_TASKS, sha),
+    // The principle is secondary: its absence is reported, never hides the work rows.
+    fetchText(read, OSINT_INTENTIONS, sha).then(d => d.text, () => null)
+  ]);
+  return {sha, text: tasks.text, intentions};
+}
+
 function documentedWork(
   sha:string,observations:readonly MissionDocumentObservation[]
 ):Array<{id:string;source:string;classification:'DOCUMENTARY_ONLY'}>{
@@ -197,9 +230,12 @@ function documentedWork(
     for(let i=0;i<lines.length;i++){
       const line=lines[i]!;
       const match=/^\|\s*\x60?([A-Z][A-Z0-9_-]{4,80})\x60?\s*\|/.exec(line);
-      if(!match||!/\bRG-\d{3}\b/.test(line))continue;
+      if(!match)continue;
       const id=match[1]!;
-      if(!/^REG-WP-\d{2}$/.test(id)&&!/^[A-Z][A-Z_]+$/.test(id))continue;
+      if(doc.path===OSINT_TASKS){
+        if(!id.startsWith(OSINT_ROOT+'-WORK-529-20261227-')||!/^.+-(?:0[0-9]|1[2-9])$/.test(id)
+          ||id.length!==OSINT_ROOT.length+'-WORK-529-20261227-00'.length)continue;
+      }else if(!/\bRG-\d{3}\b/.test(line)||(!/^REG-WP-\d{2}$/.test(id)&&!/^[A-Z][A-Z_]+$/.test(id)))continue;
       if(seen.has(id))continue;
       seen.add(id);
       result.push({id,source:sourceUrl(sha,doc.path)+'#L'+(i+1),classification:'DOCUMENTARY_ONLY'});
@@ -230,6 +266,23 @@ type DocumentarySelection = Readonly<{
   selector:string;source:string;verification:'DECLARED';
   programReferences:readonly DocumentaryProgramReference[];
 }>;
+// How a declared alias relates to the canonical dossier it resolves to. A
+// principle or component is documentary: it never becomes a chantier or task.
+type RequestedAlias = Readonly<{
+  id:string;kind:'PRINCIPLE'|'COMPONENT'|null;authority:string|null;
+  source:string;verification:'DECLARED';
+}>;
+function aliasQualification(marker:unknown,id:string):Pick<RequestedAlias,'kind'|'authority'>{
+  const list=record(marker)?.qualifications;
+  const matches=Array.isArray(list)?list.map(record).filter(q=>q?.id===id):[];
+  const kind=matches[0]?.kind,authority=matches[0]?.authority;
+  if(matches.length!==1||(kind!=='PRINCIPLE'&&kind!=='COMPONENT')||typeof authority!=='string'
+    ||!authority.startsWith('https://github.com/'+REPOSITORY+'/')
+    ||!/^issues\/\d+(?:#issuecomment-\d+)?$/.test(authority.slice(('https://github.com/'+REPOSITORY+'/').length))){
+    return {kind:null,authority:null};
+  }
+  return {kind,authority};
+}
 type SelectorCheckpointScope = Readonly<{
   selector:string;currentCommentId:number;notBefore:string;
 }>;
@@ -400,7 +453,8 @@ async function readCanonicalCheckpoints(
           if(!body.slice(0,900).includes(continuityId)
             ||!/\b(?:checkpoint|CP-\d{1,4})\b/i.test(body.slice(0,250)))continue;
           action=body.split(/\r?\n/).find(line=>
-            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line))??null;
+            /^\s*\*{0,2}NEXT_ACTION_CURRENT\*{0,2}\s*:/i.test(line)
+            ||(continuityId===OSINT_ROOT && /^\s*NEXT_ACTION_CURRENT\s+—\s+\S/i.test(line)))??null;
         }
         seen.add(id);
         items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
@@ -420,7 +474,7 @@ async function readCanonicalCheckpoints(
 export type MissionColdReadResult=Readonly<{
   schemaVersion:1;status:'PARTIAL'|'UNVERIFIED'|'NOT_FOUND'|'BLOCKED';
   continuityId:string;sourceRepository:string;sourceCommitSha:string|null;
-  requestedSelector?:string;documentarySelection?:DocumentarySelection;
+  requestedSelector?:string;documentarySelection?:DocumentarySelection;requestedAlias?:RequestedAlias;
   observedAt:string;projectUid:string|null;parentContinuityId:string|null;
   documentationIndex:readonly Readonly<{type:string;path:string;url:string;blobSha:string;verification:'VERIFIED'}>[];
   inheritedDocumentationIndex:readonly InheritedDocument[];
@@ -452,18 +506,7 @@ export async function recoverMissionFromGithub(
   }
   const observedAt = options.observedAt ?? new Date().toISOString();
   if (!Number.isFinite(Date.parse(observedAt))) throw new Error('CONTINUITY_OBSERVED_AT_INVALID');
-  const meta = await fetchJson(read, BASE);
-  // This first transport adapter must not accidentally return private
-  // repository content to arbitrary OAuth clients via a shared server PAT.
-  if (meta.private !== false || meta.id !== REPO_ID || meta.full_name !== REPOSITORY) {
-    throw new Error('CONTINUITY_REPOSITORY_AUTHORITY_UNVERIFIED');
-  }
-  const ref = await fetchJson(read, BASE + '/git/ref/heads/main');
-  const gitRef = record(ref.object);
-  const sha = gitRef?.sha;
-  if (typeof sha !== 'string' || !SHA.test(sha)) {
-    throw new Error('CONTINUITY_MAIN_SHA_UNVERIFIED');
-  }
+  const sha = await publicMainSha(read);
   const index = await fetchText(read, INVENTORY, sha);
   let inventory: unknown;
   try {inventory = JSON.parse(index.text);} catch {throw new Error('CONTINUITY_INDEX_INVALID');}
@@ -494,7 +537,7 @@ export async function recoverMissionFromGithub(
     // Alias resolution: scan CONTINUITY docs for an aliases marker matching the queried ID.
     const ALIAS_RE=new RegExp('^<!--\\s*MCP_CONTINUITY_ALIAS_V1\\s+(.+?)\\s*-->','m');
     const ALIAS_BUDGET=50;
-    const candidates:Array<{canonical:string;source:string}>=[];
+    const candidates:Array<{canonical:string;alias:RequestedAlias}>=[];
     let scanned=0,fetchErrors=0;
     for(const entry of entries){
       if(scanned>=ALIAS_BUDGET)break;
@@ -512,10 +555,12 @@ export async function recoverMissionFromGithub(
       const canonical=record(parsed)?.canonical;
       if(typeof canonical!=='string'||!ID.test(canonical))continue;
       if(canonical===continuityId)continue; // self-alias cycle guard
-      candidates.push({canonical,source:epath});
+      candidates.push({canonical,alias:{id:continuityId,...aliasQualification(parsed,continuityId),
+        source:sourceUrl(sha,epath)+'#L'+text.slice(0,am.index).split('\n').length,verification:'DECLARED'}});
     }
     if(candidates.length===1){
-      return recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+      const resolved=await recoverMissionFromGithub(candidates[0]!.canonical,read,{historyOffset:offset,historyLimit:limit,observedAt,_aliasDepth:(options._aliasDepth??0)+1});
+      return {...resolved,requestedAlias:candidates[0]!.alias};
     }
     if(candidates.length>1){
       return notFound('CONTINUITY_ALIAS_AMBIGUOUS:'+candidates.map(c=>c.canonical).join(','));
@@ -680,6 +725,46 @@ export function applyObservedMissionLiveState(
     automaticExecutionAuthorized:false as const};
 }
 
+type NativeTask=Readonly<{taskId:string;repository:string;intentKey:string;status:string;updatedAt:string;
+  ownerGovernedSessionId:string|null}>;
+
+/** Tasks whose intentKey carries this exact ID in the governed queue. The key is
+ *  declared by an agent: it locates the task, it does not attest a scope binding. */
+export function applyNativeTaskReferences<T extends {readonly continuityId:string}>(
+  result:T,tasks:readonly NativeTask[]|null
+){
+  const key=result.continuityId.toLowerCase();
+  const found=(tasks??[]).filter(t=>t.repository===REPOSITORY&&
+    (t.intentKey===key||t.intentKey.startsWith(key+':')));
+  return {...result,nativeTaskReferences:{
+    status:!tasks?'QUEUE_NOT_OBSERVED' as const:found.length?'OBSERVED' as const:'NONE_FOUND' as const,
+    verification:'DECLARED' as const, total:found.length,
+    tasks:found.slice(-20).map(t=>({taskId:t.taskId,status:t.status,updatedAt:t.updatedAt,
+      ownerPresent:t.ownerGovernedSessionId!==null}))
+  }};
+}
+
+type ProjectRegistry=Pick<GitRegistryProjectEvidence,
+  'available'|'sourceSchemaVersion'|'digest'|'mappings'>
+  &Readonly<{projects:readonly Pick<GitRegistryProjectEvidence['projects'][number],'projectId'|'projectUid'>[]}>;
+
+/** What the existing GitRegistry says about the documentary project UID. It only
+ *  explains the reservation: a record alone never attests an operational binding. */
+export function applyProjectRegistryEvidence<T extends {readonly projectUid:string|null}>(
+  result:T,registry:ProjectRegistry|null
+){
+  const seen=registry?.available&&registry.digest?registry:null;
+  const records=seen?.projects.filter(p=>p.projectUid===result.projectUid).length??0;
+  return {...result,projectBindingEvidence:{
+    status:!seen?'REGISTRY_NOT_OBSERVED' as const:records===0?'PROJECT_RECORD_MISSING' as const
+      :records>1?'PROJECT_RECORD_AMBIGUOUS' as const:'PROJECT_RECORD_FOUND_NOT_ATTESTED' as const,
+    documentaryProjectUid:result.projectUid,
+    registrySchemaVersion:seen?.sourceSchemaVersion??null,registryDigest:seen?.digest??null,
+    repositoryMappings:seen?.mappings.filter(m=>
+      m.repositoryId.toLowerCase()==='github:'+REPOSITORY.toLowerCase()).length??0
+  }};
+}
+
 export function registerMissionContinuityReadTools(
   server: McpServer, read: GithubContinuityReader = githubJsonRequestWithServerCredential
 ): void {
@@ -705,7 +790,10 @@ export function registerMissionContinuityReadTools(
         runtimeRevision:current.runtime.revision,
         runtimeHealth:current.runtime.health
       } : null;
-      const merged=applyObservedMissionLiveState(result,liveState);
+      const queue=await getGovernedTaskToolDependencies().queue.listVisibleTasks().catch(()=>null);
+      const registry=await readGitRegistryProjectEvidence().catch(()=>null);
+      const merged=applyProjectRegistryEvidence(
+        applyNativeTaskReferences(applyObservedMissionLiveState(result,liveState),queue?.tasks??null),registry);
       return {content:[{type:'text' as const,text:JSON.stringify(merged)}]};
     } catch(error) {
       const code=error instanceof Error && /^[A-Z_]{6,80}$/.test(error.message)

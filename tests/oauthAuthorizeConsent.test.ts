@@ -663,3 +663,29 @@ test('CC-06 refresh requires a signing key of at least 32 UTF-8 bytes', async ()
     env.MCP_AUTH_TOKEN = previousKey;
   }
 });
+
+test('CC-06 startup diagnostics disclose only fixed categories and keep the generic error', async () => {
+  const { writeFile, chmod } = await import('node:fs/promises');
+  const { loadOAuthRefreshIntegrityKey, refreshStartupFailure } = await import('../src/oauthRefreshTokens.js');
+  const dir = await mkdtemp(path.join(tmpdir(), 'mcp-cc-diagnose-'));
+  const file = path.join(dir, 'key');
+  const check = (category: string) => assert.throws(() => loadOAuthRefreshIntegrityKey(file), error =>
+    error instanceof Error && error.message === 'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE'
+    && refreshStartupFailure(error) === category);
+  try {
+    check('MISSING');
+    await writeFile(file, randomBytes(32), {mode: 0o600});
+    await chmod(file, 0o644);
+    check('MODE');
+    await chmod(file, 0o600);
+    await writeFile(file, Buffer.alloc(31));
+    check('SIZE');
+    await writeFile(file, Buffer.alloc(32));
+    check('MATERIAL');
+    const valid = randomBytes(32);
+    await writeFile(file, valid);
+    assert.ok(loadOAuthRefreshIntegrityKey(file).equals(valid));
+    assert.equal(refreshStartupFailure(new Error(file)), 'SERVICE_INIT');
+    assert.equal(refreshStartupFailure({category: file}), 'SERVICE_INIT');
+  } finally { await rm(dir, {recursive: true, force: true}); }
+});

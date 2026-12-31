@@ -19,6 +19,7 @@ import {
   sealC26OAuthSession
 } from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
+import { rejectMcpSession } from './mcpTransportSession.js';
 import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
 import { createCugRouter, registerCugAdmissionTool } from './cug/admission.js';
 import { registerGrtResumeTool } from './cug/grtResumeTool.js';
@@ -1277,7 +1278,7 @@ export async function startHttpServer(options: {
         const mcpServer = createTransportServer();
         await mcpServer.connect(transport);
       } else {
-        res.status(400).json({ error: 'Invalid or missing MCP session' });
+        rejectMcpSession(req, res);
         return;
       }
 
@@ -1301,7 +1302,7 @@ export async function startHttpServer(options: {
 
     const transport = sessionId ? transports.get(sessionId) : undefined;
     if (!transport) {
-      res.status(400).json({ error: 'Invalid or missing MCP session' });
+      rejectMcpSession(req, res);
       return;
     }
 

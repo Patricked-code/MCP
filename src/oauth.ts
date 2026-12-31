@@ -4,7 +4,7 @@ import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from
 import { createWebRateLimit } from './web/requestRateLimit.js';
 import { env } from './config/env.js';
 import { logger } from './logger.js';
-import { getDefaultOAuthRefreshGrantService, type OAuthRefreshGrantService } from './oauthRefreshTokens.js';
+import { getDefaultOAuthRefreshGrantService, refreshStartupFailure, type OAuthRefreshGrantService } from './oauthRefreshTokens.js';
 import { getDefaultOAuthAuthorizationCodeService, type OAuthAuthorizationCodeRecord } from './oauthAuthorizationCodes.js';
 import { recordOAuthAttemptEntry, recordOAuthAttemptCallback, recordOAuthAttemptTokenIssued, recordOAuthAttemptRefreshIssued, recordOAuthAttemptFailed } from './tools/oauthCorrelation.js';
 
@@ -892,8 +892,8 @@ export function registerOauthRoutes(app: Express, options: RegisterOAuthRoutesOp
   } else {
     try {
       refreshService = getDefaultOAuthRefreshGrantService();
-    } catch {
-      logger.warn({ reasonCode: 'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE' }, 'Renouvellement OAuth désactivé');
+    } catch (error) {
+      logger.warn({ reasonCode: 'OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE', refreshFailure: refreshStartupFailure(error) }, 'Renouvellement OAuth désactivé');
     }
   }
   const refreshEnabled=refreshService!==null;

@@ -1,0 +1,13 @@
+# WT-MCP-AILM-20261127-01 — TASKS
+
+> Sous-chantier AILM · Parent : `PLESK-FREEBOX-BACKUP-20261120-01` · Project UID : `WT-PROJECT-MCP-001` · Programme : `PB-AILM` · Autorité : [issue #492](https://github.com/Patricked-code/MCP/issues/492).
+> Projection documentaire : elle ne crée ni tâche, ni session, ni verrou, ni permission de production.
+
+La Governed Task Queue est la seule autorité. Ce tableau la recopie au 30/12/2026.
+
+| Tâche | Blueprint | État observé |
+| --- | --- | --- |
+| `TASK-20261127-001` | `TB-W3-AILM-01` | REVIEW, PR #657 |
+| `TASK-20261127-002` | `TB-W3-AILM-05` | READY, sans propriétaire |
+
+Les autres blueprints `TB-W3-AILM-*` n'ont pas de tâche runtime. Dépendances : [TASKS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__TASKS.md).

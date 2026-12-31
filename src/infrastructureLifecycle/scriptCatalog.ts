@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import type { MaintenanceScriptCandidate } from './scriptRevision.js';
+import { validateMaintenanceScriptRevision, type MaintenanceScriptCandidate } from './scriptRevision.js';
+import { checkBashSyntax } from './scriptValidation.js';
+import type { GithubRead } from '../provisioning/revisionAdmission.js';
 import { z } from 'zod';
 
 const sha40 = /^[a-f0-9]{40}$/;
@@ -47,12 +49,15 @@ export type CatalogResult =
   | { ok: true; entry: ScriptCandidateEntry; catalog: ScriptCatalog }
   | { ok: false; reason: string };
 
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, canonical(v)]));
+}
+
+/** Covers every field: arguments and verification flags are part of what is admitted. */
 export function computeCatalogDigest(entries: readonly ScriptCandidateEntry[]): string {
-  const hash = createHash('sha256');
-  for (const e of entries) {
-    hash.update(e.id + '\0' + e.revision + '\0' + e.sha256 + '\0' + e.operation + '\0');
-  }
-  return hash.digest('hex');
+  return createHash('sha256').update(JSON.stringify(canonical(entries))).digest('hex');
 }
 
 export function validateScriptArguments(
@@ -156,4 +161,20 @@ export function validateCatalog(raw: unknown): { valid: true; catalog: ScriptCat
       return { valid: false, reason: 'AUTHORIZATION_INVARIANT_VIOLATED' };
   }
   return { valid: true, catalog: parsed.data };
+}
+
+/** Catalogs a script only after the existing revision admission and Bash parser accept it.
+ * Size and verification flags come from that check, never from the caller. */
+export async function catalogVerifiedScript(
+  id: string,
+  candidate: MaintenanceScriptCandidate,
+  operation: string,
+  args: ScriptArgument[],
+  read: GithubRead,
+  syntax: (bytes: Buffer) => Promise<boolean> = checkBashSyntax,
+  now: () => number = Date.now
+): Promise<CatalogResult> {
+  const checked = await validateMaintenanceScriptRevision(candidate, read, syntax);
+  if (checked.status !== 'SOURCE_VERIFIED') return { ok: false, reason: checked.reason };
+  return createScriptCandidateEntry(id, checked, operation, args, checked.bytes, true, true, now);
 }

@@ -20,3 +20,7 @@ Familles canoniques de ce dossier :
 - [EVIDENCE_INDEX](./PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md)
 
 Le checkpoint technique existant [AILM-492_IMPLEMENTATION_CHECKPOINT.md](./AILM-492_IMPLEMENTATION_CHECKPOINT.md) et le registre privé V45 sont conservés. Cet index n'est pas une nouvelle autorité de permission.
+
+## Sous-chantiers
+
+- `WT-MCP-AILM-20261127-01` : [mandat](./subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md), [continuité](./subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CONTINUITY.md), [suivi](./subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md).

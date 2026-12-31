@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/knowledge-projection.mjs'
+      - 'scripts/knowledge-osint-*.mjs'
       - 'tests/knowledge-projection.test.mjs'
       - '.github/workflows/mcp-knowledge-publication.yml'
       - '.mcp/branch-governance.json'
@@ -17,6 +18,24 @@ concurrency:
   group: mcp-knowledge-publication
   cancel-in-progress: false
 jobs:
+  observe-osint-sources:
+    if: github.repository == 'Patricked-code/MCP' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compare seven OSINT source blobs without updating the baseline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/knowledge-osint-drift.mjs
   validate-knowledge:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -34,7 +53,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node --test tests/knowledge-projection.test.mjs
+      - run: node --test tests/knowledge-projection.test.mjs tests/osint-dictionary-audit.test.mjs
       - name: Preview actual checkout without publication
         if: github.event_name == 'pull_request' && github.repository == 'Patricked-code/MCP'
         env:

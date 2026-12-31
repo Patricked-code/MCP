@@ -1,5 +1,67 @@
 # WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 — SUIVI
 
+> WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
+
+## 2026-12-31 · Après [CP-082](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8239717817)
+
+- [#662](https://github.com/Patricked-code/MCP/pull/662) fusionnée, commit bf384be7e895ceb950ce297f89c899263ae11ea9, déployée et vérifiée en production.
+- Demandes envoyées à #514, #617 et à la mission registre sur #430. Le test du lecteur publié est maintenant exécuté par la CI sur une publication simulée.
+
+NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Intégrer les textes complets des sections 21 à 36 après contrôle de confidentialité (titres connus via commentaire 8240167636). Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
+## 2026-12-31 · Après [CP-081](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653)
+
+- [#659](https://github.com/Patricked-code/MCP/pull/659) fusionnée, commit 05d2b71bacb3660c4ac634720e220d2b18f1d60d, déployée. Fiche UTL [transmise à #372](https://github.com/Patricked-code/MCP/pull/372#issuecomment-8237270683), sans réponse à ce jour.
+- Le propriétaire demande de poursuivre sans pause tous les travaux indépendants. La surveillance planifiée et les réponses externes ne bloquent que leurs propres contrôles.
+- Lots 03, 09, 10, 11, 15 et 19 avancés, preuves dans [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md). Les 5 lots partiels gardent leur statut.
+- Rejoin rend projectBindingEvidence, constat du registre, sans lever la réserve de projet. Discovery comprend les noms français des 24 dimensions.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Après publication, vérifier les noms français dans Discovery et projectBindingEvidence sur le serveur. Transmettre à #514 les 2 contrats modifiés et les 74 outils sans empreinte, à #617 la demande de non-applicabilité, à l’autorité GitRegistry l’absence de fiche WT-PROJECT-MCP-001. Traiter ensuite les 29 sujets et la qualification des méthodes. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
+## 2026-12-30 · Après [CP-080](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235541394)
+
+- [#655](https://github.com/Patricked-code/MCP/pull/655) fusionnée, commit 4150827a6dcaf3524e6f27fc85bf3972ef2a4675, déployée. PCCPP et UNIMAP retrouvés sur le serveur.
+- Le propriétaire a donné dans la session de travail une autorisation durable de fusionner les PR admissibles de ce chantier, sous réserve des tests, de la CI, des revues, de la sécurité et de la non-régression. Les autres PR n’en relèvent pas.
+- Lot 01 : fiche des 38 tables non rapprochées et des preuves attendues. Reste la confirmation par l’autorité UTL, PR #372.
+- Lots 07 et 14 : recette automatique du parcours authentifié réussie en local. Lot 10 : cause de la clôture documentaire bloquée identifiée. Lot 15 : Rejoin liste les tâches natives dont l’intentKey porte l’identifiant exact du chantier, sans lever la réserve ni donner de droit. Lot 19 : 8 passages après push, aucun planifié.
+- Compléments [8235823682](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235823682) et [8236873001](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8236873001) réconciliés dans SOURCE_OF_TRUTH, TODO, EVIDENCE_INDEX et MEMORY. LOT-10 et LOT-11 restent requis hors des 18 opérations.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Transmettre la fiche des 38 tables à la PR #372 et recueillir la réponse. Relever les premiers passages planifiés de observe-osint-sources. Après déploiement, vérifier que Rejoin liste TASK-20261227-001 dans nativeTaskReferences, puis chercher les preuves de projet et de CUG. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
+## 2026-12-30 · PCCPP dans le cockpit
+
+- [#654](https://github.com/Patricked-code/MCP/pull/654) fusionnée sur accord du propriétaire, commit d0e3337d5f2e1b88fbc124df1815924f67923ab9.
+- `/cockpit/osint` affiche le principe PCCPP et la maturité de ses 7 exigences, lus dans INTENTIONS à la même révision que les travaux. Une source absente est signalée sans masquer les 18 travaux.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Après déploiement et reconnexion du connecteur MCP, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire, section PCCPP comprise. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
+
+## 2026-12-30 · Fusion de #651 et contrôle du lot 01
+
+- [#651](https://github.com/Patricked-code/MCP/pull/651) fusionnée sur accord du propriétaire, commit 5ce34e556e09e88596b2668c50dd0b6885b80980. CI et publication réussies. [Déploiement](https://github.com/Patricked-code/MCP/actions/runs/52836031262) : job `deploy` réussi. Rejoin sur le serveur non vérifié, session MCP coupée.
+- Lot 01 : dictionnaire contrôlé sur les données publiées, 41 tables cohérentes et une vide, 73 contre-exemples détectés. Le lot reste partiel, la confirmation UTL manque.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Appeler Rejoin sur le serveur avec les trois identifiants et faire la recette authentifiée de /cockpit/osint avec le propriétaire. Pour le lot 01, faire confirmer les correspondances par l’autorité UTL. Conserver les réserves 01, 03, 09, 15 et 19.
+
+## 2026-12-30 · Après la fusion de #650
+
+- [#650](https://github.com/Patricked-code/MCP/pull/650) fusionnée sur accord du propriétaire, commit b4db02cd9d177c8c17eade175577addca78b3655. [CI](https://github.com/Patricked-code/MCP/actions/runs/52832176295) et [publication](https://github.com/Patricked-code/MCP/actions/runs/52832176299) réussies. Premier passage de `observe-osint-sources` : 7 sources MATCH.
+- [Déploiement](https://github.com/Patricked-code/MCP/actions/runs/52832176330) : le job `deploy` a réussi. Le job `documentary-closure` a échoué avec DOCUMENTARY_CLOSURE_BLOCKED, même verdict que pour 025dd1f9. Détail des obligations non relu, artefact inaccessible depuis cette session.
+- En ligne sans connexion, `/cockpit/osint` redirige vers la page de connexion et refuse POST (404).
+- Le code de main exécuté hors serveur sur GitHub réel rend 14 documents, 18 travaux et CP-079. Le rendu du cockpit donne 18 lignes, 5 partielles, 13 réalisées, CCKM 1. Ce contrôle ne remplace ni l’appel Rejoin sur le serveur, ni la recette authentifiée du propriétaire. La session MCP a été coupée par le redéploiement.
+- [#651](https://github.com/Patricked-code/MCP/pull/651) rend PCCPP et UNIMAP résolvables. Même contrôle hors serveur réussi sur sa branche.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier le statut de #651 (réconciliation #652 intégrée). Après déploiement de #651, appeler Rejoin sur le serveur avec les trois identifiants, puis faire la recette authentifiée de /cockpit/osint avec le propriétaire. Reprendre ensuite le lot 01. Conserver les réserves 01, 03, 09, 15 et 19.
+
+## 2026-12-30 · [CP-078](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630)
+
+- 16:31 UTC. Inventaire 2086. GitHub, S1 et runtime alignés sur 025dd1f9c0576dca11796c31996a9b7e33518ff8. Rejoin PARTIAL, CP-077 reconnu, action de CP-077 non extraite, ancienne action locale #627, 14 documents et zéro travail documentaire avant correction. Trois attestations ouvertes. [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md).
+- [#615](https://github.com/Patricked-code/MCP/pull/615), [#627](https://github.com/Patricked-code/MCP/pull/627), [#631](https://github.com/Patricked-code/MCP/pull/631) et [#636](https://github.com/Patricked-code/MCP/pull/636) fusionnées. Les deux traces historiques [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) et [8103064461](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8103064461) ne décrivent pas la suite. Sélection E2 RESUME partielle. Branche mcp/osint-529-cockpit-continuity-20261230 et [PR #650](https://github.com/Patricked-code/MCP/pull/650) pour la correction. Aucune réattribution de tâche.
+- Observation bornée de l’extension au 30 décembre. [TASKS](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md) contient les 18 verdicts. Les 14 opérations héritées, la certification historique et les réserves de [TODO](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md) restent séparées.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Lire le dernier checkpoint de #529 et vérifier le statut de #650. Sur son dernier SHA contrôler CI, revue et publication si intégrée, puis Rejoin, recette cockpit et réserves 01, 03, 09, 15 et 19 selon TODO.
+
+## Historique conservé avant la réconciliation du 30 décembre
+
 > Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
 
 ## Progression
@@ -46,7 +108,7 @@ Le bloc du 19 décembre ci-dessus est conservé comme historique. La [PR #539](h
 - Le contrôle de [main b55d76f7](https://github.com/Patricked-code/MCP/commit/b55d76f7cbc9461b44e7a9f7df30c6b4db7f7113) a reconstitué la racine Git `529068f7e551571bc5ed111bf22e46971076f373` avec 1 142 fichiers, contre 1 093 pour la projection de source `9fb390c2`. Sept périmètres documentaires y sont qualifiés par chemins et empreintes. Cette couverture reste partielle.
 - Sur la projection, neuf empreintes concordent. Les 71 liens d’outils actualisés reproduisent exactement l’empreinte initiale. La fusion conserve 101 entrées historiques supplémentaires. Le contrôle local des octets enrichis a rétabli les dix empreintes sans modifier les données. Le graphe restitué est stable sur deux lectures, 72 208 entités et 76 848 relations. Ce résultat local ne certifie aucune nouvelle publication.
 
-NEXT_ACTION_CURRENT: Lire le dernier checkpoint vérifié de #529. Contrôler la revue et le SHA de #613 puis le raccordement des contrôles d’intégrité avant publication. Revalider sur la source exacte de main les dix empreintes, les recettes, la couverture du catalogue et les écarts de continuité. Conserver les réserves jusqu’aux preuves correspondantes.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Lire le dernier checkpoint vérifié de #529. Contrôler la revue et le SHA de #613 puis le raccordement des contrôles d’intégrité avant publication. Revalider sur la source exacte de main les dix empreintes, les recettes, la couverture du catalogue et les écarts de continuité. Conserver les réserves jusqu’aux preuves correspondantes.
 
 ## CP-070 — Maintenance de la projection et reprise du 27 décembre 2026
 
@@ -54,4 +116,4 @@ Les PR #613, #615, #616 et #626 ont été intégrées. Les dix empreintes de la 
 
 Le [rapport de clôture](https://github.com/Patricked-code/MCP/actions/runs/52180703769/job/161358608165) identifie deux lacunes locales parmi 22 obligations du dépôt. Les rubriques architecture et cartographie sont maintenant décrites dans les documents du chantier et référencées par DOCUMENT_AUTHORITIES. Cette correction ne valide pas les obligations des autres chantiers. [CP-070](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515) conserve la recette du candidat.
 
-NEXT_ACTION_CURRENT: Relire le dernier checkpoint de #529 et le statut de #627. Vérifier la révision publiée, les dix empreintes, les identifiants historiques, la stabilité de réingestion, le rapport documentaire et les attestations indépendantes avant toute certification supplémentaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Relire le dernier checkpoint de #529 et le statut de #627. Vérifier la révision publiée, les dix empreintes, les identifiants historiques, la stabilité de réingestion, le rapport documentaire et les attestations indépendantes avant toute certification supplémentaire.

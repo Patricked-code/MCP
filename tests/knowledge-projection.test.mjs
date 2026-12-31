@@ -715,7 +715,10 @@ test('#606 / #529: oversized artifact is denied distinctly from a digest mismatc
 
 import {linkMaintenance,extendReader,historicalCoverage,lookupHistoricalId} from '../scripts/knowledge-osint-maintenance.mjs';
 import {snapshot} from '../scripts/knowledge-osint-snapshot.mjs';
-import {execFileSync as gitRead} from 'node:child_process';
+import {execFileSync as gitRead,spawnSync} from 'node:child_process';
+import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const projectionRef=gitRead('git',['rev-parse','origin/mcp/state/current'],{encoding:'utf8'}).trim();
 const readDiscovery=name=>gitRead('git',['show',projectionRef+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:4*1024*1024});
 const currentExperience=()=>JSON.parse(readDiscovery('EXPERIENCE_PATHS.json'));
@@ -779,6 +782,63 @@ test('OSINT #529: standalone reader extension is repeatable and rejects unknown 
   assert.throws(()=>extendReader('unrecognized'),/READER_DRIFT/);
 });
 
+test('OSINT #529: every family has a method, every state answers to its French name',async()=>{
+  const exp=currentExperience();
+  linkMaintenance(exp);
+  const once=JSON.stringify(exp);
+  linkMaintenance(exp);
+  assert.equal(JSON.stringify(exp),once);
+  const r=exp.framework.identityAndTracking,relations=r.relationalModel.methodRelations;
+  assert.equal(relations.length,19);
+  for(const rel of relations){
+    assert.equal(rel.status,'CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF');
+    for(const k of ['familyIds','stateIds'])assert.equal(new Set(rel[k]).size,rel[k].length);
+  }
+  for(const f of r.interventionTaxonomy.families)assert.ok(relations.some(x=>x.familyIds.includes(f.id)),f.id);
+  const js=extendReader(readDiscovery('query.mjs'));
+  const {resolveKnowledgeDimension}=await import('data:text/javascript;base64,'+Buffer.from(js.replace(/if\(process\.argv\[1\][\s\S]*$/,'')).toString('base64'));
+  const oauth=exp.methods.find(m=>m.id==='OAUTH-CONTINUITY');
+  assert.equal(oauth.status,'HISTORICAL_DELIVERY_REPORTED','PR 207 is merged');
+  assert.ok(!oauth.steps.some(x=>x.startsWith('Reprendre la branche')),'no advice to resume a merged branch');
+  assert.match(oauth.limits,/non assimilable/);
+  const labels=new Set();
+  for(const s of r.logicalStates){
+    // The published reader test keeps STATE-14 without method: the gap is shown, never filled by guess.
+    assert.equal(relations.some(x=>x.stateIds.includes(s.id)),!s.id.endsWith('-STATE-14'),s.id);
+    assert.ok(s.labelFr,s.id);
+    labels.add(s.labelFr);
+    for(const q of [s.labelFr,s.labelFr.toUpperCase(),s.name,s.alias])
+      assert.deepEqual(resolveKnowledgeDimension(exp,q).states.map(x=>x.id),[s.id],q);
+  }
+  assert.equal(labels.size,24);
+  assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
+  assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
+  assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
+});
+
+test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'osint-next-'));
+  try{
+    const git={encoding:'utf8',maxBuffer:64*1024*1024};
+    for(const path of gitRead('git',['ls-tree','-r','--name-only',projectionRef,'knowledge/'],git).trim().split('\n')){
+      mkdirSync(join(dir,path,'..'),{recursive:true});
+      writeFileSync(join(dir,path),gitRead('git',['show',projectionRef+':'+path],git));
+    }
+    const out=name=>join(dir,'knowledge/discovery',name),exp=currentExperience();
+    linkMaintenance(exp);
+    const map=renderOsintMermaid(JSON.stringify(exp));
+    assert.equal(map.status,'OK');
+    writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
+    writeFileSync(out('query.mjs'),extendReader(readDiscovery('query.mjs')));
+    writeFileSync(out('OSINT_RELATIONS.mmd'),map.mermaid);
+    const env={...process.env};
+    delete env.NODE_TEST_CONTEXT;
+    const run=spawnSync(process.execPath,['--test',out('query.test.mjs')],{encoding:'utf8',env,timeout:120000});
+    assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
+    assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
 test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays unknown',()=>{
   const exp=currentExperience();
   linkMaintenance(exp);
@@ -832,4 +892,17 @@ test('OSINT CP-073: evidence stays scoped to the reviewed input and never replac
   assert.deepEqual(r.logicalLots,lots);
   assert.equal(exp.permissionsGranted,false);
   assert.equal(renderOsintMermaid(exp).status,'OK');
+});
+
+test('OSINT cockpit table agrees with the dated CP-073 cohort in the publication',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const exp=currentExperience();
+  applyCp073(exp,'8535c907134214a26f8c51a5f124ed766322ced1');
+  const g=exp.framework.identityAndTracking.relationalModel;
+  const id=g.rootId;
+  const tasks=readFileSync('docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__TASKS.md','utf8');
+  const lines=tasks.split(/\r?\n/).filter(s=>s.startsWith('| '+id+'-WORK-529-20261227-'));
+  assert.equal(lines.length,18);
+  assert.deepEqual(lines.sort(),g.work.filter(w=>w.cp073&&w.id.startsWith(id+'-WORK-529-20261227-'))
+    .map(w=>'| '+[w.id,w.action,w.status,w.acceptance,w.nextAction].join(' | ')+' |').sort());
 });

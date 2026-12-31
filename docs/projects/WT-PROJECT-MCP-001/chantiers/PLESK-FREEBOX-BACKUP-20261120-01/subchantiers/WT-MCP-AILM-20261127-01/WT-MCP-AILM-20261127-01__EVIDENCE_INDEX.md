@@ -1,0 +1,18 @@
+# WT-MCP-AILM-20261127-01 — EVIDENCE_INDEX
+
+> Sous-chantier AILM · Parent : `PLESK-FREEBOX-BACKUP-20261120-01` · Project UID : `WT-PROJECT-MCP-001` · Programme : `PB-AILM` · Autorité : [issue #492](https://github.com/Patricked-code/MCP/issues/492).
+> Projection documentaire : elle ne crée ni tâche, ni session, ni verrou, ni permission de production.
+
+| Preuve | Portée | Niveau |
+| --- | --- | --- |
+| [#493](https://github.com/Patricked-code/MCP/pull/493), [#495](https://github.com/Patricked-code/MCP/pull/495), [#497](https://github.com/Patricked-code/MCP/pull/497), [#498](https://github.com/Patricked-code/MCP/pull/498), [#500](https://github.com/Patricked-code/MCP/pull/500) | Socle AILM, 27/11/2026 | Fusionné |
+| [#515](https://github.com/Patricked-code/MCP/pull/515), [7449338284](https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284) | Fenêtre 01–05 UTC | Déployé, attesté le 06/12/2026 |
+| [#585](https://github.com/Patricked-code/MCP/pull/585), [#589](https://github.com/Patricked-code/MCP/pull/589), [#590](https://github.com/Patricked-code/MCP/pull/590), [#603](https://github.com/Patricked-code/MCP/pull/603) | Scripts, cockpit, classification, observabilité | Fusionné sur `main` |
+| [#604](https://github.com/Patricked-code/MCP/pull/604) | Rétention, exécuteur borné | **Hors `main`** |
+| [8234945705](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8234945705) | Prise en charge et état en direct | Observé le 30/12/2026 |
+| `tests/infrastructureLifecycleDockerInventory.test.ts`, `…DockerStorage.test.ts`, `…Service.test.ts` | Correctif AILM-01 | Testé, non déployé |
+| `tests/dockerImageLayering.test.ts`, mesure LAB et relevés S1 (D07) | Croissance disque par déploiement | Testé et mesuré, non déployé |
+| `tests/scriptCatalog.test.ts` | Intégrité du catalogue AILM-05 | Testé, non déployé |
+| `tests/missionContinuityTool.test.ts` | Résolution par le seul identifiant AILM | Testé sur les fichiers du dépôt |
+
+Preuves antérieures : [EVIDENCE_INDEX parent](../../PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md). Aucun gain d'espace, transfert ou restauration n'est attesté ici.

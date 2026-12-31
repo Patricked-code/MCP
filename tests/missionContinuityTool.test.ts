@@ -8,7 +8,8 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { recoverMissionFromGithub, applyObservedMissionLiveState } = await import('../src/tools/missionContinuity.js');
+const { recoverMissionFromGithub, applyObservedMissionLiveState, applyNativeTaskReferences,
+  applyProjectRegistryEvidence } = await import('../src/tools/missionContinuity.js');
 
 const SHA='7f0ae4d35daec8d85a430b5280abd16eda6a42c8';
 const P='WT-MCP-REGISTRY-RESOLUTION-20261121-01';
@@ -258,6 +259,54 @@ test('live state clears NOT_OBSERVED on readback, never promotes task or action 
   assert.equal(stale.automaticExecutionAuthorized,false);
 });
 
+test('native tasks naming the exact continuity are listed as declared references, never as a binding or a right',async()=>{
+  const result=await recoverMissionFromGithub(P,reader(),{observedAt:'2026-11-22T03:00:00.000Z'});
+  const task=(taskId:string,intentKey:string,more={})=>({taskId,intentKey,repository:'Patricked-code/MCP',
+    status:'READY',updatedAt:'2026-11-22T01:00:00.000Z',ownerGovernedSessionId:null as string|null,...more});
+  const key=P.toLowerCase();
+  const seen=applyNativeTaskReferences(result,[
+    task('TASK-20261122-001',key+':rec-03',{ownerGovernedSessionId:'41be8f93-f7ee-4a0f-95f8-4e5e8a7718a7'}),
+    task('TASK-20261122-002',key),
+    task('TASK-20261122-003',key+'-suite:rec'),
+    task('TASK-20261122-004','autre:'+key),
+    task('TASK-20261122-005',key+':rec',{repository:'Patricked-code/Autre'})
+  ]);
+  assert.equal(seen.nativeTaskReferences.status,'OBSERVED');
+  assert.deepEqual(seen.nativeTaskReferences.tasks.map(x=>[x.taskId,x.ownerPresent]),
+    [['TASK-20261122-001',true],['TASK-20261122-002',false]]);
+  assert.ok(!JSON.stringify(seen).includes('41be8f93'),'an owner session ID must not leak');
+  for(const x of [seen,applyNativeTaskReferences(result,[]),applyNativeTaskReferences(result,null)]){
+    assert.deepEqual(x.realTaskIds,[]);
+    assert.ok(x.missingAuthorities.includes('TASK_SCOPE_BINDINGS_NOT_ATTESTED'));
+    assert.equal(x.automaticExecutionAuthorized,false);
+  }
+  assert.equal(applyNativeTaskReferences(result,[]).nativeTaskReferences.status,'NONE_FOUND');
+  assert.equal(applyNativeTaskReferences(result,null).nativeTaskReferences.status,'QUEUE_NOT_OBSERVED');
+});
+
+test('project registry evidence explains the project reservation and never lifts it',()=>{
+  const result={projectUid:'WT-PROJECT-MCP-001',projectId:null,missingAuthorities:['PROJECT_BINDING_NOT_ATTESTED']};
+  const mapping=(repositoryId:string,mappingId:string)=>({mappingId,repositoryId,projectId:'p',projectUid:null,componentRole:null});
+  const project=(projectUid:string)=>({projectId:'x',projectUid});
+  const registry=(projects:{projectId:string;projectUid:string}[],more={})=>({available:true,
+    sourceSchemaVersion:1 as 1|2|null,digest:'d'.repeat(64) as string|null,projects,
+    mappings:[mapping('github:patricked-code/mcp','a'),mapping('github:Patricked-code/Autre','b')],...more});
+  const read=(value:Parameters<typeof applyProjectRegistryEvidence>[1])=>{
+    const x=applyProjectRegistryEvidence(result,value);
+    assert.deepEqual(x.missingAuthorities,['PROJECT_BINDING_NOT_ATTESTED']);
+    assert.equal(x.projectId,null);
+    return x.projectBindingEvidence;
+  };
+  const missing=read(registry([project('CS-AFRICAFUNDS-001')]));
+  assert.equal(missing.status,'PROJECT_RECORD_MISSING');
+  assert.equal(missing.repositoryMappings,1);
+  assert.equal(missing.registrySchemaVersion,1);
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001')])).status,'PROJECT_RECORD_FOUND_NOT_ATTESTED');
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001'),project('WT-PROJECT-MCP-001')])).status,'PROJECT_RECORD_AMBIGUOUS');
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001')],{available:false})).status,'REGISTRY_NOT_OBSERVED');
+  assert.equal(read(null).status,'REGISTRY_NOT_OBSERVED');
+});
+
 test('scoped SUIVI current action takes precedence over an older checkpoint declaration',async()=>{
   const checkpoint={
     id:7073160993,created_at:'2026-11-22T02:50:11Z',user:{login:'Patricked-code'},
@@ -472,9 +521,11 @@ test('actual registered MCP tool accepts the exact documentary selector via SDK 
 
 test('OSINT exact root reads #529 only and preserves declared claims and no grants',async()=>{
   const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
-  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__MISSION.md',content:'# OSINT'}];
+  const work=id+'-WORK-529-20261227-01';
+  const docs=[{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/'+id+'__TASKS.md',
+    content:['| '+work+' | Comparer |','| '+work+' | doublon |','| '+id+'-WORK-529-20261227-99 | interdit |'].join('\n')}];
   const upstream=reader(docs);
-  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\n**NEXT_ACTION_CURRENT** : certify publisher'};
+  const checkpoint={id:7859286576,created_at:'2026-12-19T02:29:50Z',user:{login:'Patricked-code'},body:'### Checkpoint — '+id+'\nNEXT_ACTION_CURRENT — certify publisher'};
   const calls:string[]=[];
   const scoped:GithubContinuityReader=async endpoint=>{
     calls.push(endpoint);
@@ -482,6 +533,9 @@ test('OSINT exact root reads #529 only and preserves declared claims and no gran
     return upstream(endpoint);
   };
   const result=await recoverMissionFromGithub(id,scoped,{observedAt:'2026-12-19T03:00:00Z'});
+  assert.deepEqual(result.workPackages.map(w=>w.id),[work]);
+  assert.equal(result.workPackages[0]?.classification,'DOCUMENTARY_ONLY');
+  assert.match(result.latestVerifiedCheckpoint?.documentaryNextAction??'',/certify publisher/);
   assert.equal(result.latestVerifiedCheckpoint?.id,'7859286576');
   assert.equal(result.checkpointHistory.length,1);
   assert.match(result.latestVerifiedCheckpoint?.source??'',/issues\/529#issuecomment-/);
@@ -735,4 +789,144 @@ test('#606 a declared issue keeps its own checkpoint URL without inheriting PR #
   assert.equal(result.latestVerifiedCheckpoint?.source, 'https://github.com/Patricked-code/MCP/issues/606#issuecomment-123');
   assert.equal(result.latestVerifiedCheckpoint?.claimsVerification, 'DECLARED');
   assert.equal(result.automaticExecutionAuthorized, false);
+});
+
+test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const {once}=await import('node:events');
+  const {default:express}=await import('express');
+  const {readOsintTasks}=await import('../src/tools/missionContinuity.js');
+  const {createCockpitRouter}=await import('../src/web/cockpitRoutes.js');
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const base='docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/';
+  const docs=readdirSync(base).filter(n=>n.endsWith('.md')).map(name=>({
+    path:base+name,content:readFileSync(base+name,'utf8')
+  }));
+  const upstream=reader(docs);
+  const scope:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/529/comments?')
+    ?{ok:true,status:200,json:[]}:upstream(endpoint);
+  const result=await recoverMissionFromGithub(id,scope);
+  assert.equal(result.documentationIndex.length,14);
+  assert.equal(result.workPackages.length,18);
+  assert.match(result.documentaryNextAction?.text??'',/NEXT_ACTION_CURRENT:/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  await assert.rejects(readOsintTasks(reader(docs,true)),/AUTHORITY_UNVERIFIED/);
+  let reads=0, allow=false, outage=false;
+  const app=express();
+  app.use(createCockpitRouter({
+    getInventory:async()=>null,
+    requireWebLogin:(_req,res,next)=>{if(allow)next();else res.sendStatus(401);},
+    getOsintTasks:async()=>{
+      reads++;
+      if(outage)throw Error('internal detail');
+      return readOsintTasks(async endpoint=>{
+        if(endpoint.includes('/contents/'))assert.ok(
+          ['TASKS','INTENTIONS'].some(t=>endpoint.endsWith('/'+id+'__'+t+'.md?ref='+SHA)),'unexpected document or revision');
+        return upstream(endpoint);
+      });
+    }
+  }));
+  const server=app.listen(0,'127.0.0.1');
+  try {
+    await once(server,'listening');
+    const address=server.address();
+    assert.ok(address&&typeof address!=='string');
+    const url='http://127.0.0.1:'+address.port+'/cockpit/osint';
+    assert.equal((await fetch(url)).status,401);
+    assert.equal(reads,0);
+    allow=true;
+    const ok=await fetch(url+'?q=CCKM&state=partial');
+    assert.equal(ok.status,200);
+    assert.match(ok.headers.get('cache-control')??'',/no-store/);
+    assert.match(ok.headers.get('content-security-policy')??'',/default-src 'none'/);
+    const page=await ok.text();
+    assert.match(page,/1 \/ 18 travaux/);
+    assert.match(page,/<details[^>]*id="pccpp"/);
+    assert.equal((await fetch(url,{method:'POST'})).status,404);
+    assert.equal(reads,1);
+    outage=true;
+    const bad=await fetch(url);
+    assert.equal(bad.status,503);
+    assert.doesNotMatch(await bad.text(),/internal detail/);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
+test('PCCPP and UNIMAP resolve to #529 with their own kind and authority, never as a chantier',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const id='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const base='docs/projects/WT-PROJECT-MCP-001/chantiers/'+id+'/';
+  const docs=readdirSync(base).filter(n=>n.endsWith('.md')).map(name=>({
+    path:base+name,content:readFileSync(base+name,'utf8')
+  }));
+  const upstream=reader(docs);
+  const scope:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/529/comments?')
+    ?{ok:true,status:200,json:[]}:upstream(endpoint);
+  for(const [alias,kind,authority] of [
+    ['WT-PRINCIPLE-PCCPP-001','PRINCIPLE','issues/529#issuecomment-8228531789'],
+    ['WT-OSINT-UNIMAP-20261228-01','COMPONENT','issues/633']
+  ] as const){
+    const r=await recoverMissionFromGithub(alias,scope);
+    assert.equal(r.continuityId,id);
+    assert.equal(r.requestedAlias?.id,alias);
+    assert.equal(r.requestedAlias?.kind,kind);
+    assert.equal(r.requestedAlias?.authority,'https://github.com/Patricked-code/MCP/'+authority);
+    assert.equal(r.requestedAlias?.verification,'DECLARED');
+    assert.match(r.requestedAlias?.source??'',/__CONTINUITY\.md#L\d+$/);
+    assert.equal(r.automaticExecutionAuthorized,false);
+    assert.deepEqual(r.realTaskIds,[]);
+  }
+  assert.equal((await recoverMissionFromGithub(id,scope)).requestedAlias,undefined);
+});
+
+test('alias qualification is optional and an unsafe authority is dropped, not returned',async()=>{
+  const make=(extra:string)=>reader([{path:'docs/projects/WT-PROJECT-MCP-001/chantiers/WT-TARGET-A-20261222-01/WT-TARGET-A-20261222-01__CONTINUITY.md',
+    content:'# C\n<!-- MCP_CONTINUITY_ALIAS_V1 {"canonical":"WT-TARGET-A-20261222-01","aliases":["PLAIN-ALIAS"]'+extra+'} -->\n'}]);
+  const plain=await recoverMissionFromGithub('PLAIN-ALIAS',make(''));
+  assert.equal(plain.requestedAlias?.id,'PLAIN-ALIAS');
+  assert.equal(plain.requestedAlias?.kind,null);
+  const bad=await recoverMissionFromGithub('PLAIN-ALIAS',
+    make(',"qualifications":[{"id":"PLAIN-ALIAS","kind":"PRINCIPLE","authority":"https://evil.example/x"}]'));
+  assert.equal(bad.requestedAlias?.kind,null);
+  assert.equal(bad.requestedAlias?.authority,null);
+});
+
+test('AILM resolves by its own identity from the committed dossier, under its PLESK parent',async()=>{
+  // The committed files, not fixtures: this fails if the dossier or its index entry disappears.
+  const {readFileSync}=await import('node:fs');
+  const parentId='PLESK-FREEBOX-BACKUP-20261120-01',ailm='WT-MCP-AILM-20261127-01';
+  const root='docs/projects/WT-PROJECT-MCP-001/chantiers/'+parentId+'/';
+  const inventory=JSON.parse(readFileSync('docs/governance/markdown-inventory.json','utf8')) as {entries:{path:string}[]};
+  const files=inventory.entries.filter(x=>x.path.startsWith(root)).map(x=>({path:x.path,content:readFileSync(x.path,'utf8')}));
+  const observedAt='2026-12-31T00:00:00.000Z';
+  const result=await recoverMissionFromGithub(ailm,reader(files),{observedAt});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.parentContinuityId,parentId);
+  assert.ok(!result.missingAuthorities.some(x=>x.startsWith('DOCUMENT_MISSING:')),result.missingAuthorities.join());
+  assert.ok(result.documentationIndex.every(x=>x.path.startsWith(root+'subchantiers/'+ailm+'/')));
+  assert.equal(result.inheritedDocumentationIndex.length,3);
+  assert.ok(result.historicalDecisions.length>0);
+  assert.match(result.documentaryNextAction?.text??'',/AILM/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  const parent=await recoverMissionFromGithub(parentId,reader(files),{observedAt});
+  assert.equal(parent.parentContinuityId,null);
+  assert.equal(parent.documentationIndex.length,14);
+  assert.ok(parent.documentationIndex.every(x=>!x.path.includes('/subchantiers/')));
+});
+
+test('the reader keeps the work rows when only the PCCPP source fails',async()=>{
+  const {readOsintTasks}=await import('../src/tools/missionContinuity.js');
+  const sha='a'.repeat(40),source='| tasks |\n';
+  const read=async(endpoint:string)=>{
+    if(endpoint.endsWith('/git/ref/heads/main'))return {ok:true,status:200,json:{object:{sha}}};
+    if(!endpoint.includes('/contents/'))return {ok:true,status:200,json:{private:false,id:1285534440,full_name:'Patricked-code/MCP'}};
+    if(endpoint.includes('__INTENTIONS'))return {ok:false,status:404,json:null};
+    const path=decodeURIComponent(endpoint.split('/contents/')[1]!.split('?')[0]!);
+    return {ok:true,status:200,json:{type:'file',path,sha,size:Buffer.byteLength(source),encoding:'base64',content:Buffer.from(source).toString('base64')}};
+  };
+  const doc=await readOsintTasks(read as Parameters<typeof readOsintTasks>[0]);
+  assert.equal(doc.text,source);
+  assert.equal(doc.intentions,null);
 });
