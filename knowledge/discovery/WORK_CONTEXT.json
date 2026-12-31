@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "815bbb86c8666776c256edda70d3071038419652",
+  "sourceCommit": "c170d858fa46cbea789b154f739db6295b232d10",
   "pullRequests": [
     {
       "number": 85,
@@ -477,27 +477,17 @@
       "state": "open",
       "head": "mcp/docs-reconcile-ebbb28b8c58f6208613228ff2eb4bbec3bf7363f",
       "headSha": "e102e8bc80f197884900cbc2154445114a2e69b1",
-      "updatedAt": "2026-12-31T06:37:29Z",
+      "updatedAt": "2026-12-31T07:08:10Z",
       "base": "main",
       "draft": false
-    },
-    {
-      "number": 682,
-      "title": "docs(osint): bilan sections 21-36 du mandat complementaire",
-      "state": "open",
-      "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "4d7c0d8d6db9c5a0141a1717f9e1d181a11265c4",
-      "updatedAt": "2026-12-31T06:54:21Z",
-      "base": "main",
-      "draft": true
     },
     {
       "number": 683,
       "title": "feat(ailm): contrôler les arguments typés du catalogue de scripts",
       "state": "open",
       "head": "claude/ailm-script-admission-179869914926458",
-      "headSha": "35fca93be2c837757d770946b34a5b49da758fed",
-      "updatedAt": "2026-12-31T06:52:08Z",
+      "headSha": "666ca3e1bba3e55171758a4f20f12cce582bd4f5",
+      "updatedAt": "2026-12-31T07:08:35Z",
       "base": "main",
       "draft": true
     },
@@ -513,13 +503,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2026-12-31T07:02:48Z"
+    "draftCount": 31,
+    "observedAt": "2026-12-31T07:11:57Z"
   }
 }
