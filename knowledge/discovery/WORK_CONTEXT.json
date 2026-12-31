@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "9912810cc3688d519077d3de50866aff0e741d32",
+  "sourceCommit": "14a7fadc61e6ccca4ab15f3d7f52b943546830ff",
   "pullRequests": [
     {
       "number": 85,
@@ -496,8 +496,8 @@
       "title": "feat(osint): §29 maillage confrontation — 42/42 entities, 20/20 relations",
       "state": "open",
       "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "be55a0d7d5643c2d960e1c5d7d4e2e031ed8a40f",
-      "updatedAt": "2026-12-31T07:39:19Z",
+      "headSha": "a23d24c391f40693e580e988acbd6f387cedd198",
+      "updatedAt": "2026-12-31T07:40:55Z",
       "base": "main",
       "draft": false
     }
@@ -510,6 +510,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2026-12-31T07:38:33Z"
+    "observedAt": "2026-12-31T07:46:24Z"
   }
 }
