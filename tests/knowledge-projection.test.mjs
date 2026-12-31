@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {TECHNICAL_SNAPSHOT_NOTICE,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -719,6 +719,7 @@ import {execFileSync as gitRead,spawnSync} from 'node:child_process';
 import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 const projectionRef=gitRead('git',['rev-parse','origin/mcp/state/current'],{encoding:'utf8'}).trim();
 const readDiscovery=name=>gitRead('git',['show',projectionRef+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:4*1024*1024});
 const currentExperience=()=>JSON.parse(readDiscovery('EXPERIENCE_PATHS.json'));
@@ -814,6 +815,131 @@ test('OSINT #529: every family has a method, every state answers to its French n
   assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
   assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
   assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
+});
+
+// Knowledge commit that first published both views, with the indexes they came from.
+const viewsOrigin='bee5f67dbe12ef18c3ff8e2a92aa5c2a4fbac9d9';
+const viewIndexes=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json'];
+const indexesAt=ref=>Object.fromEntries(viewIndexes.map(n=>[n,
+  gitRead('git',['show',ref+':knowledge/'+n],{encoding:'utf8',maxBuffer:64*1024*1024})]));
+
+test('OSINT #529: code views reproduce the first published files byte for byte',()=>{
+  const views=renderCodeViews(indexesAt(viewsOrigin));
+  assert.deepEqual(Object.keys(views).sort(),['discovery/GITHUB_CODE_ARCHITECTURE.md','discovery/MCP_SOURCE_TOOLS.md']);
+  for(const [name,body] of Object.entries(views)){
+    const first=gitRead('git',['show',viewsOrigin+':knowledge/'+name],{encoding:'utf8'});
+    assert.ok(body===first,name+' differs from its first publication');
+  }
+});
+
+test('OSINT #529: code views follow the current indexes, never an older source',async()=>{
+  const out=indexesAt(projectionRef),views=renderCodeViews(out);
+  const architecture=JSON.parse(out['ARCHITECTURE_INDEX.json']),profiles=JSON.parse(out['CAPABILITY_INDEX.json']).profiles;
+  for(const body of Object.values(views)){
+    const revisions=new Set(body.match(/\b[a-f0-9]{40}\b/g));
+    assert.deepEqual([...revisions],[architecture.sourceCommit]);
+  }
+  assert.match(views['discovery/GITHUB_CODE_ARCHITECTURE.md'],new RegExp('Source MCP - '+architecture.modules.length+' modules'));
+  for(const p of profiles)assert.match(views['discovery/MCP_SOURCE_TOOLS.md'],new RegExp(p.profile+' - '+p.tools.length+' outils'));
+  // Same graphs as the published reader command, so both stay one definition.
+  const dir=mkdtempSync(join(tmpdir(),'osint-views-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),readDiscovery('query.mjs'));
+    const reader=(await import(pathToFileURL(join(dir,'query.mjs')).href)).views({
+      ...Object.fromEntries(Object.entries(out).map(([k,v])=>[k,JSON.parse(v)])),'SOURCE_INDEX.json':{files:[]}});
+    const graphs=body=>[...body.matchAll(/```mermaid\n([\s\S]*?)\n```/g)].map(m=>m[1]);
+    assert.deepEqual(graphs(views['discovery/GITHUB_CODE_ARCHITECTURE.md']),reader.graphs.map(g=>g.lines.join('\n')));
+    assert.deepEqual(graphs(views['discovery/MCP_SOURCE_TOOLS.md']),reader.tools.map(g=>g.lines.join('\n')));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('OSINT #529: code views refuse indexes from two different sources',()=>{
+  const out=indexesAt(viewsOrigin),other=JSON.parse(out['CAPABILITY_INDEX.json']);
+  other.sourceCommit='c'.repeat(40);
+  assert.throws(()=>renderCodeViews({...out,'CAPABILITY_INDEX.json':JSON.stringify(other)}),/CODE_VIEWS_SOURCE_MISMATCH/);
+});
+
+const journalComment=(id,body,extra={})=>({id,body,created_at:'2026-12-22T0'+(id%10)+':00:00Z',user:{login:'Patricked-code'},author_association:'OWNER',...extra});
+const checkpointsOf=exp=>exp.framework.continuity.initialCheckpoints;
+
+test('OSINT #529: journal checkpoints join the register once, dated, without replacing curated ones',()=>{
+  const exp=currentExperience();checkpointsOf(exp).splice(0,Infinity,...checkpointsOf(exp).filter(c=>!c.kind));
+  const curated=structuredClone(checkpointsOf(exp)),root=exp.framework.continuityId;
+  const known=Number(curated.at(-1).evidence.split('-').at(-1));
+  const comments=[
+    journalComment(1003,'## CP-032 — Local "simulation" <b>\nDetails'),
+    journalComment(1000,'### '+root+' — CP-005 / structure'),
+    journalComment(1001,'**CP-017 — Post-correction**\n\nText'),
+    journalComment(1002,'## CP-032 — Reconciled catalog'),
+    journalComment(known,'## CP-004-E — already curated'),
+    journalComment(1004,'## ACK — reply to CP-024'),
+    journalComment(1005,'## CP-099 — outsider',{user:{login:'someone'},author_association:'NONE'}),
+    journalComment(1006,'## CP-087 · '+root+' · WT-PROJECT-MCP-001'),
+    journalComment(1007,null)
+  ];
+  linkJournalCheckpoints(exp,comments);
+  const all=checkpointsOf(exp),added=all.slice(curated.length);
+  assert.deepEqual(all.slice(0,curated.length),curated,'curated entries must survive');
+  assert.deepEqual(added.map(c=>c.id.slice(root.length+1)),['CP-005','CP-017','CP-032','CP-032-C1003','CP-087'],'both uses of a reused number are kept');
+  assert.deepEqual(added.map(c=>c.previous),[curated.at(-1).id,...added.slice(0,-1).map(c=>c.id)]);
+  assert.equal(added[3].event,'Local simulation b');
+  assert.equal(added[4].event,'Checkpoint du 2026-12-22');
+  assert.ok(added.every(c=>c.kind==='JOURNAL_TITLE_NOT_VERIFIED'&&c.evidence.startsWith('https://github.com/Patricked-code/MCP/issues/529#issuecomment-')));
+  const resume=exp.framework.identityAndTracking.resume,last=added.at(-1);
+  assert.deepEqual(resume.latestJournalCheckpoint,{id:last.id,evidence:last.evidence,recordedAt:last.recordedAt,status:last.kind});
+  assert.match(resume.latestVerifiedBeforeThisUpdate,/CP-004-E$/,'verified history is not rewritten');
+  const once=JSON.stringify(exp);linkJournalCheckpoints(exp,comments);
+  assert.equal(JSON.stringify(exp),once,'a second publication changes nothing');
+  assert.equal(renderOsintMermaid(once).status,'OK');
+});
+
+test('OSINT #529: an unreadable journal keeps the checkpoints already published',()=>{
+  const exp=currentExperience();linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);
+  const before=JSON.stringify(exp);
+  linkJournalCheckpoints(exp,null);linkJournalCheckpoints(exp,[]);
+  assert.equal(JSON.stringify(exp),before);
+});
+
+// Last knowledge commit where the relational guide was generated together with its register.
+const relationsOrigin='1f9978fc';
+const guideAt=(ref,name)=>gitRead('git',['show',ref+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:64*1024*1024});
+const blocks=body=>[...body.matchAll(/```mermaid\n([\s\S]*?)```/g)].map(m=>m[1]);
+const prose=body=>body.replace(/```mermaid\n[\s\S]*?```/g,'').replace(/\d+ nœuds · \d+ relations/g,'').replace(/\*\*\d+ nœuds, \d+ relations\*\*/g,'').replaceAll(TECHNICAL_SNAPSHOT_NOTICE,'');
+
+test('OSINT #529: the relational guide reproduces its original views byte for byte',()=>{
+  const first=guideAt(relationsOrigin,'OSINT_RELATIONS.md');
+  const map=renderOsintMermaid(guideAt(relationsOrigin,'EXPERIENCE_PATHS.json'));
+  assert.equal(map.status,'OK');
+  const merged=mergeOsintRelations(first,map);
+  // Only known difference: a later delivery labels the next checkpoint with its real action.
+  const [before,after]=['CP-004 - CP-004 recette et enrichissement / TO_DO',
+    'CP-004 - Recette Discovery native exacte, coordination CI/publisher avec propriétaire, ce / TO_DO'];
+  assert.equal(first.split(before).length,2);
+  assert.ok(merged.replaceAll(TECHNICAL_SNAPSHOT_NOTICE,'')===first.replace(before,after),'guide differs from its first generation');
+});
+
+test('OSINT #529: refreshed guide follows the register, keeps the written text and dates technical counts',async()=>{
+  const old=guideAt(relationsOrigin,'OSINT_RELATIONS.md'),exp=currentExperience();
+  linkMaintenance(exp);
+  const map=renderOsintMermaid(JSON.stringify(exp)),merged=mergeOsintRelations(old,map);
+  assert.equal(prose(merged),prose(old),'written text must survive');
+  assert.ok(merged.includes('**'+map.nodeCount+' nœuds, '+map.edgeCount+' relations**'));
+  assert.equal(merged.split(TECHNICAL_SNAPSHOT_NOTICE).length-1,3);
+  assert.equal(mergeOsintRelations(merged,map),merged,'a second publication changes nothing');
+  // One definition with the reader command.
+  const dir=mkdtempSync(join(tmpdir(),'osint-relations-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),extendReader(readDiscovery('query.mjs')));
+    const reader=(await import(pathToFileURL(join(dir,'query.mjs')).href)).osintRelations(exp);
+    assert.deepEqual(blocks(merged).slice(0,1+reader.views.length),[reader.erDiagram,...reader.views.map(v=>v.mermaid)]);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('OSINT #529: a guide whose sections moved is left untouched, never half refreshed',()=>{
+  const old=guideAt(relationsOrigin,'OSINT_RELATIONS.md'),map=renderOsintMermaid(guideAt(relationsOrigin,'EXPERIENCE_PATHS.json'));
+  assert.equal(mergeOsintRelations(old.replace('## États, méthodes, lots et familles','## Autre titre'),map),null);
+  assert.equal(mergeOsintRelations(old,{status:'FAILED'}),null);
+  assert.equal(mergeOsintRelations(null,map),null);
 });
 
 test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{

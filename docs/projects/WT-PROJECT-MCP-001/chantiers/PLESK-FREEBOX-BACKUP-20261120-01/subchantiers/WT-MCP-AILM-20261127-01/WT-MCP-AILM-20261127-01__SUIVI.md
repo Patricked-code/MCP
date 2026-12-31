@@ -52,4 +52,35 @@ Opération du propriétaire, pas de cette PR. Chiffres transmis par ChatGPT, non
 - Images : 287 → 127, environ 16,5 Gio gagnés ([8238925727](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)). Contrôle en direct à 00:06 UTC : 70 %, 23 Go disponibles, production saine sur `50d5a5d` ([8238849159](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238849159)).
 - **Écart de gouvernance** : ni l'externalisation ni la restauration identique n'étaient attestées avant la suppression, et le verrou partagé n'a pas été vérifié. L'archive conservée contient des métadonnées, pas des images restaurables. Cette opération ne certifie ni PRC17B ni AILM-09.
 
-NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.
+## PR #657 fusionnée, déployée et vérifiée — 31/12/2026
+
+Fusion autorisée par le propriétaire dans la session Claude Code. `main` `8d95004`, déploiement gouverné réussi, conteneur sain sur cette révision à 00:26 UTC.
+
+| Vérification en direct | Résultat |
+| --- | --- |
+| Inventaire Docker S1 et S2 | `OBSERVED` sur les deux hôtes |
+| Images téléchargées par empreinte | 1 sur S1, 2 sur S2 : c'est le cas que l'ancien lecteur refusait |
+| Images S1 (00:36 UTC) | 129, 10,22 Go, dont 87 issues du Governed Deploy ; 84 étiquettes de déploiement, 104 de retour arrière |
+| Premier déploiement après D07 | 125 Mo et 8 492 inodes, comme prévu |
+| Déploiement suivant (`fedb396`, documentaire) | 90 Ko et 14 inodes |
+| Reconnexion MCP | session Claude Code rétablie seule après deux redémarrages |
+| Rejoin par l'identifiant AILM | trouvé, 13 documents ; statut `PARTIAL` : journal de l'enfant et tâches non lus |
+
+**Limites** : le second déploiement ne changeait pas le code ; le LAB prévoit environ 7 Mo dans ce cas. La reconnexion de ChatGPT n'est pas observée. Le contrôle `documentary-closure` échoue sur les 12 derniers déploiements, donc avant cette PR ; le déploiement technique n'en dépend pas.
+
+## Identité des images et contrôle de l'espace — 31/12/2026
+
+D09, #663 : fusion autorisée par le propriétaire dans la session Claude Code, après avis favorable de ChatGPT ([8244678837](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8244678837)).
+
+| Vérification en direct (31/12/2026) | Résultat |
+| --- | --- |
+| Déploiement de #663, `c9574da8` | réussi ; conteneur sain ; environ 10 Mo et 730 inodes consommés |
+| Déploiement suivant, `b7780c15` : premier à passer par la phase `capacity` | réussi à 05:13 UTC ; conteneur sain |
+
+**Non observés** : un refus réel, un retour arrière réel et les valeurs écrites dans l'attestation, qu'aucun outil ne lit encore.
+
+## Inventaire des sauvegardes — 31/12/2026
+
+Candidat, non déployé : `backupStore` ([#669](https://github.com/Patricked-code/MCP/pull/669)). Il compte les fichiers du dossier Plesk par catégorie, sans renvoyer de nom. Il ne prouve ni une sauvegarde complète, ni une restauration. Un résultat à zéro ne vaut que pour ce dossier : il ne prouve pas l'absence de sauvegarde ailleurs, et `skippedEntries` limite la couverture.
+
+NEXT_ACTION: AILM-01 — décision du propriétaire sur #669, puis audit en direct des sauvegardes de S1 et S2 ; brancher la capacité Freebox dès que sa configuration privée est fournie.

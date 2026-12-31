@@ -1,6 +1,21 @@
 # SUIVI.md
 
-## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (candidat, non déployé)
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
+
+- Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.
+- Candidat : `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
+- Les volumes Docker sont déjà mesurés par `dockerStorage` : aucun sur S1, 6 sur S2 (4,83 Go).
+- **NEXT_ACTION** : revue et décision du propriétaire, puis audit en direct pour savoir si S1 et S2 ont des archives de sites récentes.
+
+## 2026-12-31 — AILM : #657 et #663 déployées et vérifiées
+
+- `main` `8d95004`, déploiement gouverné réussi. Inventaire Docker `OBSERVED` sur S1 et S2 ; S1 à 68 %, 25,4 Go libres. Le déploiement suivant n'a pris que 90 Ko.
+- Rejoin trouve `WT-MCP-AILM-20261127-01`. La session MCP de Claude Code se rétablit seule après un redémarrage.
+- #663 (D09), `main` `c9574da8` : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
+- `TASK-20261127-001` reste en cours : la capacité Freebox n'est pas observée. Aucun lot AILM certifié.
+- Premier déploiement avec ces contrôles : `b7780c15`, réussi à 05:13 UTC, 25 Go libres. Un refus et un retour arrière réels ne sont pas observés.
+
+## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (déployé le 31/12 par #657)
 
 - Sous-chantier `WT-MCP-AILM-20261127-01`, parent `PLESK-FREEBOX-BACKUP-20261120-01`, issue #492. Dossier de reprise : [SUIVI AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md).
 - Observé en direct à 21:15 UTC : S1 à 93 % d'octets (5,96 Go libres), S2 à 83 %. Inventaire Docker `INVENTORY_UNVERIFIED` sur les deux hôtes.
