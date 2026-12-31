@@ -2,11 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { once } from 'node:events';
 import express from 'express';
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { registerInfrastructureLifecycleTool } from '../src/tools/infrastructureLifecycle.js';
 import { createInfrastructureLifecycleRouter } from '../src/web/infrastructureLifecycle.js';
-import { runInfrastructureLifecycle } from '../src/infrastructureLifecycle/service.js';
+import { createInfrastructureLifecycleService, runInfrastructureLifecycle } from '../src/infrastructureLifecycle/service.js';
+import { parseDockerReferenceInventory } from '../src/infrastructureLifecycle/dockerInventory.js';
 
 test('AILM registers one typed read-only MCP tool and status matches shared service',async()=>{
   let config:any,handler:any,name:string|undefined;
@@ -42,5 +45,33 @@ test('AILM cockpit requires existing login, validates scope, escapes results and
     assert.match(response.headers.get('cache-control')??'',/no-store/);
     const html=await response.text();assert.match(html,/&lt;script&gt;/);assert.ok(html.includes('&lt;ScRiPt&gt;'));assert.equal(html.toLowerCase().includes('<script'),false);
     assert.match(html,/Programmation et exécution/);
+  }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
+});
+test('A real MCP client and the cockpit accept the extended Docker answers, with the published reason intact',async()=>{
+  const id='sha256:'+'a'.repeat(64);
+  const rows={s1:'short\tr\tt',s2:id+'\thello-world\t<none>\n'+id+'\twealthtech-mcp-ssh-bridge\tdeploy-'+'1'.repeat(40)};
+  const run=createInfrastructureLifecycleService(
+    async(host,target,kind)=>({host,target,kind,status:'UNVERIFIED',reason:'PROBE_UNAVAILABLE',writesPerformed:false}),
+    async()=>{throw Error('fixture');},()=>1,async host=>parseDockerReferenceInventory(rows[host],1));
+  const mcp=new McpServer({name:'ailm-fixture',version:'1'}),client=new Client({name:'ailm-client',version:'1'});
+  registerInfrastructureLifecycleTool(mcp,run);
+  const [a,b]=InMemoryTransport.createLinkedPair();
+  await Promise.all([mcp.connect(a),client.connect(b)]);
+  try{
+    // No output schema is published: a client has no contract that forbids added fields.
+    assert.equal((await client.listTools()).tools[0]!.outputSchema,undefined);
+    const answer=await client.callTool({name:'mcp_infrastructure_lifecycle',arguments:{scope:'all',operation:'audit'}});
+    const [s1,s2]=JSON.parse((answer.content as {text:string}[])[0]!.text).observations;
+    assert.deepEqual(s1.dockerReferences,{status:'UNVERIFIED',reason:'INVENTORY_UNVERIFIED',detail:'MALFORMED_ROW',writesPerformed:false});
+    assert.equal(s2.dockerReferences.status,'OBSERVED');
+    assert.equal(s2.dockerReferences.digestOnlyReferences,1);
+    assert.equal(s2.dockerReferences.governedDeploy.deployReferences,1);
+  }finally{await client.close();await mcp.close();}
+  const app=express();app.use(createInfrastructureLifecycleRouter((_req,_res,next)=>next(),run));
+  const server=app.listen(0,'127.0.0.1');
+  try{
+    await once(server,'listening');const addr=server.address();if(!addr||typeof addr==='string')throw Error('fixture');
+    const html=await (await fetch('http://127.0.0.1:'+addr.port+'/infrastructure-maintenance?scope=all&operation=audit')).text();
+    assert.match(html,/INVENTORY_UNVERIFIED/);assert.match(html,/MALFORMED_ROW/);assert.match(html,/digestOnlyReferences/);
   }finally{await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
 });

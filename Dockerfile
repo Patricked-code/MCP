@@ -1,7 +1,4 @@
 FROM node:20-alpine
-ARG GIT_REVISION=unknown
-LABEL org.opencontainers.image.source="https://github.com/Patricked-code/MCP"
-LABEL org.opencontainers.image.revision="${GIT_REVISION}"
 WORKDIR /app
 RUN apk add --no-cache openssh-client bash
 COPY package*.json ./
@@ -16,6 +13,10 @@ COPY scripts/program-backlog-convergence-lib.mjs ./scripts/program-backlog-conve
 COPY src ./src
 COPY capsules/grt-repository-creation/src ./capsules/grt-repository-creation/src
 RUN npm run build
+# Keep the revision last: declared earlier, it rebuilds and stores every layer at each deploy.
+ARG GIT_REVISION=unknown
+LABEL org.opencontainers.image.source="https://github.com/Patricked-code/MCP"
+LABEL org.opencontainers.image.revision="${GIT_REVISION}"
 ENV NODE_ENV=production
 EXPOSE 8787
 CMD ["node", "dist/src/index.js"]

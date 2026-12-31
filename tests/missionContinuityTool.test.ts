@@ -869,6 +869,29 @@ test('alias qualification is optional and an unsafe authority is dropped, not re
   assert.equal(bad.requestedAlias?.authority,null);
 });
 
+test('AILM resolves by its own identity from the committed dossier, under its PLESK parent',async()=>{
+  // The committed files, not fixtures: this fails if the dossier or its index entry disappears.
+  const {readFileSync}=await import('node:fs');
+  const parentId='PLESK-FREEBOX-BACKUP-20261120-01',ailm='WT-MCP-AILM-20261127-01';
+  const root='docs/projects/WT-PROJECT-MCP-001/chantiers/'+parentId+'/';
+  const inventory=JSON.parse(readFileSync('docs/governance/markdown-inventory.json','utf8')) as {entries:{path:string}[]};
+  const files=inventory.entries.filter(x=>x.path.startsWith(root)).map(x=>({path:x.path,content:readFileSync(x.path,'utf8')}));
+  const observedAt='2026-12-31T00:00:00.000Z';
+  const result=await recoverMissionFromGithub(ailm,reader(files),{observedAt});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.parentContinuityId,parentId);
+  assert.ok(!result.missingAuthorities.some(x=>x.startsWith('DOCUMENT_MISSING:')),result.missingAuthorities.join());
+  assert.ok(result.documentationIndex.every(x=>x.path.startsWith(root+'subchantiers/'+ailm+'/')));
+  assert.equal(result.inheritedDocumentationIndex.length,3);
+  assert.ok(result.historicalDecisions.length>0);
+  assert.match(result.documentaryNextAction?.text??'',/AILM/);
+  assert.equal(result.automaticExecutionAuthorized,false);
+  const parent=await recoverMissionFromGithub(parentId,reader(files),{observedAt});
+  assert.equal(parent.parentContinuityId,null);
+  assert.equal(parent.documentationIndex.length,14);
+  assert.ok(parent.documentationIndex.every(x=>!x.path.includes('/subchantiers/')));
+});
+
 test('the reader keeps the work rows when only the PCCPP source fails',async()=>{
   const {readOsintTasks}=await import('../src/tools/missionContinuity.js');
   const sha='a'.repeat(40),source='| tasks |\n';

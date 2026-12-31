@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 import { createHash } from 'node:crypto';
 import {
   createScriptCandidateEntry, addToCatalog, lookupCandidate,
-  validateCatalog, computeCatalogDigest, validateScriptArguments,
+  validateCatalog, computeCatalogDigest, validateScriptArguments, catalogVerifiedScript,
   type ScriptArgument, type ScriptCatalog, type ScriptCandidateEntry
 } from '../src/infrastructureLifecycle/scriptCatalog.js';
 
@@ -136,5 +136,61 @@ describe('TB-W3-AILM-05: versioned script catalog', () => {
     const result = addToCatalog(tampered, otherEntry);
     assert.ok(!result.ok);
     assert.equal(result.reason, 'CATALOG_DIGEST_MISMATCH');
+  });
+});
+
+describe('TB-W3-AILM-05: catalog integrity and verified admission', () => {
+  test('any change to a cataloged entry breaks the catalog digest', () => {
+    const r = createScriptCandidateEntry('v1', candidate, 'PRC17A', args, 50, false, false, fixedNow);
+    assert.ok(r.ok);
+    const changes: Partial<ScriptCandidateEntry>[] = [
+      { sourcePath: 'scripts/other.sh' }, { bytes: 51 }, { syntaxVerified: true }, { sourceVerified: true },
+      { catalogedAt: '2026-12-30T00:00:00.000Z' }, { arguments: [] },
+      { arguments: [{ ...args[0]!, required: false }, args[1]!] }
+    ];
+    for (const change of changes) {
+      const check = validateCatalog({ ...r.catalog, entries: [{ ...r.entry, ...change }] });
+      assert.deepEqual(check, { valid: false, reason: 'CATALOG_DIGEST_MISMATCH' }, JSON.stringify(change));
+    }
+  });
+
+  test('digest survives a JSON round trip with reordered keys', () => {
+    const r = createScriptCandidateEntry('v1', candidate, 'PRC17A', args, 50, true, true, fixedNow);
+    assert.ok(r.ok);
+    const reordered = Object.fromEntries(Object.entries(r.entry).reverse());
+    assert.ok(validateCatalog(JSON.parse(JSON.stringify({ ...r.catalog, entries: [reordered] }))).valid);
+  });
+
+  // Same endpoints as infrastructureLifecycleScriptRevision.test.ts, real admission code.
+  const source = Buffer.from('#!/bin/bash\nexit 0\n');
+  const path = 'scripts/fixture-maintenance.sh';
+  const blob = createHash('sha1').update('blob ' + source.length + '\0').update(source).digest('hex');
+  const verified = { revision, sourcePath: path, sha256: createHash('sha256').update(source).digest('hex') };
+  const read = async (endpoint: string) => {
+    const ok = (json: unknown) => ({ ok: true, status: 200, json });
+    if (endpoint.includes('/branches/')) return ok({ commit: { sha: revision } });
+    if (endpoint.includes('/check-runs?')) return ok({ total_count: 1, check_runs: [
+      { name: 'validate', head_sha: revision, status: 'completed', conclusion: 'success' }] });
+    if (endpoint.endsWith('/status')) return ok({ state: 'pending', total_count: 0 });
+    if (endpoint.includes('/git/trees/')) return ok({ truncated: false, tree: [{ path, type: 'blob', mode: '100755', sha: blob }] });
+    if (endpoint.includes('/contents/')) return ok({ type: 'file', path, encoding: 'base64', size: source.length, content: source.toString('base64'), sha: blob });
+    throw Error('unexpected endpoint');
+  };
+
+  test('verified entry takes size and verification from the admitted source, not the caller', async () => {
+    const r = await catalogVerifiedScript('PRC17A-v1', verified, 'PRC17A', args, read, undefined, fixedNow);
+    assert.ok(r.ok);
+    assert.equal(r.entry.bytes, source.length);
+    assert.equal(r.entry.sourceVerified, true);
+    assert.equal(r.entry.syntaxVerified, true);
+    assert.equal(r.entry.executionAuthorized, false);
+    assert.ok(validateCatalog(r.catalog).valid);
+  });
+
+  test('unverified source or syntax never enters the catalog', async () => {
+    assert.deepEqual(await catalogVerifiedScript('v1', { ...verified, sha256 }, 'PRC17A', args, read),
+      { ok: false, reason: 'SCRIPT_SOURCE_DIGEST_MISMATCH' });
+    assert.deepEqual(await catalogVerifiedScript('v1', verified, 'PRC17A', args, read, async () => false),
+      { ok: false, reason: 'SCRIPT_SYNTAX_NOT_VERIFIED' });
   });
 });
