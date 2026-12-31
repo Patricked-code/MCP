@@ -135,6 +135,19 @@ function independentIntegrityKey(value: Uint8Array): Buffer {
   return key;
 }
 
+type KeyFailure = 'MISSING' | 'UNREADABLE' | 'SYMLINK' | 'TYPE' | 'SIZE' | 'MODE' | 'MATERIAL' | 'IO';
+
+class RefreshKeyError extends Error {
+  constructor(readonly category: KeyFailure) {
+    super('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+  }
+}
+
+// Only closed, non-secret categories may reach the server startup log.
+export function refreshStartupFailure(error: unknown): string {
+  return error instanceof RefreshKeyError ? error.category : 'SERVICE_INIT';
+}
+
 /** Bounded local secret read; no raw token or secret is placed in the grant store. */
 export function loadOAuthRefreshIntegrityKey(
   filePath=DEFAULT_OAUTH_REFRESH_INTEGRITY_KEY_PATH
@@ -143,9 +156,9 @@ export function loadOAuthRefreshIntegrityKey(
   try{
     fd=openSync(filePath,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
     const info=fstatSync(fd);
-    if(!info.isFile()||info.size!==INTEGRITY_KEY_BYTES
-      || ![0o400,0o600].includes(info.mode&0o777))
-      throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+    if (!info.isFile()) throw new RefreshKeyError('TYPE');
+    if (info.size !== INTEGRITY_KEY_BYTES) throw new RefreshKeyError('SIZE');
+    if (![0o400,0o600].includes(info.mode & 0o777)) throw new RefreshKeyError('MODE');
     const key=Buffer.alloc(INTEGRITY_KEY_BYTES);
     let offset=0;
     while(offset<key.length){
@@ -155,9 +168,15 @@ export function loadOAuthRefreshIntegrityKey(
     }
     if(readSync(fd,Buffer.alloc(1),0,1,INTEGRITY_KEY_BYTES)!==0)
       throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
-    return independentIntegrityKey(key);
-  }catch{
-    throw new Error('OAUTH_REFRESH_INTEGRITY_KEY_UNAVAILABLE');
+    try { return independentIntegrityKey(key); }
+    catch { throw new RefreshKeyError('MATERIAL'); }
+  } catch (error) {
+    if (error instanceof RefreshKeyError) throw error;
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') throw new RefreshKeyError('MISSING');
+    if (code === 'EACCES' || code === 'EPERM') throw new RefreshKeyError('UNREADABLE');
+    if (code === 'ELOOP') throw new RefreshKeyError('SYMLINK');
+    throw new RefreshKeyError('IO');
   }finally{
     if(fd!==undefined)closeSync(fd);
   }

@@ -54,4 +54,4 @@ Référence de départ [CP-078](https://github.com/Patricked-code/MCP/issues/529
 - [x] LOT-17 : réingestion stable et propagation contrôlées, tests knowledge-projection
 - [ ] LOT-18 certification terminale : matrice complète
 - [ ] LOT-19 maintenance permanente : lien publisher
-- [ ] Sections 21-36 du mandat : traçabilité et capitalisation
+- [ ] Sections 21-36 du mandat : traçabilité et capitalisation. Ligne ajoutée par la PR #540 sans source. Aucun des 335 textes relus le 31 décembre ne contient ces sections, texte à fournir par l’auteur

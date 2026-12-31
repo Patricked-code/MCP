@@ -2,6 +2,10 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## Discovery · contrôle avant publication
+
+Le test du lecteur publié, `knowledge/discovery/query.test.mjs`, vit sur la branche mcp/state/current. La CI ne l’exécutait pas : un lien de méthode ajouté à STATE-14 l’aurait fait échouer après publication (#662, lien retiré à temps). `tests/knowledge-projection.test.mjs` simule désormais la publication suivante et exécute ce test. STATE-14 reste volontairement sans méthode.
+
 ## Acquis et erreurs à ne pas reproduire
 
 [CP-003-B](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809) fixe l’autonomie. [72 opérations](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796168993) documente le rejeu du patch historique. [CP-046](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943622677) conserve TC-35. [Bilan historique](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7950157161) rapporte 34 tests sur 35 et une réserve TC-20. Les 60 critères sur 61 rapportés dans [l’audit](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8159774412) n’établissent aucun taux actuel.
