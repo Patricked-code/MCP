@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-31 — AILM : le déploiement atteste ses images et contrôle l'espace libre (#492)
+
+**Décision** : le Governed Deploy enregistre l'identité des images et refuse de construire sous 2 Gio ou 50 000 inodes libres (D09). Contrepartie : un disque plein bloque aussi un correctif urgent jusqu'à libération d'espace autorisée.
+
 ## 2026-12-30 — AILM : dossier enfant natif, aucun second registre (#492)
 
 **Décision, image du MCP** : `ARG GIT_REVISION` est déclaré en dernier dans le `Dockerfile` ; déclaré avant `npm install`, il recréait toute la couche de dépendances sur S1 à chaque déploiement. Contrepartie : les paquets ne sont plus rafraîchis à chaque déploiement (D07).

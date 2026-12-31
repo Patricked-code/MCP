@@ -4,7 +4,13 @@
 
 - `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers du dossier de sauvegarde configuré dans Plesk, par catégorie, avec taille logique et dates de modification, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.
 
-## 2026-12-30 — AILM-01 : inventaire et stockage Docker (#492, candidat non déployé)
+## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, déployé le 31/12 par #663)
+
+- Governed Deploy : l'attestation S1 ajoute `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`.
+- Governed Deploy : un retour arrière n'est déclaré réussi que si l'image précédente tourne réellement.
+- Governed Deploy : nouvelle phase `capacity`. Sous 2 Gio ou 50 000 inodes libres (dossier réel de Docker, dépôt, déploiements), ou sans mesure lisible, le déploiement s'arrête avant d'avancer le dépôt, de construire ou de redémarrer.
+
+## 2026-12-30 — AILM-01 : inventaire et stockage Docker (#492, déployé le 31/12 par #657)
 
 - `mcp_infrastructure_lifecycle` : ajoute `dockerStorage` par hôte (`docker system df`) ainsi que `digestOnlyReferences` et `governedDeploy` dans `dockerReferences`.
 - Corrige l'inventaire Docker : les images téléchargées par empreinte sont acceptées, la limite passe de 100 à 200 ko. Le motif `INVENTORY_UNVERIFIED` est conservé ; un champ facultatif `detail` donne la cause : `MALFORMED_ROW`, `OUTPUT_TRUNCATED` ou `ROW_LIMIT_EXCEEDED`.
