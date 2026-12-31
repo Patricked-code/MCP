@@ -88,6 +88,15 @@ function linkDimensions(r,g){
   }
 }
 
+// PR 207 was merged on 2026-12-23 (1d6cce16): its branch is no longer to be resumed.
+function actualizeOauth(methods=[]){
+  const m=methods.find(x=>x.id==='OAUTH-CONTINUITY');
+  if(m?.status!=='HISTORICAL_CANDIDATE_REPORTED')return;
+  check(m.prNumbers?.join()==='207'&&m.steps?.[0]?.startsWith('Reprendre la branche'),'OAUTH_METHOD');
+  m.status='HISTORICAL_DELIVERY_REPORTED';
+  m.steps=['Partir du code de #207 fusionné dans main, sans reprendre son ancienne branche.',...m.steps.slice(1)];
+}
+
 export function linkMaintenance(exp){
   const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
   if(g?.rootId!==root)return;
@@ -128,6 +137,7 @@ export function linkMaintenance(exp){
     r.resume.nextAction='20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 et leurs preuves avant toute nouvelle certification.';
   }
   linkDimensions(r,g);
+  actualizeOauth(exp.methods);
   r.lotEnrichmentPerformed=true;
 }
 

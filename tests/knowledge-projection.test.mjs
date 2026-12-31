@@ -794,6 +794,10 @@ test('OSINT #529: every state and family has a method and answers to its French 
   for(const f of r.interventionTaxonomy.families)assert.ok(relations.some(x=>x.familyIds.includes(f.id)),f.id);
   const js=extendReader(readDiscovery('query.mjs'));
   const {resolveKnowledgeDimension}=await import('data:text/javascript;base64,'+Buffer.from(js.replace(/if\(process\.argv\[1\][\s\S]*$/,'')).toString('base64'));
+  const oauth=exp.methods.find(m=>m.id==='OAUTH-CONTINUITY');
+  assert.equal(oauth.status,'HISTORICAL_DELIVERY_REPORTED','PR 207 is merged');
+  assert.ok(!oauth.steps.some(x=>x.startsWith('Reprendre la branche')),'no advice to resume a merged branch');
+  assert.match(oauth.limits,/non assimilable/);
   const labels=new Set();
   for(const s of r.logicalStates){
     assert.ok(relations.some(x=>x.stateIds.includes(s.id)),s.id);

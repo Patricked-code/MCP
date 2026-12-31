@@ -26,6 +26,8 @@
 | --- | --- | --- | --- |
 | 03 | Restauration isolée de mcp/state/current, révision 162b85e1c0379fc070e79fc27ab5d0d33c768b87 | Deux copies identiques, 21 fichiers, altérations refusées, 40 tests | Ne couvre pas les données de S1 et S2 suivies par #617 |
 | 08 | Méthodes et noms français des dimensions | 40 familles et 24 états reliés à une méthode, 24 noms français résolus | Liens candidats, sans preuve sémantique |
+| 07 | 19 méthodes confrontées au dépôt et à GitHub | Aucun fichier cité absent de main. Toutes les PR des méthodes déclarées livrées sont fusionnées. OAUTH-CONTINUITY actualisée, #207 étant fusionnée depuis le 23 décembre. CAPABILITY-QUEUE et GD-U s’appuient sur des PR ouvertes, AGENT-BUS sur deux PR ouvertes et une fusionnée | Existence et livraison contrôlées, efficacité des méthodes non rejouée |
+| 07, 08, 16 | Recherche des 29 sujets dans 335 textes de #441, #529, #552, #613, #627, #631 et #633 | Total cité pour la première fois dans l’audit 8159774412, sans énumération ni liste numérotée ou à puces de 29 éléments | Nombre non sourcé, aucune liste inventée |
 | 09 | Empreintes de contrat de #514 et du catalogue publié | 170 identiques, 2 modifiées, 8 sans référence, 66 postérieures | Sans raccordement privé à #555 |
 | 10, 11 | Catalogue servi et publié au commit 8d95004e | 246 contrats identiques | Relevé ponctuel |
 | 15 | GitRegistry, empreinte 811c0d65835f31976616ea8d5742223da2706859489cfdf0e1478c5e40efc8fa | Aucune fiche pour WT-PROJECT-MCP-001 | Réserve maintenue |
