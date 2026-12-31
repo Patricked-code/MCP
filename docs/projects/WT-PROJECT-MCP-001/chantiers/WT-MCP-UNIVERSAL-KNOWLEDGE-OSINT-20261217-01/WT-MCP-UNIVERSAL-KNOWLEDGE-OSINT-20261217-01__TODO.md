@@ -61,7 +61,8 @@ Référence de départ [CP-078](https://github.com/Patricked-code/MCP/issues/529
 - [x] Découverte historique depuis CP-003 dans les deux sens, voir DOCUMENT_AUTHORITIES.
 - [x] Checkpoints de #529 ajoutés au registre, confirmé sur la publication de 4c766e1a : 107 checkpoints, 941 nœuds, 1 854 relations.
 - [x] Reprise publiée reliée au dernier checkpoint de #529. Confirmé sur la publication de c7fb94b3.
-- [ ] 07 et 17 · Points d’entrée par checkpoint, PR et commit : vérifier sur la première publication après fusion, avec une requête témoin.
+- [x] 07 et 17 · Points d’entrée par checkpoint, PR et commit : vérifiés sur la publication 916a149b, avec requêtes témoins.
+- [ ] 07 et 17 · Point d’entrée par nom de fonction (test G) : vérifier sur la première publication après fusion.
 - [ ] Identifiant WT-MCP-URHKD-20261231-01 : obtenir la confirmation directe du propriétaire avant toute inscription. Rapprocher ensuite les 14 domaines du [commentaire 8245999726](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245999726) des lots existants.
 - [x] Fondations documentaires de juillet à novembre 2026 retrouvées, voir DOCUMENT_AUTHORITIES.
 - [ ] Fondations documentaires : comparer les 10 fichiers memory/ et 9 fichiers agents/ recommandés aux registres actuels, avec leurs autorités. Obtenir une correction ou une équivalence déclarée pour les 23 écarts.
