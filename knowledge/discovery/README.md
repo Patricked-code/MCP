@@ -199,9 +199,9 @@ Ce résultat n'accorde aucun droit. Ne pas enregistrer de données live dans ce 
 - 20 lots avec critères de certification (19/20 PASS / 1 PARTIAL, 20/20 certifiés)
 - 24 dimensions de connaissance
 - 19 méthodes capitalisées
-- 49 PR ouvertes observées
+- 48 PR ouvertes observées
 - 245 outils MCP référencés
-- 1190 fichiers indexés
+- 1191 fichiers indexés
 
 ## Reprise par ID
 

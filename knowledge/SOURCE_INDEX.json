@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "383e8afaf9a037bc6aba68a99a6ee528ce7a4067",
-  "sourceTree": "fbd907419f2a7b070088836b0ff63f748c356c67",
+  "sourceCommit": "c9574da84db3d4ad9edda97ce2d6dd25ac598bd8",
+  "sourceTree": "0af4115a7e8187252b2d1c9b54a61bf315c415fb",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "3b27469d32caa06e015bd19ed3c63013c5d3a645",
+      "sha": "7ef1e442a216e6e437c3408d7f2d41e4bf82d173",
       "mode": "100644",
-      "size": 160451
+      "size": 161044
     },
     {
       "path": "CLAUDE.md",
@@ -280,9 +280,9 @@
     },
     {
       "path": "DECISIONS_LOG.md",
-      "sha": "d1856e976a5a96dabeadb7931af2dc88d04590cc",
+      "sha": "6a93f71657d9d8dfbd39a6527f487575d9bf7947",
       "mode": "100644",
-      "size": 232217
+      "size": 232555
     },
     {
       "path": "DEPLOYMENT_PRODUCTION.md",
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "03d712f6a7bcf74101487649bd4a73e8db0a61ad",
+      "sha": "fa880fc5abe72789235f0f81708ae84e8feb4be4",
       "mode": "100644",
-      "size": 354851
+      "size": 355609
     },
     {
       "path": "TASKS.md",
@@ -2080,9 +2080,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__AGENTS.md",
-      "sha": "d0770573069a1ae619d7434dacc1947c1175ba81",
+      "sha": "c69fb290afe0515374caef62f4e85f6916d4584c",
       "mode": "100644",
-      "size": 3828
+      "size": 3853
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__ARCHITECTURE.md",
@@ -2104,15 +2104,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__DECISIONS.md",
-      "sha": "aca7b18b39dea71983127a7ec2e93c19c9f6ac3e",
+      "sha": "13abb82a04a769b9339361376fb8fdffd4bb48a8",
       "mode": "100644",
-      "size": 7474
+      "size": 9249
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md",
-      "sha": "76d11c87ee60dc77c91a3c0560eb5080beaf5daf",
+      "sha": "d6586f7e7f3a05fdaaae0205046049656548cf25",
       "mode": "100644",
-      "size": 2189
+      "size": 2349
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md",
@@ -2140,21 +2140,21 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md",
-      "sha": "a0d23b09a6e554fa3f0b05d17853d7dd23337dd9",
+      "sha": "5ea8f001e747a148fa86850ab8cf60c2f8fd063f",
       "mode": "100644",
-      "size": 5252
+      "size": 6525
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TASKS.md",
-      "sha": "37fd8312220cc2212a36b0891d46179bfc06d055",
+      "sha": "fb9cee725d53a310d43f7ef9b27278b013153ca9",
       "mode": "100644",
-      "size": 776
+      "size": 854
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TODO.md",
-      "sha": "d17410c1c6018ba0a2b282b2c75517242dfcfcb2",
+      "sha": "1ed928cc5a6c20cbf7f9cb9a07905f03802c2b4b",
       "mode": "100644",
-      "size": 2257
+      "size": 2116
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
@@ -3658,9 +3658,9 @@
     },
     {
       "path": "src/deploy/s1Deploy.ts",
-      "sha": "cccb29bf435250eb47e6b2e8b969cac2a4541fa9",
+      "sha": "c9d71f17933c6abb5a4b99523722b4acb58cd499",
       "mode": "100644",
-      "size": 19994
+      "size": 23411
     },
     {
       "path": "src/evidence/gitRegistryReadinessProbe.ts",
@@ -6895,6 +6895,12 @@
       "sha": "158a6c3f5b61e184820bf68c208c49017ef54a0e",
       "mode": "100644",
       "size": 9021
+    },
+    {
+      "path": "tests/s1DeployImageIdentity.test.ts",
+      "sha": "dfd990734562a808c359ab95d92731deeeb378af",
+      "mode": "100644",
+      "size": 8743
     },
     {
       "path": "tests/s2CredentialRouteProbe.test.ts",

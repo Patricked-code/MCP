@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "383e8afaf9a037bc6aba68a99a6ee528ce7a4067",
+  "sourceCommit": "c9574da84db3d4ad9edda97ce2d6dd25ac598bd8",
   "pullRequests": [
     {
       "number": 85,
@@ -467,17 +467,7 @@
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
       "headSha": "906973e6dddb39f1de9ca5cbf903ff8be1c93b55",
-      "updatedAt": "2026-12-31T04:34:44Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 663,
-      "title": "feat(ailm): attester les images et l'espace libre au déploiement S1",
-      "state": "open",
-      "head": "claude/ailm-deploy-image-identity-179867718111567",
-      "headSha": "919b209133c4c462deb6c4dfdb4d2b8aca68f014",
-      "updatedAt": "2026-12-31T04:34:48Z",
+      "updatedAt": "2026-12-31T04:34:59Z",
       "base": "main",
       "draft": true
     },
@@ -486,20 +476,20 @@
       "title": "feat(ailm): inventorier les sauvegardes Plesk par catégorie",
       "state": "open",
       "head": "claude/ailm-backup-store-179868271322236",
-      "headSha": "c6abd38ab798da32da3f852bb07748e6e8a7a791",
-      "updatedAt": "2026-12-31T04:29:43Z",
+      "headSha": "53d5b6b99beac1174c6250c392c254395015daa5",
+      "updatedAt": "2026-12-31T04:56:42Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2026-12-31T04:33:54Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-31T05:02:11Z"
   }
 }
