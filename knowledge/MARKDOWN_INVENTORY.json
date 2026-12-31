@@ -1,11 +1,11 @@
 {
-  "sourceCommit": "4d0aa2672d49223632102095c2ec914f10bdd781",
-  "trackedCount": 353,
+  "sourceCommit": "e27d79bcb550eb40c91cc8138cc6d5e1dfa05167",
+  "trackedCount": 354,
   "categories": {
     "root-documentation": 50,
     "canonical": 7,
     "migration-history": 7,
-    "documentation": 202,
+    "documentation": 203,
     "history": 1,
     "engineering-plan": 8,
     "engineering-spec": 10,
@@ -1023,6 +1023,10 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__START_HERE.md",
       "category": "documentation"
     },
     {

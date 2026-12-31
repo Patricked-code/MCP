@@ -1,6 +1,6 @@
 # Cartographie des outils MCP dérivés du code
 
-Instantané public du SHA `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
+Instantané public du SHA `e27d79bcb550eb40c91cc8138cc6d5e1dfa05167`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
 
 Ces profils sont dérivés du code, pas une attestation du serveur. La comparaison réelle et le Mermaid live sont produits par la commande runtime sur inventaire autorisé.
 
@@ -8,7 +8,7 @@ Ces profils sont dérivés du code, pas une attestation du serveur. La comparais
 
 ```mermaid
 flowchart TD
-root["standalone - 171 outils"]
+root["standalone - 245 outils"]
 root --> n0["amf_registry_native_chunk"]
 root --> n1["amf_registry_native_export"]
 root --> n2["amf_registry_native_info"]
@@ -34,187 +34,275 @@ root --> n21["get_write_tools_context"]
 root --> n22["git_pull_project_s2"]
 root --> n23["git_status_project_s2"]
 root --> n24["github_account_inventory"]
-root --> n25["github_compare_refs"]
-root --> n26["github_create_branch"]
-root --> n27["github_create_commit"]
-root --> n28["github_create_or_update_file"]
-root --> n29["github_create_pull_request"]
-root --> n30["github_durable_accounts_inventory"]
-root --> n31["github_durable_accounts_status"]
-root --> n32["github_get_branch_state"]
-root --> n33["github_get_commit_checks"]
-root --> n34["github_get_commit_state"]
-root --> n35["github_get_commits"]
-root --> n36["github_get_deployments"]
-root --> n37["github_get_pull_request_reviews"]
-root --> n38["github_get_pull_request_state"]
-root --> n39["github_get_releases"]
+root --> n25["github_add_labels"]
+root --> n26["github_compare_refs"]
+root --> n27["github_convert_pr_to_draft"]
+root --> n28["github_create_branch"]
+root --> n29["github_create_commit"]
+root --> n30["github_create_deployment_status"]
+root --> n31["github_create_issue"]
+root --> n32["github_create_issue_comment"]
+root --> n33["github_create_or_update_file"]
+root --> n34["github_create_private_repository"]
+root --> n35["github_create_pull_request"]
+root --> n36["github_create_release"]
+root --> n37["github_create_review"]
+root --> n38["github_delete_branch"]
+root --> n39["github_delete_file"]
 ```
 
 ## standalone 41–80
 
 ```mermaid
 flowchart TD
-root["standalone - 171 outils"]
-root --> n0["github_get_repository_state"]
-root --> n1["github_get_required_checks"]
-root --> n2["github_get_review_threads"]
-root --> n3["github_get_rulesets"]
-root --> n4["github_get_tree"]
-root --> n5["github_get_webhooks"]
-root --> n6["github_get_workflow_runs"]
-root --> n7["github_mark_pr_ready"]
-root --> n8["github_merge_pull_request"]
-root --> n9["github_org_inventory"]
-root --> n10["github_pr_authorization_diagnostic"]
-root --> n11["github_project_access_preflight"]
-root --> n12["github_project_v2_inventory"]
-root --> n13["github_project_v2_workflow_catalogue"]
-root --> n14["github_project_v2_workflow_preflight"]
-root --> n15["github_project_v2_workflow_run_readonly"]
-root --> n16["github_registry_v2_dry_run"]
-root --> n17["github_reply_review_thread"]
-root --> n18["github_resolve_review_thread"]
-root --> n19["inspect_sadiaaf_s1"]
-root --> n20["legacy_funds_api_status_s2"]
-root --> n21["legacy_funds_api_test_s2"]
-root --> n22["legacy_funds_frontend_build_s2"]
-root --> n23["legacy_funds_frontend_status_s2"]
-root --> n24["legacy_vhost_commit_push_s1"]
-root --> n25["legacy_vhost_delete_path_s1"]
-root --> n26["legacy_vhost_deploy_s1"]
-root --> n27["legacy_vhost_git_init_s1"]
-root --> n28["legacy_vhost_git_status_s1"]
-root --> n29["legacy_vhost_inventory_s1"]
-root --> n30["legacy_vhost_purge_s1"]
-root --> n31["legacy_vhost_quality_s1"]
-root --> n32["legacy_vhost_read_file_s1"]
-root --> n33["legacy_vhost_search_s1"]
-root --> n34["legacy_vhost_write_file_s1"]
-root --> n35["legacy_vhosts_context_s1"]
-root --> n36["list_backups_s1"]
-root --> n37["list_backups_s2"]
-root --> n38["list_domains_s1"]
-root --> n39["list_domains_s2"]
+root["standalone - 245 outils"]
+root --> n0["github_dispatch_workflow"]
+root --> n1["github_durable_accounts_inventory"]
+root --> n2["github_durable_accounts_status"]
+root --> n3["github_get_branch_protection"]
+root --> n4["github_get_branch_state"]
+root --> n5["github_get_collaborators"]
+root --> n6["github_get_commit_checks"]
+root --> n7["github_get_commit_diff"]
+root --> n8["github_get_commit_state"]
+root --> n9["github_get_commits"]
+root --> n10["github_get_deployments"]
+root --> n11["github_get_environment_secrets_names"]
+root --> n12["github_get_environment_variables"]
+root --> n13["github_get_environments"]
+root --> n14["github_get_issue_comments"]
+root --> n15["github_get_issue_detail"]
+root --> n16["github_get_issues"]
+root --> n17["github_get_job_logs"]
+root --> n18["github_get_labels"]
+root --> n19["github_get_mergeability"]
+root --> n20["github_get_milestones"]
+root --> n21["github_get_organization_state"]
+root --> n22["github_get_pull_request_files"]
+root --> n23["github_get_pull_request_reviews"]
+root --> n24["github_get_pull_request_state"]
+root --> n25["github_get_release_detail"]
+root --> n26["github_get_releases"]
+root --> n27["github_get_repository_secrets_names"]
+root --> n28["github_get_repository_state"]
+root --> n29["github_get_repository_topics"]
+root --> n30["github_get_repository_variables"]
+root --> n31["github_get_required_checks"]
+root --> n32["github_get_review_threads"]
+root --> n33["github_get_ruleset_detail"]
+root --> n34["github_get_rulesets"]
+root --> n35["github_get_teams"]
+root --> n36["github_get_tree"]
+root --> n37["github_get_webhook_deliveries"]
+root --> n38["github_get_webhook_detail"]
+root --> n39["github_get_webhooks"]
 ```
 
 ## standalone 81–120
 
 ```mermaid
 flowchart TD
-root["standalone - 171 outils"]
-root --> n0["list_large_files_s1"]
-root --> n1["list_large_files_s2"]
-root --> n2["list_mcp_code_files_s1"]
-root --> n3["logs_legacy_funds_api_s2"]
-root --> n4["logs_legacy_funds_frontend_s2"]
-root --> n5["mcp_acknowledge_governed_context"]
-root --> n6["mcp_acquire_governed_lock"]
-root --> n7["mcp_attest_client_tool_surface"]
-root --> n8["mcp_bridge"]
-root --> n9["mcp_build_s1"]
-root --> n10["mcp_claim_next_governed_task"]
-root --> n11["mcp_close_governed_session"]
-root --> n12["mcp_container_logs_s1"]
-root --> n13["mcp_create_governed_checkpoint"]
-root --> n14["mcp_diagnose_missing_capability"]
-root --> n15["mcp_discover_capabilities"]
-root --> n16["mcp_e2_activate"]
-root --> n17["mcp_e2_list_continuities"]
-root --> n18["mcp_e2_reconcile_preflight"]
-root --> n19["mcp_e2_recover_continuity"]
-root --> n20["mcp_e2_select_chantier"]
-root --> n21["mcp_get_capability_catalogue"]
-root --> n22["mcp_get_capability_contract"]
-root --> n23["mcp_get_capability_coverage"]
-root --> n24["mcp_get_capability_version"]
-root --> n25["mcp_get_current_state_inventory"]
-root --> n26["mcp_get_governed_context"]
-root --> n27["mcp_get_governed_session"]
-root --> n28["mcp_get_governed_task"]
-root --> n29["mcp_get_live_state"]
-root --> n30["mcp_get_tool_schema"]
-root --> n31["mcp_get_work_queue"]
-root --> n32["mcp_git_diff_s1"]
-root --> n33["mcp_git_status_s1"]
-root --> n34["mcp_governed_session_heartbeat"]
-root --> n35["mcp_infrastructure_lifecycle"]
-root --> n36["mcp_list_governed_sessions"]
-root --> n37["mcp_materialize_program_blueprint"]
-root --> n38["mcp_open_governed_session"]
-root --> n39["mcp_pause_governed_session"]
+root["standalone - 245 outils"]
+root --> n0["github_get_workflow_run_detail"]
+root --> n1["github_get_workflow_runs"]
+root --> n2["github_lock_issue"]
+root --> n3["github_mark_pr_ready"]
+root --> n4["github_merge_pull_request"]
+root --> n5["github_org_inventory"]
+root --> n6["github_pr_authorization_diagnostic"]
+root --> n7["github_project_access_preflight"]
+root --> n8["github_project_v2_inventory"]
+root --> n9["github_project_v2_workflow_catalogue"]
+root --> n10["github_project_v2_workflow_preflight"]
+root --> n11["github_project_v2_workflow_run_readonly"]
+root --> n12["github_registry_v2_dry_run"]
+root --> n13["github_remove_labels"]
+root --> n14["github_reply_review_thread"]
+root --> n15["github_request_review"]
+root --> n16["github_request_reviewers"]
+root --> n17["github_resolve_review_thread"]
+root --> n18["github_set_environment_variable"]
+root --> n19["github_set_repository_variable"]
+root --> n20["github_set_topics"]
+root --> n21["github_update_issue"]
+root --> n22["github_update_pr_metadata"]
+root --> n23["github_update_pull_request"]
+root --> n24["inspect_sadiaaf_s1"]
+root --> n25["legacy_funds_api_status_s2"]
+root --> n26["legacy_funds_api_test_s2"]
+root --> n27["legacy_funds_frontend_build_s2"]
+root --> n28["legacy_funds_frontend_status_s2"]
+root --> n29["legacy_vhost_commit_push_s1"]
+root --> n30["legacy_vhost_delete_path_s1"]
+root --> n31["legacy_vhost_deploy_s1"]
+root --> n32["legacy_vhost_git_init_s1"]
+root --> n33["legacy_vhost_git_status_s1"]
+root --> n34["legacy_vhost_inventory_s1"]
+root --> n35["legacy_vhost_purge_s1"]
+root --> n36["legacy_vhost_quality_s1"]
+root --> n37["legacy_vhost_read_file_s1"]
+root --> n38["legacy_vhost_search_s1"]
+root --> n39["legacy_vhost_write_file_s1"]
 ```
 
 ## standalone 121–160
 
 ```mermaid
 flowchart TD
-root["standalone - 171 outils"]
-root --> n0["mcp_read_governed_request_checkpoint"]
-root --> n1["mcp_reconcile_agent_intent"]
-root --> n2["mcp_reconcile_governed_context"]
-root --> n3["mcp_reconcile_live_state"]
-root --> n4["mcp_reconcile_s1_approved_registry_to_main"]
-root --> n5["mcp_reconcile_s1_to_main"]
-root --> n6["mcp_rejoin_continuity"]
-root --> n7["mcp_release_governed_lock"]
-root --> n8["mcp_resume_governed_session"]
-root --> n9["mcp_resume_grt_repository_creation"]
-root --> n10["mcp_runtime_image_attestation_s1"]
-root --> n11["mcp_search_capabilities"]
-root --> n12["mcp_start_governed_request_auth"]
-root --> n13["mcp_sync_from_github_s1"]
-root --> n14["mcp_transition_governed_task"]
-root --> n15["mcp_typecheck_s1"]
-root --> n16["mcp_validate_capability_contract"]
-root --> n17["mcp_validate_tool_schema"]
-root --> n18["mcp_verify_capability_release"]
-root --> n19["nigeria_bootstrap_s2"]
-root --> n20["nigeria_commit_push_s2"]
-root --> n21["nigeria_deploy_s2"]
-root --> n22["nigeria_patch_file_s2"]
-root --> n23["nigeria_project_status_s2"]
-root --> n24["patch_mcp_code_file_s1"]
-root --> n25["ping"]
-root --> n26["plesk_subdomain_preview_s1s2"]
-root --> n27["pm2_status_s1"]
-root --> n28["pm2_status_s2"]
-root --> n29["read_mcp_code_file_s1"]
-root --> n30["restart_legacy_funds_api_s2"]
-root --> n31["restart_legacy_funds_frontend_s2"]
-root --> n32["restart_mcp_bridge_s1"]
-root --> n33["rollback_sadiaaf_s1"]
-root --> n34["run_sql_readonly_s2"]
-root --> n35["sadiaaf_commit_push_s1"]
-root --> n36["sadiaaf_deploy_s1"]
-root --> n37["sadiaaf_git_diff_s1"]
-root --> n38["sadiaaf_git_status_s1"]
-root --> n39["sadiaaf_list_files_s1"]
+root["standalone - 245 outils"]
+root --> n0["legacy_vhosts_context_s1"]
+root --> n1["list_backups_s1"]
+root --> n2["list_backups_s2"]
+root --> n3["list_domains_s1"]
+root --> n4["list_domains_s2"]
+root --> n5["list_large_files_s1"]
+root --> n6["list_large_files_s2"]
+root --> n7["list_mcp_code_files_s1"]
+root --> n8["logs_legacy_funds_api_s2"]
+root --> n9["logs_legacy_funds_frontend_s2"]
+root --> n10["mcp_acknowledge_governed_context"]
+root --> n11["mcp_acquire_governed_lock"]
+root --> n12["mcp_attest_client_tool_surface"]
+root --> n13["mcp_bridge"]
+root --> n14["mcp_build_s1"]
+root --> n15["mcp_claim_next_governed_task"]
+root --> n16["mcp_classify_resource"]
+root --> n17["mcp_close_governed_session"]
+root --> n18["mcp_container_logs_s1"]
+root --> n19["mcp_create_governed_checkpoint"]
+root --> n20["mcp_diagnose_missing_capability"]
+root --> n21["mcp_discover_capabilities"]
+root --> n22["mcp_e2_activate"]
+root --> n23["mcp_e2_list_continuities"]
+root --> n24["mcp_e2_reconcile_preflight"]
+root --> n25["mcp_e2_recover_continuity"]
+root --> n26["mcp_e2_select_chantier"]
+root --> n27["mcp_get_capability_catalogue"]
+root --> n28["mcp_get_capability_contract"]
+root --> n29["mcp_get_capability_coverage"]
+root --> n30["mcp_get_capability_version"]
+root --> n31["mcp_get_current_state_inventory"]
+root --> n32["mcp_get_governed_context"]
+root --> n33["mcp_get_governed_session"]
+root --> n34["mcp_get_governed_task"]
+root --> n35["mcp_get_live_state"]
+root --> n36["mcp_get_tool_schema"]
+root --> n37["mcp_get_work_queue"]
+root --> n38["mcp_ggcc_get_full_coverage"]
+root --> n39["mcp_ggcc_get_group_coverage"]
 ```
 
-## standalone 161–171
+## standalone 161–200
 
 ```mermaid
 flowchart TD
-root["standalone - 171 outils"]
-root --> n0["sadiaaf_patch_file_s1"]
-root --> n1["sadiaaf_prepare_branch_s1"]
-root --> n2["sadiaaf_projects_context_s1"]
-root --> n3["sadiaaf_quality_s1"]
-root --> n4["sadiaaf_quarantine_contents_s1"]
-root --> n5["sadiaaf_read_file_s1"]
-root --> n6["sadiaaf_restore_quarantine_s1"]
-root --> n7["sadiaaf_search_code_s1"]
-root --> n8["sadiaaf_status_s1"]
-root --> n9["scan_mcp_secrets_s1"]
-root --> n10["search_mcp_code_s1"]
+root["standalone - 245 outils"]
+root --> n0["mcp_git_branch_list"]
+root --> n1["mcp_git_commit_detail"]
+root --> n2["mcp_git_compare_refs"]
+root --> n3["mcp_git_diff_bounded"]
+root --> n4["mcp_git_diff_s1"]
+root --> n5["mcp_git_fast_forward"]
+root --> n6["mcp_git_fetch_compare"]
+root --> n7["mcp_git_file_at_ref"]
+root --> n8["mcp_git_log_bounded"]
+root --> n9["mcp_git_merge_base"]
+root --> n10["mcp_git_observation"]
+root --> n11["mcp_git_remote_verify"]
+root --> n12["mcp_git_stash_list"]
+root --> n13["mcp_git_status_s1"]
+root --> n14["mcp_git_tag_list"]
+root --> n15["mcp_governed_session_heartbeat"]
+root --> n16["mcp_iam_get_capability_state"]
+root --> n17["mcp_iam_get_credential_inventory"]
+root --> n18["mcp_iam_get_identity_resolution_state"]
+root --> n19["mcp_iam_get_s2_github_cli_evidence"]
+root --> n20["mcp_infrastructure_lifecycle"]
+root --> n21["mcp_list_governed_sessions"]
+root --> n22["mcp_materialize_program_blueprint"]
+root --> n23["mcp_oauth_correlation_lookup"]
+root --> n24["mcp_oauth_correlation_summary"]
+root --> n25["mcp_oauth_token_scope_inventory"]
+root --> n26["mcp_oauth_write_scope_check"]
+root --> n27["mcp_open_governed_session"]
+root --> n28["mcp_pause_governed_session"]
+root --> n29["mcp_read_governed_request_checkpoint"]
+root --> n30["mcp_reconcile_agent_intent"]
+root --> n31["mcp_reconcile_governed_context"]
+root --> n32["mcp_reconcile_live_state"]
+root --> n33["mcp_reconcile_s1_approved_registry_to_main"]
+root --> n34["mcp_reconcile_s1_to_main"]
+root --> n35["mcp_rejoin_continuity"]
+root --> n36["mcp_release_governed_lock"]
+root --> n37["mcp_resource_classification_summary"]
+root --> n38["mcp_resource_observability"]
+root --> n39["mcp_resume_governed_session"]
+```
+
+## standalone 201–240
+
+```mermaid
+flowchart TD
+root["standalone - 245 outils"]
+root --> n0["mcp_resume_grt_repository_creation"]
+root --> n1["mcp_runtime_image_attestation_s1"]
+root --> n2["mcp_search_capabilities"]
+root --> n3["mcp_start_governed_request_auth"]
+root --> n4["mcp_sync_from_github_s1"]
+root --> n5["mcp_trace_add_span"]
+root --> n6["mcp_trace_create"]
+root --> n7["mcp_trace_summary"]
+root --> n8["mcp_transition_governed_task"]
+root --> n9["mcp_typecheck_s1"]
+root --> n10["mcp_validate_capability_contract"]
+root --> n11["mcp_validate_tool_schema"]
+root --> n12["mcp_verify_capability_release"]
+root --> n13["nigeria_bootstrap_s2"]
+root --> n14["nigeria_commit_push_s2"]
+root --> n15["nigeria_deploy_s2"]
+root --> n16["nigeria_patch_file_s2"]
+root --> n17["nigeria_project_status_s2"]
+root --> n18["patch_mcp_code_file_s1"]
+root --> n19["ping"]
+root --> n20["plesk_subdomain_preview_s1s2"]
+root --> n21["pm2_status_s1"]
+root --> n22["pm2_status_s2"]
+root --> n23["read_mcp_code_file_s1"]
+root --> n24["restart_legacy_funds_api_s2"]
+root --> n25["restart_legacy_funds_frontend_s2"]
+root --> n26["restart_mcp_bridge_s1"]
+root --> n27["rollback_sadiaaf_s1"]
+root --> n28["run_sql_readonly_s2"]
+root --> n29["sadiaaf_commit_push_s1"]
+root --> n30["sadiaaf_deploy_s1"]
+root --> n31["sadiaaf_git_diff_s1"]
+root --> n32["sadiaaf_git_status_s1"]
+root --> n33["sadiaaf_list_files_s1"]
+root --> n34["sadiaaf_patch_file_s1"]
+root --> n35["sadiaaf_prepare_branch_s1"]
+root --> n36["sadiaaf_projects_context_s1"]
+root --> n37["sadiaaf_quality_s1"]
+root --> n38["sadiaaf_quarantine_contents_s1"]
+root --> n39["sadiaaf_read_file_s1"]
+```
+
+## standalone 241–245
+
+```mermaid
+flowchart TD
+root["standalone - 245 outils"]
+root --> n0["sadiaaf_restore_quarantine_s1"]
+root --> n1["sadiaaf_search_code_s1"]
+root --> n2["sadiaaf_status_s1"]
+root --> n3["scan_mcp_secrets_s1"]
+root --> n4["search_mcp_code_s1"]
 ```
 
 ## http 1–40
 
 ```mermaid
 flowchart TD
-root["http - 172 outils"]
+root["http - 246 outils"]
 root --> n0["amf_registry_native_chunk"]
 root --> n1["amf_registry_native_export"]
 root --> n2["amf_registry_native_info"]
@@ -240,181 +328,269 @@ root --> n21["get_write_tools_context"]
 root --> n22["git_pull_project_s2"]
 root --> n23["git_status_project_s2"]
 root --> n24["github_account_inventory"]
-root --> n25["github_compare_refs"]
-root --> n26["github_create_branch"]
-root --> n27["github_create_commit"]
-root --> n28["github_create_or_update_file"]
-root --> n29["github_create_pull_request"]
-root --> n30["github_durable_accounts_inventory"]
-root --> n31["github_durable_accounts_status"]
-root --> n32["github_get_branch_state"]
-root --> n33["github_get_commit_checks"]
-root --> n34["github_get_commit_state"]
-root --> n35["github_get_commits"]
-root --> n36["github_get_deployments"]
-root --> n37["github_get_pull_request_reviews"]
-root --> n38["github_get_pull_request_state"]
-root --> n39["github_get_releases"]
+root --> n25["github_add_labels"]
+root --> n26["github_compare_refs"]
+root --> n27["github_convert_pr_to_draft"]
+root --> n28["github_create_branch"]
+root --> n29["github_create_commit"]
+root --> n30["github_create_deployment_status"]
+root --> n31["github_create_issue"]
+root --> n32["github_create_issue_comment"]
+root --> n33["github_create_or_update_file"]
+root --> n34["github_create_private_repository"]
+root --> n35["github_create_pull_request"]
+root --> n36["github_create_release"]
+root --> n37["github_create_review"]
+root --> n38["github_delete_branch"]
+root --> n39["github_delete_file"]
 ```
 
 ## http 41–80
 
 ```mermaid
 flowchart TD
-root["http - 172 outils"]
-root --> n0["github_get_repository_state"]
-root --> n1["github_get_required_checks"]
-root --> n2["github_get_review_threads"]
-root --> n3["github_get_rulesets"]
-root --> n4["github_get_tree"]
-root --> n5["github_get_webhooks"]
-root --> n6["github_get_workflow_runs"]
-root --> n7["github_mark_pr_ready"]
-root --> n8["github_merge_pull_request"]
-root --> n9["github_org_inventory"]
-root --> n10["github_pr_authorization_diagnostic"]
-root --> n11["github_project_access_preflight"]
-root --> n12["github_project_v2_inventory"]
-root --> n13["github_project_v2_workflow_catalogue"]
-root --> n14["github_project_v2_workflow_preflight"]
-root --> n15["github_project_v2_workflow_run_readonly"]
-root --> n16["github_registry_v2_dry_run"]
-root --> n17["github_reply_review_thread"]
-root --> n18["github_resolve_review_thread"]
-root --> n19["inspect_sadiaaf_s1"]
-root --> n20["legacy_funds_api_status_s2"]
-root --> n21["legacy_funds_api_test_s2"]
-root --> n22["legacy_funds_frontend_build_s2"]
-root --> n23["legacy_funds_frontend_status_s2"]
-root --> n24["legacy_vhost_commit_push_s1"]
-root --> n25["legacy_vhost_delete_path_s1"]
-root --> n26["legacy_vhost_deploy_s1"]
-root --> n27["legacy_vhost_git_init_s1"]
-root --> n28["legacy_vhost_git_status_s1"]
-root --> n29["legacy_vhost_inventory_s1"]
-root --> n30["legacy_vhost_purge_s1"]
-root --> n31["legacy_vhost_quality_s1"]
-root --> n32["legacy_vhost_read_file_s1"]
-root --> n33["legacy_vhost_search_s1"]
-root --> n34["legacy_vhost_write_file_s1"]
-root --> n35["legacy_vhosts_context_s1"]
-root --> n36["list_backups_s1"]
-root --> n37["list_backups_s2"]
-root --> n38["list_domains_s1"]
-root --> n39["list_domains_s2"]
+root["http - 246 outils"]
+root --> n0["github_dispatch_workflow"]
+root --> n1["github_durable_accounts_inventory"]
+root --> n2["github_durable_accounts_status"]
+root --> n3["github_get_branch_protection"]
+root --> n4["github_get_branch_state"]
+root --> n5["github_get_collaborators"]
+root --> n6["github_get_commit_checks"]
+root --> n7["github_get_commit_diff"]
+root --> n8["github_get_commit_state"]
+root --> n9["github_get_commits"]
+root --> n10["github_get_deployments"]
+root --> n11["github_get_environment_secrets_names"]
+root --> n12["github_get_environment_variables"]
+root --> n13["github_get_environments"]
+root --> n14["github_get_issue_comments"]
+root --> n15["github_get_issue_detail"]
+root --> n16["github_get_issues"]
+root --> n17["github_get_job_logs"]
+root --> n18["github_get_labels"]
+root --> n19["github_get_mergeability"]
+root --> n20["github_get_milestones"]
+root --> n21["github_get_organization_state"]
+root --> n22["github_get_pull_request_files"]
+root --> n23["github_get_pull_request_reviews"]
+root --> n24["github_get_pull_request_state"]
+root --> n25["github_get_release_detail"]
+root --> n26["github_get_releases"]
+root --> n27["github_get_repository_secrets_names"]
+root --> n28["github_get_repository_state"]
+root --> n29["github_get_repository_topics"]
+root --> n30["github_get_repository_variables"]
+root --> n31["github_get_required_checks"]
+root --> n32["github_get_review_threads"]
+root --> n33["github_get_ruleset_detail"]
+root --> n34["github_get_rulesets"]
+root --> n35["github_get_teams"]
+root --> n36["github_get_tree"]
+root --> n37["github_get_webhook_deliveries"]
+root --> n38["github_get_webhook_detail"]
+root --> n39["github_get_webhooks"]
 ```
 
 ## http 81–120
 
 ```mermaid
 flowchart TD
-root["http - 172 outils"]
-root --> n0["list_large_files_s1"]
-root --> n1["list_large_files_s2"]
-root --> n2["list_mcp_code_files_s1"]
-root --> n3["logs_legacy_funds_api_s2"]
-root --> n4["logs_legacy_funds_frontend_s2"]
-root --> n5["mcp_acknowledge_governed_context"]
-root --> n6["mcp_acquire_governed_lock"]
-root --> n7["mcp_attest_client_tool_surface"]
-root --> n8["mcp_bridge"]
-root --> n9["mcp_build_s1"]
-root --> n10["mcp_claim_next_governed_task"]
-root --> n11["mcp_close_governed_session"]
-root --> n12["mcp_container_logs_s1"]
-root --> n13["mcp_create_governed_checkpoint"]
-root --> n14["mcp_diagnose_missing_capability"]
-root --> n15["mcp_discover_capabilities"]
-root --> n16["mcp_e2_activate"]
-root --> n17["mcp_e2_list_continuities"]
-root --> n18["mcp_e2_reconcile_preflight"]
-root --> n19["mcp_e2_recover_continuity"]
-root --> n20["mcp_e2_select_chantier"]
-root --> n21["mcp_get_capability_catalogue"]
-root --> n22["mcp_get_capability_contract"]
-root --> n23["mcp_get_capability_coverage"]
-root --> n24["mcp_get_capability_version"]
-root --> n25["mcp_get_current_state_inventory"]
-root --> n26["mcp_get_governed_context"]
-root --> n27["mcp_get_governed_session"]
-root --> n28["mcp_get_governed_task"]
-root --> n29["mcp_get_live_state"]
-root --> n30["mcp_get_tool_schema"]
-root --> n31["mcp_get_work_queue"]
-root --> n32["mcp_git_diff_s1"]
-root --> n33["mcp_git_status_s1"]
-root --> n34["mcp_governed_session_heartbeat"]
-root --> n35["mcp_infrastructure_lifecycle"]
-root --> n36["mcp_issue_plesk_web_pairing_proof"]
-root --> n37["mcp_list_governed_sessions"]
-root --> n38["mcp_materialize_program_blueprint"]
-root --> n39["mcp_open_governed_session"]
+root["http - 246 outils"]
+root --> n0["github_get_workflow_run_detail"]
+root --> n1["github_get_workflow_runs"]
+root --> n2["github_lock_issue"]
+root --> n3["github_mark_pr_ready"]
+root --> n4["github_merge_pull_request"]
+root --> n5["github_org_inventory"]
+root --> n6["github_pr_authorization_diagnostic"]
+root --> n7["github_project_access_preflight"]
+root --> n8["github_project_v2_inventory"]
+root --> n9["github_project_v2_workflow_catalogue"]
+root --> n10["github_project_v2_workflow_preflight"]
+root --> n11["github_project_v2_workflow_run_readonly"]
+root --> n12["github_registry_v2_dry_run"]
+root --> n13["github_remove_labels"]
+root --> n14["github_reply_review_thread"]
+root --> n15["github_request_review"]
+root --> n16["github_request_reviewers"]
+root --> n17["github_resolve_review_thread"]
+root --> n18["github_set_environment_variable"]
+root --> n19["github_set_repository_variable"]
+root --> n20["github_set_topics"]
+root --> n21["github_update_issue"]
+root --> n22["github_update_pr_metadata"]
+root --> n23["github_update_pull_request"]
+root --> n24["inspect_sadiaaf_s1"]
+root --> n25["legacy_funds_api_status_s2"]
+root --> n26["legacy_funds_api_test_s2"]
+root --> n27["legacy_funds_frontend_build_s2"]
+root --> n28["legacy_funds_frontend_status_s2"]
+root --> n29["legacy_vhost_commit_push_s1"]
+root --> n30["legacy_vhost_delete_path_s1"]
+root --> n31["legacy_vhost_deploy_s1"]
+root --> n32["legacy_vhost_git_init_s1"]
+root --> n33["legacy_vhost_git_status_s1"]
+root --> n34["legacy_vhost_inventory_s1"]
+root --> n35["legacy_vhost_purge_s1"]
+root --> n36["legacy_vhost_quality_s1"]
+root --> n37["legacy_vhost_read_file_s1"]
+root --> n38["legacy_vhost_search_s1"]
+root --> n39["legacy_vhost_write_file_s1"]
 ```
 
 ## http 121–160
 
 ```mermaid
 flowchart TD
-root["http - 172 outils"]
-root --> n0["mcp_pause_governed_session"]
-root --> n1["mcp_read_governed_request_checkpoint"]
-root --> n2["mcp_reconcile_agent_intent"]
-root --> n3["mcp_reconcile_governed_context"]
-root --> n4["mcp_reconcile_live_state"]
-root --> n5["mcp_reconcile_s1_approved_registry_to_main"]
-root --> n6["mcp_reconcile_s1_to_main"]
-root --> n7["mcp_rejoin_continuity"]
-root --> n8["mcp_release_governed_lock"]
-root --> n9["mcp_resume_governed_session"]
-root --> n10["mcp_resume_grt_repository_creation"]
-root --> n11["mcp_runtime_image_attestation_s1"]
-root --> n12["mcp_search_capabilities"]
-root --> n13["mcp_start_governed_request_auth"]
-root --> n14["mcp_sync_from_github_s1"]
-root --> n15["mcp_transition_governed_task"]
-root --> n16["mcp_typecheck_s1"]
-root --> n17["mcp_validate_capability_contract"]
-root --> n18["mcp_validate_tool_schema"]
-root --> n19["mcp_verify_capability_release"]
-root --> n20["nigeria_bootstrap_s2"]
-root --> n21["nigeria_commit_push_s2"]
-root --> n22["nigeria_deploy_s2"]
-root --> n23["nigeria_patch_file_s2"]
-root --> n24["nigeria_project_status_s2"]
-root --> n25["patch_mcp_code_file_s1"]
-root --> n26["ping"]
-root --> n27["plesk_subdomain_preview_s1s2"]
-root --> n28["pm2_status_s1"]
-root --> n29["pm2_status_s2"]
-root --> n30["read_mcp_code_file_s1"]
-root --> n31["restart_legacy_funds_api_s2"]
-root --> n32["restart_legacy_funds_frontend_s2"]
-root --> n33["restart_mcp_bridge_s1"]
-root --> n34["rollback_sadiaaf_s1"]
-root --> n35["run_sql_readonly_s2"]
-root --> n36["sadiaaf_commit_push_s1"]
-root --> n37["sadiaaf_deploy_s1"]
-root --> n38["sadiaaf_git_diff_s1"]
-root --> n39["sadiaaf_git_status_s1"]
+root["http - 246 outils"]
+root --> n0["legacy_vhosts_context_s1"]
+root --> n1["list_backups_s1"]
+root --> n2["list_backups_s2"]
+root --> n3["list_domains_s1"]
+root --> n4["list_domains_s2"]
+root --> n5["list_large_files_s1"]
+root --> n6["list_large_files_s2"]
+root --> n7["list_mcp_code_files_s1"]
+root --> n8["logs_legacy_funds_api_s2"]
+root --> n9["logs_legacy_funds_frontend_s2"]
+root --> n10["mcp_acknowledge_governed_context"]
+root --> n11["mcp_acquire_governed_lock"]
+root --> n12["mcp_attest_client_tool_surface"]
+root --> n13["mcp_bridge"]
+root --> n14["mcp_build_s1"]
+root --> n15["mcp_claim_next_governed_task"]
+root --> n16["mcp_classify_resource"]
+root --> n17["mcp_close_governed_session"]
+root --> n18["mcp_container_logs_s1"]
+root --> n19["mcp_create_governed_checkpoint"]
+root --> n20["mcp_diagnose_missing_capability"]
+root --> n21["mcp_discover_capabilities"]
+root --> n22["mcp_e2_activate"]
+root --> n23["mcp_e2_list_continuities"]
+root --> n24["mcp_e2_reconcile_preflight"]
+root --> n25["mcp_e2_recover_continuity"]
+root --> n26["mcp_e2_select_chantier"]
+root --> n27["mcp_get_capability_catalogue"]
+root --> n28["mcp_get_capability_contract"]
+root --> n29["mcp_get_capability_coverage"]
+root --> n30["mcp_get_capability_version"]
+root --> n31["mcp_get_current_state_inventory"]
+root --> n32["mcp_get_governed_context"]
+root --> n33["mcp_get_governed_session"]
+root --> n34["mcp_get_governed_task"]
+root --> n35["mcp_get_live_state"]
+root --> n36["mcp_get_tool_schema"]
+root --> n37["mcp_get_work_queue"]
+root --> n38["mcp_ggcc_get_full_coverage"]
+root --> n39["mcp_ggcc_get_group_coverage"]
 ```
 
-## http 161–172
+## http 161–200
 
 ```mermaid
 flowchart TD
-root["http - 172 outils"]
-root --> n0["sadiaaf_list_files_s1"]
-root --> n1["sadiaaf_patch_file_s1"]
-root --> n2["sadiaaf_prepare_branch_s1"]
-root --> n3["sadiaaf_projects_context_s1"]
-root --> n4["sadiaaf_quality_s1"]
-root --> n5["sadiaaf_quarantine_contents_s1"]
-root --> n6["sadiaaf_read_file_s1"]
-root --> n7["sadiaaf_restore_quarantine_s1"]
-root --> n8["sadiaaf_search_code_s1"]
-root --> n9["sadiaaf_status_s1"]
-root --> n10["scan_mcp_secrets_s1"]
-root --> n11["search_mcp_code_s1"]
+root["http - 246 outils"]
+root --> n0["mcp_git_branch_list"]
+root --> n1["mcp_git_commit_detail"]
+root --> n2["mcp_git_compare_refs"]
+root --> n3["mcp_git_diff_bounded"]
+root --> n4["mcp_git_diff_s1"]
+root --> n5["mcp_git_fast_forward"]
+root --> n6["mcp_git_fetch_compare"]
+root --> n7["mcp_git_file_at_ref"]
+root --> n8["mcp_git_log_bounded"]
+root --> n9["mcp_git_merge_base"]
+root --> n10["mcp_git_observation"]
+root --> n11["mcp_git_remote_verify"]
+root --> n12["mcp_git_stash_list"]
+root --> n13["mcp_git_status_s1"]
+root --> n14["mcp_git_tag_list"]
+root --> n15["mcp_governed_session_heartbeat"]
+root --> n16["mcp_iam_get_capability_state"]
+root --> n17["mcp_iam_get_credential_inventory"]
+root --> n18["mcp_iam_get_identity_resolution_state"]
+root --> n19["mcp_iam_get_s2_github_cli_evidence"]
+root --> n20["mcp_infrastructure_lifecycle"]
+root --> n21["mcp_issue_plesk_web_pairing_proof"]
+root --> n22["mcp_list_governed_sessions"]
+root --> n23["mcp_materialize_program_blueprint"]
+root --> n24["mcp_oauth_correlation_lookup"]
+root --> n25["mcp_oauth_correlation_summary"]
+root --> n26["mcp_oauth_token_scope_inventory"]
+root --> n27["mcp_oauth_write_scope_check"]
+root --> n28["mcp_open_governed_session"]
+root --> n29["mcp_pause_governed_session"]
+root --> n30["mcp_read_governed_request_checkpoint"]
+root --> n31["mcp_reconcile_agent_intent"]
+root --> n32["mcp_reconcile_governed_context"]
+root --> n33["mcp_reconcile_live_state"]
+root --> n34["mcp_reconcile_s1_approved_registry_to_main"]
+root --> n35["mcp_reconcile_s1_to_main"]
+root --> n36["mcp_rejoin_continuity"]
+root --> n37["mcp_release_governed_lock"]
+root --> n38["mcp_resource_classification_summary"]
+root --> n39["mcp_resource_observability"]
+```
+
+## http 201–240
+
+```mermaid
+flowchart TD
+root["http - 246 outils"]
+root --> n0["mcp_resume_governed_session"]
+root --> n1["mcp_resume_grt_repository_creation"]
+root --> n2["mcp_runtime_image_attestation_s1"]
+root --> n3["mcp_search_capabilities"]
+root --> n4["mcp_start_governed_request_auth"]
+root --> n5["mcp_sync_from_github_s1"]
+root --> n6["mcp_trace_add_span"]
+root --> n7["mcp_trace_create"]
+root --> n8["mcp_trace_summary"]
+root --> n9["mcp_transition_governed_task"]
+root --> n10["mcp_typecheck_s1"]
+root --> n11["mcp_validate_capability_contract"]
+root --> n12["mcp_validate_tool_schema"]
+root --> n13["mcp_verify_capability_release"]
+root --> n14["nigeria_bootstrap_s2"]
+root --> n15["nigeria_commit_push_s2"]
+root --> n16["nigeria_deploy_s2"]
+root --> n17["nigeria_patch_file_s2"]
+root --> n18["nigeria_project_status_s2"]
+root --> n19["patch_mcp_code_file_s1"]
+root --> n20["ping"]
+root --> n21["plesk_subdomain_preview_s1s2"]
+root --> n22["pm2_status_s1"]
+root --> n23["pm2_status_s2"]
+root --> n24["read_mcp_code_file_s1"]
+root --> n25["restart_legacy_funds_api_s2"]
+root --> n26["restart_legacy_funds_frontend_s2"]
+root --> n27["restart_mcp_bridge_s1"]
+root --> n28["rollback_sadiaaf_s1"]
+root --> n29["run_sql_readonly_s2"]
+root --> n30["sadiaaf_commit_push_s1"]
+root --> n31["sadiaaf_deploy_s1"]
+root --> n32["sadiaaf_git_diff_s1"]
+root --> n33["sadiaaf_git_status_s1"]
+root --> n34["sadiaaf_list_files_s1"]
+root --> n35["sadiaaf_patch_file_s1"]
+root --> n36["sadiaaf_prepare_branch_s1"]
+root --> n37["sadiaaf_projects_context_s1"]
+root --> n38["sadiaaf_quality_s1"]
+root --> n39["sadiaaf_quarantine_contents_s1"]
+```
+
+## http 241–246
+
+```mermaid
+flowchart TD
+root["http - 246 outils"]
+root --> n0["sadiaaf_read_file_s1"]
+root --> n1["sadiaaf_restore_quarantine_s1"]
+root --> n2["sadiaaf_search_code_s1"]
+root --> n3["sadiaaf_status_s1"]
+root --> n4["scan_mcp_secrets_s1"]
+root --> n5["search_mcp_code_s1"]
 ```
 
 ## Contrats — standalone
@@ -446,28 +622,64 @@ root --> n11["search_mcp_code_s1"]
 | `git_pull_project_s2` | `9b66c3cd2835225aced191541302d555b3bcf93691eff5561a9898defe680102` |
 | `git_status_project_s2` | `186bf89bb76d5f86ffa5c0c2acbd2c43d6600793deb231fa60303863a78715d0` |
 | `github_account_inventory` | `472170dd3a2088b679a37a1a17b377da673c49f45e8ebec43666622b3b9a8c51` |
+| `github_add_labels` | `c98e7fd34840335eb24ed0014ac0ab02717872171533a01e6fba8476c54d225e` |
 | `github_compare_refs` | `5f9bd7c81628fac37fbc164e2aec1a48098bae94cb8d714805a89bea0917872b` |
+| `github_convert_pr_to_draft` | `9906d4ebd44ac04ea712c9fda53c2416eea61368042d285abb135b2cabf022f6` |
 | `github_create_branch` | `14cc16b6a62eece3c8db4513951e5d730d3cd92205da0dad2d74811a022f0bd9` |
 | `github_create_commit` | `efd3eaee0754beadc90e7ef67907fc32b9bbebb293c091c425ce107dd3652f7d` |
+| `github_create_deployment_status` | `72561cdc73199b59d926dd3e7e12422d31cefaa249c0c12aaeab5930dde5cc44` |
+| `github_create_issue` | `6f8a01d8d830565c4ba6860ac74921c14e19263265237967731c24ac9b8f672c` |
+| `github_create_issue_comment` | `34f3d3ac6a11321ddfd94b054f08f3862d3a4436dd75c5becb8a858c79f8213f` |
 | `github_create_or_update_file` | `28b39f6f610629d018a47301fd2b301821187c0762ca88d23167c54410f7ad69` |
+| `github_create_private_repository` | `7fe9e589fdd7fabd3acd50ce4ce2807cbdb62b5593eb8149f535d6edc822c7fb` |
 | `github_create_pull_request` | `d79bcb45bfd0d644c956cbd43872dacea085df802346a5ab2f9067a96ca0a7a4` |
+| `github_create_release` | `d1ee8c72e889be49d41f2fe022f482fc5208e61ac57c7ac65aabee7e97249b59` |
+| `github_create_review` | `3838814bf45801bc44bc4ebe2a45b6643376f1e2a9ce5403ec8c2e28fc0d34e4` |
+| `github_delete_branch` | `d5a9e4765ab2797a5c5982ba4cf3fe329c93c5fa595a411f2d3a873005e619b3` |
+| `github_delete_file` | `0ea9082f98513b5a527c79659ea3c83982fcf1a3e94030030ef3f6e55e292bd1` |
+| `github_dispatch_workflow` | `56268ecd2852fb05e060948b9c5f6299b0e3f756138aaf189241a0ea5d770db7` |
 | `github_durable_accounts_inventory` | `9731b4be79231898f089f454bbfb321cba83feebaa88671c84613d9d649d70d1` |
 | `github_durable_accounts_status` | `318ef624bb42b6a0e1a3dda9e65f4034ee8562ba071efa60d150cf884671d9c6` |
+| `github_get_branch_protection` | `d25dca579024b94c7f519657ee75957ff2eef51b1eeec2d5e92ef00db555b295` |
 | `github_get_branch_state` | `d037667d5fb4226423dead8d77f8ca2608822f63499e13e058111ccb328a2880` |
+| `github_get_collaborators` | `5ac2b3ef022a91c1a3e9e9aeefd495ce949fbdf89719e99a3ee6a83e1c10130a` |
 | `github_get_commit_checks` | `b00691a419bf5adc92a8fa9933d5ebdbad0a84d13b4dc620ef4bfddce4dd6ffa` |
+| `github_get_commit_diff` | `c32bb67890ca91b086f4b044ef9582b152be6dd02b63ac00291e49161fb10454` |
 | `github_get_commit_state` | `534b71960bd1a6e8ac20baa3ae5546ef4edce21dad22b9702d7e0fce41bb0c4c` |
 | `github_get_commits` | `66fa9b32a8659109cf14d64ba85ffe26fa6ee75d188296cc7520da68121c1860` |
 | `github_get_deployments` | `c1eeb443309f76307bbbe656b26bacc6ae76bcb98fc93138312eebe4bbfe5b26` |
+| `github_get_environment_secrets_names` | `863637baab740170a89ba9b2bb6ed4c0b99f6e1a83fc64ebb416097e9ebf6f15` |
+| `github_get_environment_variables` | `f8a8a6832a5e55b91b83738ed2a98b9b153992cdb9213dadbeccb8625627c60e` |
+| `github_get_environments` | `73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a` |
+| `github_get_issue_comments` | `75bb12d2b609d50ad51b1acd68b1ac7da4c33d9270df38d4e6defb3fd728e2e9` |
+| `github_get_issue_detail` | `2b998c7077f7afff5664827f9e83b303fa5ca92ed7af731cc98d04ee92c9c589` |
+| `github_get_issues` | `d2946b301eaddae59146deb96250a04c178ece5f33f96be6d81e8d59e3fb734c` |
+| `github_get_job_logs` | `e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e` |
+| `github_get_labels` | `19a5456768fbad37c548a55fc3a982591788466f5e41d7e1b4b65c4320d0a8df` |
+| `github_get_mergeability` | `684197221c41399631a572544ca5af81cd74ba8debffa37998a7eb9cd4b10adf` |
+| `github_get_milestones` | `1e3ad51f1ee1c17713e629b6e9c120547c2f7f066a65b964dca86237e57eb2d4` |
+| `github_get_organization_state` | `a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7` |
+| `github_get_pull_request_files` | `4e116c7c0a163b064710ec5971a708456d3ef852ddcbd946c2464729a7e0afc0` |
 | `github_get_pull_request_reviews` | `ee33d6da8c198c00e9a2dffa954153082508feb4ce90e6ca71ad498cb78668ee` |
 | `github_get_pull_request_state` | `7f6ec30bac4b7b554b2ce0bdae6834bcf75bf3dd93d16cad027c795441d76ace` |
+| `github_get_release_detail` | `5fb9d7ed3b8a024651790cf60acebc63d29432134ee4b60acf72ed1dcc4d2887` |
 | `github_get_releases` | `ea1edfb5f0bc09b0314d370ee223fd644f25b09c4bb6e3578e36e1363c5bb5b8` |
+| `github_get_repository_secrets_names` | `12e69b5cd542c03dcccb53956596430b4d32f9cf1c7cc71eab73254fbfa8d9af` |
 | `github_get_repository_state` | `8cfe824f46c9d6eb9681581990b9acca429fea103ed11af3506b9ad507815236` |
+| `github_get_repository_topics` | `2e5cddf43b82f1836a24951f37476c9a5c5926e2e6c9676ab827b551f9a30441` |
+| `github_get_repository_variables` | `1163592526c7695b2a5d382f8519b8d4d5c1d95a128f9298997af66b7f153ae0` |
 | `github_get_required_checks` | `0401d85c3567ebab052333b3cdebfec02ebc4e55b879706cc384346579212353` |
 | `github_get_review_threads` | `4e077701ffb63be57811e6d1e4423528a4900bbe10ed443441f74831f50f9fda` |
+| `github_get_ruleset_detail` | `c87c87ff680d5ebb5efbb6c8c67a7a66eb1e8358d6be396b03a3362049c21951` |
 | `github_get_rulesets` | `839e51a705ba5118f9fb3731f5f93a6445ecc0fbec87cbe2a8cb2c3358c6bd7b` |
+| `github_get_teams` | `816f59d8d69b7647b8d8a8d2a0cd901e1641462851aba612c68f6858d5eff8a7` |
 | `github_get_tree` | `66dc3c6aa8cfa5392fe2a3baa44e46f0980d470ddde1627d576ec7407e7eef5a` |
+| `github_get_webhook_deliveries` | `2ba18f66762ffdac4015984bc9d761fd6e931eb34ce3c11976674e08e54e4794` |
+| `github_get_webhook_detail` | `544238758a52a94d51392410ae27a7cd3042f878e49a11e24337015f9ce71874` |
 | `github_get_webhooks` | `6fca048b4124bd2f763fea062026da6d8f33c9b987762f7270c1d2ea9f01d0ec` |
+| `github_get_workflow_run_detail` | `6fb227cb337256f619e87dea0943c7547b506d1528d99b430042a02d0cd60e87` |
 | `github_get_workflow_runs` | `fa71a06864d6107b77b60798c9392644519001219fa004e4a9a09bbb44e5fd27` |
+| `github_lock_issue` | `c5451723ba2bf1c8064ff7d06c2357f6a7cf7efe7bde0d1883c024d83a1089f2` |
 | `github_mark_pr_ready` | `c50ea2e2543cb7fb41294a90a6110f903005cf10014ef81be2dca4558c5d8b04` |
 | `github_merge_pull_request` | `6bf4b63b7c62143397c0e7aac4ddcd609b9657dc0156ab010a89ac02ac1fe212` |
 | `github_org_inventory` | `abe1a1641a631b428597968edc9af5f75dfaf731ea93703a1212343da38e04b7` |
@@ -478,8 +690,17 @@ root --> n11["search_mcp_code_s1"]
 | `github_project_v2_workflow_preflight` | `2f053569c88b2696e393a413bad4591d90b92c8e96b13f63402c5f95581b4a07` |
 | `github_project_v2_workflow_run_readonly` | `7a187ee97738c815248533416ffecdb30ded7a9649d460d7bb138e8352599186` |
 | `github_registry_v2_dry_run` | `b2d16db1477861e712b3aa9386c4f1d6331f68592273c920fb37e2ba4ac67671` |
+| `github_remove_labels` | `ef7dfb817bbd4642be5d1e8bc5a6c0ded8d77cee1826507d9d4b04be8677f5cf` |
 | `github_reply_review_thread` | `b1d8fdfae09f7fcaa9a723a5dc2d8c93e162b7bc44ee42ef8bd0664517ea9064` |
+| `github_request_review` | `058625615a12be1755d2c48f8b982682ce21a63ff3055e5982183e513f42f9cd` |
+| `github_request_reviewers` | `19fde68994f8311cf9c325102553b00fd662945f8a3edb767e7149ddb7bbadec` |
 | `github_resolve_review_thread` | `2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de` |
+| `github_set_environment_variable` | `ffacd09b0f7ef688b40b4ae0fbe147b4c320a1f73e448630dac99a06d7903c81` |
+| `github_set_repository_variable` | `13b49eb9fb80da956f55a2e4fd265227b52585a9e3ea103f521ed2549c6c7e0d` |
+| `github_set_topics` | `48f285be446cb9667006624052a061d9effbe7c2c79eadd7a527935114bfdaec` |
+| `github_update_issue` | `e7bda190b475c1267a82c485288ef70369a3128913e011526a69f70013c68f32` |
+| `github_update_pr_metadata` | `efad4abcef4f6b244f05f98d1e0c4cc81228b5daba5a307bbaa21b69f95d17b1` |
+| `github_update_pull_request` | `297376ca5e397af7109b1bcad4e962d8759cd6b8237507a24c9b630f6737d178` |
 | `inspect_sadiaaf_s1` | `a956a89c02d023bb5bb4599bb0713818cc4a87f08a71ab66f170f9b0e8b304d8` |
 | `legacy_funds_api_status_s2` | `881c675de81713ca89b43be21b11c0e78b2f92185944af3e82a1c567e60f0080` |
 | `legacy_funds_api_test_s2` | `268736224d9eac6fb2d079bc86eed3cb6dbb176e5a706c0a98d1088f4c27ee2e` |
@@ -512,6 +733,7 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_bridge` | `732cf318f17288c2772b2aea87b5e519d6ca81d646233d5fc39d36431ff4ea78` |
 | `mcp_build_s1` | `2d443639439b36402499cc86adc0f871dcb9e19eebd698e578e0e83d77fd1655` |
 | `mcp_claim_next_governed_task` | `6d4cf8eb6d245251cedb95ded1feee87c66d7e9bba2bd5067e85f28b15ccb929` |
+| `mcp_classify_resource` | `041a601520460d613ccce1bd7a75825c6718ac9994ff6a1a66ac6f970531206a` |
 | `mcp_close_governed_session` | `725bfcb53dd3d6ca06e5fbbc7648642ce104027d906713dc1fa54be8f70b0e96` |
 | `mcp_container_logs_s1` | `f768b8a2b3f03c4423139883b1367c55b9dc7d067ccc47a93e9bcc9b8ca7e24b` |
 | `mcp_create_governed_checkpoint` | `2ca1f2adf4b1373cec2da0a78a816daab2f4de5484718dec1176c136c71eed18` |
@@ -533,12 +755,35 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_get_live_state` | `a6dd9a64fdeb27a57824961717d8267a09f34b1dba70d5170e13bc8665c36edc` |
 | `mcp_get_tool_schema` | `c654bd0f434d6ce75cbbe5c3cce5be1bd5cf8e14f765de58e2e344fb330b1ca3` |
 | `mcp_get_work_queue` | `3392d3fcc60e11286fe91446e6365b02d1a13ce717a2aebe3bdfd79a059d2193` |
+| `mcp_ggcc_get_full_coverage` | `8ff0848a865ce72d227037bca6fda4a59dcb617514fac61769b2a48a1872a77f` |
+| `mcp_ggcc_get_group_coverage` | `183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54` |
+| `mcp_git_branch_list` | `3e974c142d0dde5e5ae8653b7c47cf6ea9f65ebe7c9b687fadf3dd93d481fd2f` |
+| `mcp_git_commit_detail` | `9238fe006dd9a873b0a85a2880ecb6f0f3a44e55cc6ab44eb5aa04ba6c6f55de` |
+| `mcp_git_compare_refs` | `fef9cf6d74c557fa94ccf453c0a2bfcd332db33101f59437b7c71695c901b12f` |
+| `mcp_git_diff_bounded` | `f83b43940ce4fa4f7904bb313865d00a87b77ac4d2da25a76f82b66ce9c96b2a` |
 | `mcp_git_diff_s1` | `a9286aac60036af3a34225812cdb9df35c36d8d53a2b86e5bcb5001baddf0a28` |
+| `mcp_git_fast_forward` | `7097953766b757afcba714a58a0c0653ac9d34f173ce04ffbe6b78c035e4b986` |
+| `mcp_git_fetch_compare` | `14389bdb4e5613862fd4897e928d9243ae40643fd5ee33b95174eb664c04be97` |
+| `mcp_git_file_at_ref` | `c5c98614b1756bd747aa42d78a1bef18b26d483dd91451fd3a6ab12324b16012` |
+| `mcp_git_log_bounded` | `41d6a0da24c5d02a146bbde6d65536762edf2b187deb6baa44c23f05ea9a4d49` |
+| `mcp_git_merge_base` | `22ecf17605dd61b4f4f6b895b9027d4920fb37bdda28c3c6b7c2a7714f09f6b5` |
+| `mcp_git_observation` | `3d0e6d7cc977edd6b17c25c576126e39bd02d3132de426d7b46acf46f8eecc13` |
+| `mcp_git_remote_verify` | `7cbe0d79211206cb03ad71c56b4e9c6e00e4f290ad93757f88b49df8b0af76ae` |
+| `mcp_git_stash_list` | `075e5a490ca6720409d38937424ec20e6deeb37dca1ac18343e5498082f3f0d4` |
 | `mcp_git_status_s1` | `faadf96a88fa84b7afc09bda1893a7ac7bbfbb1e4f59f1a3e235f1ae3759f3d3` |
+| `mcp_git_tag_list` | `8aed819a86e90f6ba42df1c7b8f4d4902090fe343822be4af7581d76f4ff5280` |
 | `mcp_governed_session_heartbeat` | `3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6` |
+| `mcp_iam_get_capability_state` | `00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897` |
+| `mcp_iam_get_credential_inventory` | `fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237` |
+| `mcp_iam_get_identity_resolution_state` | `18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8` |
+| `mcp_iam_get_s2_github_cli_evidence` | `7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62` |
 | `mcp_infrastructure_lifecycle` | `b13dc4f851bd5c8f53f1a9a231655dfe7bf66cfa9c1edacd6ad98d2896218980` |
 | `mcp_list_governed_sessions` | `24e8acfcf06e5009cc3320a4ef5340839b8974d58f26afd5d809c356df025453` |
 | `mcp_materialize_program_blueprint` | `cc1e54e7c6d24dad04f5a49ab2db3a95a3acd7f1bc45854d4489ffc4e3b8b392` |
+| `mcp_oauth_correlation_lookup` | `dea23ec05152b03f7a7f5c1724d0d7226914c2ae947ac145db7a23629cd62cc4` |
+| `mcp_oauth_correlation_summary` | `456e10c8c682328f0be0ed8cb4793ed1f8a6067332efa7a478673df0bd60e556` |
+| `mcp_oauth_token_scope_inventory` | `b7b9fae52f1d1c9862fc8c8db1e2c162ccd4324366259132c7087a6ae0ea58d8` |
+| `mcp_oauth_write_scope_check` | `30a0e5e3ca245be4c18fff9f6495af1a00f9ad9e4e544786dc8755c410bcd212` |
 | `mcp_open_governed_session` | `db141f024faf2267a79eb8205e511b5b1c15aa59ce90941001f933f78fc100ba` |
 | `mcp_pause_governed_session` | `2d3b0589561e5e28c53ca4f55a67eb9cd4525c202e25ab21f9ef802785eb71fe` |
 | `mcp_read_governed_request_checkpoint` | `75a684617b597c967e98fcd366c300fdf763a1884a8a41275ca034b0d226d109` |
@@ -549,12 +794,17 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_reconcile_s1_to_main` | `59246a88e4d6fc81d09b38f3f2750627f4677c9a4072565b962fdc7ba87caf60` |
 | `mcp_rejoin_continuity` | `5d5b3f8f8ee68a9e542f50f1c68e0c74865456df8093022f9388606ad6dda114` |
 | `mcp_release_governed_lock` | `f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944` |
+| `mcp_resource_classification_summary` | `a1f842b45e9fa63a7dfd325c8b26b50fcfc185928e9f064a817ab45b643f5cca` |
+| `mcp_resource_observability` | `c5393481860b92b635ded934b06a1e3ec8c639c22e2fa30f2041e6e9e4d1ab62` |
 | `mcp_resume_governed_session` | `fc027da949a023b992a0992689ee6eff34d4e9027e332ded82ad89033da980d0` |
 | `mcp_resume_grt_repository_creation` | `b1ee78a7a1316777603912a064500d3b3e00938eec8abe64ab0f8db168a38d21` |
 | `mcp_runtime_image_attestation_s1` | `6acc514dc0f567cb8accd1a8cef87539889e7f71bbde61db8b6e7b1e096116bb` |
 | `mcp_search_capabilities` | `6ff1a214d7ab0ecbb8631f8da82e984790fad0e510632dfdea2cbe50390639e2` |
 | `mcp_start_governed_request_auth` | `05d12caf9db4db46710e4e9a8e0cb9abe7efd66b799691270894ff9ef5d42868` |
 | `mcp_sync_from_github_s1` | `3cf3d2cd8a693fd457561ec8ee51aea64da358fa31dbca2fa6902c95a24d2c11` |
+| `mcp_trace_add_span` | `e5dec2dd7c5ce05ba74e612b20c6f65238ea0d21cc66f46b2bdfbd17a3e15d54` |
+| `mcp_trace_create` | `a8f105da9d05d9c3ac55beef5235a3e7e81fdc42abd507d9ed55e2dc38aab1c6` |
+| `mcp_trace_summary` | `2f56f9f9b89ec3d54416a5bb726924f7047d66a7212938942c2bc34add165d77` |
 | `mcp_transition_governed_task` | `97a7d5bff92edb0e197dc1762877c14be729d454794cf38c11ce139f17ba6ba6` |
 | `mcp_typecheck_s1` | `91c14b53d517c0e7461a010971758156f68b61a3df5bdbf3f7185aa1b0cd0ce6` |
 | `mcp_validate_capability_contract` | `2967c2d74219f273b72deebf45d268dfc8d4e2562ad485d458cb8d6c67bde2ac` |
@@ -622,28 +872,64 @@ root --> n11["search_mcp_code_s1"]
 | `git_pull_project_s2` | `9b66c3cd2835225aced191541302d555b3bcf93691eff5561a9898defe680102` |
 | `git_status_project_s2` | `186bf89bb76d5f86ffa5c0c2acbd2c43d6600793deb231fa60303863a78715d0` |
 | `github_account_inventory` | `472170dd3a2088b679a37a1a17b377da673c49f45e8ebec43666622b3b9a8c51` |
+| `github_add_labels` | `c98e7fd34840335eb24ed0014ac0ab02717872171533a01e6fba8476c54d225e` |
 | `github_compare_refs` | `5f9bd7c81628fac37fbc164e2aec1a48098bae94cb8d714805a89bea0917872b` |
+| `github_convert_pr_to_draft` | `9906d4ebd44ac04ea712c9fda53c2416eea61368042d285abb135b2cabf022f6` |
 | `github_create_branch` | `14cc16b6a62eece3c8db4513951e5d730d3cd92205da0dad2d74811a022f0bd9` |
 | `github_create_commit` | `efd3eaee0754beadc90e7ef67907fc32b9bbebb293c091c425ce107dd3652f7d` |
+| `github_create_deployment_status` | `72561cdc73199b59d926dd3e7e12422d31cefaa249c0c12aaeab5930dde5cc44` |
+| `github_create_issue` | `6f8a01d8d830565c4ba6860ac74921c14e19263265237967731c24ac9b8f672c` |
+| `github_create_issue_comment` | `34f3d3ac6a11321ddfd94b054f08f3862d3a4436dd75c5becb8a858c79f8213f` |
 | `github_create_or_update_file` | `28b39f6f610629d018a47301fd2b301821187c0762ca88d23167c54410f7ad69` |
+| `github_create_private_repository` | `7fe9e589fdd7fabd3acd50ce4ce2807cbdb62b5593eb8149f535d6edc822c7fb` |
 | `github_create_pull_request` | `d79bcb45bfd0d644c956cbd43872dacea085df802346a5ab2f9067a96ca0a7a4` |
+| `github_create_release` | `d1ee8c72e889be49d41f2fe022f482fc5208e61ac57c7ac65aabee7e97249b59` |
+| `github_create_review` | `3838814bf45801bc44bc4ebe2a45b6643376f1e2a9ce5403ec8c2e28fc0d34e4` |
+| `github_delete_branch` | `d5a9e4765ab2797a5c5982ba4cf3fe329c93c5fa595a411f2d3a873005e619b3` |
+| `github_delete_file` | `0ea9082f98513b5a527c79659ea3c83982fcf1a3e94030030ef3f6e55e292bd1` |
+| `github_dispatch_workflow` | `56268ecd2852fb05e060948b9c5f6299b0e3f756138aaf189241a0ea5d770db7` |
 | `github_durable_accounts_inventory` | `9731b4be79231898f089f454bbfb321cba83feebaa88671c84613d9d649d70d1` |
 | `github_durable_accounts_status` | `318ef624bb42b6a0e1a3dda9e65f4034ee8562ba071efa60d150cf884671d9c6` |
+| `github_get_branch_protection` | `d25dca579024b94c7f519657ee75957ff2eef51b1eeec2d5e92ef00db555b295` |
 | `github_get_branch_state` | `d037667d5fb4226423dead8d77f8ca2608822f63499e13e058111ccb328a2880` |
+| `github_get_collaborators` | `5ac2b3ef022a91c1a3e9e9aeefd495ce949fbdf89719e99a3ee6a83e1c10130a` |
 | `github_get_commit_checks` | `b00691a419bf5adc92a8fa9933d5ebdbad0a84d13b4dc620ef4bfddce4dd6ffa` |
+| `github_get_commit_diff` | `c32bb67890ca91b086f4b044ef9582b152be6dd02b63ac00291e49161fb10454` |
 | `github_get_commit_state` | `534b71960bd1a6e8ac20baa3ae5546ef4edce21dad22b9702d7e0fce41bb0c4c` |
 | `github_get_commits` | `66fa9b32a8659109cf14d64ba85ffe26fa6ee75d188296cc7520da68121c1860` |
 | `github_get_deployments` | `c1eeb443309f76307bbbe656b26bacc6ae76bcb98fc93138312eebe4bbfe5b26` |
+| `github_get_environment_secrets_names` | `863637baab740170a89ba9b2bb6ed4c0b99f6e1a83fc64ebb416097e9ebf6f15` |
+| `github_get_environment_variables` | `f8a8a6832a5e55b91b83738ed2a98b9b153992cdb9213dadbeccb8625627c60e` |
+| `github_get_environments` | `73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a` |
+| `github_get_issue_comments` | `75bb12d2b609d50ad51b1acd68b1ac7da4c33d9270df38d4e6defb3fd728e2e9` |
+| `github_get_issue_detail` | `2b998c7077f7afff5664827f9e83b303fa5ca92ed7af731cc98d04ee92c9c589` |
+| `github_get_issues` | `d2946b301eaddae59146deb96250a04c178ece5f33f96be6d81e8d59e3fb734c` |
+| `github_get_job_logs` | `e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e` |
+| `github_get_labels` | `19a5456768fbad37c548a55fc3a982591788466f5e41d7e1b4b65c4320d0a8df` |
+| `github_get_mergeability` | `684197221c41399631a572544ca5af81cd74ba8debffa37998a7eb9cd4b10adf` |
+| `github_get_milestones` | `1e3ad51f1ee1c17713e629b6e9c120547c2f7f066a65b964dca86237e57eb2d4` |
+| `github_get_organization_state` | `a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7` |
+| `github_get_pull_request_files` | `4e116c7c0a163b064710ec5971a708456d3ef852ddcbd946c2464729a7e0afc0` |
 | `github_get_pull_request_reviews` | `ee33d6da8c198c00e9a2dffa954153082508feb4ce90e6ca71ad498cb78668ee` |
 | `github_get_pull_request_state` | `7f6ec30bac4b7b554b2ce0bdae6834bcf75bf3dd93d16cad027c795441d76ace` |
+| `github_get_release_detail` | `5fb9d7ed3b8a024651790cf60acebc63d29432134ee4b60acf72ed1dcc4d2887` |
 | `github_get_releases` | `ea1edfb5f0bc09b0314d370ee223fd644f25b09c4bb6e3578e36e1363c5bb5b8` |
+| `github_get_repository_secrets_names` | `12e69b5cd542c03dcccb53956596430b4d32f9cf1c7cc71eab73254fbfa8d9af` |
 | `github_get_repository_state` | `8cfe824f46c9d6eb9681581990b9acca429fea103ed11af3506b9ad507815236` |
+| `github_get_repository_topics` | `2e5cddf43b82f1836a24951f37476c9a5c5926e2e6c9676ab827b551f9a30441` |
+| `github_get_repository_variables` | `1163592526c7695b2a5d382f8519b8d4d5c1d95a128f9298997af66b7f153ae0` |
 | `github_get_required_checks` | `0401d85c3567ebab052333b3cdebfec02ebc4e55b879706cc384346579212353` |
 | `github_get_review_threads` | `4e077701ffb63be57811e6d1e4423528a4900bbe10ed443441f74831f50f9fda` |
+| `github_get_ruleset_detail` | `c87c87ff680d5ebb5efbb6c8c67a7a66eb1e8358d6be396b03a3362049c21951` |
 | `github_get_rulesets` | `839e51a705ba5118f9fb3731f5f93a6445ecc0fbec87cbe2a8cb2c3358c6bd7b` |
+| `github_get_teams` | `816f59d8d69b7647b8d8a8d2a0cd901e1641462851aba612c68f6858d5eff8a7` |
 | `github_get_tree` | `66dc3c6aa8cfa5392fe2a3baa44e46f0980d470ddde1627d576ec7407e7eef5a` |
+| `github_get_webhook_deliveries` | `2ba18f66762ffdac4015984bc9d761fd6e931eb34ce3c11976674e08e54e4794` |
+| `github_get_webhook_detail` | `544238758a52a94d51392410ae27a7cd3042f878e49a11e24337015f9ce71874` |
 | `github_get_webhooks` | `6fca048b4124bd2f763fea062026da6d8f33c9b987762f7270c1d2ea9f01d0ec` |
+| `github_get_workflow_run_detail` | `6fb227cb337256f619e87dea0943c7547b506d1528d99b430042a02d0cd60e87` |
 | `github_get_workflow_runs` | `fa71a06864d6107b77b60798c9392644519001219fa004e4a9a09bbb44e5fd27` |
+| `github_lock_issue` | `c5451723ba2bf1c8064ff7d06c2357f6a7cf7efe7bde0d1883c024d83a1089f2` |
 | `github_mark_pr_ready` | `c50ea2e2543cb7fb41294a90a6110f903005cf10014ef81be2dca4558c5d8b04` |
 | `github_merge_pull_request` | `6bf4b63b7c62143397c0e7aac4ddcd609b9657dc0156ab010a89ac02ac1fe212` |
 | `github_org_inventory` | `abe1a1641a631b428597968edc9af5f75dfaf731ea93703a1212343da38e04b7` |
@@ -654,8 +940,17 @@ root --> n11["search_mcp_code_s1"]
 | `github_project_v2_workflow_preflight` | `2f053569c88b2696e393a413bad4591d90b92c8e96b13f63402c5f95581b4a07` |
 | `github_project_v2_workflow_run_readonly` | `7a187ee97738c815248533416ffecdb30ded7a9649d460d7bb138e8352599186` |
 | `github_registry_v2_dry_run` | `b2d16db1477861e712b3aa9386c4f1d6331f68592273c920fb37e2ba4ac67671` |
+| `github_remove_labels` | `ef7dfb817bbd4642be5d1e8bc5a6c0ded8d77cee1826507d9d4b04be8677f5cf` |
 | `github_reply_review_thread` | `b1d8fdfae09f7fcaa9a723a5dc2d8c93e162b7bc44ee42ef8bd0664517ea9064` |
+| `github_request_review` | `058625615a12be1755d2c48f8b982682ce21a63ff3055e5982183e513f42f9cd` |
+| `github_request_reviewers` | `19fde68994f8311cf9c325102553b00fd662945f8a3edb767e7149ddb7bbadec` |
 | `github_resolve_review_thread` | `2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de` |
+| `github_set_environment_variable` | `ffacd09b0f7ef688b40b4ae0fbe147b4c320a1f73e448630dac99a06d7903c81` |
+| `github_set_repository_variable` | `13b49eb9fb80da956f55a2e4fd265227b52585a9e3ea103f521ed2549c6c7e0d` |
+| `github_set_topics` | `48f285be446cb9667006624052a061d9effbe7c2c79eadd7a527935114bfdaec` |
+| `github_update_issue` | `e7bda190b475c1267a82c485288ef70369a3128913e011526a69f70013c68f32` |
+| `github_update_pr_metadata` | `efad4abcef4f6b244f05f98d1e0c4cc81228b5daba5a307bbaa21b69f95d17b1` |
+| `github_update_pull_request` | `297376ca5e397af7109b1bcad4e962d8759cd6b8237507a24c9b630f6737d178` |
 | `inspect_sadiaaf_s1` | `a956a89c02d023bb5bb4599bb0713818cc4a87f08a71ab66f170f9b0e8b304d8` |
 | `legacy_funds_api_status_s2` | `881c675de81713ca89b43be21b11c0e78b2f92185944af3e82a1c567e60f0080` |
 | `legacy_funds_api_test_s2` | `268736224d9eac6fb2d079bc86eed3cb6dbb176e5a706c0a98d1088f4c27ee2e` |
@@ -688,6 +983,7 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_bridge` | `732cf318f17288c2772b2aea87b5e519d6ca81d646233d5fc39d36431ff4ea78` |
 | `mcp_build_s1` | `2d443639439b36402499cc86adc0f871dcb9e19eebd698e578e0e83d77fd1655` |
 | `mcp_claim_next_governed_task` | `6d4cf8eb6d245251cedb95ded1feee87c66d7e9bba2bd5067e85f28b15ccb929` |
+| `mcp_classify_resource` | `041a601520460d613ccce1bd7a75825c6718ac9994ff6a1a66ac6f970531206a` |
 | `mcp_close_governed_session` | `725bfcb53dd3d6ca06e5fbbc7648642ce104027d906713dc1fa54be8f70b0e96` |
 | `mcp_container_logs_s1` | `f768b8a2b3f03c4423139883b1367c55b9dc7d067ccc47a93e9bcc9b8ca7e24b` |
 | `mcp_create_governed_checkpoint` | `2ca1f2adf4b1373cec2da0a78a816daab2f4de5484718dec1176c136c71eed18` |
@@ -709,13 +1005,36 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_get_live_state` | `a6dd9a64fdeb27a57824961717d8267a09f34b1dba70d5170e13bc8665c36edc` |
 | `mcp_get_tool_schema` | `c654bd0f434d6ce75cbbe5c3cce5be1bd5cf8e14f765de58e2e344fb330b1ca3` |
 | `mcp_get_work_queue` | `3392d3fcc60e11286fe91446e6365b02d1a13ce717a2aebe3bdfd79a059d2193` |
+| `mcp_ggcc_get_full_coverage` | `8ff0848a865ce72d227037bca6fda4a59dcb617514fac61769b2a48a1872a77f` |
+| `mcp_ggcc_get_group_coverage` | `183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54` |
+| `mcp_git_branch_list` | `3e974c142d0dde5e5ae8653b7c47cf6ea9f65ebe7c9b687fadf3dd93d481fd2f` |
+| `mcp_git_commit_detail` | `9238fe006dd9a873b0a85a2880ecb6f0f3a44e55cc6ab44eb5aa04ba6c6f55de` |
+| `mcp_git_compare_refs` | `fef9cf6d74c557fa94ccf453c0a2bfcd332db33101f59437b7c71695c901b12f` |
+| `mcp_git_diff_bounded` | `f83b43940ce4fa4f7904bb313865d00a87b77ac4d2da25a76f82b66ce9c96b2a` |
 | `mcp_git_diff_s1` | `a9286aac60036af3a34225812cdb9df35c36d8d53a2b86e5bcb5001baddf0a28` |
+| `mcp_git_fast_forward` | `7097953766b757afcba714a58a0c0653ac9d34f173ce04ffbe6b78c035e4b986` |
+| `mcp_git_fetch_compare` | `14389bdb4e5613862fd4897e928d9243ae40643fd5ee33b95174eb664c04be97` |
+| `mcp_git_file_at_ref` | `c5c98614b1756bd747aa42d78a1bef18b26d483dd91451fd3a6ab12324b16012` |
+| `mcp_git_log_bounded` | `41d6a0da24c5d02a146bbde6d65536762edf2b187deb6baa44c23f05ea9a4d49` |
+| `mcp_git_merge_base` | `22ecf17605dd61b4f4f6b895b9027d4920fb37bdda28c3c6b7c2a7714f09f6b5` |
+| `mcp_git_observation` | `3d0e6d7cc977edd6b17c25c576126e39bd02d3132de426d7b46acf46f8eecc13` |
+| `mcp_git_remote_verify` | `7cbe0d79211206cb03ad71c56b4e9c6e00e4f290ad93757f88b49df8b0af76ae` |
+| `mcp_git_stash_list` | `075e5a490ca6720409d38937424ec20e6deeb37dca1ac18343e5498082f3f0d4` |
 | `mcp_git_status_s1` | `faadf96a88fa84b7afc09bda1893a7ac7bbfbb1e4f59f1a3e235f1ae3759f3d3` |
+| `mcp_git_tag_list` | `8aed819a86e90f6ba42df1c7b8f4d4902090fe343822be4af7581d76f4ff5280` |
 | `mcp_governed_session_heartbeat` | `3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6` |
+| `mcp_iam_get_capability_state` | `00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897` |
+| `mcp_iam_get_credential_inventory` | `fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237` |
+| `mcp_iam_get_identity_resolution_state` | `18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8` |
+| `mcp_iam_get_s2_github_cli_evidence` | `7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62` |
 | `mcp_infrastructure_lifecycle` | `b13dc4f851bd5c8f53f1a9a231655dfe7bf66cfa9c1edacd6ad98d2896218980` |
 | `mcp_issue_plesk_web_pairing_proof` | `918f50c9b19229a40dc151d59df986c65e28db0adf81e7bdec111c6e71c4e627` |
 | `mcp_list_governed_sessions` | `24e8acfcf06e5009cc3320a4ef5340839b8974d58f26afd5d809c356df025453` |
 | `mcp_materialize_program_blueprint` | `cc1e54e7c6d24dad04f5a49ab2db3a95a3acd7f1bc45854d4489ffc4e3b8b392` |
+| `mcp_oauth_correlation_lookup` | `dea23ec05152b03f7a7f5c1724d0d7226914c2ae947ac145db7a23629cd62cc4` |
+| `mcp_oauth_correlation_summary` | `456e10c8c682328f0be0ed8cb4793ed1f8a6067332efa7a478673df0bd60e556` |
+| `mcp_oauth_token_scope_inventory` | `b7b9fae52f1d1c9862fc8c8db1e2c162ccd4324366259132c7087a6ae0ea58d8` |
+| `mcp_oauth_write_scope_check` | `30a0e5e3ca245be4c18fff9f6495af1a00f9ad9e4e544786dc8755c410bcd212` |
 | `mcp_open_governed_session` | `db141f024faf2267a79eb8205e511b5b1c15aa59ce90941001f933f78fc100ba` |
 | `mcp_pause_governed_session` | `2d3b0589561e5e28c53ca4f55a67eb9cd4525c202e25ab21f9ef802785eb71fe` |
 | `mcp_read_governed_request_checkpoint` | `75a684617b597c967e98fcd366c300fdf763a1884a8a41275ca034b0d226d109` |
@@ -726,12 +1045,17 @@ root --> n11["search_mcp_code_s1"]
 | `mcp_reconcile_s1_to_main` | `59246a88e4d6fc81d09b38f3f2750627f4677c9a4072565b962fdc7ba87caf60` |
 | `mcp_rejoin_continuity` | `5d5b3f8f8ee68a9e542f50f1c68e0c74865456df8093022f9388606ad6dda114` |
 | `mcp_release_governed_lock` | `f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944` |
+| `mcp_resource_classification_summary` | `a1f842b45e9fa63a7dfd325c8b26b50fcfc185928e9f064a817ab45b643f5cca` |
+| `mcp_resource_observability` | `c5393481860b92b635ded934b06a1e3ec8c639c22e2fa30f2041e6e9e4d1ab62` |
 | `mcp_resume_governed_session` | `fc027da949a023b992a0992689ee6eff34d4e9027e332ded82ad89033da980d0` |
 | `mcp_resume_grt_repository_creation` | `b1ee78a7a1316777603912a064500d3b3e00938eec8abe64ab0f8db168a38d21` |
 | `mcp_runtime_image_attestation_s1` | `6acc514dc0f567cb8accd1a8cef87539889e7f71bbde61db8b6e7b1e096116bb` |
 | `mcp_search_capabilities` | `6ff1a214d7ab0ecbb8631f8da82e984790fad0e510632dfdea2cbe50390639e2` |
 | `mcp_start_governed_request_auth` | `05d12caf9db4db46710e4e9a8e0cb9abe7efd66b799691270894ff9ef5d42868` |
 | `mcp_sync_from_github_s1` | `3cf3d2cd8a693fd457561ec8ee51aea64da358fa31dbca2fa6902c95a24d2c11` |
+| `mcp_trace_add_span` | `e5dec2dd7c5ce05ba74e612b20c6f65238ea0d21cc66f46b2bdfbd17a3e15d54` |
+| `mcp_trace_create` | `a8f105da9d05d9c3ac55beef5235a3e7e81fdc42abd507d9ed55e2dc38aab1c6` |
+| `mcp_trace_summary` | `2f56f9f9b89ec3d54416a5bb726924f7047d66a7212938942c2bc34add165d77` |
 | `mcp_transition_governed_task` | `97a7d5bff92edb0e197dc1762877c14be729d454794cf38c11ce139f17ba6ba6` |
 | `mcp_typecheck_s1` | `91c14b53d517c0e7461a010971758156f68b61a3df5bdbf3f7185aa1b0cd0ce6` |
 | `mcp_validate_capability_contract` | `2967c2d74219f273b72deebf45d268dfc8d4e2562ad485d458cb8d6c67bde2ac` |
