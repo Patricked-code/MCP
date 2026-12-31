@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "5be9384a3163d49b999c0907fff32de4aa788fc6",
+  "sourceCommit": "db8346d3ff1b20a7aaea5469a580afbe1b7c17c9",
   "pullRequests": [
     {
       "number": 85,
@@ -496,8 +496,8 @@
       "title": "docs(osint): §27 confrontation — 11 derivable fields × 19 methods with proofs",
       "state": "open",
       "head": "claude/osint-s27-17987446991571",
-      "headSha": "6b9c24ee4d8b4bf173b02e6b84f770aa0770e03b",
-      "updatedAt": "2026-12-31T19:18:44Z",
+      "headSha": "991214c329f6e049bb957bb322ef87018cdd4fac",
+      "updatedAt": "2026-12-31T19:35:15Z",
       "base": "main",
       "draft": true
     }
@@ -510,6 +510,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 32,
-    "observedAt": "2026-12-31T19:24:52Z"
+    "observedAt": "2026-12-31T19:41:09Z"
   }
 }
