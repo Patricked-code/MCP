@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "177dfe155fae8684f944fe50af37f789fb4640e5",
+  "sourceCommit": "4996cb4ecf971079a6ffb9bd4dd955e77a23e9a0",
   "pullRequests": [
     {
       "number": 85,
@@ -482,16 +482,6 @@
       "draft": true
     },
     {
-      "number": 667,
-      "title": "fix(oauth): distinguer les motifs de désactivation du renouvellement au démarrage (#430)",
-      "state": "open",
-      "head": "mcp/oauth-refresh-startup-430-20261231",
-      "headSha": "915bfb71468964957b3f1995d1ecf796f84f1b4f",
-      "updatedAt": "2026-12-31T01:06:34Z",
-      "base": "main",
-      "draft": false
-    },
-    {
       "number": 669,
       "title": "feat(ailm): inventorier les sauvegardes Plesk par catégorie",
       "state": "open",
@@ -503,13 +493,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2026-12-31T02:07:12Z"
+    "observedAt": "2026-12-31T04:26:02Z"
   }
 }
