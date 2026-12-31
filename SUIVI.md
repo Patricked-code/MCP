@@ -1,6 +1,14 @@
 # SUIVI.md
 
-## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (candidat, non déployé)
+## 2026-12-31 — AILM : #657 déployée et vérifiée, identité des images (candidat)
+
+- `main` `8d95004`, déploiement gouverné réussi. Inventaire Docker `OBSERVED` sur S1 et S2 ; S1 à 68 %, 25,4 Go libres. Le déploiement suivant n'a pris que 90 Ko.
+- Rejoin trouve `WT-MCP-AILM-20261127-01`. La session MCP de Claude Code se rétablit seule après un redémarrage.
+- Candidat D09 : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
+- `TASK-20261127-001` reste en cours : la capacité Freebox n'est pas observée. Aucun lot AILM certifié.
+- **NEXT_ACTION** : décision du propriétaire sur la PR D09, puis inventaire des volumes et des sauvegardes.
+
+## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (déployé le 31/12 par #657)
 
 - Sous-chantier `WT-MCP-AILM-20261127-01`, parent `PLESK-FREEBOX-BACKUP-20261120-01`, issue #492. Dossier de reprise : [SUIVI AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md).
 - Observé en direct à 21:15 UTC : S1 à 93 % d'octets (5,96 Go libres), S2 à 83 %. Inventaire Docker `INVENTORY_UNVERIFIED` sur les deux hôtes.

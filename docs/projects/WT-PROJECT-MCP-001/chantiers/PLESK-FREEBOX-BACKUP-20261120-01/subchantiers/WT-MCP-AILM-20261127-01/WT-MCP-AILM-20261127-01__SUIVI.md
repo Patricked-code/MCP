@@ -52,4 +52,24 @@ Opération du propriétaire, pas de cette PR. Chiffres transmis par ChatGPT, non
 - Images : 287 → 127, environ 16,5 Gio gagnés ([8238925727](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)). Contrôle en direct à 00:06 UTC : 70 %, 23 Go disponibles, production saine sur `50d5a5d` ([8238849159](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238849159)).
 - **Écart de gouvernance** : ni l'externalisation ni la restauration identique n'étaient attestées avant la suppression, et le verrou partagé n'a pas été vérifié. L'archive conservée contient des métadonnées, pas des images restaurables. Cette opération ne certifie ni PRC17B ni AILM-09.
 
-NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.
+## PR #657 fusionnée, déployée et vérifiée — 31/12/2026
+
+Fusion autorisée par le propriétaire dans la session Claude Code. `main` `8d95004`, déploiement gouverné réussi, conteneur sain sur cette révision à 00:26 UTC.
+
+| Vérification en direct | Résultat |
+| --- | --- |
+| Inventaire Docker S1 et S2 | `OBSERVED` sur les deux hôtes |
+| Images téléchargées par empreinte | 1 sur S1, 2 sur S2 : c'est le cas que l'ancien lecteur refusait |
+| Images S1 (00:36 UTC) | 129, 10,22 Go, dont 87 issues du Governed Deploy ; 84 étiquettes de déploiement, 104 de retour arrière |
+| Premier déploiement après D07 | 125 Mo et 8 492 inodes, comme prévu |
+| Déploiement suivant (`fedb396`, documentaire) | 90 Ko et 14 inodes |
+| Reconnexion MCP | session Claude Code rétablie seule après deux redémarrages |
+| Rejoin par l'identifiant AILM | trouvé, 13 documents ; statut `PARTIAL` : journal de l'enfant et tâches non lus |
+
+**Limites** : le second déploiement ne changeait pas le code ; le LAB prévoit environ 7 Mo dans ce cas. La reconnexion de ChatGPT n'est pas observée. Le contrôle `documentary-closure` échoue sur les 12 derniers déploiements, donc avant cette PR ; le déploiement technique n'en dépend pas.
+
+## Identité des images et contrôle de l'espace — 31/12/2026
+
+Candidat, non déployé : D09.
+
+NEXT_ACTION: AILM-01 — revue et décision du propriétaire sur la PR D09 ; ensuite inventorier volumes et sauvegardes sans lire leur contenu, et brancher la capacité Freebox dès que sa configuration privée est fournie.
