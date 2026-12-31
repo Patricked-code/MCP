@@ -74,7 +74,7 @@ Recherche sur main 4d0aa267 par ID, issue et nom de fichier, historique Git comp
 | Code et tests | `scripts/knowledge-*.mjs`, `scripts/osint-dictionary-audit.mjs`, `scripts/enrich-experience-lots.mjs`, `src/web/cockpitOsint.ts` et leurs tests | Chemins conservés |
 | Projections publiées | `knowledge/` sur `mcp/state/current` | Chemins conservés, le publieur, le lecteur et les tests en dépendent |
 
-`GITHUB_CODE_ARCHITECTURE.md` et `MCP_SOURCE_TOOLS.md` étaient figées au 17 décembre, 231 modules affichés pour 274 réels. Le publieur les régénère désormais à chaque publication, avec `renderCodeViews`. `OSINT_RELATIONS.md` reste un guide du 17 décembre : préférer `OSINT_RELATIONS.mmd`, régénéré.
+`GITHUB_CODE_ARCHITECTURE.md` et `MCP_SOURCE_TOOLS.md` étaient figées au 17 décembre, 231 modules affichés pour 274 réels. Le publieur les régénère désormais à chaque publication, avec `renderCodeViews`. Dans `OSINT_RELATIONS.md`, le publieur actualise le modèle des 42 tables et les neuf vues du registre, et conserve le texte rédigé. Les chiffres du maillage technique y restent ceux du 17 décembre, avec leur date et la commande qui donne les valeurs courantes.
 
 Sources non retrouvées dans le dépôt ni dans les espaces accessibles à cette session : corpus OSINT_529_Corpus_Mission_2026-12-25, cartographie et mandat intégral du 19 décembre. INTENTIONS et ROADMAP ne prouvent donc pas une restitution intégrale du cahier des charges d’origine.
 
