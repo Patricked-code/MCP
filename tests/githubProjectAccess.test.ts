@@ -163,3 +163,133 @@ test('dedicated Projects token file is read only when regular and owner-only', a
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+type ProjectsCall = { via: 'dedicated' | 'server'; credential: string | null; query: unknown };
+const PROJECTS_REF = 'WT-CRED-GITHUB-S1-PROJECTS-READ';
+const PROJECTS_FILE = '/app/secrets/github_token_projects_read';
+function projectsRegistry(slot: unknown = undefined): { accounts: Record<string, unknown>[] } {
+  const row = { owner: 'Patricked-code', type: 'user', status: 'active',
+    credentialRef: 'WT-CRED-GITHUB-S1-PRIMARY', tokenFile: '/app/secrets/github_token' };
+  return { accounts: [
+    { ...row, owner: 'chainsolutions-wealthtech', type: 'organization' },
+    slot === undefined ? row : { ...row, additionalAccountCredentials: slot }
+  ] };
+}
+async function projectsHarness(registry: unknown, file: unknown = { state: 'ready', token: 'fixture-dedicated' }) {
+  const { createPersonalProjectsRequest } = await import('../src/github/connection.js');
+  const calls: ProjectsCall[] = [];
+  const reads: string[] = [];
+  const request = createPersonalProjectsRequest({
+    readRegistry: async () => { if (registry instanceof Error) throw registry; return registry; },
+    readDedicated: async path => { reads.push(path); return file as never; },
+    server: async (_endpoint, options) => {
+      calls.push({ via: 'server', credential: null, query: (options?.jsonBody as { query: unknown }).query });
+      return response({ data: {} });
+    },
+    request: async (credential, _endpoint, options) => {
+      calls.push({ via: 'dedicated', credential, query: (options?.jsonBody as { query: unknown }).query });
+      return response({ data: {} });
+    }
+  });
+  return { request, calls, reads };
+}
+const declared = [{ credentialRef: PROJECTS_REF, tokenFile: PROJECTS_FILE }];
+
+test('every static Projects read document is accepted, and only those', async () => {
+  const { PROJECTS_READ_DOCUMENTS } = await import('../src/github/projectsReadCredential.js');
+  const { WORKERS_STRUCTURE_QUERY } = await import('../src/tools/githubProjectWorkflows.js');
+  const { DISCOVER_QUERIES, INSPECT_QUERIES } = await import('../src/tools/githubProjectsDiscovery.js');
+  const used = [WORKERS_PROJECT4_QUERY, WORKERS_STRUCTURE_QUERY,
+    DISCOVER_QUERIES.user, DISCOVER_QUERIES.organization, INSPECT_QUERIES.user, INSPECT_QUERIES.organization];
+  assert.deepEqual([...PROJECTS_READ_DOCUMENTS].sort(), [...used].sort());
+  for (const query of used) {
+    assert.doesNotMatch(query, /\b(?:mutation|subscription)\b/i);
+    const { request, calls } = await projectsHarness(projectsRegistry());
+    const r = await request('/graphql', { method: 'POST', jsonBody: { query, variables: { owner: 'Patricked-code' } } });
+    assert.equal(r.ok, true, 'legitimate read refused');
+    assert.deepEqual(calls.map(c => c.via), ['server']);
+  }
+});
+
+test('a write cannot ride along with an allowed Projects read', async () => {
+  const mutation = 'mutation X { deleteProjectV2(input: {projectId: "PVT_x"}) { clientMutationId } }';
+  const q = WORKERS_PROJECT4_QUERY;
+  const bodies: Record<string, unknown> = {
+    'appended mutation': { query: `${q}\n${mutation}`, operationName: 'X' },
+    'appended mutation without operationName': { query: `${q}\n${mutation}` },
+    'prepended mutation': { query: `${mutation}\n${q}` },
+    'comment hiding a mutation': { query: `# ${q.split('\n')[0]}\n${mutation}` },
+    'allowed name with another body': { query: 'query WorkersProject4Read($owner: String!) { viewer { login email } }' },
+    'extra field in an allowed document': { query: q.replace('viewer { login }', 'viewer { login email }') },
+    'appended subscription': { query: `${q}\nsubscription S { x }` },
+    'operationName alone': { query: q, operationName: 'WorkersProject4Read' },
+    'persisted query extension': { query: q, extensions: { persistedQuery: { sha256Hash: 'x' } } },
+    'query as an array': { query: [q] },
+    'batched body': [{ query: q }, { query: mutation }],
+    'variables as an array': { query: q, variables: [mutation] },
+    'no body': undefined
+  };
+  for (const [label, jsonBody] of Object.entries(bodies)) {
+    for (const registry of [projectsRegistry(), projectsRegistry(declared)]) {
+      const { request, calls, reads } = await projectsHarness(registry);
+      const r = await request('/graphql', { method: 'POST', jsonBody });
+      assert.deepEqual([r.ok, r.status, r.json], [false, null, null], label);
+      assert.equal(calls.length + reads.length, 0, `${label}: nothing may be sent or read`);
+    }
+  }
+  const { request, calls } = await projectsHarness(projectsRegistry(declared));
+  assert.equal((await request('/graphql', { jsonBody: { query: q } })).ok, false, 'GET must be refused');
+  assert.equal((await request('/graphql?x=1', { method: 'POST', jsonBody: { query: q } })).ok, false, 'other endpoint');
+  assert.equal(calls.length, 0);
+});
+
+test('the Projects credential is selected through the durable IAM registry', async () => {
+  const send = (request: Awaited<ReturnType<typeof projectsHarness>>['request']) =>
+    request('/graphql', { method: 'POST', jsonBody: { query: WORKERS_PROJECT4_QUERY } });
+
+  const undeclared = await projectsHarness(projectsRegistry());
+  await send(undeclared.request);
+  assert.deepEqual(undeclared.calls.map(c => c.via), ['server'], 'undeclared keeps the existing credential');
+  assert.deepEqual(undeclared.reads, [], 'an undeclared file is never opened');
+
+  const other = await projectsHarness(projectsRegistry([{ credentialRef: 'WT-CRED-OTHER', tokenFile: '/app/secrets/other' }]));
+  await send(other.request);
+  assert.deepEqual(other.calls.map(c => c.via), ['server'], 'another reference is never inferred');
+  assert.deepEqual(other.reads, []);
+
+  const ready = await projectsHarness(projectsRegistry(declared));
+  await send(ready.request);
+  assert.deepEqual(ready.reads, [PROJECTS_FILE]);
+  assert.deepEqual(ready.calls.map(c => [c.via, c.credential]), [['dedicated', 'fixture-dedicated']]);
+});
+
+test('a declared Projects credential fails closed instead of using the repository one', async () => {
+  const inactive = projectsRegistry(declared);
+  inactive.accounts[1]!.status = 'revoked';
+  const duplicated = projectsRegistry(declared);
+  duplicated.accounts.push({ ...duplicated.accounts[1]! });
+  const cases: [string, unknown, unknown?][] = [
+    ['file absent', projectsRegistry(declared), { state: 'absent' }],
+    ['file denied', projectsRegistry(declared), { state: 'denied' }],
+    ['account inactive', inactive],
+    ['account duplicated', duplicated],
+    ['same file as the repository credential', projectsRegistry([{ credentialRef: PROJECTS_REF, tokenFile: '/app/secrets/github_token' }])],
+    ['path outside secrets', projectsRegistry([{ credentialRef: PROJECTS_REF, tokenFile: '/app/data/x' }])],
+    ['malformed slot list', projectsRegistry({ credentialRef: PROJECTS_REF })],
+    ['invalid registry', { accounts: 'x' }],
+    ['unreadable registry', new Error('fixture')]
+  ];
+  for (const [label, registry, file] of cases) {
+    const { request, calls } = await projectsHarness(registry, file);
+    const r = await request('/graphql', { method: 'POST', jsonBody: { query: WORKERS_PROJECT4_QUERY } });
+    assert.equal(r.ok, false, label);
+    assert.equal(calls.length, 0, `${label}: no credential may be used`);
+  }
+});
+
+test('the versioned account registry stays valid and keeps the current behaviour', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { request, calls } = await projectsHarness(JSON.parse(await readFile('data/github-accounts.json', 'utf8')));
+  await request('/graphql', { method: 'POST', jsonBody: { query: WORKERS_PROJECT4_QUERY } });
+  assert.deepEqual(calls.map(c => c.via), ['server']);
+});

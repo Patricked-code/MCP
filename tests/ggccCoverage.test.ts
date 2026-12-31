@@ -93,3 +93,23 @@ test('ggcc coverage tools are in mcp.governance group', () => {
   assert.equal(resolveCapabilityGroup('mcp_ggcc_get_group_coverage'), 'mcp.governance');
   assert.equal(resolveCapabilityGroup('mcp_ggcc_get_full_coverage'), 'mcp.governance');
 });
+
+test('every registered GitHub Projects tool is classified, read-only and covered', async () => {
+  const names = [
+    'github_project_access_preflight', 'github_project_v2_inventory',
+    'github_project_v2_workflow_catalogue', 'github_project_v2_workflow_preflight',
+    'github_project_v2_workflow_run_readonly', 'github_projects_discover',
+    'github_projects_inventory', 'github_project_inspect', 'github_projects_reconcile'
+  ];
+  const registered = getCurrentToolCatalog().tools.filter(t => /^github_projects?_/.test(t.name));
+  assert.deepEqual(registered.map(t => t.name).sort(), [...names].sort());
+  for (const tool of registered) {
+    assert.equal(resolveCapabilityGroup(tool.name), 'github.control-plane.issues-projects', tool.name);
+    assert.equal(tool.annotations.readOnlyHint, true, tool.name);
+    assert.equal(tool.surface, 'read', tool.name);
+  }
+  const handler = collectTools(registerGgccCoverageTools).get('mcp_ggcc_get_group_coverage')!;
+  const parsed = JSON.parse((await handler({ groupId: 'github.control-plane.issues-projects' })).content[0].text);
+  const covered = parsed.tools.map((t: { name: string }) => t.name);
+  for (const name of names) assert.ok(covered.includes(name), `${name} missing from coverage`);
+});
