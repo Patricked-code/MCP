@@ -730,12 +730,12 @@ Source : `EXPERIENCE_PATHS.json`, publication du commit 31d6111a, et lecture des
 | DEC-04 | Hiérarchie initiale sous #441 | SUPERSEDED | [7793741496](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496) | 17/12 03:14 | Mandat | OBJ-04 | Aucun | MSG-04 |
 | DEC-05 | Chantier technique autonome, parent projet MCP, autorité #529 | ACTIVE | [7793863809](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809) | 17/12 03:21 | Décision | OBJ-04 | REQ-01 | MSG-05 |
 | DEC-06 | Identifiant permanent conservé; pas de registre runtime concurrent | ACTIVE | [7793956737](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793956737) | 17/12 03:26 | Non retrouvé | OBJ-04 | REQ-05, REQ-06, REQ-11 | MSG-03, MSG-06 |
-| DEC-07 | Préservation, réutilisation, enrichissement différentiel | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-01, OBJ-02, OBJ-03, OBJ-05, OBJ-06 | REQ-02, REQ-03, REQ-07 | Aucun |
+| DEC-07 | Préservation, réutilisation, enrichissement différentiel | ACTIVE | Mandat §05 ligne 320 ; [7794475462](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794475462) | 17/12 03:54 | Mandat | OBJ-01, OBJ-02, OBJ-03, OBJ-05, OBJ-06 | REQ-02, REQ-03, REQ-07 | Aucun |
 | DEC-08 | MCPWork 00–10 = source de méthode, pas processus universel | ACTIVE | [7336100128](https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336100128) | 2/12 05:36 | Directive, sur l'étape 00 seulement | OBJ-02, OBJ-03 | REQ-12 | Aucun |
 | DEC-09 | Traçabilité relationnelle profonde et Mermaid continu | REQUESTED_CURRENT_TURN | [7794123099](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794123099) | 17/12 03:35 | Mandat | OBJ-04, OBJ-06 | REQ-10 | MSG-07 |
-| DEC-10 | Distinguer réalisé, prévu, restant, candidat, bloqué et non vérifié | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-04, OBJ-06 | REQ-09 | Aucun |
-| DEC-11 | Ne publier que sources publiques; ne pas exporter secrets ou liens privés | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-04, OBJ-06 | Aucun | Aucun |
-| DEC-12 | Conserver les admissions, propriétaires et gates natives | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-05, OBJ-06 | REQ-08 | Aucun |
+| DEC-10 | Distinguer réalisé, prévu, restant, candidat, bloqué et non vérifié | ACTIVE | Mandat §35 ligne 2419 (partiel) ; Inconnu pour la formulation exacte à six états | Inconnue | Mandat (partiel) | OBJ-04, OBJ-06 | REQ-09 | Aucun |
+| DEC-11 | Ne publier que sources publiques; ne pas exporter secrets ou liens privés | ACTIVE | Mandat §12 lignes 975-976 ; [7793956737](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793956737) | 17/12 03:26 | Mandat | OBJ-04, OBJ-06 | Aucun | Aucun |
+| DEC-12 | Conserver les admissions, propriétaires et gates natives | ACTIVE | Mandat §09 lignes 589-591 ; [7121403547](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7121403547) (#441, 24/11) ; [7875221901](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875221901) (#529, 19/12) | 24/11 03:46 | Mandat | OBJ-05, OBJ-06 | REQ-08 | Aucun |
 | DEC-13 | Maillage universel cumulatif, multi-échelle, continu et extensible; traçabilité de chaque relation | REQUESTED_CURRENT_TURN | [7794475462](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794475462) | 17/12 03:54 | Mandat | OBJ-01, OBJ-02, OBJ-04, OBJ-05, OBJ-06 | REQ-13 | MSG-08 |
 | DEC-14 | Autorité exclusive #529, continuité sans déviation | ACTIVE | [7795219814](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795219814) | 17/12 04:33 | Instruction citée | OBJ-04 | REQ-14 | MSG-09 |
 | DEC-15 | Traçabilité intégrale des interventions observables | ACTIVE | [7795258280](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795258280) | 17/12 04:35 | Décision citée | OBJ-04, OBJ-06 | REQ-15 | MSG-10 |
@@ -746,14 +746,14 @@ Source : `EXPERIENCE_PATHS.json`, publication du commit 31d6111a, et lecture des
 **Couverture des éléments :**
 
 - Identifiant, formulation et statut : 18 sur 18.
-- Commentaire source précis : 14 sur 18. DEC-07, DEC-10, DEC-11 et DEC-12 ne citent que l'issue #529.
+- Commentaire source précis : 17 sur 18. DEC-07 rattaché au mandat §05 et CP-004-B. DEC-11 rattaché au mandat §12 et CP-003-C. DEC-12 rattaché au mandat §09 et #441 7121403547. DEC-10 : mandat §35 partiel, formulation exacte à six états non retrouvée.
 - Date enregistrée dans le registre : 7 sur 18.
 - Objectif relié : 18 sur 18. Instruction reliée : 14 sur 18. Demande reliée : 12 sur 18.
 - Attribution au propriétaire : 10 sur 18, et une partielle (DEC-08). Ces commentaires rapportent la demande du propriétaire. Ils ne valent pas validation formelle de chaque décision.
 - Remplacement tracé : DEC-05 remplace DEC-04.
 - Justification, conséquences, travaux modifiés ou abandonnés, preuve d'application : absents du registre des décisions, à confronter.
 
-**Résultat :** les 18 décisions sont rattachées à leur source. Section partielle : quatre sources imprécises, 11 dates absentes du registre et des éléments sans champ dédié.
+**Résultat :** les 18 décisions sont rattachées à leur source. Section partielle : une source imprécise (DEC-10), 11 dates absentes du registre et des éléments sans champ dédié.
 
 ### §23 — Confrontation : fiche d'identité longue (7 catégories, 107 champs)
 
