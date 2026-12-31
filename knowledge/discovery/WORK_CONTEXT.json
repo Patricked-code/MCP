@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "81681ee2e415168d23fb455f4352b2f8987df29d",
+  "sourceCommit": "6e6159d79454e2d4c66e4f2d8d979dd511e6f0b0",
   "pullRequests": [
     {
       "number": 85,
@@ -366,8 +366,8 @@
       "title": "feat(workers): discover GitHub Projects V2 + isolated read-only credential",
       "state": "open",
       "head": "fix/workers-project4-dedicated-read-credential-20261122",
-      "headSha": "92bdc7a9fa3f1b5e21afd0d9644eafec5a4fbb64",
-      "updatedAt": "2026-12-31T06:56:13Z",
+      "headSha": "9eb12f432e6d6ee6035af9e6b4994cd3b6d85dfe",
+      "updatedAt": "2026-12-31T07:29:42Z",
       "base": "main",
       "draft": false
     },
@@ -476,8 +476,8 @@
       "title": "feat(ailm): contrôler les arguments typés du catalogue de scripts",
       "state": "open",
       "head": "claude/ailm-script-admission-179869914926458",
-      "headSha": "5b2bb126ea4b556f599c7cdfefe859e48ce029c8",
-      "updatedAt": "2026-12-31T07:19:49Z",
+      "headSha": "28acdc0cfb73c9cd1db92523c71e7ab9ab49bdd3",
+      "updatedAt": "2026-12-31T07:26:50Z",
       "base": "main",
       "draft": true
     },
@@ -487,7 +487,7 @@
       "state": "open",
       "head": "claude/affectionate-wright-syq6h2",
       "headSha": "4386b7c98f9464979afd410fdb93fb3e1a238907",
-      "updatedAt": "2026-12-31T06:43:25Z",
+      "updatedAt": "2026-12-31T07:29:42Z",
       "base": "main",
       "draft": true
     },
@@ -496,30 +496,20 @@
       "title": "feat(osint): resolve the chantier's own functions by name (#529)",
       "state": "open",
       "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "02b62af1d3c997642d6087ef416fb119c33a2235",
-      "updatedAt": "2026-12-31T07:19:32Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 687,
-      "title": "feat(osint): §28 failure registry + §22 event type catalogue (44/44)",
-      "state": "open",
-      "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "ecc3ccf1ac90474c3177143b04f18fbc9e6e2892",
-      "updatedAt": "2026-12-31T07:26:22Z",
+      "headSha": "81c5260fd6b5fa7596e722872a3c00bf46da8a44",
+      "updatedAt": "2026-12-31T07:29:47Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 33,
-    "observedAt": "2026-12-31T07:25:33Z"
+    "draftCount": 32,
+    "observedAt": "2026-12-31T07:30:08Z"
   }
 }
