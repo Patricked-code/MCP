@@ -473,11 +473,11 @@
     },
     {
       "number": 657,
-      "title": "fix(ailm): inventaire Docker lisible sur S1/S2, mesure du stockage, identité Rejoin (#492)",
+      "title": "fix(ailm): inventaire Docker lisible, stockage mesuré, identité Rejoin et reconnexion MCP (#492)",
       "state": "open",
       "head": "claude/tender-clarke-sqzuq6",
-      "headSha": "e8b7fcbca881a185df87546b0085e0e70f6f94c2",
-      "updatedAt": "2026-12-30T22:51:05Z",
+      "headSha": "cb40622a105d8c178406b4a9cd3e8cb2cc68e294",
+      "updatedAt": "2026-12-30T23:12:25Z",
       "base": "main",
       "draft": true
     }
