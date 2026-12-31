@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
+  "sourceCommit": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
   "prs": [
     {
       "number": 1,
@@ -4449,11 +4449,11 @@
     },
     {
       "number": 657,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2026-12-30T23:12:25Z",
-      "head": "cb40622a105d8c178406b4a9cd3e8cb2cc68e294",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T00:23:27Z",
+      "updatedAt": "2026-12-31T00:23:28Z",
+      "head": "f148dc2bd6f32a0849aacdb0538ed59d6d352fe3",
       "url": "https://github.com/Patricked-code/MCP/pull/657"
     },
     {
@@ -5448,7 +5448,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-30T23:58:35Z",
+      "updatedAt": "2026-12-31T00:22:10Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5476,7 +5476,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-30T23:10:45Z",
+      "updatedAt": "2026-12-31T00:15:24Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5751,7 +5751,7 @@
     },
     {
       "name": "claude/tender-clarke-sqzuq6",
-      "sha": "cb40622a105d8c178406b4a9cd3e8cb2cc68e294",
+      "sha": "f148dc2bd6f32a0849aacdb0538ed59d6d352fe3",
       "protected": false
     },
     {
@@ -5941,7 +5941,7 @@
     },
     {
       "name": "main",
-      "sha": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
+      "sha": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
       "protected": true
     },
     {

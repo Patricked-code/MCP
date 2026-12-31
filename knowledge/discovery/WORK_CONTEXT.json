@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
+  "sourceCommit": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
   "pullRequests": [
     {
       "number": 85,
@@ -470,26 +470,16 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 657,
-      "title": "fix(ailm): inventaire Docker lisible, stockage mesuré, identité Rejoin et reconnexion MCP (#492)",
-      "state": "open",
-      "head": "claude/tender-clarke-sqzuq6",
-      "headSha": "cb40622a105d8c178406b4a9cd3e8cb2cc68e294",
-      "updatedAt": "2026-12-30T23:12:25Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 47,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 30,
-    "observedAt": "2026-12-30T23:04:04Z"
+    "draftCount": 29,
+    "observedAt": "2026-12-31T00:23:27Z"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
+  "sourceCommit": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -11,7 +11,7 @@
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
       "kind": "DOCUMENT_AUTHORITIES",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md",
-      "sha": "a4d4a0afde3753b1d155d3d8c404727582da4c13"
+      "sha": "d4f1b597d649f7a144ef946d884609068259a0aa"
     },
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -30,6 +30,24 @@
       "kind": "ROADMAP",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__ROADMAP.md",
       "sha": "9cd0e816b857f502d45d7e782e0bd8fe552d1a6d"
+    },
+    {
+      "id": "WT-MCP-AILM-20261127-01",
+      "kind": "CONTINUITY",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CONTINUITY.md",
+      "sha": "daf30d27389165130a1ad3dd4477d8d686679371"
+    },
+    {
+      "id": "WT-MCP-AILM-20261127-01",
+      "kind": "MANDATE",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md",
+      "sha": "d398ef5ecedb2439728fd44e4c6358c0f0342002"
+    },
+    {
+      "id": "WT-MCP-AILM-20261127-01",
+      "kind": "ROADMAP",
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__ROADMAP.md",
+      "sha": "7eb2a666ca01ad40897f13f3fb6a074eba3c06c6"
     },
     {
       "id": "WT-IAM-20261205-01",

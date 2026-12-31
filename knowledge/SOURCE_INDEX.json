@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "50d5a5d591dfbeab96638ef3caa2f060893d638a",
-  "sourceTree": "90c0350bbac32627d28c38b8c2a15a807644de46",
+  "sourceCommit": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
+  "sourceTree": "009dd1ceda8ea1d9fe1ef59e5a7f70caa757e080",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "517c4296b20544cac0c4557f24cee17ca42f8f14",
+      "sha": "3b27469d32caa06e015bd19ed3c63013c5d3a645",
       "mode": "100644",
-      "size": 159264
+      "size": 160451
     },
     {
       "path": "CLAUDE.md",
@@ -280,9 +280,9 @@
     },
     {
       "path": "DECISIONS_LOG.md",
-      "sha": "91756b0cff3a49c53782dae1791d01a633b020bc",
+      "sha": "d1856e976a5a96dabeadb7931af2dc88d04590cc",
       "mode": "100644",
-      "size": 231252
+      "size": 232217
     },
     {
       "path": "DEPLOYMENT_PRODUCTION.md",
@@ -298,9 +298,9 @@
     },
     {
       "path": "Dockerfile",
-      "sha": "639605b622e852c7b87258e6f8466561524bdb7e",
+      "sha": "618020d23fe4d140237cc43dba3411689eda55bd",
       "mode": "100644",
-      "size": 907
+      "size": 1002
     },
     {
       "path": "GPT.md",
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "61b124661299a1fe4ae655eb00778cfd877903e0",
+      "sha": "03d712f6a7bcf74101487649bd4a73e8db0a61ad",
       "mode": "100644",
-      "size": 353609
+      "size": 354851
     },
     {
       "path": "TASKS.md",
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "docs/governance/markdown-inventory.json",
-      "sha": "9e6f27b2c7b7eb70e7ec96ee86f4f03002320562",
+      "sha": "d8dd530f322cf72f14785ed8ab1aa618f10e299b",
       "mode": "100644",
-      "size": 47509
+      "size": 50298
     },
     {
       "path": "docs/governance/mcp-capability-requirements-index-20261202.json",
@@ -2014,9 +2014,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md",
-      "sha": "a4d4a0afde3753b1d155d3d8c404727582da4c13",
+      "sha": "d4f1b597d649f7a144ef946d884609068259a0aa",
       "mode": "100644",
-      "size": 1383
+      "size": 1696
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md",
@@ -2062,9 +2062,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__SUIVI.md",
-      "sha": "ee3e38737af05fbc6633116a8db366ebb4676331",
+      "sha": "1251c3cb2b5543fae738b39444b860b2d7027c7b",
       "mode": "100644",
-      "size": 1044
+      "size": 1643
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__TASKS.md",
@@ -2077,6 +2077,84 @@
       "sha": "61d4feb3c79b4239175bf37476d7626bd4189883",
       "mode": "100644",
       "size": 692
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__AGENTS.md",
+      "sha": "d0770573069a1ae619d7434dacc1947c1175ba81",
+      "mode": "100644",
+      "size": 3828
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__ARCHITECTURE.md",
+      "sha": "1369bd2e3e773440b8d2ec22ce0f1c046002c03e",
+      "mode": "100644",
+      "size": 1109
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md",
+      "sha": "722ce9a1c0a2ce3ae0809c4661ebb1400f97bdc7",
+      "mode": "100644",
+      "size": 1762
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CONTINUITY.md",
+      "sha": "daf30d27389165130a1ad3dd4477d8d686679371",
+      "mode": "100644",
+      "size": 3635
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__DECISIONS.md",
+      "sha": "aca7b18b39dea71983127a7ec2e93c19c9f6ac3e",
+      "mode": "100644",
+      "size": 7474
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md",
+      "sha": "76d11c87ee60dc77c91a3c0560eb5080beaf5daf",
+      "mode": "100644",
+      "size": 2189
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md",
+      "sha": "d398ef5ecedb2439728fd44e4c6358c0f0342002",
+      "mode": "100644",
+      "size": 37195
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MEMORY.md",
+      "sha": "b2ca9a0eb77279afcd96cbdbfae5661bca497d40",
+      "mode": "100644",
+      "size": 1399
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__ROADMAP.md",
+      "sha": "7eb2a666ca01ad40897f13f3fb6a074eba3c06c6",
+      "mode": "100644",
+      "size": 2849
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SOURCE_OF_TRUTH.md",
+      "sha": "aed8bf0f972fb5ca0165ad96c5291f9225f7364e",
+      "mode": "100644",
+      "size": 1439
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md",
+      "sha": "a0d23b09a6e554fa3f0b05d17853d7dd23337dd9",
+      "mode": "100644",
+      "size": 5252
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TASKS.md",
+      "sha": "37fd8312220cc2212a36b0891d46179bfc06d055",
+      "mode": "100644",
+      "size": 776
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TODO.md",
+      "sha": "d17410c1c6018ba0a2b282b2c75517242dfcfcb2",
+      "mode": "100644",
+      "size": 2257
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
@@ -4072,9 +4150,15 @@
     },
     {
       "path": "src/infrastructureLifecycle/dockerInventory.ts",
-      "sha": "861cfc2e98e208703fa8d73f86ef8d8c4e8ec051",
+      "sha": "e66d156a23cb21f8dda51eb9b5cccb7ba1aa18f5",
       "mode": "100644",
-      "size": 3340
+      "size": 4942
+    },
+    {
+      "path": "src/infrastructureLifecycle/dockerStorage.ts",
+      "sha": "d36bf816d9e6c19c962beca4555095e1e587d79d",
+      "mode": "100644",
+      "size": 3863
     },
     {
       "path": "src/infrastructureLifecycle/freeboxCapacity.ts",
@@ -4102,9 +4186,9 @@
     },
     {
       "path": "src/infrastructureLifecycle/scriptCatalog.ts",
-      "sha": "df7bac6b8bd40cc7bc11af1fcbb8d9542b44d5f9",
+      "sha": "01cd06be01c2d133368e53da18ea1adc2569d86e",
       "mode": "100644",
-      "size": 5942
+      "size": 7129
     },
     {
       "path": "src/infrastructureLifecycle/scriptRevision.ts",
@@ -4120,9 +4204,9 @@
     },
     {
       "path": "src/infrastructureLifecycle/service.ts",
-      "sha": "df82c372dc8ac7996ec9397b077d5d7e5f4e5247",
+      "sha": "49bbcc94c37ed0dda27a25f0fad3f6fc90058f0a",
       "mode": "100644",
-      "size": 7087
+      "size": 7536
     },
     {
       "path": "src/liveState/collect.ts",
@@ -4183,6 +4267,12 @@
       "sha": "0a21822b044d591ab29fe2977c7f7c24e9b45200",
       "mode": "100644",
       "size": 787
+    },
+    {
+      "path": "src/mcpTransportSession.ts",
+      "sha": "ae37f03c0fd7984569905b3724dd1989c202a88e",
+      "mode": "100644",
+      "size": 609
     },
     {
       "path": "src/oauth.ts",
@@ -4546,9 +4636,9 @@
     },
     {
       "path": "src/server.ts",
-      "sha": "e133fd597b92ca930926a2b6f3feb11bed06cba9",
+      "sha": "ef7a8c82c03195f5becbff43a018eea31e99a49c",
       "mode": "100644",
-      "size": 55141
+      "size": 55124
     },
     {
       "path": "src/ssh/client.ts",
@@ -4768,9 +4858,9 @@
     },
     {
       "path": "src/tools/infrastructureLifecycle.ts",
-      "sha": "2033a7982afb3b0851fe29f9cf82c1a23b94d93c",
+      "sha": "d007b2849d9c37d2dcac8ebdb8eb0bbd8ceea896",
       "mode": "100644",
-      "size": 861
+      "size": 869
     },
     {
       "path": "src/tools/legacyFundsScoped.ts",
@@ -5377,6 +5467,12 @@
       "sha": "a54cb2f57b7c75741b3d4c79f25da8fba55d576e",
       "mode": "100644",
       "size": 12116
+    },
+    {
+      "path": "tests/dockerImageLayering.test.ts",
+      "sha": "20beca59b7fc84847bcf4a0a04f100fb9b76600c",
+      "mode": "100644",
+      "size": 1362
     },
     {
       "path": "tests/dockerfilePolicy.test.ts",
@@ -6124,9 +6220,15 @@
     },
     {
       "path": "tests/infrastructureLifecycleDockerInventory.test.ts",
-      "sha": "1ff1f6c7fd5d5794ed0dce7b0f9e353c63f34708",
+      "sha": "2c7684507c403213206e48395bbb1163b62a26ba",
       "mode": "100644",
-      "size": 1598
+      "size": 4122
+    },
+    {
+      "path": "tests/infrastructureLifecycleDockerStorage.test.ts",
+      "sha": "a121cd29980d3033d01dee6432f2f27907269fca",
+      "mode": "100644",
+      "size": 2505
     },
     {
       "path": "tests/infrastructureLifecycleFreeboxCapacity.test.ts",
@@ -6172,15 +6274,15 @@
     },
     {
       "path": "tests/infrastructureLifecycleService.test.ts",
-      "sha": "b0e55f81098be469f6211e33b0ff1a6a6561cdef",
+      "sha": "9366e8dcbc3a7b3767ff31d85d05e77743dc6551",
       "mode": "100644",
-      "size": 4286
+      "size": 5074
     },
     {
       "path": "tests/infrastructureLifecycleSurfaces.test.ts",
-      "sha": "c95aa787fd76f001db3a0de15a11a8231f14cfee",
+      "sha": "acd8096d383af98773d7da3c95c27f44812bd1ef",
       "mode": "100644",
-      "size": 3005
+      "size": 5494
     },
     {
       "path": "tests/installationLiveReadiness.test.ts",
@@ -6345,6 +6447,12 @@
       "size": 5398
     },
     {
+      "path": "tests/mcpTransportSession.test.ts",
+      "sha": "5b1034e7044ca432340539e69c8a635d5f2050d5",
+      "mode": "100644",
+      "size": 1838
+    },
+    {
       "path": "tests/missingContextDetection.test.ts",
       "sha": "e01475333d12464cce31cafdea18237e9c0df1a8",
       "mode": "100644",
@@ -6364,9 +6472,9 @@
     },
     {
       "path": "tests/missionContinuityTool.test.ts",
-      "sha": "e3b917b04d2341d6294f7ee1843e42a775b751cd",
+      "sha": "7b656334945ffbcc8b4b116f44ee972fc17ec890",
       "mode": "100644",
-      "size": 50152
+      "size": 51752
     },
     {
       "path": "tests/missionIdentityCrosswalk.test.ts",
@@ -6814,9 +6922,9 @@
     },
     {
       "path": "tests/scriptCatalog.test.ts",
-      "sha": "5707e74bb07ade15ea4088b3a49a7f5b94800678",
+      "sha": "ca7fdb6207d58f73f1f8facca08bd349034652bf",
       "mode": "100644",
-      "size": 6293
+      "size": 9663
     },
     {
       "path": "tests/servedDomainObservation.test.ts",
