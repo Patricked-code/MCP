@@ -181,7 +181,7 @@ Lecture de la projection de b840d29d. Elle déclare chaque dimension INDIVIDUAL_
 | STATE-11 | candidate developments | GITHUB_WORK_INDEX | 3 | Existence prouvée, pas la valeur |
 | STATE-12 | historical developments | HISTORY_INDEX | 2 | Archives hors échantillon non qualifiées |
 | STATE-13 | discovery | query.mjs | 3 | Aucun signalé |
-| STATE-14 | understanding | EXPERIENCE_PATHS | 1 | KNOWLEDGE-RECONCILIATION reliée comme candidat de pertinence |
+| STATE-14 | understanding | EXPERIENCE_PATHS | 0 | Aucune méthode reliée |
 | STATE-15 | positioning | query.mjs | 5 | Attestations du lot 15 |
 | STATE-16 | intervention | INTERVENTION_FLOW | 1 | Une seule méthode reliée |
 | STATE-17 | audit | EXPERIENCE_PATHS | 4 | Rapports Actions expirables |

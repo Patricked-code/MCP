@@ -71,9 +71,9 @@ const stateLabels=['code source','architecture','capacités','dépendances','dé
   'programmes','travaux','développements candidats','développements historiques','découverte','compréhension','positionnement',
   'intervention','audit','alignement','tests','livraison','gouvernance','continuité','incidents et résolutions','couverture des connaissances'];
 
-// Relevance candidates from the published steps of two existing methods: SSH-OIDC
-// isolates a fix and replays it, KNOWLEDGE-RECONCILIATION qualifies what is known.
-const methodLinks=[['SSH-OIDC','familyIds','FAMILY-06'],['KNOWLEDGE-RECONCILIATION','stateIds',root+'-STATE-14']];
+// Relevance candidate from the published steps of SSH-OIDC: isolate a fix, replay it.
+// STATE-14 stays without method: the published reader test forbids inventing one.
+const methodLinks=[['SSH-OIDC','familyIds','FAMILY-06']];
 
 function linkDimensions(r,g){
   check(r.logicalStates.length===stateLabels.length,'STATE_COUNT');

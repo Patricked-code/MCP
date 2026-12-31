@@ -48,7 +48,7 @@ Référence de départ [CP-078](https://github.com/Patricked-code/MCP/issues/529
 - [x] PR #539 : fermée sans fusion, remplacée par l’actualisation du publisher
 - [x] Reconnexion MCP OAuth
 - [x] Vérification `mcp_rejoin_continuity` PARTIAL, [CP-080](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235541394)
-- [x] FAMILY-06 et STATE-14 reliés chacun à une méthode existante, comme candidats de pertinence
+- [x] FAMILY-06 reliée à une méthode existante, comme candidat de pertinence. STATE-14 reste sans méthode, écart affiché
 - [x] Alias français des 24 dimensions, champ labelFr, clé anglaise conservée
 - [x] WORK_CONTEXT régénéré à chaque publication, commit source aligné, contrôlé le 31 décembre
 - [x] LOT-17 : réingestion stable et propagation contrôlées, tests knowledge-projection

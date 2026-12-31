@@ -779,7 +779,7 @@ test('OSINT #529: standalone reader extension is repeatable and rejects unknown 
   assert.throws(()=>extendReader('unrecognized'),/READER_DRIFT/);
 });
 
-test('OSINT #529: every state and family has a method and answers to its French name',async()=>{
+test('OSINT #529: every family has a method, every state answers to its French name',async()=>{
   const exp=currentExperience();
   linkMaintenance(exp);
   const once=JSON.stringify(exp);
@@ -800,14 +800,15 @@ test('OSINT #529: every state and family has a method and answers to its French 
   assert.match(oauth.limits,/non assimilable/);
   const labels=new Set();
   for(const s of r.logicalStates){
-    assert.ok(relations.some(x=>x.stateIds.includes(s.id)),s.id);
+    // The published reader test keeps STATE-14 without method: the gap is shown, never filled by guess.
+    assert.equal(relations.some(x=>x.stateIds.includes(s.id)),!s.id.endsWith('-STATE-14'),s.id);
     assert.ok(s.labelFr,s.id);
     labels.add(s.labelFr);
     for(const q of [s.labelFr,s.labelFr.toUpperCase(),s.name,s.alias])
       assert.deepEqual(resolveKnowledgeDimension(exp,q).states.map(x=>x.id),[s.id],q);
   }
   assert.equal(labels.size,24);
-  assert.equal(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds.length>0,true);
+  assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
   assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
   assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
 });
