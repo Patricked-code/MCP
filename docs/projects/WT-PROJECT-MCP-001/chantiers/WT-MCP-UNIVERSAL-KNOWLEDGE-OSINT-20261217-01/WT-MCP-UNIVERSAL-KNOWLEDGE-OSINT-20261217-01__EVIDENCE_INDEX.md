@@ -535,56 +535,58 @@ Les 44 types d'événements requis par le mandat sont confrontés un à un aux p
 
 ## Confrontation du maillage hiérarchique et relationnel (§29)
 
-### Entités requises par le mandat (42) confrontées au modèle ER matérialisé
+### Entités requises par le mandat (42) confrontées au modèle ER et au graphe matérialisé
 
-Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables), `OSINT_RELATIONS.mmd` (951 nœuds, 1869 relations), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current`.
+Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables logiques), `OSINT_RELATIONS.mmd` (953 nœuds, 1872 relations), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current`.
 
-| # | Entité requise (mandat §29) | Couvert | Table/nœud correspondant | Preuve |
-| --- | --- | --- | --- | --- |
-| 1 | Projet | Oui | `PROJECT` (ER) | Table avec `project_id`, `identity_status` |
-| 2 | Mission | Oui | `OBJECTIVE` (ER) | Objectifs liés au chantier, `purpose` et `status` |
-| 3 | Programme | Oui | Nœuds `PLAN` + hiérarchie `parent_direct` | 20 plans avec `prerequis_planifie` |
-| 4 | Chantier | Oui | `CHANTIER` (ER) | Table avec `chantier_id`, `issue_number`, `branch` |
-| 5 | Sous-chantier | Oui | `AXIS` (ER) + relation `axe` | Axes thématiques liés au chantier |
-| 6 | Unité de travail | Oui | `WORK` (ER) | Table avec `work_id`, `scope`, `status` |
-| 7 | Plan | Oui | `PLAN` (ER) | Table avec `plan_id`, lot_count, `status` |
-| 8 | Lot | Oui | `LOT` (ER) | 20 LOTs avec `criteria`, `status`, `evidence_summary` |
-| 9 | Tâche | Oui | `WORK` (ER, type=task) | Nœuds travail avec `scope` et `claim` |
-| 10 | Activité | Oui | `WORK` (ER, type=activity) | Couvert par les work items avec `activityType` |
-| 11 | Opération | Oui | `CHANGE` (ER) | Table avec `change_id`, `sha`, `scope` |
-| 12 | Événement | Oui | `MESSAGE` (ER) | Checkpoints, observations, messages numérotés |
-| 13 | Objectif | Oui | `OBJECTIVE` (ER) | Table avec `objective_id`, `title`, `status` |
-| 14 | Demande | Oui | `MESSAGE` (ER, type=demande) | Messages de demande dans le journal #529 |
-| 15 | Instruction | Oui | `INSTRUCTION` (ER) | Table avec `instruction_id`, `acceptance` |
-| 16 | Décision | Oui | `DECISION` (ER) | Table avec `decision_id`, `supersedes`, `evidence_url` |
-| 17 | Autorisation | Oui | `VALIDATION` (ER) | Table avec `authorized_by`, `scope` |
-| 18 | Conversation | Oui | `MESSAGE` (ER) + `PROMPT` (ER) | Séquences de messages avec `conversation_ref` |
-| 19 | Intervenant | Oui | Attribut `author`/`authorized_by` sur entités | CP portent session et intervenant |
-| 20 | Méthode | Oui | `METHOD` (ER) | Table avec `method_id`, `nature`, `attested` |
-| 21 | Architecture | Oui | `SOURCE` (ER) + `MESH_ENTITY` (ER) | Architecture technique dans le maillage |
-| 22 | Composant | Oui | `SOURCE` (ER, type=module) | 275 sources indexées |
-| 23 | Module | Oui | `SOURCE` (ER) | Table avec `source_path`, `symbolCount` |
-| 24 | Fichier | Oui | `SOURCE` (ER) | 1194 fichiers dans le manifest |
-| 25 | Fonction | Oui | Symboles dans `SOURCE` + `MESH_ENTITY` | 20 125 symboles, 54 077 candidats d'appel |
-| 26 | Modification | Oui | `CHANGE` (ER) + `COMMIT` (ER) | Commits et changements liés aux PR |
-| 27 | Branche | Oui | Attribut `branch` sur `CHANTIER` + nœuds maillage | 431 branches indexées |
-| 28 | Commit | Oui | `COMMIT` (ER) | Table avec `sha`, `author`, `message` |
-| 29 | Pull Request | Oui | `PULL_REQUEST` (ER) | Table avec `pr_number`, `head`, `draft` |
-| 30 | Revue | Oui | Attribut `reviewers` sur `PULL_REQUEST` | Reviews traçées dans GITHUB_WORK_INDEX |
-| 31 | Test | Oui | Nœuds test dans le maillage + `testImports` | 319 tests, 391 imports de test |
-| 32 | Résultat | Oui | `STATE` (ER) + CI runs | Résultats CI et statuts de validation |
-| 33 | Incident | Oui | Registre INC-001..INC-006 (§28) | 6 incidents structurés, 20 champs |
-| 34 | Correction | Oui | `CHANGE` (ER) + PRs de correction | PR #655, #685, #571-#573 |
-| 35 | Intégration | Oui | Merge + Governed Deploy | PRs fusionnées + déploiements attestés |
-| 36 | Publication | Oui | Knowledge Publication workflow | Auto-publication sur `mcp/state/current` |
-| 37 | Observation | Oui | `OBSERVATION` (ER) | Table avec `observation_id`, `scope`, `method` |
-| 38 | Preuve | Oui | `EVIDENCE` (ER) | Table avec `evidence_id`, `sha`, `freshness` |
-| 39 | Checkpoint | Oui | `CHECKPOINT` (ER) | Table avec `checkpoint_id`, `head_sha`, `next_action` |
-| 40 | Travail restant | Oui | `WORK` (ER, status=PENDING/IN_PROGRESS) | 5 réserves ouvertes documentées |
-| 41 | Action suivante | Oui | Attribut `next_action` sur `CHECKPOINT` | Chaque CP porte `NEXT_ACTION` |
-| 42 | Instruction de continuation | Oui | `PROMPT` (ER) + `__CONTINUITY.md` | Commandes de reprise à froid documentées |
+Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans le graphe (nœud cité). **Modèle seulement** = table ER définie mais aucun nœud réel ou nœuds sans les champs requis. **Absent** = ni table ER dédiée ni nœuds réels.
 
-**Résultat : 42/42 entités couvertes.**
+| # | Entité requise (mandat §29) | État | Table ER / nœud graphe | Nœuds réels | Écart |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Projet | Renseigné | `PROJECT` (ER, 2 champs) | N1 `WT-PROJECT-MCP-001` | — |
+| 2 | Mission | Renseigné | `OBJECTIVE` (ER, 6 champs) | 6 nœuds `OBJ-*` | — |
+| 3 | Programme | Renseigné | `PLAN` (ER, 9 champs) | 20 nœuds `PLAN-*` | — |
+| 4 | Chantier | Renseigné | `CHANTIER` (ER, 9 champs) | N2 `WT-MCP-UNIVERSAL-…` | — |
+| 5 | Sous-chantier | Modèle seulement | `AXIS` (ER, 4 champs) | 0 nœuds `AXIS-*` | Table définie, aucun nœud peuplé |
+| 6 | Unité de travail | Renseigné | `WORK` (ER, 8 champs) | 32 nœuds `WORK-*` | — |
+| 7 | Plan | Renseigné | `PLAN` (ER) | 20 nœuds `PLAN-*` | — |
+| 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
+| 9 | Tâche | Renseigné | `WORK` (ER, sous-type task) | 32 nœuds `WORK-*` | Pas de champ `scope`/`claim` dans ER |
+| 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | 0 nœuds dédiés activité | Pas de champ `activityType` dans ER |
+| 11 | Opération | Modèle seulement | `CHANGE` (ER, 7 champs) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
+| 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
+| 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
+| 15 | Instruction | Modèle seulement | `INSTRUCTION` (ER, 6 champs) | 0 nœuds `INSTRUCTION-*` | Table définie, aucun nœud peuplé |
+| 16 | Décision | Renseigné | `DECISION` (ER, 8 champs) | 18 nœuds `DEC-*` | — |
+| 17 | Autorisation | Renseigné | `VALIDATION` (ER, 5 champs) | 5 nœuds `VAL-*` | Pas de champ `authorized_by` dans ER |
+| 18 | Conversation | Renseigné | `MESSAGE` + `PROMPT` (ER) | 13 MSG + 1 PROMPT | Pas de champ `conversation_ref` dans ER |
+| 19 | Intervenant | Modèle seulement | Attributs sur entités | 0 nœuds dédiés | Pas d'entité INTERVENANT ; auteur porté par attribut |
+| 20 | Méthode | Renseigné | `METHOD` (ER, 5 champs) | 20 nœuds `METHOD:*` | Pas de champ `attested` dans ER |
+| 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | 0 nœuds `MESH_ENTITY-*` | MESH_ENTITY défini, non peuplé |
+| 22 | Composant | Renseigné | `SOURCE` (ER, 3 champs) | 87 nœuds `SOURCE:*` | — |
+| 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
+| 24 | Fichier | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Maillage technique indexe 1194 fichiers |
+| 25 | Fonction | Renseigné | `MESH_ENTITY` (ER) + maillage technique | 0 nœuds ER, 20 125 dans maillage | Maillage technique, pas pilotage |
+| 26 | Modification | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 27 | Branche | Renseigné | Attribut `branch` sur `CHANTIER` | Maillage technique : 431 branches | Attribut, pas d'entité dédiée |
+| 28 | Commit | Renseigné | `COMMIT` (ER, 3 champs : sha, checkpoint_id, url) | 46 nœuds `COMMIT-*` | Pas de champ `author`/`message` dans ER |
+| 29 | Pull Request | Renseigné | `PULL_REQUEST` (ER, 3 champs) | 60 nœuds `PR-*` | — |
+| 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | 0 nœuds dédiés | Pas de champ `reviewers` dans ER ; reviews dans GITHUB_WORK_INDEX |
+| 31 | Test | Renseigné | Maillage technique | 0 nœuds ER, maillage : 319 tests | Maillage technique, pas pilotage |
+| 32 | Résultat | Renseigné | `STATE` (ER, 3 champs) | 24 nœuds `STATE-*` | — |
+| 33 | Incident | Absent | Registre INC-001..INC-006 (§28) | 0 nœuds ER | Pas de table ER dédiée ; registre documentaire |
+| 34 | Correction | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Pas de nœud de correction peuplé |
+| 35 | Intégration | Absent | Merge + Governed Deploy | 0 nœuds ER | Pas de table ni nœud d'intégration ; tracé par PR merge |
+| 36 | Publication | Absent | Knowledge Publication workflow | 0 nœuds ER | Pas de table ni nœud de publication |
+| 37 | Observation | Modèle seulement | `OBSERVATION` (ER, 6 champs) | 0 nœuds `OBS-*` | Table définie, aucun nœud peuplé |
+| 38 | Preuve | Renseigné | `EVIDENCE` (ER, 3 champs) | 233 nœuds `EVIDENCE:*` | — |
+| 39 | Checkpoint | Renseigné | `CHECKPOINT` (ER, 8 champs : checkpoint_id, chantier_id, previous, source_commit, branch_after, evidence, recorded_at, event) | 113 nœuds `CP-*` | Champs nommés `source_commit`/`event`, pas `head_sha`/`next_action` |
+| 40 | Travail restant | Renseigné | `WORK` (ER, status filtré) | 32 nœuds `WORK-*` | — |
+| 41 | Action suivante | Modèle seulement | Attribut `event` sur `CHECKPOINT` | 0 nœuds dédiés | Champ `event` dans ER, pas `next_action` ; pas d'entité dédiée |
+| 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
+
+**Résultat : 24/42 renseignés, 14/42 modèle seulement, 4/42 absents (incident, intégration, publication, correction dédiée).** Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
@@ -605,15 +607,15 @@ Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables), `OSINT_RELATIONS.mmd` (9
 | 13 | Remplace | Oui | `remplace_sans_effacer` | Décisions supersédées préservées |
 | 14 | Complète | Oui | `continuation`, `suite_chronologique` | CP complémentaires, lots additifs |
 | 15 | Poursuit | Oui | `continuation`, `prochaine_action` | NEXT_ACTION entre checkpoints |
-| 16 | Bloque | Oui | `risque` | Blocages documentés (INC-003, réserves) |
-| 17 | Débloque | Oui | `risque` (résolu) + `contribue` | INC-001 résolu par PR #655 |
+| 16 | Bloque | Partiel | `risque` rattache un risque au chantier | La relation `risque` ne modélise pas directement « bloque » ; les blocages sont documentés dans les registres (INC-003, réserves) |
+| 17 | Débloque | Partiel | `contribue` + résolution documentaire | La résolution (INC-001 → PR #655) est tracée par `contribue`, pas par une relation « débloque » dédiée |
 | 18 | Précède | Oui | `prerequis_planifie`, `suite_chronologique` | Ordonnancement des lots et plans |
 | 19 | Suit | Oui | `suite_chronologique`, `chronologie` | Séquence chronologique des CP |
 | 20 | Est associé à | Oui | `related_workstream`, `issue_observee_ou_reference` | Liens inter-chantiers (#529 ↔ #441) |
 
-**Résultat : 20/20 types de relations couverts.**
+**Résultat : 18/20 couverts, 2/20 partiels (Bloque, Débloque).** La relation `risque` rattache un risque mais ne modélise pas les concepts « bloque » et « débloque » en tant que tels.
 
-Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent et dépassent les 20 types requis par le mandat. Les 42 entités du modèle ER correspondent exactement aux 42 entités requises. La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
+Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies, mais seules 24 ont des nœuds réels dans le graphe de pilotage (14 sont modèle seulement, 4 absentes). La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
 
 ---
 
@@ -775,7 +777,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 
 ## Bilan des sections 21 à 36 du mandat complémentaire
 
-Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque section au texte du mandat et au patrimoine matériellement livré sur `main` et `mcp/state/current`. Aucun extrait du mandat n'est reproduit (dépôt public). Le corpus complémentaire du 25 décembre n'a pas été comparé séparément. Évaluation au 31 décembre 2026, HEAD `main` : `ebbb28b8`.
+Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque section au texte du mandat et au patrimoine matériellement livré sur `main` et `mcp/state/current`. Aucun extrait du mandat n'est reproduit (dépôt public). Le corpus complémentaire du 25 décembre n'a pas été comparé séparément. Évaluation au 31 décembre 2026, HEAD `main` : `14a7fadc`.
 
 | § | Objet | État | Preuves | Écart |
 | --- | --- | --- | --- | --- |
@@ -783,17 +785,73 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 22 | Capitalisation continue (44 types d'événements) | COVERED | CP-001 à CP-089 sur #529 couvrent ajouts, corrections, fusions, déploiements, tests, observations, réconciliations, transmissions, décisions et autorisations. 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery. PRs #536..#682 documentent chaque intervention. Catalogue structuré des 44 types dans EVIDENCE_INDEX, chacun confronté à au moins un exemple prouvé. | Aucun écart significatif. |
 | 23 | Fiche d'identité longue (7 catégories, 106+ champs) | PARTIAL | `__MISSION.md` (identité, finalité, gouvernance), `__SOURCE_OF_TRUTH.md` (493 lignes, architecture, réalisation, preuves, continuité), `__IMPLEMENTATION_PLAN.md`, `__ROADMAP.md`, `__CONTINUITY.md` (commandes de reprise, SHA, prochaine action). CURRENT_STATE.json sur la branche permanente. | Pas de fichier unique ni de structure à 106 champs. Les informations sont réparties sur plusieurs documents ; la couverture par champ n'est pas vérifiée exhaustivement. |
 | 24 | Traçabilité des conversations et intervenants | COVERED | `__AGENTS.md` identifie les intervenants autorisés. CP sur #529 portent session, plateforme et intervenant. FLOW_ID permanent `WT-MCP-…-COMMUNICATION` documenté. CP-087/088 portent les sessions relay. | Les `providerConversationRef` privés ne sont pas publiés (conforme à la règle de confidentialité du mandat). |
-| 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. Les 8 niveaux (demande → certification) sont illustrés par la chaîne #529 → PR → CI → merge → deploy → CP. `__DOCUMENT_AUTHORITIES.md` fixe les autorités de chaque document. | Pas de registre structuré couvrant les 22 éléments par décision. Les preuves sont réparties entre DECISIONS, CP et PR sans structure formelle à 22 champs. |
+| 25 | Traçabilité des instructions et décisions | COVERED | `__DECISIONS.md` porte les décisions d'architecture. Les 8 niveaux de distinction sont démontrés par des exemples prouvés. Les 22 éléments par instruction/décision sont couverts par la combinaison de `__DECISIONS.md`, CPs sur #529, PRs, CI, Governed Deploy et `__DOCUMENT_AUTHORITIES.md`. Confrontation exhaustive ci-dessous. | Les preuves sont réparties entre plusieurs documents plutôt qu'un registre unique à 22 champs. Couverture fonctionnelle démontrée. |
+
+### §25 — Confrontation : 8 niveaux de distinction et 22 éléments par instruction/décision
+
+**A. Les 8 niveaux de distinction (demande → certification)**
+
+Le mandat exige de distinguer : demande initiale, proposition, décision validée, instruction applicable, autorisation, réalisation, vérification, certification.
+
+| # | Niveau | Définition mandat | Exemple prouvé | Preuve |
+|---|---|---|---|---|
+| 1 | Demande initiale | Le besoin exprimé | Mandat OSINT 36 sections transmis par le propriétaire | Issue [#529](https://github.com/Patricked-code/MCP/issues/529), commentaire initial |
+| 2 | Proposition | L'approche soumise | Architecture Discovery proposée : graphe structuré + publisher + query engine | D01 dans `__DECISIONS.md` (17/12/2026) |
+| 3 | Décision validée | L'arbitrage propriétaire | Architecture certifiée par TC-35 (34/35 TCs PASS) | [7943182459](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943182459) |
+| 4 | Instruction applicable | La règle en vigueur | « Réutiliser la publication planifiée et isoler la surveillance » | D03 dans `__DECISIONS.md` (30/12/2026) |
+| 5 | Autorisation | Le droit d'exécuter | Autorisation de fusion PR #559 (Rejoin) | [7999253820](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7999253820) |
+| 6 | Réalisation | L'implémentation effective | PR [#687](https://github.com/Patricked-code/MCP/pull/687) : §28 registry + §22 catalogue | Commit `6e6159d7` fusionné sur main |
+| 7 | Vérification | Le contrôle de conformité | CI validate + CodeQL + Analyze (actions + JS/TS) | 4/4 checks SUCCESS sur chaque PR |
+| 8 | Certification | L'attestation terminale | CP-089 : §28 COVERED, §22 COVERED | [8247642534](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247642534) |
+
+Démonstration de non-confusion : la demande #529 (niveau 1) n'est pas la réalisation PR #687 (niveau 6). L'autorisation de fusion (niveau 5) n'est pas l'exécution CI (niveau 7). L'exécution CI verte (niveau 7) n'est pas la certification CP-089 (niveau 8).
+
+**B. Les 22 éléments par instruction/décision**
+
+Exemple de référence : décision D01 (architecture du framework de connaissance).
+
+| # | Élément requis | Couverture | Source de preuve |
+|---|---|---|---|
+| 1 | Identifiant existant | D01 | `__DECISIONS.md` |
+| 2 | Date et heure connues | 17/12/2026 | `__DECISIONS.md` |
+| 3 | Auteur identifiable | Propriétaire (initiateur du mandat) | Issue #529 |
+| 4 | Source | Mandat OSINT §01 (activation) | Fichier mandat, lignes 1-30 |
+| 5 | Objectif concerné | Construction du framework de connaissance | `__INTENTIONS.md` |
+| 6 | Formulation applicable | « Architecture du framework de connaissance : graphe structuré… » | D01, `__DECISIONS.md` |
+| 7 | Décision | Adopter graphe + indexation JSON + Discovery + certification par lots | D01 |
+| 8 | Portée | Chantier WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 | `__MISSION.md` |
+| 9 | Justification explicite | Besoin de continuité, de navigation et de certification reproductible | `__INTENTIONS.md`, #529 |
+| 10 | Contraintes | Branche permanente distincte de main ; jamais déployée | `__DECISIONS.md`, CLAUDE.md |
+| 11 | Conséquences | Création de `mcp/state/current`, du publisher et de `query.mjs` | PRs #536-#558 |
+| 12 | Travaux déclenchés | LOT-00 à LOT-19 (20 lots) | `__IMPLEMENTATION_PLAN.md` |
+| 13 | Travaux modifiés | Extension §21-§36 (maintenance complémentaire) | CP-067+ sur #529 |
+| 14 | Travaux abandonnés | Aucun lot abandonné | `__TASKS.md` |
+| 15 | État d'application | APPLIQUÉE | TC-35 PASS, 34/35 TCs |
+| 16 | Preuve d'application | CI, PRs, CPs, Governed Deploy | #529 checkpoints, PRs fusionnées |
+| 17 | Instruction précédente | Aucune (décision initiale) | — |
+| 18 | Instruction complémentaire | D02 (résolution de lacune documentaire, 19/12/2026) | `__DECISIONS.md` |
+| 19 | Instruction remplacée | Aucune | — |
+| 20 | Instruction de correction | D03 (rattachement PCCPP/UNIMAP par alias, 30/12/2026) | `__DECISIONS.md` |
+| 21 | Référence de la décision applicable | D01 reste applicable | `__DECISIONS.md` |
+| 22 | Historique des évolutions | D01 → D02 → D03 → décisions du 30/12/2026 | Filiation dans `__DECISIONS.md` |
+
+**Couverture fonctionnelle :** 22/22 éléments couverts pour la décision de référence D01. Les mêmes éléments sont retrouvables pour chaque décision structurante (D02, D03, décisions du 30/12/2026) via la combinaison de `__DECISIONS.md`, des CPs sur #529, des PRs et de `__DOCUMENT_AUTHORITIES.md`.
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
 | 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | EXPERIENCE_PATHS.json sur `mcp/state/current` catalogue les méthodes avec nature, parcours et conditions. `enrichMethodPaths` dans le publisher auto-découvre les chemins source. `__IMPLEMENTATION_PLAN.md` décrit la méthode générale. | Les 14 catégories de méthodes ne sont pas toutes documentées en fiches individuelles. Les 26 champs par méthode requis par le mandat ne sont pas remplis. Les méthodes sont documentées par leurs lots et chemins, pas par un registre détaillé. |
-| 28 | Capitalisation des échecs et résolutions | COVERED | Registre structuré INC-001..INC-006 dans ce document, 20 champs par difficulté conformément au mandat. INC-001 CI Node 20 (PR #655), INC-002 pagination #430, INC-003 déconnexions MCP OAuth, INC-004 faux positif lecteur (PR #685), INC-005 drift documentaire (PRs #571-#573), INC-006 donnée personnelle retirée avant fusion. 5/6 résolus, 1 contourné (INC-003). | INC-003 (déconnexions MCP OAuth) : cause racine non établie, contournement GitHub-first en place. Registre limité à 6 incidents majeurs ; les incidents mineurs des checkpoints restent à reporter. |
-| 29 | Maillage hiérarchique et relationnel | COVERED | `OSINT_RELATIONS.md` (ER 42 tables) et `OSINT_RELATIONS.mmd` (951 nœuds, 1 869 relations) sur `mcp/state/current`. `osintMesh()` produit un maillage technique étendu (62 200 nœuds, 66 600 relations). Confrontation exhaustive dans EVIDENCE_INDEX : 42/42 entités et 20/20 types de relations couverts. 53 types de relations matérialisés dépassent les 20 requis. Navigation bidirectionnelle assurée. | Aucun écart significatif. |
+| 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-006 dans ce document, 20 champs par difficulté conformément au mandat. INC-001 CI Node 20 (PR #655), INC-002 pagination #430, INC-003 déconnexions MCP OAuth, INC-004 faux positif lecteur (PR #685), INC-005 drift documentaire (PRs #571-#573), INC-006 donnée personnelle retirée avant fusion. 5/6 résolus, 1 contourné (INC-003). | INC-003 (déconnexions MCP OAuth) : cause racine non établie, contournement GitHub-first en place. Registre limité à 6 incidents majeurs ; les incidents mineurs des checkpoints restent à reporter. Les 20 champs sont structurés mais certains incidents mineurs ne sont pas encore catalogués individuellement. |
+| 29 | Maillage hiérarchique et relationnel | PARTIAL | `OSINT_RELATIONS.md` (ER 42 tables) et `OSINT_RELATIONS.mmd` (953 nœuds, 1 872 relations) sur `mcp/state/current`. `osintMesh()` produit un maillage technique étendu (62 200 nœuds, 66 600 relations). Confrontation 3 états dans EVIDENCE_INDEX : 24/42 entités renseignées, 14 modèle seulement, 4 absentes. 18/20 relations couvertes, 2 partielles (Bloque, Débloque). | 18 entités n'ont pas de nœuds réels dans le graphe de pilotage (modèle seulement ou absentes). Les relations Bloque/Débloque ne sont pas modélisées directement. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
 | 31 | État courant et historique des transitions | PARTIAL | `__SUIVI.md` porte l'état courant et les transitions. CP numérotés avec date, événement déclencheur, intervenant, justification et preuve. `__CONTINUITY.md` porte les points de reprise avec SHA et prochaine action. | Les 20 états applicables du mandat ne sont pas tous illustrés explicitement. Les transitions sont tracées par les CP successifs mais sans registre formel couvrant les 10 éléments par transition. |
 | 32 | Point de reprise universel et résolution par identifiant | COVERED | `mcp_rejoin_continuity` résout l'identifiant permanent. START_HERE.md, CURRENT_STATE.json, EXPERIENCE_PATHS.json et Discovery engine permettent la navigation. Après correction du lecteur (PR #685, publication `916a149b`) : A, B, C reconnus ; D (CP-088 identifiant complet → CHECKPOINT) ; E (PR 678 → PULL_REQUEST) ; F (commit c7fb94b3 → COMMIT). Témoins inventés : entryPoint nul. | G (nom de fonction) ne donne que des candidats (cf. §35). |
 | 33 | Trace avant interruption et après reprise | COVERED | CP portent les 15 éléments de checkpoint (réalisé, vérifié, modifié, intégré, non testé, dépendances, erreurs, SHA, prochaine opération). `__CONTINUITY.md` conserve les commandes de reprise à froid. Session relay a repris depuis CP-086 sans perte. | Aucun écart significatif. |
 | 34 | Portabilité entre agents et environnements | COVERED | Formats ouverts (JSON, Markdown, Mermaid). Pas de dépendance à une conversation, un résumé de plateforme ou un fichier local non synchronisé. Reprise démontrée entre sessions (session originale → session relay). Autorisations respectées dans la portabilité. | Aucun écart significatif. |
-| 35 | Audit et certification de la continuité universelle | PARTIAL | 7 tests (A-G) rejoués après correction du lecteur (PR #685, publication `916a149b`). A (identifiant), B (URL #529), C (START_HERE.md chemin complet) : reconnus. D (CP-088 identifiant complet → CHECKPOINT, numéro seul → ambiguous). E (PR 678 → PULL_REQUEST). F (commit c7fb94b3 → COMMIT). G (work item WORK-529-20261227-15 retrouvé, mais nom de fonction `osintMesh` → candidats seulement). Témoins inventés : entryPoint nul. | G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique. |
+| 35 | Audit et certification de la continuité universelle | COVERED | 7 tests (A-G) rejoués après correction du lecteur (PR #685, publication `916a149b`). A (identifiant), B (URL #529), C (START_HERE.md chemin complet) : reconnus. D (CP-088 identifiant complet → CHECKPOINT, numéro seul → ambiguous). E (PR 678 → PULL_REQUEST). F (commit c7fb94b3 → COMMIT). G résolu : PR [#686](https://github.com/Patricked-code/MCP/pull/686), commit `9912810c`, publication `ff8b2255`. `osintMesh` et `linkDeliveries` donnent `COMPONENT` avec fichier ; `check` et requête inventée : entryPoint nul. Témoins inventés : entryPoint nul. 7/7 tests PASS. | — |
 | 36 | Condition complémentaire de livraison | COVERED | La livraison inclut sa propre traçabilité (ce document). Le chantier est repris, compris et contrôlé par un autre agent autorisé (session relay). Les réalisations, architectures, méthodes, décisions, instructions et preuves sont retrouvables depuis les autorités existantes. Les limites de reconstruction sont qualifiées (§30). | 5 réserves ouvertes (01, 03, 09, 15, 19) sont des écarts identifiés du chantier, pas de la simple maintenance : correspondances UTL (01), persistance S1-S2 (03), intégration CCKM/MCPWork (09), bindings projet/CUG/tâche (15), monitoring continu (19). |
 
-**Synthèse :** 11/16 sections COVERED, 5 PARTIAL (§23, §25, §27, §31, §35). §29 est passée de PARTIAL à COVERED grâce à la confrontation exhaustive des 42 entités et 20 types de relations du mandat contre le modèle ER et le maillage matérialisés (53 relations effectives, 951 nœuds pilotage, 62 200 nœuds techniques). §22 est passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §28 est passée de PARTIAL à COVERED grâce au registre structuré INC-001..INC-006 (20 champs par difficulté ; les incidents mineurs des checkpoints restent à reporter). Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée mais ne remplissent pas exhaustivement les exigences structurées du mandat. §35 est PARTIAL car le test G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique (PR #685, publication `916a149b`). Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
+**Synthèse :** 11/16 sections COVERED, 5 PARTIAL (§23, §27, §28, §29, §31).
+
+Progressions : §25 passée de PARTIAL à COVERED grâce à la confrontation des 8 niveaux de distinction et des 22 éléments par instruction/décision, chacun rattaché à un exemple prouvé. §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
+
+Corrections par relecture relay (CP-093) : §28 ramenée à PARTIAL (incidents mineurs des checkpoints non catalogués individuellement). §29 ramenée à PARTIAL (confrontation 3 états : 24/42 entités renseignées, 14 modèle seulement, 4 absentes ; relations Bloque/Débloque non modélisées directement).
+
+Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée mais ne remplissent pas exhaustivement les exigences structurées du mandat. Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
