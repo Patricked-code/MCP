@@ -8,6 +8,7 @@ import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { githubJsonRequestWithServerCredential } from '../github/connection.js';
 import { liveStateEngine } from '../liveState/engine.js';
+import { readGitRegistryProjectEvidence, type GitRegistryProjectEvidence } from '../github/registry.js';
 import { getGovernedTaskToolDependencies } from './governedTasks.js';
 import { PROGRAM_REPOSITORY } from '../governance/programBlueprintMaterialization.js';
 import {
@@ -743,6 +744,27 @@ export function applyNativeTaskReferences<T extends {readonly continuityId:strin
   }};
 }
 
+type ProjectRegistry=Pick<GitRegistryProjectEvidence,
+  'available'|'sourceSchemaVersion'|'digest'|'mappings'>
+  &Readonly<{projects:readonly Pick<GitRegistryProjectEvidence['projects'][number],'projectId'|'projectUid'>[]}>;
+
+/** What the existing GitRegistry says about the documentary project UID. It only
+ *  explains the reservation: a record alone never attests an operational binding. */
+export function applyProjectRegistryEvidence<T extends {readonly projectUid:string|null}>(
+  result:T,registry:ProjectRegistry|null
+){
+  const seen=registry?.available&&registry.digest?registry:null;
+  const records=seen?.projects.filter(p=>p.projectUid===result.projectUid).length??0;
+  return {...result,projectBindingEvidence:{
+    status:!seen?'REGISTRY_NOT_OBSERVED' as const:records===0?'PROJECT_RECORD_MISSING' as const
+      :records>1?'PROJECT_RECORD_AMBIGUOUS' as const:'PROJECT_RECORD_FOUND_NOT_ATTESTED' as const,
+    documentaryProjectUid:result.projectUid,
+    registrySchemaVersion:seen?.sourceSchemaVersion??null,registryDigest:seen?.digest??null,
+    repositoryMappings:seen?.mappings.filter(m=>
+      m.repositoryId.toLowerCase()==='github:'+REPOSITORY.toLowerCase()).length??0
+  }};
+}
+
 export function registerMissionContinuityReadTools(
   server: McpServer, read: GithubContinuityReader = githubJsonRequestWithServerCredential
 ): void {
@@ -769,7 +791,9 @@ export function registerMissionContinuityReadTools(
         runtimeHealth:current.runtime.health
       } : null;
       const queue=await getGovernedTaskToolDependencies().queue.listVisibleTasks().catch(()=>null);
-      const merged=applyNativeTaskReferences(applyObservedMissionLiveState(result,liveState),queue?.tasks??null);
+      const registry=await readGitRegistryProjectEvidence().catch(()=>null);
+      const merged=applyProjectRegistryEvidence(
+        applyNativeTaskReferences(applyObservedMissionLiveState(result,liveState),queue?.tasks??null),registry);
       return {content:[{type:'text' as const,text:JSON.stringify(merged)}]};
     } catch(error) {
       const code=error instanceof Error && /^[A-Z_]{6,80}$/.test(error.message)

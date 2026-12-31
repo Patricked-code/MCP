@@ -20,6 +20,18 @@
 - **UTL.** Rapprochement par valeurs dans [SOURCE_OF_TRUTH](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md).
 - **Superpowers.** Disponible dans la session de travail du 30 décembre comme extension synchronisée. Compétence systematic-debugging utilisée pour l’incident Node 20. Aucune installation dans le MCP. Sa centralisation éventuelle relève d’une étude avec #621 et WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01.
 
+### Contrôles du 31 décembre 2026
+
+| Lot | Contrôle | Résultat | Limite |
+| --- | --- | --- | --- |
+| 03 | Restauration isolée de mcp/state/current, révision 162b85e1c0379fc070e79fc27ab5d0d33c768b87 | Deux copies identiques, 21 fichiers, altérations refusées, 40 tests | Ne couvre pas les données de S1 et S2 suivies par #617 |
+| 08 | Méthodes et noms français des dimensions | 40 familles et 24 états reliés à une méthode, 24 noms français résolus | Liens candidats, sans preuve sémantique |
+| 09 | Empreintes de contrat de #514 et du catalogue publié | 170 identiques, 2 modifiées, 8 sans référence, 66 postérieures | Sans raccordement privé à #555 |
+| 10, 11 | Catalogue servi et publié au commit 8d95004e | 246 contrats identiques | Relevé ponctuel |
+| 15 | GitRegistry, empreinte 811c0d65835f31976616ea8d5742223da2706859489cfdf0e1478c5e40efc8fa | Aucune fiche pour WT-PROJECT-MCP-001 | Réserve maintenue |
+| 15 | [Rejoin en production](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8238968099) | TASK-20261227-001 listée | Constat déclaré dans un commentaire #529, non rejoué par cette session |
+| 19 | [Passage planifié](https://github.com/Patricked-code/MCP/actions/runs/52867120528) | Réussi | Un seul passage |
+
 ### Sept blobs confrontés aux têtes du 30 décembre
 
 | Clé | Source observée | Révision | Blob et comparaison au modèle |

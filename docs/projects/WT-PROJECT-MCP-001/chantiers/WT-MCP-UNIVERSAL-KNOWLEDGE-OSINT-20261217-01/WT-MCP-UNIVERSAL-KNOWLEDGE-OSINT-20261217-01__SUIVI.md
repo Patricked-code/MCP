@@ -2,6 +2,15 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-081](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653)
+
+- [#659](https://github.com/Patricked-code/MCP/pull/659) fusionnée, commit 05d2b71bacb3660c4ac634720e220d2b18f1d60d, déployée. Fiche UTL [transmise à #372](https://github.com/Patricked-code/MCP/pull/372#issuecomment-8237270683), sans réponse à ce jour.
+- Le propriétaire demande de poursuivre sans pause tous les travaux indépendants. La surveillance planifiée et les réponses externes ne bloquent que leurs propres contrôles.
+- Lots 03, 09, 10, 11, 15 et 19 avancés, preuves dans [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md). Les 5 lots partiels gardent leur statut.
+- Rejoin rend projectBindingEvidence, constat du registre, sans lever la réserve de projet. Discovery comprend les noms français des 24 dimensions.
+
+NEXT_ACTION_CURRENT: Après publication, vérifier les noms français dans Discovery et projectBindingEvidence sur le serveur. Transmettre à #514 les 2 contrats modifiés et les 74 outils sans empreinte, à #617 la demande de non-applicabilité, à l’autorité GitRegistry l’absence de fiche WT-PROJECT-MCP-001. Traiter ensuite les 29 sujets et la qualification des méthodes. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-30 · Après [CP-080](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235541394)
 
 - [#655](https://github.com/Patricked-code/MCP/pull/655) fusionnée, commit 4150827a6dcaf3524e6f27fc85bf3972ef2a4675, déployée. PCCPP et UNIMAP retrouvés sur le serveur.
@@ -10,7 +19,7 @@
 - Lots 07 et 14 : recette automatique du parcours authentifié réussie en local. Lot 10 : cause de la clôture documentaire bloquée identifiée. Lot 15 : Rejoin liste les tâches natives dont l’intentKey porte l’identifiant exact du chantier, sans lever la réserve ni donner de droit. Lot 19 : 8 passages après push, aucun planifié.
 - Compléments [8235823682](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235823682) et [8236873001](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8236873001) réconciliés dans SOURCE_OF_TRUTH, TODO, EVIDENCE_INDEX et MEMORY. LOT-10 et LOT-11 restent requis hors des 18 opérations.
 
-NEXT_ACTION_CURRENT: Transmettre la fiche des 38 tables à la PR #372 et recueillir la réponse. Relever les premiers passages planifiés de observe-osint-sources. Après déploiement, vérifier que Rejoin liste TASK-20261227-001 dans nativeTaskReferences, puis chercher les preuves de projet et de CUG. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Transmettre la fiche des 38 tables à la PR #372 et recueillir la réponse. Relever les premiers passages planifiés de observe-osint-sources. Après déploiement, vérifier que Rejoin liste TASK-20261227-001 dans nativeTaskReferences, puis chercher les preuves de projet et de CUG. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-30 · PCCPP dans le cockpit
 
