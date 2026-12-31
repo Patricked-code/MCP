@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, candidat non déployé)
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers du dossier de sauvegarde configuré dans Plesk, par catégorie, avec taille logique et dates de modification, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.
+
+## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, déployé le 31/12 par #663)
 
 - Governed Deploy : l'attestation S1 ajoute `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`.
 - Governed Deploy : un retour arrière n'est déclaré réussi que si l'image précédente tourne réellement.

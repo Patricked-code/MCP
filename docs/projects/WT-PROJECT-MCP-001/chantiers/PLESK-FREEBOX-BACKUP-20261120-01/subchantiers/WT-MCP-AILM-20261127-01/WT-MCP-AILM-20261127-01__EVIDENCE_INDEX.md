@@ -14,6 +14,7 @@
 | `tests/dockerImageLayering.test.ts`, mesure LAB et relevés S1 (D07) | Croissance disque par déploiement | Déployé et mesuré le 31/12/2026 (#657) |
 | `tests/scriptCatalog.test.ts` | Intégrité du catalogue AILM-05 | Déployé, module non raccordé |
 | `tests/missionContinuityTool.test.ts` | Résolution par le seul identifiant AILM | Observé en direct le 31/12/2026, `PARTIAL` |
-| `tests/s1DeployImageIdentity.test.ts` | Identité des images et espace libre (D09) | Testé, non déployé |
+| `tests/s1DeployImageIdentity.test.ts` | Identité des images et espace libre (D09) | Déployé le 31/12/2026 (#663) ; refus et retour arrière réels non observés |
+| `tests/infrastructureLifecycleBackupStore.test.ts` | Inventaire des sauvegardes par catégorie | Testé, non déployé |
 
 Preuves antérieures : [EVIDENCE_INDEX parent](../../PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md). Aucun gain d'espace, transfert ou restauration n'est attesté ici.

@@ -70,6 +70,17 @@ Fusion autorisée par le propriétaire dans la session Claude Code. `main` `8d95
 
 ## Identité des images et contrôle de l'espace — 31/12/2026
 
-Candidat, non déployé : D09.
+D09, #663 : fusion autorisée par le propriétaire dans la session Claude Code, après avis favorable de ChatGPT ([8244678837](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8244678837)).
 
-NEXT_ACTION: AILM-01 — revue et décision du propriétaire sur la PR D09 ; ensuite inventorier volumes et sauvegardes sans lire leur contenu, et brancher la capacité Freebox dès que sa configuration privée est fournie.
+| Vérification en direct (31/12/2026) | Résultat |
+| --- | --- |
+| Déploiement de #663, `c9574da8` | réussi ; conteneur sain ; environ 10 Mo et 730 inodes consommés |
+| Déploiement suivant, `b7780c15` : premier à passer par la phase `capacity` | réussi à 05:13 UTC ; conteneur sain |
+
+**Non observés** : un refus réel, un retour arrière réel et les valeurs écrites dans l'attestation, qu'aucun outil ne lit encore.
+
+## Inventaire des sauvegardes — 31/12/2026
+
+Candidat, non déployé : `backupStore` ([#669](https://github.com/Patricked-code/MCP/pull/669)). Il compte les fichiers du dossier Plesk par catégorie, sans renvoyer de nom. Il ne prouve ni une sauvegarde complète, ni une restauration. Un résultat à zéro ne vaut que pour ce dossier : il ne prouve pas l'absence de sauvegarde ailleurs, et `skippedEntries` limite la couverture.
+
+NEXT_ACTION: AILM-01 — décision du propriétaire sur #669, puis audit en direct des sauvegardes de S1 et S2 ; brancher la capacité Freebox dès que sa configuration privée est fournie.

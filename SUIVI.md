@@ -1,12 +1,19 @@
 # SUIVI.md
 
-## 2026-12-31 — AILM : #657 déployée et vérifiée, identité des images (candidat)
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
+
+- Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.
+- Candidat : `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
+- Les volumes Docker sont déjà mesurés par `dockerStorage` : aucun sur S1, 6 sur S2 (4,83 Go).
+- **NEXT_ACTION** : revue et décision du propriétaire, puis audit en direct pour savoir si S1 et S2 ont des archives de sites récentes.
+
+## 2026-12-31 — AILM : #657 et #663 déployées et vérifiées
 
 - `main` `8d95004`, déploiement gouverné réussi. Inventaire Docker `OBSERVED` sur S1 et S2 ; S1 à 68 %, 25,4 Go libres. Le déploiement suivant n'a pris que 90 Ko.
 - Rejoin trouve `WT-MCP-AILM-20261127-01`. La session MCP de Claude Code se rétablit seule après un redémarrage.
-- Candidat D09 : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
+- #663 (D09), `main` `c9574da8` : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
 - `TASK-20261127-001` reste en cours : la capacité Freebox n'est pas observée. Aucun lot AILM certifié.
-- **NEXT_ACTION** : décision du propriétaire sur la PR D09, puis inventaire des volumes et des sauvegardes.
+- Premier déploiement avec ces contrôles : `b7780c15`, réussi à 05:13 UTC, 25 Go libres. Un refus et un retour arrière réels ne sont pas observés.
 
 ## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (déployé le 31/12 par #657)
 
