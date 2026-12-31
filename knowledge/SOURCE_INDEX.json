@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "db8346d3ff1b20a7aaea5469a580afbe1b7c17c9",
-  "sourceTree": "9aafd05d4099d0b7c1d25566416748ca6f02a96f",
+  "sourceCommit": "06ae85f49be2c3589491ad60fa2ca73d9550532f",
+  "sourceTree": "af8b53a75c050e265db2a0646ef11a1a8c0729f3",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2632,9 +2632,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "896159592cea1ffae584bfdb60770aaa7c17fd54",
+      "sha": "8e9e6f4ffa8e5d70ce41a53cfe7746b630cd1748",
       "mode": "100644",
-      "size": 168776
+      "size": 157885
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
@@ -2650,9 +2650,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
-      "sha": "0e98bb1d7926830d632bffd71bca51e0a43ffbd6",
+      "sha": "c6033d392a54daf0ea210d705714e2bb691eea83",
       "mode": "100644",
-      "size": 5011
+      "size": 32580
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
@@ -2680,9 +2680,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "27dca53852a36a03aad733a50f5303d7bbe9d8dc",
+      "sha": "b41d7a7f9e7abbd0ec5b6b7a84b9211740da217d",
       "mode": "100644",
-      "size": 23515
+      "size": 23898
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",

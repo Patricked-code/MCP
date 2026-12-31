@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "db8346d3ff1b20a7aaea5469a580afbe1b7c17c9",
+  "sourceCommit": "06ae85f49be2c3589491ad60fa2ca73d9550532f",
   "pullRequests": [
     {
       "number": 85,
@@ -492,12 +492,12 @@
       "draft": true
     },
     {
-      "number": 693,
-      "title": "docs(osint): §27 confrontation — 11 derivable fields × 19 methods with proofs",
+      "number": 696,
+      "title": "§29 maillage: vérification des 13 entités contre le graphe publié",
       "state": "open",
-      "head": "claude/osint-s27-17987446991571",
-      "headSha": "991214c329f6e049bb957bb322ef87018cdd4fac",
-      "updatedAt": "2026-12-31T19:35:15Z",
+      "head": "claude/osint-s29-179874646522726",
+      "headSha": "197b2f6aefb765a661d102738b152f36df97d936",
+      "updatedAt": "2026-12-31T19:57:57Z",
       "base": "main",
       "draft": true
     }
@@ -510,6 +510,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 32,
-    "observedAt": "2026-12-31T19:41:09Z"
+    "observedAt": "2026-12-31T20:08:02Z"
   }
 }
