@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "83602dea1ac32779243df16efb5cc0f9b3476d92",
+  "sourceCommit": "80c106cb5426ce81d460aee140050de09cdb3d80",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
   "scannedFiles": 275,
