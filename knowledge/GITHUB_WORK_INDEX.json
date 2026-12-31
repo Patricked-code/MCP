@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "bf384be7e895ceb950ce297f89c899263ae11ea9",
+  "sourceCommit": "37d0dbb71249cf8f600cf7bc450812822da81c5d",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-31T00:30:34Z",
+      "updatedAt": "2026-12-31T00:40:22Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4506,9 +4506,18 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T00:38:17Z",
-      "head": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
+      "updatedAt": "2026-12-31T00:38:54Z",
+      "head": "218a775c8f279dbff536a9eca6e8819b162dcd8f",
       "url": "https://github.com/Patricked-code/MCP/pull/663"
+    },
+    {
+      "number": 664,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T00:45:33Z",
+      "updatedAt": "2026-12-31T00:45:33Z",
+      "head": "f06881d9851f33c7da409d3a7cc7380c3b38cf5d",
+      "url": "https://github.com/Patricked-code/MCP/pull/664"
     }
   ],
   "issues": [
@@ -5663,7 +5672,7 @@
     },
     {
       "name": "claude/ailm-deploy-image-identity-179867718111567",
-      "sha": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
+      "sha": "218a775c8f279dbff536a9eca6e8819b162dcd8f",
       "protected": false
     },
     {
@@ -5973,7 +5982,7 @@
     },
     {
       "name": "main",
-      "sha": "bf384be7e895ceb950ce297f89c899263ae11ea9",
+      "sha": "37d0dbb71249cf8f600cf7bc450812822da81c5d",
       "protected": true
     },
     {
@@ -6624,6 +6633,11 @@
     {
       "name": "mcp/docs-reconcile-b89b125382c5d78ab917f5d20b9b6d8fb2a3745e",
       "sha": "65ca8023a92dc6d7678642a9cfe10c3efc7c1456",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-bf384be7e895ceb950ce297f89c899263ae11ea9",
+      "sha": "f06881d9851f33c7da409d3a7cc7380c3b38cf5d",
       "protected": false
     },
     {

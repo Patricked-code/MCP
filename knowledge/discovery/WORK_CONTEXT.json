@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "bf384be7e895ceb950ce297f89c899263ae11ea9",
+  "sourceCommit": "37d0dbb71249cf8f600cf7bc450812822da81c5d",
   "pullRequests": [
     {
       "number": 85,
@@ -476,8 +476,8 @@
       "title": "feat(ailm): attester les images et l'espace libre au déploiement S1",
       "state": "open",
       "head": "claude/ailm-deploy-image-identity-179867718111567",
-      "headSha": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
-      "updatedAt": "2026-12-31T00:38:17Z",
+      "headSha": "218a775c8f279dbff536a9eca6e8819b162dcd8f",
+      "updatedAt": "2026-12-31T00:38:54Z",
       "base": "main",
       "draft": true
     }
@@ -490,6 +490,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 30,
-    "observedAt": "2026-12-31T00:37:42Z"
+    "observedAt": "2026-12-31T00:45:32Z"
   }
 }
