@@ -7,7 +7,7 @@
 - [#662](https://github.com/Patricked-code/MCP/pull/662) fusionnée, commit bf384be7e895ceb950ce297f89c899263ae11ea9, déployée et vérifiée en production.
 - Demandes envoyées à #514, #617 et à la mission registre sur #430. Le test du lecteur publié est maintenant exécuté par la CI sur une publication simulée.
 
-NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Obtenir de l’auteur la liste des 29 sujets et le texte des sections 21 à 36 du mandat. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Intégrer les textes complets des sections 21 à 36 après contrôle de confidentialité (titres connus via commentaire 8240167636). Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-081](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653)
 
