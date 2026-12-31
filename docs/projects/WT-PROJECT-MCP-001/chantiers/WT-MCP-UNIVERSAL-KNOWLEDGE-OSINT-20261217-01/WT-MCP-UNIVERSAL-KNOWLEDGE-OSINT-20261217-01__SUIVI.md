@@ -2,13 +2,21 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-096](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255124474)
+
+- [#686](https://github.com/Patricked-code/MCP/pull/686) fusionnée, commit 9912810cc3688d519077d3de50866aff0e741d32, déployée. Tests A à G reconnus sur la publication ff8b2255, requêtes témoins sans rattachement.
+- Bilan des sections 21 à 36 : 10 couvertes, 6 partielles (23, 25, 27, 28, 29 et 31). L’annonce « 16/16 » de CP-095 est rectifiée. Les tableaux de confrontation de [#689](https://github.com/Patricked-code/MCP/pull/689) sont repris après vérification de leurs sources.
+- Publication planifiée [52982593724](https://github.com/Patricked-code/MCP/actions/runs/52982593724) réussie le 31/12/2026 à 14:33 UTC. Aucune réponse aux demandes OSINT sur #372, #514, #617, #441 et #430 au relevé de 18:51 UTC.
+
+NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la section 25 (D02, D03 et décisions du 30/12/2026), puis 27, 28, 31, 23 et 29. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
 
 - [#685](https://github.com/Patricked-code/MCP/pull/685) fusionnée, commit 815bbb86c8666776c256edda70d3071038419652, déployée. Tests A à F reconnus sur la publication 916a149b, requêtes témoins sans rattachement.
 - [#682](https://github.com/Patricked-code/MCP/pull/682) fusionnée, commit c170d858fa46cbea789b154f739db6295b232d10, déployée. Bilan des sections 21 à 36 : 8 couvertes, 8 partielles.
 - Test G : les fonctions du chantier manquaient dans l’index, limité à TypeScript. Le publieur les ajoute à partir des scripts et du lecteur. À vérifier sur la publication réelle avant de changer le statut de la section 35.
 
-NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-089](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246637445)
 
