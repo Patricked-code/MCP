@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 341,
+  "trackedCount": 355,
   "categories": {
     "canonical": 7,
-    "documentation": 190,
+    "documentation": 204,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -480,6 +480,62 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01/WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01__TODO.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__AGENTS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__DECISIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__DOCUMENT_AUTHORITIES.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__EVIDENCE_INDEX.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__IMPLEMENTATION_PLAN.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__INTENTIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__MEMORY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__MISSION.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__ROADMAP.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__SOURCE_OF_TRUTH.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__SUIVI.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__TASKS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__TODO.md",
       "category": "documentation"
     },
     {

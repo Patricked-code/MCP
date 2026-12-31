@@ -1,5 +1,7 @@
 # Multi-client transport continuity — #646
 
+[Dossier #646](../projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__MISSION.md) · [Preuves et 80 commits](../projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__EVIDENCE_INDEX.md) · [Audit des sessions](../projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01/WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01__IMPLEMENTATION_PLAN.md)
+
 ## Existing authorities to preserve
 
 - `operationalMemory/clientPresence.ts`: OAuth-only observed presence, two clocks, non-authoritative projection. Never infer ownership or connection liveness.
@@ -13,7 +15,7 @@ Transport history is evidence, not authentication. Persist sanitized fingerprint
 
 Client presence, transport lifecycle and work-session hierarchy are separate projections. Client presence cannot grant a lock, claim or ownership. A work session is an independent work point, not an agent identity.
 
-## Status
+## Status (historical, superseded by CP040)
 
 S1 targeted search for TransportRegistry returned no match; this is not an exhaustive inventory. Existing client presence and bindings were read from the development branch. Durable transport projection and session hierarchy remain implementation work. WebSocket and gRPC channels require real host integration and authenticated network recipes.
 
@@ -29,16 +31,16 @@ This is the existing chantier document extended as a versioned planning projecti
 | ID | Done | Operation / acceptance | Evidence or remaining |
 |---|---|---|---|
 | A01 | [x] | Read existing governance entry and planning conventions | docs/governance/README.md; CP038 |
-| A02 | [ ] | Map all 78 commits to checkpoints | 37 checkpoints indexed below; individual commit mapping pending |
+| A02 | [x] | Map all 78 commits to checkpoints | 80/80 through CP039 · EVIDENCE_INDEX |
 | A03 | [ ] | Reconstruct original decisions and requirements | #646 mandate; conversation evidence incomplete |
-| A04 | [ ] | Reconcile authorities, dependencies, session and ownership | #395/#518/#207 coordination; native binding missing |
-| A05 | [ ] | Complete canonical documentary dossier using existing templates | this document extended; template discovery pending |
+| A04 | [ ] | Reconcile authorities, dependencies, session and ownership | DOCUMENT_AUTHORITIES · native project binding pending |
+| A05 | [x] | Complete canonical documentary dossier using existing templates | 14 documents on PR #647 · CP040 |
 | A06 | [x] | Consolidate remaining work into persistent plan | axes A/B below; update in place |
-| A07 | [ ] | Exhaustive test/evidence matrix | CP037 CI green; requirement coverage pending |
+| A07 | [ ] | Exhaustive test/evidence matrix | Changed test files indexed · requirement coverage pending |
 | A08 | [ ] | Refresh PR description and technical documentation | this document updated; PR description pending |
-| A09 | [ ] | Index continuity ID in existing canonical index | live NOT_FOUND 2026-12-30 |
+| A09 | [x] | Index continuity ID in existing canonical index | markdown-inventory.json on branch only · main pending |
 | A10 | [ ] | Attest parent binding | PROJECT_BINDING_NOT_ATTESTED |
-| A11 | [ ] | Connect checkpoint history to native reader | journal exists; reader unresolved |
+| A11 | [ ] | Connect checkpoint history to native reader | CONTINUITY marker → #646 · integration test pending |
 | A12 | [ ] | Expose dossier via native entry | pending |
 | A13 | [ ] | Resolve by ID only | live NOT_FOUND |
 | A14 | [ ] | Resolve documents | live empty |
@@ -62,7 +64,7 @@ This is the existing chantier document extended as a versioned planning projecti
 | L11 | [ ] | Exact-head review, governed merge/deploy, G1 | draft PR; no deployment |
 | L12 | [ ] | Real recipes, evidence, certification and closure | not certified |
 
-Dependencies: A09–A12 require discovery of existing index/reader contracts; A13–A16 require A09–A12 and canonical publication. L11 requires exact-head CI/review and collision reconciliation; L12 requires L11 and real acceptance evidence. Independent compatible work may proceed in parallel. NEXT_ACTION_CURRENT: discover native continuity index and dossier templates, map commits and prepare A09–A12 without bypassing governance.
+Dependencies: A09–A12 require discovery of existing index/reader contracts; A13–A16 require A09–A12 and canonical publication. L11 requires exact-head CI/review and collision reconciliation; L12 requires L11 and real acceptance evidence. Independent compatible work may proceed in parallel. Historical action: discover native continuity index and dossier templates, map commits and prepare A09–A12 without bypassing governance.
 
 ### Checkpoint index (source journal #646, observed 2026-12-30)
 
@@ -114,7 +116,7 @@ Chaque ID est un descendant documentaire de L08, rattaché à WT-MCP-MULTI-CLIEN
 
 | ID | Done | Exigence / opération |
 |---|---|---|
-| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants |
+| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants  — Audit direct dans IMPLEMENTATION_PLAN · consommateurs indirects et données à vérifier |
 | L08-02 | [ ] | Identifiant unique immuable et création/résolution idempotente |
 | L08-03 | [ ] | Indépendance constitutive agentIdentity: champ obligatoire actuel, migration compatible |
 | L08-04 | [ ] | Séparation principal IAM, client, agent facultatif, transport et session |
@@ -132,4 +134,10 @@ Chaque ID est un descendant documentaire de L08, rattaché à WT-MCP-MULTI-CLIEN
 
 L04: qualifier SSH tunnel, QUIC/WebTransport et asynchrone (Redis Streams, NATS, AMQP, Kafka, MQTT, webhooks, PostgreSQL notifications, IPC fichiers/queues, callbacks) via bus existant; aucun broker implicitement autorisé. L06: ChatGPT, Claude, Codex, Cursor, VS Code et autres clients autorisés; SDK CLI, Python, TypeScript, web, serveur, diagnostic, workspace, session; négociation de capacités. L07: GitHub REST/GraphQL, Apps, OAuth Apps, Projects V2, Actions, webhooks, Git; Google Workspace, Plesk, Docker, données, cloud, communication, automation et apps WealthTech selon droits. Inventaire avant intégration.
 
-A05/A09/A11: native reader src/tools/missionContinuity.ts uses docs/governance/markdown-inventory.json and docs/projects/WT-PROJECT-MCP-001/chantiers/<continuityId>/<continuityId>__<TYPE>.md. Existing RG004 template has 14 documents; CONTINUITY marker MCP_CONTINUITY_JOURNAL_V1 issue 606. Reuse for #646; no second checklist. NEXT_ACTION_CURRENT: materialize native dossier and inventory atomically, verify reader, map commits, then L08-01/03. No production attestation.
+A05/A09/A11: native reader src/tools/missionContinuity.ts uses docs/governance/markdown-inventory.json and docs/projects/WT-PROJECT-MCP-001/chantiers/<continuityId>/<continuityId>__<TYPE>.md. Existing RG004 template has 14 documents; CONTINUITY marker MCP_CONTINUITY_JOURNAL_V1 issue 606. Reuse for #646; no second checklist. Historical action: materialize native dossier and inventory atomically, verify reader, map commits, then L08-01/03. No production attestation.
+
+## CP-040 — Dossier et cartographie du 31 décembre 2026
+
+[CP038](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228259511) · [CP039](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228596502) · [Journal courant](https://github.com/Patricked-code/MCP/issues/646). Les cases A05 et A09 concernent la branche de développement. A12–A16 restent ouvertes pour la publication et la vérification effective. Conserver les liens historiques et préciser à chaque ajout si la preuve porte sur du code, un test, un déploiement ou une recette.
+
+NEXT_ACTION_CURRENT: Vérifier la CI et le raccordement documentaire sur branche, compléter L08-01 puis L08-03. Avant intégration, réconcilier main et #647, notamment le rejet des sessions HTTP et les deux inventaires Markdown.
