@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers de `/var/lib/psa/dumps` par catégorie, avec taille et dates, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.
+
 ## 2026-12-30 — AILM-01 : inventaire et stockage Docker (#492, candidat non déployé)
 
 - `mcp_infrastructure_lifecycle` : ajoute `dockerStorage` par hôte (`docker system df`) ainsi que `digestOnlyReferences` et `governedDeploy` dans `dockerReferences`.
