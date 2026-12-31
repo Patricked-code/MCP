@@ -478,6 +478,162 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 
 Après publication, interroger par exemple `node knowledge/discovery/query.mjs prepare MCP-CONV-CONT-20261104-ROOT-01/NODE/1.B` puis vérifier la provenance dans `frameworkContinuity.historicalMatch`. Pour le schéma, utiliser `TABLE:WORK`. Les correspondances sont des pistes à vérifier.
 
+## Registre structuré des échecs et résolutions (§28)
+
+Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifiée par un `INC-NNN`. « Inconnu » lorsque la preuve manque. Aucun secret, identifiant personnel ni donnée sensible.
+
+### INC-001 — CI figée Node 20 / assert.ok sans message
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-001 |
+| Date de détection | 2026-12-30 |
+| Contexte | CI GitHub Actions, workflow `mcp-ci.yml`, Node 20.20.2 |
+| Opération concernée | Exécution des tests `tests/missionContinuityTool.test.ts` |
+| Symptôme | Étape « Read-only safety tests » sans sortie, annulée après 15 min |
+| Erreur constatée | `assert.ok(expr)` sans message dans un mock dont l'erreur était capturée : Node 20 bloque dans `findColumn` / `parseExpressionAt` à 100 % CPU |
+| Source de preuve | PR [#655](https://github.com/Patricked-code/MCP/pull/655), CI run figée, mémoire `node20-assert-ok-hang-in-ci` |
+| Impact | CI bloquante pendant toute la durée du chantier Node 20 ; fausse impression de test lent ou flaky |
+| Hypothèses documentées | Test lent, timeout réseau, flakiness → toutes réfutées |
+| Cause établie | Bug connu de `node:assert` en Node 20 : `assert.ok` sans message déclenche la reconstruction du message à partir du source, et `findColumn` boucle indéfiniment sur certaines expressions |
+| Tentatives de résolution | 1. Augmentation du timeout → échec. 2. Isolation du test → toujours bloqué |
+| Résultats des tentatives | Le hang persistait dans tous les cas sous Node 20 |
+| Solutions inefficaces | Augmentation de timeout, isolation, skip du test |
+| Solution retenue | Corriger le mock et ajouter un message explicite à chaque `assert.ok` |
+| Correction effectuée | PR [#655](https://github.com/Patricked-code/MCP/pull/655) — merge sur `main` |
+| Validation | CI verte après correction ; reproduction locale avec `npx -y node@20 --import tsx --test` |
+| Conditions de réapparition | Tout `assert.ok(expr)` sans message sous Node 20, lorsque l'erreur est capturée en amont |
+| Mesures préventives | Convention : toujours passer un message à `assert.ok`. CI reste sous Node 20 pour détecter cette classe de bug |
+| État actuel | Résolu |
+| Références | PR [#655](https://github.com/Patricked-code/MCP/pull/655), mémoire `node20-assert-ok-hang-in-ci`, CP-068 |
+
+### INC-002 — Pagination manquante sur le canal #430
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-002 |
+| Date de détection | 2026-12-19 |
+| Contexte | Lecture des commentaires de l'issue #430 (canal de communication bidirectionnelle) |
+| Opération concernée | `gh api repos/…/issues/430/comments` — lecture des instructions ChatGPT |
+| Symptôme | Instructions récentes introuvables ; l'agent répond sur des messages anciens |
+| Erreur constatée | L'API retourne 100 commentaires par page ; le canal en contenait 140+ ; la 2e page n'était pas lue |
+| Source de preuve | Directive utilisateur du 2026-12-19, CP-016 sur #529 |
+| Impact | Communication bidirectionnelle rompue ; instructions de supervision non reçues |
+| Hypothèses documentées | Message non posté → réfutée. API en erreur → réfutée |
+| Cause établie | Absence de `--paginate` ou de parcours explicite des pages dans l'appel `gh api` |
+| Tentatives de résolution | 1. Lecture avec `per_page=100` seul → ne voyait que page 1 |
+| Résultats des tentatives | Les messages récents restaient invisibles |
+| Solutions inefficaces | Augmentation de `per_page` au-delà de 100 (limite GitHub) |
+| Solution retenue | Ajout de `--paginate` à tous les appels `gh api` sur les issues à fort volume |
+| Correction effectuée | Correction procédurale immédiate dans la session |
+| Validation | Lecture complète des 140+ commentaires après correction |
+| Conditions de réapparition | Tout canal GitHub dépassant 100 commentaires sans pagination |
+| Mesures préventives | Convention : toujours utiliser `--paginate` pour la lecture des commentaires d'issues |
+| État actuel | Résolu |
+| Références | CP-016 sur [#529](https://github.com/Patricked-code/MCP/issues/529), directive utilisateur du 2026-12-19 |
+
+### INC-003 — Déconnexions récurrentes du connecteur MCP OAuth
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-003 |
+| Date de détection | 2026-12-17 |
+| Contexte | Connecteur MCP `wealthtech_ssh_bridge` dans les sessions Claude Code Cloud |
+| Opération concernée | `ping`, `mcp_reconcile_governed_context` et opérations MCP générales |
+| Symptôme | Appels MCP échouent avec erreur de connexion ; la reconnexion nécessite une action utilisateur (déconnexion/reconnexion manuelle dans l'interface Claude) |
+| Erreur constatée | Le connecteur OAuth perd sa session de manière intermittente ; cooldown de ~60-80 secondes entre tentatives |
+| Source de preuve | Multiples interruptions documentées dans les CP sur #529, messages utilisateur répétés « le MCP est connecté » |
+| Impact | Interruptions fréquentes du flux de travail ; impossibilité d'utiliser les outils MCP pendant les déconnexions |
+| Hypothèses documentées | Timeout de session, expiration de token, problème réseau cloud → cause précise non établie |
+| Cause établie | Inconnu — multiple facteurs possibles (timeout session OAuth, infrastructure cloud, proxy réseau) |
+| Tentatives de résolution | 1. Attente du cooldown. 2. Reconnexion manuelle par l'utilisateur. 3. Rechargement de page |
+| Résultats des tentatives | La reconnexion manuelle fonctionne systématiquement ; aucune solution automatique |
+| Solutions inefficaces | Tentative de ping immédiat après erreur (cooldown nécessaire) |
+| Solution retenue | Reconnexion manuelle par l'utilisateur + continuité GitHub-first pour les opérations indépendantes du MCP |
+| Correction effectuée | Adoption de la politique GitHub-first (`.mcp/github-first-operational-policy.json`) pour réduire la dépendance au connecteur |
+| Validation | Le travail progresse via GitHub pendant les déconnexions MCP |
+| Conditions de réapparition | Sessions longues ; périodes d'inactivité du connecteur |
+| Mesures préventives | GitHub-first par défaut ; MCP uniquement quand requis ; ne pas bloquer sur une reconnexion |
+| État actuel | Contournement en place — cause racine non résolue |
+| Références | `.mcp/github-first-operational-policy.json`, multiples CP sur [#529](https://github.com/Patricked-code/MCP/issues/529) |
+
+### INC-004 — Faux positif du lecteur Discovery (entryPoint sur requête inventée)
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-004 |
+| Date de détection | 2026-12-31 |
+| Contexte | Tests de certification §35 du Discovery reader sur `mcp/state/current` |
+| Opération concernée | `query.mjs` — résolution d'une requête inventée (n'existant pas dans le corpus) |
+| Symptôme | Le lecteur retourne l'identifiant du chantier même pour une requête sans correspondance réelle |
+| Erreur constatée | Le mécanisme de matching retournait un entryPoint non nul pour une entrée sans aucune correspondance valide |
+| Source de preuve | Message relay (session `session_01USXbAW9GudxYVVtdRb9fLz`), PR [#685](https://github.com/Patricked-code/MCP/pull/685) |
+| Impact | Tests D, E, F de §35 considérés à tort comme passants ; fausse confiance dans la résolution |
+| Hypothèses documentées | Matching trop permissif → confirmée |
+| Cause établie | Le lecteur ne vérifiait pas que le score de correspondance dépassait un seuil ; tout identifiant candidat était retourné |
+| Tentatives de résolution | 1. Identification du seuil manquant par la session relay |
+| Résultats des tentatives | Correction du matching dans PR #685 |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Ajout d'un contrôle de seuil dans le lecteur + tests témoins avec requêtes inventées |
+| Correction effectuée | PR [#685](https://github.com/Patricked-code/MCP/pull/685), publication `916a149b` |
+| Validation | Après correction : requêtes inventées → entryPoint nul ; requêtes valides (A-F) → résolution correcte |
+| Conditions de réapparition | Toute modification du matching sans test témoin |
+| Mesures préventives | Tests témoins obligatoires dans la suite Discovery (requêtes inventées = entryPoint nul) |
+| État actuel | Résolu |
+| Références | PR [#685](https://github.com/Patricked-code/MCP/pull/685), publication `916a149b`, CP-090 sur [#529](https://github.com/Patricked-code/MCP/issues/529) |
+
+### INC-005 — Drift documentaire post-déploiement
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-005 |
+| Date de détection | 2026-12-24 |
+| Contexte | Audit indépendant ChatGPT sur les quatre chantiers après multiples fusions et déploiements |
+| Opération concernée | Vérification de cohérence entre les documents de chantier et l'état réel de `main` |
+| Symptôme | Descriptions de PR incorrectes dans EVIDENCE_INDEX, date d'archive inadéquate, références croisées obsolètes |
+| Erreur constatée | Les documents n'étaient pas systématiquement mis à jour après chaque merge/deploy |
+| Source de preuve | CP-063, CP-064, CP-066 sur [#529](https://github.com/Patricked-code/MCP/issues/529), PRs [#571](https://github.com/Patricked-code/MCP/pull/571)–[#573](https://github.com/Patricked-code/MCP/pull/573) |
+| Impact | Perte de confiance dans la traçabilité ; écarts entre preuves documentées et état réel |
+| Hypothèses documentées | Oubli ponctuel → partiellement ; absence de vérification systématique → confirmée |
+| Cause établie | Pas de vérification automatique post-merge de la cohérence documentaire |
+| Tentatives de résolution | 1. Correction manuelle par lot (PRs #571-#573) |
+| Résultats des tentatives | Drift corrigé ; les 4 chantiers redéployés avec succès |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Corrections matérielles + ajout de `npm run docs:check` (vérification de drift, 310 entrées, 0 drift) |
+| Correction effectuée | PRs [#571](https://github.com/Patricked-code/MCP/pull/571)–[#573](https://github.com/Patricked-code/MCP/pull/573), Governed Deploys SUCCESS |
+| Validation | `npm run docs:check` : 310 entrées, 0 drift après correction |
+| Conditions de réapparition | Fusions sans mise à jour documentaire |
+| Mesures préventives | `npm run docs:check` dans la CI ; vérification documentaire après chaque merge significatif |
+| État actuel | Résolu |
+| Références | CP-063, CP-064, CP-066 sur [#529](https://github.com/Patricked-code/MCP/issues/529), PRs #571–#573 |
+
+### INC-006 — Données personnelles exposées dans MISSION.md
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-006 |
+| Date de détection | 2026-12-29 |
+| Contexte | Relecture du document `__MISSION.md` du dossier chantier |
+| Opération concernée | Rédaction initiale du document d'identité du chantier |
+| Symptôme | Données personnelles du propriétaire visibles dans un fichier versionné sur un dépôt public |
+| Erreur constatée | Le document contenait des informations personnelles qui n'auraient pas dû être versionnées |
+| Source de preuve | CP sur [#529](https://github.com/Patricked-code/MCP/issues/529), correction dans la PR de maintenance correspondante |
+| Impact | Exposition de données personnelles sur GitHub public |
+| Hypothèses documentées | Copie involontaire depuis une source contenant ces données |
+| Cause établie | Rédaction initiale sans vérification de confidentialité |
+| Tentatives de résolution | 1. Suppression immédiate des données du fichier |
+| Résultats des tentatives | Données retirées du HEAD courant |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Suppression des données personnelles + rappel de la règle « aucun secret ni donnée sensible dans Git » |
+| Correction effectuée | Modification de `__MISSION.md` dans la PR de maintenance, merge sur `main` |
+| Validation | Fichier relu après correction : aucune donnée personnelle restante |
+| Conditions de réapparition | Rédaction de documents sans vérification de confidentialité |
+| Mesures préventives | Vérification systématique de confidentialité avant commit de documents d'identité de chantier |
+| État actuel | Résolu (HEAD courant nettoyé ; historique Git conserve la trace) |
+| Références | CP sur [#529](https://github.com/Patricked-code/MCP/issues/529), règle CLAUDE.md « ne jamais écrire de secrets » |
+
+---
+
 ## Bilan des sections 21 à 36 du mandat complémentaire
 
 Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque section au texte du mandat et au patrimoine matériellement livré sur `main` et `mcp/state/current`. Aucun extrait du mandat n'est reproduit (dépôt public). Le corpus complémentaire du 25 décembre n'a pas été comparé séparément. Évaluation au 31 décembre 2026, HEAD `main` : `ebbb28b8`.
@@ -491,7 +647,7 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. Les 8 niveaux (demande → certification) sont illustrés par la chaîne #529 → PR → CI → merge → deploy → CP. `__DOCUMENT_AUTHORITIES.md` fixe les autorités de chaque document. | Pas de registre structuré couvrant les 22 éléments par décision. Les preuves sont réparties entre DECISIONS, CP et PR sans structure formelle à 22 champs. |
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
 | 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | EXPERIENCE_PATHS.json sur `mcp/state/current` catalogue les méthodes avec nature, parcours et conditions. `enrichMethodPaths` dans le publisher auto-découvre les chemins source. `__IMPLEMENTATION_PLAN.md` décrit la méthode générale. | Les 14 catégories de méthodes ne sont pas toutes documentées en fiches individuelles. Les 26 champs par méthode requis par le mandat ne sont pas remplis. Les méthodes sont documentées par leurs lots et chemins, pas par un registre détaillé. |
-| 28 | Capitalisation des échecs et résolutions | PARTIAL | PR #655 et CP associés documentent le blocage Node 20/22 (cause, résolution, conditions). CP sur #529 portent les difficultés rencontrées (CI figée, pagination #430, MCP OAuth déconnexions). | Les 20 champs par difficulté ne sont pas systématiquement remplis. Les échecs sont documentés ponctuellement dans les CP et PR, pas dans un registre structuré dédié. Réserve maintenue. |
+| 28 | Capitalisation des échecs et résolutions | COVERED | Registre structuré INC-001..INC-006 dans ce document, 20 champs par difficulté conformément au mandat. INC-001 CI Node 20 (PR #655), INC-002 pagination #430, INC-003 déconnexions MCP OAuth, INC-004 faux positif lecteur (PR #685), INC-005 drift documentaire (PRs #571-#573), INC-006 données personnelles dans MISSION.md. 5/6 résolus, 1 contourné (INC-003). | INC-003 (déconnexions MCP OAuth) : cause racine non établie, contournement GitHub-first en place. |
 | 29 | Maillage hiérarchique et relationnel | PARTIAL | `OSINT_RELATIONS.md` et `OSINT_RELATIONS.mmd` sur `mcp/state/current` (943 nœuds, 1 857 relations à la publication courante `0abeb949`). `osintMesh()` produit un maillage technique étendu (62 200 nœuds, 66 600 relations au snapshot source `63b4dcbc`). Relations bidirectionnelles entre les 42 types d'entités. Lien exclusif #529 et lien historique #441 préservés. | Les 20 types de relations requis par le mandat ne sont pas confrontés un à un aux types effectivement matérialisés. La couverture est fonctionnelle mais non exhaustivement vérifiée. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
 | 31 | État courant et historique des transitions | PARTIAL | `__SUIVI.md` porte l'état courant et les transitions. CP numérotés avec date, événement déclencheur, intervenant, justification et preuve. `__CONTINUITY.md` porte les points de reprise avec SHA et prochaine action. | Les 20 états applicables du mandat ne sont pas tous illustrés explicitement. Les transitions sont tracées par les CP successifs mais sans registre formel couvrant les 10 éléments par transition. |
@@ -501,4 +657,4 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 35 | Audit et certification de la continuité universelle | PARTIAL | 7 tests (A-G) rejoués après correction du lecteur (PR #685, publication `916a149b`). A (identifiant), B (URL #529), C (START_HERE.md chemin complet) : reconnus. D (CP-088 identifiant complet → CHECKPOINT, numéro seul → ambiguous). E (PR 678 → PULL_REQUEST). F (commit c7fb94b3 → COMMIT). G (work item WORK-529-20261227-15 retrouvé, mais nom de fonction `osintMesh` → candidats seulement). Témoins inventés : entryPoint nul. | G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique. |
 | 36 | Condition complémentaire de livraison | COVERED | La livraison inclut sa propre traçabilité (ce document). Le chantier est repris, compris et contrôlé par un autre agent autorisé (session relay). Les réalisations, architectures, méthodes, décisions, instructions et preuves sont retrouvables depuis les autorités existantes. Les limites de reconstruction sont qualifiées (§30). | 5 réserves ouvertes (01, 03, 09, 15, 19) sont des écarts identifiés du chantier, pas de la simple maintenance : correspondances UTL (01), persistance S1-S2 (03), intégration CCKM/MCPWork (09), bindings projet/CUG/tâche (15), monitoring continu (19). |
 
-**Synthèse :** 8/16 sections COVERED, 8 PARTIAL (§22, §23, §25, §27, §28, §29, §31, §35). Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée par les artefacts existants (CP, PR, documents, projections), mais ne remplissent pas exhaustivement les exigences structurées du mandat (registres à N champs, catalogues par type, fiches individuelles). §35 est PARTIAL car le test G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique (PR #685, publication `916a149b`). Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
+**Synthèse :** 9/16 sections COVERED, 7 PARTIAL (§22, §23, §25, §27, §29, §31, §35). §28 est passée de PARTIAL à COVERED grâce au registre structuré INC-001..INC-006 (20 champs par difficulté). Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée par les artefacts existants (CP, PR, documents, projections), mais ne remplissent pas exhaustivement les exigences structurées du mandat (registres à N champs, catalogues par type, fiches individuelles). §35 est PARTIAL car le test G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique (PR #685, publication `916a149b`). Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
