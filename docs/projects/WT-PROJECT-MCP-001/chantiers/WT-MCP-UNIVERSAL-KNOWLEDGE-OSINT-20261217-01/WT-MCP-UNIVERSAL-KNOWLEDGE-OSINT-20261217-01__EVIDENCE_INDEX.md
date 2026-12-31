@@ -785,7 +785,7 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 22 | Capitalisation continue (44 types d'événements) | COVERED | CP-001 à CP-089 sur #529 couvrent ajouts, corrections, fusions, déploiements, tests, observations, réconciliations, transmissions, décisions et autorisations. 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery. PRs #536..#682 documentent chaque intervention. Catalogue structuré des 44 types dans EVIDENCE_INDEX, chacun confronté à au moins un exemple prouvé. | Aucun écart significatif. |
 | 23 | Fiche d'identité longue (7 catégories, 107 champs) | PARTIAL | `__MISSION.md` porte la fiche structurée (Identité 17, Finalité 10, Gouvernance 13, Architecture 22). Confrontation exhaustive ci-dessous : 105/107 champs renseignés, 2 partiels (Tâches et Activités dans RÉALISATION). Certains champs marqués « Renseigné » n'ont qu'un renvoi général. | 2/107 partiels (Tâches, Activités). Plusieurs renvois généraux à vérifier individuellement. |
 | 24 | Traçabilité des conversations et intervenants | COVERED | `__AGENTS.md` identifie les intervenants autorisés. CP sur #529 portent session, plateforme et intervenant. FLOW_ID permanent `WT-MCP-…-COMMUNICATION` documenté. CP-087/088 portent les sessions relay. | Les `providerConversationRef` privés ne sont pas publiés (conforme à la règle de confidentialité du mandat). |
-| 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. 6 niveaux de distinction sur 8 illustrés par une preuve. 21 éléments sur 22 documentés pour D01. | Décision validée et certification sans preuve propriétaire. Sept décisions confrontées aux 22 éléments, avec des inconnus. Les 18 décisions du graphe publié ne le sont pas. Les comptes rendus d'agents ne constituent pas des autorisations ou certifications formelles. Couverture réelle inégale selon les cas. |
+| 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. 6 niveaux de distinction sur 8 illustrés par une preuve. 21 éléments sur 22 documentés pour D01. | Décision validée et certification sans preuve propriétaire. Sept décisions confrontées aux 22 éléments, avec des inconnus. Les 18 décisions du graphe sont rattachées à leur source, 14 à un commentaire précis. Justification, conséquences et preuve d'application restent à confronter. Les comptes rendus d'agents ne constituent pas des autorisations ou certifications formelles. Couverture réelle inégale selon les cas. |
 
 ### §25 — Confrontation : 8 niveaux de distinction et 22 éléments par instruction/décision
 
@@ -866,7 +866,44 @@ Les quatre décisions de mise en œuvre du 30/12/2026 n'ont pas d'identifiant pr
 | 21 | Décision applicable | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur |
 | 22 | Historique | Commit 3d7cd74c | Commit 5ce34e55 | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd |
 
-**Résultat :** les 22 éléments sont confrontés pour les sept décisions. Éléments inconnus : 1 pour D01, 2 pour D02, 2 pour D03, 5, 4, 5 et 4 pour les décisions a à d. Aucune des sept n'a de validation propriétaire explicite retrouvée. Les 18 décisions DEC-01 à DEC-18 du graphe publié restent à confronter. Section partielle.
+**Résultat :** les 22 éléments sont confrontés pour les sept décisions. Éléments inconnus : 1 pour D01, 2 pour D02, 2 pour D03, 5, 4, 5 et 4 pour les décisions a à d. Aucune des sept n'a de validation propriétaire explicite retrouvée. Les 18 décisions du graphe publié suivent. Section partielle.
+
+**D. Les 18 décisions du graphe publié (DEC-01 à DEC-18)**
+
+Source : `EXPERIENCE_PATHS.json`, publication du commit 31d6111a, et lecture des commentaires cités le 31/12/2026. Heures UTC de publication du commentaire.
+
+| Décision | Formulation | Statut publié | Source | Date | Attribution au propriétaire dans la source | Objectifs | Instructions | Demandes |
+|---|---|---|---|---|---|---|---|---|
+| DEC-01 | Connaissance universelle, pas un chantier particulier | ACTIVE | [7793686323](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323) | 17/12 03:12 | Non retrouvé | OBJ-01, OBJ-02, OBJ-03 | Aucun | MSG-01 |
+| DEC-02 | mcp/state/current, exposition permanente non déployable | ACTIVE | [7793686323](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323) | 17/12 03:12 | Non retrouvé | OBJ-01, OBJ-05 | REQ-04 | Aucun |
+| DEC-03 | Capitaliser méthodes et expériences, pas seulement résultats | ACTIVE | [7793588819](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793588819) | 17/12 03:07 | Mandat | OBJ-02, OBJ-03 | Aucun | MSG-02 |
+| DEC-04 | Hiérarchie initiale sous #441 | SUPERSEDED | [7793741496](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496) | 17/12 03:14 | Mandat | OBJ-04 | Aucun | MSG-04 |
+| DEC-05 | Chantier technique autonome, parent projet MCP, autorité #529 | ACTIVE | [7793863809](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809) | 17/12 03:21 | Décision | OBJ-04 | REQ-01 | MSG-05 |
+| DEC-06 | Identifiant permanent conservé; pas de registre runtime concurrent | ACTIVE | [7793956737](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793956737) | 17/12 03:26 | Non retrouvé | OBJ-04 | REQ-05, REQ-06, REQ-11 | MSG-03, MSG-06 |
+| DEC-07 | Préservation, réutilisation, enrichissement différentiel | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-01, OBJ-02, OBJ-03, OBJ-05, OBJ-06 | REQ-02, REQ-03, REQ-07 | Aucun |
+| DEC-08 | MCPWork 00–10 = source de méthode, pas processus universel | ACTIVE | [7336100128](https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336100128) | 2/12 05:36 | Directive, sur l'étape 00 seulement | OBJ-02, OBJ-03 | REQ-12 | Aucun |
+| DEC-09 | Traçabilité relationnelle profonde et Mermaid continu | REQUESTED_CURRENT_TURN | [7794123099](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794123099) | 17/12 03:35 | Mandat | OBJ-04, OBJ-06 | REQ-10 | MSG-07 |
+| DEC-10 | Distinguer réalisé, prévu, restant, candidat, bloqué et non vérifié | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-04, OBJ-06 | REQ-09 | Aucun |
+| DEC-11 | Ne publier que sources publiques; ne pas exporter secrets ou liens privés | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-04, OBJ-06 | Aucun | Aucun |
+| DEC-12 | Conserver les admissions, propriétaires et gates natives | ACTIVE | #529 sans commentaire précis | Inconnue | Inconnu | OBJ-05, OBJ-06 | REQ-08 | Aucun |
+| DEC-13 | Maillage universel cumulatif, multi-échelle, continu et extensible; traçabilité de chaque relation | REQUESTED_CURRENT_TURN | [7794475462](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7794475462) | 17/12 03:54 | Mandat | OBJ-01, OBJ-02, OBJ-04, OBJ-05, OBJ-06 | REQ-13 | MSG-08 |
+| DEC-14 | Autorité exclusive #529, continuité sans déviation | ACTIVE | [7795219814](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795219814) | 17/12 04:33 | Instruction citée | OBJ-04 | REQ-14 | MSG-09 |
+| DEC-15 | Traçabilité intégrale des interventions observables | ACTIVE | [7795258280](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795258280) | 17/12 04:35 | Décision citée | OBJ-04, OBJ-06 | REQ-15 | MSG-10 |
+| DEC-16 | Capitaliser la propre histoire de construction et les références candidates GRT/GSCC | ACTIVE | [7795700918](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795700918) | 17/12 05:00 | Exigence | OBJ-02, OBJ-04 | REQ-16 | MSG-11 |
+| DEC-17 | Matérialiser les registres et l'histoire dans mcp/state/current | ACTIVE | [7795760371](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7795760371) | 17/12 05:03 | Demande | OBJ-04, OBJ-06 | REQ-17 | MSG-12 |
+| DEC-18 | Sélection explicite EXTERNAL_GOVERNED_RECOVERY pour la reprise #529 | ACTIVE | [7796165372](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796165372) | 17/12 05:25 | Choix explicite | OBJ-04, OBJ-06 | REQ-18 | MSG-13 |
+
+**Couverture des éléments :**
+
+- Identifiant, formulation et statut : 18 sur 18.
+- Commentaire source précis : 14 sur 18. DEC-07, DEC-10, DEC-11 et DEC-12 ne citent que l'issue #529.
+- Date enregistrée dans le registre : 7 sur 18.
+- Objectif relié : 18 sur 18. Instruction reliée : 14 sur 18. Demande reliée : 12 sur 18.
+- Attribution au propriétaire : 10 sur 18, et une partielle (DEC-08). Ces commentaires rapportent la demande du propriétaire. Ils ne valent pas validation formelle de chaque décision.
+- Remplacement tracé : DEC-05 remplace DEC-04.
+- Justification, conséquences, travaux modifiés ou abandonnés, preuve d'application : absents du registre des décisions, à confronter.
+
+**Résultat :** les 18 décisions sont rattachées à leur source. Section partielle : quatre sources imprécises, 11 dates absentes du registre et des éléments sans champ dédié.
 
 ### §23 — Confrontation : fiche d'identité longue (7 catégories, 107 champs)
 
@@ -1148,6 +1185,6 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 
 Progressions : §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
 
-Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, inconnus restants → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (10 entités sans nœud réel, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
+Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, 18 rattachées à leur source, inconnus restants → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (10 entités sans nœud réel, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
 
 Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier, documentés et tracés.

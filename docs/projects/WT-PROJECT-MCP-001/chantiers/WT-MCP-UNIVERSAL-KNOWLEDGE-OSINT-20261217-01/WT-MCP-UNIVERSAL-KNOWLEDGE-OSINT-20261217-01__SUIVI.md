@@ -8,8 +8,9 @@
 - Bilan des sections 21 à 36 : 10 couvertes, 6 partielles (23, 25, 27, 28, 29 et 31). L’annonce « 16/16 » de CP-095 est rectifiée. Les tableaux de confrontation de [#689](https://github.com/Patricked-code/MCP/pull/689) sont repris après vérification de leurs sources.
 - Publication planifiée [52982593724](https://github.com/Patricked-code/MCP/actions/runs/52982593724) réussie le 31/12/2026 à 14:33 UTC. Aucune réponse aux demandes OSINT sur #372, #514, #617, #441 et #430 au relevé de 18:51 UTC.
 - [#691](https://github.com/Patricked-code/MCP/pull/691) fusionnée, commit 31d6111ac48ba0c4bbe329574bd93e2f5d270480, déployée. Tests A à G reconnus sur la publication 36e1c450. Les sept décisions de DECISIONS sont ensuite confrontées aux 22 éléments de la section 25.
+- [#692](https://github.com/Patricked-code/MCP/pull/692) fusionnée, commit b3d5716a5fe6b20fb71fa2db68d3aa426b029181, déployée. Les 18 décisions du graphe sont ensuite rattachées à leur source : 10 attribuées au propriétaire, une partiellement.
 
-NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la section 25 (décisions DEC-01 à DEC-18 du graphe publié et validations du propriétaire), puis 27, 28, 31, 23 et 29. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la section 31 (éléments de transition), puis 28, 23 et 29. Relire #693 pour la section 27. Pour la section 25, préciser la source de DEC-07, DEC-10, DEC-11 et DEC-12. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
 
