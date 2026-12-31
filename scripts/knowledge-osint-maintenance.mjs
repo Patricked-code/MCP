@@ -162,7 +162,52 @@ export function lookupHistoricalId(query,model){
   return work?result('WORK',work,c.instruction):null;
 }
 
+// Whole-query match only: a checkpoint, a delivered pull request or its commit leads back to the chantier.
+// A bare checkpoint number is a hint, because other chantiers use the same numbering.
+export function resolveEntryPoint(query,framework){
+  const root=framework?.continuityId,continuity=framework?.continuity,key=String(query).trim();
+  const list=v=>Array.isArray(v)?v:[];
+  const result=(type,id,evidence,ambiguous)=>({type,id,continuityId:root,evidence,ambiguous,permissionsGranted:false});
+  const bare=/^CP-\d{3}(?:-[A-Z0-9]+)*$/i.test(key),wanted=(bare?root+'-'+key:key).toUpperCase();
+  const checkpoint=list(continuity?.initialCheckpoints).find(c=>String(c?.id).toUpperCase()===wanted||c?.evidence===key);
+  if(checkpoint)return result('CHECKPOINT',checkpoint.id,checkpoint.evidence,bare);
+  const pr=/^(?:https:\/\/github\.com\/Patricked-code\/MCP\/pull\/|PR\s*#?|#)(\d+)$/i.exec(key);
+  if(pr){
+    const delivery=list(continuity?.deliveries).find(d=>d?.pr===Number(pr[1]));
+    return delivery?result('PULL_REQUEST',delivery.pr,delivery.url,false):null;
+  }
+  if(!/^[a-f0-9]{7,40}$/i.test(key))return null;
+  const commits=list(continuity?.deliveries).filter(d=>String(d?.mergeCommit).startsWith(key.toLowerCase()));
+  return commits.length===1?result('COMMIT',commits[0].mergeCommit,commits[0].url,false):null;
+}
+
 export function extendReader(js){
+  js=extendHistoricalLookup(js);
+  const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
+  const fn=resolveEntryPoint.toString()+'\n';
+  // A full checkpoint identifier looks like an unknown chantier: answer before that early return.
+  const unknownScope='if(scope&&!scope.repository){\n  const unknown=unobservedScope(scope,query);';
+  const known=`if(scope&&!scope.repository&&scope.status!=="SOURCE_MISMATCH"){
+  const entryPoint=resolveEntryPoint(query,experience?.framework);
+  if(entryPoint?.ambiguous===false&&frameworkContinuity(b,query,experience).entryPoint){
+    const located=unobservedScope(scope,query);
+    located.frameworkContinuity.entryPoint=entryPoint;
+    return located;
+  }
+ }
+ `;
+  const edits=[
+    [unknownScope,known+unknownScope],
+    [anchor,fn+anchor],
+    ['historicalMatch:src.sourceCommit===','entryPoint,historicalMatch:src.sourceCommit==='],
+    ['directMatch:direct,identityAndTracking:','directMatch:direct||entryPoint?.ambiguous===false,identityAndTracking:'],
+    [' return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,',' const entryPoint=resolveEntryPoint(query,f);\n return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,']];
+  if(edits.every(([,after])=>js.split(after).length===2))return js;
+  check(!js.includes('resolveEntryPoint')&&edits.every(([before])=>js.split(before).length===2),'READER_DRIFT');
+  return edits.reduce((text,[before,after])=>text.replace(before,()=>after),js);
+}
+
+function extendHistoricalLookup(js){
   const checkpoint='add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",';
   const dynamic=checkpoint+'(r.resume.nextAction||"Prochain checkpoint").slice(0,80),g.additionalCoverage?.historicalDecision?"HISTORICAL":r.resume.nextTechnicalCheckpoint==="TC-35-TERMINAL-CERTIFICATION"?"PENDING":"TO_DO");';
   const prior=checkpoint+'"19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validat","PENDING");';
@@ -173,7 +218,7 @@ export function extendReader(js){
   check(js.split(names).length+js.split(labelled).length===3,'READER_DRIFT');
   js=js.replace(names,()=>labelled);
   const anchor='function frameworkContinuity(b,query,experience){';
-  const field='directMatch:direct,identityAndTracking:';
+  const field=js.includes('directMatch:direct||')?'directMatch:direct||entryPoint?.ambiguous===false,identityAndTracking:':'directMatch:direct,identityAndTracking:';
   const extra='historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,';
   const fn=lookupHistoricalId.toString()+'\n';
   const early='if(scope&&!scope.repository)return unobservedScope(scope,query);';
