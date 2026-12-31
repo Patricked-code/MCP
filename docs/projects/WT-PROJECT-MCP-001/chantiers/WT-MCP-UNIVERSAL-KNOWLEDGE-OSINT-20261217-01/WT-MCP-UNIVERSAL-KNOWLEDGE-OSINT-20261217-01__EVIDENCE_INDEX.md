@@ -398,6 +398,71 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 | CP-009 | Pre-delivery status | GitHub #529 | Posted, ID 7860842719 |
 | Publisher analysis | Cold-start path | scripts/knowledge-projection.mjs | 5 OSINT docs match CONTINUITY_INDEX pattern |
 
+## Preuves post-certification (maintenance différentielle, 2026-12-25..31)
+
+| Référence | Type | Source | Résultat | SHA/Run |
+|-----------|------|--------|----------|---------|
+| PR #627 | Contributions historiques et recherche par identifiant | main | Merged | — |
+| PR #629 | Revue documentaire de #627 | main | Merged | — |
+| PR #631 | Réconciliation des 18 travaux | main | Merged | — |
+| PR #636 | Réconciliation automatique état de production | main | Merged | — |
+| PR #650-#651 | Cockpit OSINT route + UNIMAP component | main | Merged | — |
+| PR #654-#655 | Contrôle des 42 tables + Discovery enrichments | main | Merged | — |
+| PR #659-#660 | Fiche UTL, recette cockpit, tâches natives Rejoin + réconciliation production | main | Merged | — |
+| PR #662 | Rapprochement contrats, noms français dimensions, preuve registre projet Rejoin | main | Merged | — |
+| PR #665 | Published reader CI test | main | Merged | df557bc6 |
+| CP-084 | ACK ChatGPT coordination + section 23 coverage | GitHub #529 | Posted | 8240899316 |
+| MCP Live State | Runtime verification | V2142 CURRENT | FULLY_ALIGNED healthy, 246 tools | 40fa388f |
+
+## Évolutions architecturales (section 26 du mandat)
+
+| Phase | Date | Architecture | Description | Preuve |
+|-------|------|-------------|-------------|--------|
+| Envisagée | 2026-11-21 | Capitalisation universelle | CP-002 sur #441 : indexation des parcours | 7793588819 |
+| Proposée | 2026-12-17 | Framework OSINT autonome | CP-003 : 42 tables, 190 champs, 55 FK | 7793686323 |
+| Approuvée | 2026-12-17 | Chantier autonome #529 | CP-003-B : transfert d'autorité | 7793863809 |
+| Développée | 2026-12-17..19 | Publisher + Discovery | 72+123 opérations, 20 plans, 14 sources | CP-004 à CP-004-E |
+| Intégrée | 2026-12-19..24 | PRs #532-#573 | Enrichissements, corrections, certification | main HEAD séquentiel |
+| Déployée | 2026-12-24 | TC-35 PASS | Governed Deploy SUCCESS, V1833→V2142 | 7943182459 |
+| Observée | 2026-12-25..31 | Maintenance différentielle | Cockpit, monitoring, lecteur publié, 40 reader tests | CP-067..CP-084 |
+| Certifiée | En cours | Certification intégrale | 5 réserves ouvertes sur 18 work packages | 01/03/09/15/19 |
+
+## Couverture des 29 sujets du corpus original
+
+Évaluation déclarative faite à partir des titres (commentaire 8240167636). Le texte du corpus n'a pas été relu ni intégré : COVERED indique qu'un mécanisme existe, pas que les exigences du sujet sont vérifiées.
+
+| # | Sujet | Couverture | Mécanisme |
+|---|-------|-----------|-----------|
+| 1 | Identité et périmètre | COVERED | MISSION.md fiche d'identité longue |
+| 2 | Niveaux de vérification | COVERED | TC matrix, LOT criteria |
+| 3 | Inventaire des domaines | COVERED | 24 States, 40 familles dans CURRENT_STATE |
+| 4 | Registres et référentiels | COVERED | Publisher auto-génère index |
+| 5 | 42 tables logiques | COVERED | CURRENT_STATE.json |
+| 6 | Fichiers structurants | COVERED | SOURCE_OF_TRUTH.md |
+| 7 | 24 States | COVERED | resolveKnowledgeDimension() |
+| 8 | 40 familles | COVERED | CURRENT_STATE.json families |
+| 9 | 19 méthodes | COVERED | EXPERIENCE_PATHS.json |
+| 10 | 12 axes | COVERED | IMPLEMENTATION_PLAN.md |
+| 11 | 20 lots | COVERED | 20/20 certifiés |
+| 12 | Inventaire du maillage | COVERED | osintMesh() 61997/66147 |
+| 13 | Moteurs logiciels retrouvés | COVERED | Publisher, Discovery engine |
+| 14 | Moteurs complémentaires | PARTIAL | MCPWork/CCKM réserve 09 |
+| 15 | Interfaces d'interrogation | COVERED | query.mjs search/dimension/continuity |
+| 16 | Mécanismes du framework | COVERED | Publisher + enrichers auto |
+| 17 | Frameworks à raccorder | PARTIAL | Réserve 15 (project/CUG bindings) |
+| 18 | Sources de connaissance | COVERED | 14 sources fondatrices |
+| 19 | Parcours opérationnels | COVERED | EXPERIENCE_PATHS 19 parcours qualifiés |
+| 20 | Mécanismes de sécurité | COVERED | Governed Deploy, CI validation |
+| 21 | Maintenance et enrichissement | COVERED | Publisher auto, observe-osint-sources |
+| 22 | Capacités MCP | COVERED | 246 tools cataloguées |
+| 23 | MCPWork/MCPWORK_MODULE | PARTIAL | Réserve 09 |
+| 24 | 40 scénarios de recette | PARTIAL | 7 scénarios d'autonomie + 6 CAS + TC |
+| 25 | Matrice de raccordement | PARTIAL | Réserve 01 (UTL) |
+| 26 | Vérification effective | COVERED | CP-001..CP-084 |
+| 27 | Inventaire de référence | COVERED | EVIDENCE_INDEX (ce document) |
+| 28 | Fiche de vérification | COVERED | TC matrix 34/35 PASS |
+| 29 | Travaux restants | COVERED | 5 réserves, NEXT_ACTION dans CONTINUITY |
+
 ## Cartographie des compléments du 27 décembre 2026
 
 [Instruction](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750) et [recette CP-070](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515). Chaque suffixe NN ci-dessous identifie le plan `PLAN-NN` et le travail logique `WORK-529-20261227-NN` sous le préfixe du chantier. Les plans 10 et 11 restent inchangés.
