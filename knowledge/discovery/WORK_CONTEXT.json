@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "4c766e1adf2c466ba6350230a6c903c70f5f8c68",
+  "sourceCommit": "241cfe82374acefda81343adced886b049758240",
   "pullRequests": [
     {
       "number": 85,
@@ -480,16 +480,26 @@
       "updatedAt": "2026-12-31T05:57:47Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 678,
+      "title": "OSINT #529: point the published resume to the latest journal checkpoint",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "881988185b52b8cafcc6f51991642b9af66fb8c1",
+      "updatedAt": "2026-12-31T06:08:38Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 48,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 30,
-    "observedAt": "2026-12-31T06:04:27Z"
+    "draftCount": 31,
+    "observedAt": "2026-12-31T06:11:57Z"
   }
 }
