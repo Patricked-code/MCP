@@ -806,7 +806,9 @@ test('OSINT full dossier, pinned GitHub read, web guard, headers and outage',asy
   const scope:GithubContinuityReader=async endpoint=>endpoint.includes('/issues/529/comments?')
     ?{ok:true,status:200,json:[]}:upstream(endpoint);
   const result=await recoverMissionFromGithub(id,scope);
-  assert.equal(result.documentationIndex.length,14);
+  assert.deepEqual(result.documentationIndex.map(d=>d.path.slice((base+id+'__').length,-3)).sort(),['AGENTS','CONTINUITY','DECISIONS',
+    'DOCUMENT_AUTHORITIES','EVIDENCE_INDEX','IMPLEMENTATION_PLAN','INTENTIONS','MEMORY','MISSION','ROADMAP',
+    'SOURCE_OF_TRUTH','START_HERE','SUIVI','TASKS','TODO'],'dossier: 14 required types plus the entry point');
   assert.equal(result.workPackages.length,18);
   assert.match(result.documentaryNextAction?.text??'',/NEXT_ACTION_CURRENT:/);
   assert.equal(result.automaticExecutionAuthorized,false);

@@ -5,7 +5,8 @@
 ## 2026-12-31 · Après [CP-086](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8241518360)
 
 - [#668](https://github.com/Patricked-code/MCP/pull/668) fusionnée, commit 177dfe155fae8684f944fe50af37f789fb4640e5, déployée et vérifiée.
-- Fondations documentaires retrouvées et rattachées dans [DOCUMENT_AUTHORITIES](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md). 23 écarts mesurés, tous dans d’autres périmètres.
+- Fondations documentaires retrouvées et rattachées dans [DOCUMENT_AUTHORITIES](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md). 23 écarts mesurés, tous dans d’autres périmètres. [#671](https://github.com/Patricked-code/MCP/pull/671) fusionnée, commit 4d0aa2672d49223632102095c2ec914f10bdd781.
+- [START_HERE](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__START_HERE.md) créé. Inventaire, règles d’alimentation et raccordements ajoutés dans DOCUMENT_AUTHORITIES. Aucun fichier déplacé.
 
 NEXT_ACTION_CURRENT: Transmettre les 23 écarts documentaires à leurs autorités et relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
