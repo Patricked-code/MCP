@@ -553,7 +553,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
 | 9 | Tâche | Renseigné | `WORK` (ER, sous-type task) | 32 nœuds `WORK-*` | Pas de champ `scope`/`claim` dans ER |
 | 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | 0 nœuds dédiés activité | Pas de champ `activityType` dans ER |
-| 11 | Opération | Registre seulement | `CHANGE` (ER, 7 champs) | 8 instances CHANGE-01 à CHANGE-08 dans `meshContract.changes` de `EXPERIENCE_PATHS.json`, champ `operation`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
+| 11 | Opération | Renseigné | `CHANGE` (ER, 7 champs) | 8 nœuds `change` dans le maillage technique (`query.mjs mesh`), champ `operation` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
 | 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
 | 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
@@ -568,7 +568,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
 | 24 | Fichier | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Maillage technique indexe 1194 fichiers |
 | 25 | Fonction | Renseigné | `MESH_ENTITY` (ER) + maillage technique | 0 nœuds ER, 20 125 dans maillage | Maillage technique, pas pilotage |
-| 26 | Modification | Registre seulement | `CHANGE` (ER) | Mêmes 8 instances, avec `beforeRef` et `afterRef`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
+| 26 | Modification | Renseigné | `CHANGE` (ER) | Mêmes 8 nœuds, avec `beforeRef` et `afterRef` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 27 | Branche | Renseigné | Attribut `branch` sur `CHANTIER` | Maillage technique : 431 branches | Attribut, pas d'entité dédiée |
 | 28 | Commit | Renseigné | `COMMIT` (ER, 3 champs : sha, checkpoint_id, url) | 46 nœuds `COMMIT-*` | Pas de champ `author`/`message` dans ER |
 | 29 | Pull Request | Renseigné | `PULL_REQUEST` (ER, 3 champs) | 60 nœuds `PR-*` | — |
@@ -579,14 +579,14 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instance : aucun des 8 CHANGE ne décrit une correction de défaut. Thèmes voisins : FAMILY-06, LOT-11 | Pas de nœud de correction peuplé |
 | 35 | Intégration | Absent | Merge + Governed Deploy | Absent comme instance. Thèmes voisins : axe INTEGRATION, LOT-09, FAMILY-20 | Tracé par la fusion des PR |
 | 36 | Publication | Absent | Knowledge Publication workflow | Absent comme instance. Le workflow figure comme source | Pas de table ni nœud de publication |
-| 37 | Observation | Registre seulement | `OBSERVATION` (ER, 6 champs) | 27 instances OBS-* dans `meshContract.observations` de `EXPERIENCE_PATHS.json`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
+| 37 | Observation | Renseigné | `OBSERVATION` (ER, 6 champs) | 27 nœuds `observation` dans le maillage technique | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 38 | Preuve | Renseigné | `EVIDENCE` (ER, 3 champs) | 233 nœuds `EVIDENCE:*` | — |
 | 39 | Checkpoint | Renseigné | `CHECKPOINT` (ER, 8 champs : checkpoint_id, chantier_id, previous, source_commit, branch_after, evidence, recorded_at, event) | 113 nœuds `CP-*` | Champs nommés `source_commit`/`event`, pas `head_sha`/`next_action` |
 | 40 | Travail restant | Renseigné | `WORK` (ER, status filtré) | 32 nœuds `WORK-*` | — |
 | 41 | Action suivante | Registre seulement | `nextAction` sur les 32 travaux, `event` sur `CHECKPOINT` | 1 relation `prochaine_action` vers TC-35-TERMINAL-CERTIFICATION, dont le statut est HISTORICAL | Pas d’entité dédiée. La relation pointe vers une étape historique, pas vers l’action courante de `__SUIVI.md` |
 | 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
 
-**Résultat : 29/42 renseignés, 4/42 dans le registre seulement (opération, modification, observation, action suivante), 6/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Les numéros de nœud `N…` changent à chaque publication : citer l’identifiant. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
+**Résultat : 32/42 renseignés, 1/42 dans le registre seulement (action suivante), 6/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Les numéros de nœud `N…` changent à chaque publication : citer l’identifiant. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
@@ -615,7 +615,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 
 **Résultat : 16/20 couverts, 4/20 partiels (Est corrigé par, Complète, Bloque, Débloque).** Les relations `risque`, `continuation` et `source_pr` ne modélisent pas directement « bloque/débloque », « complète » et « correction typée » ; la traçabilité est assurée par la documentation (registre §28, CP) et par `suite_chronologique`.
 
-Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies ; 29 sont renseignées, 4 dans le registre seulement, 6 modèle seulement et 3 absentes. La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
+Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies ; 32 sont renseignées, 1 dans le registre seulement, 6 modèle seulement et 3 absentes. La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
 
 ---
 
@@ -982,13 +982,13 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `toolSurfaceAttestation.ts`, catalogue de capacités, contrats, schémas, fingerprints | [#502](https://github.com/Patricked-code/MCP/pull/502), [#504](https://github.com/Patricked-code/MCP/pull/504), [#511](https://github.com/Patricked-code/MCP/pull/511) |
 | 14 | Outils employés | `mcp_get_capability_catalogue`, `mcp_get_capability_contract`, `mcp_get_capability_coverage` | `src/tools/currentState.ts` |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | Clôture documentaire en échec sur `main` malgré CI et déploiement réussis, hors du périmètre de la PR | [#502](https://github.com/Patricked-code/MCP/pull/502) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Ancrage des 1087 exigences de capacité au programme #235 | [#507](https://github.com/Patricked-code/MCP/pull/507) |
 | 19 | Tests nécessaires | `tests/clientToolSurfaceCoverage.test.ts` | [#502](https://github.com/Patricked-code/MCP/pull/502) |
 | 20 | Résultats | HISTORICAL_DELIVERY_REPORTED — 11 noms ajoutés, invocations clientes non attestées | EXPERIENCE_PATHS `status` |
 | 24 | Exceptions connues | Déduit — Les invocations clientes individuelles restent à attester | EXPERIENCE_PATHS `limits` |
-| 25 | Risques | Inconnu | Aucune |
+| 25 | Risques | Cartographie générée partagée avec huit PR ouvertes, à réconcilier à leur reprise | [#511](https://github.com/Patricked-code/MCP/pull/511) |
 | 26 | Méthodes à éviter | Déduit — Ne pas déduire une invocation de la seule présence au catalogue | EXPERIENCE_PATHS `limits` |
 
 #### M02 — File d'attente gouvernée
@@ -997,7 +997,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `taskDependencyProjection.ts`, `governedTasks.ts` (#510), `capabilityAssessment.ts`, `capabilityAssessmentTools.ts`, `currentState.ts` (#513) | [#510](https://github.com/Patricked-code/MCP/pull/510) (PR non fusionnée), [#513](https://github.com/Patricked-code/MCP/pull/513) (PR non fusionnée) |
 | 14 | Outils employés | `mcp_claim_next_governed_task`, `mcp_get_governed_task`, `mcp_transition_governed_task`, `mcp_get_work_queue` | `src/tools/governedTasks.ts` |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | #513 laissée en brouillon : son raccordement attend la réconciliation de #510 | [#513](https://github.com/Patricked-code/MCP/pull/513) (PR non fusionnée) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Évaluation partagée de capacité et quatre handlers candidats | [#513](https://github.com/Patricked-code/MCP/pull/513) (PR non fusionnée) |
 | 19 | Tests nécessaires | `governedTaskTools.test.ts`, `taskDependencyProjection.test.ts` (#510), `capabilityAssessment.test.ts`, `capabilityAssessmentTools.test.ts`, `capabilityCatalogueTools.test.ts` (#513) | [#510](https://github.com/Patricked-code/MCP/pull/510) (PR non fusionnée), [#513](https://github.com/Patricked-code/MCP/pull/513) (PR non fusionnée) |
@@ -1042,7 +1042,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `toolSurfaceAttestation.ts` | [#502](https://github.com/Patricked-code/MCP/pull/502) |
 | 14 | Outils employés | `mcp_attest_client_tool_surface`, `mcp_get_capability_coverage` | `.mcp/function-cartography.json` |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | 111 outils exposés au client pour 138 au catalogue du serveur. Cause non établie dans ce relevé | [6456443719](https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Distinction des écarts de couverture des outils clients | [#502](https://github.com/Patricked-code/MCP/pull/502) |
 | 19 | Tests nécessaires | `clientToolSurfaceCoverage.test.ts` | [#502](https://github.com/Patricked-code/MCP/pull/502) |
@@ -1058,7 +1058,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 | 13 | Fonctions concernées | `githubOidc.ts`, `githubRepositoryAccessRoutes.ts` | [#191](https://github.com/Patricked-code/MCP/pull/191) |
 | 14 | Outils employés | GitHub Actions OIDC, `repository_dispatch` | [#191](https://github.com/Patricked-code/MCP/pull/191), issue [#192](https://github.com/Patricked-code/MCP/issues/192) |
 | 16 | Difficultés rencontrées | Réconciliation du `repository_dispatch` OIDC | [#191](https://github.com/Patricked-code/MCP/pull/191) title |
-| 17 | Erreurs observées | Inconnu | Aucune |
+| 17 | Erreurs observées | 403 du service de certificats, qualifié `CLAIM_MISMATCH` | [#192](https://github.com/Patricked-code/MCP/issues/192), [#191](https://github.com/Patricked-code/MCP/pull/191) |
 | 18 | Corrections réalisées | Réconciliation OIDC intake | [#191](https://github.com/Patricked-code/MCP/pull/191) |
 | 19 | Tests nécessaires | Attestation E2E SSH | [#193](https://github.com/Patricked-code/MCP/pull/193) |
 | 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
@@ -1117,7 +1117,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `programBlueprintMaterialization.ts`, `taskQueue.ts`, `governedTasks.ts`, `nextWorkProjection.ts` | [#227](https://github.com/Patricked-code/MCP/pull/227), [#229](https://github.com/Patricked-code/MCP/pull/229), [#231](https://github.com/Patricked-code/MCP/pull/231) |
 | 14 | Outils employés | `mcp_claim_next_governed_task`, `mcp_materialize_program_blueprint` | `src/tools/governedTasks.ts` |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | Chaîne autonome de bout en bout non démontrée au moment de la demande | [#222](https://github.com/Patricked-code/MCP/issues/222) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Résumé et clôture après attestation de déploiement | [#232](https://github.com/Patricked-code/MCP/pull/232) |
 | 19 | Tests nécessaires | `programBlueprintMaterialization.test.ts`, `governedWorkflowGovernanceIntegration.test.ts` (#227), `resumeOwnedFirstClaim.test.ts` (#229) | [#227](https://github.com/Patricked-code/MCP/pull/227), [#229](https://github.com/Patricked-code/MCP/pull/229) |
@@ -1162,14 +1162,14 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `targetScopeRepository.ts`, `githubControlPlaneRead.ts`, `githubLifecycle.ts`, `registrationPolicy.ts` | [#354](https://github.com/Patricked-code/MCP/pull/354) (PR non fusionnée) |
 | 14 | Outils employés | Inconnu | Aucune |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | Implémentation à l’arrêt (`STOP_WRITE`) tant que #313 n’est pas admise | [6509612085](https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Inconnu | Aucune |
 | 19 | Tests nécessaires | `targetScopeRepositoryObservation.test.ts`, `githubCreateRepository.test.ts`, `githubEnvVarsSecretsRead.test.ts` et 11 autres fichiers de test | [#354](https://github.com/Patricked-code/MCP/pull/354) (PR non fusionnée) |
 | 20 | Résultats | DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED | EXPERIENCE_PATHS `status` |
 | 24 | Exceptions connues | Déduit — Aucun état actuel du bus n'est déduit des commentaires | EXPERIENCE_PATHS `limits` |
-| 25 | Risques | Inconnu | Aucune |
-| 26 | Méthodes à éviter | Inconnu | Aucune |
+| 25 | Risques | Même inventaire Markdown modifié par trois PR (#89, #355, #356) | [6509612085](https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085) |
+| 26 | Méthodes à éviter | Ne pas créer de bus, de file ni de registre parallèle | [6509612085](https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085) |
 
 #### M14 — Continuité OAuth
 
@@ -1192,8 +1192,8 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `maintenancePlan.ts` (via #515), documentation de gouvernance | [#515](https://github.com/Patricked-code/MCP/pull/515), [#517](https://github.com/Patricked-code/MCP/pull/517) |
 | 14 | Outils employés | Inconnu | Aucune |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
-| 17 | Erreurs observées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | Divergence temporaire entre `main`, S1 et runtime pendant #517, résolue ensuite | [7445801114](https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114) |
+| 17 | Erreurs observées | `E2_JOURNAL_POST_HTTP_403`, corrigée par #516 et non reproduite ensuite | [7445801114](https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114) |
 | 18 | Corrections réalisées | Fenêtre de maintenance protégée décalée 01-05 UTC | [#515](https://github.com/Patricked-code/MCP/pull/515) |
 | 19 | Tests nécessaires | `infrastructureLifecycleMaintenancePlan.test.ts` | [#515](https://github.com/Patricked-code/MCP/pull/515) |
 | 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
@@ -1208,7 +1208,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 | 13 | Fonctions concernées | `deploymentManifestTargetConsistency.ts`, `installationCapabilityReadiness.ts`, `governedPleskSubdomainExecutor.ts`, `githubFirstOperationalContinuity.ts` | [#364](https://github.com/Patricked-code/MCP/pull/364) (PR non fusionnée), [#355](https://github.com/Patricked-code/MCP/pull/355) |
 | 14 | Outils employés | Workflow Governed Deploy | `.github/workflows/mcp-deploy.yml` |
 | 16 | Difficultés rencontrées | Écart entre la source et la cible de déploiement | [#364](https://github.com/Patricked-code/MCP/pull/364) (PR non fusionnée) |
-| 17 | Erreurs observées | Inconnu | Aucune |
+| 17 | Erreurs observées | Deux CI en échec sur #364 (`TS2322`) | [6530080412](https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412) |
 | 18 | Corrections réalisées | Arrêt en cas d'écart de la cible de déploiement | [#364](https://github.com/Patricked-code/MCP/pull/364) (PR non fusionnée) |
 | 19 | Tests nécessaires | CI, job `validate`, et déploiement exact-SHA | `.github/workflows/mcp-ci.yml` |
 | 20 | Résultats | DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED | EXPERIENCE_PATHS `status` |
@@ -1223,7 +1223,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 | 13 | Fonctions concernées | `scripts/check-doc-governance.mjs`, `scripts/doc-governance-lib.mjs`, `scripts/generate-autodeploy-governance-candidates.mjs`, `scripts/generate-doc-governance-baseline.mjs` | [#39](https://github.com/Patricked-code/MCP/pull/39) |
 | 14 | Outils employés | `mcp_get_current_state_inventory` | `AGENTS.md` |
 | 16 | Difficultés rencontrées | Déduit — Conformité partielle historique | EXPERIENCE_PATHS `limits` |
-| 17 | Erreurs observées | Inconnu | Aucune |
+| 17 | Erreurs observées | `DOCUMENTARY_ANCHOR_GAP` : trois points de reprise différents selon les documents | [6790665384](https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384) |
 | 18 | Corrections réalisées | Anti-dispersion manual, function cartography, governed autodeploy | [#6](https://github.com/Patricked-code/MCP/pull/6), [#39](https://github.com/Patricked-code/MCP/pull/39) |
 | 19 | Tests nécessaires | `deployRoutes.test.ts`, `deployWorkflow.test.ts`, `docGovernance.test.ts` | [#39](https://github.com/Patricked-code/MCP/pull/39) |
 | 20 | Résultats | HISTORICAL_AUDIT_REPORTED | EXPERIENCE_PATHS `status` |
@@ -1237,7 +1237,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 |---|-------|--------|--------|
 | 13 | Fonctions concernées | `maintenancePlan.ts`, `scriptRevision.ts`, `scriptValidation.ts`, `service.ts` (infrastructureLifecycle) | [#500](https://github.com/Patricked-code/MCP/pull/500), [#515](https://github.com/Patricked-code/MCP/pull/515) |
 | 14 | Outils employés | `mcp_infrastructure_lifecycle` | `__DECISIONS.md` du chantier PLESK-FREEBOX-BACKUP-20261120-01 |
-| 16 | Difficultés rencontrées | Inconnu | Aucune |
+| 16 | Difficultés rencontrées | Avant fusion de #515 : échec du journal E2 non résolu et garde des producteurs à attester | [#515](https://github.com/Patricked-code/MCP/pull/515) |
 | 17 | Erreurs observées | Inconnu | Aucune |
 | 18 | Corrections réalisées | Validation script revision + Bash syntax avant admission, fenêtre maintenance UTC | [#500](https://github.com/Patricked-code/MCP/pull/500), [#515](https://github.com/Patricked-code/MCP/pull/515) |
 | 19 | Tests nécessaires | Validation syntaxe Bash avant admission | [#500](https://github.com/Patricked-code/MCP/pull/500) |
@@ -1261,7 +1261,7 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 | 25 | Risques | Faux positif de reconnaissance (INC-004) | INC-004 |
 | 26 | Méthodes à éviter | Test de reconnaissance sans requête témoin (leçon INC-004) | INC-004 |
 
-**Décompte §27 :** 19 méthodes et 10 champs font 190 cellules, dont 103 avec preuve, 49 déduites et 38 inconnues. Une cellule avec preuve peut citer une PR non fusionnée, signalée comme telle. Aucune méthode n'est certifiée. Section partielle.
+**Décompte §27 :** 19 méthodes et 10 champs font 190 cellules, dont 117 avec preuve, 49 déduites et 24 inconnues. Difficultés, erreurs et risques recherchés par mots-clés dans les issues, PR et commentaires rattachés à chaque méthode, sauf #235, #349, #359, #441 et #492, lues par leurs seuls commentaires cités. Une cellule avec preuve peut citer une PR non fusionnée, signalée comme telle. Aucune méthode n'est certifiée. Section partielle.
 
 
 ### Confrontation §31 — État courant et historique des transitions (21 états × 10 éléments)
@@ -1312,9 +1312,9 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 **Synthèse §31 :** 20 états illustrés, 1 partiel (Remplacé : DEC-04 → DEC-05 ; Abandonné sans occurrence). Éléments par transition : partiellement couverts. Recherche par mots sur 89 CPs de #529 le 31/12/2026 : checkpoint précédent dans 35, dépendances dans 32, session dans 58, prochaine action dans 84, SHA dans 89, événement déclencheur dans 88, conditions restantes dans 76, motif explicite dans 23. Une recherche par mots montre une mention, pas sa qualité. Le motif est l'écart principal.
 
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
-| 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 16 champs sur 26 renseignés nativement. Les 10 autres sont détaillés pour chaque méthode : 103 cellules avec preuve, 49 déduites. | 38 cellules sur 190 inconnues. Le statut CERTIFIED n'existe pour aucune des 19 méthodes publiées (HISTORICAL_* pour 15 méthodes, DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED pour 3, CANDIDATE_NOT_CERTIFIED pour 1). Le champ Résultats est donc partiel. |
+| 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 16 champs sur 26 renseignés nativement. Les 10 autres sont détaillés pour chaque méthode : 103 cellules avec preuve, 49 déduites. | 24 cellules sur 190 inconnues. Le statut CERTIFIED n'existe pour aucune des 19 méthodes publiées (HISTORICAL_* pour 15 méthodes, DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED pour 3, CANDIDATE_NOT_CERTIFIED pour 1). Le champ Résultats est donc partiel. |
 | 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-016 dans `__MEMORY.md`, 20 champs par difficulté. 16 difficultés cataloguées : 13 résolues, 1 rétablie, 1 contournée et 1 ouverte. | Causes non établies pour INC-003, INC-005 et le non-renouvellement de INC-012. INC-015 ouvert, hors périmètre. Difficultés recherchées par mots dans les commentaires de #529 : liste non exhaustive. |
-| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 29/42 entités renseignées, 4 dans le registre seulement, 6 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 9 entités sans instance et 4 non tracées dans le graphe. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
+| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 32/42 entités renseignées, 1 dans le registre seulement, 6 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 9 entités sans instance et l’action suivante sans entité dédiée. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
 | 31 | État courant et historique des transitions | PARTIAL | Confrontation ci-dessus : 20 états illustrés, 1 partiel. Éléments par transition : partiellement renseignés — recherche par mots sur 89 CPs de #529 le 31/12/2026, checkpoint précédent dans 35, dépendances dans 32. `__SUIVI.md` et `__CONTINUITY.md` portent l'état courant et les transitions. | Couverture des éléments par transition inégale selon les CPs. `__CHECKPOINT_CHAIN.md` cité en CP-094 n'existe pas (corrigé). |
 | 32 | Point de reprise universel et résolution par identifiant | COVERED | `mcp_rejoin_continuity` résout l'identifiant permanent. START_HERE.md, CURRENT_STATE.json, EXPERIENCE_PATHS.json et Discovery engine permettent la navigation. Après correction du lecteur (PR #685, publication `916a149b`) : A, B, C reconnus ; D (CP-088 identifiant complet → CHECKPOINT) ; E (PR 678 → PULL_REQUEST) ; F (commit c7fb94b3 → COMMIT). Témoins inventés : entryPoint nul. | Aucun écart sur les tests A à G (cf. §35). |
@@ -1327,6 +1327,6 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 
 Progressions : §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
 
-Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs relus, 5 partiels → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, 18 rattachées à leur source, inconnus restants → PARTIAL), §27 (19 méthodes, 38 cellules sur 190 inconnues, statut CERTIFIED inexistant → PARTIAL), §28 (16 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (6 entités sans instance, 4 dans le registre seulement, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
+Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs relus, 5 partiels → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, 18 rattachées à leur source, inconnus restants → PARTIAL), §27 (19 méthodes, 24 cellules sur 190 inconnues, statut CERTIFIED inexistant → PARTIAL), §28 (16 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (6 entités sans instance, 1 dans le registre seulement, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
 
 Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier, documentés et tracés.
