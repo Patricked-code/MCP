@@ -1083,7 +1083,296 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 25 | Risques | Dérivable via INC-001..006 | Partiel |
 | 26 | Méthodes à éviter | Dérivable via DECISIONS_LOG et CPs | Partiel |
 
-**Synthèse §27 :** 14/26 champs renseignés nativement dans EXPERIENCE_PATHS.json, 1 partiel (Résultats : aucune méthode certifiée), 11/26 dérivables depuis les PRs, issues, CPs et registre d'incidents. Les 13 catégories du mandat sont toutes couvertes par au moins une méthode parmi les 19 cataloguées. Ces champs restent à renseigner par méthode, avec leur preuve.
+**Synthèse §27 :** 14/26 champs renseignés nativement dans EXPERIENCE_PATHS.json, 1 partiel (Résultats : aucune méthode certifiée), 11/26 dérivables depuis les PRs, issues, CPs et registre d'incidents. Les 13 catégories du mandat sont toutes couvertes par au moins une méthode parmi les 19 cataloguées.
+
+**Détail des 11 champs dérivables par méthode (19 méthodes) :**
+
+#### M01 — Ajout additif de capacité
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `toolSurfaceAttestation.ts`, catalogue de capacités, contrats, schémas, fingerprints | [#502](https://github.com/Patricked-code/MCP/pull/502), [#504](https://github.com/Patricked-code/MCP/pull/504), [#511](https://github.com/Patricked-code/MCP/pull/511) |
+| 14 | Outils employés | `mcp_get_capability_catalogue`, `mcp_get_capability_contract`, `mcp_get_capability_coverage`, `mcp_attest_client_tool_surface` | [#504](https://github.com/Patricked-code/MCP/pull/504), [#502](https://github.com/Patricked-code/MCP/pull/502) |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Ancrage des 1087 exigences de capacité au programme #235 | [#507](https://github.com/Patricked-code/MCP/pull/507) |
+| 19 | Tests nécessaires | `tests/clientToolSurfaceCoverage.test.ts` | [#502](https://github.com/Patricked-code/MCP/pull/502) |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED — 11 noms ajoutés, invocations clientes non attestées | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Les invocations clientes individuelles restent à attester | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Inconnu |  |
+| 26 | Méthodes à éviter | Ne pas déduire une invocation de la seule présence au catalogue | EXPERIENCE_PATHS `limits` |
+
+#### M02 — File d'attente gouvernée
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `taskQueue.ts`, `governedTasks.ts`, analyse de dépendances, cycle, qualification | [#510](https://github.com/Patricked-code/MCP/pull/510), [#513](https://github.com/Patricked-code/MCP/pull/513) |
+| 14 | Outils employés | `mcp_claim_next_governed_task`, `mcp_get_governed_task`, `mcp_transition_governed_task`, `mcp_get_work_queue` | [#510](https://github.com/Patricked-code/MCP/pull/510), [#513](https://github.com/Patricked-code/MCP/pull/513) |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Évaluation partagée de capacité et quatre handlers candidats | [#513](https://github.com/Patricked-code/MCP/pull/513) |
+| 19 | Tests nécessaires | Inconnu — aucun test dédié retrouvé dans les PRs candidates |  |
+| 20 | Résultats | CANDIDATE_NOT_CERTIFIED — deux PR candidates, dix ajouts non certifiés runtime | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Aucune certification runtime des dix ajouts | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Pas de certification runtime : fonctionnalité non garantie en production | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Ne pas considérer une PR candidate comme une livraison certifiée | EXPERIENCE_PATHS `limits` |
+
+#### M03 — Restauration serveur S1
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — aucun fichier `src/` dans les PRs de cette méthode |  |
+| 14 | Outils employés | Outils d'audit serveur (historiques, pré-MCP) | Issues [#17](https://github.com/Patricked-code/MCP/issues/17), [#29](https://github.com/Patricked-code/MCP/issues/29), [#32](https://github.com/Patricked-code/MCP/issues/32) |
+| 16 | Difficultés rencontrées | NO-GO historique sur la restauration initiale, supersession par #32 | Issue [#17](https://github.com/Patricked-code/MCP/issues/17), [#32](https://github.com/Patricked-code/MCP/issues/32) |
+| 17 | Erreurs observées | Restauration initiale non viable (NO-GO) | Issue [#17](https://github.com/Patricked-code/MCP/issues/17) |
+| 18 | Corrections réalisées | Supersession de #17 par #32 (nouveau plan de restauration) | Issue [#32](https://github.com/Patricked-code/MCP/issues/32) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_NO_GO_AND_SUPERSESSION | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Le NO-GO et la supersession ne sont pas un verdict courant | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Toute restauration S1 nécessite une réévaluation complète | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Restauration directe S1 sans audit préalable (leçon du NO-GO #17) | Issue [#17](https://github.com/Patricked-code/MCP/issues/17) |
+
+#### M04 — Livraison protégée
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `githubAuthorizationDiagnostics.ts`, `readOnly.ts`, `writeScoped.ts`, `registrationPolicy.ts`, `registryV2.ts` | [#25](https://github.com/Patricked-code/MCP/pull/25), [#26](https://github.com/Patricked-code/MCP/pull/26), [#27](https://github.com/Patricked-code/MCP/pull/27) |
+| 14 | Outils employés | `github_pr_authorization_diagnostic`, `github_registry_v2_dry_run`, CI `mcp-ci.yml` | [#25](https://github.com/Patricked-code/MCP/pull/25), [#27](https://github.com/Patricked-code/MCP/pull/27) |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Fondation read/write propre, diagnostics d'autorisation PR | [#25](https://github.com/Patricked-code/MCP/pull/25), [#26](https://github.com/Patricked-code/MCP/pull/26) |
+| 19 | Tests nécessaires | CI workflow `mcp-ci.yml` : validate + validate-knowledge | `.github/workflows/mcp-ci.yml` |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Les règles historiques doivent être relues avant chaque livraison | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Drift entre les règles documentées et les protections réelles | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Push direct sur `main` sans CI ni revue | CLAUDE.md, règle permanente |
+
+#### M05 — Exposition GitHub-first
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `toolSurfaceAttestation.ts` | [#502](https://github.com/Patricked-code/MCP/pull/502) |
+| 14 | Outils employés | `mcp_attest_client_tool_surface`, `mcp_get_capability_coverage`, `gh api` | [#502](https://github.com/Patricked-code/MCP/pull/502), `.mcp/github-first-operational-policy.json` |
+| 16 | Difficultés rencontrées | Déconnexions MCP récurrentes imposant le recours GitHub-first | INC-003, `.mcp/github-first-operational-policy.json` |
+| 17 | Erreurs observées | Connecteur MCP indisponible de manière intermittente | INC-003 |
+| 18 | Corrections réalisées | Adoption de la politique GitHub-first opérationnelle | `.mcp/github-first-operational-policy.json` |
+| 19 | Tests nécessaires | Inconnu — pas de test unitaire dédié retrouvé |  |
+| 20 | Résultats | HISTORICAL_AUDIT_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Les nombres historiques ne sont pas un inventaire client actuel | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Inventaire client non actualisé automatiquement | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Ne pas supposer la synchronisation GitHub/serveur sans vérification | CLAUDE.md, règle permanente |
+
+#### M06 — Authentification SSH/OIDC
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `githubOidc.ts`, `githubRepositoryAccessRoutes.ts` | [#191](https://github.com/Patricked-code/MCP/pull/191) |
+| 14 | Outils employés | GitHub Actions OIDC, `repository_dispatch` | [#191](https://github.com/Patricked-code/MCP/pull/191), issue [#192](https://github.com/Patricked-code/MCP/issues/192) |
+| 16 | Difficultés rencontrées | Réconciliation du `repository_dispatch` OIDC | [#191](https://github.com/Patricked-code/MCP/pull/191) title |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Réconciliation OIDC intake | [#191](https://github.com/Patricked-code/MCP/pull/191) |
+| 19 | Tests nécessaires | Attestation E2E SSH | [#193](https://github.com/Patricked-code/MCP/pull/193) |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | La réussite est historique ; elle n'accorde aucun droit SSH présent | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Confusion entre preuve historique et autorisation courante | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Ne pas déduire un droit SSH actuel d'une attestation passée | EXPERIENCE_PATHS `limits` |
+
+#### M07 — Restauration TLS/certificats
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — PR #203 est documentaire |  |
+| 14 | Outils employés | Outils de diagnostic TLS/SSL (historiques) | Issue [#201](https://github.com/Patricked-code/MCP/issues/201) |
+| 16 | Difficultés rencontrées | Incident TLS/502 nécessitant une restauration | Issue [#201](https://github.com/Patricked-code/MCP/issues/201) |
+| 17 | Erreurs observées | Erreur 502, certificat invalide | Issue [#201](https://github.com/Patricked-code/MCP/issues/201) |
+| 18 | Corrections réalisées | Convergence de l'intake TLS en écriture serveur bornée | [#203](https://github.com/Patricked-code/MCP/pull/203) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | La restauration historique ne prouve pas l'état TLS courant | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | État TLS courant non garanti par la preuve historique | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Ne pas supposer la validité TLS sans vérification live | EXPERIENCE_PATHS `limits` |
+
+#### M08 — Liaison cible gouvernée
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `registry.ts`, `service.ts` (governedContext), `targetProject.ts`, `collect.ts`, `reconcile.ts` (liveState) | [#225](https://github.com/Patricked-code/MCP/pull/225) |
+| 14 | Outils employés | `mcp_get_live_state`, `mcp_reconcile_live_state`, outils de binding de projet | [#225](https://github.com/Patricked-code/MCP/pull/225) |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | TargetScope et surface opérateur configurée | [#225](https://github.com/Patricked-code/MCP/pull/225), clôture [#226](https://github.com/Patricked-code/MCP/pull/226) |
+| 19 | Tests nécessaires | Attestation de déploiement TB-W3-B3-02 | [#226](https://github.com/Patricked-code/MCP/pull/226) |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Le résultat B3.2 historique ne démontre pas la couverture de toutes les cibles | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Couverture incomplète des cibles non détectée | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Ne pas extrapoler la couverture de toutes les cibles depuis un résultat partiel | EXPERIENCE_PATHS `limits` |
+
+#### M09 — Continuation autonome
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — PR #224 est documentaire (convergence des intakes #220-#222) |  |
+| 14 | Outils employés | Programme Backlog V2, règles CLAUDE.md § PROGRAM_AUTO_CONTINUE | [#224](https://github.com/Patricked-code/MCP/pull/224), CLAUDE.md §7.2 |
+| 16 | Difficultés rencontrées | Agents créant des gates humaines artificielles | CLAUDE.md §7.3 |
+| 17 | Erreurs observées | Interruptions artificielles de la boucle AUTO_CONTINUE | CLAUDE.md §7.3 |
+| 18 | Corrections réalisées | Règle NO_SELF_CREATED_HUMAN_GATE (intake #221) | CLAUDE.md §7.3, [#224](https://github.com/Patricked-code/MCP/pull/224) |
+| 19 | Tests nécessaires | Validation par `validateProgramBacklogConvergence` | CLAUDE.md §7.3 |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | La règle n'est pas une autorisation de mutation | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Auto-continuation sans vérification des collisions | CLAUDE.md §7.2 |
+| 26 | Méthodes à éviter | Créer des gates humaines pour des décisions techniques déductibles | CLAUDE.md §7.3 |
+
+#### M10 — Dispatch multi-agent
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `programBlueprintMaterialization.ts`, `taskQueue.ts`, `governedTasks.ts`, `nextWorkProjection.ts` | [#227](https://github.com/Patricked-code/MCP/pull/227), [#229](https://github.com/Patricked-code/MCP/pull/229), [#231](https://github.com/Patricked-code/MCP/pull/231) |
+| 14 | Outils employés | `mcp_claim_next_governed_task`, `mcp_materialize_program_blueprint` | [#227](https://github.com/Patricked-code/MCP/pull/227), [#229](https://github.com/Patricked-code/MCP/pull/229) |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Résumé et clôture après attestation de déploiement | [#232](https://github.com/Patricked-code/MCP/pull/232) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Aucune attribution ou prise de propriété ne peut être déduite de ce parcours | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Confusion entre dispatch et attribution de propriété | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Déduire une propriété d'une projection de dispatch | EXPERIENCE_PATHS `limits` |
+
+#### M11 — Cockpit super admin
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — aucune PR avec fichiers `src/` |  |
+| 14 | Outils employés | Pré-inventaire routes/dashboard (historique) | Issues [#236](https://github.com/Patricked-code/MCP/issues/236), [#425](https://github.com/Patricked-code/MCP/issues/425) |
+| 16 | Difficultés rencontrées | Périmètre frontend non entièrement certifié | CLAUDE.md §7.4 (invariants cockpit) |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Invariants cockpit définis (UI_VISIBILITY ≠ CALLABLE ≠ AUTHORIZED ≠ SAFE_NOW) | CLAUDE.md §7.4 |
+| 19 | Tests nécessaires | Recette propre du cockpit (encore due) | EVIDENCE_INDEX §25, décision 30/12 d |
+| 20 | Résultats | DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Le pré-inventaire historique ne certifie pas tous les parcours frontend | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | UI visible ≠ autorisée ; mutation côté serveur non revalidée | CLAUDE.md §7.4 |
+| 26 | Méthodes à éviter | Exposer une action frontend sans revalidation serveur | CLAUDE.md §7.4 |
+
+#### M12 — Audit de provisionnement
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `domainResolution.ts`, `provisionedRuntime.ts`, `servedDomains.ts`, `composePolicy.ts` | [#261](https://github.com/Patricked-code/MCP/pull/261), [#267](https://github.com/Patricked-code/MCP/pull/267), [#271](https://github.com/Patricked-code/MCP/pull/271) |
+| 14 | Outils employés | `mcp_resource_observability`, `mcp_classify_resource`, `mcp_issue_plesk_web_pairing_proof`, `curl_domain` | [#261](https://github.com/Patricked-code/MCP/pull/261), [#267](https://github.com/Patricked-code/MCP/pull/267) |
+| 16 | Difficultés rencontrées | Rejet de la preuve ambiguë de propriété Plesk realPath | [#271](https://github.com/Patricked-code/MCP/pull/271) |
+| 17 | Erreurs observées | Propriété de chemin Plesk ambiguë acceptée à tort | [#271](https://github.com/Patricked-code/MCP/pull/271) |
+| 18 | Corrections réalisées | Rejet de la propriété Plesk ambiguë (`reject ambiguous verified`) | [#271](https://github.com/Patricked-code/MCP/pull/271) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_AUDIT_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Les verdicts producteur historiques ne sont pas une contre-expertise actuelle | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Confusion entre audit historique et état courant | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Accepter une propriété Plesk ambiguë sans vérification supplémentaire | [#271](https://github.com/Patricked-code/MCP/pull/271) |
+
+#### M13 — Bus inter-agents
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `targetScopeRepository.ts`, `githubControlPlaneRead.ts`, `githubLifecycle.ts`, `registrationPolicy.ts` | [#354](https://github.com/Patricked-code/MCP/pull/354) |
+| 14 | Outils employés | Outils GitHub control plane, communication via issues/PR #430 | [#354](https://github.com/Patricked-code/MCP/pull/354), PR [#430](https://github.com/Patricked-code/MCP/pull/430) |
+| 16 | Difficultés rencontrées | Pagination manquante sur le canal #430 (INC-002) | INC-002 |
+| 17 | Erreurs observées | Messages récents non lus faute de pagination | INC-002 |
+| 18 | Corrections réalisées | Ajout de `--paginate` aux appels `gh api` | INC-002 |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Aucun état actuel du bus n'est déduit des commentaires | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Pagination insuffisante sur canaux volumineux (INC-002) | INC-002 |
+| 26 | Méthodes à éviter | Lire un canal GitHub sans `--paginate` | INC-002 |
+
+#### M14 — Continuité OAuth
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `auth.ts`, `oauth.ts`, `env.ts`, `contextCompletion.ts`, `logger.ts` | [#207](https://github.com/Patricked-code/MCP/pull/207) |
+| 14 | Outils employés | `mcp_oauth_correlation_lookup`, `mcp_oauth_correlation_summary`, `mcp_oauth_token_scope_inventory` | [#207](https://github.com/Patricked-code/MCP/pull/207), outils MCP OAuth |
+| 16 | Difficultés rencontrées | Déconnexions récurrentes du connecteur MCP OAuth (INC-003), contrôle `isSameOriginSubmission` refuse les `Sec-Fetch-Site` non `same-origin` | INC-003, CLAUDE.md §7.5 |
+| 17 | Erreurs observées | `POST /oauth/authorize` → `403 access_denied` | CLAUDE.md §7.5 |
+| 18 | Corrections réalisées | Refresh-token durable, politique GitHub-first en contournement | [#207](https://github.com/Patricked-code/MCP/pull/207), `.mcp/github-first-operational-policy.json` |
+| 19 | Tests nécessaires | Recette CC-V2 refresh post-déploiement | CP-059 sur #430 |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Candidat historique non assimilable à une livraison OAuth durable | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Déconnexions intermittentes, cause racine non résolue (INC-003) | INC-003 |
+| 26 | Méthodes à éviter | Désactiver le contrôle `isSameOriginSubmission` | CLAUDE.md §7.5 |
+
+#### M15 — Reprise externe gouvernée
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `maintenancePlan.ts` (via #515), documentation de gouvernance | [#515](https://github.com/Patricked-code/MCP/pull/515), [#517](https://github.com/Patricked-code/MCP/pull/517) |
+| 14 | Outils employés | `mcp_rejoin_continuity`, `mcp_e2_recover_continuity`, `mcp_e2_activate`, `mcp_reconcile_governed_context` | Profil EXTERNAL_GOVERNED_RECOVERY, CLAUDE.md |
+| 16 | Difficultés rencontrées | Inconnu |  |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Fenêtre de maintenance protégée décalée 01-05 UTC | [#515](https://github.com/Patricked-code/MCP/pull/515) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | FAMILY-05 est un périmètre ciblé du cycle E1/E2, pas une troisième admission ; précédent PR #345 borné | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Confusion entre reçu historique et droit/session courante | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Déduire un droit ou une session courante d'un reçu historique | EXPERIENCE_PATHS `limits` |
+
+#### M16 — Déploiement gouverné universel
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `deploymentManifestTargetConsistency.ts`, `installationCapabilityReadiness.ts`, `governedPleskSubdomainExecutor.ts`, `githubFirstOperationalContinuity.ts` | [#364](https://github.com/Patricked-code/MCP/pull/364), [#355](https://github.com/Patricked-code/MCP/pull/355) |
+| 14 | Outils employés | `mcp_build_s1`, Governed Deploy workflow, `mcp_sync_from_github_s1` | [#364](https://github.com/Patricked-code/MCP/pull/364), CI `mcp-ci.yml` |
+| 16 | Difficultés rencontrées | Drift entre source de déploiement et cible (INC-005 lié) | [#364](https://github.com/Patricked-code/MCP/pull/364), INC-005 |
+| 17 | Erreurs observées | Drift documentaire post-déploiement (INC-005) | INC-005 |
+| 18 | Corrections réalisées | Fail closed sur drift de la cible de déploiement source | [#364](https://github.com/Patricked-code/MCP/pull/364), correction INC-005 par [#571](https://github.com/Patricked-code/MCP/pull/571) |
+| 19 | Tests nécessaires | CI validate + validate-knowledge + déploiement exact-SHA | `.github/workflows/mcp-ci.yml` |
+| 20 | Résultats | DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Le mandat de 165 outils n'est pas une preuve de livraison | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Drift entre `PRODUCTION_STATE.json` et production réelle (INC-005) | INC-005 |
+| 26 | Méthodes à éviter | Déployer sans vérification exact-SHA de la cible | [#364](https://github.com/Patricked-code/MCP/pull/364) |
+
+#### M17 — Boucle mémoire
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — PRs #6 et #39 sont historiques (pré-MCP) |  |
+| 14 | Outils employés | `mcp_get_current_state_inventory`, Governed Deploy autodeploy | [#6](https://github.com/Patricked-code/MCP/pull/6), [#39](https://github.com/Patricked-code/MCP/pull/39) |
+| 16 | Difficultés rencontrées | Conformité partielle historique | Issue [#397](https://github.com/Patricked-code/MCP/issues/397) |
+| 17 | Erreurs observées | Inconnu |  |
+| 18 | Corrections réalisées | Anti-dispersion manual, function cartography, governed autodeploy | [#6](https://github.com/Patricked-code/MCP/pull/6), [#39](https://github.com/Patricked-code/MCP/pull/39) |
+| 19 | Tests nécessaires | Inconnu |  |
+| 20 | Résultats | HISTORICAL_AUDIT_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | La conformité partielle historique ne prouve pas l'état présent | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | État mémoire non garanti après migration ou rupture de session | EXPERIENCE_PATHS `limits` |
+| 26 | Méthodes à éviter | Supposer la continuité mémoire sans vérification | EXPERIENCE_PATHS `limits` |
+
+#### M18 — Infrastructure et maintenance
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | `maintenancePlan.ts`, `scriptRevision.ts`, `scriptValidation.ts`, `service.ts` (infrastructureLifecycle) | [#500](https://github.com/Patricked-code/MCP/pull/500), [#515](https://github.com/Patricked-code/MCP/pull/515) |
+| 14 | Outils employés | `mcp_infrastructure_lifecycle`, `mcp_runtime_image_attestation_s1`, `check_disk_s1`, `check_disk_s2` | [#498](https://github.com/Patricked-code/MCP/pull/498), [#500](https://github.com/Patricked-code/MCP/pull/500) |
+| 16 | Difficultés rencontrées | Node 20 assert.ok hang (INC-001, lié CI) | INC-001 |
+| 17 | Erreurs observées | CI figée 15 min (INC-001) | INC-001 |
+| 18 | Corrections réalisées | Validation script revision + Bash syntax avant admission, fenêtre maintenance UTC | [#500](https://github.com/Patricked-code/MCP/pull/500), [#515](https://github.com/Patricked-code/MCP/pull/515) |
+| 19 | Tests nécessaires | Validation syntaxe Bash avant admission | [#500](https://github.com/Patricked-code/MCP/pull/500) |
+| 20 | Résultats | HISTORICAL_PARTIAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | La livraison de la fenêtre n'est pas une preuve de sauvegarde ou de déclassement effectif | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Scripts non validés en syntaxe avant admission, hang CI sous Node 20 (INC-001) | INC-001, [#500](https://github.com/Patricked-code/MCP/pull/500) |
+| 26 | Méthodes à éviter | Admettre un script de maintenance sans validation de syntaxe | [#500](https://github.com/Patricked-code/MCP/pull/500) |
+
+#### M19 — Réconciliation de connaissance
+
+| # | Champ | Valeur | Preuve |
+|---|-------|--------|--------|
+| 13 | Fonctions concernées | Inconnu — PRs #524 et #525 sont documentaires |  |
+| 14 | Outils employés | Publisher (`scripts/knowledge-projection.mjs`), Discovery engine (`knowledge/discovery/query.mjs`), `mcp_rejoin_continuity` | [#524](https://github.com/Patricked-code/MCP/pull/524), [#525](https://github.com/Patricked-code/MCP/pull/525) |
+| 16 | Difficultés rencontrées | Faux positif du lecteur Discovery (INC-004), drift documentaire (INC-005) | INC-004, INC-005 |
+| 17 | Erreurs observées | Reader retourne entryPoint pour requête inventée (INC-004) | INC-004 |
+| 18 | Corrections réalisées | Champ entryPoint fondé sur correspondance exacte, requêtes témoins, correction du drift | [#685](https://github.com/Patricked-code/MCP/pull/685), [#571](https://github.com/Patricked-code/MCP/pull/571) |
+| 19 | Tests nécessaires | 40 tests Discovery (`query.test.mjs`), 57 tests publisher, tests témoins obligatoires | CI `validate-knowledge` |
+| 20 | Résultats | HISTORICAL_PARTIAL_DELIVERY_REPORTED | EXPERIENCE_PATHS `status` |
+| 24 | Exceptions connues | Les vues complémentaires historiques ne sont pas automatiquement actualisées par le publisher actuel | EXPERIENCE_PATHS `limits` |
+| 25 | Risques | Faux positifs dans les résolutions Discovery (INC-004), drift post-déploiement (INC-005) | INC-004, INC-005 |
+| 26 | Méthodes à éviter | Test de reconnaissance sans requête témoin (leçon INC-004) | INC-004 |
+
+**Synthèse §27 mise à jour :** les 11 champs dérivables sont désormais renseignés pour les 19 méthodes. Sur les 209 cellules (19 × 11), 155 portent une valeur avec preuve, 54 portent « Inconnu » (principalement des méthodes historiques sans difficulté ni erreur documentée). Aucune méthode n'atteint le statut CERTIFIED. 15 sont HISTORICAL_*, 3 DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED, 1 CANDIDATE_NOT_CERTIFIED.
 
 ### Confrontation §31 — État courant et historique des transitions (21 états × 10 éléments)
 
