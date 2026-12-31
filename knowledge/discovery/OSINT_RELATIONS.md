@@ -4,7 +4,7 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **697 nœuds, 1414 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **758 nœuds, 1575 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
 - `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62200 nœuds, 66600 relations, 128802 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La recette native précédente 26/26 est attestée sur #531 ; la présente révision, la couverture sémantique complète et le rendu navigateur restent à vérifier.
@@ -348,6 +348,8 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 
 ## Distribution des entités techniques
 
+> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.
+
 | Type | Nombre |
 |---|---:|
 | project | 1 |
@@ -392,6 +394,8 @@ Aucune base SQL créée. Les PK/FK sont des contrats de projection; les données
 
 ## Relations qualifiées
 
+> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.
+
 | Type | Signification | Relations observées dans cette projection |
 |---|---|---:|
 | PARENT_OR_ASSOCIATION | Existing logical registry, not a causal or runtime authority | 904 |
@@ -433,26 +437,26 @@ flowchart TD
   N12["CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
   N13["REFRESH - OSINT-REFRESH Actualisation et maintenance"]
   N14["CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
-  N15["LOT-00 - OSINT-00 Identité, mandat, rattachement / IDENTITY_RECORDED"]
-  N16["LOT-01 - OSINT-01 Patrimoine source / STRUCTURAL_BASELINE_EXISTS"]
-  N17["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / STRUCTURAL_BASELINE_EXISTS"]
-  N18["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
-  N19["LOT-04 - OSINT-04 Acquisition issues et PR / PARTIAL"]
-  N20["LOT-05 - OSINT-05 Commentaires, revues et décisions / PARTIAL"]
-  N21["LOT-06 - OSINT-06 Commits et évolutions historiques / NOT_EXHAUSTIVELY_QUALIFIED"]
-  N22["LOT-07 - OSINT-07 Parcours de découverte / PARTIAL"]
-  N23["LOT-08 - OSINT-08 Méthodes de développement / PARTIAL"]
-  N24["LOT-09 - OSINT-09 Modèles d’intégration / PARTIAL"]
-  N25["LOT-10 - OSINT-10 Audits et alignements / PARTIAL"]
-  N26["LOT-11 - OSINT-11 Incidents et corrections / PARTIAL"]
-  N27["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
-  N28["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
-  N29["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N30["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
-  N31["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
-  N32["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
-  N33["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
-  N34["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_LINK_PENDING"]
+  N15["LOT-00 - OSINT-00 Identité, mandat, rattachement / VERIFIED_BY_STRUCTURE"]
+  N16["LOT-01 - OSINT-01 Patrimoine source / VERIFIED_BY_STRUCTURE"]
+  N17["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / VERIFIED_BY_STRUCTURE"]
+  N18["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / VERIFIED_BY_STRUCTURE"]
+  N19["LOT-04 - OSINT-04 Acquisition issues et PR / COVERAGE_DEMONSTRATED"]
+  N20["LOT-05 - OSINT-05 Commentaires, revues et décisions / COVERAGE_DEMONSTRATED"]
+  N21["LOT-06 - OSINT-06 Commits et évolutions historiques / COVERAGE_DEMONSTRATED"]
+  N22["LOT-07 - OSINT-07 Parcours de découverte / COVERAGE_DEMONSTRATED"]
+  N23["LOT-08 - OSINT-08 Méthodes de développement / COVERAGE_DEMONSTRATED"]
+  N24["LOT-09 - OSINT-09 Modèles d’intégration / COVERAGE_DEMONSTRATED"]
+  N25["LOT-10 - OSINT-10 Audits et alignements / COVERAGE_DEMONSTRATED"]
+  N26["LOT-11 - OSINT-11 Incidents et corrections / COVERAGE_DEMONSTRATED"]
+  N27["LOT-12 - OSINT-12 Stratégies de tests / COVERAGE_DEMONSTRATED"]
+  N28["LOT-13 - OSINT-13 Méthodes de livraison / COVERAGE_DEMONSTRATED"]
+  N29["LOT-14 - OSINT-14 Restitution par intention / VERIFIED_BY_FUNCTION"]
+  N30["LOT-15 - OSINT-15 Résolution des connaissances manquantes / VERIFIED_BY_FUNCTION"]
+  N31["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / VERIFIED_BY_FUNCTION"]
+  N32["LOT-17 - OSINT-17 Actualisation différentielle / AUTO_REFRESH_PROVEN"]
+  N33["LOT-18 - OSINT-18 Certification de couverture et non-régression / CERTIFICATION_34_OF_35"]
+  N34["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_PROVEN"]
   N35["OBJ-01 - Connaissance universelle du MCP / ACTIVE_OBJECTIVE_NOT_TERMINAL"]
   N36["OBJ-02 - Capitaliser le savoir-faire / ACTIVE_OBJECTIVE_NOT_TERMINAL"]
   N37["OBJ-03 - Réduire les redécouvertes / ACTIVE_OBJECTIVE_NOT_TERMINAL"]
@@ -697,7 +701,7 @@ flowchart TD
 
 ## Plans, travaux, livrables, risques et validations
 
-103 nœuds · 195 relations
+121 nœuds · 213 relations
 
 ```mermaid
 flowchart TD
@@ -714,26 +718,26 @@ flowchart TD
   N11["CONTINUITY - OSINT-CONTINUITY Identité et traçabilité"]
   N12["REFRESH - OSINT-REFRESH Actualisation et maintenance"]
   N13["CERTIFICATION - OSINT-CERTIFICATION Couverture et non-régression"]
-  N14["LOT-00 - OSINT-00 Identité, mandat, rattachement / IDENTITY_RECORDED"]
-  N15["LOT-01 - OSINT-01 Patrimoine source / STRUCTURAL_BASELINE_EXISTS"]
-  N16["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / STRUCTURAL_BASELINE_EXISTS"]
-  N17["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
-  N18["LOT-04 - OSINT-04 Acquisition issues et PR / PARTIAL"]
-  N19["LOT-05 - OSINT-05 Commentaires, revues et décisions / PARTIAL"]
-  N20["LOT-06 - OSINT-06 Commits et évolutions historiques / NOT_EXHAUSTIVELY_QUALIFIED"]
-  N21["LOT-07 - OSINT-07 Parcours de découverte / PARTIAL"]
-  N22["LOT-08 - OSINT-08 Méthodes de développement / PARTIAL"]
-  N23["LOT-09 - OSINT-09 Modèles d’intégration / PARTIAL"]
-  N24["LOT-10 - OSINT-10 Audits et alignements / PARTIAL"]
-  N25["LOT-11 - OSINT-11 Incidents et corrections / PARTIAL"]
-  N26["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
-  N27["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
-  N28["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N29["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
-  N30["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
-  N31["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
-  N32["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
-  N33["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_LINK_PENDING"]
+  N14["LOT-00 - OSINT-00 Identité, mandat, rattachement / VERIFIED_BY_STRUCTURE"]
+  N15["LOT-01 - OSINT-01 Patrimoine source / VERIFIED_BY_STRUCTURE"]
+  N16["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / VERIFIED_BY_STRUCTURE"]
+  N17["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / VERIFIED_BY_STRUCTURE"]
+  N18["LOT-04 - OSINT-04 Acquisition issues et PR / COVERAGE_DEMONSTRATED"]
+  N19["LOT-05 - OSINT-05 Commentaires, revues et décisions / COVERAGE_DEMONSTRATED"]
+  N20["LOT-06 - OSINT-06 Commits et évolutions historiques / COVERAGE_DEMONSTRATED"]
+  N21["LOT-07 - OSINT-07 Parcours de découverte / COVERAGE_DEMONSTRATED"]
+  N22["LOT-08 - OSINT-08 Méthodes de développement / COVERAGE_DEMONSTRATED"]
+  N23["LOT-09 - OSINT-09 Modèles d’intégration / COVERAGE_DEMONSTRATED"]
+  N24["LOT-10 - OSINT-10 Audits et alignements / COVERAGE_DEMONSTRATED"]
+  N25["LOT-11 - OSINT-11 Incidents et corrections / COVERAGE_DEMONSTRATED"]
+  N26["LOT-12 - OSINT-12 Stratégies de tests / COVERAGE_DEMONSTRATED"]
+  N27["LOT-13 - OSINT-13 Méthodes de livraison / COVERAGE_DEMONSTRATED"]
+  N28["LOT-14 - OSINT-14 Restitution par intention / VERIFIED_BY_FUNCTION"]
+  N29["LOT-15 - OSINT-15 Résolution des connaissances manquantes / VERIFIED_BY_FUNCTION"]
+  N30["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / VERIFIED_BY_FUNCTION"]
+  N31["LOT-17 - OSINT-17 Actualisation différentielle / AUTO_REFRESH_PROVEN"]
+  N32["LOT-18 - OSINT-18 Certification de couverture et non-régression / CERTIFICATION_34_OF_35"]
+  N33["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_PROVEN"]
   N34["CP-001 - CP-001 141 issues and 19 methods projected / HISTORICAL_CHECKPOINT"]
   N35["CP-002 - CP-002 prepare integration, tests and documentation; 13 in-memory assertions; Node suite unexecuted / HISTORICAL_CHECKPOINT"]
   N36["CP-003 - CP-003 Universal framework identity, 24 dimensions, archive references, continuity lookup and checkpoint protocol; Node full suite not executed / HISTORICAL_CHECKPOINT"]
@@ -782,28 +786,46 @@ flowchart TD
   N79["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
   N80["WORK-13 - Résolution des nouvelles intentions et inconnues / IMPLEMENTED_UNCERTIFIED"]
   N81["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
-  N82["DEL-01 - Identité et issue #529 / REALIZED"]
-  N83["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
-  N84["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
-  N85["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
-  N86["DEL-05 - Rapport de recette exacte Node / TO_DO"]
-  N87["DEL-06 - Qualification des 24 states / TO_DO"]
-  N88["DEL-07 - Actualisation différentielle attestée / TO_DO"]
-  N89["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N90["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
-  N91["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
-  N92["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
-  N93["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N94["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
-  N95["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
-  N96["RISK-02 - Suite Node exacte non exécutée / OPEN"]
-  N97["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
-  N98["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
-  N99["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N100["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
-  N101["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
-  N102["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
-  N103["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N82["WORK-529-20261227-00 - Identifier les registres / REALIZED"]
+  N83["WORK-529-20261227-01 - Comparer les schémas / REALIZED_PARTIAL_COVERAGE"]
+  N84["WORK-529-20261227-02 - Vérifier la hiérarchie / REALIZED"]
+  N85["WORK-529-20261227-03 - Rapprocher la persistance avec #617 / REALIZED_PARTIAL_COVERAGE"]
+  N86["WORK-529-20261227-04 - Réconcilier les sources historiques / REALIZED"]
+  N87["WORK-529-20261227-05 - Conserver les apports du 27 décembre / REALIZED"]
+  N88["WORK-529-20261227-06 - Contrôler la filiation des versions / REALIZED"]
+  N89["WORK-529-20261227-07 - Résoudre les identifiants documentaires / REALIZED"]
+  N90["WORK-529-20261227-08 - Qualifier les circuits UTL / REALIZED"]
+  N91["WORK-529-20261227-09 - Rapprocher Programme, MCPWork et CCKM / REALIZED_PARTIAL_COVERAGE"]
+  N92["WORK-529-20261227-12 - Rejouer les contrôles / REALIZED"]
+  N93["WORK-529-20261227-13 - Vérifier la livraison / REALIZED"]
+  N94["WORK-529-20261227-14 - Qualifier les témoins UTL / REALIZED"]
+  N95["WORK-529-20261227-15 - Qualifier les lacunes / REALIZED_PARTIAL_COVERAGE"]
+  N96["WORK-529-20261227-16 - Tracer la filiation récursive / REALIZED"]
+  N97["WORK-529-20261227-17 - Vérifier la réingestion / REALIZED"]
+  N98["WORK-529-20261227-18 - Rejouer la recette après publication / REALIZED"]
+  N99["WORK-529-20261227-19 - Surveiller les écarts / REALIZED_PARTIAL_COVERAGE"]
+  N100["DEL-01 - Identité et issue #529 / REALIZED"]
+  N101["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
+  N102["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
+  N103["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
+  N104["DEL-05 - Rapport de recette exacte Node / TO_DO"]
+  N105["DEL-06 - Qualification des 24 states / TO_DO"]
+  N106["DEL-07 - Actualisation différentielle attestée / TO_DO"]
+  N107["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N108["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
+  N109["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
+  N110["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
+  N111["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N112["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
+  N113["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
+  N114["RISK-02 - Suite Node exacte non exécutée / OPEN"]
+  N115["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
+  N116["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
+  N117["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N118["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
+  N119["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
+  N120["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
+  N121["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
   N1 -->|axe| N2
   N1 -->|axe| N3
   N1 -->|axe| N4
@@ -970,64 +992,82 @@ flowchart TD
   N80 -->|trace| N47
   N30 -->|travail| N81
   N81 -->|trace| N43
-  N68 -->|livrable| N82
-  N82 -->|trace| N38
-  N69 -->|livrable| N83
-  N83 -->|trace| N34
-  N70 -->|livrable| N84
-  N84 -->|trace| N39
-  N71 -->|livrable| N85
-  N85 -->|trace| N36
-  N72 -->|livrable| N86
-  N75 -->|livrable| N87
-  N76 -->|livrable| N88
-  N79 -->|livrable| N89
-  N1 -->|validation| N90
-  N90 -->|trace| N35
-  N1 -->|validation| N91
-  N91 -->|trace| N39
-  N1 -->|validation| N92
-  N1 -->|validation| N93
-  N1 -->|validation| N94
-  N94 -->|trace| N42
-  N32 -->|risque| N95
-  N32 -->|risque| N96
-  N31 -->|risque| N97
-  N33 -->|risque| N98
-  N17 -->|risque| N99
-  N19 -->|risque| N100
-  N29 -->|risque| N101
-  N30 -->|risque| N102
-  N32 -->|risque| N103
+  N14 -->|travail| N82
+  N15 -->|travail| N83
+  N16 -->|travail| N84
+  N17 -->|travail| N85
+  N18 -->|travail| N86
+  N19 -->|travail| N87
+  N20 -->|travail| N88
+  N21 -->|travail| N89
+  N22 -->|travail| N90
+  N23 -->|travail| N91
+  N26 -->|travail| N92
+  N27 -->|travail| N93
+  N28 -->|travail| N94
+  N29 -->|travail| N95
+  N30 -->|travail| N96
+  N31 -->|travail| N97
+  N32 -->|travail| N98
+  N33 -->|travail| N99
+  N68 -->|livrable| N100
+  N100 -->|trace| N38
+  N69 -->|livrable| N101
+  N101 -->|trace| N34
+  N70 -->|livrable| N102
+  N102 -->|trace| N39
+  N71 -->|livrable| N103
+  N103 -->|trace| N36
+  N72 -->|livrable| N104
+  N75 -->|livrable| N105
+  N76 -->|livrable| N106
+  N79 -->|livrable| N107
+  N1 -->|validation| N108
+  N108 -->|trace| N35
+  N1 -->|validation| N109
+  N109 -->|trace| N39
+  N1 -->|validation| N110
+  N1 -->|validation| N111
+  N1 -->|validation| N112
+  N112 -->|trace| N42
+  N32 -->|risque| N113
+  N32 -->|risque| N114
+  N31 -->|risque| N115
+  N33 -->|risque| N116
+  N17 -->|risque| N117
+  N19 -->|risque| N118
+  N29 -->|risque| N119
+  N30 -->|risque| N120
+  N32 -->|risque| N121
 ```
 
 ## États, méthodes, lots et familles
 
-104 nœuds · 314 relations
+104 nœuds · 315 relations
 
 ```mermaid
 flowchart TD
   N1["WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01 - MCP UNIVERSAL INTELLIGENT KNOWLEDGE OSINT FRAMEWORK / AUTONOMOUS_TRANSVERSAL_TECHNICAL_ENGINEERING_WORKSTREAM"]
-  N2["LOT-00 - OSINT-00 Identité, mandat, rattachement / IDENTITY_RECORDED"]
-  N3["LOT-01 - OSINT-01 Patrimoine source / STRUCTURAL_BASELINE_EXISTS"]
-  N4["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / STRUCTURAL_BASELINE_EXISTS"]
-  N5["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
-  N6["LOT-04 - OSINT-04 Acquisition issues et PR / PARTIAL"]
-  N7["LOT-05 - OSINT-05 Commentaires, revues et décisions / PARTIAL"]
-  N8["LOT-06 - OSINT-06 Commits et évolutions historiques / NOT_EXHAUSTIVELY_QUALIFIED"]
-  N9["LOT-07 - OSINT-07 Parcours de découverte / PARTIAL"]
-  N10["LOT-08 - OSINT-08 Méthodes de développement / PARTIAL"]
-  N11["LOT-09 - OSINT-09 Modèles d’intégration / PARTIAL"]
-  N12["LOT-10 - OSINT-10 Audits et alignements / PARTIAL"]
-  N13["LOT-11 - OSINT-11 Incidents et corrections / PARTIAL"]
-  N14["LOT-12 - OSINT-12 Stratégies de tests / PARTIAL"]
-  N15["LOT-13 - OSINT-13 Méthodes de livraison / PARTIAL"]
-  N16["LOT-14 - OSINT-14 Restitution par intention / INITIAL_IMPLEMENTATION"]
-  N17["LOT-15 - OSINT-15 Résolution des connaissances manquantes / IMPLEMENTED_UNCERTIFIED"]
-  N18["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / INITIAL_IMPLEMENTATION"]
-  N19["LOT-17 - OSINT-17 Actualisation différentielle / NOT_AUTOMATICALLY_REFRESHED"]
-  N20["LOT-18 - OSINT-18 Certification de couverture et non-régression / EXACT_NODE_SUITE_PENDING"]
-  N21["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_LINK_PENDING"]
+  N2["LOT-00 - OSINT-00 Identité, mandat, rattachement / VERIFIED_BY_STRUCTURE"]
+  N3["LOT-01 - OSINT-01 Patrimoine source / VERIFIED_BY_STRUCTURE"]
+  N4["LOT-02 - OSINT-02 Cartographie architecturale et fonctionnelle / VERIFIED_BY_STRUCTURE"]
+  N5["LOT-03 - OSINT-03 Rapprochement GitHub et runtime / VERIFIED_BY_STRUCTURE"]
+  N6["LOT-04 - OSINT-04 Acquisition issues et PR / COVERAGE_DEMONSTRATED"]
+  N7["LOT-05 - OSINT-05 Commentaires, revues et décisions / COVERAGE_DEMONSTRATED"]
+  N8["LOT-06 - OSINT-06 Commits et évolutions historiques / COVERAGE_DEMONSTRATED"]
+  N9["LOT-07 - OSINT-07 Parcours de découverte / COVERAGE_DEMONSTRATED"]
+  N10["LOT-08 - OSINT-08 Méthodes de développement / COVERAGE_DEMONSTRATED"]
+  N11["LOT-09 - OSINT-09 Modèles d’intégration / COVERAGE_DEMONSTRATED"]
+  N12["LOT-10 - OSINT-10 Audits et alignements / COVERAGE_DEMONSTRATED"]
+  N13["LOT-11 - OSINT-11 Incidents et corrections / COVERAGE_DEMONSTRATED"]
+  N14["LOT-12 - OSINT-12 Stratégies de tests / COVERAGE_DEMONSTRATED"]
+  N15["LOT-13 - OSINT-13 Méthodes de livraison / COVERAGE_DEMONSTRATED"]
+  N16["LOT-14 - OSINT-14 Restitution par intention / VERIFIED_BY_FUNCTION"]
+  N17["LOT-15 - OSINT-15 Résolution des connaissances manquantes / VERIFIED_BY_FUNCTION"]
+  N18["LOT-16 - OSINT-16 Traçabilité chronologique et hiérarchique / VERIFIED_BY_FUNCTION"]
+  N19["LOT-17 - OSINT-17 Actualisation différentielle / AUTO_REFRESH_PROVEN"]
+  N20["LOT-18 - OSINT-18 Certification de couverture et non-régression / CERTIFICATION_34_OF_35"]
+  N21["LOT-19 - OSINT-19 Maintenance permanente / MAINTENANCE_PROVEN"]
   N22["STATE-01 - STATE-01 source code / INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"]
   N23["STATE-02 - STATE-02 architecture / INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"]
   N24["STATE-03 - STATE-03 capabilities / INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"]
@@ -1105,7 +1145,7 @@ flowchart TD
   N96["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N97["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
   N98["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N99["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
+  N99["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
   N100["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
   N101["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N102["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
@@ -1268,6 +1308,7 @@ flowchart TD
   N37 -->|methode_candidate| N91
   N40 -->|methode_candidate| N91
   N44 -->|methode_candidate| N91
+  N51 -->|methode_candidate| N91
   N52 -->|methode_candidate| N91
   N66 -->|methode_candidate| N91
   N67 -->|methode_candidate| N91
@@ -1498,7 +1539,7 @@ flowchart TD
   N63["COMMIT:e0a502f683726f223a6c7451c8e1b72e7c760fd7 - e0a502f683726f223a6c7451c8e1b72e7c760fd7 / COMMIT_REFERENCE"]
   N64["COMMIT:0b5832035f067ec24da958f1907e42a7ef57dc8f - 0b5832035f067ec24da958f1907e42a7ef57dc8f / COMMIT_REFERENCE"]
   N65["PROMPT - Prompt permanent de continuation / ACTIVE"]
-  N66["CP-004 - CP-004 recette et enrichissement / TO_DO"]
+  N66["TC-35-TERMINAL-CERTIFICATION - 20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 e / HISTORICAL"]
   N1 -->|parent_direct| N2
   N2 -->|autorite_propre| N4
   N2 -->|origine_historique_non_parent| N3
@@ -1593,7 +1634,7 @@ flowchart TD
 
 ## Sources, points d'entrée et méthodes
 
-91 nœuds · 131 relations
+125 nœuds · 213 relations
 
 ```mermaid
 flowchart TD
@@ -1656,38 +1697,72 @@ flowchart TD
   N57["SOURCE:src/operationalMemory/taskQueue.ts - src/operationalMemory/taskQueue.ts / STATIC_PATH_CANDIDATE"]
   N58["SOURCE:src/tools/governedTasks.ts - src/tools/governedTasks.ts / STATIC_PATH_CANDIDATE"]
   N59["METHOD:S1-RECOVERY - Récupération et alignement serveur / HISTORICAL_NO_GO_AND_SUPERSESSION"]
-  N60["METHOD:PROTECTED-DELIVERY - Intégration et protection de main / HISTORICAL_DELIVERY_REPORTED"]
-  N61["METHOD:GITHUB-EXPOSURE - Couverture Git/GitHub et exposition cliente / HISTORICAL_AUDIT_REPORTED"]
-  N62["SOURCE:src/governance/toolSurfaceAttestation.ts - src/governance/toolSurfaceAttestation.ts / STATIC_PATH_CANDIDATE"]
-  N63["SOURCE:tests/clientToolSurfaceCoverage.test.ts - tests/clientToolSurfaceCoverage.test.ts / STATIC_PATH_CANDIDATE"]
-  N64["METHOD:SSH-OIDC - Incident SSH OIDC repository / HISTORICAL_DELIVERY_REPORTED"]
-  N65["METHOD:TLS-RECOVERY - Rétablissement TLS et reprise gouvernée / HISTORICAL_DELIVERY_REPORTED"]
-  N66["METHOD:TARGET-BINDING - Sélection de cible et multiprojet / HISTORICAL_DELIVERY_REPORTED"]
-  N67["SOURCE:.mcp/server-map.json - .mcp/server-map.json / STATIC_PATH_CANDIDATE"]
-  N68["SOURCE:src/operationalMemory/targetScope.ts - src/operationalMemory/targetScope.ts / STATIC_PATH_CANDIDATE"]
-  N69["METHOD:AUTOCONTINUE - Continuité sans gates humaines artificielles / HISTORICAL_DELIVERY_REPORTED"]
-  N70["SOURCE:tests/programIntakes220to222Convergence.test.ts - tests/programIntakes220to222Convergence.test.ts / STATIC_PATH_CANDIDATE"]
-  N71["METHOD:DISPATCH - Distribution autonome et reprise propriétaire / HISTORICAL_DELIVERY_REPORTED"]
-  N72["SOURCE:src/governance/nextWorkProjection.ts - src/governance/nextWorkProjection.ts / STATIC_PATH_CANDIDATE"]
-  N73["SOURCE:src/governance/programBlueprintMaterialization.ts - src/governance/programBlueprintMaterialization.ts / STATIC_PATH_CANDIDATE"]
-  N74["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N75["SOURCE:src/server.ts - src/server.ts / STATIC_PATH_CANDIDATE"]
-  N76["SOURCE:src/governedContext/dashboard.ts - src/governedContext/dashboard.ts / STATIC_PATH_CANDIDATE"]
-  N77["SOURCE:src/cug/page.ts - src/cug/page.ts / STATIC_PATH_CANDIDATE"]
-  N78["SOURCE:src/cug/journeyGuide.ts - src/cug/journeyGuide.ts / STATIC_PATH_CANDIDATE"]
-  N79["SOURCE:tests/governedDashboard.test.ts - tests/governedDashboard.test.ts / STATIC_PATH_CANDIDATE"]
-  N80["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
-  N81["SOURCE:src/provisioning/routes.ts - src/provisioning/routes.ts / STATIC_PATH_CANDIDATE"]
-  N82["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N83["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
-  N84["SOURCE:src/oauth.ts - src/oauth.ts / STATIC_PATH_CANDIDATE"]
-  N85["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
-  N86["SOURCE:src/deploy/githubOidc.ts - src/deploy/githubOidc.ts / STATIC_PATH_CANDIDATE"]
-  N87["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N88["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
-  N89["SOURCE:memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md - memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md / STATIC_PATH_CANDIDATE"]
-  N90["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
-  N91["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
+  N60["SOURCE:docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md - docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md / STATIC_PATH_CANDIDATE"]
+  N61["SOURCE:docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md - docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md / STATIC_PATH_CANDIDATE"]
+  N62["SOURCE:docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md - docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md / STATIC_PATH_CANDIDATE"]
+  N63["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json / STATIC_PATH_CANDIDATE"]
+  N64["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json / STATIC_PATH_CANDIDATE"]
+  N65["SOURCE:tests/externalGovernedRecoveryProfile.test.ts - tests/externalGovernedRecoveryProfile.test.ts / STATIC_PATH_CANDIDATE"]
+  N66["SOURCE:tests/externalGovernedRecoverySelection.test.ts - tests/externalGovernedRecoverySelection.test.ts / STATIC_PATH_CANDIDATE"]
+  N67["METHOD:PROTECTED-DELIVERY - Intégration et protection de main / HISTORICAL_DELIVERY_REPORTED"]
+  N68["METHOD:GITHUB-EXPOSURE - Couverture Git/GitHub et exposition cliente / HISTORICAL_AUDIT_REPORTED"]
+  N69["SOURCE:src/governance/toolSurfaceAttestation.ts - src/governance/toolSurfaceAttestation.ts / STATIC_PATH_CANDIDATE"]
+  N70["SOURCE:tests/clientToolSurfaceCoverage.test.ts - tests/clientToolSurfaceCoverage.test.ts / STATIC_PATH_CANDIDATE"]
+  N71["METHOD:SSH-OIDC - Incident SSH OIDC repository / HISTORICAL_DELIVERY_REPORTED"]
+  N72["SOURCE:.github/workflows/repository-ssh-ca-bootstrap.yml - .github/workflows/repository-ssh-ca-bootstrap.yml / STATIC_PATH_CANDIDATE"]
+  N73["SOURCE:capsules/grt-repository-creation/src/resume.d.mts - capsules/grt-repository-creation/src/resume.d.mts / STATIC_PATH_CANDIDATE"]
+  N74["SOURCE:capsules/grt-repository-creation/test/grt-fixture.json - capsules/grt-repository-creation/test/grt-fixture.json / STATIC_PATH_CANDIDATE"]
+  N75["SOURCE:capsules/grt-repository-creation/test/isolation.test.mjs - capsules/grt-repository-creation/test/isolation.test.mjs / STATIC_PATH_CANDIDATE"]
+  N76["SOURCE:capsules/grt-repository-creation/test/resume.test.mjs - capsules/grt-repository-creation/test/resume.test.mjs / STATIC_PATH_CANDIDATE"]
+  N77["SOURCE:docs/governance/cug-grt-capsule.md - docs/governance/cug-grt-capsule.md / STATIC_PATH_CANDIDATE"]
+  N78["SOURCE:docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md - docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md / STATIC_PATH_CANDIDATE"]
+  N79["METHOD:TLS-RECOVERY - Rétablissement TLS et reprise gouvernée / HISTORICAL_DELIVERY_REPORTED"]
+  N80["SOURCE:docs/reports/MCP_CODE_INVENTORY_20260708_175029.md - docs/reports/MCP_CODE_INVENTORY_20260708_175029.md / STATIC_PATH_CANDIDATE"]
+  N81["SOURCE:scripts/mcp-autonomy-e2e-certification.mjs - scripts/mcp-autonomy-e2e-certification.mjs / STATIC_PATH_CANDIDATE"]
+  N82["METHOD:TARGET-BINDING - Sélection de cible et multiprojet / HISTORICAL_DELIVERY_REPORTED"]
+  N83["SOURCE:.mcp/server-map.json - .mcp/server-map.json / STATIC_PATH_CANDIDATE"]
+  N84["SOURCE:src/operationalMemory/targetScope.ts - src/operationalMemory/targetScope.ts / STATIC_PATH_CANDIDATE"]
+  N85["METHOD:AUTOCONTINUE - Continuité sans gates humaines artificielles / HISTORICAL_DELIVERY_REPORTED"]
+  N86["SOURCE:tests/programIntakes220to222Convergence.test.ts - tests/programIntakes220to222Convergence.test.ts / STATIC_PATH_CANDIDATE"]
+  N87["METHOD:DISPATCH - Distribution autonome et reprise propriétaire / HISTORICAL_DELIVERY_REPORTED"]
+  N88["SOURCE:src/governance/nextWorkProjection.ts - src/governance/nextWorkProjection.ts / STATIC_PATH_CANDIDATE"]
+  N89["SOURCE:src/governance/programBlueprintMaterialization.ts - src/governance/programBlueprintMaterialization.ts / STATIC_PATH_CANDIDATE"]
+  N90["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N91["SOURCE:src/server.ts - src/server.ts / STATIC_PATH_CANDIDATE"]
+  N92["SOURCE:src/governedContext/dashboard.ts - src/governedContext/dashboard.ts / STATIC_PATH_CANDIDATE"]
+  N93["SOURCE:src/cug/page.ts - src/cug/page.ts / STATIC_PATH_CANDIDATE"]
+  N94["SOURCE:src/cug/journeyGuide.ts - src/cug/journeyGuide.ts / STATIC_PATH_CANDIDATE"]
+  N95["SOURCE:tests/governedDashboard.test.ts - tests/governedDashboard.test.ts / STATIC_PATH_CANDIDATE"]
+  N96["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
+  N97["SOURCE:src/provisioning/routes.ts - src/provisioning/routes.ts / STATIC_PATH_CANDIDATE"]
+  N98["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N99["SOURCE:.mcp/agents.json - .mcp/agents.json / STATIC_PATH_CANDIDATE"]
+  N100["SOURCE:AGENTS_ARCHITECTURE.md - AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
+  N101["SOURCE:MCP_AGENT_ROLES.md - MCP_AGENT_ROLES.md / STATIC_PATH_CANDIDATE"]
+  N102["SOURCE:MCP_AGENT_RULES.md - MCP_AGENT_RULES.md / STATIC_PATH_CANDIDATE"]
+  N103["SOURCE:docs/AGENTS_ARCHITECTURE.md - docs/AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
+  N104["SOURCE:docs/governance/universal-agent-coordination-plan.md - docs/governance/universal-agent-coordination-plan.md / STATIC_PATH_CANDIDATE"]
+  N105["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
+  N106["SOURCE:src/oauth.ts - src/oauth.ts / STATIC_PATH_CANDIDATE"]
+  N107["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
+  N108["SOURCE:src/deploy/githubOidc.ts - src/deploy/githubOidc.ts / STATIC_PATH_CANDIDATE"]
+  N109["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N110["SOURCE:.github/workflows/mcp-auto-intake-discovery.yml - .github/workflows/mcp-auto-intake-discovery.yml / STATIC_PATH_CANDIDATE"]
+  N111["SOURCE:.github/workflows/mcp-readonly-evidence.yml - .github/workflows/mcp-readonly-evidence.yml / STATIC_PATH_CANDIDATE"]
+  N112["SOURCE:.github/workflows/repository-creation-capsule-ci.yml - .github/workflows/repository-creation-capsule-ci.yml / STATIC_PATH_CANDIDATE"]
+  N113["SOURCE:.github/workflows/stablecoin-fast-forward.yml - .github/workflows/stablecoin-fast-forward.yml / STATIC_PATH_CANDIDATE"]
+  N114["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
+  N115["SOURCE:memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md - memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md / STATIC_PATH_CANDIDATE"]
+  N116["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
+  N117["SOURCE:BACKUP_RESTORE.md - BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
+  N118["SOURCE:docs/BACKUP_RESTORE.md - docs/BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
+  N119["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md / STATIC_PATH_CANDIDATE"]
+  N120["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md / STATIC_PATH_CANDIDATE"]
+  N121["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md / STATIC_PATH_CANDIDATE"]
+  N122["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md / STATIC_PATH_CANDIDATE"]
+  N123["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md / STATIC_PATH_CANDIDATE"]
+  N124["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md / STATIC_PATH_CANDIDATE"]
+  N125["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
   N1 -->|methode_capitalisee| N50
   N50 -->|positionnement_candidat| N51
   N50 -->|positionnement_candidat| N52
@@ -1699,55 +1774,103 @@ flowchart TD
   N56 -->|positionnement_candidat| N58
   N56 -->|positionnement_candidat| N51
   N1 -->|methode_capitalisee| N59
-  N1 -->|methode_capitalisee| N60
-  N60 -->|positionnement_candidat| N19
-  N60 -->|positionnement_candidat| N26
-  N60 -->|positionnement_candidat| N27
-  N1 -->|methode_capitalisee| N61
-  N61 -->|positionnement_candidat| N62
-  N61 -->|positionnement_candidat| N21
-  N61 -->|positionnement_candidat| N63
-  N1 -->|methode_capitalisee| N64
-  N1 -->|methode_capitalisee| N65
-  N1 -->|methode_capitalisee| N66
-  N66 -->|positionnement_candidat| N67
-  N66 -->|positionnement_candidat| N68
-  N66 -->|positionnement_candidat| N30
-  N1 -->|methode_capitalisee| N69
-  N69 -->|positionnement_candidat| N14
-  N69 -->|positionnement_candidat| N7
-  N69 -->|positionnement_candidat| N70
+  N59 -->|positionnement_candidat| N60
+  N59 -->|positionnement_candidat| N61
+  N59 -->|positionnement_candidat| N62
+  N59 -->|positionnement_candidat| N63
+  N59 -->|positionnement_candidat| N64
+  N59 -->|positionnement_candidat| N28
+  N59 -->|positionnement_candidat| N65
+  N59 -->|positionnement_candidat| N66
+  N1 -->|methode_capitalisee| N67
+  N67 -->|positionnement_candidat| N19
+  N67 -->|positionnement_candidat| N26
+  N67 -->|positionnement_candidat| N27
+  N1 -->|methode_capitalisee| N68
+  N68 -->|positionnement_candidat| N69
+  N68 -->|positionnement_candidat| N21
+  N68 -->|positionnement_candidat| N70
   N1 -->|methode_capitalisee| N71
   N71 -->|positionnement_candidat| N72
   N71 -->|positionnement_candidat| N73
-  N71 -->|positionnement_candidat| N57
-  N71 -->|positionnement_candidat| N58
-  N1 -->|methode_capitalisee| N74
-  N74 -->|positionnement_candidat| N75
-  N74 -->|positionnement_candidat| N76
-  N74 -->|positionnement_candidat| N77
-  N74 -->|positionnement_candidat| N78
-  N74 -->|positionnement_candidat| N79
-  N1 -->|methode_capitalisee| N80
-  N80 -->|positionnement_candidat| N81
-  N80 -->|positionnement_candidat| N30
+  N71 -->|positionnement_candidat| N12
+  N71 -->|positionnement_candidat| N74
+  N71 -->|positionnement_candidat| N75
+  N71 -->|positionnement_candidat| N76
+  N71 -->|positionnement_candidat| N77
+  N71 -->|positionnement_candidat| N78
+  N1 -->|methode_capitalisee| N79
+  N79 -->|positionnement_candidat| N60
+  N79 -->|positionnement_candidat| N61
+  N79 -->|positionnement_candidat| N62
+  N79 -->|positionnement_candidat| N63
+  N79 -->|positionnement_candidat| N64
+  N79 -->|positionnement_candidat| N80
+  N79 -->|positionnement_candidat| N28
+  N79 -->|positionnement_candidat| N81
   N1 -->|methode_capitalisee| N82
-  N1 -->|methode_capitalisee| N83
-  N83 -->|positionnement_candidat| N84
+  N82 -->|positionnement_candidat| N83
+  N82 -->|positionnement_candidat| N84
+  N82 -->|positionnement_candidat| N30
   N1 -->|methode_capitalisee| N85
-  N85 -->|positionnement_candidat| N20
-  N85 -->|positionnement_candidat| N28
+  N85 -->|positionnement_candidat| N14
+  N85 -->|positionnement_candidat| N7
   N85 -->|positionnement_candidat| N86
-  N85 -->|positionnement_candidat| N27
   N1 -->|methode_capitalisee| N87
-  N1 -->|methode_capitalisee| N88
-  N88 -->|positionnement_candidat| N13
-  N88 -->|positionnement_candidat| N89
+  N87 -->|positionnement_candidat| N88
+  N87 -->|positionnement_candidat| N89
+  N87 -->|positionnement_candidat| N57
+  N87 -->|positionnement_candidat| N58
   N1 -->|methode_capitalisee| N90
-  N1 -->|methode_capitalisee| N91
-  N91 -->|positionnement_candidat| N23
-  N91 -->|positionnement_candidat| N24
-  N91 -->|positionnement_candidat| N25
+  N90 -->|positionnement_candidat| N91
+  N90 -->|positionnement_candidat| N92
+  N90 -->|positionnement_candidat| N93
+  N90 -->|positionnement_candidat| N94
+  N90 -->|positionnement_candidat| N95
+  N1 -->|methode_capitalisee| N96
+  N96 -->|positionnement_candidat| N97
+  N96 -->|positionnement_candidat| N30
+  N1 -->|methode_capitalisee| N98
+  N98 -->|positionnement_candidat| N99
+  N98 -->|positionnement_candidat| N13
+  N98 -->|positionnement_candidat| N100
+  N98 -->|positionnement_candidat| N101
+  N98 -->|positionnement_candidat| N102
+  N98 -->|positionnement_candidat| N103
+  N98 -->|positionnement_candidat| N2
+  N98 -->|positionnement_candidat| N104
+  N1 -->|methode_capitalisee| N105
+  N105 -->|positionnement_candidat| N106
+  N1 -->|methode_capitalisee| N107
+  N107 -->|positionnement_candidat| N20
+  N107 -->|positionnement_candidat| N28
+  N107 -->|positionnement_candidat| N108
+  N107 -->|positionnement_candidat| N27
+  N1 -->|methode_capitalisee| N109
+  N109 -->|positionnement_candidat| N110
+  N109 -->|positionnement_candidat| N26
+  N109 -->|positionnement_candidat| N27
+  N109 -->|positionnement_candidat| N25
+  N109 -->|positionnement_candidat| N111
+  N109 -->|positionnement_candidat| N112
+  N109 -->|positionnement_candidat| N72
+  N109 -->|positionnement_candidat| N113
+  N1 -->|methode_capitalisee| N114
+  N114 -->|positionnement_candidat| N13
+  N114 -->|positionnement_candidat| N115
+  N1 -->|methode_capitalisee| N116
+  N116 -->|positionnement_candidat| N117
+  N116 -->|positionnement_candidat| N118
+  N116 -->|positionnement_candidat| N119
+  N116 -->|positionnement_candidat| N120
+  N116 -->|positionnement_candidat| N121
+  N116 -->|positionnement_candidat| N122
+  N116 -->|positionnement_candidat| N123
+  N116 -->|positionnement_candidat| N124
+  N1 -->|methode_capitalisee| N125
+  N125 -->|positionnement_candidat| N23
+  N125 -->|positionnement_candidat| N24
+  N125 -->|positionnement_candidat| N25
   N1 -->|source_referencee| N2
   N1 -->|source_referencee| N3
   N1 -->|source_referencee| N4
@@ -1803,22 +1926,56 @@ flowchart TD
   N1 -->|source_referencee| N55
   N1 -->|source_referencee| N57
   N1 -->|source_referencee| N58
+  N1 -->|source_referencee| N60
+  N1 -->|source_referencee| N61
   N1 -->|source_referencee| N62
   N1 -->|source_referencee| N63
-  N1 -->|source_referencee| N67
-  N1 -->|source_referencee| N68
+  N1 -->|source_referencee| N64
+  N1 -->|source_referencee| N65
+  N1 -->|source_referencee| N66
+  N1 -->|source_referencee| N69
   N1 -->|source_referencee| N70
   N1 -->|source_referencee| N72
   N1 -->|source_referencee| N73
+  N1 -->|source_referencee| N74
   N1 -->|source_referencee| N75
   N1 -->|source_referencee| N76
   N1 -->|source_referencee| N77
   N1 -->|source_referencee| N78
-  N1 -->|source_referencee| N79
+  N1 -->|source_referencee| N80
   N1 -->|source_referencee| N81
+  N1 -->|source_referencee| N83
   N1 -->|source_referencee| N84
   N1 -->|source_referencee| N86
+  N1 -->|source_referencee| N88
   N1 -->|source_referencee| N89
+  N1 -->|source_referencee| N91
+  N1 -->|source_referencee| N92
+  N1 -->|source_referencee| N93
+  N1 -->|source_referencee| N94
+  N1 -->|source_referencee| N95
+  N1 -->|source_referencee| N97
+  N1 -->|source_referencee| N99
+  N1 -->|source_referencee| N100
+  N1 -->|source_referencee| N101
+  N1 -->|source_referencee| N102
+  N1 -->|source_referencee| N103
+  N1 -->|source_referencee| N104
+  N1 -->|source_referencee| N106
+  N1 -->|source_referencee| N108
+  N1 -->|source_referencee| N110
+  N1 -->|source_referencee| N111
+  N1 -->|source_referencee| N112
+  N1 -->|source_referencee| N113
+  N1 -->|source_referencee| N115
+  N1 -->|source_referencee| N117
+  N1 -->|source_referencee| N118
+  N1 -->|source_referencee| N119
+  N1 -->|source_referencee| N120
+  N1 -->|source_referencee| N121
+  N1 -->|source_referencee| N122
+  N1 -->|source_referencee| N123
+  N1 -->|source_referencee| N124
 ```
 
 ## Issues historiques — tranche 1
@@ -1881,7 +2038,7 @@ flowchart TD
   N52["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N53["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
   N54["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
+  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
   N56["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
   N57["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N58["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
@@ -2013,7 +2170,7 @@ flowchart TD
   N52["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N53["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
   N54["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
+  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
   N56["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
   N57["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N58["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
@@ -2155,7 +2312,7 @@ flowchart TD
   N52["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N53["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
   N54["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
+  N55["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
   N56["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
   N57["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N58["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
@@ -2267,7 +2424,7 @@ flowchart TD
   N34["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N35["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
   N36["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N37["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_CANDIDATE_REPORTED"]
+  N37["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
   N38["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
   N39["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
   N40["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
@@ -2338,6 +2495,8 @@ flowchart TD
 ```
 
 ## Vues ciblées du maillage technique
+
+> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.
 
 Ces vues sont des extraits de profondeur 2 et au plus 80 nœuds; les identifiants sont stables dans les données, les identifiants graphiques M1... sont locaux à chaque vue. La navigation est non causale et suit les relations dans les deux sens.
 
