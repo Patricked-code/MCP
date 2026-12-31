@@ -10,7 +10,9 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] AILM-01 : inventorier les volumes et les sauvegardes, sans lire leur contenu.
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [ ] AILM-04 : proposer au Governed Deploy un contrôle d'espace libre avant construction ; il n'en a pas aujourd'hui.
-- [ ] AILM-04 : le relevé transmis par ChatGPT le 30/12/2026 donne 32 Gio pour `/var/lib/docker`, 264 étiquettes de retour arrière et 240 images associées ; à confirmer par `dockerStorage` après déploiement, puis plan de conservation exact, simulation et restauration testée.
+- [ ] AILM-03 : qualifier en lecture seule les 127 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
+- [ ] AILM-04 : ajouter les identifiants des images active et précédente à l'attestation du Governed Deploy, et exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression. Changement séparé de #657.
+- [ ] AILM-04 : garder un budget de cache Docker au lieu de le vider, sinon D07 perd son effet au déploiement suivant.
 - [ ] Dépendance de D07 : mise à jour gouvernée et régulière de l'image de base et des paquets, avec preuve de reconstruction. `node:20-alpine` n'est pas fixé par empreinte et Node 20 n'est plus maintenu depuis avril 2026 : prévoir une version maintenue.
 - [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
 - [ ] AILM-02 : mesurer RAM, swap, CPU, E/S et OOM au lieu de les recevoir de l'appelant.

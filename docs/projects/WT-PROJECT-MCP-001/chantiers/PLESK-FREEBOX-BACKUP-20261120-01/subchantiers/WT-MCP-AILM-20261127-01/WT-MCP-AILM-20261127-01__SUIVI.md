@@ -44,4 +44,12 @@ L'empreinte du catalogue ignorait les arguments, le chemin, la taille et les dra
 - Session MCP perdue après un redémarrage : réponse `404` au lieu de `400`, ajoutée avec l'accord du propriétaire (D08).
 - Communication : journal #492 déclaré à Rejoin ; réveil par la PR à prouver ; aucune livraison native Agent Bus.
 
+## Nettoyage opérateur de S1 — 30 et 31/12/2026
+
+Opération du propriétaire, pas de cette PR. Chiffres transmis par ChatGPT, non mesurés par Claude Code.
+
+- Cache Docker vidé : 93 % → 91 % ([8237756144](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8237756144)).
+- Images : 287 → 127, environ 16,5 Gio gagnés ([8238925727](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)). Contrôle en direct à 00:06 UTC : 70 %, 23 Go disponibles, production saine sur `50d5a5d` ([8238849159](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238849159)).
+- **Écart de gouvernance** : ni l'externalisation ni la restauration identique n'étaient attestées avant la suppression, et le verrou partagé n'a pas été vérifié. L'archive conservée contient des métadonnées, pas des images restaurables. Cette opération ne certifie ni PRC17B ni AILM-09.
+
 NEXT_ACTION: AILM-01 — après fusion approuvée par le propriétaire et déploiement gouverné, relancer l'audit AILM en direct, confirmer la cause sur S1 et S2 et mesurer la part des images de déploiement ; ensuite AILM-04, plan de rétention à refus par défaut, sans suppression.
