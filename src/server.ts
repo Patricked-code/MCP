@@ -15,6 +15,7 @@ import {
   sealC26OAuthSession
 } from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
+import { rejectMcpSession } from './mcpTransportSession.js';
 import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
 import { createCugRouter, registerCugAdmissionTool } from './cug/admission.js';
 import { registerGrtResumeTool } from './cug/grtResumeTool.js';
@@ -101,8 +102,9 @@ import {
 } from './provisioning/pleskWebTransportPairing.js';
 import { registerPleskWebMcpPairingTool } from './provisioning/pleskMcpPairingTool.js';
 import { createGovernPilotRouter } from './provisioning/governPilotRoutes.js';
-import { createIamCredentialRegistryRouter, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
-import { loadDurableGithubCredentialRegistryProjection } from './tools/durableAccounts.js';
+import { createIamCredentialRegistryRouter, planIamS2RegistryTargets, selectIamS2RegistryScopes, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
+import { createCockpitRouter } from './web/cockpitRoutes.js';
+import { loadDurableGithubCredentialRegistryProjection, loadDurableGithubCredentialDeclarationsProjection } from './tools/durableAccounts.js';
 import { mintGithubAppRepoToken } from './github/appInstallationToken.js';
 import { downloadGovernPilotArchive } from './github/governPilotArchiveSource.js';
 import { downloadGithubArchive } from './provisioning/sourceArchive.js';
@@ -634,6 +636,61 @@ export async function startHttpServer(): Promise<void> {
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(createInfrastructureLifecycleRouter(requireWebLogin));
+  app.use(createCockpitRouter({
+    requireWebLogin,
+    getInventory: async () => {
+      try {
+        const service = (await import('./tools/currentState.js')).getCurrentStateService();
+        const inventory = await service.getInventory({
+          transportSessionId: 'cockpit-web',
+          identity: { principalId: null, clientId: 'cockpit-web', assurance: 'declared_only' as const }
+        });
+        const raw = inventory as Record<string, unknown>;
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
+        const wq = (raw.workQueue && typeof raw.workQueue === 'object') ? raw.workQueue as Record<string, unknown> : {};
+        const tasks = Array.isArray(wq.tasks) ? wq.tasks : [];
+        const cockpit: import('./web/cockpitShell.js').CockpitInventory = {
+          ...(inventory as import('./web/cockpitShell.js').CockpitInventory),
+          sessionEntries: sessions.slice(0, 50).map((s: Record<string, unknown>) => ({
+            sessionId: String(s.governedSessionId ?? s.sessionId ?? ''),
+            state: String(s.status ?? s.state ?? 'UNKNOWN'),
+            agentId: String(s.agentIdentity ?? s.agentId ?? ''),
+            openedAt: String(s.openedAt ?? s.createdAt ?? ''),
+            lastHeartbeat: String(s.lastHeartbeatAt ?? s.lastHeartbeat ?? '')
+          })),
+          taskEntries: tasks.slice(0, 50).map((t: Record<string, unknown>) => ({
+            taskId: String(t.taskId ?? ''),
+            status: String(t.status ?? 'UNKNOWN'),
+            title: String(t.title ?? t.description ?? ''),
+            assignee: String(t.ownerGovernedSessionId ?? t.assignee ?? '')
+          })),
+          lockEntries: [],
+          nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
+          currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
+          firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null,
+          capabilityGroups: Array.isArray(raw.capabilityGroups) && raw.capabilityGroups.length
+            ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups']
+            : (() => {
+              try {
+                const { projectCapabilityGroups } = require('./currentState/capabilityGroups.js') as typeof import('./currentState/capabilityGroups.js');
+                const { getCurrentToolCatalog } = require('./currentState/toolCatalog.js') as typeof import('./currentState/toolCatalog.js');
+                const catalog = getCurrentToolCatalog();
+                return projectCapabilityGroups(catalog.tools.map(t => t.name));
+              } catch { return undefined; }
+            })(),
+          traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined,
+          iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined,
+          infra: raw.infra && typeof raw.infra === 'object' ? raw.infra as import('./web/cockpitInfra.js').InfraInventory : undefined,
+          prCi: raw.prCi && typeof raw.prCi === 'object' ? raw.prCi as import('./web/cockpitPrCi.js').PrCiInventory : undefined,
+          projectReality: raw.projectReality && typeof raw.projectReality === 'object' ? raw.projectReality as import('./web/cockpitProjectReality.js').ProjectRealityInventory : undefined,
+          deployments: raw.deployments && typeof raw.deployments === 'object' ? raw.deployments as import('./web/cockpitDeployments.js').DeploymentInventory : undefined
+        };
+        return cockpit;
+      } catch {
+        return null;
+      }
+    }
+  }));
 
   registerOauthRoutes(app, {
     isAuthenticated: isOAuthWebAuthenticated,
@@ -643,31 +700,23 @@ export async function startHttpServer(): Promise<void> {
   // IAM-17 L07 CAP67/68: credential registry route — read-only, server-scoped, rate-limited.
   {
     let cachedRegistry:{access:IamRegistryReadProjection['access'];lifecycle:IamRegistryReadProjection['lifecycle'];
-      permissionEvidence:IamRegistryReadProjection['permissionEvidence'];scope:IamRegistryReadScope|null;at:number}|null=null;
+      permissionEvidence:IamRegistryReadProjection['permissionEvidence'];scopes:IamRegistryReadScope[];at:number}|null=null;
     const TTL=60_000;
     async function loadRegistry(){
       const now=Date.now();
       if(cachedRegistry&&now-cachedRegistry.at<TTL) return cachedRegistry;
-      const r=await loadDurableGithubCredentialRegistryProjection();
-      const access=r.access; const lifecycle=r.lifecycle; const pe=r.permissionEvidence??null;
-      let scope:IamRegistryReadScope|null=null;
-      if(access.status!=='CONFLICT'&&Array.isArray(access.bindings)&&access.bindings.length){
-        const ab=access.bindings.find(b=>b.purpose==='account'&&b.status==='VERIFIED');
-        if(ab){
-          const rid=r.resourceInventory?.resources?.find((x:{githubRepositoryId:number})=>x.githubRepositoryId>0);
-          scope={accountOwner:ab.owner,accountType:ab.accountType as 'user'|'organization',
-            credentialRef:ab.credentialRef,
-            repositoryFullName:rid?('fullName'in rid?String((rid as {fullName:string}).fullName):`${ab.owner}/MCP`):`${ab.owner}/MCP`,
-            githubRepositoryId:rid?rid.githubRepositoryId:0};
-        }
-      }
-      cachedRegistry={access,lifecycle,permissionEvidence:pe,scope,at:now};
+      const [registry,declarations]=await Promise.all([readGitRegistry(),loadDurableGithubCredentialDeclarationsProjection()]);
+      const targets=planIamS2RegistryTargets(registry,declarations);
+      const r=await loadDurableGithubCredentialRegistryProjection({},undefined,targets);
+      const scopes=selectIamS2RegistryScopes(targets,r.access,r.resourceInventory);
+      cachedRegistry={access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence??null,scopes,at:now};
       return cachedRegistry;
     }
     app.use(createIamCredentialRegistryRouter(
       {limitRead:createWebRateLimit('iam-registry-read',10),requireLogin:requireWebLogin},
-      async()=>(await loadRegistry()).scope,
-      async()=>{const r=await loadRegistry();return{access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence};}
+      async()=>(await loadRegistry()).scopes[0]??null,
+      async()=>{const r=await loadRegistry();return{access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence};},
+      undefined,undefined,async()=>(await loadRegistry()).scopes
     ));
   }
 
@@ -1187,7 +1236,7 @@ export async function startHttpServer(): Promise<void> {
         const mcpServer = createTransportServer();
         await mcpServer.connect(transport);
       } else {
-        res.status(400).json({ error: 'Invalid or missing MCP session' });
+        rejectMcpSession(req, res);
         return;
       }
 
@@ -1204,7 +1253,7 @@ export async function startHttpServer(): Promise<void> {
     const sessionId = req.header('mcp-session-id') ?? undefined;
 
     if (!sessionId || !transports[sessionId]) {
-      res.status(400).json({ error: 'Invalid or missing MCP session' });
+      rejectMcpSession(req, res);
       return;
     }
 

@@ -43,6 +43,8 @@ export type DurableGithubIdentityObservation = {
 export type GithubIdentityResolutionInput = {
   oauthPrincipalId: string | null;
   repositoryContext: string | null;
+  /** Explicit opt-in for control-plane targets; legacy consumers remain repository scoped. */
+  ownerContext?: string | null;
   policy: GithubIdentityPolicy | null;
   policyDigest: string | null;
   policyValid: boolean;
@@ -132,23 +134,41 @@ export type GithubIdentityBindingSelection =
   | {status:'NONE'|'AMBIGUOUS'|'UNVERIFIED';reasonCode:GithubIdentityReasonCode};
 
 export function selectGithubIdentityBinding(input:Pick<GithubIdentityResolutionInput,
-  'oauthPrincipalId'|'repositoryContext'|'policy'|'policyValid'>):GithubIdentityBindingSelection {
+  'oauthPrincipalId'|'repositoryContext'|'ownerContext'|'policy'|'policyValid'>):GithubIdentityBindingSelection {
   if(!input.policyValid||!input.policy) return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_POLICY_INVALID'};
   if(!input.oauthPrincipalId) return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_OAUTH_PRINCIPAL_UNAVAILABLE'};
-  const bindings=input.policy.schemaVersion===2?input.policy.githubPrincipalBindings.filter(binding=>
-    binding.enabled&&binding.provider==='github'&&same(binding.oauthPrincipalId,input.oauthPrincipalId!)):[];
+  const owner=input.ownerContext;
+  if(owner!==undefined && owner!==null) {
+    const repo=input.repositoryContext;
+    const match=repo===null?null:/^([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9_.-]+)$/.exec(repo);
+    if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(owner) ||
+      (repo!==null&&(!match||!same(match[1]!,owner)||match[2]==='.'||match[2]==='..')))
+      return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_CONTEXT_REQUIRED'};
+  }
+  const principalBindings=input.policy.schemaVersion===2?input.policy.githubPrincipalBindings.filter(binding=>
+    binding.provider==='github'&&same(binding.oauthPrincipalId,input.oauthPrincipalId!)):[];
+  // Owner scope is never implicitly inferred in other IAM consumers.
+  const bindings=principalBindings.filter(binding=>binding.enabled&&(!binding.context?.owner||Boolean(owner)));
   const contextRequired=bindings.some(binding=>Boolean(binding.context?.repository)&&!input.repositoryContext);
-  const applicable=bindings.filter(binding=>{
-    const expectedRepository=binding.context?.repository;
-    return !expectedRepository||Boolean(input.repositoryContext&&same(expectedRepository,input.repositoryContext));
-  });
+  const legacy=bindings.filter(binding=>!binding.context?.owner&&(
+    !binding.context?.repository||Boolean(input.repositoryContext&&same(binding.context.repository,input.repositoryContext))));
+  const ownerMatches=bindings.filter(binding=>Boolean(owner&&binding.context?.owner&&same(binding.context.owner,owner)));
+  const exact=legacy.filter(binding=>Boolean(binding.context?.repository));
+  const hasDisabledExact=Boolean(ownerMatches.length&&input.repositoryContext&&principalBindings.some(binding=>
+    !binding.enabled&&binding.context?.repository&&same(binding.context.repository,input.repositoryContext!)));
+  if(hasDisabledExact) return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_BINDING_NOT_FOUND'};
+  // Preserve ambiguity for legacy global + exact bindings. Only suppress a broader
+  // owner match when an exact repository binding is present, never retry on failure.
+  const applicable=exact.length?legacy:[...legacy,...ownerMatches];
   if(applicable.length===0) return contextRequired
     ? {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_CONTEXT_REQUIRED'}
     : {status:'NONE',reasonCode:'GITHUB_IDENTITY_BINDING_NOT_FOUND'};
   if(applicable.length>1) return {status:'AMBIGUOUS',reasonCode:'GITHUB_IDENTITY_BINDING_AMBIGUOUS'};
   const binding=applicable[0]!;
   const ref=binding.connectionSelector.credentialRef;
-  if(ref!==undefined&&(!/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/.test(ref)||!binding.context?.repository))
+  if(ref!==undefined&&(!/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/.test(ref)||!(binding.context?.repository||binding.context?.owner)))
+    return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_POLICY_INVALID'};
+  if(binding.context?.owner&&(!ref||binding.context.repository||!same(binding.context.owner,binding.connectionSelector.owner)))
     return {status:'UNVERIFIED',reasonCode:'GITHUB_IDENTITY_POLICY_INVALID'};
   return {status:'MATCHED',binding};
 }
@@ -173,6 +193,8 @@ export function resolveGithubIdentity(
     return unresolved(input, 'AMBIGUOUS', 'GITHUB_IDENTITY_CONNECTION_AMBIGUOUS', binding.bindingId);
   }
   const connection = matches[0]!;
+  if (binding.context?.owner && connection.configuredStatus !== 'active')
+    return unresolved(input,'UNVERIFIED','GITHUB_IDENTITY_ACCOUNT_CONTEXT_UNVERIFIED',binding.bindingId);
   if (!connection.authenticationContextId) {
     return unresolved(
       input,

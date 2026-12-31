@@ -141,3 +141,15 @@ test('SSH fallback fails closed for governed runtime authority probes', () => {
   assert.match(workflow, /mcp_governed_tasks\|mcp_governed_sessions\|mcp_governed_locks/);
   assert.match(workflow, /operational_probe_requires_oidc_endpoint/);
 });
+
+test('IAM-09 route probe is S2 only and fails closed without the OIDC endpoint',()=>{
+  assert.match(workflow,/mcp_iam09_s2_credential_routes/);
+  assert.match(workflow,/'mcp_iam09_s2_credential_routes'\]\.includes\(request\.probe\) && request\.target !== 's2'/);
+  assert.match(workflow,/mcp_iam09_s2_credential_routes\)\s*\n\s*printf '%s\\n' 'operational_probe_requires_oidc_endpoint'/);
+  assert.equal(policy.executionModes.GITHUB_ACTION_READONLY_EVIDENCE.iam09S2RoutingEvidencePolicy.authenticationAttested,false);
+});
+
+test('IAM-09 CLI evidence is S2 only, with no SSH fallback',()=>{
+  assert.match(workflow,/'mcp_iam09_s2_github_cli','mcp_iam09_s2_credential_routes'\]\.includes\(request\.probe\) && request\.target !== 's2'/);
+  assert.match(workflow,/mcp_iam09_s2_github_cli\)\s*\n\s*printf '%s\\n' 'operational_probe_requires_oidc_endpoint'/);
+});

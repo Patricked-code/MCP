@@ -48,6 +48,36 @@ export type G1Drift = {
 };
 export type G1Evidence = G1Drift | { status: 'ALIGNED'; authorityEvidence?: G1AuthorityEvidence } | { status: 'UNVERIFIED'; reasonCodes?: readonly string[] };
 
+const G1_RECONCILE_BRANCH_PREFIX = 'mcp/docs-reconcile-';
+
+// Close stale documentary reconciliation PRs whose branch targets a SHA
+// that is no longer the deployed HEAD, so they cannot block the creation
+// of a new correction PR for the current SHA.
+export async function closeStaleG1Corrections(
+  get: (path: string) => Promise<unknown>,
+  patch: (path: string, body: unknown) => Promise<unknown>,
+  currentSha: string
+): Promise<number[]> {
+  if (!/^[0-9a-f]{40}$/.test(currentSha)) throw Error('g1_invalid_current_sha');
+  const closed: number[] = [];
+  const root = '/repos/' + G1_REPOSITORY + '/pulls';
+  const prs = await get(root + '?state=open&base=main&head=' + encodeURIComponent(G1_REPOSITORY.split('/')[0] + ':' + G1_RECONCILE_BRANCH_PREFIX) + '&per_page=100');
+  if (!Array.isArray(prs)) return closed;
+  for (const pr of prs) {
+    const number = pr?.number;
+    const headRef = pr?.head?.ref;
+    if (!Number.isSafeInteger(number) || number < 1 || typeof headRef !== 'string') continue;
+    if (!headRef.startsWith(G1_RECONCILE_BRANCH_PREFIX)) continue;
+    const branchSha = headRef.slice(G1_RECONCILE_BRANCH_PREFIX.length);
+    if (branchSha === currentSha) continue;
+    await patch(root + '/' + number, { state: 'closed', body: (typeof pr.body === 'string' ? pr.body + '\n\n' : '')
+      + 'Closed automatically: stale documentary reconciliation for ' + branchSha.slice(0, 12)
+      + ', superseded by deployed SHA ' + currentSha.slice(0, 12) + '.' });
+    closed.push(number);
+  }
+  return closed;
+}
+
 // Use the base repository's file list so manually named and fork PRs are visible.
 // Never interpret unavailable or truncated file data as absence of a collision.
 export async function findG1OpenCorrection(get: (path: string) => Promise<unknown>, excludedNumber?: number): Promise<number | null> {

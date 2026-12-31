@@ -27,6 +27,8 @@ const EnvSchema = z.object({
   S2_PORT: z.coerce.number().int().positive().default(22),
   S2_USER: z.string().min(1).default('root'),
   S2_KEY_PATH: z.string().min(1),
+  // Optional independently approved host fingerprint for IAM-09 only.
+  S2_HOST_KEY_SHA256: z.string().default(''),
   PROTECTED_MODE: z.string().default('read_only_first'),
   ENABLE_WRITE_TOOLS: EnvBooleanSchema.default(false),
   MCP_PLESK_PROVISIONING_ENABLED: EnvBooleanSchema.default(false),

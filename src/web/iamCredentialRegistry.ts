@@ -1,9 +1,12 @@
 import { Router, type Request, type RequestHandler } from 'express';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { consoleDocument, consoleStyleHash } from './consoleUi.js';
 import {
   projectGithubCredentialProvisioningReadiness, hasGithubCredentialDiagnosticCoverage, isGithubCredentialEvidenceTimestamp,
   summarizeCredentialSlotInventory, summarizeTransportObservability,
   type CredentialPermissionOperation,
+  type CredentialRepositoryTarget,
+  type GithubCredentialResourceInventory,
   type GithubCredentialAccessProjection,
   type GithubCredentialLifecycleProjection,
   type GithubCredentialPermissionEvidence
@@ -22,6 +25,36 @@ export type IamRegistryReadProjection = Readonly<{
   lifecycle:GithubCredentialLifecycleProjection;
   permissionEvidence:GithubCredentialPermissionEvidence|null;
 }>;
+import type { GitRegistry } from '../github/registry.js';
+import { planS2CredentialRouteEvidence } from '../evidence/s2CredentialRouteProbe.js';
+
+/** Only existing S2 read mappings, linked to one declared account slot. */
+export function planIamS2RegistryTargets(registry:Pick<GitRegistry,'repoMappings'>,access:GithubCredentialAccessProjection):CredentialRepositoryTarget[]{
+  const routes=planS2CredentialRouteEvidence(registry,access);
+  if(!routes)return [];
+  const targets:CredentialRepositoryTarget[]=[];
+  for(const r of routes){
+    const matches=access.bindings.filter(b=>b.purpose==='account'&&b.accountType==='user'&&b.owner.toLowerCase()===r.owner.toLowerCase());
+    if(matches.length!==1)return [];
+    const b=matches[0]!;
+    targets.push({accountOwner:b.owner,accountType:b.accountType,credentialRef:b.credentialRef,repositoryFullName:r.owner+'/'+r.repository});
+  }
+  return targets;
+}
+export function selectIamS2RegistryScopes(targets:readonly CredentialRepositoryTarget[],access:GithubCredentialAccessProjection,inventory:GithubCredentialResourceInventory|null):IamRegistryReadScope[]{
+  if(!inventory||inventory.status==='CONFLICT'||access.status==='CONFLICT'||inventory.grantsPermission!==false||inventory.writesPerformed!==false)return [];
+  const result:IamRegistryReadScope[]=[];
+  for(const t of targets){
+    const b=access.bindings.filter(b=>b.purpose==='account'&&b.status==='VERIFIED'&&b.accountType===t.accountType&&b.credentialRef===t.credentialRef&&b.owner.toLowerCase()===t.accountOwner.toLowerCase());
+    const rows=inventory.observations.filter(o=>o.status==='VISIBLE'&&o.accountType===t.accountType&&o.credentialRef===t.credentialRef&&o.accountOwner.toLowerCase()===t.accountOwner.toLowerCase()&&o.requestedFullName.toLowerCase()===t.repositoryFullName.toLowerCase());
+    if(b.length!==1||rows.length!==1)continue;
+    const id=rows[0]!.githubRepositoryId;
+    if(id===null||inventory.resources.filter(r=>r.githubRepositoryId===id&&r.fullName.toLowerCase()===t.repositoryFullName.toLowerCase()).length!==1)continue;
+    const scope={...t,githubRepositoryId:id};
+    if(validScope(scope))result.push(scope);
+  }
+  return result;
+}
 const login=/^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/;
 const ref=/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/;
 const repo=/^[A-Za-z0-9_.-]{1,100}$/;
@@ -132,15 +165,23 @@ export function createIamCredentialRegistryRouter(
   security:Readonly<{limitRead:RequestHandler;requireLogin:RequestHandler}>,
   authorizeRead:(req:Request)=>Promise<IamRegistryReadScope|null>,
   readProjection:(scope:IamRegistryReadScope)=>Promise<IamRegistryReadProjection>,
-  now:()=>Date=()=>new Date()
+  now:()=>Date=()=>new Date(),
+  readS2Evidence: (scope:IamRegistryReadScope)=>Promise<import('../evidence/s2GithubCliEvidence.js').S2CliEvidence> = async scope =>
+    (await import('../evidence/s2GithubCliEvidence.js')).collectS2GithubCliEvidence(undefined,{owner:scope.accountOwner,repositoryFullName:scope.repositoryFullName}),
+  authorizeS2Reads?: (req:Request)=>Promise<readonly IamRegistryReadScope[]>
 ){
   if(!security||typeof security.limitRead!=='function'||typeof security.requireLogin!=='function')
     throw new TypeError('IAM_ROUTE_SECURITY_REQUIRED');
   const router=Router();
+  // Enforce a shared local budget in addition to the injected server policy.
+  const limitIamObservation=rateLimit({identifier:'iam-observation',limit:10,windowMs:60_000,
+    standardHeaders:'draft-8',legacyHeaders:false,
+    keyGenerator:req=>ipKeyGenerator(req.socket.remoteAddress??'unknown'),
+    message:{error:'temporarily_unavailable'}});
   router.get('/iam/credential-registry',(_req,res,next)=>{
     res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
     next();
-  },security.limitRead,security.requireLogin,async(req,res)=>{
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
     if(req.method!=='GET'){res.sendStatus(405);return;}
     if(Object.keys(req.query).length){res.status(400).type('text').send('Paramètres non admis.');return;}
     let scope:IamRegistryReadScope|null;
@@ -155,8 +196,34 @@ export function createIamCredentialRegistryRouter(
         `<h1>Registre des identités et des accès</h1><p class="wt-copy">Périmètre de lecture explicitement autorisé. Une observation ne confère aucun droit.</p>
         <section class="wt-card"><h2>Identité et ressource</h2><dl><dt>Compte</dt><dd>${e(view.accountOwner)} (${e(view.accountType)})</dd><dt>Référence</dt><dd>${e(view.credentialRef)}</dd><dt>Dépôt</dt><dd>${e(view.repositoryFullName)} (ID ${view.githubRepositoryId})</dd><dt>Observation</dt><dd>${e(view.observedAt)}</dd><dt>Authentification</dt><dd>${e(view.authentication)}</dd><dt>Réutilisation</dt><dd>${e(view.provisioning)}</dd><dt>Inventaire</dt><dd>${e(view.slotHealth)}</dd><dt>Transport</dt><dd>${e(view.transportHealth)}</dd></dl></section>
         <section class="wt-card"><h2>Preuves d'opérations</h2><p class="wt-copy">Observations diagnostiques bornées. La lecture du contenu correspond uniquement à la liste racine du dépôt. L'historique des usages effectifs reste non vérifié.</p><div class="wt-table"><table><thead><tr><th>Opération</th><th>Observation</th><th>Source</th><th>Horodatage UTC</th><th>Provenance</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-        <section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
+        <section class="wt-card"><h2>Attestation GitHub CLI S2</h2><p class="wt-copy">Consultation IAM-09 du périmètre déjà autorisé.</p><p><a href="/iam/credential-registry/s2">Observer la lecture S2</a></p></section><section class="wt-notice"><p>Aucune permission accordée, aucun secret exposé, aucune écriture exécutée. Les admissions existantes restent obligatoires.</p></section>`));
     }catch{res.status(503).type('text').send('Preuve IAM indisponible.');}
+  });
+  router.get('/iam/credential-registry/s2',(_req,res,next)=>{
+    res.set({'Cache-Control':'private, no-store','Content-Security-Policy':`default-src 'none'; style-src ${consoleStyleHash}; form-action 'none'; frame-ancestors 'none'; base-uri 'none'`,'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'});
+    next();
+  },limitIamObservation,security.limitRead,security.requireLogin,async(req,res)=>{
+    if(req.method!=='GET'||Object.keys(req.query).length){res.sendStatus(400);return;}
+    let scopes:readonly IamRegistryReadScope[];
+    try {
+      if(authorizeS2Reads)scopes=await authorizeS2Reads(req);
+      else {const scope=await authorizeRead(req);scopes=scope?[scope]:[];}
+    }catch{scopes=[];}
+    if(!Array.isArray(scopes)||scopes.length<1||scopes.length>12||!scopes.every(validScope)
+      ||new Set(scopes.map(s=>s.repositoryFullName.toLowerCase())).size!==scopes.length){res.sendStatus(403);return;}
+    try{
+      const views=await Promise.all(scopes.map(async scope=>{
+        const evidence=await readS2Evidence(scope);
+        const rows=evidence.rows.filter(r=>r.githubRepositoryId===scope.githubRepositoryId||r.githubRepositoryId===null);
+        const status=rows.length===1&&rows[0]?.status==='OBSERVED_READ'&&rows[0].githubRepositoryId===scope.githubRepositoryId
+          ?'OBSERVED_READ':'UNVERIFIED';
+        return `<tr><td>${escapeHtml(scope.accountOwner)}</td><td>${escapeHtml(scope.repositoryFullName)}</td><td>${status}</td><td>${status==='OBSERVED_READ'&&rows[0]?.gitCommandRouting==='OBSERVED_ISOLATED_HELPER'?'OBSERVED_ISOLATED_HELPER':'UNVERIFIED'}</td><td>${evidence.hostTransportAttestation==='VERIFIED_PIN'?'VERIFIED_PIN':'UNVERIFIED'}</td><td>${escapeHtml(evidence.observedAt)}</td></tr>`;
+      }));
+      res.type('html').send(consoleDocument('Attestation S2 · WealthTech MCP',
+        `<h1>Attestation GitHub CLI S2</h1><p><a href="/iam/credential-registry">Registre IAM</a></p>
+        <section class="wt-card"><h2>Consultations autorisées</h2><div class="wt-table"><table><thead><tr><th>Compte</th><th>Dépôt</th><th>Lecture</th><th>Helper Git isolé</th><th>Transport SSH</th><th>Observation UTC</th></tr></thead><tbody>${views.join('')}</tbody></table></div><p>Routage Git local : UNVERIFIED. Le transport vérifié suppose une empreinte publique approuvée indépendamment.</p></section>
+        <section class="wt-notice"><p>Aucun secret affiché, aucun droit accordé, aucune écriture exécutée.</p></section>`));
+    }catch{res.status(503).type('text').send('Preuve S2 indisponible.');}
   });
   return router;
 }

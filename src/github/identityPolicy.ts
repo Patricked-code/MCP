@@ -45,12 +45,15 @@ export const GithubPrincipalBindingSchema = z.object({
     credentialRef: z.string().regex(/^WT-CRED-[A-Z0-9][A-Z0-9-]{0,63}$/).optional()
   }).strict(),
   expectedAuthenticatedLogin: GithubLoginSchema,
-  context: z.object({ repository: RepositorySchema.optional() }).strict().optional(),
+  context: z.object({ repository: RepositorySchema.optional(), owner: GithubLoginSchema.optional() }).strict().optional(),
   effect: z.literal('IDENTITY_ONLY'),
   enabled: z.boolean()
-}).strict().refine(b => b.connectionSelector.credentialRef===undefined || Boolean(b.context?.repository), {
+}).strict().refine(b => b.connectionSelector.credentialRef===undefined || Boolean(b.context?.repository || b.context?.owner), {
   message: 'EXACT_CREDENTIAL_REPOSITORY_CONTEXT_REQUIRED'
-});
+}).refine(b => !b.context?.owner || (
+  !b.context.repository && b.connectionSelector.credentialRef !== undefined
+  && b.context.owner.toLowerCase() === b.connectionSelector.owner.toLowerCase()
+), { message: 'EXPLICIT_OWNER_CREDENTIAL_CONTEXT_INVALID' });
 
 export const GithubIdentityPolicyV2Schema = z.object({
   schemaVersion: z.literal(2),

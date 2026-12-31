@@ -2,6 +2,7 @@ import express from 'express';
 import type { Router } from 'express';
 
 import type { GithubOidcClaims } from '../deploy/githubOidc.js';
+import { planS2CredentialRouteEvidence, buildS2CredentialRouteCommand, projectS2CredentialRouteEvidence } from './s2CredentialRouteProbe.js';
 
 const SHA_PATTERN = /^[0-9a-f]{40}$/;
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9._-]{8,80}$/;
@@ -20,7 +21,9 @@ export type GithubReadonlyEvidenceProbe =
   | 'mcp_governed_sessions'
   | 'mcp_governed_locks'
   | 'mcp_git_registry_readiness'
-  | 'mcp_oauth_consent_provenance';
+  | 'mcp_oauth_consent_provenance'
+  | 'mcp_iam09_s2_credential_routes'
+  | 'mcp_iam09_s2_github_cli';
 
 export type GithubOperationalAuthorityProbe =
   | 'mcp_governed_tasks'
@@ -55,6 +58,7 @@ export interface GithubReadonlyEvidenceRouteDependencies {
   ) => Promise<CommandResultLike>;
   runOperationalRead?: (probe: GithubOperationalAuthorityProbe) => Promise<string>;
   runRegistryRead?: () => Promise<string>;
+  readS2CredentialRouteScopes?: () => Promise<ReturnType<typeof planS2CredentialRouteEvidence>>;
 }
 
 function bearerToken(value: string | undefined): string | null {
@@ -94,6 +98,8 @@ function exactRequest(value: unknown): {
     && probe !== 'mcp_governed_locks'
     && probe !== 'mcp_git_registry_readiness'
     && probe !== 'mcp_oauth_consent_provenance'
+    && probe !== 'mcp_iam09_s2_credential_routes'
+    && probe !== 'mcp_iam09_s2_github_cli'
   ) return null;
   if (typeof requestId !== 'string' || !REQUEST_ID_PATTERN.test(requestId)) return null;
   if (probe === 'mcp_git_status' && target !== 's1') return null;
@@ -113,6 +119,8 @@ function exactRequest(value: unknown): {
       || probe === 'stablecoin_backend_git_status'
       || probe === 'stablecoin_backend_inventory'
       || probe === 'stablecoin_runtime_status'
+      || probe === 'mcp_iam09_s2_credential_routes'
+      || probe === 'mcp_iam09_s2_github_cli'
     )
     && target !== 's2'
   ) return null;
@@ -456,6 +464,41 @@ export function createGithubReadonlyEvidenceRouter(
       await dependencies.verifyOidc(token, body.sha);
     } catch {
       return jsonError(response, 403, 'github_oidc_invalid');
+    }
+
+    if (body.probe === 'mcp_iam09_s2_github_cli') {
+      try {
+        const {collectS2GithubCliEvidence}=await import('./s2GithubCliEvidence.js');
+        const output=JSON.stringify(await collectS2GithubCliEvidence(dependencies.runRead));
+        return response.status(200).json({schemaVersion:1,requestId:body.requestId,target:body.target,
+          probe:body.probe,sha:body.sha,mutationAllowed:false,output});
+      } catch {
+        return response.status(502).json({error:'readonly_evidence_collection_failed',reasonCode:'read_transport_failed'});
+      }
+    }
+
+    if (body.probe === 'mcp_iam09_s2_credential_routes') {
+      try {
+        const scopes = dependencies.readS2CredentialRouteScopes
+          ? await dependencies.readS2CredentialRouteScopes()
+          : planS2CredentialRouteEvidence(
+              await (await import('../github/registry.js')).readGitRegistry(),
+              await (await import('../tools/durableAccounts.js')).loadDurableGithubCredentialDeclarationsProjection());
+        if (!scopes) return response.status(502).json({
+          error: 'readonly_evidence_collection_failed', reasonCode: 'read_policy_rejected'
+        });
+        const result = await dependencies.runRead('s2', buildS2CredentialRouteCommand(scopes));
+        if (result.code !== 0) throw new Error('S2_ROUTE_READ_FAILED');
+        const output = projectS2CredentialRouteEvidence(scopes, result.stdout);
+        return response.status(200).json({
+          schemaVersion: 1, requestId: body.requestId, target: body.target, probe: body.probe,
+          sha: body.sha, mutationAllowed: false, output
+        });
+      } catch {
+        return response.status(502).json({
+          error: 'readonly_evidence_collection_failed', reasonCode: 'read_transport_failed'
+        });
+      }
     }
 
     const inProcessRead = body.probe === 'mcp_git_registry_readiness'

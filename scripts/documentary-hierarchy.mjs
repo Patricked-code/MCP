@@ -552,6 +552,18 @@ export function buildCommonDocumentaryPlan({headSha,entries,candidatePaths,chang
     ['src/deploy/documentaryRuntimeEvidence.ts',['docs/governance/program-backlog-convergence.json','DEPLOYMENT_PRODUCTION.md','SOURCE_OF_TRUTH.md','LOOP_ENGINEERING.md','MCP_SECURITY_MODEL.md','SUIVI.md']],
     ['tests/documentaryRuntimeEvidence.test.ts',['TESTS.md','CODE_REVIEW.md','DEPLOYMENT_PRODUCTION.md','SUIVI.md']]
   ]);
+  // #529: a source change triggers review only if its local documentary
+  // authorities were actually read. Missing inputs remain unresolved.
+  const osintId='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+  const osintPrefix='docs/projects/WT-PROJECT-MCP-001/chantiers/'+osintId+'/'+osintId+'__';
+  const osintDocs=['SOURCE_OF_TRUTH','DOCUMENT_AUTHORITIES','EVIDENCE_INDEX','SUIVI']
+    .map(type=>osintPrefix+type+'.md');
+  if(osintDocs.every(path=>rowByPath.get(path)?.readStatus==='CONTENT_READ')){
+    for(const path of ['scripts/knowledge-projection.mjs','scripts/knowledge-osint-snapshot.mjs',
+      'scripts/knowledge-osint-maintenance.mjs','tests/knowledge-projection.test.mjs']){
+      knownImplementationImpacts.set(path,[...osintDocs,'TESTS.md','SOURCE_OF_TRUTH.md','SUIVI.md']);
+    }
+  }
   for(const path of changed){
     const row=rowByPath.get(path);
     if(row){row.directChange=true;impacted.add(path);queue.push(path);}

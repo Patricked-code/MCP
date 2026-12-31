@@ -6,11 +6,11 @@
   "domain": "https://mcp.wealthtechinnovations.com",
   "container": "wealthtech_mcp_ssh_bridge",
   "localPort": "127.0.0.1:8787",
-  "githubObservedAt": "2026-12-24T06:53:02.000Z",
-  "githubObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_RUN_51530616670_20261224T065302Z",
-  "serverStateFreshness": "current_exact_sha_governed_deploy_attested_20261224T065302Z",
-  "runtimeStateFreshness": "current_exact_sha_governed_deploy_attested_20261224T065302Z",
-  "githubCommitFull": "8e65a058e1e39f741966d50696772f57372a188c",
+  "githubObservedAt": "2026-12-31T00:54:48.467Z",
+  "githubObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2139_20261231T005448Z",
+  "serverStateFreshness": "current_exact_sha_readonly_attested_20261231T005448Z",
+  "runtimeStateFreshness": "current_exact_sha_runtime_observed_20261231T005448Z",
+  "githubCommitFull": "df557bc660078fd6b47f3a2a5501e2667f688c36",
   "requiredRules": [
     "GitHub est la source versionnée.",
     "Le serveur MCP est la source exécutée.",
@@ -28,7 +28,7 @@
   },
   "githubState": {
     "currentMainVerified": true,
-    "currentMainCommit": "8e65a058e1e39f741966d50696772f57372a188c",
+    "currentMainCommit": "df557bc660078fd6b47f3a2a5501e2667f688c36",
     "pullRequest37Merged": true,
     "pullRequest38Merged": true,
     "pullRequest39Merged": true,
@@ -188,10 +188,10 @@
   },
   "serverGitState": {
     "branch": "main",
-    "lastDirectlyVerifiedCommitAbbrev": "8e65a058",
-    "lastDirectlyVerifiedCommitFull": "8e65a058e1e39f741966d50696772f57372a188c",
-    "originMain": "8e65a058e1e39f741966d50696772f57372a188c",
-    "lastDirectlyVerifiedAt": "2026-12-24T06:53:02.000Z",
+    "lastDirectlyVerifiedCommitAbbrev": "df557bc",
+    "lastDirectlyVerifiedCommitFull": "df557bc660078fd6b47f3a2a5501e2667f688c36",
+    "originMain": "df557bc660078fd6b47f3a2a5501e2667f688c36",
+    "lastDirectlyVerifiedAt": "2026-12-31T00:54:48.467Z",
     "lastKnownWorkingTreeClean": true,
     "diffEmpty": true,
     "currentAlignmentAttested": true,
@@ -200,39 +200,39 @@
     "connectorCatalogStatus": "governed_sync_callable",
     "fetchRemote": "git@github.com-mcp-patricked-ro:Patricked-code/MCP.git",
     "pushRemote": "disabled://mcp-s1-read-only",
-    "originMainFreshness": "current_governed_deploy_attested",
-    "originMainObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_RUN_51530616670_20261224T065302Z"
+    "originMainFreshness": "current_docs_only_reconciliation",
+    "originMainObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2139_20261231T005448Z"
   },
   "runtimeState": {
     "containerStatus": "running",
     "health": "healthy",
-    "imageId": "sha256:6873e0e78e2df44439790e604744356aa5121b463dfa8f3ba9a3600d63bad9b8",
-    "currentRuntimeRevision": "8e65a058e1e39f741966d50696772f57372a188c",
+    "imageId": "sha256:a9204c402bfb486cfc063eaeb447333c917ae221931d7332c7dd00a4642212ef",
+    "currentRuntimeRevision": "df557bc660078fd6b47f3a2a5501e2667f688c36",
     "status": "FULLY_ALIGNED",
     "healthOk": true,
     "oauthOk": true,
     "mcpAuthOk": true,
     "rollbackStatus": "not_needed",
-    "imageIdFreshness": "current_governed_deploy_attested_20261224T065302Z"
+    "imageIdFreshness": "current_live_state_observed_20261231T005448Z"
   },
   "liveState": {
-    "stateVersion": 1870,
-    "generatedAt": "2026-12-24T06:53:02.000Z",
+    "stateVersion": 1971,
+    "generatedAt": "2026-12-25T05:15:00.000Z",
     "freshness": "CURRENT",
-    "observationBasis": "post_pr570_governed_deploy_run_51530616670_all_chantiers_deployed",
+    "observationBasis": "post_pr601_docs_only_reconciliation_livestate_v1971_20261225",
     "githubVsS1": "ALIGNED",
     "runtime": "ALIGNED",
     "documentation": "ALIGNED",
     "global": "FULLY_ALIGNED",
     "contradictions": [],
-    "nextAction": "none",
-    "declaredFunctionalBaseline": "8e65a058e1e39f741966d50696772f57372a188c",
-    "declaredS1Baseline": "8e65a058e1e39f741966d50696772f57372a188c",
+    "nextAction": "NONE",
+    "declaredFunctionalBaseline": "cc214a0e78674d2ee3a3bfa10eda8624c3c8802b",
+    "declaredS1Baseline": "cc214a0e78674d2ee3a3bfa10eda8624c3c8802b",
     "postUacObservation": {
       "status": "GOVERNED_DEPLOY_ATTESTED",
-      "reason": "governed deploy run 51530616670 attested exact SHA 8e65a058 on 2026-12-24",
-      "functionalBaseline": "8e65a058e1e39f741966d50696772f57372a188c",
-      "exactRuntimeAttestedByDeployRunId": 51530616670
+      "reason": "governed deploy run 51605995637 attested exact SHA 7e9fd43e on 2026-12-24",
+      "functionalBaseline": "cc214a0e78674d2ee3a3bfa10eda8624c3c8802b",
+      "exactRuntimeAttestedByDeployRunId": 51605995637
     }
   },
   "markdownInventory": {
@@ -286,10 +286,10 @@
     "mandatoryBootstrapCorrectionDeploymentRunId": 33214825772,
     "mandatoryBootstrapCorrectionDeploymentGithubJobId": 98996005106,
     "latestGovernedDeploymentAttested": true,
-    "latestGovernedDeploymentSha": "83ef995056df084ba8947c76a877ce2aa8ff9b88",
-    "latestGovernedDeploymentRunId": 42392362748,
+    "latestGovernedDeploymentSha": "20944b6e05e3844459fa04aab0412b41165fc7ee",
+    "latestGovernedDeploymentRunId": 51605995637,
     "latestGovernedDeploymentRunAttempt": 1,
-    "latestGovernedDeploymentGithubJobId": 128462420228,
+    "latestGovernedDeploymentGithubJobId": 159506122834,
     "latestGovernedDeploymentStep": "Deploy exact main SHA through MCP",
     "latestGovernedDeploymentStepConclusion": "success",
     "universalAgentCoordinationOidcGitEvidenceRunId": 36028435204,
@@ -428,10 +428,10 @@
   "taskState": {
     "task": "TASK-20260920-001",
     "status": "DOCUMENTATION_RECONCILED",
-    "completedAt": "2026-12-24",
-    "completionBasis": "All PRs merged through #570; governed deploy run 51530616670 attested 8e65a058; GitHub/S1/runtime fully aligned; documentation drift resolved.",
+    "completedAt": "2026-12-25T05:15:00.000Z",
+    "completionBasis": "31 PRs merged (#574-#601). Super Admin Cockpit (15+ sections), IAM Cockpit, 76 GitHub tools (29 write + 47 read), 165 provisioning primitives, 18 GGCC groups, C90_DEFERRED empty. GitHub/S1/runtime aligned at cc214a0e.",
     "reopenedAt": "2026-09-20",
-    "nextAction": "none"
+    "nextAction": "NONE"
   },
   "lateReviewCorrection": {
     "pullRequest": 47,
@@ -507,7 +507,7 @@
     "correctionReview": "zero_critical_important_minor",
     "pr49LateThreadsResolved": true
   },
-  "serverCommitFull": "8e65a058e1e39f741966d50696772f57372a188c",
+  "serverCommitFull": "df557bc660078fd6b47f3a2a5501e2667f688c36",
   "governedWorkflowPr95": {
     "pullRequest": 95,
     "candidateHead": "015dc3ebde69aa52aaa55514ef9494b83a76713a",

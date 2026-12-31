@@ -30,6 +30,8 @@ on:
           - mcp_governed_locks
           - mcp_git_registry_readiness
           - mcp_oauth_consent_provenance
+          - mcp_iam09_s2_credential_routes
+          - mcp_iam09_s2_github_cli
       request_id:
         description: Bounded correlation id
         required: true
@@ -107,11 +109,11 @@ jobs:
           if (JSON.stringify(keys) !== JSON.stringify(['probe','requestId','schemaVersion','target'])) process.exit(22);
           if (request.schemaVersion !== 1) process.exit(23);
           if (!['s1','s2'].includes(request.target)) process.exit(24);
-          if (!['mcp_git_status','stablecoin_frontend_git_status','stablecoin_backend_git_status','stablecoin_backend_inventory','stablecoin_runtime_status','server_disk','docker_status','mcp_governed_tasks','mcp_governed_sessions','mcp_governed_locks','mcp_git_registry_readiness','mcp_oauth_consent_provenance'].includes(request.probe)) process.exit(25);
+          if (!['mcp_git_status','stablecoin_frontend_git_status','stablecoin_backend_git_status','stablecoin_backend_inventory','stablecoin_runtime_status','server_disk','docker_status','mcp_governed_tasks','mcp_governed_sessions','mcp_governed_locks','mcp_git_registry_readiness','mcp_oauth_consent_provenance','mcp_iam09_s2_credential_routes','mcp_iam09_s2_github_cli'].includes(request.probe)) process.exit(25);
           if (!/^[A-Za-z0-9._-]{8,80}$/.test(request.requestId || '')) process.exit(26);
           if (request.probe === 'mcp_git_status' && request.target !== 's1') process.exit(27);
           if (['mcp_governed_tasks','mcp_governed_sessions','mcp_governed_locks','mcp_git_registry_readiness','mcp_oauth_consent_provenance'].includes(request.probe) && request.target !== 's1') process.exit(29);
-          if (['stablecoin_frontend_git_status','stablecoin_backend_git_status','stablecoin_backend_inventory','stablecoin_runtime_status'].includes(request.probe) && request.target !== 's2') process.exit(28);
+          if (['stablecoin_frontend_git_status','stablecoin_backend_git_status','stablecoin_backend_inventory','stablecoin_runtime_status','mcp_iam09_s2_github_cli','mcp_iam09_s2_credential_routes'].includes(request.probe) && request.target !== 's2') process.exit(28);
 
           process.stdout.write('target=' + request.target + '\n');
           process.stdout.write('probe=' + request.probe + '\n');
@@ -449,6 +451,14 @@ jobs:
           exit 0
           REMOTE
           )"
+              ;;
+            mcp_iam09_s2_github_cli)
+              printf '%s\n' 'operational_probe_requires_oidc_endpoint' >&2
+              exit 34
+              ;;
+            mcp_iam09_s2_credential_routes)
+              printf '%s\n' 'operational_probe_requires_oidc_endpoint' >&2
+              exit 34
               ;;
             mcp_governed_tasks|mcp_governed_sessions|mcp_governed_locks|mcp_git_registry_readiness|mcp_oauth_consent_provenance)
               printf '%s\n' 'operational_probe_requires_oidc_endpoint' >&2

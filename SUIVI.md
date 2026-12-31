@@ -1,5 +1,66 @@
 # SUIVI.md
 
+## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (candidat, non déployé)
+
+- Sous-chantier `WT-MCP-AILM-20261127-01`, parent `PLESK-FREEBOX-BACKUP-20261120-01`, issue #492. Dossier de reprise : [SUIVI AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md).
+- Observé en direct à 21:15 UTC : S1 à 93 % d'octets (5,96 Go libres), S2 à 83 %. Inventaire Docker `INVENTORY_UNVERIFIED` sur les deux hôtes.
+- 22:43 UTC : 5,85 Go libres. Cause de croissance trouvée : chaque déploiement recréait `node_modules` ; corrigé dans le `Dockerfile`, non déployé.
+- Correctif : une image téléchargée par empreinte n'invalide plus l'inventaire ; cause précise dans `detail` ; limite à 200 ko ; mesure du stockage Docker par hôte. Lecture seule, aucune suppression.
+- Session MCP perdue après un déploiement : `404` au lieu de `400`, pour permettre la reconnexion automatique (candidat, non déployé).
+- `TASK-20261127-001` en cours. Aucun lot AILM certifié.
+- **NEXT_ACTION** : revue et fusion approuvées par le propriétaire, déploiement gouverné, puis audit AILM en direct pour confirmer la cause sur S1 et S2.
+
+## 2026-12-25 — GGCC GitHub complet + Git Sync/Branch + doc drift résolu (PRs #574–#592)
+
+Session continue, profil `EXTERNAL_GOVERNED_RECOVERY`. **22 PRs fusionnées** cette session (#574–#592).
+
+### PRs fusionnées (lot 3)
+- **PR #591** (`22664b2`) — Git Sync (fetch_compare, fast_forward, remote_verify) + Branch/Commit (branch_list, stash_list, tag_list, commit_detail, merge_base). 8 outils.
+- **PR #592** (`7009ff5`) — 9 outils GitHub read-only : workflow_run_detail, job_logs, branch_protection, repository_topics, issues, issue_detail, ruleset_detail, release_detail, organization_state. 137 primitives provisioning. Fix provisioning 8 outils git manquants après merge #591.
+
+### PRs fusionnées (lot 2)
+- **PR #587** (`9769e86`) — SUIVI.md update
+- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils) + OAuth attempt correlation
+- **PR #589** (`d00879c`) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer + OAuth correlation panel
+- **PR #590** (`0ef3ae3`) — K-03/K-04/K-05/K-06 : Tool Inspector, PR & CI, Project Reality, Deployments + AILM-03 + H-02
+
+### PRs fusionnées (lot 1)
+- **PR #574** (`f1d3005`) — Doc drift fix manuel (PRODUCTION_STATE.json)
+- **PR #575** (`b260bf7`) — Fix durable `closeStaleG1Corrections()`
+- **PR #577** (`20944b6`) — Super Admin Cockpit shell (TB-W4-K-01)
+- **PR #579** (`47de5c1`) — Réconciliation documentaire post-cockpit
+- **PR #580** (`9fb390c`) — Cockpit explorers (K-02) + IAM-19
+- **PR #581** (`dce3744`) — GGCC Capability Groups
+- **PR #582** (`7b377b4`) — Trace Evidence Inventory
+- **PR #583** (`1d78d14`) — PR Write Extensions (request_reviewers + update_pr_metadata)
+- **PR #584** (`96052f8`) — Governed Private Repository Creation
+- **PR #585** (`3ceef48`) — Versioned Script Catalog
+- **PR #586** (`de18838`) — IAM cockpit, GGCC 100% catégorisation, env/vars/secrets tools
+
+### État global
+- **208 outils** enregistrés, **137 primitives** provisioning, **18 groupes GGCC**
+- **Cockpit Super Admin** complet : 15+ sections (Alignement, KPI, Programme, Sessions, Tasks, Locks, GGCC, Tool Inspector, IAM & OAuth, Infrastructure, PR & CI, Project Reality, Deployments, Tracing, Clients)
+- **Documentation drift** résolu durablement (PR #574 fix + PR #575 auto-close stale PRs)
+- **2387 tests**, 0 régressions, 0 drift
+
+**Bridge MCP** : nécessite ré-authentification. Travaux GitHub-only continuent.
+
+**NEXT_ACTION** : compléter webhooks GGCC, sync S1 dès bridge disponible, blueprints runtime-dépendants (F-04, OAUTH-WRITE-SCOPE-01).
+
+## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
+
+PR #586 fusionnée (`de18838`). Ajouts :
+- **Cockpit IAM & OAuth** : panel complet (capability state, credentials, identity resolution, OAuth health), badges honnêtes, XSS-safe, 6 tests
+- **GGCC Coverage Tools** : `mcp_ggcc_get_group_coverage` et `mcp_ggcc_get_full_coverage`, 6 tests
+- **GitHub env/vars/secrets** : 5 nouveaux outils read-only (noms uniquement, jamais de valeurs)
+- **100% catégorisation** : 184 outils classés dans 16 groupes (mcp.governance 41, infrastructure.s1 48, infrastructure.s2 31, mcp.lifecycle 18, github 43, iam 3), 0 non-catégorisés
+- **Cockpit enrichi** : KPI GGCC (groupes, outils, badge 100% CATEGORIZED), fallback local, IAM data wirée
+- 2308 tests, 0 régressions, CI verte
+
+PRs précédentes fusionnées cette session : #574 (doc drift manual fix), #575 (closeStaleG1Corrections), #577 (cockpit shell), #579 (doc reconciliation), #580 (cockpit explorers + IAM-19), #581 (GGCC groups), #582 (trace evidence), #583 (PR write extensions), #584 (governed repo creation), #585 (script catalog)
+
+**NEXT_ACTION** : continuer blueprints runtime-dépendants (A3-02 OAuth correlation, F-04 domain provisioning, AILM-01 inventory) dès bridge MCP ré-authentifié. Travaux GitHub-only terminés.
+
 ## 2026-12-16 — Durcissement de la connexion OAuth (#207)
 
 Le formulaire de connexion conserve la destination locale après résolution par le navigateur. Les deux redirections utilisent un préfixe fixé par le serveur. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. Le chargement du formulaire de connexion et la vérification des identifiants disposent chacun d’un budget de requêtes par pair réseau, comme la découverte OAuth, le consentement, l’échange de jetons et la déconnexion. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7783349864) portent la validation et la reprise.

@@ -2,10 +2,10 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "4ab785be336288db65f04e4a11b83fcd5e6c93eca6bdaa61606420139d5ed203",
-  "registeredToolCount": 171,
-  "readOnlyToolCount": 114,
-  "writeToolCount": 57,
+  "catalogueDigest": "04218d0c6ba3f1f3617c320ceea8010b9a9dfb7ec72d375d2d3f4bbae8ad6a1e",
+  "registeredToolCount": 245,
+  "readOnlyToolCount": 166,
+  "writeToolCount": 79,
   "resourceCount": 2,
   "tools": [
     {
@@ -659,6 +659,57 @@
       "contractDigest": "472170dd3a2088b679a37a1a17b377da673c49f45e8ebec43666622b3b9a8c51"
     },
     {
+      "name": "github_add_labels",
+      "title": null,
+      "description": "Adds labels to an issue or pull request without removing existing ones.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "labels": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c98e7fd34840335eb24ed0014ac0ab02717872171533a01e6fba8476c54d225e"
+    },
+    {
       "name": "github_compare_refs",
       "title": null,
       "description": "Compare en lecture deux références GitHub et retourne les écarts sans patch brut.",
@@ -705,6 +756,46 @@
         "additionalProperties": false
       },
       "contractDigest": "5f9bd7c81628fac37fbc164e2aec1a48098bae94cb8d714805a89bea0917872b"
+    },
+    {
+      "name": "github_convert_pr_to_draft",
+      "title": null,
+      "description": "Converts a pull request back to draft state.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9906d4ebd44ac04ea712c9fda53c2416eea61368042d285abb135b2cabf022f6"
     },
     {
       "name": "github_create_branch",
@@ -835,6 +926,190 @@
       "contractDigest": "efd3eaee0754beadc90e7ef67907fc32b9bbebb293c091c425ce107dd3652f7d"
     },
     {
+      "name": "github_create_deployment_status",
+      "title": null,
+      "description": "Creates a deployment status for a deployment. Used for CI/CD reporting.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "deploymentId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "error",
+              "failure",
+              "inactive",
+              "in_progress",
+              "queued",
+              "pending",
+              "success"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "environment": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "environmentUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          },
+          "logUrl": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "deploymentId",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "72561cdc73199b59d926dd3e7e12422d31cefaa249c0c12aaeab5930dde5cc44"
+    },
+    {
+      "name": "github_create_issue",
+      "title": null,
+      "description": "Creates an issue in the governed repository.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "labels": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          "assignees": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 39
+            }
+          },
+          "milestone": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6f8a01d8d830565c4ba6860ac74921c14e19263265237967731c24ac9b8f672c"
+    },
+    {
+      "name": "github_create_issue_comment",
+      "title": null,
+      "description": "Adds a comment to an issue or pull request.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "34f3d3ac6a11321ddfd94b054f08f3862d3a4436dd75c5becb8a858c79f8213f"
+    },
+    {
       "name": "github_create_or_update_file",
       "title": null,
       "description": "Crée ou met à jour un fichier via un commit gouverné lié au head exact.",
@@ -899,6 +1174,44 @@
         "additionalProperties": false
       },
       "contractDigest": "28b39f6f610629d018a47301fd2b301821187c0762ca88d23167c54410f7ad69"
+    },
+    {
+      "name": "github_create_private_repository",
+      "title": null,
+      "description": "Crée un dépôt privé dans l'organisation gouvernée. Privé uniquement, idempotent, sans effets de bord implicites.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 350
+          }
+        },
+        "required": [
+          "organization",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7fe9e589fdd7fabd3acd50ce4ce2807cbdb62b5593eb8149f535d6edc822c7fb"
     },
     {
       "name": "github_create_pull_request",
@@ -973,6 +1286,285 @@
       "contractDigest": "d79bcb45bfd0d644c956cbd43872dacea085df802346a5ab2f9067a96ca0a7a4"
     },
     {
+      "name": "github_create_release",
+      "title": null,
+      "description": "Creates a release from an existing tag.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "tagName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "prerelease": {
+            "type": "boolean"
+          },
+          "targetCommitish": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "tagName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d1ee8c72e889be49d41f2fe022f482fc5208e61ac57c7ac65aabee7e97249b59"
+    },
+    {
+      "name": "github_create_review",
+      "title": null,
+      "description": "Creates a pull request review (approve, request changes, or comment).",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REQUEST_CHANGES",
+              "COMMENT"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "event"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3838814bf45801bc44bc4ebe2a45b6643376f1e2a9ce5403ec8c2e28fc0d34e4"
+    },
+    {
+      "name": "github_delete_branch",
+      "title": null,
+      "description": "Deletes a branch by its ref name. Cannot delete the default branch.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "branch"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d5a9e4765ab2797a5c5982ba4cf3fe329c93c5fa595a411f2d3a873005e619b3"
+    },
+    {
+      "name": "github_delete_file",
+      "title": null,
+      "description": "Deletes a file from a repository branch via the GitHub Contents API.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          },
+          "expectedFileSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "path",
+          "branch",
+          "expectedFileSha",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "0ea9082f98513b5a527c79659ea3c83982fcf1a3e94030030ef3f6e55e292bd1"
+    },
+    {
+      "name": "github_dispatch_workflow",
+      "title": null,
+      "description": "Triggers a workflow_dispatch event for a GitHub Actions workflow.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "workflowId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          },
+          "inputs": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "workflowId",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "56268ecd2852fb05e060948b9c5f6299b0e3f756138aaf189241a0ea5d770db7"
+    },
+    {
       "name": "github_durable_accounts_inventory",
       "title": null,
       "description": "Inventorie les dépôts visibles par les comptes GitHub durablement configurés, sans écrire, sans cloner et sans supprimer.",
@@ -1017,6 +1609,48 @@
       "contractDigest": "318ef624bb42b6a0e1a3dda9e65f4034ee8562ba071efa60d150cf884671d9c6"
     },
     {
+      "name": "github_get_branch_protection",
+      "title": null,
+      "description": "Returns branch protection rules for a branch. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$",
+            "description": "Branch name"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "branch"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d25dca579024b94c7f519657ee75957ff2eef51b1eeec2d5e92ef00db555b295"
+    },
+    {
       "name": "github_get_branch_state",
       "title": null,
       "description": "Lecture bornée de l’état d’une branche GitHub et de son SHA exact.",
@@ -1058,6 +1692,40 @@
       "contractDigest": "d037667d5fb4226423dead8d77f8ca2608822f63499e13e058111ccb328a2880"
     },
     {
+      "name": "github_get_collaborators",
+      "title": null,
+      "description": "Returns repository collaborators with their permission levels. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5ac2b3ef022a91c1a3e9e9aeefd495ce949fbdf89719e99a3ee6a83e1c10130a"
+    },
+    {
       "name": "github_get_commit_checks",
       "title": null,
       "description": "Retourne en lecture les check-runs bornés d’un commit.",
@@ -1097,6 +1765,47 @@
         "additionalProperties": false
       },
       "contractDigest": "b00691a419bf5adc92a8fa9933d5ebdbad0a84d13b4dc620ef4bfddce4dd6ffa"
+    },
+    {
+      "name": "github_get_commit_diff",
+      "title": null,
+      "description": "Returns the diff (patch) of a single commit.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "commitSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "commitSha"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c32bb67890ca91b086f4b044ef9582b152be6dd02b63ac00291e49161fb10454"
     },
     {
       "name": "github_get_commit_state",
@@ -1219,6 +1928,475 @@
       "contractDigest": "c1eeb443309f76307bbbe656b26bacc6ae76bcb98fc93138312eebe4bbfe5b26"
     },
     {
+      "name": "github_get_environment_secrets_names",
+      "title": null,
+      "description": "Retourne les noms des secrets d'un environment sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "863637baab740170a89ba9b2bb6ed4c0b99f6e1a83fc64ebb416097e9ebf6f15"
+    },
+    {
+      "name": "github_get_environment_variables",
+      "title": null,
+      "description": "Retourne les noms des variables d'un environment sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f8a8a6832a5e55b91b83738ed2a98b9b153992cdb9213dadbeccb8625627c60e"
+    },
+    {
+      "name": "github_get_environments",
+      "title": null,
+      "description": "Retourne en lecture les environments configurees du repository sans secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "73e651e20520fe16051fa725f584ec6f5952eb3e52a3c936874af777648e574a"
+    },
+    {
+      "name": "github_get_issue_comments",
+      "title": null,
+      "description": "Returns comments on an issue or pull request, bounded to 100.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "75bb12d2b609d50ad51b1acd68b1ac7da4c33d9270df38d4e6defb3fd728e2e9"
+    },
+    {
+      "name": "github_get_issue_detail",
+      "title": null,
+      "description": "Returns full detail of a single issue including body and assignees.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Issue number"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2b998c7077f7afff5664827f9e83b303fa5ca92ed7af731cc98d04ee92c9c589"
+    },
+    {
+      "name": "github_get_issues",
+      "title": null,
+      "description": "Returns bounded issue list for a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "state": {
+            "default": "open",
+            "description": "Issue state filter",
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          },
+          "perPage": {
+            "default": 30,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "d2946b301eaddae59146deb96250a04c178ece5f33f96be6d81e8d59e3fb734c"
+    },
+    {
+      "name": "github_get_job_logs",
+      "title": null,
+      "description": "Returns the steps and their status for a workflow job. For logs content, use run detail steps.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "jobId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Job ID from workflow run detail"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "jobId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e6e7df50978bd9e18062b2d2d072bfcf9ad2fd7bfb03fecb2c2ef25272731a2e"
+    },
+    {
+      "name": "github_get_labels",
+      "title": null,
+      "description": "Returns the labels of a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "19a5456768fbad37c548a55fc3a982591788466f5e41d7e1b4b65c4320d0a8df"
+    },
+    {
+      "name": "github_get_mergeability",
+      "title": null,
+      "description": "Returns the mergeability status of a pull request.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "684197221c41399631a572544ca5af81cd74ba8debffa37998a7eb9cd4b10adf"
+    },
+    {
+      "name": "github_get_milestones",
+      "title": null,
+      "description": "Returns the milestones of a repository. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "state": {
+            "default": "open",
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ]
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "1e3ad51f1ee1c17713e629b6e9c120547c2f7f066a65b964dca86237e57eb2d4"
+    },
+    {
+      "name": "github_get_organization_state",
+      "title": null,
+      "description": "Returns the organization profile and key settings. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "a8a2d2ea073a6f250eaea1e66681dbcc760bd394c9cec86e4dbcda37bf1bcba7"
+    },
+    {
+      "name": "github_get_pull_request_files",
+      "title": null,
+      "description": "Returns the list of files changed in a pull request, bounded to 300.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "4e116c7c0a163b064710ec5971a708456d3ef852ddcbd946c2464729a7e0afc0"
+    },
+    {
       "name": "github_get_pull_request_reviews",
       "title": null,
       "description": "Retourne en lecture les reviews d’une pull request sans corps libre.",
@@ -1299,6 +2477,47 @@
       "contractDigest": "7f6ec30bac4b7b554b2ce0bdae6834bcf75bf3dd93d16cad027c795441d76ace"
     },
     {
+      "name": "github_get_release_detail",
+      "title": null,
+      "description": "Returns full detail of a single release with assets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "releaseId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Release ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "releaseId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5fb9d7ed3b8a024651790cf60acebc63d29432134ee4b60acf72ed1dcc4d2887"
+    },
+    {
       "name": "github_get_releases",
       "title": null,
       "description": "Retourne en lecture les releases du repository sans assets binaires.",
@@ -1333,6 +2552,40 @@
       "contractDigest": "ea1edfb5f0bc09b0314d370ee223fd644f25b09c4bb6e3578e36e1363c5bb5b8"
     },
     {
+      "name": "github_get_repository_secrets_names",
+      "title": null,
+      "description": "Retourne les noms des secrets de repository sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "12e69b5cd542c03dcccb53956596430b4d32f9cf1c7cc71eab73254fbfa8d9af"
+    },
+    {
       "name": "github_get_repository_state",
       "title": null,
       "description": "Lecture bornée de l’état d’un repository GitHub configuré.",
@@ -1365,6 +2618,74 @@
         "additionalProperties": false
       },
       "contractDigest": "8cfe824f46c9d6eb9681581990b9acca429fea103ed11af3506b9ad507815236"
+    },
+    {
+      "name": "github_get_repository_topics",
+      "title": null,
+      "description": "Returns the topics of a repository.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2e5cddf43b82f1836a24951f37476c9a5c5926e2e6c9676ab827b551f9a30441"
+    },
+    {
+      "name": "github_get_repository_variables",
+      "title": null,
+      "description": "Retourne les noms des variables de repository sans exposer leurs valeurs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "1163592526c7695b2a5d382f8519b8d4d5c1d95a128f9298997af66b7f153ae0"
     },
     {
       "name": "github_get_required_checks",
@@ -1448,6 +2769,47 @@
       "contractDigest": "4e077701ffb63be57811e6d1e4423528a4900bbe10ed443441f74831f50f9fda"
     },
     {
+      "name": "github_get_ruleset_detail",
+      "title": null,
+      "description": "Returns a single ruleset with its conditions and rules.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "rulesetId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Ruleset ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "rulesetId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c87c87ff680d5ebb5efbb6c8c67a7a66eb1e8358d6be396b03a3362049c21951"
+    },
+    {
       "name": "github_get_rulesets",
       "title": null,
       "description": "Retourne en lecture les rulesets du repository sans mutation.",
@@ -1480,6 +2842,30 @@
         "additionalProperties": false
       },
       "contractDigest": "839e51a705ba5118f9fb3731f5f93a6445ecc0fbec87cbe2a8cb2c3358c6bd7b"
+    },
+    {
+      "name": "github_get_teams",
+      "title": null,
+      "description": "Returns the teams in the configured organization, bounded to 100.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "contractDigest": "816f59d8d69b7647b8d8a8d2a0cd901e1641462851aba612c68f6858d5eff8a7"
     },
     {
       "name": "github_get_tree",
@@ -1531,6 +2917,86 @@
       "contractDigest": "66dc3c6aa8cfa5392fe2a3baa44e46f0980d470ddde1627d576ec7407e7eef5a"
     },
     {
+      "name": "github_get_webhook_deliveries",
+      "title": null,
+      "description": "Returns recent deliveries for a webhook, bounded to 50.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "hookId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "hookId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2ba18f66762ffdac4015984bc9d761fd6e931eb34ce3c11976674e08e54e4794"
+    },
+    {
+      "name": "github_get_webhook_detail",
+      "title": null,
+      "description": "Returns a single webhook configuration without its secret.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "hookId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "hookId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "544238758a52a94d51392410ae27a7cd3042f878e49a11e24337015f9ce71874"
+    },
+    {
       "name": "github_get_webhooks",
       "title": null,
       "description": "Retourne en lecture les webhooks du repository sans config secrète.",
@@ -1563,6 +3029,47 @@
         "additionalProperties": false
       },
       "contractDigest": "6fca048b4124bd2f763fea062026da6d8f33c9b987762f7270c1d2ea9f01d0ec"
+    },
+    {
+      "name": "github_get_workflow_run_detail",
+      "title": null,
+      "description": "Returns the detail of a single workflow run including its jobs and steps.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "runId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Workflow run ID"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6fb227cb337256f619e87dea0943c7547b506d1528d99b430042a02d0cd60e87"
     },
     {
       "name": "github_get_workflow_runs",
@@ -1603,6 +3110,55 @@
         "additionalProperties": false
       },
       "contractDigest": "fa71a06864d6107b77b60798c9392644519001219fa004e4a9a09bbb44e5fd27"
+    },
+    {
+      "name": "github_lock_issue",
+      "title": null,
+      "description": "Locks an issue or pull request conversation.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "lockReason": {
+            "type": "string",
+            "enum": [
+              "off-topic",
+              "too heated",
+              "resolved",
+              "spam"
+            ]
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5451723ba2bf1c8064ff7d06c2357f6a7cf7efe7bde0d1883c024d83a1089f2"
     },
     {
       "name": "github_mark_pr_ready",
@@ -1926,6 +3482,57 @@
       "contractDigest": "b2d16db1477861e712b3aa9386c4f1d6331f68592273c920fb37e2ba4ac67671"
     },
     {
+      "name": "github_remove_labels",
+      "title": null,
+      "description": "Removes specified labels from an issue or pull request.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "labels": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber",
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "ef7dfb817bbd4642be5d1e8bc5a6c0ded8d77cee1826507d9d4b04be8677f5cf"
+    },
+    {
       "name": "github_reply_review_thread",
       "title": null,
       "description": "Répond à un review thread précis après validation du head exact de la pull request.",
@@ -1986,6 +3593,126 @@
       "contractDigest": "b1d8fdfae09f7fcaa9a723a5dc2d8c93e162b7bc44ee42ef8bd0664517ea9064"
     },
     {
+      "name": "github_request_review",
+      "title": null,
+      "description": "Requests review from individual users on a pull request.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "reviewers": {
+            "minItems": 1,
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "reviewers"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "058625615a12be1755d2c48f8b982682ce21a63ff3055e5982183e513f42f9cd"
+    },
+    {
+      "name": "github_request_reviewers",
+      "title": null,
+      "description": "Demande une review sur une pull request au head exact attendu, avec cibles explicites.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedHeadSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "reviewers": {
+            "minItems": 1,
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          },
+          "teamReviewers": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "expectedHeadSha",
+          "reviewers"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "19fde68994f8311cf9c325102553b00fd662945f8a3edb767e7149ddb7bbadec"
+    },
+    {
       "name": "github_resolve_review_thread",
       "title": null,
       "description": "Résout un review thread précis après validation du head exact de la pull request.",
@@ -2038,6 +3765,353 @@
         "additionalProperties": false
       },
       "contractDigest": "2ba7fe37f97330db52be16afe35c1c9ac7cd96f3a036c74ca5d5e956fb8810de"
+    },
+    {
+      "name": "github_set_environment_variable",
+      "title": null,
+      "description": "Creates or updates an environment variable (not a secret). Value is visible.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "environmentName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "environmentName",
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "ffacd09b0f7ef688b40b4ae0fbe147b4c320a1f73e448630dac99a06d7903c81"
+    },
+    {
+      "name": "github_set_repository_variable",
+      "title": null,
+      "description": "Creates or updates a repository variable (not a secret). Value is visible.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "13b49eb9fb80da956f55a2e4fd265227b52585a9e3ea103f521ed2549c6c7e0d"
+    },
+    {
+      "name": "github_set_topics",
+      "title": null,
+      "description": "Replaces all repository topics. Existing topics are overwritten.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "topics": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "topics"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "48f285be446cb9667006624052a061d9effbe7c2c79eadd7a527935114bfdaec"
+    },
+    {
+      "name": "github_update_issue",
+      "title": null,
+      "description": "Updates an existing issue (title, body, state, labels, assignees, milestone).",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "issueNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "labels": {
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          "assignees": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 39
+            }
+          },
+          "milestone": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "issueNumber"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e7bda190b475c1267a82c485288ef70369a3128913e011526a69f70013c68f32"
+    },
+    {
+      "name": "github_update_pr_metadata",
+      "title": null,
+      "description": "Met a jour le titre et/ou le body d'une pull request au head exact attendu, sans toucher base/state/lifecycle.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedHeadSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "expectedHeadSha"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "efad4abcef4f6b244f05f98d1e0c4cc81228b5daba5a307bbaa21b69f95d17b1"
+    },
+    {
+      "name": "github_update_pull_request",
+      "title": null,
+      "description": "Updates pull request title, body, state or base branch.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "pullRequestNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "expectedHeadSha": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 40,
+            "pattern": "^[0-9a-fA-F]{40}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 65000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "base": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._\\/-]+$"
+          }
+        },
+        "required": [
+          "organization",
+          "repository",
+          "pullRequestNumber",
+          "expectedHeadSha"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "297376ca5e397af7109b1bcad4e962d8759cd6b8237507a24c9b630f6737d178"
     },
     {
       "name": "inspect_sadiaaf_s1",
@@ -3202,6 +5276,48 @@
       "contractDigest": "6d4cf8eb6d245251cedb95ded1feee87c66d7e9bba2bd5067e85f28b15ccb929"
     },
     {
+      "name": "mcp_classify_resource",
+      "title": null,
+      "description": "Classifies a resource as LIVE, RECONSTRUCTIBLE, HISTORICAL, PROTECTED or UNKNOWN with ownership and dependency metadata.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The resource path to classify"
+          },
+          "sizeBytes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Size in bytes, or null if unknown"
+          },
+          "isGitTracked": {
+            "type": "boolean",
+            "description": "Whether the resource is tracked in git"
+          }
+        },
+        "required": [
+          "path",
+          "sizeBytes",
+          "isGitTracked"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "041a601520460d613ccce1bd7a75825c6718ac9994ff6a1a66ac6f970531206a"
+    },
+    {
       "name": "mcp_close_governed_session",
       "title": null,
       "description": "Ferme idempotemment une governed session.",
@@ -3850,6 +5966,191 @@
       "contractDigest": "3392d3fcc60e11286fe91446e6365b02d1a13ce717a2aebe3bdfd79a059d2193"
     },
     {
+      "name": "mcp_ggcc_get_full_coverage",
+      "title": null,
+      "description": "Retourne la couverture complete de tous les groupes GGCC avec statistiques par groupe et totaux.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "8ff0848a865ce72d227037bca6fda4a59dcb617514fac61769b2a48a1872a77f"
+    },
+    {
+      "name": "mcp_ggcc_get_group_coverage",
+      "title": null,
+      "description": "Retourne la couverture detaillee d'un groupe de capacites GGCC avec ses outils, annotations et statistiques.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9._-]+$"
+          }
+        },
+        "required": [
+          "groupId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "183d4bae30f05ec400331168fd023b22459b5962a8ecdfc7bfb281773af49c54"
+    },
+    {
+      "name": "mcp_git_branch_list",
+      "title": null,
+      "description": "List local and remote branches with their HEADs. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "pattern": {
+            "description": "Optional grep pattern to filter branch names",
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3e974c142d0dde5e5ae8653b7c47cf6ea9f65ebe7c9b687fadf3dd93d481fd2f"
+    },
+    {
+      "name": "mcp_git_commit_detail",
+      "title": null,
+      "description": "Show detailed information about a specific commit: author, date, message, stats, parent(s).",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{7,40}$",
+            "description": "Commit SHA (7-40 hex chars)"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9238fe006dd9a873b0a85a2880ecb6f0f3a44e55cc6ab44eb5aa04ba6c6f55de"
+    },
+    {
+      "name": "mcp_git_compare_refs",
+      "title": null,
+      "description": "Compare two Git refs and return the commit list between them. Bounded, structured.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Base ref"
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Head ref"
+          }
+        },
+        "required": [
+          "target",
+          "base",
+          "head"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "fef9cf6d74c557fa94ccf453c0a2bfcd332db33101f59437b7c71695c901b12f"
+    },
+    {
+      "name": "mcp_git_diff_bounded",
+      "title": null,
+      "description": "Returns the Git diff for the target repository, with secrets masked. Bounded to tracked files, excludes .env/secrets/keys.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "staged": {
+            "default": false,
+            "description": "If true, show only staged changes",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target",
+          "staged"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "f83b43940ce4fa4f7904bb313865d00a87b77ac4d2da25a76f82b66ce9c96b2a"
+    },
+    {
       "name": "mcp_git_diff_s1",
       "title": null,
       "description": "Affiche le diff Git du dépôt MCP sur S1, sans secrets.",
@@ -3867,6 +6168,285 @@
       "contractDigest": "a9286aac60036af3a34225812cdb9df35c36d8d53a2b86e5bcb5001baddf0a28"
     },
     {
+      "name": "mcp_git_fast_forward",
+      "title": null,
+      "description": "Fast-forward a local branch to its remote counterpart. Only succeeds when fast-forward is possible (no divergence). Returns before/after SHA proof.",
+      "surface": "scoped-write",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "default": "main",
+            "description": "Branch to fast-forward",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\-/]+$"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7097953766b757afcba714a58a0c0653ac9d34f173ce04ffbe6b78c035e4b986"
+    },
+    {
+      "name": "mcp_git_fetch_compare",
+      "title": null,
+      "description": "Fetch from remote and compare local vs remote HEAD. Returns ahead/behind counts and fast-forward eligibility. Read-only on working tree.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref": {
+            "default": "main",
+            "description": "Branch to compare (default: main)",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\-/]+$"
+          }
+        },
+        "required": [
+          "target",
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "14389bdb4e5613862fd4897e928d9243ae40643fd5ee33b95174eb664c04be97"
+    },
+    {
+      "name": "mcp_git_file_at_ref",
+      "title": null,
+      "description": "Read a single file at a specific Git ref (branch/tag/SHA), without checking it out. Secrets masked.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+$",
+            "description": "Git ref (branch, tag, or SHA)"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._\\/-]+(\\.[a-zA-Z0-9]+)?$",
+            "description": "File path relative to repo root"
+          }
+        },
+        "required": [
+          "target",
+          "ref",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5c98614b1756bd747aa42d78a1bef18b26d483dd91451fd3a6ab12324b16012"
+    },
+    {
+      "name": "mcp_git_log_bounded",
+      "title": null,
+      "description": "Returns the last N commits as structured entries (SHA, subject, author, date). Bounded, no shell escape.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          },
+          "count": {
+            "default": 10,
+            "description": "Number of commits to return (1-50)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "target",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "41d6a0da24c5d02a146bbde6d65536762edf2b187deb6baa44c23f05ea9a4d49"
+    },
+    {
+      "name": "mcp_git_merge_base",
+      "title": null,
+      "description": "Find the merge base (common ancestor) of two refs.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "ref1": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9._\\-/]+$",
+            "description": "First ref"
+          },
+          "ref2": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9._\\-/]+$",
+            "description": "Second ref"
+          }
+        },
+        "required": [
+          "target",
+          "ref1",
+          "ref2"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "22ecf17605dd61b4f4f6b895b9027d4920fb37bdda28c3c6b7c2a7714f09f6b5"
+    },
+    {
+      "name": "mcp_git_observation",
+      "title": null,
+      "description": "Returns a structured Git repository observation: branch, HEAD, remote state, dirty state, modified files. No shell escape, no secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier (currently only mcp)"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "3d0e6d7cc977edd6b17c25c576126e39bd02d3132de426d7b46acf46f8eecc13"
+    },
+    {
+      "name": "mcp_git_remote_verify",
+      "title": null,
+      "description": "Verify remote URL and connectivity. Returns remote name, URL, and fetch/push accessibility.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "remote": {
+            "default": "origin",
+            "description": "Remote name",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]+$"
+          }
+        },
+        "required": [
+          "target",
+          "remote"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "7cbe0d79211206cb03ad71c56b4e9c6e00e4f290ad93757f88b49df8b0af76ae"
+    },
+    {
+      "name": "mcp_git_stash_list",
+      "title": null,
+      "description": "List current stash entries. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "075e5a490ca6720409d38937424ec20e6deeb37dca1ac18343e5498082f3f0d4"
+    },
+    {
       "name": "mcp_git_status_s1",
       "title": null,
       "description": "Affiche l’état Git du dépôt MCP sur S1.",
@@ -3882,6 +6462,39 @@
         "additionalProperties": false
       },
       "contractDigest": "faadf96a88fa84b7afc09bda1893a7ac7bbfbb1e4f59f1a3e235f1ae3759f3d3"
+    },
+    {
+      "name": "mcp_git_tag_list",
+      "title": null,
+      "description": "List tags with optional pattern filter. Read-only.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "mcp"
+            ],
+            "description": "Target repository identifier"
+          },
+          "pattern": {
+            "description": "Optional glob pattern for tag names",
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "8aed819a86e90f6ba42df1c7b8f4d4902090fe343822be4af7581d76f4ff5280"
     },
     {
       "name": "mcp_governed_session_heartbeat",
@@ -3914,6 +6527,74 @@
         "additionalProperties": false
       },
       "contractDigest": "3986770a7c7916b552103a406af5db7b64459b08c30d6e92e90ccb1dc24d2ec6"
+    },
+    {
+      "name": "mcp_iam_get_capability_state",
+      "title": null,
+      "description": "Retourne l'etat IAM courant : capacites enregistrees, credential registry, permission evidence, refresh token rotation et attestation.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "00a5239fe5cd5d2395c30a47af073de6f3860a864886eb9dd0ef6130d1058897"
+    },
+    {
+      "name": "mcp_iam_get_credential_inventory",
+      "title": null,
+      "description": "Retourne l'inventaire des credentials et leur couverture sans exposer de secrets.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "fa4e5e81cea02edf2db8ad2f658ddb64f841d03362bd156ca0ce708e8efe9237"
+    },
+    {
+      "name": "mcp_iam_get_identity_resolution_state",
+      "title": null,
+      "description": "Retourne l'etat du modele de resolution d'identite MCP sans exposition de tokens.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "18b5b3b00d1f2620608582f1b6924a7b5b549dfbd53d1ab7e87a5781059c5de8"
+    },
+    {
+      "name": "mcp_iam_get_s2_github_cli_evidence",
+      "title": null,
+      "description": "Observe uniquement les lectures GitHub CLI S2 des correspondances IAM approuvees. Aucun secret, aucun parametre de chemin, aucun effet sur les droits.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "7c4685511c17ea357f06d0dc33c596c5d3fcff2b7056eb5a7d031b01b4789a62"
     },
     {
       "name": "mcp_infrastructure_lifecycle",
@@ -4019,6 +6700,124 @@
         "additionalProperties": false
       },
       "contractDigest": "cc1e54e7c6d24dad04f5a49ab2db3a95a3acd7f1bc45854d4489ffc4e3b8b392"
+    },
+    {
+      "name": "mcp_oauth_correlation_lookup",
+      "title": null,
+      "description": "Look up a specific OAuth attempt by its correlation reference. Returns phases traversed, timestamps, and completion status.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "oauthAttemptRef": {
+            "type": "string",
+            "description": "The oa_ prefixed OAuth attempt reference"
+          }
+        },
+        "required": [
+          "oauthAttemptRef"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "dea23ec05152b03f7a7f5c1724d0d7226914c2ae947ac145db7a23629cd62cc4"
+    },
+    {
+      "name": "mcp_oauth_correlation_summary",
+      "title": null,
+      "description": "Returns a summary of OAuth attempt correlations: entry→callback→token phases, without exposing raw tokens or codes.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "456e10c8c682328f0be0ed8cb4793ed1f8a6067332efa7a478673df0bd60e556"
+    },
+    {
+      "name": "mcp_oauth_token_scope_inventory",
+      "title": null,
+      "description": "Returns an inventory of all observed OAuth token scopes, identifying which tokens carry mcp:write. Does not expose raw tokens.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "contractDigest": "b7b9fae52f1d1c9862fc8c8db1e2c162ccd4324366259132c7087a6ae0ea58d8"
+    },
+    {
+      "name": "mcp_oauth_write_scope_check",
+      "title": null,
+      "description": "Evaluates whether a specific tool call would be permitted under write scope enforcement. Shadow mode reports but does not block.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "toolName": {
+            "type": "string",
+            "description": "The tool name to check write scope for"
+          },
+          "clientId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The OAuth client ID, or null if unknown"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The OAuth scope string, or null if unknown"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforced"
+            ],
+            "description": "Enforcement mode"
+          }
+        },
+        "required": [
+          "toolName",
+          "clientId",
+          "scope",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "30a0e5e3ca245be4c18fff9f6495af1a00f9ad9e4e544786dc8755c410bcd212"
     },
     {
       "name": "mcp_open_governed_session",
@@ -4477,6 +7276,112 @@
       "contractDigest": "f2c133b3dbea44fb7c8e5d00a6e44ee8137f812caaaf5d1eef3bdc305317b944"
     },
     {
+      "name": "mcp_resource_classification_summary",
+      "title": null,
+      "description": "Summarizes resource classifications: counts by class and ownership, total size, deletable and protected counts.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "sizeBytes": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "isGitTracked": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "sizeBytes",
+                "isGitTracked"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Array of resources to classify and summarize"
+          }
+        },
+        "required": [
+          "resources"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a1f842b45e9fa63a7dfd325c8b26b50fcfc185928e9f064a817ab45b643f5cca"
+    },
+    {
+      "name": "mcp_resource_observability",
+      "title": null,
+      "description": "Collects current resource metrics (disk, memory, CPU, inodes) with thresholds, alerts and exhaustion forecasts.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "diskUsedBytes": {
+            "type": "number",
+            "description": "Disk space used in bytes"
+          },
+          "diskTotalBytes": {
+            "type": "number",
+            "description": "Total disk space in bytes"
+          },
+          "memUsedBytes": {
+            "type": "number",
+            "description": "Memory used in bytes"
+          },
+          "memTotalBytes": {
+            "type": "number",
+            "description": "Total memory in bytes"
+          },
+          "cpuPercent": {
+            "type": "number",
+            "description": "CPU usage percentage"
+          },
+          "inodeUsedPercent": {
+            "type": "number",
+            "description": "Inode usage percentage"
+          },
+          "diskDailyGrowthPercent": {
+            "description": "Daily disk growth rate in percent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "diskUsedBytes",
+          "diskTotalBytes",
+          "memUsedBytes",
+          "memTotalBytes",
+          "cpuPercent",
+          "inodeUsedPercent"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "c5393481860b92b635ded934b06a1e3ec8c639c22e2fa30f2041e6e9e4d1ab62"
+    },
+    {
       "name": "mcp_resume_governed_session",
       "title": null,
       "description": "Reprend une governed session légitime sur le transport MCP courant. Une session ciblée se reprend avec les mêmes targetMappingIds.",
@@ -4665,6 +7570,116 @@
         "additionalProperties": false
       },
       "contractDigest": "3cf3d2cd8a693fd457561ec8ee51aea64da358fa31dbca2fa6902c95a24d2c11"
+    },
+    {
+      "name": "mcp_trace_add_span",
+      "title": null,
+      "description": "Adds a span to an active trace. Sensitive attributes are automatically redacted.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to add a span to"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "TOOL_CALL",
+              "HTTP_REQUEST",
+              "GOVERNANCE_CHECK",
+              "DEPLOY_STEP",
+              "SESSION_EVENT"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Span name"
+          },
+          "attributes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "traceId",
+          "kind",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "e5dec2dd7c5ce05ba74e612b20c6f65238ea0d21cc66f46b2bdfbd17a3e15d54"
+    },
+    {
+      "name": "mcp_trace_create",
+      "title": null,
+      "description": "Creates a new bounded trace context with provenance and secret redaction. Returns a traceId for correlation.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "provenance": {
+            "type": "string",
+            "description": "Origin of the trace, e.g. tool name or request identifier"
+          }
+        },
+        "required": [
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "a8f105da9d05d9c3ac55beef5235a3e7e81fdc42abd507d9ed55e2dc38aab1c6"
+    },
+    {
+      "name": "mcp_trace_summary",
+      "title": null,
+      "description": "Returns a summary of a bounded trace context: span count, errors, redacted fields count, total duration.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": null,
+        "destructiveHint": null
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "description": "The trace ID to summarize"
+          }
+        },
+        "required": [
+          "traceId"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "2f56f9f9b89ec3d54416a5bb726924f7047d66a7212938942c2bc34add165d77"
     },
     {
       "name": "mcp_transition_governed_task",
