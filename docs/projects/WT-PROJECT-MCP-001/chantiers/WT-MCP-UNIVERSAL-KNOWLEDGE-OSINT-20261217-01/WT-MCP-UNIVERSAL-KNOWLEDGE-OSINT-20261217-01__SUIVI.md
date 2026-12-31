@@ -9,8 +9,9 @@
 - Publication planifiée [52982593724](https://github.com/Patricked-code/MCP/actions/runs/52982593724) réussie le 31/12/2026 à 14:33 UTC. Aucune réponse aux demandes OSINT sur #372, #514, #617, #441 et #430 au relevé de 18:51 UTC.
 - [#691](https://github.com/Patricked-code/MCP/pull/691) fusionnée, commit 31d6111ac48ba0c4bbe329574bd93e2f5d270480, déployée. Tests A à G reconnus sur la publication 36e1c450. Les sept décisions de DECISIONS sont ensuite confrontées aux 22 éléments de la section 25.
 - [#692](https://github.com/Patricked-code/MCP/pull/692) fusionnée, commit b3d5716a5fe6b20fb71fa2db68d3aa426b029181, déployée. Les 18 décisions du graphe sont ensuite rattachées à leur source : 10 attribuées au propriétaire, une partiellement.
+- [#694](https://github.com/Patricked-code/MCP/pull/694) fusionnée, commit 5be9384a3163d49b999c0907fff32de4aa788fc6, déployée. Section 27 ensuite détaillée à partir de [#693](https://github.com/Patricked-code/MCP/pull/693), relue et corrigée. Section 31 mesurée sur 89 checkpoints.
 
-NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la section 31 (éléments de transition), puis 28, 23 et 29. Relire #693 pour la section 27. Pour la section 25, préciser la source de DEC-07, DEC-10, DEC-11 et DEC-12. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la section 28, puis 23 et 29. Dans les prochains checkpoints, écrire le motif de chaque transition (section 31). Pour la section 25, préciser la source de DEC-07, DEC-10, DEC-11 et DEC-12. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
 
