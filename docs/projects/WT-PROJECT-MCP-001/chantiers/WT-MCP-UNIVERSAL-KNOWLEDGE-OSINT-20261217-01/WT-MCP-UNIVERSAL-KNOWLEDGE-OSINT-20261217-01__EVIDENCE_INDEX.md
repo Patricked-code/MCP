@@ -785,7 +785,7 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 22 | Capitalisation continue (44 types d'événements) | COVERED | CP-001 à CP-089 sur #529 couvrent ajouts, corrections, fusions, déploiements, tests, observations, réconciliations, transmissions, décisions et autorisations. 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery. PRs #536..#682 documentent chaque intervention. Catalogue structuré des 44 types dans EVIDENCE_INDEX, chacun confronté à au moins un exemple prouvé. | Aucun écart significatif. |
 | 23 | Fiche d'identité longue (7 catégories, 107 champs) | PARTIAL | `__MISSION.md` porte la fiche structurée (Identité 17, Finalité 10, Gouvernance 13, Architecture 22). Confrontation exhaustive ci-dessous : 105/107 champs renseignés, 2 partiels (Tâches et Activités dans RÉALISATION). Certains champs marqués « Renseigné » n'ont qu'un renvoi général. | 2/107 partiels (Tâches, Activités). Plusieurs renvois généraux à vérifier individuellement. |
 | 24 | Traçabilité des conversations et intervenants | COVERED | `__AGENTS.md` identifie les intervenants autorisés. CP sur #529 portent session, plateforme et intervenant. FLOW_ID permanent `WT-MCP-…-COMMUNICATION` documenté. CP-087/088 portent les sessions relay. | Les `providerConversationRef` privés ne sont pas publiés (conforme à la règle de confidentialité du mandat). |
-| 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. 6 niveaux de distinction sur 8 illustrés par une preuve. 21 éléments sur 22 documentés pour D01. | Décision validée et certification sans preuve propriétaire. Un seul cas suivi sur les 22 éléments. Les comptes rendus d'agents ne constituent pas des autorisations ou certifications formelles. Couverture réelle inégale selon les cas. |
+| 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. 6 niveaux de distinction sur 8 illustrés par une preuve. 21 éléments sur 22 documentés pour D01. | Décision validée et certification sans preuve propriétaire. Sept décisions confrontées aux 22 éléments, avec des inconnus. Les 18 décisions du graphe publié ne le sont pas. Les comptes rendus d'agents ne constituent pas des autorisations ou certifications formelles. Couverture réelle inégale selon les cas. |
 
 ### §25 — Confrontation : 8 niveaux de distinction et 22 éléments par instruction/décision
 
@@ -835,7 +835,38 @@ Exemple de référence : décision D01 (architecture du framework de connaissanc
 | 21 | Référence de la décision applicable | D01 reste applicable | `__DECISIONS.md` |
 | 22 | Historique des évolutions | D01 → D02 → D03 → décisions du 30/12/2026 | Filiation dans `__DECISIONS.md` |
 
-**Résultat :** 21 éléments sur 22 documentés pour D01, un inconnu (instruction de correction). D02, D03 et les décisions du 30/12/2026 ne sont pas encore confrontées élément par élément. Section partielle.
+**Résultat :** 21 éléments sur 22 documentés pour D01, un inconnu (instruction de correction).
+
+**C. Les six autres décisions de `__DECISIONS.md`**
+
+Les quatre décisions de mise en œuvre du 30/12/2026 n'ont pas d'identifiant propre. Elles sont notées a à d, dans leur ordre d'apparition.
+
+| # | Élément | D02 | D03 | 30/12 a | 30/12 b | 30/12 c | 30/12 d |
+|---|---|---|---|---|---|---|---|
+| 1 | Identifiant | D02 | D03 | Aucun | Aucun | Aucun | Aucun |
+| 2 | Date et heure (UTC) | 19/12, fusion 02:29 | 30/12, fusion 20:42 | 30/12, fusion 20:19 | 30/12, fusion 20:19 | 30/12, fusion 20:19 | 30/12, fusion 20:19 |
+| 3 | Auteur | Session d'agent | Session d'agent | Session d'agent | Session d'agent | Session d'agent | Session d'agent |
+| 4 | Source | [#536](https://github.com/Patricked-code/MCP/pull/536) | [#651](https://github.com/Patricked-code/MCP/pull/651) | [#650](https://github.com/Patricked-code/MCP/pull/650) | [#650](https://github.com/Patricked-code/MCP/pull/650) | [#650](https://github.com/Patricked-code/MCP/pull/650) | [#650](https://github.com/Patricked-code/MCP/pull/650) |
+| 5 | Objectif | Identifiant résolu par Rejoin | PCCPP et UNIMAP résolus par Rejoin | Même ID, même preuve | Une seule action courante | Détecter les changements de sources | Ne pas étendre une ancienne recette |
+| 6 | Formulation applicable | `__DECISIONS.md` | `__DECISIONS.md` | `__DECISIONS.md` | `__DECISIONS.md` | `__DECISIONS.md` | `__DECISIONS.md` |
+| 7 | Décision | Créer les 14 documents sur `main` | Alias plutôt que nouveaux dossiers | Garder #529 et ses 14 documents | SUIVI fait autorité, tiret long accepté | Source modifiée = signal à examiner | TC-35 et CP-046 restent historiques |
+| 8 | Portée | Dossier #529 | Alias du dossier #529 | Cockpit et dossier | Lecture du checkpoint | Publication planifiée | Certification |
+| 9 | Justification | Identifiant introuvable | Éviter de dupliquer les autorités | Inconnu | Format constaté dans CP-077 | Inconnu | Nouveau périmètre à recetter |
+| 10 | Contraintes | Ni binding ni tâche fabriqués | États distincts, de décidé à certifié | Chemin fixe sur `main` | Travaux documentaires seulement | Ni code de PR ni brouillon promu | Recette propre exigée |
+| 11 | Conséquences | 310 fichiers inventoriés au lieu de 296 | Champ `requestedAlias` | Contrat et tests à modifier avec la cohorte | Filtres des autres périmètres conservés | Surveillance isolée | Recette du cockpit encore due |
+| 12 | Travaux déclenchés | [#536](https://github.com/Patricked-code/MCP/pull/536) | [#651](https://github.com/Patricked-code/MCP/pull/651) | [#650](https://github.com/Patricked-code/MCP/pull/650) | [#650](https://github.com/Patricked-code/MCP/pull/650) | Job `observe-osint-sources` | Recette du cockpit |
+| 13 | Travaux modifiés | Inconnu | Inconnu | Inconnu | Inconnu | Inconnu | Inconnu |
+| 14 | Travaux abandonnés | Inconnu | Dossiers séparés PCCPP et UNIMAP | Inconnu | Inconnu | Inconnu | Inconnu |
+| 15 | État d'application | Appliquée | Appliquée | Appliquée | Appliquée | Appliquée | En cours |
+| 16 | Preuve d'application | Commit 3d7cd74c | `tests/missionContinuityTool.test.ts` | `tests/cockpitOsint.test.ts` | Rejoin renvoie le dernier checkpoint titré | Run [52914281865](https://github.com/Patricked-code/MCP/actions/runs/52914281865) | Aucune : recette du propriétaire attendue |
+| 17 | Instruction précédente | D01 | D02 | Inconnu | Inconnu | Inconnu | Inconnu |
+| 18 | Instruction complémentaire | D03 | Inconnu | Inconnu | Inconnu | Inconnu | Inconnu |
+| 19 | Instruction remplacée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée |
+| 20 | Instruction de correction | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée |
+| 21 | Décision applicable | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur |
+| 22 | Historique | Commit 3d7cd74c | Commit 5ce34e55 | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd |
+
+**Résultat :** les 22 éléments sont confrontés pour les sept décisions. Éléments inconnus : 1 pour D01, 2 pour D02, 2 pour D03, 5, 4, 5 et 4 pour les décisions a à d. Aucune des sept n'a de validation propriétaire explicite retrouvée. Les 18 décisions DEC-01 à DEC-18 du graphe publié restent à confronter. Section partielle.
 
 ### §23 — Confrontation : fiche d'identité longue (7 catégories, 107 champs)
 
@@ -1117,6 +1148,6 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 
 Progressions : §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
 
-Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 1 seul cas exhaustif → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (10 entités sans nœud réel, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
+Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, inconnus restants → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (10 entités sans nœud réel, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
 
 Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier, documentés et tracés.
