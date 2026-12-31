@@ -2,6 +2,14 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-087](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245597485)
+
+- [#673](https://github.com/Patricked-code/MCP/pull/673) fusionnée, commit e27d79bcb550eb40c91cc8138cc6d5e1dfa05167, déployée. Vues publiées à 274 modules, 40 tests du lecteur réussis.
+- Écarts documentaires transmis : [#441](https://github.com/Patricked-code/MCP/issues/441#issuecomment-8245597040), [#492](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8245597246).
+- Lot 17 : le publieur actualise les vues du registre dans OSINT_RELATIONS.md et garde le texte rédigé.
+
+NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-086](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8241518360)
 
 - [#668](https://github.com/Patricked-code/MCP/pull/668) fusionnée, commit 177dfe155fae8684f944fe50af37f789fb4640e5, déployée et vérifiée.
@@ -9,7 +17,7 @@
 - [START_HERE](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__START_HERE.md) créé. Inventaire, règles d’alimentation et raccordements ajoutés dans DOCUMENT_AUTHORITIES. Aucun fichier déplacé.
 - Lot 17 : le publieur régénère les vues d’architecture et d’outils, figées depuis le 17 décembre. Rendu identique octet pour octet aux premiers fichiers publiés, à partir des mêmes index.
 
-NEXT_ACTION_CURRENT: Transmettre les 23 écarts documentaires à leurs autorités et relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Transmettre les 23 écarts documentaires à leurs autorités et relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-082](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8239717817)
 

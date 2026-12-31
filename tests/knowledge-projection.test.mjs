@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {TECHNICAL_SNAPSHOT_NOTICE,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -857,6 +857,48 @@ test('OSINT #529: code views refuse indexes from two different sources',()=>{
   const out=indexesAt(viewsOrigin),other=JSON.parse(out['CAPABILITY_INDEX.json']);
   other.sourceCommit='c'.repeat(40);
   assert.throws(()=>renderCodeViews({...out,'CAPABILITY_INDEX.json':JSON.stringify(other)}),/CODE_VIEWS_SOURCE_MISMATCH/);
+});
+
+// Last knowledge commit where the relational guide was generated together with its register.
+const relationsOrigin='1f9978fc';
+const guideAt=(ref,name)=>gitRead('git',['show',ref+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:64*1024*1024});
+const blocks=body=>[...body.matchAll(/```mermaid\n([\s\S]*?)```/g)].map(m=>m[1]);
+const prose=body=>body.replace(/```mermaid\n[\s\S]*?```/g,'').replace(/\d+ nœuds · \d+ relations/g,'').replace(/\*\*\d+ nœuds, \d+ relations\*\*/g,'').replaceAll(TECHNICAL_SNAPSHOT_NOTICE,'');
+
+test('OSINT #529: the relational guide reproduces its original views byte for byte',()=>{
+  const first=guideAt(relationsOrigin,'OSINT_RELATIONS.md');
+  const map=renderOsintMermaid(guideAt(relationsOrigin,'EXPERIENCE_PATHS.json'));
+  assert.equal(map.status,'OK');
+  const merged=mergeOsintRelations(first,map);
+  // Only known difference: a later delivery labels the next checkpoint with its real action.
+  const [before,after]=['CP-004 - CP-004 recette et enrichissement / TO_DO',
+    'CP-004 - Recette Discovery native exacte, coordination CI/publisher avec propriétaire, ce / TO_DO'];
+  assert.equal(first.split(before).length,2);
+  assert.ok(merged.replaceAll(TECHNICAL_SNAPSHOT_NOTICE,'')===first.replace(before,after),'guide differs from its first generation');
+});
+
+test('OSINT #529: refreshed guide follows the register, keeps the written text and dates technical counts',async()=>{
+  const old=guideAt(relationsOrigin,'OSINT_RELATIONS.md'),exp=currentExperience();
+  linkMaintenance(exp);
+  const map=renderOsintMermaid(JSON.stringify(exp)),merged=mergeOsintRelations(old,map);
+  assert.equal(prose(merged),prose(old),'written text must survive');
+  assert.ok(merged.includes('**'+map.nodeCount+' nœuds, '+map.edgeCount+' relations**'));
+  assert.equal(merged.split(TECHNICAL_SNAPSHOT_NOTICE).length-1,3);
+  assert.equal(mergeOsintRelations(merged,map),merged,'a second publication changes nothing');
+  // One definition with the reader command.
+  const dir=mkdtempSync(join(tmpdir(),'osint-relations-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),extendReader(readDiscovery('query.mjs')));
+    const reader=(await import(pathToFileURL(join(dir,'query.mjs')).href)).osintRelations(exp);
+    assert.deepEqual(blocks(merged).slice(0,1+reader.views.length),[reader.erDiagram,...reader.views.map(v=>v.mermaid)]);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('OSINT #529: a guide whose sections moved is left untouched, never half refreshed',()=>{
+  const old=guideAt(relationsOrigin,'OSINT_RELATIONS.md'),map=renderOsintMermaid(guideAt(relationsOrigin,'EXPERIENCE_PATHS.json'));
+  assert.equal(mergeOsintRelations(old.replace('## États, méthodes, lots et familles','## Autre titre'),map),null);
+  assert.equal(mergeOsintRelations(old,{status:'FAILED'}),null);
+  assert.equal(mergeOsintRelations(null,map),null);
 });
 
 test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{
