@@ -60,3 +60,12 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Sécurité** : l'authentification passe toujours avant ; l'identifiant reçu n'est pas renvoyé. La session gouvernée n'est pas reprise automatiquement : l'agent appelle `mcp_resume_governed_session`.
 - **Limite** : la reconnexion dépend du client. Elle reste à observer dans claude.ai et ChatGPT après déploiement.
 - **Preuves** : `tests/mcpTransportSession.test.ts` ; essai local avec le serveur réel et le client du SDK : redémarrage, `404`, nouvelle session, 153 outils listés.
+
+## D09 — Le déploiement atteste ses images et contrôle l'espace libre — 31/12/2026
+- **Origine** : le nettoyage de S1 a supprimé des images dont l'identité n'était enregistrée nulle part, et le Governed Deploy construisait sans vérifier le disque.
+- **Décision** : `attestation.json` reçoit `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`. Sous 2 Gio libres dans `/var/lib/docker`, ou si la mesure est illisible, le déploiement s'arrête en phase `capacity`, avant d'avancer le dépôt S1, de construire ou de redémarrer.
+- **Seuil** : une construction complète demande environ 0,5 Go ; le reste protège l'hôte et le retour arrière.
+- **Contrats** : champs ajoutés à la version 2 ; les attestations antérieures restent lisibles, avec `null`. Aucun nouvel effet et aucune suppression.
+- **Rattachement** : AILM-01 (ressources exactes, capacité mesurée). La politique de rétention AILM-04 n'est pas engagée : elle dépend d'AILM-03.
+- **Limite** : l'attestation reste sur S1 et n'est pas encore lue par un outil. Un refus bloque aussi le déploiement d'un correctif : il faut alors libérer de l'espace avec l'accord du propriétaire.
+- **Preuve** : `tests/s1DeployImageIdentity.test.ts` exécute le script réel avec des commandes simulées.
