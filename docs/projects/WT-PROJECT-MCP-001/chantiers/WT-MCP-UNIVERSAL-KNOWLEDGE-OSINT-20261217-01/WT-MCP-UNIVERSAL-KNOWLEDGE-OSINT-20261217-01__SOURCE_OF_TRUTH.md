@@ -199,6 +199,25 @@ Lecture de la projection de b840d29d. Elle déclare chaque dimension INDIVIDUAL_
 
 Le programme observé compte 42 travaux et 107 propositions. La définition #514 contient 37 lots et 159 sous-lots. Ces totaux sont indépendants du programme #529. [Raccordement #235](https://github.com/Patricked-code/MCP/issues/235#issuecomment-8112902494) et [transmission #555](https://github.com/Patricked-code/MCP/issues/555#issuecomment-8109507389) à confronter à la lecture privée autorisée.
 
+### Comparaison des contrats du 31 décembre 2026
+
+Comparaison par empreinte de contrat, plus stricte que le nom. Sources : [définition de #514](https://github.com/Patricked-code/MCP/blob/1368c1399476324595a030bc794f88009eca24de/src/capabilityProduction/definition.json), qui porte 172 outils historiques avec leur empreinte, et le catalogue HTTP publié au commit 8d95004edd9aa31072af22f3e1f5b099d8920ad4.
+
+| Périmètre | Nombre | Constat |
+|---|---|---|
+| Outils historiques de #514 au contrat identique | 170 | Correspondance attestée par nom et empreinte |
+| Outils historiques au contrat modifié | 2 | `mcp_rejoin_continuity` et `mcp_issue_plesk_web_pairing_proof`. Même nom, contrat évolué, à actualiser dans #514 par son propriétaire |
+| Présents dans l’index de #514 sans empreinte | 8 | Livrés après le relevé de #514 : `github_create_issue`, `github_create_release`, `github_delete_branch`, `github_dispatch_workflow`, `github_get_environments`, `github_get_mergeability`, `github_request_review`, `github_update_issue`. Correspondance nominale seulement |
+| Hors index | 66 | Ajoutés entre le 24 et le 29 décembre, après l’index du 2 décembre. Aucune clé MCPWork à inventer |
+
+Origine des 66 outils hors index, établie par le premier commit qui introduit chaque nom dans src : [#580](https://github.com/Patricked-code/MCP/pull/580) 3, [#583](https://github.com/Patricked-code/MCP/pull/583) 2, [#584](https://github.com/Patricked-code/MCP/pull/584) 1, [#586](https://github.com/Patricked-code/MCP/pull/586) 6, [#588](https://github.com/Patricked-code/MCP/pull/588) 7, [#592](https://github.com/Patricked-code/MCP/pull/592) 9, [#593](https://github.com/Patricked-code/MCP/pull/593) 2, [#594](https://github.com/Patricked-code/MCP/pull/594) 3, [#595](https://github.com/Patricked-code/MCP/pull/595) 3, [#596](https://github.com/Patricked-code/MCP/pull/596) 2, [#597](https://github.com/Patricked-code/MCP/pull/597) 1, [#598](https://github.com/Patricked-code/MCP/pull/598) 3, [#599](https://github.com/Patricked-code/MCP/pull/599) 1, [#600](https://github.com/Patricked-code/MCP/pull/600) 3, [#601](https://github.com/Patricked-code/MCP/pull/601) 3, [#606](https://github.com/Patricked-code/MCP/pull/606) 1. Seize autres viennent des commits 49fdbe37 (8) et 22664b26 (8).
+
+Les 2 contrats modifiés et les 74 outils sans empreinte de référence sont la liste exacte à reprendre dans #514. Cette liste ne vaut ni équivalence sémantique, ni raccordement privé à #555.
+
+### Catalogue servi et catalogue publié
+
+Lecture du serveur le 31 décembre 2026 à 00:26 UTC. GitHub, S1 et le service en cours étaient au commit 8d95004edd9aa31072af22f3e1f5b099d8920ad4. Les 246 noms et les 246 empreintes servis sont identiques à la publication du même commit. Empreinte commune du catalogue : e372c8c7c76105637d1381a9f4d8613855699e114aacefdeb849a7a70ee185b5.
+
 <details>
 <summary>Consulter les 246 correspondances nominales</summary>
 

@@ -8,7 +8,8 @@ process.env.S1_KEY_PATH ??= '/tmp/mcp-unit-test-s1-key';
 process.env.S2_HOST ??= '127.0.0.1';
 process.env.S2_KEY_PATH ??= '/tmp/mcp-unit-test-s2-key';
 
-const { recoverMissionFromGithub, applyObservedMissionLiveState, applyNativeTaskReferences } = await import('../src/tools/missionContinuity.js');
+const { recoverMissionFromGithub, applyObservedMissionLiveState, applyNativeTaskReferences,
+  applyProjectRegistryEvidence } = await import('../src/tools/missionContinuity.js');
 
 const SHA='7f0ae4d35daec8d85a430b5280abd16eda6a42c8';
 const P='WT-MCP-REGISTRY-RESOLUTION-20261121-01';
@@ -281,6 +282,29 @@ test('native tasks naming the exact continuity are listed as declared references
   }
   assert.equal(applyNativeTaskReferences(result,[]).nativeTaskReferences.status,'NONE_FOUND');
   assert.equal(applyNativeTaskReferences(result,null).nativeTaskReferences.status,'QUEUE_NOT_OBSERVED');
+});
+
+test('project registry evidence explains the project reservation and never lifts it',()=>{
+  const result={projectUid:'WT-PROJECT-MCP-001',projectId:null,missingAuthorities:['PROJECT_BINDING_NOT_ATTESTED']};
+  const mapping=(repositoryId:string,mappingId:string)=>({mappingId,repositoryId,projectId:'p',projectUid:null,componentRole:null});
+  const project=(projectUid:string)=>({projectId:'x',projectUid});
+  const registry=(projects:{projectId:string;projectUid:string}[],more={})=>({available:true,
+    sourceSchemaVersion:1 as 1|2|null,digest:'d'.repeat(64) as string|null,projects,
+    mappings:[mapping('github:patricked-code/mcp','a'),mapping('github:Patricked-code/Autre','b')],...more});
+  const read=(value:Parameters<typeof applyProjectRegistryEvidence>[1])=>{
+    const x=applyProjectRegistryEvidence(result,value);
+    assert.deepEqual(x.missingAuthorities,['PROJECT_BINDING_NOT_ATTESTED']);
+    assert.equal(x.projectId,null);
+    return x.projectBindingEvidence;
+  };
+  const missing=read(registry([project('CS-AFRICAFUNDS-001')]));
+  assert.equal(missing.status,'PROJECT_RECORD_MISSING');
+  assert.equal(missing.repositoryMappings,1);
+  assert.equal(missing.registrySchemaVersion,1);
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001')])).status,'PROJECT_RECORD_FOUND_NOT_ATTESTED');
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001'),project('WT-PROJECT-MCP-001')])).status,'PROJECT_RECORD_AMBIGUOUS');
+  assert.equal(read(registry([project('WT-PROJECT-MCP-001')],{available:false})).status,'REGISTRY_NOT_OBSERVED');
+  assert.equal(read(null).status,'REGISTRY_NOT_OBSERVED');
 });
 
 test('scoped SUIVI current action takes precedence over an older checkpoint declaration',async()=>{
