@@ -2,13 +2,21 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
+
+- [#685](https://github.com/Patricked-code/MCP/pull/685) fusionnée, commit 815bbb86c8666776c256edda70d3071038419652, déployée. Tests A à F reconnus sur la publication 916a149b, requêtes témoins sans rattachement.
+- [#682](https://github.com/Patricked-code/MCP/pull/682) fusionnée, commit c170d858fa46cbea789b154f739db6295b232d10, déployée. Bilan des sections 21 à 36 : 8 couvertes, 8 partielles.
+- Test G : les fonctions du chantier manquaient dans l’index, limité à TypeScript. Le publieur les ajoute à partir des scripts et du lecteur. À vérifier sur la publication réelle avant de changer le statut de la section 35.
+
+NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-089](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246637445)
 
 - Connecteur MCP relu : GitHub, S1 et runtime sur ebbb28b8c58f6208613228ff2eb4bbec3bf7363f. Rejoin retrouve CP-088 et TASK-20261227-001. Réserves de projet, CUG et tâche maintenues.
 - [#678](https://github.com/Patricked-code/MCP/pull/678) fusionnée, commit c7fb94b34569ac8d32102331ffd004287c4c5efc. La reprise publiée pointe bien vers le dernier checkpoint titré.
 - Tests de reconstruction A à G rejoués avec une requête témoin. L’identifiant du chantier sortait aussi pour une requête inventée : le succès annoncé pour D, E et F n’était pas démontré. Le lecteur reconnaît maintenant un checkpoint complet, une PR livrée et son commit. Détail dans [DOCUMENT_AUTHORITIES](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
 
-NEXT_ACTION_CURRENT: Vérifier les points d’entrée sur la publication réelle. Relire la PR #682, bilan des sections 21 à 36. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier les points d’entrée sur la publication réelle. Relire la PR #682, bilan des sections 21 à 36. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-087](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245597485)
 
