@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -14,17 +14,19 @@ async function command():Promise<string>{
   await collectBackupStore('s1',async(_host,value)=>{seen=value;return {stdout:'',stderr:'',code:1};},()=>1);
   return seen;
 }
-/** Runs the real command on real files; only the root folder is replaced. */
-async function runOn(files:[name:string,bytes:number,mtime:number][]){
-  const root=mkdtempSync(join(tmpdir(),'ailm-backup-'));
+/** Runs the real command on real files; only Plesk's configuration file is replaced. */
+async function runOn(files:[name:string,bytes:number,mtime:number][],options:{conf?:(root:string)=>string;arrange?:(root:string,base:string)=>void}={}){
+  const base=mkdtempSync(join(tmpdir(),'ailm-backup-')),root=join(base,'dumps');
   try{
+    mkdirSync(root);writeFileSync(join(base,'psa.conf'),(options.conf??(dir=>`# DUMP_D /old\nDUMP_D ${dir}\n`))(root));
+    options.arrange?.(root,base);
     for(const [name,bytes,mtime] of files){
       mkdirSync(dirname(join(root,name)),{recursive:true});
       writeFileSync(join(root,name),Buffer.alloc(bytes));utimesSync(join(root,name),mtime,mtime);
     }
-    const run=spawnSync('bash',['-c',(await command()).replaceAll('/var/lib/psa/dumps',root)],{encoding:'utf8'});
+    const run=spawnSync('bash',['-c',(await command()).replaceAll('/etc/psa/psa.conf',join(base,'psa.conf'))],{encoding:'utf8'});
     return {stdout:run.stdout,stderr:run.stderr,code:run.status};
-  }finally{rmSync(root,{recursive:true,force:true});}
+  }finally{rmSync(base,{recursive:true,force:true});}
 }
 test('Backup store separates site archives from Plesk housekeeping, including zstd archives',async()=>{
   const now=20_000*DAY;
@@ -41,12 +43,12 @@ test('Backup store separates site archives from Plesk housekeeping, including zs
   const result=parseBackupStore(run.stdout,now*1000);
   assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
   assert.deepEqual(result.categories,{
-    contentArchives:{files:3,bytes:175,newestAt:new Date((now-3*DAY)*1000).toISOString(),oldestAt:new Date((now-5*DAY)*1000).toISOString()},
-    pleskDatabaseDaily:{files:2,bytes:30,newestAt:new Date((now-DAY)*1000).toISOString(),oldestAt:new Date((now-2*DAY)*1000).toISOString()},
-    pleskDatabaseUpgrade:{files:2,bytes:11,newestAt:new Date((now-8*DAY)*1000).toISOString(),oldestAt:new Date((now-9*DAY)*1000).toISOString()},
-    pleskSkeleton:{files:1,bytes:7,newestAt:new Date((now-DAY)*1000).toISOString(),oldestAt:new Date((now-DAY)*1000).toISOString()},
-    metadata:{files:1,bytes:3,newestAt:new Date((now-DAY)*1000).toISOString(),oldestAt:new Date((now-DAY)*1000).toISOString()},
-    other:{files:1,bytes:0,newestAt:new Date(now*1000).toISOString(),oldestAt:new Date(now*1000).toISOString()}
+    candidateArchives:{files:3,logicalBytes:175,newestModifiedAt:new Date((now-3*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-5*DAY)*1000).toISOString()},
+    pleskDatabaseDaily:{files:2,logicalBytes:30,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-2*DAY)*1000).toISOString()},
+    pleskDatabaseUpgrade:{files:2,logicalBytes:11,newestModifiedAt:new Date((now-8*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-9*DAY)*1000).toISOString()},
+    pleskSkeleton:{files:1,logicalBytes:7,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
+    metadata:{files:1,logicalBytes:3,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
+    other:{files:1,logicalBytes:0,newestModifiedAt:new Date(now*1000).toISOString(),oldestModifiedAt:new Date(now*1000).toISOString()}
   });
   assert.equal(result.restorable,'NOT_VERIFIED');assert.equal(result.deletionAllowed,false);
 });
@@ -54,20 +56,44 @@ test('An empty store is an observation, not a failure and not a backup',async()=
   const run=await runOn([]);
   const result=parseBackupStore(run.stdout,1);
   assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
-  assert.deepEqual(result.categories.contentArchives,{files:0,bytes:0,newestAt:null,oldestAt:null});
+  assert.deepEqual(result.categories.candidateArchives,{files:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null});
 });
-test('A missing folder is a failed measure, never an empty store',async()=>{
-  const real=await command();
-  const run=spawnSync('bash',['-c',real.replaceAll('/var/lib/psa/dumps','/nonexistent-ailm')],{encoding:'utf8'});
-  assert.notEqual(run.status,0);
-  const result=await collectBackupStore('s1',async()=>({stdout:run.stdout,stderr:run.stderr,code:run.status??1}),()=>1);
-  assert.deepEqual(result,{status:'UNVERIFIED',reason:'BACKUP_STORE_UNAVAILABLE',writesPerformed:false});
+test('File names with tabs or line breaks cannot change the figures',async()=>{
+  const now=20_000*DAY;
+  const run=await runOn([['a\tb.tgz',5,now],['line\nbreak.tar.gz',6,now],['x\ncandidateArchives\t9\t9\t9\t9\nEND\t0\t0\tPLESK_DEFAULT\n',7,now],
+    ['folder\n\t/mysql.daily.dump.0.gz',8,now]]);
+  const result=parseBackupStore(run.stdout,1);
+  assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
+  assert.deepEqual([result.categories.candidateArchives.files,result.categories.candidateArchives.logicalBytes],[2,11]);
+  assert.deepEqual([result.categories.pleskDatabaseDaily.files,result.categories.other.files],[1,1]);
+});
+test('The configured Plesk folder is read, even behind a link, and skipped links are counted',async()=>{
+  const result=parseBackupStore((await runOn([],{
+    conf:root=>`DUMP_D\t${root}-link\n`,
+    arrange:(root,base)=>{
+      writeFileSync(join(root,'site.tgz'),'x');symlinkSync(root,root+'-link');
+      symlinkSync(base,join(root,'elsewhere'));
+    }
+  })).stdout,1);
+  assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
+  assert.equal(result.categories.candidateArchives.files,1);
+  assert.equal(result.folder,'PLESK_CUSTOM');
+  assert.equal(result.skippedEntries,1);
+});
+test('A missing, repeated or unusable folder setting is a failed measure, never an empty store',async()=>{
+  for(const conf of [()=>'',()=>'DUMP_D relative\n',()=>'DUMP_D /nonexistent-ailm\n',(root:string)=>`DUMP_D ${root}\nDUMP_D ${root}\n`,(root:string)=>`DUMP_D ${root} extra\n`]){
+    const run=await runOn([],{conf});
+    assert.notEqual(run.code,0,conf('ROOT'));
+    assert.deepEqual(await collectBackupStore('s1',async()=>({...run,code:run.code??1}),()=>1),
+      {status:'UNVERIFIED',reason:'BACKUP_STORE_UNAVAILABLE',writesPerformed:false});
+  }
 });
 test('Backup store refuses truncated, repeated, unknown or inconsistent rows',()=>{
-  const ok='contentArchives\t1\t5\t10\t9\n';
-  assert.equal(parseBackupStore(ok+'END\t0\n',1).status,'OBSERVED');
-  for(const value of ['',ok,ok+ok+'END\t0\n','surprise\t1\t5\t10\t9\nEND\t0\n','contentArchives\t1\t5\t9\t10\nEND\t0\n',
-    'contentArchives\t0\t5\t10\t9\nEND\t0\n','contentArchives\t1\t-5\t10\t9\nEND\t0\n',ok+'END\t2\n',ok+'END\t0\nextra\n'])
+  const ok='candidateArchives\t1\t5\t10\t9\n',end='END\t0\t0\tPLESK_DEFAULT\n';
+  assert.equal(parseBackupStore(ok+end,1).status,'OBSERVED');
+  for(const value of ['',ok,ok+ok+end,'surprise\t1\t5\t10\t9\n'+end,'candidateArchives\t1\t5\t9\t10\n'+end,
+    'candidateArchives\t0\t5\t10\t9\n'+end,'candidateArchives\t1\t-5\t10\t9\n'+end,ok+'END\t2\t0\tPLESK_DEFAULT\n',
+    ok+'END\t0\tx\tPLESK_DEFAULT\n',ok+'END\t0\t0\t/some/path\n',ok+end+'extra\n'])
     assert.equal(parseBackupStore(value,1).status,'UNVERIFIED',JSON.stringify(value));
 });
 test('Backup store uses one fixed command accepted by the shared read-only policy',async()=>{
@@ -81,7 +107,7 @@ test('AILM reports the backup store per host for audit only and hides probe erro
     async(host,target,kind)=>({host,target,kind,status:'UNVERIFIED',reason:'PROBE_UNAVAILABLE',writesPerformed:false}),
     async()=>null,()=>1000,undefined,undefined,undefined,undefined,undefined,undefined,async host=>{
       seen.push(host);if(host==='s2')throw Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_79');
-      return parseBackupStore('END\t0\n',1);
+      return parseBackupStore('END\t0\t0\tPLESK_DEFAULT\n',1);
     });
   await run('all','status');assert.deepEqual(seen,[]);
   const result=await run('all','audit');

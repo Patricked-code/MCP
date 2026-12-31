@@ -3,7 +3,7 @@
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
 
 - Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.
-- Candidat : `backupStore` sépare les archives de contenu, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
+- Candidat : `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
 - Les volumes Docker sont déjà mesurés par `dockerStorage` : aucun sur S1, 6 sur S2 (4,83 Go).
 - **NEXT_ACTION** : revue et décision du propriétaire, puis audit en direct pour savoir si S1 et S2 ont des archives de sites récentes.
 
