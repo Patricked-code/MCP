@@ -237,6 +237,27 @@ async function generate(root,output,preview=false){
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
+export const TECHNICAL_SNAPSHOT_NOTICE='> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.\n\n';
+// Refresh the register views inside the guide. Written text stays; a missing section leaves the guide untouched.
+export function mergeOsintRelations(existing,map){
+  if(typeof existing!=='string'||map?.status!=='OK')return null;
+  const counts=/(\[OSINT_RELATIONS\.mmd\][^\n]*?\*\*)\d+ nœuds, \d+ relations(\*\*)/;
+  if(!counts.test(existing))return null;
+  let text=existing.replace(counts,(_,a,b)=>a+map.nodeCount+' nœuds, '+map.edgeCount+' relations'+b);
+  const replace=(heading,pattern,body)=>{
+    const at=text.indexOf('\n## '+heading);if(at<0)return false;
+    const start=text.indexOf('\n',at+1)+1,next=text.indexOf('\n## ',start),end=next<0?text.length:next+1;
+    const section=text.slice(start,end);if(!pattern.test(section))return false;
+    text=text.slice(0,start)+section.replace(pattern,()=>body)+text.slice(end);return true;
+  };
+  if(!replace('Modèle relationnel — ',/```mermaid\nerDiagram\n[\s\S]*?```/,'```mermaid\n'+map.erDiagram+'```'))return null;
+  for(const v of map.views)if(!replace(v.name+'\n',/\d+ nœuds · \d+ relations\n\n```mermaid\n[\s\S]*?```/,v.nodes+' nœuds · '+v.edges+' relations\n\n```mermaid\n'+v.mermaid+'```'))return null;
+  for(const heading of ['Distribution des entités techniques','Relations qualifiées','Vues ciblées du maillage technique']){
+    const mark='\n## '+heading+'\n\n';if(!text.includes(mark))return null;
+    if(!text.includes(mark+TECHNICAL_SNAPSHOT_NOTICE))text=text.replace(mark,()=>mark+TECHNICAL_SNAPSHOT_NOTICE);
+  }
+  return text;
+}
 // Two readable views of the published indexes. Same graphs as `query.mjs views`.
 export function renderCodeViews(out){
   const a=JSON.parse(out['ARCHITECTURE_INDEX.json']),c=JSON.parse(out['CAPABILITY_INDEX.json']),head=a.sourceCommit;
@@ -324,7 +345,20 @@ export function renderOsintMermaid(experienceJson){
     const allNodes=[...nodes.values()],allEdges=[...edges.values()];
     const safe=s=>String(s).replace(/[&"<>[\]{}|`\\\r\n]/g," ").replace(/\s+/g," ").trim().slice(0,240);
     const mermaidFmt=(ns,es)=>{const index=new Map(ns.map((n,i)=>[n.id,"N"+(i+1)]));const lines=["flowchart TD"];for(const n of ns)lines.push(`  ${index.get(n.id)}["${safe(n.id.startsWith(root+"-")?n.id.slice(root.length+1):n.id)} - ${safe(n.label)}${n.status?" / "+safe(n.status):""}"]`);for(const x of es)lines.push(`  ${index.get(x.from)} -->|${safe(x.relation)}| ${index.get(x.to)}`);return lines.join("\n")+"\n"};
-    return {status:'OK',mermaid:mermaidFmt(allNodes,allEdges),nodeCount:allNodes.length,edgeCount:allEdges.length};
+    // Same thematic views and entity model as `query.mjs relations`.
+    const subset=(name,kinds,filter=()=>true)=>{const ns=allNodes.filter(n=>kinds.includes(n.kind)&&filter(n)),ids=new Set(ns.map(n=>n.id)),es=allEdges.filter(x=>ids.has(x.from)&&ids.has(x.to));return {name,nodes:ns.length,edges:es.length,mermaid:mermaidFmt(ns,es)};};
+    const views=[
+      subset("Mandat, objectifs, orientations, décisions et instructions",["project","chantier","objective","direction","decision","instruction","message","axis","lot"]),
+      subset("Plans, travaux, livrables, risques et validations",["chantier","axis","lot","plan","work","deliverable","validation","risk","checkpoint"]),
+      subset("États, méthodes, lots et familles",["chantier","state","method","lot","family"]),
+      subset("Continuité chronologique, commits et prompt",["project","chantier","checkpoint","checkpoint_plan","commit","prompt","issue"],n=>n.kind!=="issue"||[issue(529),issue(441)].includes(n.id)),
+      subset("Sources, points d'entrée et méthodes",["chantier","source","entry","method"]),
+      ...[0,1,2,3].map(n=>{const ids=new Set(exp.issues.slice(n*40,(n+1)*40).map(i=>issue(i.number)));return subset("Issues historiques — tranche "+(n+1),["chantier","issue","method"],x=>x.kind!=="issue"||ids.has(x.id));})
+    ];
+    const er=["erDiagram"];
+    for(const table of g.tables??[]){er.push("  "+table.name+" {");for(const field of table.fields??[])er.push("    "+(field.type==="reference"?"string":field.type.replace("?","").replace("text","string"))+" "+field.field+(field.primaryKey&&field.foreignKey?" PK, FK":field.primaryKey?" PK":field.foreignKey?" FK":""));er.push("  }");}
+    for(const table of g.tables??[])for(const field of table.fields??[])if(field.foreignKey)er.push("  "+field.foreignKey+" "+(field.nullable?"|o":"||")+"--o{ "+table.name+' : "'+field.field+'"');
+    return {status:'OK',mermaid:mermaidFmt(allNodes,allEdges),nodeCount:allNodes.length,edgeCount:allEdges.length,views,erDiagram:er.join("\n")+"\n"};
   }catch(e){return {status:'FAILED',reason:e.message||'UNKNOWN'};}
 }
 export function enrichExperienceLots(exp){
@@ -563,6 +597,10 @@ async function publish(output){
   if(readmeResult){if(readmeBlob&&SHA.test(readmeBlob.sha)){try{const raw=await api('/git/blobs/'+readmeBlob.sha);if(raw.content){const prev=Buffer.from(raw.content,'base64').toString('utf8');out['discovery/README.md']=mergeDiscoveryReadme(prev,readmeResult);}}catch(e){out['discovery/README.md']=readmeResult;console.error('README_MERGE_FAILED',e.message||'UNKNOWN');}}else out['discovery/README.md']=readmeResult;}
   // Patch discovery engine and tests to stay in sync with publisher-generated content
   const patchBlob=async(path)=>{const b=prevTree.tree?.find(e=>e.path===path);if(!b||!SHA.test(b.sha))return null;try{const r=await api('/git/blobs/'+b.sha);return r.content?Buffer.from(r.content,'base64').toString('utf8'):null;}catch{return null;}};
+  if(mermaidResult.status==='OK'){
+    const guide=mergeOsintRelations(await patchBlob('knowledge/discovery/OSINT_RELATIONS.md'),mermaidResult);
+    if(guide)out['discovery/OSINT_RELATIONS.md']=guide;else console.error('OSINT_RELATIONS_GUIDE_NOT_REFRESHED');
+  }
   const queryJs=await patchBlob('knowledge/discovery/query.mjs');
   if(queryJs&&mermaidResult.status==='OK'){const exp=out['discovery/EXPERIENCE_PATHS.json']?JSON.parse(out['discovery/EXPERIENCE_PATHS.json']):null;const r=exp?.framework?.identityAndTracking;if(r?.resume){const cpLabel=(r.resume.nextAction||'').slice(0,80)||'Prochain checkpoint';const cpStatus=r.resume.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'?'PENDING':'TO_DO';let p=queryJs.replace(/"CP-004 recette et enrichissement"/g,JSON.stringify(cpLabel));const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');p=p.replace(new RegExp(esc(JSON.stringify(cpLabel))+',"(?:TO_DO|PENDING)"'),JSON.stringify(cpLabel)+',"'+cpStatus+'"');if(p!==queryJs){out['discovery/query.mjs']=p;console.log('QUERY_MJS_CHECKPOINT_LABEL_PATCHED');}}}
   if(mermaidResult.status==='OK'&&JSON.parse(out['discovery/EXPERIENCE_PATHS.json']).framework?.identityAndTracking?.relationalModel?.additionalCoverage){
