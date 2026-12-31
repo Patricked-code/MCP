@@ -94,7 +94,7 @@ Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les 
 
 **Portée** : reconnaissance par le nom seulement. Ces chiffres ne prouvent ni qu'une sauvegarde est complète, ni que chaque site est couvert, ni qu'une restauration fonctionne. Les archives comptées sont sur l'hôte qu'elles protègent ; leur copie externe n'est pas attestée ici. Un résultat à zéro ne vaudrait que pour ce dossier.
 
-**Écart** : l'étape `finalize-documentation` de ce déploiement a échoué (`G1_MERGE_UNVERIFIED`, code qui masque la cause). La correction automatique #681 reste ouverte, CI verte ; elle ne relève pas d'AILM et n'a pas été fusionnée ici.
+**Écart, hors AILM** : `finalize-documentation` a échoué (`G1_MERGE_UNVERIFIED`, cause masquée) et #681 est restée ouverte. La fermeture automatique des corrections périmées ne fonctionne pas : son filtre GitHub exige un nom de branche complet. Analyse transmise au chantier responsable ([8246978293](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8246978293)).
 
 `TASK-20261127-001` est BLOCKED sur `FREEBOX_PRIVATE_CONFIGURATION_REQUIRED` : c'est la seule mesure d'AILM-01 encore absente.
 
