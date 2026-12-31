@@ -15,7 +15,10 @@ const NEW_IMAGE = `sha256:${'2'.repeat(64)}`;
 const GIB = 1024 ** 3;
 
 /** Runs the real worker in a temporary root; only docker, git, curl, df and sleep are replaced. */
-function runWorker(options: { availableBytes: string; healthCode?: string }) {
+function runWorker(options: {
+  availableBytes: string; healthCode?: string; inodes?: string; dfExit?: number;
+  dockerRoot?: string; previousImage?: string; restoredImage?: string;
+}) {
   const root = mkdtempSync(join(tmpdir(), 'mcp-s1-worker-'));
   const bin = join(root, 'bin');
   const app = join(root, 'app');
@@ -26,9 +29,10 @@ function runWorker(options: { availableBytes: string; healthCode?: string }) {
     chmodSync(join(bin, name), 0o755);
   };
   stub('docker', `case "$*" in
-  *"{{.Image}}"*) if [ -f '${root}/started' ]; then echo '${NEW_IMAGE}'; else echo '${PREVIOUS_IMAGE}'; fi ;;
+  *"{{.Image}}"*) if [ -f '${root}/started' ]; then echo '${NEW_IMAGE}'; elif [ -f '${root}/restored' ]; then echo '${options.restoredImage ?? PREVIOUS_IMAGE}'; else echo '${options.previousImage ?? PREVIOUS_IMAGE}'; fi ;;
+  "info --format {{.DockerRootDir}}") echo '${options.dockerRoot ?? '/data/docker'}' ;;
   *"image.revision"*) echo '${SHA}' ;;
-  "compose up"*) case "$MCP_IMAGE_REF" in *:deploy-*) touch '${root}/started' ;; *) rm -f '${root}/started' ;; esac ;;
+  "compose up"*) case "$MCP_IMAGE_REF" in *:deploy-*) touch '${root}/started' ;; *) rm -f '${root}/started'; touch '${root}/restored' ;; esac ;;
 esac`);
   stub('git', `case "$*" in
   "branch --show-current") echo main ;;
@@ -39,7 +43,12 @@ esac`);
   "merge --ff-only"*) touch '${root}/merged' ;;
 esac`);
   stub('curl', `case "$*" in *"/mcp"*) printf 401 ;; *"/health"*) if [ -f '${root}/started' ]; then printf '${options.healthCode ?? '200'}'; else printf 200; fi ;; *) printf 200 ;; esac`);
-  stub('df', `printf 'Avail\\n${options.availableBytes}\\n'`);
+  // Three paths are measured; the middle one is the tightest.
+  stub('df', `case "$*" in
+  *iavail*) printf 'IFree\\n9000000\\n${options.inodes ?? '3000000'}\\n9000000\\n' ;;
+  *) printf 'Avail\\n99999999999999\\n${options.availableBytes}\\n99999999999999\\n' ;;
+esac
+exit ${options.dfExit ?? 0}`);
   stub('sleep', '');
   try {
     const script = buildS1DeployWorkerScript(JOB_ID, SHA)
@@ -101,6 +110,47 @@ test('AILM-01: an unreadable free space measure is refused, never assumed', () =
   assert.doesNotMatch(run.calls, /docker compose/);
 });
 
+test('AILM-01: the real Docker folder, the checkout and the job folder are all measured', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB) });
+  assert.match(run.calls, /^df .*avail.* \/data\/docker \S+\/app \S+\/deploy$/m);
+  assert.equal(run.attestation.availableInodesBeforeBuild, 3_000_000);
+});
+
+test('AILM-01: a failing df is refused even when it printed a usable figure', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB), dfExit: 1 });
+  assert.equal(run.code, 1);
+  assert.equal(run.attestation.phase, 'capacity');
+  assert.equal(run.merged, false);
+});
+
+test('AILM-01: an unusable Docker folder is refused', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB), dockerRoot: 'relative' });
+  assert.equal(run.attestation.phase, 'capacity');
+  assert.equal(run.merged, false);
+});
+
+test('AILM-01: too few free inodes stop the deployment, exactly the reserve is enough', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB), inodes: '49999' });
+  assert.equal(run.attestation.phase, 'capacity');
+  assert.equal(run.attestation.availableInodesBeforeBuild, 49_999);
+  assert.equal(run.merged, false);
+  assert.equal(runWorker({ availableBytes: String(20 * GIB), inodes: '50000' }).code, 0);
+});
+
+test('AILM-01: an invalid previous image identity is refused before it is tagged for rollback', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB), previousImage: 'latest' });
+  assert.equal(run.code, 1);
+  assert.equal(run.attestation.phase, 'preflight');
+  assert.equal(run.attestation.previousImageId, null);
+  assert.doesNotMatch(run.calls, /docker image tag/);
+});
+
+test('AILM-01: a rollback that does not run the previous image is reported as failed', () => {
+  const run = runWorker({ availableBytes: String(20 * GIB), healthCode: '500', restoredImage: NEW_IMAGE });
+  assert.equal(run.attestation.rollbackStatus, 'failed');
+  assert.equal(run.attestation.runtimeImageId, NEW_IMAGE);
+});
+
 test('AILM-01: attestations written before this field stay readable, malformed ones are refused', () => {
   const base = {
     schema_version: 2, attestation_id: `s1-deploy-${JOB_ID}`, job_id: JOB_ID, requested_sha: SHA,
@@ -114,7 +164,9 @@ test('AILM-01: attestations written before this field stay readable, malformed o
   assert.equal(old.previousImageId, null);
   assert.equal(old.runtimeImageId, null);
   assert.equal(old.availableBytesBeforeBuild, null);
+  assert.equal(old.availableInodesBeforeBuild, null);
   assert.throws(() => parse({ previous_image_id: 'latest' }), /deploy_attestation_previous_image_invalid/);
   assert.throws(() => parse({ runtime_image_id: 42 }), /deploy_attestation_runtime_image_invalid/);
   assert.throws(() => parse({ available_bytes_before_build: -1 }), /deploy_attestation_available_bytes_invalid/);
+  assert.throws(() => parse({ available_inodes_before_build: 1.5 }), /deploy_attestation_available_inodes_invalid/);
 });

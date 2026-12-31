@@ -3,7 +3,8 @@
 ## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, candidat non déployé)
 
 - Governed Deploy : l'attestation S1 ajoute `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`.
-- Governed Deploy : nouvelle phase `capacity`. Sous 2 Gio libres, ou sans mesure lisible, le déploiement s'arrête avant d'avancer le dépôt, de construire ou de redémarrer.
+- Governed Deploy : un retour arrière n'est déclaré réussi que si l'image précédente tourne réellement.
+- Governed Deploy : nouvelle phase `capacity`. Sous 2 Gio ou 50 000 inodes libres (dossier réel de Docker, dépôt, déploiements), ou sans mesure lisible, le déploiement s'arrête avant d'avancer le dépôt, de construire ou de redémarrer.
 
 ## 2026-12-30 — AILM-01 : inventaire et stockage Docker (#492, déployé le 31/12 par #657)
 

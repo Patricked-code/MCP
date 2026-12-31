@@ -4,7 +4,7 @@
 
 - `main` `8d95004`, déploiement gouverné réussi. Inventaire Docker `OBSERVED` sur S1 et S2 ; S1 à 68 %, 25,4 Go libres. Le déploiement suivant n'a pris que 90 Ko.
 - Rejoin trouve `WT-MCP-AILM-20261127-01`. La session MCP de Claude Code se rétablit seule après un redémarrage.
-- Candidat D09 : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio libres. Aucune suppression.
+- Candidat D09 : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
 - `TASK-20261127-001` reste en cours : la capacité Freebox n'est pas observée. Aucun lot AILM certifié.
 - **NEXT_ACTION** : décision du propriétaire sur la PR D09, puis inventaire des volumes et des sauvegardes.
 

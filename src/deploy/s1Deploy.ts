@@ -4,9 +4,10 @@ const DEPLOY_JOBS_ROOT = `${DEPLOY_ROOT}/jobs`;
 const DEPLOY_LOCK_FILE = `${DEPLOY_ROOT}/deploy.lock`;
 const MCP_CONTAINER = 'wealthtech_mcp_ssh_bridge';
 const MCP_SERVICE = 'wealthtech-mcp-ssh-bridge';
-const DOCKER_STORAGE = '/var/lib/docker';
-/** A cold build adds about 0.5 GB of layers; the rest keeps the host and a rollback working. */
+/** Empirical floors, not a rollback guarantee: a cold build added about 0.5 GB of layers,
+ * a warm one 125 MB and 8,492 inodes. The rollback itself reuses an image already present. */
 const MIN_AVAILABLE_BYTES = 2 * 1024 ** 3;
+const MIN_AVAILABLE_INODES = 50_000;
 const REQUIRED_BRANCH = 'main';
 const REQUIRED_FETCH_REMOTE = 'git@github.com-mcp-patricked-ro:Patricked-code/MCP.git';
 const REQUIRED_PUSH_REMOTE = 'disabled://mcp-s1-read-only';
@@ -58,6 +59,7 @@ export interface S1DeployAttestation {
   previousImageId: string | null;
   runtimeImageId: string | null;
   availableBytesBeforeBuild: number | null;
+  availableInodesBeforeBuild: number | null;
   endedAt: string;
 }
 
@@ -159,6 +161,7 @@ ROLLBACK_REF="wealthtech-mcp-ssh-bridge:rollback-$JOB_ID"
 PREVIOUS_GIT_SHA=""
 PREVIOUS_IMAGE_ID=""
 AVAILABLE_BYTES_JSON="null"
+AVAILABLE_INODES_JSON="null"
 RUNTIME_REVISION=""
 ROLLBACK_STATUS="not_needed"
 HEALTH_OK="false"
@@ -183,6 +186,15 @@ image_id_or_empty() {
   if [[ "$1" =~ ^sha256:[0-9a-f]{64}$ ]]; then printf '%s' "$1"; fi
 }
 
+# Smallest free figure over every folder a deployment writes to; fails on any unreadable one.
+smallest_free() {
+  df --output="$1" -B1 "$DOCKER_ROOT" "$MCP_ROOT" "$DEPLOY_ROOT" | awk '
+    NR == 1 { next }
+    $1 !~ /^[0-9]+$/ || length($1) > 15 { bad = 1; next }
+    { if (rows++ == 0 || $1 + 0 < min) min = $1 + 0 }
+    END { if (bad || rows != 3) exit 1; printf "%.0f", min }'
+}
+
 write_attestation() {
   local result="$1"
   local phase="$2"
@@ -193,8 +205,8 @@ write_attestation() {
     runtime_image_id="$(docker inspect --type container --format '{{.Image}}' "$CONTAINER" 2>/dev/null || true)"
   fi
   ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  printf '{\\n  "schema_version": 2,\\n  "attestation_id": "%s",\\n  "job_id": "%s",\\n  "requested_sha": "%s",\\n  "previous_git_sha": "%s",\\n  "runtime_revision": "%s",\\n  "result": "%s",\\n  "phase": "%s",\\n  "rollback_status": "%s",\\n  "health_ok": %s,\\n  "oauth_ok": %s,\\n  "mcp_auth_ok": %s,\\n  "admission_kind": "%s",\\n  "ci_run_id": %s,\\n  "ci_head_sha": %s,\\n  "ci_conclusion": %s,\\n  "previous_image_id": "%s",\\n  "runtime_image_id": "%s",\\n  "available_bytes_before_build": %s,\\n  "ended_at": "%s"\\n}\\n' \
-    "$ATTESTATION_ID" "$JOB_ID" "$REQUESTED_SHA" "$PREVIOUS_GIT_SHA" "$RUNTIME_REVISION" "$result" "$phase" "$ROLLBACK_STATUS" "$HEALTH_OK" "$OAUTH_OK" "$MCP_AUTH_OK" "$ADMISSION_KIND" "$CI_RUN_ID_JSON" "$CI_HEAD_SHA_JSON" "$CI_CONCLUSION_JSON" "$(image_id_or_empty "$PREVIOUS_IMAGE_ID")" "$(image_id_or_empty "$runtime_image_id")" "$AVAILABLE_BYTES_JSON" "$ended_at" \
+  printf '{\\n  "schema_version": 2,\\n  "attestation_id": "%s",\\n  "job_id": "%s",\\n  "requested_sha": "%s",\\n  "previous_git_sha": "%s",\\n  "runtime_revision": "%s",\\n  "result": "%s",\\n  "phase": "%s",\\n  "rollback_status": "%s",\\n  "health_ok": %s,\\n  "oauth_ok": %s,\\n  "mcp_auth_ok": %s,\\n  "admission_kind": "%s",\\n  "ci_run_id": %s,\\n  "ci_head_sha": %s,\\n  "ci_conclusion": %s,\\n  "previous_image_id": "%s",\\n  "runtime_image_id": "%s",\\n  "available_bytes_before_build": %s,\\n  "available_inodes_before_build": %s,\\n  "ended_at": "%s"\\n}\\n' \
+    "$ATTESTATION_ID" "$JOB_ID" "$REQUESTED_SHA" "$PREVIOUS_GIT_SHA" "$RUNTIME_REVISION" "$result" "$phase" "$ROLLBACK_STATUS" "$HEALTH_OK" "$OAUTH_OK" "$MCP_AUTH_OK" "$ADMISSION_KIND" "$CI_RUN_ID_JSON" "$CI_HEAD_SHA_JSON" "$CI_CONCLUSION_JSON" "$(image_id_or_empty "$PREVIOUS_IMAGE_ID")" "$(image_id_or_empty "$runtime_image_id")" "$AVAILABLE_BYTES_JSON" "$AVAILABLE_INODES_JSON" "$ended_at" \
     > "$JOB_DIR/attestation.json.tmp"
   chmod 600 "$JOB_DIR/attestation.json.tmp"
   mv "$JOB_DIR/attestation.json.tmp" "$JOB_DIR/attestation.json"
@@ -243,6 +255,10 @@ rollback_runtime() {
     ROLLBACK_STATUS="failed"
     return 1
   fi
+  if [ "$(docker inspect --type container --format '{{.Image}}' "$CONTAINER" 2>/dev/null)" != "$PREVIOUS_IMAGE_ID" ]; then
+    ROLLBACK_STATUS="failed"
+    return 1
+  fi
   ROLLBACK_STATUS="succeeded"
   return 0
 }
@@ -281,13 +297,17 @@ FETCHED_SHA="$(git rev-parse FETCH_HEAD)"
 if ! git merge-base --is-ancestor "$PREVIOUS_GIT_SHA" "$REQUESTED_SHA"; then fail_deploy fast_forward; fi
 
 PREVIOUS_IMAGE_ID="$(docker inspect --type container --format '{{.Image}}' "$CONTAINER")" || fail_deploy preflight
-[ -n "$PREVIOUS_IMAGE_ID" ] || fail_deploy preflight
+[ -n "$(image_id_or_empty "$PREVIOUS_IMAGE_ID")" ] || fail_deploy preflight
 
 write_status running capacity
-AVAILABLE_BYTES="$(df --output=avail -B1 ${shellQuote(DOCKER_STORAGE)} | tail -n 1 | tr -d ' ')" || fail_deploy capacity
-[[ "$AVAILABLE_BYTES" =~ ^[0-9]{1,15}$ ]] || fail_deploy capacity
+DOCKER_ROOT="$(docker info --format '{{.DockerRootDir}}' 2>/dev/null)" || fail_deploy capacity
+[[ "$DOCKER_ROOT" = /* ]] || fail_deploy capacity
+AVAILABLE_BYTES="$(smallest_free avail)" || fail_deploy capacity
 AVAILABLE_BYTES_JSON="$AVAILABLE_BYTES"
+AVAILABLE_INODES="$(smallest_free iavail)" || fail_deploy capacity
+AVAILABLE_INODES_JSON="$AVAILABLE_INODES"
 [ "$AVAILABLE_BYTES" -ge ${MIN_AVAILABLE_BYTES} ] || fail_deploy capacity
+[ "$AVAILABLE_INODES" -ge ${MIN_AVAILABLE_INODES} ] || fail_deploy capacity
 
 if ! docker image tag "$PREVIOUS_IMAGE_ID" "$ROLLBACK_REF"; then fail_deploy preflight; fi
 
@@ -438,7 +458,7 @@ function nullableImageId(value: unknown, errorCode: string): string | null {
   return value;
 }
 
-function nullableBytes(value: unknown, errorCode: string): number | null {
+function nullableCount(value: unknown, errorCode: string): number | null {
   if (value === null || value === undefined) return null;
   if (!Number.isSafeInteger(value) || (value as number) < 0) throw deployError(errorCode);
   return value as number;
@@ -571,9 +591,13 @@ export function parseS1DeployAttestation(
     admission,
     previousImageId: nullableImageId(record.previous_image_id, 'deploy_attestation_previous_image_invalid'),
     runtimeImageId: nullableImageId(record.runtime_image_id, 'deploy_attestation_runtime_image_invalid'),
-    availableBytesBeforeBuild: nullableBytes(
+    availableBytesBeforeBuild: nullableCount(
       record.available_bytes_before_build,
       'deploy_attestation_available_bytes_invalid'
+    ),
+    availableInodesBeforeBuild: nullableCount(
+      record.available_inodes_before_build,
+      'deploy_attestation_available_inodes_invalid'
     ),
     endedAt
   });

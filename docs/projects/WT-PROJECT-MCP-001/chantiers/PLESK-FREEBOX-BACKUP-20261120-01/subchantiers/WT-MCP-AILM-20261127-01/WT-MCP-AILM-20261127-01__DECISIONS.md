@@ -63,8 +63,9 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 
 ## D09 — Le déploiement atteste ses images et contrôle l'espace libre — 31/12/2026
 - **Origine** : le nettoyage de S1 a supprimé des images dont l'identité n'était enregistrée nulle part, et le Governed Deploy construisait sans vérifier le disque.
-- **Décision** : `attestation.json` reçoit `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`. Sous 2 Gio libres dans `/var/lib/docker`, ou si la mesure est illisible, le déploiement s'arrête en phase `capacity`, avant d'avancer le dépôt S1, de construire ou de redémarrer.
-- **Seuil** : une construction complète demande environ 0,5 Go ; le reste protège l'hôte et le retour arrière.
+- **Décision** : `attestation.json` reçoit `previous_image_id`, `runtime_image_id`, `available_bytes_before_build` et `available_inodes_before_build`. La mesure retient le plus petit espace libre entre le dossier réel de Docker, le dépôt et le dossier des déploiements. Sous 2 Gio ou 50 000 inodes, ou si la mesure est illisible, le déploiement s'arrête en phase `capacity`, avant d'avancer le dépôt S1, de construire ou de redémarrer.
+- **Seuil** : planchers empiriques, pas une garantie de retour arrière. Une construction complète demande environ 0,5 Go ; un déploiement observé a pris 125 Mo et 8 492 inodes.
+- **Retour arrière** (relecture de ChatGPT, 31/12/2026) : il réutilise une image déjà présente et n'est déclaré réussi que si le conteneur exécute exactement cette image. Une identité d'image précédente invalide arrête le déploiement avant toute étiquette.
 - **Contrats** : champs ajoutés à la version 2 ; les attestations antérieures restent lisibles, avec `null`. Aucun nouvel effet et aucune suppression.
 - **Rattachement** : AILM-01 (ressources exactes, capacité mesurée). La politique de rétention AILM-04 n'est pas engagée : elle dépend d'AILM-03.
 - **Limite** : l'attestation reste sur S1 et n'est pas encore lue par un outil. Un refus bloque aussi le déploiement d'un correctif : il faut alors libérer de l'espace avec l'accord du propriétaire.
