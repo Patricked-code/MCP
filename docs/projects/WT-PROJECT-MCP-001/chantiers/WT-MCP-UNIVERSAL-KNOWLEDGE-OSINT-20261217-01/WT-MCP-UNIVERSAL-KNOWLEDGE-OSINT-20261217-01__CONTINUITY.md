@@ -49,7 +49,7 @@ node --test knowledge/discovery/query.test.mjs
 - **60/61 LOT criteria PASS**, 1 PARTIAL
 - **20/20 LOTs** with certification criteria, all evaluated
 - **Knowledge publication:** automated via GitHub Actions on every push to main
-- **Discovery tests:** 31/31 PASS, 40 reader tests PASS
+- **Discovery tests:** 40/40 PASS (suite unifiée query.test.mjs + reader)
 - **Publisher tests:** 57+ PASS
 - **Exploitation recipe tests:** 75+ PASS
 - **MCP live resolution:** PARTIAL 14/14 VERIFIED, 68 checkpoints, 18 work packages
@@ -81,6 +81,10 @@ node --test knowledge/discovery/query.test.mjs
 
 Référencés dans CP-084 (8240899316). Le scope des 29 sujets est plus large que les 20 lots. Ce scope élargi est implémenté dans CURRENT_STATE.json et les mécanismes du publisher et Discovery.
 
+### Anciennes consignes archivées
+
+> Ancienne consigne archivée NEXT_ACTION: MCP live validation post-deploy on `6965d678` (requires OAuth reconnection). Maintenance différentielle active — publisher auto-enriches on each main push.
+
 This document makes the existing mission discoverable by the native continuity resolver. It is not a Project Binding, CUG installation, runtime task, claim, lock, permission or deployment receipt.
 
-NEXT_ACTION: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Obtenir de l'auteur la liste des 29 sujets et le texte des sections 21 à 36 du mandat. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Intégrer les textes complets des sections 21 à 36 après contrôle de confidentialité (titres connus via commentaire 8240167636). Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.

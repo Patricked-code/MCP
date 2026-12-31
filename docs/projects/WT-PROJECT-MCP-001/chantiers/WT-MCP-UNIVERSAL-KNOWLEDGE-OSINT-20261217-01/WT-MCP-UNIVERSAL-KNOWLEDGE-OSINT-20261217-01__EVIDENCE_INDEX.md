@@ -409,7 +409,7 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 | PR #650-#651 | Cockpit OSINT route + UNIMAP component | main | Merged | — |
 | PR #654-#655 | Contrôle des 42 tables + Discovery enrichments | main | Merged | — |
 | PR #659-#660 | Fiche UTL, recette cockpit, tâches natives Rejoin + réconciliation production | main | Merged | — |
-| PR #662 | Reader integration | main | Merged | — |
+| PR #662 | Rapprochement contrats, noms français dimensions, preuve registre projet Rejoin | main | Merged | — |
 | PR #665 | Published reader CI test | main | Merged | df557bc6 |
 | CP-084 | ACK ChatGPT coordination + section 23 coverage | GitHub #529 | Posted | 8240899316 |
 | MCP Live State | Runtime verification | V2142 CURRENT | FULLY_ALIGNED healthy, 246 tools | 40fa388f |

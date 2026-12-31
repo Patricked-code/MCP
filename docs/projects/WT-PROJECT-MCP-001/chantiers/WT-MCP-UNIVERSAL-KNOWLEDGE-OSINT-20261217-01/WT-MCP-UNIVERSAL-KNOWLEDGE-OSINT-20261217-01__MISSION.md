@@ -66,7 +66,7 @@ Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal 
 |-----------|-------------------|
 | Publisher | scripts/knowledge-projection.mjs |
 | Discovery engine | knowledge/discovery/query.mjs |
-| Discovery tests | knowledge/discovery/query.test.mjs (31 tests) |
+| Discovery tests | knowledge/discovery/query.test.mjs (40 tests) |
 | Publisher tests | tests/knowledge-projection.test.mjs (57+ tests) |
 | Cockpit route | /cockpit/osint |
 | Scheduled workflow | observe-osint-sources |
