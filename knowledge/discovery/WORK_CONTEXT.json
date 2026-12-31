@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c170d858fa46cbea789b154f739db6295b232d10",
+  "sourceCommit": "a811fdc9d10ea947e2fa045b8886b79d94e2842a",
   "pullRequests": [
     {
       "number": 85,
@@ -472,16 +472,6 @@
       "draft": true
     },
     {
-      "number": 681,
-      "title": "docs(mcp): réconcilier l’état de production ebbb28b8c58f",
-      "state": "open",
-      "head": "mcp/docs-reconcile-ebbb28b8c58f6208613228ff2eb4bbec3bf7363f",
-      "headSha": "e102e8bc80f197884900cbc2154445114a2e69b1",
-      "updatedAt": "2026-12-31T07:08:10Z",
-      "base": "main",
-      "draft": false
-    },
-    {
       "number": 683,
       "title": "feat(ailm): contrôler les arguments typés du catalogue de scripts",
       "state": "open",
@@ -503,13 +493,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2026-12-31T07:11:57Z"
+    "observedAt": "2026-12-31T07:18:22Z"
   }
 }
