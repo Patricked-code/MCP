@@ -32,6 +32,18 @@ import { extendProjectContextWithUniversalCapabilities } from '../provisioning/u
 import { probeExistingAdminReadCapabilities } from '../provisioning/universalAdminLiveProbe.js';
 import { EXTERNAL_GOVERNED_RECOVERY_FULL_NAME } from '../governedContext/githubFirstOperationalContinuity.js';
 
+import { registerInfrastructureLifecycleTool } from './infrastructureLifecycle.js';
+import { registerIamCapabilityReadTools } from './iamCapabilities.js';
+import { registerGgccCoverageTools } from './ggccCoverage.js';
+import { registerGitReadCapabilityTools } from './gitReadCapability.js';
+import { registerOAuthCorrelationTools } from './oauthCorrelation.js';
+import { registerOAuthWriteScopeTools } from './oauthWriteScope.js';
+import { registerBoundedTraceTools } from './boundedTrace.js';
+import { registerObservabilityTools } from './observability.js';
+import { registerResourceClassificationTools } from './resourceClassificationTools.js';
+import { registerGitSyncReadTools } from './gitSyncCapability.js';
+import { registerGitBranchCommitCapabilityTools } from './gitBranchCommitCapability.js';
+
 async function run(serverId: ServerId, command: string) {
   const result = await runReadOnlyCommand(serverId, command);
   return asText(commandResultToText(result));
@@ -125,4 +137,15 @@ export function registerReadOnlyTools(server: McpServer): void {
   registerLegacyFundsScopedTools(server);
   registerNigeriaScopedTools(server);
   registerScopedReadOnlyTools(server);
+  registerInfrastructureLifecycleTool(server);
+  registerIamCapabilityReadTools(server);
+  registerGgccCoverageTools(server);
+  registerGitReadCapabilityTools(server);
+  registerOAuthCorrelationTools(server);
+  registerOAuthWriteScopeTools(server);
+  registerBoundedTraceTools(server);
+  registerObservabilityTools(server);
+  registerResourceClassificationTools(server);
+  registerGitSyncReadTools(server);
+  registerGitBranchCommitCapabilityTools(server);
 }

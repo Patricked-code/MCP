@@ -21,7 +21,7 @@ test('les routes de déploiement sont montées avant les parseurs et routes web 
   const deployIndex = source.indexOf('app.use(createGithubDeployRouter');
   const jsonIndex = source.indexOf("app.use(express.json({ limit: '2mb' }))");
   const oauthIndex = source.indexOf('registerOauthRoutes(app');
-  const loginIndex = source.indexOf("app.get('/login'");
+  const loginIndex = source.indexOf('registerWebLoginRoutes(app);');
 
   assert.ok(deployIndex >= 0, 'routeur de déploiement absent');
   assert.ok(jsonIndex >= 0, 'parseur JSON global actuel absent');

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-20T17:29:00.000Z",
+  "updatedAt": "2026-12-27T02:17:45.059Z",
   "accounts": [
     {
       "id": "chainsolutions-wealthtech:chainsolutions-wealthtech",
@@ -51,7 +51,7 @@
       "id": "Wealthtechinnovations:Wealthtechinnovations",
       "login": "Wealthtechinnovations",
       "org": null,
-      "accountType": "unknown",
+      "accountType": "user",
       "authMode": "pat",
       "requestedMode": "write",
       "connectedAt": "2026-07-08T04:55:00.000Z",
@@ -66,7 +66,7 @@
       "status": "warning",
       "warnings": [
         "Compte secondaire présent dans l'ancien registre.",
-        "Statut maintenu en attente de synchronisation du token S2."
+        "L’admission GitHub sur S1 relève du registre des comptes et de la politique IAM. L’authentification Git sur S2 requiert une attestation distincte."
       ]
     }
   ],

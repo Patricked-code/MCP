@@ -1,13 +1,21 @@
 import { createAdmissionsRouter } from './web/admissions.js';
 import { consoleNav, consoleStyleTag, viewportTag } from './web/consoleUi.js';
 import express from 'express';
+import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
+import {
+  C26_OAUTH_COOKIE_NAME,
+  C26_OAUTH_COOKIE_PATH,
+  resolveVerifiedOAuthWebSubject,
+  sealC26OAuthSession
+} from './oauthC26WebIdentity.js';
 import { requireBearerToken } from './auth.js';
+import { rejectMcpSession } from './mcpTransportSession.js';
 import { createCugJourneyGuideRouter, cugJourneyGuidePath } from './cug/journeyGuide.js';
 import { createCugRouter, registerCugAdmissionTool } from './cug/admission.js';
 import { registerGrtResumeTool } from './cug/grtResumeTool.js';
@@ -21,6 +29,7 @@ import {
   verifyWebConsentTicket
 } from './oauth.js';
 import { logger } from './logger.js';
+import { createInfrastructureLifecycleRouter } from './web/infrastructureLifecycle.js';
 import { registerReadOnlyTools } from './tools/readOnly.js';
 import { registerScopedWriteTools } from './tools/writeScoped.js';
 import { registerE2AutomaticActivationTool } from './tools/e2Activation.js';
@@ -58,7 +67,8 @@ import {
   recordGithubConnection,
   renderGitSettingsPage
 } from './github/registry.js';
-import { deriveRepositoryMappingCompletion, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { deriveRepositoryMappingCompletion, isSafeWebReturnPath, safeWebReturnPath } from './governedContext/contextCompletion.js';
+import { createWebRateLimit } from './web/requestRateLimit.js';
 import { decideConnectConsent } from './github/connectConsent.js';
 import { createGithubDeployRouter } from './deploy/routes.js';
 import { projectG1Evidence } from './deploy/g1Documentation.js';
@@ -92,6 +102,9 @@ import {
 } from './provisioning/pleskWebTransportPairing.js';
 import { registerPleskWebMcpPairingTool } from './provisioning/pleskMcpPairingTool.js';
 import { createGovernPilotRouter } from './provisioning/governPilotRoutes.js';
+import { createIamCredentialRegistryRouter, planIamS2RegistryTargets, selectIamS2RegistryScopes, type IamRegistryReadScope, type IamRegistryReadProjection } from './web/iamCredentialRegistry.js';
+import { createCockpitRouter } from './web/cockpitRoutes.js';
+import { loadDurableGithubCredentialRegistryProjection, loadDurableGithubCredentialDeclarationsProjection } from './tools/durableAccounts.js';
 import { mintGithubAppRepoToken } from './github/appInstallationToken.js';
 import { downloadGovernPilotArchive } from './github/governPilotArchiveSource.js';
 import { downloadGithubArchive } from './provisioning/sourceArchive.js';
@@ -107,6 +120,7 @@ import {
 } from './tools/governedTasks.js';
 
 const WEB_SESSION_COOKIE = 'mcp_web_session';
+const C26_OAUTH_AUTHORIZE_PATH = '/oauth/authorize';
 const WEB_SESSION_MAX_AGE_SECONDS = Math.max(1, Number.parseInt(process.env.MCP_SESSION_TTL_HOURS || '8', 10)) * 60 * 60;
 
 function mcpAuthSecret(): string {
@@ -116,12 +130,7 @@ function mcpAuthSecret(): string {
 }
 
 function escapeHtml(value: unknown): string {
-  return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+  return escapeHtmlString(String(value ?? ''));
 }
 
 function signSession(expiresAt: number): string {
@@ -193,6 +202,18 @@ function isWebAuthenticated(req: express.Request): boolean {
   return isValidWebSession(parseCookies(req.header('cookie'))[WEB_SESSION_COOKIE]);
 }
 
+/**
+ * C26 cookie is scoped to /oauth and is never accepted by requireWebLogin,
+ * dashboard, git, Plesk, or the historical MCP Bearer middleware.
+ */
+function oauthAuthenticatedSubject(req: express.Request): string | null {
+  return resolveVerifiedOAuthWebSubject(isWebAuthenticated(req), req.header('cookie'));
+}
+
+function isOAuthWebAuthenticated(req: express.Request): boolean {
+  return oauthAuthenticatedSubject(req) !== null;
+}
+
 function requireWebLogin(req: express.Request, res: express.Response, next: express.NextFunction): void {
   if (isWebAuthenticated(req)) {
     next();
@@ -238,6 +259,70 @@ function renderLoginPage(error?: string, next = '/dashboard'): string {
   </main>
 </body>
 </html>`;
+}
+
+function sendWebLoginPage(res: express.Response, status: number, next: string, error?: string): void {
+  res.set({
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer'
+  }).status(status).type('html').send(renderLoginPage(error, next));
+}
+
+export function registerWebLoginRoutes(app: express.Express, readC26Secret?: () => string | null): void {
+  const loginFormRateLimit = createWebRateLimit('mcp-web-login-form', 120);
+  const loginRateLimit = createWebRateLimit('mcp-web-login', 30, true);
+  const logoutRateLimit = createWebRateLimit('mcp-web-logout', 120);
+  const c26MaxAgeSeconds = Math.min(WEB_SESSION_MAX_AGE_SECONDS, 86_400);
+
+  app.get('/login', loginFormRateLimit, (req, res) => {
+    const next = safeWebReturnPath(req.query.next);
+    sendWebLoginPage(res, 200, next);
+  });
+
+  app.post('/login', loginRateLimit, (req, res) => {
+    const token = typeof req.body?.token === 'string' ? req.body.token : '';
+    const next = req.body?.next;
+
+    // The existing admin login stays byte-for-byte compatible. The optional
+    // C26 credential is separate and creates an OAuth-path-only cookie.
+    if (tokenMatches(token)) {
+      res.setHeader('Set-Cookie', createWebSessionCookie());
+      if (isSafeWebReturnPath(next)) {
+        // A root dot segment fixes the URL authority and resolves to the same local path.
+        res.redirect('/.' + next);
+      } else {
+        res.redirect('/dashboard');
+      }
+      return;
+    }
+    const c26Session = sealC26OAuthSession(token, { maxAgeSeconds: c26MaxAgeSeconds, readSecret: readC26Secret });
+    if (c26Session !== null) {
+      if (isSafeWebReturnPath(next) && next.split(/[?#]/, 1)[0] === C26_OAUTH_AUTHORIZE_PATH) {
+        res.cookie(C26_OAUTH_COOKIE_NAME, c26Session, {
+          httpOnly: true,
+          secure: true,
+          sameSite: 'lax',
+          path: C26_OAUTH_COOKIE_PATH,
+          maxAge: c26MaxAgeSeconds * 1000
+        });
+        res.redirect(C26_OAUTH_AUTHORIZE_PATH + next.slice(C26_OAUTH_AUTHORIZE_PATH.length));
+      } else {
+        sendWebLoginPage(res, 403, C26_OAUTH_AUTHORIZE_PATH, 'Ce compte est réservé à OAuth.');
+      }
+      return;
+    }
+
+    sendWebLoginPage(res, 401, safeWebReturnPath(next), 'Token MCP invalide.');
+  });
+
+  app.get('/logout', logoutRateLimit, (_req, res) => {
+    res.setHeader('Set-Cookie', clearWebSessionCookie());
+    res.clearCookie(C26_OAUTH_COOKIE_NAME, {
+      httpOnly: true, secure: true, sameSite: 'lax', path: C26_OAUTH_COOKIE_PATH
+    });
+    res.redirect('/login');
+  });
 }
 
 function normalizeAccountParam(value: string): string {
@@ -427,6 +512,21 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
   return server;
 }
 
+/** Register the actual HTTP profile before accepting requests or collecting
+ * Live State. The first unconnected server is reused exactly once; subsequent
+ * transports receive fresh SDK servers with the same registration contract.
+ * No tool handler is invoked and no governed session or transport is created.
+ */
+export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing): () => McpServer {
+  let first: McpServer | undefined = buildMcpServer(pairing);
+  return () => {
+    if (!first) return buildMcpServer(pairing);
+    const server = first;
+    first = undefined;
+    return server;
+  };
+}
+
 export async function startHttpServer(): Promise<void> {
   if (operationalMemoryConfig.enabled) {
     await getGovernedTaskToolDependencies().ready();
@@ -437,6 +537,7 @@ export async function startHttpServer(): Promise<void> {
     lookupSessionId:id=>getGovernedSessionToolDependencies().sessions.lookupGovernedSessionId(id),
     inspectOauth:inspectOauthAccessToken
   });
+  const createTransportServer = createHttpMcpServerFactory(pairing);
   const app = express();
   app.use(createGithubDeployRouter({
     verifyOidc: verifyGithubOidcToken,
@@ -534,10 +635,90 @@ export async function startHttpServer(): Promise<void> {
   }));
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
+  app.use(createInfrastructureLifecycleRouter(requireWebLogin));
+  app.use(createCockpitRouter({
+    requireWebLogin,
+    getInventory: async () => {
+      try {
+        const service = (await import('./tools/currentState.js')).getCurrentStateService();
+        const inventory = await service.getInventory({
+          transportSessionId: 'cockpit-web',
+          identity: { principalId: null, clientId: 'cockpit-web', assurance: 'declared_only' as const }
+        });
+        const raw = inventory as Record<string, unknown>;
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions : [];
+        const wq = (raw.workQueue && typeof raw.workQueue === 'object') ? raw.workQueue as Record<string, unknown> : {};
+        const tasks = Array.isArray(wq.tasks) ? wq.tasks : [];
+        const cockpit: import('./web/cockpitShell.js').CockpitInventory = {
+          ...(inventory as import('./web/cockpitShell.js').CockpitInventory),
+          sessionEntries: sessions.slice(0, 50).map((s: Record<string, unknown>) => ({
+            sessionId: String(s.governedSessionId ?? s.sessionId ?? ''),
+            state: String(s.status ?? s.state ?? 'UNKNOWN'),
+            agentId: String(s.agentIdentity ?? s.agentId ?? ''),
+            openedAt: String(s.openedAt ?? s.createdAt ?? ''),
+            lastHeartbeat: String(s.lastHeartbeatAt ?? s.lastHeartbeat ?? '')
+          })),
+          taskEntries: tasks.slice(0, 50).map((t: Record<string, unknown>) => ({
+            taskId: String(t.taskId ?? ''),
+            status: String(t.status ?? 'UNKNOWN'),
+            title: String(t.title ?? t.description ?? ''),
+            assignee: String(t.ownerGovernedSessionId ?? t.assignee ?? '')
+          })),
+          lockEntries: [],
+          nextWork: raw.nextWork as import('./web/cockpitShell.js').CockpitInventory['nextWork'] ?? undefined,
+          currentTask: raw.currentTask as import('./web/cockpitShell.js').CockpitInventory['currentTask'] ?? null,
+          firstExecutableTask: raw.firstExecutableTask as import('./web/cockpitShell.js').CockpitInventory['firstExecutableTask'] ?? null,
+          capabilityGroups: Array.isArray(raw.capabilityGroups) && raw.capabilityGroups.length
+            ? raw.capabilityGroups as import('./web/cockpitShell.js').CockpitInventory['capabilityGroups']
+            : (() => {
+              try {
+                const { projectCapabilityGroups } = require('./currentState/capabilityGroups.js') as typeof import('./currentState/capabilityGroups.js');
+                const { getCurrentToolCatalog } = require('./currentState/toolCatalog.js') as typeof import('./currentState/toolCatalog.js');
+                const catalog = getCurrentToolCatalog();
+                return projectCapabilityGroups(catalog.tools.map(t => t.name));
+              } catch { return undefined; }
+            })(),
+          traceEvidence: raw.traceEvidence && typeof raw.traceEvidence === 'object' ? raw.traceEvidence as import('./web/cockpitShell.js').CockpitInventory['traceEvidence'] : undefined,
+          iam: raw.iam && typeof raw.iam === 'object' ? raw.iam as import('./web/cockpitIam.js').IamInventory : undefined,
+          infra: raw.infra && typeof raw.infra === 'object' ? raw.infra as import('./web/cockpitInfra.js').InfraInventory : undefined,
+          prCi: raw.prCi && typeof raw.prCi === 'object' ? raw.prCi as import('./web/cockpitPrCi.js').PrCiInventory : undefined,
+          projectReality: raw.projectReality && typeof raw.projectReality === 'object' ? raw.projectReality as import('./web/cockpitProjectReality.js').ProjectRealityInventory : undefined,
+          deployments: raw.deployments && typeof raw.deployments === 'object' ? raw.deployments as import('./web/cockpitDeployments.js').DeploymentInventory : undefined
+        };
+        return cockpit;
+      } catch {
+        return null;
+      }
+    }
+  }));
 
   registerOauthRoutes(app, {
-    isAuthenticated: isWebAuthenticated
+    isAuthenticated: isOAuthWebAuthenticated,
+    authenticatedSubject: oauthAuthenticatedSubject
   });
+
+  // IAM-17 L07 CAP67/68: credential registry route — read-only, server-scoped, rate-limited.
+  {
+    let cachedRegistry:{access:IamRegistryReadProjection['access'];lifecycle:IamRegistryReadProjection['lifecycle'];
+      permissionEvidence:IamRegistryReadProjection['permissionEvidence'];scopes:IamRegistryReadScope[];at:number}|null=null;
+    const TTL=60_000;
+    async function loadRegistry(){
+      const now=Date.now();
+      if(cachedRegistry&&now-cachedRegistry.at<TTL) return cachedRegistry;
+      const [registry,declarations]=await Promise.all([readGitRegistry(),loadDurableGithubCredentialDeclarationsProjection()]);
+      const targets=planIamS2RegistryTargets(registry,declarations);
+      const r=await loadDurableGithubCredentialRegistryProjection({},undefined,targets);
+      const scopes=selectIamS2RegistryScopes(targets,r.access,r.resourceInventory);
+      cachedRegistry={access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence??null,scopes,at:now};
+      return cachedRegistry;
+    }
+    app.use(createIamCredentialRegistryRouter(
+      {limitRead:createWebRateLimit('iam-registry-read',10),requireLogin:requireWebLogin},
+      async()=>(await loadRegistry()).scopes[0]??null,
+      async()=>{const r=await loadRegistry();return{access:r.access,lifecycle:r.lifecycle,permissionEvidence:r.permissionEvidence};},
+      undefined,undefined,async()=>(await loadRegistry()).scopes
+    ));
+  }
 
   // F.2 (TB-W3-F-03): project runtime provisioning under the E3 consent, behind the web login.
   const projectRuntimeProvisioning = createProjectRuntimeExecutionDependencies({
@@ -840,28 +1021,7 @@ export async function startHttpServer(): Promise<void> {
     res.redirect('/dashboard');
   });
 
-  app.get('/login', (req, res) => {
-    const next = safeWebReturnPath(req.query.next);
-    res.type('html').send(renderLoginPage(undefined, next));
-  });
-
-  app.post('/login', (req, res) => {
-    const token = typeof req.body.token === 'string' ? req.body.token : '';
-    const next = safeWebReturnPath(req.body.next);
-
-    if (!tokenMatches(token)) {
-      res.status(401).type('html').send(renderLoginPage('Token MCP invalide.', next));
-      return;
-    }
-
-    res.setHeader('Set-Cookie', createWebSessionCookie());
-    res.redirect(next);
-  });
-
-  app.get('/logout', (_req, res) => {
-    res.setHeader('Set-Cookie', clearWebSessionCookie());
-    res.redirect('/login');
-  });
+  registerWebLoginRoutes(app);
 
   app.get('/dashboard', requireWebLogin, async (_req, res) => {
     try {
@@ -1073,10 +1233,10 @@ export async function startHttpServer(): Promise<void> {
           }
         };
 
-        const mcpServer = buildMcpServer(pairing);
+        const mcpServer = createTransportServer();
         await mcpServer.connect(transport);
       } else {
-        res.status(400).json({ error: 'Invalid or missing MCP session' });
+        rejectMcpSession(req, res);
         return;
       }
 
@@ -1093,7 +1253,7 @@ export async function startHttpServer(): Promise<void> {
     const sessionId = req.header('mcp-session-id') ?? undefined;
 
     if (!sessionId || !transports[sessionId]) {
-      res.status(400).json({ error: 'Invalid or missing MCP session' });
+      rejectMcpSession(req, res);
       return;
     }
 

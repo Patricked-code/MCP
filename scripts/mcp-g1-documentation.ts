@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { G1_MANIFEST, G1_REPOSITORY, findG1OpenCorrection, prepareG1Candidate, type G1Drift } from '../src/deploy/g1Documentation.js';
+import { G1_MANIFEST, G1_REPOSITORY, closeStaleG1Corrections, findG1OpenCorrection, prepareG1Candidate, type G1Drift } from '../src/deploy/g1Documentation.js';
 import { createGovernedContractSubstrate } from '../src/governedWorkflow/contractSubstrate.js';
 import { planGw60DocumentationReconciliation, planGw61DocumentationPr } from '../src/governedWorkflow/terminal/index.js';
 
@@ -34,6 +34,8 @@ async function assertMain() {
   if (await readHead('main') !== sha) throw new Error('g1_main_changed_reobserve');
 }
 await assertMain();
+const staleClosed = await closeStaleG1Corrections(api, (path, body) => api(path, 'PATCH', body), sha);
+if (staleClosed.length) console.log('G1 closed ' + staleClosed.length + ' stale correction PR(s): #' + staleClosed.join(', #'));
 const prior = await findG1OpenCorrection(api);
 if (prior !== null) {
   console.log('G1 existing documentation PR #' + prior + ' — no duplicate created.');

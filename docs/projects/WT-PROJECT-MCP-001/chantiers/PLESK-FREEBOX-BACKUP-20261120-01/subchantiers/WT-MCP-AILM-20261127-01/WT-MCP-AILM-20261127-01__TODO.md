@@ -1,0 +1,25 @@
+# WT-MCP-AILM-20261127-01 — TODO
+
+> Sous-chantier AILM · Parent : `PLESK-FREEBOX-BACKUP-20261120-01` · Project UID : `WT-PROJECT-MCP-001` · Programme : `PB-AILM` · Autorité : [issue #492](https://github.com/Patricked-code/MCP/issues/492).
+> Projection documentaire : elle ne crée ni tâche, ni session, ni verrou, ni permission de production.
+
+Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
+
+- [x] AILM-01 : observer en production l'inventaire et le stockage Docker (31/12/2026).
+- [ ] D08 : reconnexion automatique observée pour Claude Code le 31/12/2026 ; reste à observer pour ChatGPT.
+- [x] AILM-01 : mesurer les volumes Docker (`dockerStorage`, 31/12/2026).
+- [ ] AILM-01 : inventorier les sauvegardes, sans lire leur contenu (#669).
+- [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
+- [x] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09, #663, 31/12/2026).
+- [ ] D09 : observer un refus réel et un retour arrière réel ; rendre l'attestation lisible par un outil.
+- [ ] Dépendance : `documentary-closure` échoue après chaque déploiement, sans bloquer le déploiement technique. Cause à traiter par le chantier responsable.
+- [ ] AILM-03 : qualifier en lecture seule les 129 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
+- [ ] AILM-04 : exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression d'image.
+- [ ] AILM-04 : garder un budget de cache Docker au lieu de le vider, sinon D07 perd son effet au déploiement suivant.
+- [ ] Dépendance de D07 : mise à jour gouvernée et régulière de l'image de base et des paquets, avec preuve de reconstruction. `node:20-alpine` n'est pas fixé par empreinte et Node 20 n'est plus maintenu depuis avril 2026 : prévoir une version maintenue.
+- [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
+- [ ] AILM-02 : mesurer RAM, swap, CPU, E/S et OOM au lieu de les recevoir de l'appelant.
+- [ ] AILM-05 : réclamer `TASK-20261127-002`, puis raccorder le catalogue à l'observation des scripts.
+- [ ] AILM-12 : pages du cockpit par projet et par périmètre.
+
+**Attendu du propriétaire** : configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.

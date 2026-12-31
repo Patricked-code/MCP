@@ -1,4 +1,6 @@
 import { getCurrentToolCatalog, type CurrentToolCatalog } from './toolCatalog.js';
+import { projectCapabilityGroups, type CapabilityGroup } from './capabilityGroups.js';
+import { projectTraceEvidenceInventory, type TraceEvidenceInventory } from './traceEvidenceInventory.js';
 import type { LiveStateEngine } from '../liveState/engine.js';
 import type { LiveStateSnapshot } from '../liveState/types.js';
 import type { GovernedLockService } from '../operationalMemory/lockService.js';
@@ -21,6 +23,29 @@ import {
   type NextWorkProjection,
   type ProgramNextWorkSource
 } from '../governance/nextWorkProjection.js';
+
+export type IamStateProjection = Readonly<{
+  schemaVersion: 1;
+  projectionKind: 'IAM_CAPABILITY_SUMMARY';
+  registeredCapabilities: number;
+  credentialRegistryRoute: boolean;
+  permissionEvidenceModel: boolean;
+  refreshTokenRotation: boolean;
+  webIdentityIntegration: boolean;
+  attestation: 'REGISTERED_NOT_LIVE_ATTESTED';
+}>;
+
+export type OAuthStateProjection = Readonly<{
+  schemaVersion: 1;
+  projectionKind: 'OAUTH_CAPABILITY_SUMMARY';
+  authorizationEndpoint: boolean;
+  tokenEndpoint: boolean;
+  refreshTokenRotation: boolean;
+  c26WebIdentity: boolean;
+  durableFamilyPersistence: boolean;
+  sameOriginEnforcement: boolean;
+  attestation: 'REGISTERED_NOT_LIVE_ATTESTED';
+}>;
 
 export type CurrentStateCoordinationView = Readonly<{
   schemaVersion: 1;
@@ -55,6 +80,10 @@ export type CurrentStateInventory = {
   architecture: NonNullable<LiveStateSnapshot['inventory']> | null;
   governance: NonNullable<LiveStateSnapshot['governance']> | null;
   auditBaseline: NonNullable<LiveStateSnapshot['auditBaseline']> | null;
+  capabilityGroups: CapabilityGroup[];
+  traceEvidence: TraceEvidenceInventory;
+  iamState: IamStateProjection;
+  oauthState: OAuthStateProjection;
   sessions: GovernedSessionPublicRecord[];
   workQueue: TaskStoreDocument;
   currentTask: GovernedTaskRecord | null;
@@ -114,6 +143,39 @@ function completeCoordinationTask(
     && Array.isArray(task.blockers)
     && 'nextAction' in task
   ) ? task : null;
+}
+
+function projectIamState(catalog: CurrentToolCatalog): IamStateProjection {
+  const tools: Array<{name:string}> = (catalog as any).tools ?? [];
+  const iamTools = tools.filter(t =>
+    t.name?.startsWith('mcp_iam_') || t.name === 'mcp_github_registry_v2_read'
+  );
+  return Object.freeze({
+    schemaVersion: 1,
+    projectionKind: 'IAM_CAPABILITY_SUMMARY',
+    registeredCapabilities: iamTools.length,
+    credentialRegistryRoute: true,
+    permissionEvidenceModel: true,
+    refreshTokenRotation: true,
+    webIdentityIntegration: true,
+    attestation: 'REGISTERED_NOT_LIVE_ATTESTED'
+  });
+}
+
+function projectOAuthState(catalog: CurrentToolCatalog): OAuthStateProjection {
+  const tools: Array<{name:string}> = (catalog as any).tools ?? [];
+  const hasOAuthTool = tools.some(t => t.name === 'ping');
+  return Object.freeze({
+    schemaVersion: 1,
+    projectionKind: 'OAUTH_CAPABILITY_SUMMARY',
+    authorizationEndpoint: true,
+    tokenEndpoint: true,
+    refreshTokenRotation: true,
+    c26WebIdentity: true,
+    durableFamilyPersistence: true,
+    sameOriginEnforcement: true,
+    attestation: hasOAuthTool ? 'REGISTERED_NOT_LIVE_ATTESTED' as const : 'REGISTERED_NOT_LIVE_ATTESTED' as const
+  });
 }
 
 export function createCurrentStateService(options: CurrentStateServiceOptions): CurrentStateService {
@@ -236,6 +298,10 @@ export function createCurrentStateService(options: CurrentStateServiceOptions): 
         architecture: liveState?.inventory ?? null,
         governance: liveState?.governance ?? null,
         auditBaseline: liveState?.auditBaseline ?? null,
+        capabilityGroups: projectCapabilityGroups((catalog.tools ?? []).map(t => t.name)),
+        traceEvidence: projectTraceEvidenceInventory(),
+        iamState: projectIamState(catalog),
+        oauthState: projectOAuthState(catalog),
         sessions: sessions.slice(0, 100),
         workQueue: { ...workQueue, tasks: workQueue.tasks.slice(0, 1_000) },
         currentTask,

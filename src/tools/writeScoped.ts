@@ -10,6 +10,7 @@ import { registerAmfRegistryTools } from './amfRegistry.js';
 import { registerSadiaafScopedTools } from './sadiaafScoped.js';
 import { registerGithubLifecycleWriteTools } from './githubLifecycle.js';
 import { registerPleskPreviewTool } from './pleskProvisioning.js';
+import { registerGitSyncWriteTools } from './gitSyncCapability.js';
 import {
   assertScopedWriteToolsEnabled,
   assertSelectOnlyQuery,
@@ -443,4 +444,5 @@ node ${shellQuote(script)} ${quotedArgs}`;
   registerAmfRegistryTools(server);
   registerMcpSelfWriteTools(server);
   registerS2LeafCleanupWriteTools(server);
+  registerGitSyncWriteTools(server);
 }

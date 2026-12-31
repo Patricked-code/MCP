@@ -226,7 +226,7 @@ test('les identifiants GitHub et le repository sont comparés sans dépendre de 
   assert.equal(result.authenticatedPrincipal?.login, 'patricked-CODE');
 });
 
-test('la policy réellement versionnée reste V1 complète, contextuelle et packagée', async () => {
+test('la policy versionnée V2 préserve les champs V1 et les liaisons contextuelles', async () => {
   const raw = await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8');
   const parsed = parseGithubIdentityPolicy(JSON.parse(raw));
   assert.equal(parsed.ok, true);
@@ -236,8 +236,221 @@ test('la policy réellement versionnée reste V1 complète, contextuelle et pack
     'actor, tool, server, project, branch, objective, risk, backup, tests, result and point de reprise'
   ));
   assert.deepEqual(parsed.policy.s1GithubDeploymentIdentity, V1.s1GithubDeploymentIdentity);
-  assert.equal(parsed.policy.githubPrincipalBindings.length, 1);
+  assert.equal(parsed.policy.githubPrincipalBindings.length, 5);
   assert.deepEqual(parsed.policy.githubPrincipalBindings[0], BINDING);
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /COPY \.mcp\/identity-policy\.json \.\/\.mcp\/identity-policy\.json/);
+});
+
+test('an exact selected slot with stale evidence never borrows a fresh equivalent principal', () => {
+  const selectedRef = 'WT-CRED-FIXTURE-SELECTED';
+  const binding = { ...BINDING, connectionSelector: { ...BINDING.connectionSelector, credentialRef: selectedRef } };
+  const exact = connection({ credentialRef: selectedRef });
+  const alternate = connection({ credentialRef: 'WT-CRED-FIXTURE-OTHER', authenticationContextId: 'authentication-context-other' });
+  const stale = { ...exact, principal: { ...exact.principal, freshness: 'STALE' as const } };
+  const options = { policy: { ...V2, githubPrincipalBindings: [binding] } };
+  for (const connections of [[alternate, stale], [stale, alternate]]) {
+    const result = resolveGithubIdentity(input({ ...options, connections }));
+    assert.equal(result.status, 'UNVERIFIED');
+    assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_EVIDENCE_STALE']);
+    assert.equal(result.selectedAccountContext, null);
+    assert.equal(result.authenticatedPrincipal, null);
+  }
+  const recovered = resolveGithubIdentity(input({ ...options, connections: [alternate, exact] }));
+  assert.equal(recovered.status, 'RESOLVED');
+  assert.equal(recovered.selectedAccountContext?.credentialRef, selectedRef);
+});
+
+// IAM-01/03/15: the exact slot must not turn a malformed calendar value
+// into a verified identity merely because its observer reported CURRENT.
+const CALENDAR_INVALID = ['2024-02-30T12:00:00Z', '2025-02-29T12:00:00.000Z',
+  '2024-04-31T12:00:00.000Z', 'not-a-date', '2024-02-29T12:00:00+00:00'];
+const CALENDAR_VALID = ['2024-02-29T12:00:00Z', '2024-02-29T12:00:00.125Z',
+  '2024-03-01T00:00:00.000Z'];
+const CALENDAR_REF = 'WT-CRED-FIXTURE-SELECTED';
+const calendarBinding = { ...BINDING, connectionSelector: { ...BINDING.connectionSelector, credentialRef: CALENDAR_REF } };
+const calendarPolicy = { ...V2, githubPrincipalBindings: [calendarBinding] };
+const calendarExact = connection({ credentialRef: CALENDAR_REF });
+const calendarOther = connection({ credentialRef: 'WT-CRED-FIXTURE-OTHER', authenticationContextId: 'calendar-other-context' });
+for (const timestamp of CALENDAR_INVALID) {
+  test(`IAM exact slot rejects invalid observation timestamp ${timestamp}`, () => {
+    const invalid = { ...calendarExact, principal: { ...calendarExact.principal, observedAt: timestamp } };
+    for (const connections of [[invalid, calendarOther], [calendarOther, invalid]]) {
+      const result = resolveGithubIdentity(input({ policy: calendarPolicy, connections }));
+      assert.equal(result.status, 'UNVERIFIED');
+      assert.equal(result.selectedAccountContext, null);
+      assert.equal(result.authenticatedPrincipal, null);
+      assert.equal(result.freshness, 'UNKNOWN');
+      assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_EVIDENCE_STALE']);
+    }
+  });
+  test(`IAM exact slot rejects invalid aggregate timestamp ${timestamp}`, () => {
+    const result = resolveGithubIdentity(input({ policy: calendarPolicy, connections: [calendarExact, calendarOther], observedAt: timestamp }));
+    assert.equal(result.status, 'UNVERIFIED');
+    assert.equal(result.selectedAccountContext, null);
+    assert.equal(result.authenticatedPrincipal, null);
+  });
+}
+for (const timestamp of CALENDAR_VALID) {
+  test(`IAM exact slot preserves valid calendar timestamp ${timestamp}`, () => {
+    const result = resolveGithubIdentity(input({ policy: calendarPolicy, observedAt: timestamp,
+      connections: [{ ...calendarExact, principal: { ...calendarExact.principal, observedAt: timestamp } }, calendarOther] }));
+    assert.equal(result.status, 'RESOLVED');
+    assert.equal(result.selectedAccountContext?.credentialRef, CALENDAR_REF);
+  });
+}
+test('IAM calendar validation preserves the legacy selector contract', () => {
+  assert.equal(resolveGithubIdentity(input()).status, 'RESOLVED');
+});
+test('IAM calendar validation preserves the collector start time contract', () => {
+  const result = resolveGithubIdentity(input({ policy: calendarPolicy, observedAt: '2024-02-29T12:00:00.000Z',
+    connections: [{ ...calendarExact, principal: { ...calendarExact.principal, observedAt: '2024-02-29T12:00:01.000Z' } }] }));
+  assert.equal(result.status, 'RESOLVED');
+});
+
+test('IAM-15 CAP15 shared authenticationContextId across slots rejects as AMBIGUOUS', () => {
+  const REF_A = 'WT-CRED-SLOT-A';
+  const REF_B = 'WT-CRED-SLOT-B';
+  const slotBinding = {
+    ...BINDING,
+    connectionSelector: { ...BINDING.connectionSelector, credentialRef: REF_A }
+  };
+  const slotPolicy: GithubIdentityPolicyV2 = { ...V2, githubPrincipalBindings: [slotBinding] };
+  const sharedAuthCtx = 'authentication-context-shared';
+  const connA = connection({ credentialRef: REF_A, authenticationContextId: sharedAuthCtx });
+  const connB = connection({ credentialRef: REF_B, authenticationContextId: sharedAuthCtx });
+  const result = resolveGithubIdentity(input({
+    policy: slotPolicy, connections: [connA, connB]
+  }));
+  assert.equal(result.status, 'AMBIGUOUS');
+  assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_CONNECTION_AMBIGUOUS']);
+});
+
+test('IAM-15 CAP15 exact slot resolves when authenticationContextId is unique to slot', () => {
+  const REF_A = 'WT-CRED-SLOT-A';
+  const slotBinding = {
+    ...BINDING,
+    connectionSelector: { ...BINDING.connectionSelector, credentialRef: REF_A }
+  };
+  const slotPolicy: GithubIdentityPolicyV2 = { ...V2, githubPrincipalBindings: [slotBinding] };
+  const connA = connection({ credentialRef: REF_A, authenticationContextId: 'ctx-a' });
+  const connB = connection({ credentialRef: 'WT-CRED-SLOT-B', authenticationContextId: 'ctx-b',
+    owner: 'chainsolutions-wealthtech', type: 'organization' as const });
+  const result = resolveGithubIdentity(input({
+    policy: slotPolicy, connections: [connA, connB]
+  }));
+  assert.equal(result.status, 'RESOLVED');
+  assert.equal(result.selectedAccountContext?.credentialRef, REF_A);
+});
+
+test('IAM-15 CAP15 legacy selector without credentialRef rejects when tagged slots exist', () => {
+  const connTagged = connection({ credentialRef: 'WT-CRED-TAGGED' });
+  const connLegacy = connection();
+  const result = resolveGithubIdentity(input({
+    connections: [connTagged, connLegacy]
+  }));
+  assert.equal(result.status, 'AMBIGUOUS');
+  assert.deepEqual(result.reasonCodes, ['GITHUB_IDENTITY_CONNECTION_AMBIGUOUS']);
+});
+
+
+test('RG-004 #606: exact organization binding preserves principal and rejects unverified or unrelated contexts', async () => {
+  const parsed = parseGithubIdentityPolicy(JSON.parse(await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8')));
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok || parsed.policy.schemaVersion !== 2) assert.fail('versioned V2 policy required');
+  const policy = parsed.policy;
+  const repo = 'chainsolutions-wealthtech/Looping-';
+  const credentialRef = 'WT-CRED-GITHUB-S1-PRIMARY';
+  const org = connection({ owner: 'chainsolutions-wealthtech', type: 'organization', credentialRef });
+  const verified = resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [org] }));
+  assert.equal(verified.status, 'RESOLVED');
+  assert.equal(verified.authenticatedPrincipal?.login, 'Patricked-code');
+  assert.deepEqual(verified.selectedAccountContext, { owner: 'chainsolutions-wealthtech', type: 'organization', source: 'durable_account', credentialRef });
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [{ ...org, accountVerified: false }] })).status, 'UNVERIFIED');
+  assert.notEqual(resolveGithubIdentity(input({ policy, repositoryContext: repo, connections: [connection({ ...org, credentialRef: 'WT-CRED-FIXTURE-OTHER' })] })).status, 'RESOLVED');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: 'chainsolutions-wealthtech/Other', connections: [org] })).status, 'NONE');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: repo, oauthPrincipalId: 'oauth:another-principal', connections: [org] })).status, 'NONE');
+  assert.equal(resolveGithubIdentity(input({ policy, repositoryContext: null, connections: [org] })).status, 'UNVERIFIED');
+  assert.equal(resolveGithubIdentity(input({ policy })).status, 'RESOLVED');
+});
+
+
+// #606: owner scopes are explicit, credential-bound and opt-in by the control plane.
+const OWNER_REF = 'WT-CRED-GITHUB-S1-PRIMARY';
+const OWNER_BINDING = {
+  ...BINDING, bindingId: 'owner-scope-patricked-code',
+  context: { owner: 'Patricked-code' },
+  connectionSelector: { ...BINDING.connectionSelector, credentialRef: OWNER_REF }
+};
+const ownerPolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING] };
+const ownerConnection = connection({ credentialRef: OWNER_REF });
+const ownerInput = (repositoryContext: string | null, ownerContext = 'Patricked-code') => ({
+  ...input({ repositoryContext, connections: [ownerConnection] }),
+  ownerContext, policy: ownerPolicy
+});
+
+test('#606 RED: explicit owner scope parses and resolves arbitrary repositories and owner-only requests', () => {
+  assert.equal(parseGithubIdentityPolicy(ownerPolicy).ok, true);
+  for (const repo of ['Patricked-code/financialdata', 'patricked-code/Other', null]) {
+    const result = resolveGithubIdentity(ownerInput(repo));
+    assert.equal(result.status, 'RESOLVED');
+    assert.equal(result.selectedAccountContext?.credentialRef, OWNER_REF);
+  }
+});
+
+test('#606 owner scope cannot widen legacy callers or contradict the repository owner', () => {
+  assert.notEqual(resolveGithubIdentity(input({ policy: ownerPolicy, repositoryContext: 'Patricked-code/Other', connections: [ownerConnection] })).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('another-owner/Other')).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('Patricked-code/Other', 'another-owner')).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity(ownerInput('Patricked-code/..')).status, 'RESOLVED');
+});
+
+test('#606 rejects owner scope without exact credential or with a contradictory selector or dual context', () => {
+  for (const binding of [
+    { ...OWNER_BINDING, connectionSelector: BINDING.connectionSelector },
+    { ...OWNER_BINDING, context: { owner: 'another-owner' } },
+    { ...OWNER_BINDING, context: { owner: 'Patricked-code', repository: 'Patricked-code/MCP' } }
+  ]) assert.equal(parseGithubIdentityPolicy({ ...V2, githubPrincipalBindings: [binding] }).ok, false);
+});
+
+test('#606 exact repository binding remains authoritative and cannot fall back on failure', () => {
+  const options = ownerInput('Patricked-code/MCP');
+  const policy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, BINDING] };
+  const result = resolveGithubIdentity({ ...options, policy, connections: [connection()] });
+  assert.equal(result.status, 'RESOLVED');
+  assert.equal(result.bindingId, BINDING.bindingId);
+  assert.notEqual(resolveGithubIdentity({ ...options, policy }).status, 'RESOLVED');
+  const disabledPolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, { ...BINDING, enabled: false }] };
+  assert.notEqual(resolveGithubIdentity({ ...options, policy: disabledPolicy }).status, 'RESOLVED');
+});
+
+test('#606 rejects collisions, missing or inactive credentials, principal mismatch and unverified ownership', () => {
+  const options = ownerInput('Patricked-code/Other');
+  const duplicatePolicy = { ...V2, githubPrincipalBindings: [OWNER_BINDING, { ...OWNER_BINDING, bindingId: 'owner-duplicate' }] };
+  assert.equal(resolveGithubIdentity({ ...options, policy: duplicatePolicy }).status, 'AMBIGUOUS');
+  for (const connections of [
+    [],
+    [connection({ credentialRef: 'WT-CRED-OTHER' })],
+    [connection({ credentialRef: OWNER_REF, configuredStatus: 'pending_s2_token_sync' })],
+    [connection({ credentialRef: OWNER_REF, accountVerified: false })],
+    [connection({ credentialRef: OWNER_REF, principal: { ...connection().principal, login: 'other-user' } })],
+    [ownerConnection, connection({ credentialRef: 'WT-CRED-OTHER' })]
+  ]) assert.notEqual(resolveGithubIdentity({ ...options, connections }).status, 'RESOLVED');
+  assert.notEqual(resolveGithubIdentity({ ...options, oauthPrincipalId: 'oauth:unknown' }).status, 'RESOLVED');
+});
+
+
+test('#606 versioned owner scopes are restricted to active primary owner credential and opt-in', async () => {
+  const parsed = parseGithubIdentityPolicy(JSON.parse(await readFile(new URL('../.mcp/identity-policy.json', import.meta.url), 'utf8')));
+  if (!parsed.ok || parsed.policy.schemaVersion !== 2) assert.fail('versioned V2 policy required');
+  for (const [owner, type, repository] of [
+    ['Patricked-code', 'user', 'financialdata'],
+    ['chainsolutions-wealthtech', 'organization', 'chkc-universal']
+  ] as const) {
+    const options = { ...input({ policy: parsed.policy, repositoryContext: owner+'/'+repository,
+      connections: [connection({owner, type, credentialRef: OWNER_REF})] }), ownerContext: owner };
+    assert.equal(resolveGithubIdentity(options).status, 'RESOLVED');
+    assert.equal(resolveGithubIdentity({...options, ownerContext: undefined}).status, 'NONE');
+    assert.notEqual(resolveGithubIdentity({...options, connections: [connection({owner,type,credentialRef: OWNER_REF,configuredStatus:'pending_s2_token_sync'})]}).status,'RESOLVED');
+  }
 });

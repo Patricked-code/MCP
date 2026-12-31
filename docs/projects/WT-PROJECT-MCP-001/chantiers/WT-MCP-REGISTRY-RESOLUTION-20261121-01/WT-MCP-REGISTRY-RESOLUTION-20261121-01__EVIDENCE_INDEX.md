@@ -22,3 +22,24 @@
 `DECLARED` = source affirme ; `VERIFIED` = source propriétaire et version correspondantes contrôlées ; `UNVERIFIED` = contrôle absent/périmé ; `CONFLICT` = autorités contradictoires ; `INACCESSIBLE` = refus d'accès ; `SUPERSEDED` = preuve ancienne conservée avec successeur. Ne pas convertir une revue historique en approbation du dernier HEAD. Toute preuve CI/Deploy doit conserver son run ID, SHA, horodatage et résultats.
 
 **NEXT_ACTION** : pour P2, ajouter à cet index les preuves de Project Binding, GitRegistry V2, installations CUG et lecture de continuité **après leur observation réelle**. Les liens futurs ne sont pas des preuves.
+
+## 2026-11-22 — D39 : correction des autorités de reprise (successeur)
+
+| Preuve | Autorité et statut | Portée / limite |
+| --- | --- | --- |
+| [Checkpoint #7073160993](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7073160993) | GitHub, existence/source vérifiées | Ses affirmations opérationnelles restent DECLARED hors readback |
+| [PR #444](https://github.com/Patricked-code/MCP/pull/444) | MERGED `1a569b0f3456946273d49f19c00f0131dcf50ad4` | D39 et documents de mission |
+| [PR #445](https://github.com/Patricked-code/MCP/pull/445) | MERGED `ef81174e2891bc4467079d4d3722cd0a3722d605` | Résolveur existant, tests et surface MCP |
+| [PR #446](https://github.com/Patricked-code/MCP/pull/446) | MERGED `b843818df0b00125f9dd319ab2f4b99b169f5892` | G1 et readback v1458 aligné/healthy |
+| Recette MCP parent/enfant | Deux appels réels PARTIAL, source SHA `b843818d...` | 17/13 docs, A24 manquantes, erreurs d'autorité et prochaine action |
+| [PR #447](https://github.com/Patricked-code/MCP/pull/447) | CODE_BRANCH_ONLY / CI et deploy à confirmer | Correctifs et tests sans nouvelle autorité |
+| GitRegistry/Project Binding/CUG/Queue | UNVERIFIED pour les jointures de cette mission | Aucun Task ID, projectId ou droit d'exécution inféré |
+
+## 2026-12-12 — Liens de preuve du rattachement CC-V2 / CC-29 (candidat)
+
+| Source | Nature | Portée |
+| --- | --- | --- |
+| [CC-V1](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7631556428) et [CC-V2](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7632698969) | Journal #430, référence de programme | 36 unités, clarifications et conditions ; affirmations opérationnelles DECLARED avant preuve propriétaire |
+| [#207](https://github.com/Patricked-code/MCP/pull/207) | Candidat OAuth exact `b1f1654c40fa9b0f416e3388a2441eb0f60f1b80` | CI historique positive ; conflit d'intégration et preuves de topologie/sécurité encore ouvertes |
+| [#447](https://github.com/Patricked-code/MCP/pull/447), [CI historique](https://github.com/Patricked-code/MCP/actions/runs/44983455696) | Candidat propriétaire P2 parent/enfant | Base `d64e8e0fc34e5d15dadeb580e91cc7302ada64ac` ; nouveau delta local, pas de CI du delta, pas de merge ni de deploy revendiqué |
+| Rejoin MCP observé v1753 | Lecture runtime, main `1778bfd326ce584bc3ce59d118ebcba4fc1929f8` | `PARTIAL` racine/enfant, sélecteur refusé ; conserver blockers de Project Binding, CUG et Task Queue |

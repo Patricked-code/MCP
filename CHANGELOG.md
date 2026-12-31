@@ -1,5 +1,37 @@
 # CHANGELOG.md
 
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers du dossier de sauvegarde configuré dans Plesk, par catégorie, avec taille logique et dates de modification, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.
+
+## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, déployé le 31/12 par #663)
+
+- Governed Deploy : l'attestation S1 ajoute `previous_image_id`, `runtime_image_id` et `available_bytes_before_build`.
+- Governed Deploy : un retour arrière n'est déclaré réussi que si l'image précédente tourne réellement.
+- Governed Deploy : nouvelle phase `capacity`. Sous 2 Gio ou 50 000 inodes libres (dossier réel de Docker, dépôt, déploiements), ou sans mesure lisible, le déploiement s'arrête avant d'avancer le dépôt, de construire ou de redémarrer.
+
+## 2026-12-30 — AILM-01 : inventaire et stockage Docker (#492, déployé le 31/12 par #657)
+
+- `mcp_infrastructure_lifecycle` : ajoute `dockerStorage` par hôte (`docker system df`) ainsi que `digestOnlyReferences` et `governedDeploy` dans `dockerReferences`.
+- Corrige l'inventaire Docker : les images téléchargées par empreinte sont acceptées, la limite passe de 100 à 200 ko. Le motif `INVENTORY_UNVERIFIED` est conservé ; un champ facultatif `detail` donne la cause : `MALFORMED_ROW`, `OUTPUT_TRUNCATED` ou `ROW_LIMIT_EXCEEDED`.
+- `Dockerfile` : la révision Git est déclarée après toutes les étapes, pour que les déploiements partagent leurs couches (mesure LAB : 105 Mo avant, 7 Mo après, par déploiement).
+- `/mcp` : une session inconnue reçoit `404` au lieu de `400`, pour que le client en ouvre une nouvelle après un redémarrage. Sans identifiant de session, la réponse reste `400`.
+- Ajoute le dossier documentaire du sous-chantier `WT-MCP-AILM-20261127-01`.
+- AILM-05 : l'empreinte du catalogue de scripts couvre toute l'entrée ; `catalogVerifiedScript` n'inscrit qu'un script dont la révision et la syntaxe sont vérifiées. Module non raccordé au runtime.
+
+## 2026-12-02 — Candidat CAT : huit projections de lecture
+
+Recherche, decouverte GD-U, version, comparaison de contrat/schema, couverture, diagnostic et correspondance release. Aucun nouveau moteur ni changement des droits. Candidat non encore deploye.
+
+## 2026-12-02 — Candidat : trois outils de découverte du catalogue (#504)
+
+- Ajoute `mcp_get_capability_catalogue` (pagination), `mcp_get_capability_contract` (contrat exact) et `mcp_get_tool_schema` (schéma d'entrée et empreinte), en lecture seule, sans inférence d'autorisation. Cartographie standalone candidate : 163 outils, contre 160 sur la base ; tests et documentation mis à jour. Pas de déploiement attesté pour ce lot.
+
+
+## 2026-12-02 — Index commun des exigences de capacités (programme #235)
+
+- Ajoute [l'index des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json) issu de la consolidation `MCP-EXT-CATALOGUE-20261202-02` : 967 candidats, 120 noms natifs supplémentaires, 61 groupes. Aucun changement de code, de fonction enregistrée, d'autorité ou de permissions.
+
 ## 2026-11-21 — Registres fédérés, continuité et reprise G1/E2 (#430)
 
 - Mission existante `WT-MCP-REGISTRY-RESOLUTION-20261121-01` et sous-chantier `WT-MCP-AUTONOMY-24X7-20261121-01` : [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md), [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md). Pas de nouvel identifiant Task runtime, pas de nouveau moteur.
@@ -458,6 +490,17 @@
 - Le code n'est émis qu'après une approbation POST same-origin, authentifiée et portant un ticket HMAC lié à la demande exacte (10 minutes) ; un refus renvoie `access_denied`.
 - Échange de token, PKCE, login et validations inchangés ; aucun nouveau store ni autorité.
 - Program Backlog : `PB-OAUTH-CONSENT` / `TB-W3-OAUTH-CONSENT-01` (décision propriétaire, option 1).
+
+
+## 2026-09-30 — Candidate OAuth continuity: bounded correlation + rotating refresh grants
+
+- Ajout candidat de références non secrètes `oauthAttemptRef` / `oauthGrantId` de l'autorisation OAuth jusqu'à AuthInfo et ConnectionContext.
+- Ajout opt-in de `offline_access` et du grant `refresh_token`, sans remplacer `authorization_code + PKCE`.
+- Les refresh tokens sont rotatifs ; seul leur SHA-256 courant est persisté dans `/app/data/mcp-oauth-refresh-grants.json`. Un replay d'une génération ancienne révoque la famille.
+- TTL par défaut candidat : access token 1 h (inchangé), refresh idle 30 jours, maximum absolu 90 jours.
+- Les anciennes réponses OAuth restent inchangées lorsqu'`offline_access` n'est pas demandé.
+- Program Backlog V2 étendu additivement avec `TB-W3-A3-03`, dépendant de `TB-W3-A3-02`; aucun programme parallèle ni autorité runtime supplémentaire.
+- TLS #201 est remédié et fermé ; le merge de la candidate reste gouverné par la matérialisation/claim runtime A3.2.
 
 
 ## 2026-09-29 — Intake #201 converged into conditional bounded server WRITE

@@ -1,5 +1,9 @@
 # AGENTS.md — Registre synthétique des agents
 
+## Point d’entrée de connaissance globale MCP
+
+Avant toute reconstruction générale, consulter la projection de lecture [`mcp/state/current/knowledge/START_HERE.md`](https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/START_HERE.md) et son manifeste `CURRENT_STATE.json`. Vérifier le SHA source contre `main`, les empreintes des index et les limites de couverture. Si la projection est absente, périmée ou non vérifiable, revenir aux autorités existantes ; ne jamais déduire une admission. Pour un projet/chantier nommé par ID, appeler la résolution native `mcp_rejoin_continuity` après le bootstrap live et conserver les résultats PARTIAL/UNKNOWN. Utiliser les index pour cibler les lectures, sans supprimer les vérifications obligatoires de gouvernance, ownership, collisions, contrats et tests. La branche de connaissance n’est jamais une branche de déploiement. Elle ne contient pas la mémoire opérationnelle privée et ne crée aucune permission.
+
 ## INTAKE global — arrivée GitHub → MCP → point de choix
 
 **Porte d'entrée universelle, avant tout mode de travail.** Dès qu'un agent reçoit « Connecte-toi à Patricked-code/MCP », il applique ce parcours **dans l'ordre, sans intervention manuelle intermédiaire si les accès et autorisations existent déjà**. Ce protocole complète l'INTAKE historique décrit plus bas ; il ne crée ni troisième voie d'attribution des travaux, ni second moteur, ni droit supplémentaire. Source de gouvernance : [issue MCP globale #235](https://github.com/Patricked-code/MCP/issues/235).
@@ -200,3 +204,7 @@ Current post-integration bootstrap rule:
 
 Canonical machine policy: `.mcp/github-first-operational-policy.json`.
 Design: `docs/superpowers/specs/2026-09-20-github-first-operational-continuity-v1-design.md`.
+
+## Plan documentaire hiérarchique et Loopback commun
+
+À chaque arrivée, reprise ou fin de lot significatif, appliquer [LOOP_ENGINEERING.md](LOOP_ENGINEERING.md) et le [POINT DE REPRISE COURANT](SUIVI.md#point-de-reprise-courant) en complément de l'INTAKE courant. Après résolution de l'identité et du périmètre, consulter le plan commun sur un checkout de confiance au SHA observé (`node scripts/mcp-documentary-closure.mjs --plan "$(git rev-parse HEAD)"`) ; en l'absence de checkout, résoudre les sources via l'autorité GitHub et déclarer l'équivalent de preuve non disponible, sans prétendre que le préflight a été exécuté. Même obligation pour E1 et E2, sans attribution ou droit implicite. Une lecture structurale ne prouve pas la compréhension ni la conformité sémantique. Consigner les obligations ouvertes dans les autorités propriétaires, préserver les documents historiques et ne pas modifier les contributions des autres PR. Le [Loopback de juillet](memory/LOOPBACK_WEALTHTECH_CURRENT.md) reste une source historique ; la prochaine action MCP doit provenir de la continuité locale et de l'observation fraîche.

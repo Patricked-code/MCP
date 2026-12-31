@@ -398,3 +398,55 @@ test('governed runtime authority probes are S1-only and never use the SSH comman
     'mcp_governed_locks'
   ]);
 });
+
+test('IAM-09 S2 route collection is target-bound and refuses unstructured output', async () => {
+  let reads = 0;
+  const scope = {owner:'Patricked-code',repository:'Stablecoin',path:'/opt/apps/example',mappingDigest:'a'.repeat(64)};
+  await withServer(dependencies({
+    readS2CredentialRouteScopes: async () => [scope],
+    runRead: async (target, command) => {
+      reads++;
+      assert.equal(target,'s2');
+      assertReadOnlyCommand(command);
+      return {code:0, stdout:JSON.stringify({schemaVersion:1,rows:[{mappingDigest:scope.mappingDigest,routing:'HOST_WIDE_ROUTING'}]}),stderr:''};
+    }
+  }), async baseUrl => {
+    const invoke = (target: string) => fetch(baseUrl+'/evidence/github/readonly',{
+      method:'POST',headers:{authorization:'Bearer valid-oidc','content-type':'application/json'},
+      body:JSON.stringify({sha:SHA,target,probe:'mcp_iam09_s2_credential_routes',requestId:'readonly-iam09'})
+    });
+    assert.equal((await invoke('s1')).status,400);
+    assert.equal(reads,0);
+    const response=await invoke('s2');
+    assert.equal(response.status,200);
+    const receipt=await response.json() as {output:string;mutationAllowed:boolean};
+    assert.equal(receipt.mutationAllowed,false);
+    assert.equal(JSON.parse(receipt.output).s2Authentication,'UNVERIFIED');
+    assert.equal(reads,1);
+  });
+  await withServer(dependencies({
+    readS2CredentialRouteScopes:async()=>[scope],
+    runRead:async()=>({code:0,stdout:'arbitrary remote output',stderr:'private details'})
+  }),async baseUrl=>{
+    const response=await fetch(baseUrl+'/evidence/github/readonly',{
+      method:'POST',headers:{authorization:'Bearer valid-oidc','content-type':'application/json'},
+      body:JSON.stringify({sha:SHA,target:'s2',probe:'mcp_iam09_s2_credential_routes',requestId:'readonly-iam09'})
+    });
+    assert.equal(response.status,502);
+    assert.deepEqual(await response.json(),{error:'readonly_evidence_collection_failed',reasonCode:'read_transport_failed'});
+  });
+});
+
+test('IAM-09 GitHub CLI evidence is OIDC and S2 only, no caller configuration', async()=>{
+  let reads=0;
+  await withServer(dependencies({runRead:async()=>{reads++;throw Error('must not run');}}),async url=>{
+    const invoke=(target:string,token:string,extra={})=>fetch(url+'/evidence/github/readonly',{
+      method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},
+      body:JSON.stringify({sha:SHA,target,probe:'mcp_iam09_s2_github_cli',requestId:'readonly-iam09-cli',...extra})
+    });
+    assert.equal((await invoke('s1','valid-oidc')).status,400);
+    assert.equal((await invoke('s2','valid-oidc',{configDirectory:'/root/private'})).status,400);
+    assert.equal((await invoke('s2','invalid-oidc')).status,403);
+    assert.equal(reads,0);
+  });
+});

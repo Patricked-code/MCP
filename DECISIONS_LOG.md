@@ -1,5 +1,30 @@
 # DECISIONS_LOG.md
 
+## 2026-12-31 — AILM : le déploiement atteste ses images et contrôle l'espace libre (#492)
+
+**Décision** : le Governed Deploy enregistre l'identité des images et refuse de construire sous 2 Gio ou 50 000 inodes libres (D09). Contrepartie : un disque plein bloque aussi un correctif urgent jusqu'à libération d'espace autorisée.
+
+## 2026-12-30 — AILM : dossier enfant natif, aucun second registre (#492)
+
+**Décision, image du MCP** : `ARG GIT_REVISION` est déclaré en dernier dans le `Dockerfile` ; déclaré avant `npm install`, il recréait toute la couche de dépendances sur S1 à chaque déploiement. Contrepartie : les paquets ne sont plus rafraîchis à chaque déploiement (D07).
+
+**Décision** : `WT-MCP-AILM-20261127-01` est rattaché à `PLESK-FREEBOX-BACKUP-20261120-01` par le contrat `subchantiers/` déjà lu par Rejoin, sans changer le résolveur. Le code de #604, resté hors `main`, n'est pas repris tel quel : il rend supprimable par défaut une ressource inconnue. Détail : [DECISIONS AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__DECISIONS.md).
+
+**Décision, transport MCP** : une session inconnue répond `404`, comme le prévoit la norme MCP, au lieu de `400` (D08).
+
+## 2026-12-02 — Mutualiser les projections CAT
+
+Une seule autorite de catalogue ; empreintes canoniques, preuves de session et Live State natives. Les comparaisons d'empreintes ne prouvent pas la compatibilite semantique. Aucune inference d'autorisation, aucun refresh client ni invocation cible simules.
+
+## 2026-12-02 — Réutiliser le registre de capacités natif (#504)
+
+**Décision** : exposer les trois outils `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` comme projections bornées de `getCurrentToolCatalog`, sans nouveau registre, sans privilège accordé et sans attestation implicite de callabilité cliente. Un nom absent retourne `CAPABILITY_NOT_REGISTERED`. Conserver les contrats historiques, le parcours GitHub-first externe, les contrôles de fusion, Governed Deploy et l'attestation réelle ; ne pas assimiler CI verte à disponibilité runtime.
+
+
+## 2026-12-02 — Une seule bibliothèque de besoins MCP (programme #235)
+
+**Décision** : conserver les références MCP-CAP/MCP-NATIVE de `MCP-EXT-CATALOGUE-20261202-02` dans [l'index de besoins non autoritaire](docs/governance/mcp-capability-requirements-index-20261202.json). Les matrices originales restent preuves de provenance, non registres concurrents. Program Backlog V2, cartographie issue des registrations, GitRegistry et chantiers propriétaires restent les autorités de leurs périmètres. Toute reprise réobserve les preuves live, vérifie les travaux concurrents et classe les équivalences fonctionnelles avant création d'un nouvel outil. Aucune admission runtime ni permission dérivée du catalogue.
+
 ## 2026-11-21 — Décision transverse : mission registres unique, reprise G1/E2 sans seconde autorité (#430)
 
 **Décision** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` conserve l'ordre RG-001…RG-056 et le point d'arrêt **avant parenthèse**, inscrit dans [continuité canonique](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md). Le périmètre UAES `WT-MCP-AUTONOMY-24X7-20261121-01` reste son enfant ; consulter [plan RG-001…RG-056](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md) et [décisions locales](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__DECISIONS.md), sans recopier les registres propriétaires ni réinitialiser les tâches historiques.
@@ -548,6 +573,19 @@ Décision propriétaire (option 1) : une session opérateur valide ne suffit plu
 Alternatives écartées : une allowlist d'hôtes de redirection (maintenance, risque de casser des clients légitimes) et un cookie `SameSite=Strict` (ressaisie du token MCP à chaque connexion). Le ticket est sans état : aucun store, registre client ou autorité n'est ajouté.
 
 Le bloc d'émission du code reste inchangé pour que la corrélation A3.2 (PR #207) s'y intègre sans conflit sémantique. L'application effective du scope `mcp:write` reste hors de ce lot : les tokens existants des connecteurs pourraient ne porter que `mcp:read`, et l'imposer sans inventaire casserait des flux d'écriture ; ce point exige un lot dédié.
+
+
+## 2026-09-30 — Décision OAuth : autorisation durable sans credential permanent
+
+Décision : conserver les access tokens MCP courts et ajouter, uniquement sur demande `offline_access`, un refresh token rotatif. `authorization_code + PKCE` reste le flux de base et les clients historiques qui ne demandent pas `offline_access` conservent leur comportement actuel.
+
+Décision d'autorité : le refresh token n'est pas lié au `Mcp-Session-Id` de transport. Une autorisation logique durable est identifiée par un `oauthGrantId` et reliée au flux initial par un `oauthAttemptRef`; ces deux références non secrètes peuvent traverser AuthInfo et ConnectionContext. La Governed Session reste une autorité distincte et peut être reprise sur un autre transport.
+
+Décision de sécurité : aucun refresh token brut n'est persisté. Le store existant atomique est réutilisé sous `/app/data` et conserve uniquement le hash SHA-256 du token courant, une génération et des métadonnées bornées. Chaque usage fait tourner le token ; la réutilisation d'une ancienne génération révoque toute la famille. Les codes OAuth, access tokens, state et refresh tokens bruts restent exclus des stores et des logs.
+
+Décision de programme : cette évolution ne dilate pas silencieusement A3.2. `TB-W3-A3-02` termine d'abord la corrélation OAuth bornée ; le complément durable devient `TB-W3-A3-03`, dépendant d'A3.2 dans le même `PB-A3 / connection.oauth-attempt-correlation`. Aucune Task runtime n'est créée par cette projection.
+
+Décision de déploiement : PR #207 reste draft et ne doit pas être fusionnée/déployée tant que l'autorité runtime requise pour matérialiser/claim A3.2 n'est pas obtenue. Le fallback GitHub OIDC Task/Session/Locks reste strictement read-only et ne doit pas être élargi implicitement.
 
 
 ## 2026-09-29 — L'intake TLS #201 active un besoin concret, pas une permission de réutiliser le fallback SSH read-only

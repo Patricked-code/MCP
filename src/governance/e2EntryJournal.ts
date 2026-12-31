@@ -4,7 +4,8 @@
  * GWC, SSH, merge, deployment or a new work mandate.
  */
 import {createHash,randomUUID} from 'node:crypto';
-import {githubJsonRequestWithServerCredential} from '../github/connection.js';
+import {githubJsonRequest,githubJsonRequestWithServerCredential} from '../github/connection.js';
+import {createE2JournalRequest} from '../github/e2JournalCredential.js';
 
 export const E2_JOURNAL_ISSUE=359;
 const ROOT='/repos/Patricked-code/MCP/issues/359/comments';
@@ -41,7 +42,7 @@ export type E2JournalPort=Readonly<{
   Promise<{ok:boolean;status:number|null;json:unknown}>;
 }>;
 export const defaultE2JournalPort:E2JournalPort={
- request:(endpoint,options)=>githubJsonRequestWithServerCredential(endpoint,options)
+ request:createE2JournalRequest({journalRoot:ROOT,legacy:githubJsonRequestWithServerCredential,request:githubJsonRequest})
 };
 const digest=(v:string)=>createHash('sha256').update(v,'utf8').digest('hex');
 const shaOrNull=(v:string|null)=>v===null||/^[0-9a-f]{40}$/.test(v);

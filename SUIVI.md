@@ -1,5 +1,102 @@
 # SUIVI.md
 
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
+
+- Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.
+- Candidat : `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
+- Les volumes Docker sont déjà mesurés par `dockerStorage` : aucun sur S1, 6 sur S2 (4,83 Go).
+- **NEXT_ACTION** : revue et décision du propriétaire, puis audit en direct pour savoir si S1 et S2 ont des archives de sites récentes.
+
+## 2026-12-31 — AILM : #657 et #663 déployées et vérifiées
+
+- `main` `8d95004`, déploiement gouverné réussi. Inventaire Docker `OBSERVED` sur S1 et S2 ; S1 à 68 %, 25,4 Go libres. Le déploiement suivant n'a pris que 90 Ko.
+- Rejoin trouve `WT-MCP-AILM-20261127-01`. La session MCP de Claude Code se rétablit seule après un redémarrage.
+- #663 (D09), `main` `c9574da8` : le Governed Deploy enregistre l'identité des images active et précédente, et s'arrête sous 2 Gio ou 50 000 inodes libres. Aucune suppression.
+- `TASK-20261127-001` reste en cours : la capacité Freebox n'est pas observée. Aucun lot AILM certifié.
+- Premier déploiement avec ces contrôles : `b7780c15`, réussi à 05:13 UTC, 25 Go libres. Un refus et un retour arrière réels ne sont pas observés.
+
+## 2026-12-30 — AILM : identité propre, inventaire Docker réparé (déployé le 31/12 par #657)
+
+- Sous-chantier `WT-MCP-AILM-20261127-01`, parent `PLESK-FREEBOX-BACKUP-20261120-01`, issue #492. Dossier de reprise : [SUIVI AILM](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md).
+- Observé en direct à 21:15 UTC : S1 à 93 % d'octets (5,96 Go libres), S2 à 83 %. Inventaire Docker `INVENTORY_UNVERIFIED` sur les deux hôtes.
+- 22:43 UTC : 5,85 Go libres. Cause de croissance trouvée : chaque déploiement recréait `node_modules` ; corrigé dans le `Dockerfile`, non déployé.
+- Correctif : une image téléchargée par empreinte n'invalide plus l'inventaire ; cause précise dans `detail` ; limite à 200 ko ; mesure du stockage Docker par hôte. Lecture seule, aucune suppression.
+- Session MCP perdue après un déploiement : `404` au lieu de `400`, pour permettre la reconnexion automatique (candidat, non déployé).
+- `TASK-20261127-001` en cours. Aucun lot AILM certifié.
+- **NEXT_ACTION** : revue et fusion approuvées par le propriétaire, déploiement gouverné, puis audit AILM en direct pour confirmer la cause sur S1 et S2.
+
+## 2026-12-25 — GGCC GitHub complet + Git Sync/Branch + doc drift résolu (PRs #574–#592)
+
+Session continue, profil `EXTERNAL_GOVERNED_RECOVERY`. **22 PRs fusionnées** cette session (#574–#592).
+
+### PRs fusionnées (lot 3)
+- **PR #591** (`22664b2`) — Git Sync (fetch_compare, fast_forward, remote_verify) + Branch/Commit (branch_list, stash_list, tag_list, commit_detail, merge_base). 8 outils.
+- **PR #592** (`7009ff5`) — 9 outils GitHub read-only : workflow_run_detail, job_logs, branch_protection, repository_topics, issues, issue_detail, ruleset_detail, release_detail, organization_state. 137 primitives provisioning. Fix provisioning 8 outils git manquants après merge #591.
+
+### PRs fusionnées (lot 2)
+- **PR #587** (`9769e86`) — SUIVI.md update
+- **PR #588** (`dc6288d`) — Git READ capability layer (5 outils) + OAuth attempt correlation
+- **PR #589** (`d00879c`) — Cockpit Infrastructure & Capacity (AILM-01) + Programme explorer + OAuth correlation panel
+- **PR #590** (`0ef3ae3`) — K-03/K-04/K-05/K-06 : Tool Inspector, PR & CI, Project Reality, Deployments + AILM-03 + H-02
+
+### PRs fusionnées (lot 1)
+- **PR #574** (`f1d3005`) — Doc drift fix manuel (PRODUCTION_STATE.json)
+- **PR #575** (`b260bf7`) — Fix durable `closeStaleG1Corrections()`
+- **PR #577** (`20944b6`) — Super Admin Cockpit shell (TB-W4-K-01)
+- **PR #579** (`47de5c1`) — Réconciliation documentaire post-cockpit
+- **PR #580** (`9fb390c`) — Cockpit explorers (K-02) + IAM-19
+- **PR #581** (`dce3744`) — GGCC Capability Groups
+- **PR #582** (`7b377b4`) — Trace Evidence Inventory
+- **PR #583** (`1d78d14`) — PR Write Extensions (request_reviewers + update_pr_metadata)
+- **PR #584** (`96052f8`) — Governed Private Repository Creation
+- **PR #585** (`3ceef48`) — Versioned Script Catalog
+- **PR #586** (`de18838`) — IAM cockpit, GGCC 100% catégorisation, env/vars/secrets tools
+
+### État global
+- **208 outils** enregistrés, **137 primitives** provisioning, **18 groupes GGCC**
+- **Cockpit Super Admin** complet : 15+ sections (Alignement, KPI, Programme, Sessions, Tasks, Locks, GGCC, Tool Inspector, IAM & OAuth, Infrastructure, PR & CI, Project Reality, Deployments, Tracing, Clients)
+- **Documentation drift** résolu durablement (PR #574 fix + PR #575 auto-close stale PRs)
+- **2387 tests**, 0 régressions, 0 drift
+
+**Bridge MCP** : nécessite ré-authentification. Travaux GitHub-only continuent.
+
+**NEXT_ACTION** : compléter webhooks GGCC, sync S1 dès bridge disponible, blueprints runtime-dépendants (F-04, OAUTH-WRITE-SCOPE-01).
+
+## 2026-12-24 — Cockpit IAM, GGCC 100% catégorisation, outils env/vars/secrets (PR #586)
+
+PR #586 fusionnée (`de18838`). Ajouts :
+- **Cockpit IAM & OAuth** : panel complet (capability state, credentials, identity resolution, OAuth health), badges honnêtes, XSS-safe, 6 tests
+- **GGCC Coverage Tools** : `mcp_ggcc_get_group_coverage` et `mcp_ggcc_get_full_coverage`, 6 tests
+- **GitHub env/vars/secrets** : 5 nouveaux outils read-only (noms uniquement, jamais de valeurs)
+- **100% catégorisation** : 184 outils classés dans 16 groupes (mcp.governance 41, infrastructure.s1 48, infrastructure.s2 31, mcp.lifecycle 18, github 43, iam 3), 0 non-catégorisés
+- **Cockpit enrichi** : KPI GGCC (groupes, outils, badge 100% CATEGORIZED), fallback local, IAM data wirée
+- 2308 tests, 0 régressions, CI verte
+
+PRs précédentes fusionnées cette session : #574 (doc drift manual fix), #575 (closeStaleG1Corrections), #577 (cockpit shell), #579 (doc reconciliation), #580 (cockpit explorers + IAM-19), #581 (GGCC groups), #582 (trace evidence), #583 (PR write extensions), #584 (governed repo creation), #585 (script catalog)
+
+**NEXT_ACTION** : continuer blueprints runtime-dépendants (A3-02 OAuth correlation, F-04 domain provisioning, AILM-01 inventory) dès bridge MCP ré-authentifié. Travaux GitHub-only terminés.
+
+## 2026-12-16 — Durcissement de la connexion OAuth (#207)
+
+Le formulaire de connexion conserve la destination locale après résolution par le navigateur. Les deux redirections utilisent un préfixe fixé par le serveur. La connexion C26 utilise un cookie chiffré et authentifié, limité à `/oauth` et à HTTPS. Le chargement du formulaire de connexion et la vérification des identifiants disposent chacun d’un budget de requêtes par pair réseau, comme la découverte OAuth, le consentement, l’échange de jetons et la déconnexion. La [PR OAuth #207](https://github.com/Patricked-code/MCP/pull/207) et le [journal de continuité #430](https://github.com/Patricked-code/MCP/pull/430#issuecomment-7783349864) portent la validation et la reprise.
+
+## 2026-12-02 — Lot CAT groupe (#235)
+
+Candidat GitHub-only, base aa1985aed1a27d9b136afc90c57e5e4b51d4b95b : huit projections read-only nouvelles, trois outils natifs conserves. Reutilise GD-U, catalogue runtime, Capability Reality, attestation client et Live State ; pas de claim ni execution cible. CI et cartographie runtime a verifier au SHA exact, puis fusion/deploy si admis. Bloc CAT non terminal : invocation, permissions effectives, dependances et refresh du client restent a qualifier.
+
+## 2026-12-02 — Extension du catalogue natif MCP (#504)
+
+- Rattachement au programme #235, parcours `EXTERNAL_GOVERNED_RECOVERY` / `GITHUB_ONLY`, continuité #502. Ajout candidat de `mcp_get_capability_catalogue`, `mcp_get_capability_contract` et `mcp_get_tool_schema` par le registre natif. Aucun claim runtime ni seconde autorité.
+- CI de la branche du commit `233866fe85b1595dfe0f1cc0e70d6413bb703152` : [run 46801722792](https://github.com/Patricked-code/MCP/actions/runs/46801722792), 1738 tests réussis, zéro échec ; cartographie conforme au générateur. Ces preuves portent sur le candidat précédent, pas sur le nouveau HEAD documentaire ni sur un déploiement.
+- **NEXT_ACTION** : vérifier la CI du HEAD de la PR #504 et résoudre les remarques réelles, fusion protégée si admise, Governed Deploy puis attestation serveur/client des trois outils. Pas de DONE anticipé.
+
+
+## 2026-12-02 — Rapprochement des bibliothèques de capacités (programme #235)
+
+- Source de besoins commune `MCP-EXT-CATALOGUE-20261202-02` : [index versionné des 1087 identifiants](docs/governance/mcp-capability-requirements-index-20261202.json). Comparaison informatique : les 967 noms candidats de la matrice initiale sont exactement ceux de la consolidation ; 120 autres noms natifs à préserver, 61 groupes et 974 occurrences sources. Les identifiants MCP-CAP/MCP-NATIVE existants sont conservés.
+- Les cinq fichiers sources, dont les deux originaux, sont conservés et relus octet pour octet dans le dossier documentaire WealthtechDrive du projet WT-PROJECT-MCP-001. L'index public ne contient que les identifiants, familles et empreintes de provenance ; aucun secret, état d'autorité, Task, claim, lock ou permission n'est créé. Live State V1700 observé FULLY_ALIGNED, 164 outils enregistrés ; les preuves précédentes #502/#504 sont conservées.
+- **NEXT_ACTION** : rapprocher chaque lot des implémentations et des chantiers propriétaires avec les autorités Program Backlog V2, PR et checkpoints #235 ; réutiliser avant de créer, déclarer le périmètre indépendant avant écriture, certifier les effets et l'exposition client. Ne pas traiter les 1087 noms comme 1087 nouveaux endpoints ni présumer d'un ACK d'une autre conversation.
+
 ## 2026-11-21 — Mission de résolution des registres : ancrage global et reprise sans perte (#430)
 
 - **Projet** : `WT-PROJECT-MCP-001` ; **mission** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01` ; **enfant** : `WT-MCP-AUTONOMY-24X7-20261121-01`, sans second moteur de mémoire, GitRegistry ou Governed Task Queue.
@@ -1123,6 +1220,31 @@
 - Non-régression : échange `authorization_code` + PKCE inchangé et testé de bout en bout ; redirection login et validations existantes inchangées ; aucun code/state/verifier/token persisté ou journalisé.
 - Tests : 10 tests OAuth ciblés (8 RED attendus + 2 garde-fous) et convergence backlog ; suite locale 750/750, tous les gates verts.
 - NEXT_ACTION : CI exact-head verte, merge exact-head, Governed Deploy, preuves OIDC S1, PR terminale DONE ; les connecteurs ChatGPT/Claude afficheront désormais un écran « Autoriser » à la prochaine connexion.
+
+
+## 2026-09-30 — W3 A3.2 — RUNTIME TASK MATERIALIZED / claim intentionally pending
+
+- Runtime current-first : Live State réconcilié à `stateVersion=847`; GitHub/S1/runtime tous alignés sur `9511d434f3a66a2b92e847eabfd26596200e5f5c`, conteneur healthy.
+- Le transport courant était déjà lié à la Governed Session Stablecoin `663c4f8d-d1a2-4bca-b30b-bffbdaf5cfdb`; tentative d'ouverture d'une seconde session refusée correctement par `TRANSPORT_BINDING_CONFLICT`.
+- Aucun transfert, fermeture, pause ou réaffectation de cette session/tâche Stablecoin n'a été effectué.
+- Le Bootstrap Receipt ancien a été refusé comme base d'action ; la session authentifiée a explicitement acquitté le Live State frais `847`, receipt `5d0c9ee3-2f38-4312-afff-24f6520f5966`, session revision `49`.
+- Matérialisation A3.2 effectuée par l'autorité runtime existante `mcp_reconcile_agent_intent` : classification `NEW_TASK`, `TASK-20260929-001`, sequence 20, priority 95, status `READY`, taskRevision 1, storeRevision 242, owner null, scope unique `connection:oauth-attempt-correlation`, nextAction `claim_governed_task`.
+- Aucun claim ni lock n'a été pris : le `taskScope` de la session transport courante reste Stablecoin et n'est pas détourné pour A3.2.
+- NEXT_ACTION : depuis une Governed Session dédiée A3.2 sur un transport non conflictuel, réobserver Live State/Task Queue/locks, acquitter le receipt frais, puis claim `TASK-20260929-001`. Ensuite rattacher PR #207 et poursuivre review/merge/deploy/attestation sous exact-head.
+
+
+## 2026-09-30 — W3 A3 OAuth continuity — TLS REMEDIATED / candidate PR #207 / runtime claim pending
+
+- Baseline current-first : GitHub `main=9511d434f3a66a2b92e847eabfd26596200e5f5c`; aucun mouvement de main pendant la construction candidate.
+- Incident TLS #201 remédié par la voie infrastructure autorisée : certificat public réémis dans Plesk ; Governed Deploy #87 attempt 2 SUCCESS sur le SHA exact `9511d434f3a66a2b92e847eabfd26596200e5f5c`; issue #201 fermée `completed`.
+- Réobservation runtime post-TLS par le fallback GitHub OIDC read-only approuvé : `mcp_governed_tasks` issue #204/run #68 SUCCESS, `mcp_governed_sessions` issue #205/run #69 SUCCESS, `mcp_governed_locks` issue #206/run #70 SUCCESS ; `truncated=false` partout, aucun lock actif et aucune collision sur `connection:oauth-attempt-correlation`.
+- La réobservation lève le blocker TLS/runtime-observation mais ne crée aucune permission de mutation : le fallback GitHub reste read-only et aucune voie GitHub approuvée ne matérialise/claim une Governed Task. A3.2 reste donc planning READY mais exécution `BLOCKED_PENDING_RUNTIME_MATERIALIZATION_AUTHORITY`.
+- Demande propriétaire de continuité OAuth durable convergée existing-first dans `PB-A3`, sans programme parallèle : `TB-W3-A3-03` est ajouté après A3.2 et dépend de lui. A3.3 ajoute `offline_access` + rotation de refresh token seulement après la corrélation A3.2.
+- Candidate uniquement : branche `mcp/w3-a3-oauth-continuity-20260930`, draft PR #207. RED `b94efc4d62cb3a112c3a48f56bb53d9aa1aafedb`; implémentation additive : access token court inchangé, refresh opt-in, store persistant hash-only dans `/app/data`, rotation par génération, révocation de famille sur replay, propagation uniquement de `oauthAttemptRef` / `oauthGrantId` vers AuthInfo/ConnectionContext.
+- Compatibilité : sans `offline_access`, `authorization_code + PKCE` et la forme historique de réponse restent inchangés ; les anciens access tokens sans nouvelles références restent acceptés. Aucun state/code/access/refresh token brut n'est persisté.
+- GREEN de code avant la réconciliation documentaire : exact head `9d44a619a459de694e9c503b096863ae0b952955`, MCP CI push #2134 SUCCESS et PR #2135 SUCCESS. Les commits documentaires/tests ultérieurs doivent obtenir leur propre CI exact-head avant toute revue terminale.
+- Aucun Task runtime, Governed Session, claim, lock, merge ou déploiement n'est créé par la construction candidate. La voie interactive runtime précédemment refusée n'est pas réessayée.
+- NEXT_ACTION : obtenir par une voie runtime autorisée une Governed Session/bootstrap valide puis matérialiser/claim A3.2 dans la Governed Task Queue ; ensuite revalider le HEAD exact de PR #207, review/merge/deploy/attest A3.2. A3.3 ne devient READY qu'après A3.2 DONE avec preuves.
 
 
 ## 2026-09-29 — Intake #201 TLS recovery — CONVERGED / REMEDIATION STILL GATED
@@ -2351,3 +2473,61 @@ Date : 2026-08-29
 - Les chemins existants non remplaçables comme blob échouent fermé via `GITHUB_EXISTING_PATH_NOT_REPLACEABLE_BLOB`.
 - Gouvernance : `TASK-20260920-001` reste bloquée jusqu’au HEAD documentaire final vert et à la résolution explicite des deux review threads. Aucun merge `main`, aucune mutation S1/runtime et aucun déploiement n’ont été effectués.
 - NEXT_ACTION : valider le HEAD final après traçabilité documentaire, répondre/résoudre les deux threads P1/P2, réobserver `main` + ruleset + check `validate`, puis seulement réouvrir l’admission de merge.
+
+## POINT DE REPRISE HISTORIQUE — 2026-11-24T07:27:17.502Z
+
+**Navigation active du dépôt MCP — 24 novembre 2026.** Cette section est le point de reprise documentaire explicite ; les entrées datées précédentes restent des preuves historiques. Rechercher cette section par son titre, et non le premier SHA ou le premier NEXT_ACTION trouvé dans le journal. Elle ne se substitue ni aux continuités locales, ni à l'autorité Live State, ni à la file de tâches gouvernées.
+
+- **Projet** : `WT-PROJECT-MCP-001`.
+- **Mission en cours de cette intervention** : `WT-MCP-REGISTRY-RESOLUTION-20261121-01`, sous-chantier `WT-MCP-GLOBAL-RECONCILIATION-20261121-01` ; [issue #441 et checkpoints](https://github.com/Patricked-code/MCP/issues/441). Ce point ne remplace pas les autres chantiers actifs.
+- **Dernière preuve de stabilité avant le lot #464** : Live State v1514 à 2026-11-24T04:12:47.670Z, GitHub/S1/runtime au SHA `5702694f1ebee3162fc5898772301f2104d8bc1f`, healthy, FULLY_ALIGNED. Preuve historique, à réobserver.
+- **Évolution intégrée** : [PR #464](https://github.com/Patricked-code/MCP/pull/464), CI exacte [45323994952](https://github.com/Patricked-code/MCP/actions/runs/45323994952) SUCCESS, fusion `3f4bbd7acd841f0f59816de621b12d6f1e726806`. À 2026-11-24T04:15:30.677Z, GitHub avait avancé, S1/runtime étaient encore sur l'ancien SHA ; [Governed Deploy #45324905246](https://github.com/Patricked-code/MCP/actions/runs/45324905246) en cours à cette observation. Ne pas déclarer ce déploiement réussi sans nouvelle preuve.
+- **Dernière observation opérationnelle attestée** : Live State v1522, 2026-11-24T07:27:17.502Z, GitHub main/S1/origin/runtime `b3f11c0ba4bb3ba01a927413b12f1c361741abe0`, healthy, FULLY_ALIGNED, aucune contradiction. [PR #466](https://github.com/Patricked-code/MCP/pull/466) fusionnée ; la [comparaison](https://github.com/Patricked-code/MCP/compare/3f4bbd7acd841f0f59816de621b12d6f1e726806...b3f11c0ba4bb3ba01a927413b12f1c361741abe0) confirme que seul PRODUCTION_STATE.json a changé. Ceci ne certifie pas la couverture documentaire exhaustive.
+- **Candidat SUIVI / Loopback** : [PR #465](https://github.com/Patricked-code/MCP/pull/465), tests additionnels et correction du lecteur de checkpoints Markdown (commits `1a028f02ab88ea7f8fa13d8b01b7bd17f38e9d98` et `66f2aa302240c81b8d2a28bc34d01f488ce769ed`). CI du nouvel ensemble et intégration non encore attestées à ce checkpoint.
+- **Travaux ouverts** : réconciliation #462 et validation native G1 ; équivalences documentaires et raccordement des admissions ; propagation effective, autorités Operational Memory/CUG/GWC/UAC/Program Backlog et garde terminale. Certification exhaustive non acquise.
+- **NEXT_ACTION** : réobserver GitHub/S1/runtime, vérifier CI et revue du HEAD exact de #465, absence de collision, puis promotion gouvernée et rapport documentaire post-deploy ; réconcilier #462 ensuite, résoudre les obligations résiduelles par niveau et raccorder l'écriture Loopback aux événements autorisés. Ne pas répéter les travaux attestés ni confondre lecture structurelle et certification sémantique.
+- **Relecture** : [Loop Engineering](LOOP_ENGINEERING.md), [source fondatrice](memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md), [Loopback historique](memory/LOOPBACK_WEALTHTECH_CURRENT.md), [suivi mémoire](memory/SUIVI_MEMORY.md), [continuité de la mission](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__CONTINUITY.md) et [plan de réalisation](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-REGISTRY-RESOLUTION-20261121-01/WT-MCP-REGISTRY-RESOLUTION-20261121-01__IMPLEMENTATION_PLAN.md).
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T07:27:17.502Z",
+  "observedMainSha": "b3f11c0ba4bb3ba01a927413b12f1c361741abe0",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+La projection structurée ci-dessus sert à localiser le prochain point de lecture. Elle ne constitue pas une preuve de fraîcheur, une admission, une attribution de tâche, une autorisation d'exécution ou une attestation de clôture. Les mises à jour ultérieures doivent préserver les checkpoints antérieurs en les reliant à la continuité propriétaire et ne remplacer que le point courant après vérification des preuves et des collisions.
+
+## POINT DE REPRISE COURANT
+
+**Navigation automatique proposée — observation de déploiement exacte.**
+Le checkpoint précédent et son contenu sont conservés comme historique. Cette observation ne remplace ni les autorités opérationnelles ni les continuités locales.
+
+- Continuité de navigation conservée : WT-MCP-GLOBAL-RECONCILIATION-20261121-01.
+- Issue de preuve existante : #441.
+- SHA observé : 27b4e9575b2ba2c8002ac82ab7a9681d404b71f8 ; Live State v1557 ; observation 2026-11-24T10:26:27.230Z.
+- Governed Deploy : run 45373939000 ; job mcp-s1-45373939000-27b4e9575b2b ; six comparaisons d’autorités concordantes ; G1 ALIGNED.
+- Empreinte de l’observation runtime : e2e903caa2edbeb892fb8d1da17ff539367e862cd11dd2ac115bf1180823f1f7.
+- Verdict documentaire au moment de l’observation : DOCUMENTARY_CLOSURE_PENDING. **La certification exhaustive n’est pas acquise.**
+- Obligations ouvertes : SEMANTIC_AND_RUNTIME_REGISTRY_COVERAGE_UNVERIFIED.
+- NEXT_ACTION : REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY ; lire les preuves de l’issue existante et le plan commun, ne pas inférer de mandat ou de Task runtime.
+
+```loopback-checkpoint
+{
+  "schemaVersion": 1,
+  "scope": "REPOSITORY_NAVIGATION",
+  "observedAt": "2026-11-24T10:26:27.230Z",
+  "observedMainSha": "27b4e9575b2ba2c8002ac82ab7a9681d404b71f8",
+  "continuityId": "WT-MCP-GLOBAL-RECONCILIATION-20261121-01",
+  "proofIssue": 441,
+  "observationStatus": "REOBSERVE_REQUIRED",
+  "nextAction": "REOBSERVE_GITHUB_S1_RUNTIME_AND_CONTINUITY"
+}
+```
+
+Le prochain agent revalide les preuves et les propriétaires avant toute intervention. Cette section ne déclare aucun travail DONE.

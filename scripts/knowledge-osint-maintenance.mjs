@@ -1,0 +1,220 @@
+import {snapshot} from './knowledge-osint-snapshot.mjs';
+
+const root='WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01';
+const issue='https://github.com/Patricked-code/MCP/issues/529#issuecomment-';
+const instruction=issue+'8109562750';
+const check=(ok,code)=>{if(!ok)throw Error('OSINT_'+code);};
+
+// Additional acceptance is separate from historical validationRecords.
+const scope=[
+  ['00','Identifier les registres','30 familles avec ligne source et portée historique','reg2'],
+  ['01','Comparer les schémas','42 tables logiques qualifiées, correspondances SQL explicites','sql'],
+  ['02','Vérifier la hiérarchie','133 nœuds, 109 feuilles et 184 références résolues','tree'],
+  ['03','Rapprocher la persistance avec #617','Attestations indépendantes S1 et S2 avec révisions et périmètre','sql'],
+  ['04','Réconcilier les sources historiques','Branches et blobs épinglés sans fusion des brouillons','tree reg2 sql wit gwc def'],
+  ['05','Conserver les apports du 27 décembre','Six contributions reliées à leur instruction dans #529','prog'],
+  ['06','Contrôler la filiation des versions','Rapprocher les versions épinglées des révisions ultérieures','tree sql reg2'],
+  ['07','Résoudre les identifiants documentaires','Recherche exacte des chemins et des familles, sans attribution runtime','tree reg2'],
+  ['08','Qualifier les circuits UTL','Distinguer préparation U0, production T, développement D et livraison L des preuves effectives','wit sql'],
+  ['09','Rapprocher Programme, MCPWork et CCKM','Tracer les correspondances #235 et #555 sans assimilation des candidats aux capacités natives','prog def gwc'],
+  ['12','Rejouer les contrôles','Tester les liens absents, doublons, cycles et la stabilité au second passage','tree sql'],
+  ['13','Vérifier la livraison','CI, revue et publication au SHA intégré, lecture du manifeste et du runtime','prog'],
+  ['14','Qualifier les témoins UTL','Retourner la référence canonique seulement si attestée','wit'],
+  ['15','Qualifier les lacunes','Identifier UAT, périmètres et attestations restant inconnus','gwc wit'],
+  ['16','Tracer la filiation récursive','Contrôler parents, références et liens #618/#619 sans attribuer de session','tree'],
+  ['17','Vérifier la réingestion','Deux passages identiques sans perte des travaux antérieurs','tree reg2'],
+  ['18','Rejouer la recette après publication','Intégrité, Discovery, exploitation et couverture additionnelle vérifiées séparément','prog'],
+  ['19','Surveiller les écarts','Comparer sources et empreintes à chaque évolution des références','reg2 tree wit']
+];
+
+// Candidate joins, never equivalences. A missing join stays explicitly unmapped.
+const joins={
+  PROJECT:['utl_mandates'],CHANTIER:['utl_continuities'],SOURCE:['utl_source_documents'],
+  WORK:['utl_work_items','utl_item_continuities','utl_item_circuits'],
+  METHOD:['utl_circuits'],PULL_REQUEST:['utl_pr_links'],
+  OBSERVATION:['utl_runtime_observations'],VALIDATION:['utl_reconciliation_runs']
+};
+
+export function historicalCoverage(tables,s=snapshot){
+  check(s.paths.every(([path])=>typeof path==='string'&&/^[A-Za-z0-9.]+$/.test(path)),'PATH');
+  const paths=new Map(s.paths.map(([p,parent])=>[p,parent]));
+  const parents=new Set(paths.values());
+  check(paths.size===133&&s.paths.length===paths.size,'NODE_COUNT');
+  const id=p=>p===null?s.rootId:s.rootId+'/NODE/'+p;
+  const nodes=s.paths.map(([path,parent,links])=>{
+    const seen=new Set();
+    for(let p=path;p!==null;p=paths.get(p)){
+      check(paths.has(p)&&!seen.has(p),'PARENT');
+      seen.add(p);
+    }
+    check(links.every(p=>paths.has(p)),'REFERENCE');
+    return {id:id(path),parentId:id(parent),depth:seen.size,leaf:!parents.has(path),crossReferences:links.map(id)};
+  });
+  check(nodes.filter(n=>n.leaf).length===109&&nodes.flatMap(n=>n.crossReferences).length===184,'TREE_COUNTS');
+  check(s.registries.length===30&&new Set(s.registries).size===30,'REGISTRIES');
+  check(tables.length===42&&new Set(tables.map(t=>t.name)).size===42,'TABLES');
+  const mapping=tables.map(({name,storage})=>{
+    const candidates=Object.hasOwn(joins,name)?joins[name]:[];
+    return {name,storage,candidates,status:candidates.length?'CANDIDATE_ONLY':'NO_DIRECT_JOIN_ATTESTED'};
+  });
+  const targets=new Set(mapping.flatMap(m=>m.candidates));
+  check(targets.size===s.schema.length&&s.schema.every(k=>targets.has(k)),'SCHEMA');
+  const families=s.registries.map((name,i)=>({name,id:s.sources.reg2.blob+'#L'+(i+9),source:s.sources.reg2.url+'#L'+(i+9)}));
+  return {instruction,permissionsGranted:false,historicalOnly:true,sources:s.sources,
+    rootId:s.rootId,nodes,families,mapping,witnesses:s.witnesses,
+    observed:{program:{workItems:42,blueprints:107},mcpWork:{lots:37,sublots:159,expectedCandidates:967,expectedNative:120}},
+    independentAttestations:{S1:'UNKNOWN',S2:'UNKNOWN',UAT:'UNKNOWN'}};
+}
+
+// French names used by the owner. The English name stays the published key.
+const stateLabels=['code source','architecture','capacités','dépendances','dépôt GitHub','serveurs','exécution','intégrations',
+  'programmes','travaux','développements candidats','développements historiques','découverte','compréhension','positionnement',
+  'intervention','audit','alignement','tests','livraison','gouvernance','continuité','incidents et résolutions','couverture des connaissances'];
+
+// Relevance candidate from the published steps of SSH-OIDC: isolate a fix, replay it.
+// STATE-14 stays without method: the published reader test forbids inventing one.
+const methodLinks=[['SSH-OIDC','familyIds','FAMILY-06']];
+
+function linkDimensions(r,g){
+  check(r.logicalStates.length===stateLabels.length,'STATE_COUNT');
+  r.logicalStates.forEach((s,i)=>{
+    check(s.id===root+'-STATE-'+String(i+1).padStart(2,'0')&&(!s.labelFr||s.labelFr===stateLabels[i]),'STATE_LABEL');
+    s.labelFr=stateLabels[i];
+  });
+  for(const [method,field,id] of methodLinks){
+    const relations=g.methodRelations.filter(m=>m.methodId===method);
+    check(relations.length===1&&relations[0].status==='CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF','METHOD_LINK');
+    if(!relations[0][field].includes(id))relations[0][field]=[...relations[0][field],id].sort();
+  }
+}
+
+// PR 207 was merged on 2026-12-23 (1d6cce16): its branch is no longer to be resumed.
+function actualizeOauth(methods=[]){
+  const m=methods.find(x=>x.id==='OAUTH-CONTINUITY');
+  if(m?.status!=='HISTORICAL_CANDIDATE_REPORTED')return;
+  check(m.prNumbers?.join()==='207'&&m.steps?.[0]?.startsWith('Reprendre la branche'),'OAUTH_METHOD');
+  m.status='HISTORICAL_DELIVERY_REPORTED';
+  m.steps=['Partir du code de #207 fusionné dans main, sans reprendre son ancienne branche.',...m.steps.slice(1)];
+}
+
+export function linkMaintenance(exp){
+  const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
+  if(g?.rootId!==root)return;
+  check(f.authorityIssue===529&&exp.permissionsGranted===false,'AUTHORITY');
+  const coverage=historicalCoverage(g.tables);
+  const old=g.additionalCoverage;
+  check(!old||old.instruction===instruction,'COVERAGE_COLLISION');
+  const lots=new Set(r.logicalLots.map(l=>l.id)),objectives=new Set(g.objectives.map(o=>o.id));
+  const work=new Map(g.work.map(w=>[w.id,w]));
+  check(work.size===g.work.length,'DUPLICATE_WORK');
+  const changes=scope.map(([n,action,acceptance,keys])=>{
+    const lotId=root+'-LOT-'+n,planId=root+'-PLAN-'+n;
+    const plans=g.lotPlans.filter(p=>p.id===planId);
+    const p=plans[0];
+    check(plans.length===1&&p.lotId===lotId&&lots.has(lotId)&&p.objectiveIds.length&&
+      p.objectiveIds.every(k=>objectives.has(k))&&p.prerequisiteLotIds.every(k=>lots.has(k)),'PLAN_'+n);
+    const id=root+'-WORK-529-20261227-'+n;
+    const prior=work.get(id);
+    check(!g.work.some(w=>w.instruction===instruction&&w.lotId===lotId&&w.id!==id),'DUPLICATE_SCOPE');
+    check(!prior||(prior.instruction===instruction&&prior.planId===planId&&prior.lotId===lotId),'WORK_COLLISION');
+    const refs=[instruction,...keys.split(' ').map(k=>snapshot.sources[k].url)];
+    if(n==='05')for(const c of ['8109080114','8109093286','8109286512','8109396077','8109448433','8109506906'])refs.push(issue+c);
+    const w=prior??{id,lotId,planId,instruction,title:action,action,acceptance,
+      objectiveIds:p.objectiveIds,prerequisiteLotIds:p.prerequisiteLotIds,executionOrder:p.executionOrder,
+      kind:'LOGICAL_ACTION_NOT_RUNTIME_TASK',status:'PLANNED',nextAction:acceptance,evidenceRefs:refs};
+    return {p,w,prior};
+  });
+  for(const {p,w,prior} of changes){
+    if(!prior)g.work.push(w);
+    p.additionalWorkIds=[...new Set([...(p.additionalWorkIds??[]),w.id])];
+    p.evidenceRefs=[...new Set([...(p.evidenceRefs??[]),...w.evidenceRefs.filter(u=>u.startsWith(issue))])];
+  }
+  g.additionalCoverage={...old,...coverage,independentAttestations:old?.independentAttestations??coverage.independentAttestations};
+  // CP-046 distinguishes the historical owner decision from ongoing maintenance.
+  g.additionalCoverage.historicalDecision={source:issue+'7943622677',checkpoint:'CP-046',
+    reportedTC35:'PASS',reportedTC20:'PARTIAL',currentCertificationGranted:false};
+  if(r.resume?.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'){
+    r.resume.nextAction='20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 et leurs preuves avant toute nouvelle certification.';
+  }
+  linkDimensions(r,g);
+  actualizeOauth(exp.methods);
+  r.lotEnrichmentPerformed=true;
+}
+
+// Keep the published reader standalone. Only this fixed function is inserted,
+// never text from the historical sources or from an incoming query.
+export function lookupHistoricalId(query,model){
+  const c=model?.additionalCoverage;
+  if(!c||c.permissionsGranted!==false||c.historicalOnly!==true)return null;
+  if(![c.nodes,c.families,c.mapping,c.witnesses,model.work].every(Array.isArray)||!c.sources)return null;
+  const key=String(query).trim();
+  const result=(type,record,source)=>({type,record,source,historicalOnly:true,permissionsGranted:false});
+  if(key===c.rootId)return result('ROOT',key,c.sources.tree);
+  const node=c.nodes.find(n=>n?.id===key);
+  if(node)return result('NODE',node,c.sources.tree);
+  const family=c.families.find(f=>f?.name===key||f?.id===key);
+  if(family)return result('REGISTRY',family,c.sources.reg2);
+  const table=c.mapping.find(t=>t&&'TABLE:'+t.name===key);
+  if(table)return result('TABLE',table,c.sources.sql);
+  const witness=c.witnesses.find(w=>w&&(w.witness_id===key||(w.canonical_utl_ref&&w.canonical_utl_ref===key)));
+  if(witness)return result('UTL_WITNESS',witness,c.sources.wit);
+  const work=model.work.find(w=>w?.id===key&&w.instruction===c.instruction);
+  return work?result('WORK',work,c.instruction):null;
+}
+
+export function extendReader(js){
+  const checkpoint='add(r.resume.nextTechnicalCheckpoint,"checkpoint_plan",';
+  const dynamic=checkpoint+'(r.resume.nextAction||"Prochain checkpoint").slice(0,80),g.additionalCoverage?.historicalDecision?"HISTORICAL":r.resume.nextTechnicalCheckpoint==="TC-35-TERMINAL-CERTIFICATION"?"PENDING":"TO_DO");';
+  const prior=checkpoint+'"19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validat","PENDING");';
+  check(js.includes(prior)||js.includes(dynamic),'READER_DRIFT');
+  js=js.replace(prior,()=>dynamic);
+  const names='i.logicalStates.filter(x=>[x.id,x.alias,x.name].some(v=>norm(v)===term))';
+  const labelled='i.logicalStates.filter(x=>[x.id,x.alias,x.name,x.labelFr].some(v=>norm(v)===term))';
+  check(js.split(names).length+js.split(labelled).length===3,'READER_DRIFT');
+  js=js.replace(names,()=>labelled);
+  const anchor='function frameworkContinuity(b,query,experience){';
+  const field='directMatch:direct,identityAndTracking:';
+  const extra='historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,';
+  const fn=lookupHistoricalId.toString()+'\n';
+  const early='if(scope&&!scope.repository)return unobservedScope(scope,query);';
+  const fallback=`if(scope&&!scope.repository){
+  const unknown=unobservedScope(scope,query);
+  if(scope.status!=="SOURCE_MISMATCH"&&/^WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-[0-9]{2}$/.test(query)){
+    const historicalMatch=frameworkContinuity(b,query,experience).historicalMatch;
+    if(historicalMatch?.type==="WORK")unknown.frameworkContinuity.historicalMatch=historicalMatch;
+  }
+  return unknown;
+ }`;
+  if(js.includes(fn+anchor)&&js.includes(extra+field)&&js.includes(fallback))return js;
+  check(js.split(early).length===2,'READER_DRIFT');
+  check(!js.includes('lookupHistoricalId')&&js.split(anchor).length===2&&js.split(field).length===2,'READER_DRIFT');
+  return js.replace(anchor,()=>fn+anchor).replace(field,()=>extra+field).replace(early,()=>fallback);
+}
+
+// One historical reconciliation. Never infer that a later projection is certified.
+export function applyCp073(exp,previousBlob){
+  // These two inputs differ only by source revision and its URLs.
+  if(!['3e1ad3681ae7b491d5a18aa6cc8fa295ed741b2c','8535c907134214a26f8c51a5f124ed766322ced1'].includes(previousBlob))return;
+  const g=exp?.framework?.identityAndTracking?.relationalModel;
+  check(g?.rootId===root&&exp.permissionsGranted===false&&exp.framework.authorityIssue===529,'CP073_SCOPE');
+  const pending=new Map([
+    ['01','Comparer les clés encore sans correspondance aux autorités de chaque domaine.'],
+    ['03','Attester la persistance et la restauration S1/S2 dans le périmètre de #617.'],
+    ['09','Vérifier les correspondances sémantiques restantes et le raccordement privé à #555.'],
+    ['15','Rapprocher les preuves de recette utilisateur et les rattachements projet, CUG et tâche.'],
+    ['19','Comparer les sept blobs aux révisions suivantes à chaque évolution.']
+  ]);
+  const proof=issue+'8155739683';
+  const actions=new Map(g.work.map(w=>[w.id,w]));
+  for(const [suffix,action,acceptance] of scope){
+    const w=actions.get(root+'-WORK-529-20261227-'+suffix);
+    if(!w||w.status!=='PLANNED'||w.instruction!==instruction||w.action!==action||
+       w.acceptance!==acceptance||w.nextAction!==acceptance||w.kind!=='LOGICAL_ACTION_NOT_RUNTIME_TASK'||
+       w.planId!==root+'-PLAN-'+suffix||w.lotId!==root+'-LOT-'+suffix||w.cp073)continue;
+    w.cp073={previousStatus:w.status,previousNextAction:w.nextAction,
+      sourceCommit:'cd8ee82ef370f33a7a6c37ca6e1845a710709cd4',previousBlob,proof};
+    w.status=pending.has(suffix)?'REALIZED_PARTIAL_COVERAGE':'REALIZED';
+    w.nextAction=pending.get(suffix)??'Revalider ce résultat historique si la source ou le critère change.';
+    w.evidenceRefs=[...new Set([...w.evidenceRefs,issue+'8132740306',proof])];
+  }
+}

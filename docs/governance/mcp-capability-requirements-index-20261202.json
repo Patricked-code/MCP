@@ -1,0 +1,7702 @@
+{
+  "schemaVersion": 1,
+  "kind": "NON_AUTHORITATIVE_REQUIREMENTS_INDEX",
+  "reference": "MCP-EXT-CATALOGUE-20261202-02",
+  "parentIssue": 235,
+  "project": "WT-PROJECT-MCP-001",
+  "sourceMatrixSha256": "54422561850cb9e43b5c475e371e67f72e4a28c4b5a3f87670259eabbfd8144a",
+  "sourceMandateSha256": "223f474d4d569bdf0b56acf59f10f5a97a778d2376f1bd495e8b32c6a1e175ba",
+  "sourceInitialMatrixSha256": "8dfdab3aa70236f05eb7e4b73ae10d3c9a7648f7e906dcdd4afe184c5e8d0fd7",
+  "counts": {
+    "candidateOccurrences": 974,
+    "candidateUnique": 967,
+    "nativeOutsideCandidatesAtSource": 120,
+    "union": 1087,
+    "sourceFamilies": 61
+  },
+  "families": [
+    {
+      "id": "A01",
+      "title": "Gestion intelligente des tâches",
+      "sourceCount": 14
+    },
+    {
+      "id": "A02",
+      "title": "Dépendances et orchestration non bloquante",
+      "sourceCount": 10
+    },
+    {
+      "id": "A03",
+      "title": "Skills",
+      "sourceCount": 16
+    },
+    {
+      "id": "A04",
+      "title": "Plugins et connecteurs",
+      "sourceCount": 17
+    },
+    {
+      "id": "A05",
+      "title": "Agents",
+      "sourceCount": 14
+    },
+    {
+      "id": "A06",
+      "title": "Workers",
+      "sourceCount": 13
+    },
+    {
+      "id": "A07",
+      "title": "Workflows",
+      "sourceCount": 12
+    },
+    {
+      "id": "A08",
+      "title": "Blocages et remédiation",
+      "sourceCount": 10
+    },
+    {
+      "id": "A09",
+      "title": "Gouvernance opérationnelle",
+      "sourceCount": 12
+    },
+    {
+      "id": "A10",
+      "title": "Ingénierie logicielle",
+      "sourceCount": 12
+    },
+    {
+      "id": "A11",
+      "title": "Observabilité et certification",
+      "sourceCount": 12
+    },
+    {
+      "id": "A12",
+      "title": "Mémoire et continuité",
+      "sourceCount": 10
+    },
+    {
+      "id": "A13",
+      "title": "Découverte universelle des capacités",
+      "sourceCount": 12
+    },
+    {
+      "id": "B01",
+      "title": "Découverte et gestion des capacités MCP",
+      "sourceCount": 12
+    },
+    {
+      "id": "B02",
+      "title": "Gouvernance, autorisations et admissibilité",
+      "sourceCount": 15
+    },
+    {
+      "id": "B03",
+      "title": "Sessions, coordination et concurrence",
+      "sourceCount": 15
+    },
+    {
+      "id": "B04",
+      "title": "Gestion autonome des travaux et dépendances",
+      "sourceCount": 15
+    },
+    {
+      "id": "B05",
+      "title": "Inventaire universel des infrastructures",
+      "sourceCount": 15
+    },
+    {
+      "id": "B06",
+      "title": "Exécution système gouvernée",
+      "sourceCount": 16
+    },
+    {
+      "id": "B07",
+      "title": "Usine de scripts",
+      "sourceCount": 19
+    },
+    {
+      "id": "B08",
+      "title": "Administration Linux",
+      "sourceCount": 18
+    },
+    {
+      "id": "B09",
+      "title": "Fichiers, répertoires et configurations",
+      "sourceCount": 18
+    },
+    {
+      "id": "B10",
+      "title": "Services systemd, timers et ordonnancement",
+      "sourceCount": 20
+    },
+    {
+      "id": "B11",
+      "title": "Docker, Compose et BuildKit",
+      "sourceCount": 25
+    },
+    {
+      "id": "B12",
+      "title": "PM2 et gestionnaires de processus",
+      "sourceCount": 10
+    },
+    {
+      "id": "B13",
+      "title": "Plesk",
+      "sourceCount": 24
+    },
+    {
+      "id": "B14",
+      "title": "Web, reverse proxy, HTTP et TLS",
+      "sourceCount": 15
+    },
+    {
+      "id": "B15",
+      "title": "Réseau, DNS, WireGuard et pare-feu",
+      "sourceCount": 18
+    },
+    {
+      "id": "B16",
+      "title": "Bases de données",
+      "sourceCount": 27
+    },
+    {
+      "id": "B17",
+      "title": "Stockage et capacité",
+      "sourceCount": 15
+    },
+    {
+      "id": "B18",
+      "title": "Freebox et stockage distant",
+      "sourceCount": 18
+    },
+    {
+      "id": "B19",
+      "title": "Sauvegardes universelles",
+      "sourceCount": 24
+    },
+    {
+      "id": "B20",
+      "title": "Rétention, nettoyage et quarantaine",
+      "sourceCount": 17
+    },
+    {
+      "id": "B21",
+      "title": "Applications et cycle de vie",
+      "sourceCount": 23
+    },
+    {
+      "id": "B22",
+      "title": "Développement logiciel",
+      "sourceCount": 24
+    },
+    {
+      "id": "B23",
+      "title": "Git et synchronisation",
+      "sourceCount": 17
+    },
+    {
+      "id": "B24",
+      "title": "Administration GitHub",
+      "sourceCount": 20
+    },
+    {
+      "id": "B25",
+      "title": "Issues, PR et revues",
+      "sourceCount": 18
+    },
+    {
+      "id": "B26",
+      "title": "CI et GitHub Actions",
+      "sourceCount": 18
+    },
+    {
+      "id": "B27",
+      "title": "Governed Deploy",
+      "sourceCount": 24
+    },
+    {
+      "id": "B28",
+      "title": "Observabilité",
+      "sourceCount": 14
+    },
+    {
+      "id": "B29",
+      "title": "Incidents et autoréparation",
+      "sourceCount": 14
+    },
+    {
+      "id": "B30",
+      "title": "Sécurité, identités et secrets",
+      "sourceCount": 14
+    },
+    {
+      "id": "B31",
+      "title": "Exécuteur permanent",
+      "sourceCount": 16
+    },
+    {
+      "id": "B32",
+      "title": "Continuité, preuves et mémoire",
+      "sourceCount": 18
+    },
+    {
+      "id": "B33",
+      "title": "Résolution des blocages",
+      "sourceCount": 12
+    },
+    {
+      "id": "B34",
+      "title": "Cockpit",
+      "sourceCount": 14
+    },
+    {
+      "id": "C01",
+      "title": "GitHub — écriture et administration",
+      "sourceCount": 25
+    },
+    {
+      "id": "C02",
+      "title": "Écriture universelle sur les serveurs",
+      "sourceCount": 18
+    },
+    {
+      "id": "C03",
+      "title": "Administration complète de Plesk",
+      "sourceCount": 25
+    },
+    {
+      "id": "C04",
+      "title": "Administration DNS",
+      "sourceCount": 8
+    },
+    {
+      "id": "C05",
+      "title": "Certificats SSL et HTTPS",
+      "sourceCount": 7
+    },
+    {
+      "id": "C06",
+      "title": "Création et administration des bases de données",
+      "sourceCount": 22
+    },
+    {
+      "id": "C07",
+      "title": "Administration Linux et services",
+      "sourceCount": 15
+    },
+    {
+      "id": "C08",
+      "title": "Docker, Compose et conteneurs",
+      "sourceCount": 16
+    },
+    {
+      "id": "C09",
+      "title": "Installation et provisionnement des projets",
+      "sourceCount": 18
+    },
+    {
+      "id": "C10",
+      "title": "Secrets et variables d'environnement",
+      "sourceCount": 9
+    },
+    {
+      "id": "C11",
+      "title": "Réseau et sécurité",
+      "sourceCount": 12
+    },
+    {
+      "id": "C12",
+      "title": "Sauvegardes, Freebox et maintenance AILM",
+      "sourceCount": 14
+    },
+    {
+      "id": "C13",
+      "title": "Automatisations et exécution autonome",
+      "sourceCount": 10
+    },
+    {
+      "id": "C14",
+      "title": "Registres et rattachement automatique",
+      "sourceCount": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "MCP-CAP-0001",
+      "name": "mcp_claim_governed_task_by_id",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0002",
+      "name": "mcp_list_executable_tasks",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0003",
+      "name": "mcp_explain_task_eligibility",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0004",
+      "name": "mcp_preview_task_dispatch",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0005",
+      "name": "mcp_dispatch_task_by_id",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0006",
+      "name": "mcp_dispatch_parallel_tasks",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0007",
+      "name": "mcp_update_task_priority",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0008",
+      "name": "mcp_update_task_dependencies",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0009",
+      "name": "mcp_split_governed_task",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0010",
+      "name": "mcp_reconcile_task_blockers",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0011",
+      "name": "mcp_request_task_cancellation",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0012",
+      "name": "mcp_request_task_reassignment",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0013",
+      "name": "mcp_get_task_execution_history",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0014",
+      "name": "mcp_get_task_progress",
+      "sourceFamilies": [
+        "A01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0015",
+      "name": "mcp_get_task_dependency_graph",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0016",
+      "name": "mcp_analyze_task_dependencies",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0017",
+      "name": "mcp_detect_dependency_cycles",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0018",
+      "name": "mcp_get_independent_tasks",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0019",
+      "name": "mcp_get_parallel_execution_candidates",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0020",
+      "name": "mcp_get_critical_path",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0021",
+      "name": "mcp_detect_execution_conflicts",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0022",
+      "name": "mcp_resolve_execution_blockers",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0023",
+      "name": "mcp_get_unblocked_work",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0024",
+      "name": "mcp_recalculate_execution_plan",
+      "sourceFamilies": [
+        "A02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0025",
+      "name": "mcp_discover_skills",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0026",
+      "name": "mcp_list_skills",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0027",
+      "name": "mcp_get_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0028",
+      "name": "mcp_register_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0029",
+      "name": "mcp_resolve_required_skills",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0030",
+      "name": "mcp_check_skill_compatibility",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0031",
+      "name": "mcp_verify_skill_provenance",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0032",
+      "name": "mcp_install_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0033",
+      "name": "mcp_validate_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0034",
+      "name": "mcp_test_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0035",
+      "name": "mcp_load_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0036",
+      "name": "mcp_update_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0037",
+      "name": "mcp_rollback_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0038",
+      "name": "mcp_get_skill_dependencies",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0039",
+      "name": "mcp_get_skill_usage_history",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0040",
+      "name": "mcp_disable_skill",
+      "sourceFamilies": [
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0041",
+      "name": "mcp_discover_plugins",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0042",
+      "name": "mcp_list_plugins",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0043",
+      "name": "mcp_get_plugin_manifest",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0044",
+      "name": "mcp_register_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0045",
+      "name": "mcp_verify_plugin_license",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0046",
+      "name": "mcp_check_plugin_compatibility",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0047",
+      "name": "mcp_install_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0048",
+      "name": "mcp_test_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0049",
+      "name": "mcp_enable_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0050",
+      "name": "mcp_disable_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0051",
+      "name": "mcp_update_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0052",
+      "name": "mcp_rollback_plugin",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0053",
+      "name": "mcp_discover_connectors",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0054",
+      "name": "mcp_test_connector",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0055",
+      "name": "mcp_get_connector_capabilities",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0056",
+      "name": "mcp_get_connector_health",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0057",
+      "name": "mcp_get_connector_permissions",
+      "sourceFamilies": [
+        "A04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0058",
+      "name": "mcp_discover_agents",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0059",
+      "name": "mcp_list_agents",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0060",
+      "name": "mcp_get_agent_capabilities",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0061",
+      "name": "mcp_resolve_agent_for_task",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0062",
+      "name": "mcp_preview_agent_admission",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0063",
+      "name": "mcp_start_agent_run",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0064",
+      "name": "mcp_get_agent_run_status",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0065",
+      "name": "mcp_get_agent_run_result",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0066",
+      "name": "mcp_pause_agent_run",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0067",
+      "name": "mcp_resume_agent_run",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0068",
+      "name": "mcp_request_agent_run_stop",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0069",
+      "name": "mcp_get_agent_run_evidence",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0070",
+      "name": "mcp_get_agent_workload",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0071",
+      "name": "mcp_get_agent_budget",
+      "sourceFamilies": [
+        "A05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0072",
+      "name": "mcp_list_workers",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0073",
+      "name": "mcp_get_worker_status",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0074",
+      "name": "mcp_get_worker_capacity",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0075",
+      "name": "mcp_resolve_worker_for_task",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0076",
+      "name": "mcp_dispatch_worker_task",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0077",
+      "name": "mcp_get_worker_job_status",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0078",
+      "name": "mcp_get_worker_job_logs",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0079",
+      "name": "mcp_get_worker_job_evidence",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0080",
+      "name": "mcp_preview_worker_recovery",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0081",
+      "name": "mcp_resume_worker_job",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0082",
+      "name": "mcp_request_worker_drain",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0083",
+      "name": "mcp_get_worker_health",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0084",
+      "name": "mcp_get_worker_metrics",
+      "sourceFamilies": [
+        "A06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0085",
+      "name": "mcp_list_workflows",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0086",
+      "name": "mcp_get_workflow_contract",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0087",
+      "name": "mcp_plan_workflow_execution",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0088",
+      "name": "mcp_preview_workflow_execution",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0089",
+      "name": "mcp_validate_workflow_dependencies",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0090",
+      "name": "mcp_request_workflow_execution",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0091",
+      "name": "mcp_get_workflow_run",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0092",
+      "name": "mcp_get_workflow_run_steps",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0093",
+      "name": "mcp_resume_workflow_execution",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0094",
+      "name": "mcp_request_workflow_cancellation",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0095",
+      "name": "mcp_prepare_workflow_rollback",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0096",
+      "name": "mcp_get_workflow_receipts",
+      "sourceFamilies": [
+        "A07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0097",
+      "name": "mcp_detect_task_stagnation",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0098",
+      "name": "mcp_diagnose_task_blocker",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0099",
+      "name": "mcp_classify_blocker",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0100",
+      "name": "mcp_find_blocker_dependencies",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0101",
+      "name": "mcp_plan_blocker_remediation",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0102",
+      "name": "mcp_find_alternative_execution_path",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0103",
+      "name": "mcp_request_remediation_execution",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0104",
+      "name": "mcp_verify_blocker_resolution",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0105",
+      "name": "mcp_requeue_resolved_task",
+      "sourceFamilies": [
+        "A08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0106",
+      "name": "mcp_get_independent_work",
+      "sourceFamilies": [
+        "A08",
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0107",
+      "name": "mcp_get_effective_capabilities",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0108",
+      "name": "mcp_get_effective_permissions",
+      "sourceFamilies": [
+        "A09",
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0109",
+      "name": "mcp_explain_operation_admission",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0110",
+      "name": "mcp_preview_operation_effects",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0111",
+      "name": "mcp_verify_execution_scope",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0112",
+      "name": "mcp_get_resource_conflicts",
+      "sourceFamilies": [
+        "A09",
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0113",
+      "name": "mcp_get_active_locks",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0114",
+      "name": "mcp_get_required_approvals",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0115",
+      "name": "mcp_verify_execution_receipt",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0116",
+      "name": "mcp_reconcile_capability_drift",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0117",
+      "name": "mcp_get_tool_schema",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0118",
+      "name": "mcp_compare_client_server_capabilities",
+      "sourceFamilies": [
+        "A09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0119",
+      "name": "mcp_analyze_repository",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0120",
+      "name": "mcp_create_isolated_workspace",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0121",
+      "name": "mcp_prepare_development_plan",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0122",
+      "name": "mcp_apply_governed_patch",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0123",
+      "name": "mcp_execute_test_suite",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0124",
+      "name": "mcp_execute_quality_checks",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0125",
+      "name": "mcp_request_independent_review",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0126",
+      "name": "mcp_analyze_ci_failure",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0127",
+      "name": "mcp_prepare_regression_fix",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0128",
+      "name": "mcp_verify_development_result",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0129",
+      "name": "mcp_prepare_governed_release",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0130",
+      "name": "mcp_verify_deployment_result",
+      "sourceFamilies": [
+        "A10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0131",
+      "name": "mcp_get_orchestration_status",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0132",
+      "name": "mcp_get_project_execution_status",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0133",
+      "name": "mcp_get_active_executions",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0134",
+      "name": "mcp_get_execution_metrics",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0135",
+      "name": "mcp_get_blocked_executions",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0136",
+      "name": "mcp_get_execution_costs",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0137",
+      "name": "mcp_get_resource_utilization",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0138",
+      "name": "mcp_detect_runtime_anomalies",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0139",
+      "name": "mcp_verify_runtime_health",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0140",
+      "name": "mcp_reconcile_execution_evidence",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0141",
+      "name": "mcp_get_certification_status",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0142",
+      "name": "mcp_run_capability_acceptance_tests",
+      "sourceFamilies": [
+        "A11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0143",
+      "name": "mcp_resolve_project_knowledge",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0144",
+      "name": "mcp_get_project_instruction_refs",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0145",
+      "name": "mcp_get_project_skill_requirements",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0146",
+      "name": "mcp_get_project_continuity_state",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0147",
+      "name": "mcp_get_latest_verified_checkpoint",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0148",
+      "name": "mcp_prepare_execution_handoff",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0149",
+      "name": "mcp_reconcile_documentary_projections",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0150",
+      "name": "mcp_detect_documentation_drift",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0151",
+      "name": "mcp_get_evidence_manifest",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0152",
+      "name": "mcp_verify_continuity_integrity",
+      "sourceFamilies": [
+        "A12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0153",
+      "name": "mcp_discover_capabilities",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0154",
+      "name": "mcp_search_capabilities",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0155",
+      "name": "mcp_get_capability_contract",
+      "sourceFamilies": [
+        "A13",
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0156",
+      "name": "mcp_resolve_capabilities_for_task",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0157",
+      "name": "mcp_get_capability_dependencies",
+      "sourceFamilies": [
+        "A13",
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0158",
+      "name": "mcp_check_capability_readiness",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0159",
+      "name": "mcp_preview_capability_invocation",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0160",
+      "name": "mcp_request_capability_execution",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0161",
+      "name": "mcp_get_capability_execution_receipt",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0162",
+      "name": "mcp_reconcile_capability_registry",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0163",
+      "name": "mcp_get_capability_version",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0164",
+      "name": "mcp_validate_capability_contract",
+      "sourceFamilies": [
+        "A13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0165",
+      "name": "mcp_get_capability_catalogue",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0166",
+      "name": "mcp_compare_client_server_catalogue",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0167",
+      "name": "mcp_validate_tool_schema",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0168",
+      "name": "mcp_test_tool_connectivity",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0169",
+      "name": "mcp_get_capability_health",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0170",
+      "name": "mcp_get_capability_permissions",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0171",
+      "name": "mcp_get_capability_coverage",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0172",
+      "name": "mcp_diagnose_missing_capability",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0173",
+      "name": "mcp_refresh_client_catalogue",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0174",
+      "name": "mcp_verify_capability_release",
+      "sourceFamilies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0175",
+      "name": "mcp_get_actor_identity",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0176",
+      "name": "mcp_get_governed_scope",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0177",
+      "name": "mcp_evaluate_operation_admission",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0178",
+      "name": "mcp_explain_admission_denial",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0179",
+      "name": "mcp_get_required_authorities",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0180",
+      "name": "mcp_verify_authorization_receipt",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0181",
+      "name": "mcp_request_scoped_authorization",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0182",
+      "name": "mcp_get_authorization_status",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0183",
+      "name": "mcp_get_authorization_dependencies",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0184",
+      "name": "mcp_validate_execution_profile",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0185",
+      "name": "mcp_reconcile_authority_state",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0186",
+      "name": "mcp_get_policy_decision",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0187",
+      "name": "mcp_verify_operation_scope",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0188",
+      "name": "mcp_get_approval_requirements",
+      "sourceFamilies": [
+        "B02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0189",
+      "name": "mcp_open_governed_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0190",
+      "name": "mcp_resume_governed_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0191",
+      "name": "mcp_governed_session_heartbeat",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0192",
+      "name": "mcp_pause_governed_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0193",
+      "name": "mcp_close_governed_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0194",
+      "name": "mcp_get_governed_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0195",
+      "name": "mcp_list_governed_sessions",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0196",
+      "name": "mcp_acquire_governed_lock",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0197",
+      "name": "mcp_release_governed_lock",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0198",
+      "name": "mcp_renew_governed_lease",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0199",
+      "name": "mcp_verify_fencing_token",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0200",
+      "name": "mcp_reconcile_expired_claims",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0201",
+      "name": "mcp_recover_interrupted_session",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0202",
+      "name": "mcp_get_operation_owner",
+      "sourceFamilies": [
+        "B03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0203",
+      "name": "mcp_get_work_queue",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0204",
+      "name": "mcp_get_governed_task",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0205",
+      "name": "mcp_materialize_program_blueprint",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0206",
+      "name": "mcp_claim_next_governed_task",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0207",
+      "name": "mcp_transition_governed_task",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0208",
+      "name": "mcp_derive_next_work",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0209",
+      "name": "mcp_get_task_dependencies",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0210",
+      "name": "mcp_get_blocked_work",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0211",
+      "name": "mcp_get_blocker_resolution_plan",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0212",
+      "name": "mcp_reconcile_task_execution",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0213",
+      "name": "mcp_get_task_acceptance_criteria",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0214",
+      "name": "mcp_verify_task_completion",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0215",
+      "name": "mcp_get_program_progress",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0216",
+      "name": "mcp_resume_program",
+      "sourceFamilies": [
+        "B04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0217",
+      "name": "infra_list_servers",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0218",
+      "name": "infra_get_server_identity",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0219",
+      "name": "infra_get_server_inventory",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0220",
+      "name": "infra_discover_resources",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0221",
+      "name": "infra_get_resource",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0222",
+      "name": "infra_get_resource_dependencies",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0223",
+      "name": "infra_get_resource_owner",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0224",
+      "name": "infra_get_application_mapping",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0225",
+      "name": "infra_get_domain_mapping",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0226",
+      "name": "infra_get_repository_mapping",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0227",
+      "name": "infra_get_network_topology",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0228",
+      "name": "infra_get_storage_topology",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0229",
+      "name": "infra_detect_inventory_drift",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0230",
+      "name": "infra_prepare_resource_registration",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0231",
+      "name": "infra_verify_resource_registration",
+      "sourceFamilies": [
+        "B05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0232",
+      "name": "system_get_operation_catalogue",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0233",
+      "name": "system_get_operation_schema",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0234",
+      "name": "system_prepare_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0235",
+      "name": "system_validate_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0236",
+      "name": "system_preview_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0237",
+      "name": "system_submit_governed_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0238",
+      "name": "system_get_operation_status",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0239",
+      "name": "system_get_operation_logs",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0240",
+      "name": "system_get_operation_receipt",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0241",
+      "name": "system_cancel_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0242",
+      "name": "system_reconcile_operation",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0243",
+      "name": "system_verify_operation_effects",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0244",
+      "name": "system_prepare_rollback",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0245",
+      "name": "system_execute_governed_rollback",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0246",
+      "name": "system_get_execution_limits",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0247",
+      "name": "system_check_operation_conflicts",
+      "sourceFamilies": [
+        "B06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0248",
+      "name": "script_list_catalogue",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0249",
+      "name": "script_get_metadata",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0250",
+      "name": "script_get_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0251",
+      "name": "script_get_dependencies",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0252",
+      "name": "script_prepare_candidate",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0253",
+      "name": "script_validate_syntax",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0254",
+      "name": "script_static_security_scan",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0255",
+      "name": "script_run_unit_tests",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0256",
+      "name": "script_run_sandbox_tests",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0257",
+      "name": "script_validate_parameters",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0258",
+      "name": "script_get_expected_effects",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0259",
+      "name": "script_admit_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0260",
+      "name": "script_install_approved_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0261",
+      "name": "script_verify_installed_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0262",
+      "name": "script_execute_governed_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0263",
+      "name": "script_get_execution_status",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0264",
+      "name": "script_get_execution_receipt",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0265",
+      "name": "script_reconcile_execution",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0266",
+      "name": "script_retire_revision",
+      "sourceFamilies": [
+        "B07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0267",
+      "name": "linux_get_system_information",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0268",
+      "name": "linux_get_uptime",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0269",
+      "name": "linux_get_cpu_usage",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0270",
+      "name": "linux_get_memory_usage",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0271",
+      "name": "linux_get_load_average",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0272",
+      "name": "linux_get_process_inventory",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0273",
+      "name": "linux_get_process_details",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0274",
+      "name": "linux_get_open_files",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0275",
+      "name": "linux_get_resource_limits",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0276",
+      "name": "linux_get_kernel_health",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0277",
+      "name": "linux_list_packages",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0278",
+      "name": "linux_check_package_updates",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0279",
+      "name": "linux_plan_package_installation",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0280",
+      "name": "linux_apply_approved_package_plan",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0281",
+      "name": "linux_plan_security_updates",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0282",
+      "name": "linux_get_reboot_requirements",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0283",
+      "name": "linux_plan_reboot",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0284",
+      "name": "linux_verify_post_reboot_health",
+      "sourceFamilies": [
+        "B08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0285",
+      "name": "filesystem_list_directory",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0286",
+      "name": "filesystem_get_metadata",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0287",
+      "name": "filesystem_read_file",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0288",
+      "name": "filesystem_search_files",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0289",
+      "name": "filesystem_search_content",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0290",
+      "name": "filesystem_get_checksum",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0291",
+      "name": "filesystem_compare_files",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0292",
+      "name": "filesystem_get_disk_usage",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0293",
+      "name": "filesystem_get_large_files",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0294",
+      "name": "filesystem_get_file_dependencies",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0295",
+      "name": "filesystem_validate_path",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0296",
+      "name": "filesystem_prepare_config_change",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0297",
+      "name": "filesystem_validate_config",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0298",
+      "name": "filesystem_apply_approved_config",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0299",
+      "name": "filesystem_get_permissions",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0300",
+      "name": "filesystem_plan_permission_change",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0301",
+      "name": "filesystem_create_quarantine_plan",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0302",
+      "name": "filesystem_restore_quarantine",
+      "sourceFamilies": [
+        "B09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0303",
+      "name": "service_list",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0304",
+      "name": "service_get_status",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0305",
+      "name": "service_get_dependencies",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0306",
+      "name": "service_get_unit_definition",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0307",
+      "name": "service_get_logs",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0308",
+      "name": "service_validate_unit",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0309",
+      "name": "service_prepare_start",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0310",
+      "name": "service_prepare_stop",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0311",
+      "name": "service_prepare_restart",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0312",
+      "name": "service_prepare_reload",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0313",
+      "name": "service_apply_approved_action",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0314",
+      "name": "scheduler_list_timers",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0315",
+      "name": "scheduler_get_timer_status",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0316",
+      "name": "scheduler_get_next_runs",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0317",
+      "name": "scheduler_get_execution_history",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0318",
+      "name": "scheduler_detect_overlaps",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0319",
+      "name": "scheduler_prepare_schedule_change",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0320",
+      "name": "scheduler_validate_schedule",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0321",
+      "name": "scheduler_apply_approved_schedule",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0322",
+      "name": "scheduler_verify_effective_schedule",
+      "sourceFamilies": [
+        "B10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0323",
+      "name": "docker_list_containers",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0324",
+      "name": "docker_inspect_container",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0325",
+      "name": "docker_get_container_health",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0326",
+      "name": "docker_get_container_logs",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0327",
+      "name": "docker_get_container_metrics",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0328",
+      "name": "docker_list_images",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0329",
+      "name": "docker_inspect_image",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0330",
+      "name": "docker_get_image_dependencies",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0331",
+      "name": "docker_list_volumes",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0332",
+      "name": "docker_inspect_volume",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0333",
+      "name": "docker_list_networks",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0334",
+      "name": "docker_get_compose_configuration",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0335",
+      "name": "docker_validate_compose",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0336",
+      "name": "docker_build_approved_revision",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0337",
+      "name": "docker_pull_approved_image",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0338",
+      "name": "docker_export_image",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0339",
+      "name": "docker_import_verified_image",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0340",
+      "name": "docker_get_buildkit_usage",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0341",
+      "name": "docker_plan_buildkit_retention",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0342",
+      "name": "docker_plan_container_action",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0343",
+      "name": "docker_apply_approved_container_action",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0344",
+      "name": "docker_plan_image_retention",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0345",
+      "name": "docker_verify_image_recoverability",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0346",
+      "name": "docker_apply_approved_retention",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0347",
+      "name": "docker_verify_deployment",
+      "sourceFamilies": [
+        "B11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0348",
+      "name": "process_manager_list",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0349",
+      "name": "process_manager_list_apps",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0350",
+      "name": "process_manager_get_status",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0351",
+      "name": "process_manager_get_logs",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0352",
+      "name": "process_manager_get_metrics",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0353",
+      "name": "process_manager_validate_config",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0354",
+      "name": "process_manager_prepare_reload",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0355",
+      "name": "process_manager_prepare_restart",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0356",
+      "name": "process_manager_apply_approved_action",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0357",
+      "name": "process_manager_verify_persistence",
+      "sourceFamilies": [
+        "B12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0358",
+      "name": "plesk_get_server_information",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0359",
+      "name": "plesk_list_subscriptions",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0360",
+      "name": "plesk_list_domains",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0361",
+      "name": "plesk_list_subdomains",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0362",
+      "name": "plesk_get_domain_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0363",
+      "name": "plesk_get_domain_health",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0364",
+      "name": "plesk_get_hosting_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0365",
+      "name": "plesk_get_php_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0366",
+      "name": "plesk_get_webserver_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0367",
+      "name": "plesk_get_scheduled_tasks",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0368",
+      "name": "plesk_get_backup_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0369",
+      "name": "plesk_get_backup_schedule",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0370",
+      "name": "plesk_get_backup_activity",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0371",
+      "name": "plesk_get_backup_session_result",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0372",
+      "name": "plesk_get_backup_warnings",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0373",
+      "name": "plesk_prepare_backup_schedule_change",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0374",
+      "name": "plesk_apply_approved_backup_schedule",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0375",
+      "name": "plesk_verify_backup_schedule",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0376",
+      "name": "plesk_prepare_domain_creation",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0377",
+      "name": "plesk_prepare_subdomain_creation",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0378",
+      "name": "plesk_apply_approved_hosting_change",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0379",
+      "name": "plesk_validate_configuration",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0380",
+      "name": "plesk_plan_repair",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0381",
+      "name": "plesk_verify_repair",
+      "sourceFamilies": [
+        "B13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0382",
+      "name": "webserver_list_instances",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0383",
+      "name": "webserver_get_vhost_configuration",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0384",
+      "name": "webserver_get_proxy_routes",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0385",
+      "name": "webserver_validate_configuration",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0386",
+      "name": "webserver_get_access_logs",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0387",
+      "name": "webserver_get_error_logs",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0388",
+      "name": "webserver_plan_configuration_change",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0389",
+      "name": "webserver_apply_approved_configuration",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0390",
+      "name": "webserver_verify_routes",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0391",
+      "name": "http_probe_endpoint",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0392",
+      "name": "http_verify_application_health",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0393",
+      "name": "tls_list_certificates",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0394",
+      "name": "tls_get_certificate_status",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0395",
+      "name": "tls_plan_certificate_renewal",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0396",
+      "name": "tls_verify_certificate_deployment",
+      "sourceFamilies": [
+        "B14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0397",
+      "name": "network_get_interfaces",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0398",
+      "name": "network_get_routes",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0399",
+      "name": "network_get_listening_ports",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0400",
+      "name": "network_get_connection_summary",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0401",
+      "name": "network_test_connectivity",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0402",
+      "name": "network_test_dns_resolution",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0403",
+      "name": "network_get_firewall_state",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0404",
+      "name": "network_plan_firewall_change",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0405",
+      "name": "network_apply_approved_firewall_change",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0406",
+      "name": "network_verify_firewall_effects",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0407",
+      "name": "wireguard_list_interfaces",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0408",
+      "name": "wireguard_get_peer_status",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0409",
+      "name": "wireguard_verify_handshake",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0410",
+      "name": "wireguard_verify_route",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0411",
+      "name": "wireguard_prepare_configuration",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0412",
+      "name": "wireguard_validate_configuration",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0413",
+      "name": "wireguard_apply_approved_configuration",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0414",
+      "name": "wireguard_verify_connectivity",
+      "sourceFamilies": [
+        "B15"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0415",
+      "name": "database_list_instances",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0416",
+      "name": "database_get_engine_information",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0417",
+      "name": "database_list_databases",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0418",
+      "name": "database_list_schemas",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0419",
+      "name": "database_list_tables",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0420",
+      "name": "database_get_table_structure",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0421",
+      "name": "database_get_indexes",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0422",
+      "name": "database_get_size",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0423",
+      "name": "database_get_health",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0424",
+      "name": "database_get_replication_status",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0425",
+      "name": "database_get_connection_metrics",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0426",
+      "name": "database_get_lock_information",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0427",
+      "name": "database_get_slow_queries",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0428",
+      "name": "database_run_scoped_readonly_query",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0429",
+      "name": "database_explain_query",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0430",
+      "name": "database_compare_schema",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0431",
+      "name": "database_prepare_migration",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0432",
+      "name": "database_validate_migration",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0433",
+      "name": "database_test_migration",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0434",
+      "name": "database_apply_approved_migration",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0435",
+      "name": "database_verify_migration",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0436",
+      "name": "database_prepare_backup",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0437",
+      "name": "database_verify_backup",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0438",
+      "name": "database_test_restore",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0439",
+      "name": "database_prepare_restore",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0440",
+      "name": "database_apply_approved_restore",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0441",
+      "name": "database_verify_restore",
+      "sourceFamilies": [
+        "B16"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0442",
+      "name": "storage_list_devices",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0443",
+      "name": "storage_list_mounts",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0444",
+      "name": "storage_get_capacity",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0445",
+      "name": "storage_get_inode_usage",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0446",
+      "name": "storage_get_usage_breakdown",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0447",
+      "name": "storage_get_growth_history",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0448",
+      "name": "storage_forecast_capacity",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0449",
+      "name": "storage_detect_abnormal_growth",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0450",
+      "name": "storage_get_reclaimable_candidates",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0451",
+      "name": "storage_estimate_reclaimable_space",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0452",
+      "name": "storage_prepare_recovery_plan",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0453",
+      "name": "storage_verify_recovery_prerequisites",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0454",
+      "name": "storage_measure_actual_reclaimed_space",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0455",
+      "name": "storage_get_capacity_alerts",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0456",
+      "name": "storage_verify_post_cleanup_health",
+      "sourceFamilies": [
+        "B17"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0457",
+      "name": "remote_storage_list_targets",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0458",
+      "name": "remote_storage_get_target_identity",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0459",
+      "name": "remote_storage_get_capacity",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0460",
+      "name": "remote_storage_get_availability",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0461",
+      "name": "remote_storage_list_archives",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0462",
+      "name": "remote_storage_get_archive_metadata",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0463",
+      "name": "remote_storage_verify_archive_checksum",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0464",
+      "name": "remote_storage_prepare_transfer",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0465",
+      "name": "remote_storage_execute_approved_transfer",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0466",
+      "name": "remote_storage_get_transfer_status",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0467",
+      "name": "remote_storage_resume_transfer",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0468",
+      "name": "remote_storage_verify_roundtrip",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0469",
+      "name": "remote_storage_prepare_restore",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0470",
+      "name": "remote_storage_test_restore",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0471",
+      "name": "remote_storage_plan_retention",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0472",
+      "name": "remote_storage_apply_approved_retention",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0473",
+      "name": "remote_storage_detect_orphan_archives",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0474",
+      "name": "remote_storage_verify_recoverability",
+      "sourceFamilies": [
+        "B18"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0475",
+      "name": "backup_list_producers",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0476",
+      "name": "backup_get_producer_configuration",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0477",
+      "name": "backup_get_producer_activity",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0478",
+      "name": "backup_get_producer_schedule",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0479",
+      "name": "backup_get_policy",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0480",
+      "name": "backup_get_coverage",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0481",
+      "name": "backup_find_unprotected_resources",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0482",
+      "name": "backup_plan_execution",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0483",
+      "name": "backup_validate_execution",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0484",
+      "name": "backup_submit_governed_execution",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0485",
+      "name": "backup_get_execution_status",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0486",
+      "name": "backup_get_receipt",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0487",
+      "name": "backup_verify_integrity",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0488",
+      "name": "backup_verify_encryption",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0489",
+      "name": "backup_verify_offsite_copy",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0490",
+      "name": "backup_get_chain",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0491",
+      "name": "backup_verify_chain",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0492",
+      "name": "backup_get_latest_valid_generation",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0493",
+      "name": "backup_detect_missed_runs",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0494",
+      "name": "backup_detect_corrupted_archives",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0495",
+      "name": "backup_plan_restore_test",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0496",
+      "name": "backup_execute_restore_test",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0497",
+      "name": "backup_get_restore_evidence",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0498",
+      "name": "backup_get_recovery_objectives",
+      "sourceFamilies": [
+        "B19"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0499",
+      "name": "retention_get_policy",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0500",
+      "name": "retention_list_candidates",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0501",
+      "name": "retention_classify_candidates",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0502",
+      "name": "retention_verify_dependencies",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0503",
+      "name": "retention_verify_recovery_evidence",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0504",
+      "name": "retention_protect_last_valid_copy",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0505",
+      "name": "retention_prepare_plan",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0506",
+      "name": "retention_preview_effects",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0507",
+      "name": "retention_get_protected_resources",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0508",
+      "name": "retention_prepare_quarantine",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0509",
+      "name": "retention_apply_approved_quarantine",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0510",
+      "name": "retention_verify_quarantine",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0511",
+      "name": "retention_restore_quarantine",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0512",
+      "name": "retention_prepare_expiry",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0513",
+      "name": "retention_apply_approved_expiry",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0514",
+      "name": "retention_verify_actual_gain",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0515",
+      "name": "retention_verify_non_regression",
+      "sourceFamilies": [
+        "B20"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0516",
+      "name": "application_list_registered",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0517",
+      "name": "application_get_context",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0518",
+      "name": "application_get_architecture",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0519",
+      "name": "application_get_components",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0520",
+      "name": "application_get_repository",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0521",
+      "name": "application_get_environment",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0522",
+      "name": "application_get_dependencies",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0523",
+      "name": "application_get_deployed_revision",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0524",
+      "name": "application_get_health",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0525",
+      "name": "application_get_logs",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0526",
+      "name": "application_get_configuration_schema",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0527",
+      "name": "application_validate_configuration",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0528",
+      "name": "application_get_build_contract",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0529",
+      "name": "application_get_test_contract",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0530",
+      "name": "application_get_deploy_contract",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0531",
+      "name": "application_get_rollback_contract",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0532",
+      "name": "application_prepare_change",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0533",
+      "name": "application_run_build",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0534",
+      "name": "application_run_tests",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0535",
+      "name": "application_prepare_deployment",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0536",
+      "name": "application_verify_deployment",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0537",
+      "name": "application_prepare_rollback",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0538",
+      "name": "application_get_release_history",
+      "sourceFamilies": [
+        "B21"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0539",
+      "name": "development_get_project_context",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0540",
+      "name": "development_list_files",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0541",
+      "name": "development_read_file",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0542",
+      "name": "development_search_code",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0543",
+      "name": "development_get_dependency_graph",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0544",
+      "name": "development_get_architecture_map",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0545",
+      "name": "development_prepare_workspace",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0546",
+      "name": "development_create_worktree",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0547",
+      "name": "development_prepare_patch",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0548",
+      "name": "development_validate_patch",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0549",
+      "name": "development_apply_workspace_patch",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0550",
+      "name": "development_get_diff",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0551",
+      "name": "development_run_format_check",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0552",
+      "name": "development_run_lint",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0553",
+      "name": "development_run_typecheck",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0554",
+      "name": "development_run_unit_tests",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0555",
+      "name": "development_run_integration_tests",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0556",
+      "name": "development_run_e2e_tests",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0557",
+      "name": "development_run_build",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0558",
+      "name": "development_get_test_coverage",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0559",
+      "name": "development_scan_dependencies",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0560",
+      "name": "development_scan_secrets",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0561",
+      "name": "development_prepare_commit",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0562",
+      "name": "development_verify_non_regression",
+      "sourceFamilies": [
+        "B22"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0563",
+      "name": "git_get_repository_status",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0564",
+      "name": "git_get_remote_configuration",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0565",
+      "name": "git_get_current_branch",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0566",
+      "name": "git_get_head_revision",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0567",
+      "name": "git_get_diff",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0568",
+      "name": "git_get_commit_history",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0569",
+      "name": "git_compare_refs",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0570",
+      "name": "git_fetch_approved_remote",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0571",
+      "name": "git_prepare_branch",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0572",
+      "name": "git_create_commit",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0573",
+      "name": "git_push_approved_branch",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0574",
+      "name": "git_prepare_pull",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0575",
+      "name": "git_pull_governed_main",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0576",
+      "name": "git_verify_main_alignment",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0577",
+      "name": "git_detect_worktree_drift",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0578",
+      "name": "git_prepare_conflict_resolution",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0579",
+      "name": "git_verify_clean_worktree",
+      "sourceFamilies": [
+        "B23"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0580",
+      "name": "github_account_inventory",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0581",
+      "name": "github_org_inventory",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0582",
+      "name": "github_get_repository_state",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0583",
+      "name": "github_get_repository_permissions",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0584",
+      "name": "github_get_branch_state",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0585",
+      "name": "github_get_commit_state",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0586",
+      "name": "github_get_tree",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0587",
+      "name": "github_get_rulesets",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0588",
+      "name": "github_get_required_checks",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0589",
+      "name": "github_prepare_repository_creation",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0590",
+      "name": "github_create_approved_repository",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0591",
+      "name": "github_create_branch",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0592",
+      "name": "github_create_commit",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0593",
+      "name": "github_create_or_update_file",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0594",
+      "name": "github_get_webhooks",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0595",
+      "name": "github_get_releases",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0596",
+      "name": "github_get_deployments",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0597",
+      "name": "github_get_environments",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0598",
+      "name": "github_get_installation_status",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0599",
+      "name": "github_diagnose_permission_denial",
+      "sourceFamilies": [
+        "B24"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0600",
+      "name": "github_list_issues",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0601",
+      "name": "github_get_issue",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0602",
+      "name": "github_create_issue",
+      "sourceFamilies": [
+        "B25",
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0603",
+      "name": "github_update_issue",
+      "sourceFamilies": [
+        "B25",
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0604",
+      "name": "github_comment_issue",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0605",
+      "name": "github_list_pull_requests",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0606",
+      "name": "github_create_pull_request",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0607",
+      "name": "github_get_pull_request_state",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0608",
+      "name": "github_mark_pr_ready",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0609",
+      "name": "github_get_pull_request_reviews",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0610",
+      "name": "github_get_review_threads",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0611",
+      "name": "github_request_review",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0612",
+      "name": "github_reply_review_thread",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0613",
+      "name": "github_resolve_review_thread",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0614",
+      "name": "github_get_mergeability",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0615",
+      "name": "github_validate_merge_preconditions",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0616",
+      "name": "github_merge_pull_request",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0617",
+      "name": "github_verify_merge_commit",
+      "sourceFamilies": [
+        "B25"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0618",
+      "name": "ci_list_workflows",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0619",
+      "name": "ci_get_workflow_definition",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0620",
+      "name": "ci_get_workflow_runs",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0621",
+      "name": "ci_get_run_status",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0622",
+      "name": "ci_get_run_jobs",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0623",
+      "name": "ci_get_job_logs",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0624",
+      "name": "ci_get_failed_steps",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0625",
+      "name": "ci_get_artifacts",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0626",
+      "name": "ci_get_artifact_attestation",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0627",
+      "name": "ci_get_commit_checks",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0628",
+      "name": "ci_validate_required_checks",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0629",
+      "name": "ci_diagnose_failure",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0630",
+      "name": "ci_prepare_fix",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0631",
+      "name": "ci_dispatch_approved_workflow",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0632",
+      "name": "ci_rerun_eligible_jobs",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0633",
+      "name": "ci_cancel_superseded_run",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0634",
+      "name": "ci_verify_exact_sha_success",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0635",
+      "name": "ci_get_release_readiness",
+      "sourceFamilies": [
+        "B26"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0636",
+      "name": "deploy_list_targets",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0637",
+      "name": "deploy_get_target_contract",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0638",
+      "name": "deploy_get_current_revision",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0639",
+      "name": "deploy_prepare_release",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0640",
+      "name": "deploy_get_preflight",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0641",
+      "name": "deploy_verify_ci_attestation",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0642",
+      "name": "deploy_verify_target_identity",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0643",
+      "name": "deploy_verify_artifact_digest",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0644",
+      "name": "deploy_check_resource_capacity",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0645",
+      "name": "deploy_check_maintenance_conflicts",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0646",
+      "name": "deploy_verify_backup_readiness",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0647",
+      "name": "deploy_request_admission",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0648",
+      "name": "deploy_submit_governed_release",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0649",
+      "name": "deploy_get_status",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0650",
+      "name": "deploy_get_logs",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0651",
+      "name": "deploy_get_receipt",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0652",
+      "name": "deploy_verify_runtime_revision",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0653",
+      "name": "deploy_verify_runtime_health",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0654",
+      "name": "deploy_run_smoke_tests",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0655",
+      "name": "deploy_prepare_rollback",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0656",
+      "name": "deploy_submit_approved_rollback",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0657",
+      "name": "deploy_verify_rollback",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0658",
+      "name": "deploy_reconcile_ambiguous_release",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0659",
+      "name": "deploy_verify_documentary_closure",
+      "sourceFamilies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0660",
+      "name": "observability_get_health_summary",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0661",
+      "name": "observability_get_service_metrics",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0662",
+      "name": "observability_get_resource_metrics",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0663",
+      "name": "observability_search_logs",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0664",
+      "name": "observability_correlate_events",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0665",
+      "name": "observability_get_error_rates",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0666",
+      "name": "observability_get_latency",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0667",
+      "name": "observability_get_availability",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0668",
+      "name": "observability_get_dependency_health",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0669",
+      "name": "observability_detect_anomalies",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0670",
+      "name": "observability_get_alerts",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0671",
+      "name": "observability_verify_service_recovery",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0672",
+      "name": "observability_get_historical_metrics",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0673",
+      "name": "observability_compare_before_after",
+      "sourceFamilies": [
+        "B28"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0674",
+      "name": "incident_detect",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0675",
+      "name": "incident_get_context",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0676",
+      "name": "incident_classify_severity",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0677",
+      "name": "incident_get_affected_resources",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0678",
+      "name": "incident_collect_evidence",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0679",
+      "name": "incident_diagnose_root_cause",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0680",
+      "name": "incident_get_known_remediation",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0681",
+      "name": "incident_prepare_remediation",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0682",
+      "name": "incident_validate_remediation",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0683",
+      "name": "incident_submit_approved_remediation",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0684",
+      "name": "incident_verify_recovery",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0685",
+      "name": "incident_prepare_prevention",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0686",
+      "name": "incident_get_recurrence_history",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0687",
+      "name": "incident_close_with_evidence",
+      "sourceFamilies": [
+        "B29"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0688",
+      "name": "security_get_effective_access",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0689",
+      "name": "security_audit_access_scope",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0690",
+      "name": "security_get_credential_status",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0691",
+      "name": "security_get_secret_references",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0692",
+      "name": "security_verify_secret_availability",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0693",
+      "name": "security_detect_secret_exposure",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0694",
+      "name": "security_get_vulnerability_inventory",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0695",
+      "name": "security_scan_approved_artifacts",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0696",
+      "name": "security_get_certificate_expirations",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0697",
+      "name": "security_prepare_credential_rotation",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0698",
+      "name": "security_request_rotation_admission",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0699",
+      "name": "security_verify_credential_rotation",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0700",
+      "name": "security_detect_policy_drift",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0701",
+      "name": "security_get_audit_trail",
+      "sourceFamilies": [
+        "B30"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0702",
+      "name": "executor_get_status",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0703",
+      "name": "executor_get_identity",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0704",
+      "name": "executor_get_supported_operations",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0705",
+      "name": "executor_get_active_jobs",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0706",
+      "name": "executor_claim_admissible_work",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0707",
+      "name": "executor_submit_admitted_operation",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0708",
+      "name": "executor_get_job_status",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0709",
+      "name": "executor_get_job_receipt",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0710",
+      "name": "executor_reconcile_pending_jobs",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0711",
+      "name": "executor_recover_after_restart",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0712",
+      "name": "executor_detect_stalled_jobs",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0713",
+      "name": "executor_get_retry_policy",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0714",
+      "name": "executor_schedule_admissible_retry",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0715",
+      "name": "executor_verify_idempotency",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0716",
+      "name": "executor_continue_independent_work",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0717",
+      "name": "executor_get_progress_checkpoint",
+      "sourceFamilies": [
+        "B31"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0718",
+      "name": "mcp_rejoin_continuity",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0719",
+      "name": "mcp_get_live_state",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0720",
+      "name": "mcp_reconcile_live_state",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0721",
+      "name": "mcp_get_current_state_inventory",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0722",
+      "name": "mcp_create_governed_checkpoint",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0723",
+      "name": "continuity_get_authorities",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0724",
+      "name": "continuity_get_mission",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0725",
+      "name": "continuity_get_decisions",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0726",
+      "name": "continuity_get_requirements",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0727",
+      "name": "continuity_get_implementation_plan",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0728",
+      "name": "continuity_get_evidence_index",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0729",
+      "name": "continuity_get_operational_memory",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0730",
+      "name": "continuity_get_event_journal",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0731",
+      "name": "continuity_reconcile_evidence",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0732",
+      "name": "continuity_append_verified_contribution",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0733",
+      "name": "continuity_verify_checkpoint",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0734",
+      "name": "continuity_prepare_loopback",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0735",
+      "name": "continuity_verify_documentary_closure",
+      "sourceFamilies": [
+        "B32"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0736",
+      "name": "blocker_get_details",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0737",
+      "name": "blocker_get_evidence",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0738",
+      "name": "blocker_get_authority",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0739",
+      "name": "blocker_get_missing_preconditions",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0740",
+      "name": "blocker_classify",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0741",
+      "name": "blocker_find_admissible_resolution",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0742",
+      "name": "blocker_prepare_corrective_task",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0743",
+      "name": "blocker_get_alternative_independent_work",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0744",
+      "name": "blocker_reconcile_after_correction",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0745",
+      "name": "blocker_detect_repeated_failure",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0746",
+      "name": "blocker_get_escalation_requirements",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0747",
+      "name": "blocker_resume_admitted_work",
+      "sourceFamilies": [
+        "B33"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0748",
+      "name": "cockpit_get_global_health",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0749",
+      "name": "cockpit_get_server_health",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0750",
+      "name": "cockpit_get_application_health",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0751",
+      "name": "cockpit_get_storage_status",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0752",
+      "name": "cockpit_get_backup_coverage",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0753",
+      "name": "cockpit_get_restore_coverage",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0754",
+      "name": "cockpit_get_deployment_status",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0755",
+      "name": "cockpit_get_ci_status",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0756",
+      "name": "cockpit_get_program_progress",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0757",
+      "name": "cockpit_get_active_operations",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0758",
+      "name": "cockpit_get_blockers",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0759",
+      "name": "cockpit_get_pending_approvals",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0760",
+      "name": "cockpit_get_evidence_links",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0761",
+      "name": "cockpit_get_next_admissible_actions",
+      "sourceFamilies": [
+        "B34"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0762",
+      "name": "github_create_repository",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0763",
+      "name": "github_update_repository_settings",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0764",
+      "name": "github_archive_repository",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0765",
+      "name": "github_set_default_branch",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0766",
+      "name": "github_delete_branch",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0767",
+      "name": "github_close_issue",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0768",
+      "name": "github_add_issue_comment",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0769",
+      "name": "github_create_label",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0770",
+      "name": "github_assign_issue",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0771",
+      "name": "github_create_project_v2",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0772",
+      "name": "github_project_v2_add_item",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0773",
+      "name": "github_project_v2_update_field",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0774",
+      "name": "github_project_v2_create_field",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0775",
+      "name": "github_create_or_update_ruleset",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0776",
+      "name": "github_create_or_update_webhook",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0777",
+      "name": "github_set_actions_variable",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0778",
+      "name": "github_set_actions_secret",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0779",
+      "name": "github_configure_environment",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0780",
+      "name": "github_dispatch_workflow",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0781",
+      "name": "github_rerun_workflow",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0782",
+      "name": "github_cancel_workflow",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0783",
+      "name": "github_create_release",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0784",
+      "name": "github_configure_deploy_key",
+      "sourceFamilies": [
+        "C01"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0785",
+      "name": "server_create_directory",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0786",
+      "name": "server_write_file",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0787",
+      "name": "server_patch_file",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0788",
+      "name": "server_copy_file",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0789",
+      "name": "server_move_file",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0790",
+      "name": "server_quarantine_path",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0791",
+      "name": "server_restore_path",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0792",
+      "name": "server_delete_path",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0793",
+      "name": "server_set_permissions",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0794",
+      "name": "server_set_ownership",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0795",
+      "name": "server_create_symlink",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0796",
+      "name": "server_transfer_artifact",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0797",
+      "name": "server_extract_archive",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0798",
+      "name": "server_create_archive",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0799",
+      "name": "server_apply_config",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0800",
+      "name": "server_restore_config",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0801",
+      "name": "server_execute_approved_script",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0802",
+      "name": "server_sync_directory",
+      "sourceFamilies": [
+        "C02"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0803",
+      "name": "plesk_create_subscription",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0804",
+      "name": "plesk_update_subscription",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0805",
+      "name": "plesk_create_domain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0806",
+      "name": "plesk_create_subdomain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0807",
+      "name": "plesk_update_domain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0808",
+      "name": "plesk_set_document_root",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0809",
+      "name": "plesk_configure_hosting",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0810",
+      "name": "plesk_configure_php",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0811",
+      "name": "plesk_configure_nodejs",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0812",
+      "name": "plesk_configure_passenger",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0813",
+      "name": "plesk_configure_nginx",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0814",
+      "name": "plesk_configure_apache",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0815",
+      "name": "plesk_configure_reverse_proxy",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0816",
+      "name": "plesk_create_redirect",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0817",
+      "name": "plesk_create_domain_alias",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0818",
+      "name": "plesk_create_system_user",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0819",
+      "name": "plesk_configure_ftp_account",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0820",
+      "name": "plesk_configure_git_repository",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0821",
+      "name": "plesk_configure_scheduled_task",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0822",
+      "name": "plesk_set_resource_limits",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0823",
+      "name": "plesk_suspend_domain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0824",
+      "name": "plesk_resume_domain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0825",
+      "name": "plesk_remove_subdomain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0826",
+      "name": "plesk_remove_domain",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0827",
+      "name": "plesk_reconfigure_vhost",
+      "sourceFamilies": [
+        "C03"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0828",
+      "name": "dns_create_zone",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0829",
+      "name": "dns_upsert_record",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0830",
+      "name": "dns_delete_record",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0831",
+      "name": "dns_set_ttl",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0832",
+      "name": "dns_configure_nameservers",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0833",
+      "name": "dns_apply_zone_changes",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0834",
+      "name": "dns_restore_zone",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0835",
+      "name": "dns_configure_dnssec",
+      "sourceFamilies": [
+        "C04"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0836",
+      "name": "ssl_issue_certificate",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0837",
+      "name": "ssl_install_certificate",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0838",
+      "name": "ssl_bind_certificate",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0839",
+      "name": "ssl_renew_certificate",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0840",
+      "name": "ssl_configure_auto_renewal",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0841",
+      "name": "ssl_configure_https_redirect",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0842",
+      "name": "ssl_apply_tls_policy",
+      "sourceFamilies": [
+        "C05"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0843",
+      "name": "database_create",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0844",
+      "name": "database_create_user",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0845",
+      "name": "database_rotate_credentials",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0846",
+      "name": "database_grant_privileges",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0847",
+      "name": "database_revoke_privileges",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0848",
+      "name": "database_create_schema",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0849",
+      "name": "database_apply_migration",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0850",
+      "name": "database_rollback_migration",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0851",
+      "name": "database_execute_dml",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0852",
+      "name": "database_execute_ddl",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0853",
+      "name": "database_import",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0854",
+      "name": "database_export",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0855",
+      "name": "database_backup",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0856",
+      "name": "database_restore",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0857",
+      "name": "database_clone",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0858",
+      "name": "database_set_parameters",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0859",
+      "name": "database_restore_parameters",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0860",
+      "name": "database_configure_connections",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0861",
+      "name": "database_configure_replication",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0862",
+      "name": "database_configure_maintenance",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0863",
+      "name": "database_optimize",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0864",
+      "name": "database_drop",
+      "sourceFamilies": [
+        "C06"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0865",
+      "name": "server_install_packages",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0866",
+      "name": "server_update_packages",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0867",
+      "name": "server_remove_packages",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0868",
+      "name": "server_configure_package_source",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0869",
+      "name": "server_install_runtime",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0870",
+      "name": "service_create",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0871",
+      "name": "service_update",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0872",
+      "name": "service_start",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0873",
+      "name": "service_stop",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0874",
+      "name": "service_restart",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0875",
+      "name": "service_reload",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0876",
+      "name": "service_enable",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0877",
+      "name": "service_disable",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0878",
+      "name": "service_set_resource_limits",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0879",
+      "name": "service_configure_logging",
+      "sourceFamilies": [
+        "C07"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0880",
+      "name": "docker_build_image",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0881",
+      "name": "docker_pull_image",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0882",
+      "name": "docker_push_image",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0883",
+      "name": "docker_create_container",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0884",
+      "name": "docker_start_container",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0885",
+      "name": "docker_stop_container",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0886",
+      "name": "docker_restart_container",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0887",
+      "name": "docker_remove_container",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0888",
+      "name": "docker_create_volume",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0889",
+      "name": "docker_backup_volume",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0890",
+      "name": "docker_restore_volume",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0891",
+      "name": "docker_create_network",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0892",
+      "name": "docker_connect_network",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0893",
+      "name": "docker_compose_apply",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0894",
+      "name": "docker_compose_rollback",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0895",
+      "name": "docker_cleanup_resources",
+      "sourceFamilies": [
+        "C08"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0896",
+      "name": "project_create_manifest",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0897",
+      "name": "project_provision_plan",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0898",
+      "name": "project_provision_apply",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0899",
+      "name": "project_clone_repository",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0900",
+      "name": "project_configure_git_remote",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0901",
+      "name": "project_install_dependencies",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0902",
+      "name": "project_configure_environment",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0903",
+      "name": "project_configure_database",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0904",
+      "name": "project_configure_domain",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0905",
+      "name": "project_configure_runtime",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0906",
+      "name": "project_configure_service",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0907",
+      "name": "project_build",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0908",
+      "name": "project_run_tests",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0909",
+      "name": "project_deploy",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0910",
+      "name": "project_activate",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0911",
+      "name": "project_rollback",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0912",
+      "name": "project_migrate_server",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0913",
+      "name": "project_decommission",
+      "sourceFamilies": [
+        "C09"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0914",
+      "name": "secret_create_reference",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0915",
+      "name": "secret_provision",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0916",
+      "name": "secret_rotate",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0917",
+      "name": "secret_revoke",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0918",
+      "name": "secret_bind_resource",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0919",
+      "name": "environment_set_variable",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0920",
+      "name": "environment_remove_variable",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0921",
+      "name": "environment_apply_manifest",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0922",
+      "name": "environment_restore_manifest",
+      "sourceFamilies": [
+        "C10"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0923",
+      "name": "network_allocate_port",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0924",
+      "name": "network_release_port",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0925",
+      "name": "network_apply_firewall_rule",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0926",
+      "name": "network_remove_firewall_rule",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0927",
+      "name": "network_restore_firewall",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0928",
+      "name": "network_configure_wireguard",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0929",
+      "name": "network_configure_route",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0930",
+      "name": "security_create_service_identity",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0931",
+      "name": "security_bind_role",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0932",
+      "name": "security_revoke_role",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0933",
+      "name": "security_apply_policy",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0934",
+      "name": "security_restore_policy",
+      "sourceFamilies": [
+        "C11"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0935",
+      "name": "backup_register_storage",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0936",
+      "name": "backup_configure_storage",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0937",
+      "name": "backup_create_plan",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0938",
+      "name": "backup_execute_plan",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0939",
+      "name": "backup_configure_schedule",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0940",
+      "name": "backup_apply_retention",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0941",
+      "name": "backup_transfer_remote",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0942",
+      "name": "backup_restore_resource",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0943",
+      "name": "backup_test_restore",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0944",
+      "name": "backup_quarantine_duplicate",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0945",
+      "name": "backup_cleanup_expired",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0946",
+      "name": "ailm_apply_maintenance_plan",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0947",
+      "name": "ailm_configure_maintenance_schedule",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0948",
+      "name": "ailm_recover_failed_operation",
+      "sourceFamilies": [
+        "C12"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0949",
+      "name": "automation_create_schedule",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0950",
+      "name": "automation_update_schedule",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0951",
+      "name": "automation_pause_schedule",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0952",
+      "name": "automation_resume_schedule",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0953",
+      "name": "automation_delete_schedule",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0954",
+      "name": "automation_trigger_execution",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0955",
+      "name": "automation_retry_execution",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0956",
+      "name": "automation_cancel_execution",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0957",
+      "name": "automation_register_event_trigger",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0958",
+      "name": "automation_configure_retry_policy",
+      "sourceFamilies": [
+        "C13"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0959",
+      "name": "registry_register_project",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0960",
+      "name": "registry_register_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0961",
+      "name": "registry_update_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0962",
+      "name": "registry_bind_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0963",
+      "name": "registry_unbind_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0964",
+      "name": "registry_register_dependency",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0965",
+      "name": "registry_register_capability",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0966",
+      "name": "registry_reconcile_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-CAP-0967",
+      "name": "registry_archive_resource",
+      "sourceFamilies": [
+        "C14"
+      ]
+    },
+    {
+      "id": "MCP-NATIVE-0001",
+      "name": "amf_registry_native_chunk",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0002",
+      "name": "amf_registry_native_export",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0003",
+      "name": "amf_registry_native_info",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0004",
+      "name": "amf_registry_publish_download",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0005",
+      "name": "brvm_container_logs_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0006",
+      "name": "brvm_run_sql_readonly_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0007",
+      "name": "check_disk_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0008",
+      "name": "check_disk_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0009",
+      "name": "cleanup_cache_preflight_funds_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0010",
+      "name": "cleanup_plan_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0011",
+      "name": "cleanup_plan_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0012",
+      "name": "cleanup_s2_leaf_preflight",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0013",
+      "name": "cleanup_s2_leaf_quarantine",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0014",
+      "name": "curl_domain",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0015",
+      "name": "deploy_brvm_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0016",
+      "name": "deploy_project_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0017",
+      "name": "deploy_sadiaaf_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0018",
+      "name": "docker_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0019",
+      "name": "docker_status_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0020",
+      "name": "exec_repo_script_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0021",
+      "name": "get_project_context",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0022",
+      "name": "get_write_tools_context",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0023",
+      "name": "git_pull_project_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0024",
+      "name": "git_status_project_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0025",
+      "name": "github_compare_refs",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0026",
+      "name": "github_durable_accounts_inventory",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0027",
+      "name": "github_durable_accounts_status",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0028",
+      "name": "github_get_commit_checks",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0029",
+      "name": "github_get_commits",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0030",
+      "name": "github_get_workflow_runs",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0031",
+      "name": "github_pr_authorization_diagnostic",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0032",
+      "name": "github_project_access_preflight",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0033",
+      "name": "github_project_v2_inventory",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0034",
+      "name": "github_project_v2_workflow_catalogue",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0035",
+      "name": "github_project_v2_workflow_preflight",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0036",
+      "name": "github_project_v2_workflow_run_readonly",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0037",
+      "name": "github_registry_v2_dry_run",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0038",
+      "name": "inspect_sadiaaf_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0039",
+      "name": "legacy_funds_api_status_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0040",
+      "name": "legacy_funds_api_test_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0041",
+      "name": "legacy_funds_frontend_build_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0042",
+      "name": "legacy_funds_frontend_status_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0043",
+      "name": "legacy_vhost_commit_push_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0044",
+      "name": "legacy_vhost_delete_path_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0045",
+      "name": "legacy_vhost_deploy_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0046",
+      "name": "legacy_vhost_git_init_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0047",
+      "name": "legacy_vhost_git_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0048",
+      "name": "legacy_vhost_inventory_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0049",
+      "name": "legacy_vhost_purge_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0050",
+      "name": "legacy_vhost_quality_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0051",
+      "name": "legacy_vhost_read_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0052",
+      "name": "legacy_vhost_search_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0053",
+      "name": "legacy_vhost_write_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0054",
+      "name": "legacy_vhosts_context_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0055",
+      "name": "list_backups_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0056",
+      "name": "list_backups_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0057",
+      "name": "list_domains_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0058",
+      "name": "list_domains_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0059",
+      "name": "list_large_files_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0060",
+      "name": "list_large_files_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0061",
+      "name": "list_mcp_code_files_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0062",
+      "name": "logs_legacy_funds_api_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0063",
+      "name": "logs_legacy_funds_frontend_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0064",
+      "name": "mcp_acknowledge_governed_context",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0065",
+      "name": "mcp_attest_client_tool_surface",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0066",
+      "name": "mcp_bridge",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0067",
+      "name": "mcp_build_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0068",
+      "name": "mcp_container_logs_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0069",
+      "name": "mcp_e2_activate",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0070",
+      "name": "mcp_e2_list_continuities",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0071",
+      "name": "mcp_e2_reconcile_preflight",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0072",
+      "name": "mcp_e2_recover_continuity",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0073",
+      "name": "mcp_e2_select_chantier",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0074",
+      "name": "mcp_get_governed_context",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0075",
+      "name": "mcp_git_diff_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0076",
+      "name": "mcp_git_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0077",
+      "name": "mcp_infrastructure_lifecycle",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0078",
+      "name": "mcp_issue_plesk_web_pairing_proof",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0079",
+      "name": "mcp_read_governed_request_checkpoint",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0080",
+      "name": "mcp_reconcile_agent_intent",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0081",
+      "name": "mcp_reconcile_governed_context",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0082",
+      "name": "mcp_reconcile_s1_approved_registry_to_main",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0083",
+      "name": "mcp_reconcile_s1_to_main",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0084",
+      "name": "mcp_resume_grt_repository_creation",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0085",
+      "name": "mcp_runtime_image_attestation_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0086",
+      "name": "mcp_start_governed_request_auth",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0087",
+      "name": "mcp_sync_from_github_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0088",
+      "name": "mcp_typecheck_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0089",
+      "name": "nigeria_bootstrap_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0090",
+      "name": "nigeria_commit_push_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0091",
+      "name": "nigeria_deploy_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0092",
+      "name": "nigeria_patch_file_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0093",
+      "name": "nigeria_project_status_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0094",
+      "name": "patch_mcp_code_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0095",
+      "name": "ping",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0096",
+      "name": "plesk_subdomain_preview_s1s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0097",
+      "name": "pm2_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0098",
+      "name": "pm2_status_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0099",
+      "name": "read_mcp_code_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0100",
+      "name": "restart_legacy_funds_api_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0101",
+      "name": "restart_legacy_funds_frontend_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0102",
+      "name": "restart_mcp_bridge_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0103",
+      "name": "rollback_sadiaaf_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0104",
+      "name": "run_sql_readonly_s2",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0105",
+      "name": "sadiaaf_commit_push_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0106",
+      "name": "sadiaaf_deploy_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0107",
+      "name": "sadiaaf_git_diff_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0108",
+      "name": "sadiaaf_git_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0109",
+      "name": "sadiaaf_list_files_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0110",
+      "name": "sadiaaf_patch_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0111",
+      "name": "sadiaaf_prepare_branch_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0112",
+      "name": "sadiaaf_projects_context_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0113",
+      "name": "sadiaaf_quality_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0114",
+      "name": "sadiaaf_quarantine_contents_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0115",
+      "name": "sadiaaf_read_file_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0116",
+      "name": "sadiaaf_restore_quarantine_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0117",
+      "name": "sadiaaf_search_code_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0118",
+      "name": "sadiaaf_status_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0119",
+      "name": "scan_mcp_secrets_s1",
+      "sourceFamilies": []
+    },
+    {
+      "id": "MCP-NATIVE-0120",
+      "name": "search_mcp_code_s1",
+      "sourceFamilies": []
+    }
+  ]
+}
