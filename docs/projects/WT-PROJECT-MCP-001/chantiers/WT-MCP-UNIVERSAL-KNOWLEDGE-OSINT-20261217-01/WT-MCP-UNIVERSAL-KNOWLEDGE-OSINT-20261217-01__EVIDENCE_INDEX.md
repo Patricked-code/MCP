@@ -943,7 +943,7 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 6 | Opérations | PRs (#536..#689) documentent chaque opération | Renseigné |
 | 7 | Actions | CPs portent les actions avec preuves | Renseigné |
 | 8 | Contributions | `__AGENTS.md` + historique Git (commits par session) | Renseigné |
-| 9 | Travaux réalisés | EVIDENCE_INDEX § bilan : 11/16 COVERED + acquis détaillés | Renseigné |
+| 9 | Travaux réalisés | EVIDENCE_INDEX § bilan : 10/16 COVERED, 6 PARTIAL + acquis détaillés | Renseigné |
 | 10 | Travaux en cours | `__SUIVI.md` + EVIDENCE_INDEX : 5 sections PARTIAL | Renseigné |
 | 11 | Travaux restants | 5 réserves ouvertes (01, 03, 09, 15, 19) | Renseigné |
 | 12 | Priorités | `__ROADMAP.md` + Program Backlog ordonnancement | Renseigné |
@@ -985,10 +985,10 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 2 | Agents intervenants identifiables | `__AGENTS.md` : identifiés par session et plateforme | Renseigné |
 | 3 | Contributions par intervenant | CPs portent session et intervenant ; Git history | Renseigné |
 | 4 | Dernier intervenant connu | CP-093 : session_01USXbAXAXbhVYRdXxSZHcnh | Renseigné |
-| 5 | Dernière réalisation matérielle | CP-093 : corrections relay §28/§29/§35 | Renseigné |
-| 6 | Dernière preuve | Commit `db064f19`, PR #689 | Renseigné |
-| 7 | Dernier état vérifié | 11/16 COVERED, 5 PARTIAL | Renseigné |
-| 8 | Dernier point d'arrêt | CP-093 sur #529 | Renseigné |
+| 5 | Dernière réalisation matérielle | CP-098 : corrections §25/§27/§29/§31 (relay CP-096) | Renseigné |
+| 6 | Dernière preuve | Commits `b538717f` + `d40e1fa9`, PR #689 | Renseigné |
+| 7 | Dernier état vérifié | 10/16 COVERED, 6 PARTIAL | Renseigné |
+| 8 | Dernier point d'arrêt | CP-098 sur #529 | Renseigné |
 | 9 | Prochaine action exacte | `__CONTINUITY.md` + `__SUIVI.md` | Renseigné |
 | 10 | Conditions de reprise | `__CONTINUITY.md` : commandes de reprise à froid | Renseigné |
 | 11 | Instructions de continuation | `__CONTINUITY.md` + CLAUDE.md § reprise | Renseigné |
@@ -1117,6 +1117,6 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 
 Progressions : §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
 
-Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 1 seul cas exhaustif → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (14 entités structurelles vides, Bloque/Débloque non modélisées → PARTIAL), §31 (20/21 états, `previous` dans ~35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
+Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 1 seul cas exhaustif → PARTIAL), §27 (19 méthodes, 11/26 champs dérivables, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (14 entités structurelles vides, Bloque/Débloque non modélisées → PARTIAL), §31 (21/21 états, `previous` dans ~35/93 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
 
 Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier, documentés et tracés.
