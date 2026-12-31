@@ -57,7 +57,11 @@ Référence de départ [CP-078](https://github.com/Patricked-code/MCP/issues/529
 - [x] Point d’entrée local [START_HERE](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__START_HERE.md), inventaire, alimentation et raccordements.
 - [ ] Obtenir du propriétaire le corpus du 25 décembre et le mandat du 19 décembre, absents du dépôt et des espaces accessibles. Ne publier que ce qui passe le contrôle de confidentialité.
 - [x] Vues d’architecture et d’outils régénérées par le publieur, confirmé sur la publication de e27d79bc.
-- [x] `OSINT_RELATIONS.md` : vues du registre actualisées, chiffres techniques datés. À confirmer sur la première publication après fusion.
+- [x] `OSINT_RELATIONS.md` : vues du registre actualisées, chiffres techniques datés. Confirmé sur la publication de f7fe5e12 : 758 nœuds, 1 575 relations.
+- [x] Découverte historique depuis CP-003 dans les deux sens, voir DOCUMENT_AUTHORITIES.
+- [x] Checkpoints de #529 ajoutés au registre, confirmé sur la publication de 4c766e1a : 107 checkpoints, 941 nœuds, 1 854 relations.
+- [x] Reprise publiée reliée au dernier checkpoint de #529. À confirmer sur la première publication après fusion.
+- [ ] Identifiant WT-MCP-URHKD-20261231-01 : obtenir la confirmation directe du propriétaire avant toute inscription. Rapprocher ensuite les 14 domaines du [commentaire 8245999726](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245999726) des lots existants.
 - [x] Fondations documentaires de juillet à novembre 2026 retrouvées, voir DOCUMENT_AUTHORITIES.
 - [ ] Fondations documentaires : comparer les 10 fichiers memory/ et 9 fichiers agents/ recommandés aux registres actuels, avec leurs autorités. Obtenir une correction ou une équivalence déclarée pour les 23 écarts.
 - [ ] Sections 21-36 du mandat : traçabilité et capitalisation. Titres connus depuis le [commentaire 8240167636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8240167636). Textes complets à intégrer après contrôle de confidentialité

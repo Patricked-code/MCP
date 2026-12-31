@@ -114,7 +114,51 @@ ARCHITECTURE est lue dans SOURCE_OF_TRUTH et IMPLEMENTATION_PLAN, CARTOGRAPHY da
 | [#619](https://github.com/Patricked-code/MCP/issues/619), [#621](https://github.com/Patricked-code/MCP/issues/621) | Identités et sessions, méthodologie | Ouvertes | Références, sans dépendance démontrée |
 | [#633](https://github.com/Patricked-code/MCP/issues/633) | UNIMAP | Ouverte | Composante de ce chantier |
 | [#313](https://github.com/Patricked-code/MCP/issues/313) | Bus d’agents | Ouverte | Aucun raccordement actif |
+| [#606](https://github.com/Patricked-code/MCP/issues/606), [#646](https://github.com/Patricked-code/MCP/issues/646) | Contrôle GitHub, transports multi-clients | Ouvertes | Citent #529, sans dépendance démontrée |
 | [#430](https://github.com/Patricked-code/MCP/pull/430) | Journal de la mission registre | PR fermée, journal actif | Réponses et attestations du lot 15 |
+
+## Découverte historique, recette du 31 décembre 2026
+
+Demande : commentaires [8245705636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245705636) et [8245728961](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245728961). Le nom URHKD qu’ils proposent désigne une démarche déjà portée par la méthode KNOWLEDGE-RECONCILIATION et par `query.mjs`. Aucun identifiant ni registre n’est créé.
+
+Lecture directe de GitHub, sans Rejoin : 675 issues et PR, 2 309 commentaires, 563 remarques de revue. Les liens sont des citations dans les textes. Ils ne prouvent ni dépendance ni causalité.
+
+| Contrôle | Résultat |
+|---|---|
+| Ancres | [CP-003](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323), [CP-003-A](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496), [CP-003-B](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809), #524, #525 et #526 retrouvées |
+| De l’origine à aujourd’hui | CP-003 vers #529, puis #673 |
+| D’aujourd’hui à l’origine | #673 vers #529, puis CP-003. Les six ancres sont atteintes |
+| Éléments portant l’ID | 191 : 172 commentaires, 16 PR, 3 issues |
+| Éléments citant #529 sans l’ID, hors #529 | 97, surtout dans #430, #555, #552, #606 et #621 |
+| Références non résolues | 339 cibles, conservées comme inconnues : autres dépôts, éléments supprimés ou nombres mal interprétés |
+
+**Écart trouvé.** Le registre publié s’arrêtait à CP-004-E. Le publieur y ajoute désormais les checkpoints titrés de #529, avec leur date et leur lien. Un numéro réutilisé garde ses deux entrées. Un titre ne vaut pas vérification du contenu.
+
+**Numéros absents de #529.** CP-052, 055, 057, 059 à 062 et 069 sont dans #430. CP-056 et 058 sont dans #430 et #441. CP-048, 051 et 068 n’ont aucun titre retrouvé. CP-031 n’en a pas pour ce chantier.
+
+### Origine et producteurs du registre
+
+Historique complet de `knowledge/discovery/EXPERIENCE_PATHS.json` sur `mcp/state/current`, 74 commits lus.
+
+| Date | Commit | Apport |
+|---|---|---|
+| 17/12 | [32b89cf5](https://github.com/Patricked-code/MCP/commit/32b89cf574fadfc4753c311ef460d01cda55b733) | Création, 19 méthodes |
+| 17/12 | [49856af2](https://github.com/Patricked-code/MCP/commit/49856af23d5dcecb0f7aa4fb7c167678dc0b10ce) | `identityAndTracking`, 18 champs, 20 lots |
+| 17/12 | [18a9bdd9](https://github.com/Patricked-code/MCP/commit/18a9bdd993075395241ec74adf3264a038ac7e2b) | `relationalModel`, 29 tables |
+| 17/12 | [6b21dc0c](https://github.com/Patricked-code/MCP/commit/6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a) | 36 tables |
+| 17/12 | [8f77ebec](https://github.com/Patricked-code/MCP/commit/8f77ebecaf52fe326076dee4e44513cdc6c40e51) | 42 tables |
+| 19/12 | [d4c72031](https://github.com/Patricked-code/MCP/commit/d4c72031c117545ce3c168786cf85bdd4dfa3aaa) | Première évolution de structure par le publieur, 23 champs |
+| 27/12 | [af7ebae7](https://github.com/Patricked-code/MCP/commit/af7ebae793e94e6e11cd2291d5cae36ee544d231) | 32 travaux, dont 18 complémentaires |
+
+Contenu mesuré le 31 décembre : 42 tables, 190 champs, 55 clés étrangères, 40 familles, 23 champs d’identité.
+
+Chaîne : #529 et `main`, puis `scripts/knowledge-projection.mjs` avec `scripts/knowledge-osint-maintenance.mjs`, puis `EXPERIENCE_PATHS.json`, puis `query.mjs` et les vues. Le fichier publié est une projection. Aucune base de données ne le porte.
+
+La reprise publiée indique le dernier checkpoint titré de #529, dans `resume.latestJournalCheckpoint`. CP-004-E reste l’ancien point vérifié.
+
+**Identifiant en attente.** Le commentaire [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388) attribue WT-MCP-URHKD-20261231-01 à un sous-chantier. Rien n’est inscrit sous cet identifiant avant confirmation directe du propriétaire.
+
+**Non couvert** : branches et commits hors index, sources privées, corpus du 25 décembre, mandat du 19 décembre.
 
 ## Historique conservé avant la réconciliation du 30 décembre
 
