@@ -44,8 +44,8 @@ Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal 
 | Problème à résoudre | Perte de connaissance entre conversations, agents et interventions successives |
 | Objectif fondamental | Connaissance technique, architecturale, fonctionnelle, historique, opérationnelle, relationnelle, méthodologique et évolutive du MCP WealthTech |
 | Résultats attendus | Framework autonome auto-enrichissant avec 24 dimensions, 40 familles, 42 tables, 190 champs, 55 FK, mesh ~62K nœuds / ~66K arêtes |
-| Résultats obtenus | Publisher automatique opérationnel, Discovery engine 31 tests, 65+ recipe tests, mesh 61997/66147, 20 LOTs certifiés, TC-35 PASS |
-| Critères de réussite | 35 critères terminaux (TC-01..TC-35), 61 critères LOT |
+| Résultats obtenus | Publication automatique, lecteur (40 tests), publieur (82 tests), maillage 79 353 nœuds et 84 797 relations sur la source 06ae85f4. TC-35 confirmée le 22/12, historique. Réserves 01, 03, 09, 15 et 19 ouvertes, extension non certifiée |
+| Critères de réussite | 35 critères terminaux (TC-01..TC-35), 61 critères de lot selon CP-046 |
 | Conditions de livraison | Section 19 du mandat : tous les travaux intégrés, moteurs opérationnels, cycles démontrés, certification terminale |
 | Conditions de maintenance | Publisher auto-enrichit à chaque push main ; maintenance différentielle active |
 
@@ -67,16 +67,16 @@ Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal 
 | Publisher | scripts/knowledge-projection.mjs |
 | Discovery engine | knowledge/discovery/query.mjs |
 | Discovery tests | knowledge/discovery/query.test.mjs (40 tests) |
-| Publisher tests | tests/knowledge-projection.test.mjs (57+ tests) |
+| Publisher tests | tests/knowledge-projection.test.mjs (82 tests au 31/12) |
 | Cockpit route | /cockpit/osint |
-| Scheduled workflow | observe-osint-sources |
+| Surveillance planifiée | Job observe-osint-sources de mcp-knowledge-publication.yml |
 | Knowledge branch | mcp/state/current (non déployable) |
 | Entrée connaissance | knowledge/START_HERE.md |
 | Manifeste | knowledge/CURRENT_STATE.json |
 | Contexte de travail | knowledge/discovery/WORK_CONTEXT.json |
 | Découverte | knowledge/discovery/README.md |
 | Expérience | knowledge/discovery/EXPERIENCE_PATHS.json |
-| Mesh | osintMesh() — 61997 nœuds, 66147 arêtes |
+| Mesh | osintMesh(), taille donnée par `query.mjs mesh --summary` |
 | Mermaid | renderOsintMermaid() — 14 vues |
 
 ### Filiation historique
@@ -90,8 +90,8 @@ Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal 
 7. **2026-12-17..19** — CP-004 à CP-004-E : construction initiale (72+123 opérations, 42 tables, 20 plans)
 8. **2026-12-19** — PR #532 : première contribution formelle
 9. **2026-12-19..24** — PRs #536-#573 : publisher, enrichments, corrections, certification
-10. **2026-12-24** — TC-35 TERMINAL CERTIFICATION PASS
-11. **2026-12-25..31** — PRs #627-#665 : maintenance différentielle, cockpit, monitoring, lecteur publié
+10. **2026-12-22** — TC-35 : réception confirmée par le propriétaire, puis CP-046
+11. **2026-12-25..31** — depuis la PR #627 : maintenance différentielle, cockpit, monitoring, lecteur publié
 
 ### Références historiques des 29 sujets du corpus original
 
