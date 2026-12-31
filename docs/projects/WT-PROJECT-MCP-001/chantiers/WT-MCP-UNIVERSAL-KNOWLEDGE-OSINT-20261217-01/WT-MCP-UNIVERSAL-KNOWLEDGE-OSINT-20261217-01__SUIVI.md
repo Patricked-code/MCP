@@ -2,6 +2,14 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-089](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246637445)
+
+- Connecteur MCP relu : GitHub, S1 et runtime sur ebbb28b8c58f6208613228ff2eb4bbec3bf7363f. Rejoin retrouve CP-088 et TASK-20261227-001. Réserves de projet, CUG et tâche maintenues.
+- [#678](https://github.com/Patricked-code/MCP/pull/678) fusionnée, commit c7fb94b34569ac8d32102331ffd004287c4c5efc. La reprise publiée pointe bien vers le dernier checkpoint titré.
+- Tests de reconstruction A à G rejoués avec une requête témoin. L’identifiant du chantier sortait aussi pour une requête inventée : le succès annoncé pour D, E et F n’était pas démontré. Le lecteur reconnaît maintenant un checkpoint complet, une PR livrée et son commit. Détail dans [DOCUMENT_AUTHORITIES](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
+
+NEXT_ACTION_CURRENT: Vérifier les points d’entrée sur la publication réelle. Relire la PR #682, bilan des sections 21 à 36. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-087](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245597485)
 
 - [#673](https://github.com/Patricked-code/MCP/pull/673) fusionnée, commit e27d79bcb550eb40c91cc8138cc6d5e1dfa05167, déployée. Vues publiées à 274 modules, 40 tests du lecteur réussis.
@@ -12,7 +20,7 @@
 - [#677](https://github.com/Patricked-code/MCP/pull/677) fusionnée, commit 4c766e1adf2c466ba6350230a6c903c70f5f8c68, déployée. 107 checkpoints publiés, 40 tests du lecteur réussis.
 - Origine du registre établie, 190 champs et 55 clés étrangères recomptés. La reprise publiée pointe vers le dernier checkpoint de #529.
 
-NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-086](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8241518360)
 

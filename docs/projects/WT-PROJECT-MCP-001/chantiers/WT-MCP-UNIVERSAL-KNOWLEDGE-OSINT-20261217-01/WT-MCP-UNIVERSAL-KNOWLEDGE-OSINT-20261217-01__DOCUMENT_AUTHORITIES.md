@@ -156,6 +156,21 @@ Chaîne : #529 et `main`, puis `scripts/knowledge-projection.mjs` avec `scripts/
 
 La reprise publiée indique le dernier checkpoint titré de #529, dans `resume.latestJournalCheckpoint`. CP-004-E reste l’ancien point vérifié.
 
+## Points d’entrée du lecteur publié
+
+Commande : `node knowledge/discovery/query.mjs prepare "<entrée>"`. Lire `frameworkContinuity.entryPoint` et `directMatch`. Le champ `continuityId` seul ne prouve rien, il accompagne toute réponse.
+
+| Entrée | Réponse |
+| --- | --- |
+| Identifiant du chantier, URL de #529, chemin complet de START_HERE | `directMatch` vrai |
+| Identifiant complet ou URL d’un checkpoint | `CHECKPOINT` avec son commentaire source |
+| Numéro seul, par exemple CP-088 | `CHECKPOINT` marqué `ambiguous`, d’autres chantiers utilisent la même numérotation |
+| PR fusionnée du chantier ou son commit | `PULL_REQUEST` ou `COMMIT` avec l’URL de la PR |
+| Travail complémentaire | `historicalMatch` de type `WORK` |
+| Requête inconnue, PR ou commit d’un autre chantier | `entryPoint` nul |
+
+Une PR est rattachée si elle est fusionnée et si son titre cite #529, l’identifiant ou le mot OSINT. Seuls son numéro et son commit sont publiés. Une PR du chantier au titre différent, une PR ouverte et un commit intermédiaire ne sont pas reconnus. Un nom de fonction donne des candidats, sans rattachement au chantier.
+
 **Identifiant en attente.** Le commentaire [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388) attribue WT-MCP-URHKD-20261231-01 à un sous-chantier. Rien n’est inscrit sous cet identifiant avant confirmation directe du propriétaire.
 
 **Non couvert** : branches et commits hors index, sources privées, corpus du 25 décembre, mandat du 19 décembre.
