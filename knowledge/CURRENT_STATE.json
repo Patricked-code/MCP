@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "PUBLIC_SOURCE_KNOWLEDGE_PROJECTION",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "a811fdc9d10ea947e2fa045b8886b79d94e2842a",
-  "sourceTree": "224ccbd2ce154c295c4a23bfb0b8c275f920bb90",
-  "evidenceDigest": "a878681a6a5bd4782706ecca7080c11022d804e09b85233a0bd3f76bb9df19f3",
+  "sourceCommit": "81681ee2e415168d23fb455f4352b2f8987df29d",
+  "sourceTree": "fea0a3253d2eef6564502ea5e4f428f66ce3cae3",
+  "evidenceDigest": "e13de00cc9f086affe698d306104355078e2b467d9e44c33fe568933ba92c26c",
   "coverage": {
     "gitTree": "EXACT_COMMIT",
     "indexed": 1194,
@@ -21,9 +21,9 @@
     "tests": 319,
     "tools": 245,
     "httpTools": 246,
-    "pr": 523,
+    "pr": 526,
     "issues": 161,
-    "branches": 431,
+    "branches": 432,
     "symbols": 20125,
     "callCandidates": 54077,
     "testImports": 391
@@ -31,47 +31,47 @@
   "authorities": [
     {
       "path": "AGENTS.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/AGENTS.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/AGENTS.md"
     },
     {
       "path": "CLAUDE.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/CLAUDE.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/CLAUDE.md"
     },
     {
       "path": "README.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/README.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/README.md"
     },
     {
       "path": "SUIVI.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/SUIVI.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/SUIVI.md"
     },
     {
       "path": "docs/governance/program-backlog-convergence.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/docs/governance/program-backlog-convergence.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/docs/governance/program-backlog-convergence.json"
     },
     {
       "path": "docs/governance/mcp-priority-convergence-map-20261015.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/docs/governance/mcp-priority-convergence-map-20261015.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/docs/governance/mcp-priority-convergence-map-20261015.json"
     },
     {
       "path": ".mcp/function-cartography.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/.mcp/function-cartography.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/.mcp/function-cartography.json"
     },
     {
       "path": ".mcp/branch-governance.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/.mcp/branch-governance.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/.mcp/branch-governance.json"
     },
     {
       "path": ".mcp/github-first-operational-policy.json",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/.mcp/github-first-operational-policy.json"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/.mcp/github-first-operational-policy.json"
     },
     {
       "path": "scripts/current-state-evidence.mjs",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/scripts/current-state-evidence.mjs"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/scripts/current-state-evidence.mjs"
     },
     {
       "path": "docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md",
-      "url": "https://github.com/Patricked-code/MCP/blob/a811fdc9d10ea947e2fa045b8886b79d94e2842a/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md"
+      "url": "https://github.com/Patricked-code/MCP/blob/81681ee2e415168d23fb455f4352b2f8987df29d/docs/runbooks/GITHUB_FIRST_GOVERNED_RECOVERY.md"
     }
   ],
   "indexes": [
@@ -86,16 +86,16 @@
     "discovery/WORK_CONTEXT.json"
   ],
   "indexDigests": {
-    "ARCHITECTURE_INDEX.json": "d28778a01977b038eeb8f7992c4b63a212041d8c1800ddaf2a008a0d378fcb8a",
-    "CAPABILITY_INDEX.json": "b278a32c1d56125819f21f5bc54754e8529465b64e5a7f14dc555af78f83c816",
-    "CONTINUITY_INDEX.json": "04a3f77db0409372ad72e6a94381e17f8a20a15ffda47c98434517935d958221",
-    "GITHUB_WORK_INDEX.json": "cac69723862ff830da69cb228ef50d060e47226a9dea03c4f7cf868d194d24d9",
-    "HISTORY_INDEX.json": "4bf4612d4f1f2cff2eb8a062417408c93dcf4e6f1e47fa413159934683270ee6",
-    "MARKDOWN_INVENTORY.json": "181a09f67bffbdf0549336f205324d3bf89f9ca1c86a4a9c748b29eff661d168",
-    "SOURCE_INDEX.json": "75902e3d8625477426fff739dcf8556486e4c42dee767dda13f94ce8877a7ed1",
-    "START_HERE.md": "f56ac957d606ee862d4be5d94221703656e0f58e565e8cafe3afb0f14c0b03f3",
-    "discovery/TOOL_SOURCE_LINKS.json": "2a18035bc634ba1527012257811a65b269a53f0b05dc7584a59af9e37baf93dc",
-    "discovery/WORK_CONTEXT.json": "f60632e546e8596190b327da7c5a47de6fe3965b2f60ac433a309756b3caea41"
+    "ARCHITECTURE_INDEX.json": "73343da3d7979914fabd02ba739555fa7a325eab9d0fb858e5bf3b37c3dba53b",
+    "CAPABILITY_INDEX.json": "ce487891cc6e8d4d710d8427f484f91ec4d23b8b48c7da9773ce80bb779c3aec",
+    "CONTINUITY_INDEX.json": "ea6610de1aac6bdae5383cd43aa963ee4aa109ecfd077e056e55c7c1f68afaca",
+    "GITHUB_WORK_INDEX.json": "a846eca071be9f880d60a98f5fc52e88b9f324830be6d5249c32a1450b3e8ae8",
+    "HISTORY_INDEX.json": "c30bd2d688d4805dbdef212598b5fe1ed0ecec3e579733a65c6dd3059a5d4617",
+    "MARKDOWN_INVENTORY.json": "97e84ea3fcdfb2e1ecba7450833a1d9475622e0b40933c8aaf7da66ebe465f9d",
+    "SOURCE_INDEX.json": "dac860f6942e95cde77c827e2b0e32151052b6c2dd482f5dd4a786def51da5c5",
+    "START_HERE.md": "80c4528a0d1adaf4d736c7834c7710b8c6ff93cc04c491adde5ff5a20f2565e1",
+    "discovery/TOOL_SOURCE_LINKS.json": "6fd1e3e5b99368d9f81e007fcbac6fb320ec95d163721dfd8275f6c69918667c",
+    "discovery/WORK_CONTEXT.json": "272a0147e64fd45f06d21bc69ed55e36a47846c32f2f23a9268a0694fdbb8030"
   },
   "liveReadOrder": [
     "ping",
@@ -104,5 +104,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "5b40cf2bb96c91c440e05a39c81ab8ababf8cf9888de45c03d10c0248f93c889"
+  "projectionDigest": "df905de9d540fe91de3e09fd60bb1334921eb80a7024cbcc047aa57379880c95"
 }

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a811fdc9d10ea947e2fa045b8886b79d94e2842a",
+  "sourceCommit": "81681ee2e415168d23fb455f4352b2f8987df29d",
   "pullRequests": [
     {
       "number": 85,
@@ -476,8 +476,8 @@
       "title": "feat(ailm): contrôler les arguments typés du catalogue de scripts",
       "state": "open",
       "head": "claude/ailm-script-admission-179869914926458",
-      "headSha": "666ca3e1bba3e55171758a4f20f12cce582bd4f5",
-      "updatedAt": "2026-12-31T07:08:35Z",
+      "headSha": "5b2bb126ea4b556f599c7cdfefe859e48ce029c8",
+      "updatedAt": "2026-12-31T07:19:49Z",
       "base": "main",
       "draft": true
     },
@@ -490,16 +490,36 @@
       "updatedAt": "2026-12-31T06:43:25Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 686,
+      "title": "feat(osint): resolve the chantier's own functions by name (#529)",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "02b62af1d3c997642d6087ef416fb119c33a2235",
+      "updatedAt": "2026-12-31T07:19:32Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 687,
+      "title": "feat(osint): §28 failure registry + §22 event type catalogue (44/44)",
+      "state": "open",
+      "head": "claude/great-ptolemy-evwq1b",
+      "headSha": "ecc3ccf1ac90474c3177143b04f18fbc9e6e2892",
+      "updatedAt": "2026-12-31T07:26:22Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2026-12-31T07:18:22Z"
+    "draftCount": 33,
+    "observedAt": "2026-12-31T07:25:33Z"
   }
 }

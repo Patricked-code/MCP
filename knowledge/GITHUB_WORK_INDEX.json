@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a811fdc9d10ea947e2fa045b8886b79d94e2842a",
+  "sourceCommit": "81681ee2e415168d23fb455f4352b2f8987df29d",
   "prs": [
     {
       "number": 1,
@@ -4686,8 +4686,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T07:08:35Z",
-      "head": "666ca3e1bba3e55171758a4f20f12cce582bd4f5",
+      "updatedAt": "2026-12-31T07:19:49Z",
+      "head": "5b2bb126ea4b556f599c7cdfefe859e48ce029c8",
       "url": "https://github.com/Patricked-code/MCP/pull/683"
     },
     {
@@ -4707,6 +4707,33 @@
       "updatedAt": "2026-12-31T07:02:49Z",
       "head": "a6856754d7e30527b486d22a95760c46d54d5db9",
       "url": "https://github.com/Patricked-code/MCP/pull/685"
+    },
+    {
+      "number": 686,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T07:19:32Z",
+      "head": "02b62af1d3c997642d6087ef416fb119c33a2235",
+      "url": "https://github.com/Patricked-code/MCP/pull/686"
+    },
+    {
+      "number": 687,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T07:26:22Z",
+      "head": "ecc3ccf1ac90474c3177143b04f18fbc9e6e2892",
+      "url": "https://github.com/Patricked-code/MCP/pull/687"
+    },
+    {
+      "number": 688,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T07:25:33Z",
+      "updatedAt": "2026-12-31T07:25:34Z",
+      "head": "e594e88232121a024b010082147199082ca3bdd9",
+      "url": "https://github.com/Patricked-code/MCP/pull/688"
     }
   ],
   "issues": [
@@ -5673,7 +5700,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T07:09:03Z",
+      "updatedAt": "2026-12-31T07:19:49Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5876,7 +5903,7 @@
     },
     {
       "name": "claude/ailm-script-admission-179869914926458",
-      "sha": "666ca3e1bba3e55171758a4f20f12cce582bd4f5",
+      "sha": "5b2bb126ea4b556f599c7cdfefe859e48ce029c8",
       "protected": false
     },
     {
@@ -5956,7 +5983,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "bf4df3cc559fbc865d470f9a3017e434431e7710",
+      "sha": "ecc3ccf1ac90474c3177143b04f18fbc9e6e2892",
       "protected": false
     },
     {
@@ -5981,7 +6008,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "815bbb86c8666776c256edda70d3071038419652",
+      "sha": "02b62af1d3c997642d6087ef416fb119c33a2235",
       "protected": false
     },
     {
@@ -6186,7 +6213,7 @@
     },
     {
       "name": "main",
-      "sha": "a811fdc9d10ea947e2fa045b8886b79d94e2842a",
+      "sha": "81681ee2e415168d23fb455f4352b2f8987df29d",
       "protected": true
     },
     {
@@ -6812,6 +6839,11 @@
     {
       "name": "mcp/docs-reconcile-a74ba830214dc12c7c456a7cdec530effed779a4",
       "sha": "e9ca2c0de15cc00d258af3de08614dd9bae7e806",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-a811fdc9d10ea947e2fa045b8886b79d94e2842a",
+      "sha": "e594e88232121a024b010082147199082ca3bdd9",
       "protected": false
     },
     {
