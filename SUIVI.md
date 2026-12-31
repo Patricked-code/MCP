@@ -1,5 +1,13 @@
 # SUIVI.md
 
+## 2026-12-31 — D03 (#235) : résolution du sélecteur Project5 (candidat, non déployé)
+
+- Observé en direct sur `ebbb28b8` : `mcp_rejoin_continuity` renvoie `NOT_FOUND` pour `WT-PROJECT-MCP-001::PROJECT5-FEDERATION`. RED reproduit par 4 tests.
+- Admission : demande directe du propriétaire, travail GitHub seulement. Aucune tâche, session ni verrou créés ; aucune PR ouverte ne modifie `src/tools/missionContinuity.ts`.
+- Candidat : un dossier racine de projet est reconnu, et le journal d'un sélecteur vient du document publié sur `main` (#430 par défaut). Un journal invalide, un autre auteur ou une autre issue est refusé.
+- E2 et Rejoin restent distincts : E2 trouve UTE par le corps de #648 mais sans checkpoint natif ; Rejoin ne lit que `main`, où le dossier UTE n'est pas. UTE reste `NOT_FOUND` tant que sa branche n'est pas admise.
+- **NEXT_ACTION** : revue et décision du propriétaire sur la PR, puis déploiement gouverné et recette en direct du sélecteur.
+
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
 
 - Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.

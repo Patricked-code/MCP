@@ -1015,3 +1015,12 @@ test('D03: the project root path is exact and an undeclared selector stays NOT_F
   assert.equal(other.status,'NOT_FOUND');
   assert.deepEqual(other.missingAuthorities,['CONTINUITY_SELECTOR_NOT_INDEXED']);
 });
+test('D03: the bare project ID never adopts the checkpoints of the work sharing its journal',async()=>{
+  const foreign=p5Comment(8250000003,'## Checkpoint — autre chantier de '+PROJECT_ROOT+'\nNEXT_ACTION_CURRENT: action étrangère');
+  const result=await recoverMissionFromGithub(PROJECT_ROOT,p5Reader(undefined,undefined,[foreign]),{observedAt:P5_OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.deepEqual(result.checkpointHistory,[]);
+  assert.equal(result.latestVerifiedCheckpoint,null);
+  assert.equal(result.documentaryNextAction,null);
+  assert.ok(result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'),'missing checkpoint must stay explicit');
+});
