@@ -8,7 +8,7 @@
 - [#682](https://github.com/Patricked-code/MCP/pull/682) fusionnée, commit c170d858fa46cbea789b154f739db6295b232d10, déployée. Bilan des sections 21 à 36 : 8 couvertes, 8 partielles.
 - Test G : les fonctions du chantier manquaient dans l’index, limité à TypeScript. Le publieur les ajoute à partir des scripts et du lecteur. À vérifier sur la publication réelle avant de changer le statut de la section 35.
 
-NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 22, 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-089](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246637445)
 
