@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-31T05:15:03Z",
+      "updatedAt": "2026-12-31T14:03:35Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4380,8 +4380,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T04:34:59Z",
-      "head": "906973e6dddb39f1de9ca5cbf903ff8be1c93b55",
+      "updatedAt": "2026-12-31T11:09:32Z",
+      "head": "ecef5aa1dd1c524a3a64a882a839da59e227f725",
       "url": "https://github.com/Patricked-code/MCP/pull/647"
     },
     {
@@ -4738,10 +4738,10 @@
     {
       "number": 689,
       "state": "open",
-      "draft": false,
+      "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T07:40:55Z",
-      "head": "a23d24c391f40693e580e988acbd6f387cedd198",
+      "updatedAt": "2026-12-31T14:08:02Z",
+      "head": "2bcdc15106ac1c2aa3a9fbad2c2536dd716ef355",
       "url": "https://github.com/Patricked-code/MCP/pull/689"
     },
     {
@@ -5746,7 +5746,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T07:36:11Z",
+      "updatedAt": "2026-12-31T14:03:12Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5865,7 +5865,7 @@
       "number": 646,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T04:37:54Z",
+      "updatedAt": "2026-12-31T11:12:33Z",
       "url": "https://github.com/Patricked-code/MCP/issues/646"
     },
     {
@@ -6001,7 +6001,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "a23d24c391f40693e580e988acbd6f387cedd198",
+      "sha": "2bcdc15106ac1c2aa3a9fbad2c2536dd716ef355",
       "protected": false
     },
     {
@@ -8026,7 +8026,7 @@
     },
     {
       "name": "mcp/wt-multi-client-transport-session-20261229-01",
-      "sha": "906973e6dddb39f1de9ca5cbf903ff8be1c93b55",
+      "sha": "ecef5aa1dd1c524a3a64a882a839da59e227f725",
       "protected": false
     },
     {

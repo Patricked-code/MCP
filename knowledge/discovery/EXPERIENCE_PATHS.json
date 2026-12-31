@@ -3365,6 +3365,62 @@
           "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247642534",
           "recordedAt": "2026-12-31T07:29:38Z",
           "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-092",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-089-C8247642534",
+          "event": "Checkpoint du 2026-12-31",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8254456652",
+          "recordedAt": "2026-12-31T12:50:34Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-093",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-092",
+          "event": "Corrections relay sur EVIDENCE INDEX ( 28, 29, 35)",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8254728351",
+          "recordedAt": "2026-12-31T13:03:10Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-094",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-093",
+          "event": "Confrontations 23, 27, 31 14 16 COVERED",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8254961824",
+          "recordedAt": "2026-12-31T13:13:37Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-095",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-094",
+          "event": "16 16 sections COVERED Bilan 21- 36 complet",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255078792",
+          "recordedAt": "2026-12-31T13:18:54Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-096",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-095",
+          "event": "Checkpoint du 2026-12-31",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255124474",
+          "recordedAt": "2026-12-31T13:20:59Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-097",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-096",
+          "event": "Rectification CP-096 appliquée",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255322869",
+          "recordedAt": "2026-12-31T13:30:02Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-098",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-097",
+          "event": "Corrections complètes des tables de confrontation (relay CP-096)",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8256055167",
+          "recordedAt": "2026-12-31T14:03:12Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
         }
       ],
       "transfer": {
@@ -5616,9 +5672,9 @@
           "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D"
         ],
         "latestJournalCheckpoint": {
-          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-089-C8247642534",
-          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247642534",
-          "recordedAt": "2026-12-31T07:29:38Z",
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-098",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8256055167",
+          "recordedAt": "2026-12-31T14:03:12Z",
           "status": "JOURNAL_TITLE_NOT_VERIFIED"
         }
       },

@@ -466,8 +466,8 @@
       "title": "feat(#646): multi-client transports, session hierarchy and durable history",
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
-      "headSha": "906973e6dddb39f1de9ca5cbf903ff8be1c93b55",
-      "updatedAt": "2026-12-31T04:34:59Z",
+      "headSha": "ecef5aa1dd1c524a3a64a882a839da59e227f725",
+      "updatedAt": "2026-12-31T11:09:32Z",
       "base": "main",
       "draft": true
     },
@@ -496,10 +496,10 @@
       "title": "feat(osint): §29 maillage confrontation — 42/42 entities, 20/20 relations",
       "state": "open",
       "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "a23d24c391f40693e580e988acbd6f387cedd198",
-      "updatedAt": "2026-12-31T07:40:55Z",
+      "headSha": "2bcdc15106ac1c2aa3a9fbad2c2536dd716ef355",
+      "updatedAt": "2026-12-31T14:08:02Z",
       "base": "main",
-      "draft": false
+      "draft": true
     }
   ],
   "coverage": {
@@ -509,7 +509,7 @@
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
+    "draftCount": 32,
     "observedAt": "2026-12-31T07:46:24Z"
   }
 }
