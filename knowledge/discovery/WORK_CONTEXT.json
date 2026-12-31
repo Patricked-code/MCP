@@ -490,16 +490,26 @@
       "updatedAt": "2026-12-31T07:29:42Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 700,
+      "title": "docs(osint): rattacher DEC-07/10/11/12 à leurs sources (§25) (#529)",
+      "state": "open",
+      "head": "claude/osint-s25-provenance-1798748948",
+      "headSha": "b77557e656e93632380f09f89521e615afee77d8",
+      "updatedAt": "2026-12-31T20:29:33Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
+    "draftCount": 32,
     "observedAt": "2026-12-31T20:27:22Z"
   }
 }

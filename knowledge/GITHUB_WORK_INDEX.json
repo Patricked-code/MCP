@@ -4833,6 +4833,15 @@
       "updatedAt": "2026-12-31T20:27:23Z",
       "head": "9ea9ad22d1ae1eb37236ae30ecd7e75190dffabf",
       "url": "https://github.com/Patricked-code/MCP/pull/699"
+    },
+    {
+      "number": 700,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T20:29:33Z",
+      "head": "b77557e656e93632380f09f89521e615afee77d8",
+      "url": "https://github.com/Patricked-code/MCP/pull/700"
     }
   ],
   "issues": [
@@ -5827,7 +5836,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T20:21:31Z",
+      "updatedAt": "2026-12-31T20:31:05Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6093,6 +6102,11 @@
     {
       "name": "claude/oauth-correlation-a302",
       "sha": "8bde37e67f6f332c3f369ed142aaad11eca01d10",
+      "protected": false
+    },
+    {
+      "name": "claude/osint-s25-provenance-1798748948",
+      "sha": "b77557e656e93632380f09f89521e615afee77d8",
       "protected": false
     },
     {

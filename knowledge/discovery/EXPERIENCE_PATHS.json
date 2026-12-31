@@ -3469,6 +3469,14 @@
           "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8264562992",
           "recordedAt": "2026-12-31T20:21:31Z",
           "kind": "JOURNAL_TITLE_NOT_VERIFIED"
+        },
+        {
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-104",
+          "previous": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-103",
+          "event": "Checkpoint du 2026-12-31",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8264748333",
+          "recordedAt": "2026-12-31T20:31:05Z",
+          "kind": "JOURNAL_TITLE_NOT_VERIFIED"
         }
       ],
       "transfer": {
@@ -5762,9 +5770,9 @@
           "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-004-D"
         ],
         "latestJournalCheckpoint": {
-          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-103",
-          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8264562992",
-          "recordedAt": "2026-12-31T20:21:31Z",
+          "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-104",
+          "evidence": "https://github.com/Patricked-code/MCP/issues/529#issuecomment-8264748333",
+          "recordedAt": "2026-12-31T20:31:05Z",
           "status": "JOURNAL_TITLE_NOT_VERIFIED"
         }
       },

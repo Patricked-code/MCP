@@ -21,9 +21,9 @@
     "tests": 319,
     "tools": 245,
     "httpTools": 246,
-    "pr": 537,
+    "pr": 538,
     "issues": 161,
-    "branches": 435,
+    "branches": 436,
     "symbols": 20125,
     "callCandidates": 54077,
     "testImports": 391
@@ -89,13 +89,13 @@
     "ARCHITECTURE_INDEX.json": "648436ea27b5ae59b55f8a6cee7ff948c07bc8989da8979733c03bf8e8726317",
     "CAPABILITY_INDEX.json": "58180e90670f821c44ea9d535b658f08e0cc0e41d6841f06439493a67ba17a62",
     "CONTINUITY_INDEX.json": "646e08ee110b481f21dc1ec81974fc89d2e2479673c3af2351bd1bb1a2b53ab8",
-    "GITHUB_WORK_INDEX.json": "ff59596005612eda5553a58ef92dcfbc2a4a60b13ecda8ecf85b27d122851718",
+    "GITHUB_WORK_INDEX.json": "97eb0303ba42e5b34e964c562ddebe0d764aae38d5d139ae6edad96e308709d8",
     "HISTORY_INDEX.json": "69dc93286de11bfcbac9e2e9bccaa5c921279fd68852e7c78738e1c1395b1779",
     "MARKDOWN_INVENTORY.json": "b0ed3e376d1a86ce162fc2f05046c617c8276569dc4520e5f3c1402843a6aeea",
     "SOURCE_INDEX.json": "d5ceefad3466bdad447363f24f6634155370e990f459f2c227508f24978519cc",
     "START_HERE.md": "c39fac78a461cb21ed6f038a27ee4273e67dcb3b7c10aba14ee0e99730b16d28",
     "discovery/TOOL_SOURCE_LINKS.json": "59fe9b214a3f771967c8b81399b6b09d7e44402d7186a08e49f257d1fc376a76",
-    "discovery/WORK_CONTEXT.json": "b0db36e955666ca842f2ae6874d43715944d19cd61ec09991b938d03821972b1"
+    "discovery/WORK_CONTEXT.json": "b87e671ceb63616f45002888602cc28b4e03ece8b21ccbd46571c83b85b99049"
   },
   "liveReadOrder": [
     "ping",
@@ -104,5 +104,5 @@
     "mcp_rejoin_continuity"
   ],
   "permissionsGranted": false,
-  "projectionDigest": "fd56a4d5bb906f082dbc2ff8eda68e60ec96f38a1a9e24692285e52d6e48e183"
+  "projectionDigest": "9d969770f971a7ff886f0560013b283cc2a8c2748c03cc16dfda4b891f718ad5"
 }
