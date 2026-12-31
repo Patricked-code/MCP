@@ -715,7 +715,10 @@ test('#606 / #529: oversized artifact is denied distinctly from a digest mismatc
 
 import {linkMaintenance,extendReader,historicalCoverage,lookupHistoricalId} from '../scripts/knowledge-osint-maintenance.mjs';
 import {snapshot} from '../scripts/knowledge-osint-snapshot.mjs';
-import {execFileSync as gitRead} from 'node:child_process';
+import {execFileSync as gitRead,spawnSync} from 'node:child_process';
+import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const projectionRef=gitRead('git',['rev-parse','origin/mcp/state/current'],{encoding:'utf8'}).trim();
 const readDiscovery=name=>gitRead('git',['show',projectionRef+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:4*1024*1024});
 const currentExperience=()=>JSON.parse(readDiscovery('EXPERIENCE_PATHS.json'));
@@ -811,6 +814,29 @@ test('OSINT #529: every family has a method, every state answers to its French n
   assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
   assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
   assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
+});
+
+test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'osint-next-'));
+  try{
+    const git={encoding:'utf8',maxBuffer:64*1024*1024};
+    for(const path of gitRead('git',['ls-tree','-r','--name-only',projectionRef,'knowledge/'],git).trim().split('\n')){
+      mkdirSync(join(dir,path,'..'),{recursive:true});
+      writeFileSync(join(dir,path),gitRead('git',['show',projectionRef+':'+path],git));
+    }
+    const out=name=>join(dir,'knowledge/discovery',name),exp=currentExperience();
+    linkMaintenance(exp);
+    const map=renderOsintMermaid(JSON.stringify(exp));
+    assert.equal(map.status,'OK');
+    writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
+    writeFileSync(out('query.mjs'),extendReader(readDiscovery('query.mjs')));
+    writeFileSync(out('OSINT_RELATIONS.mmd'),map.mermaid);
+    const env={...process.env};
+    delete env.NODE_TEST_CONTEXT;
+    const run=spawnSync(process.execPath,['--test',out('query.test.mjs')],{encoding:'utf8',env,timeout:120000});
+    assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
+    assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays unknown',()=>{

@@ -2,6 +2,13 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-082](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8239717817)
+
+- [#662](https://github.com/Patricked-code/MCP/pull/662) fusionnée, commit bf384be7e895ceb950ce297f89c899263ae11ea9, déployée et vérifiée en production.
+- Demandes envoyées à #514, #617 et à la mission registre sur #430. Le test du lecteur publié est maintenant exécuté par la CI sur une publication simulée.
+
+NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Intégrer les textes complets des sections 21 à 36 après contrôle de confidentialité (titres connus via commentaire 8240167636). Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-081](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653)
 
 - [#659](https://github.com/Patricked-code/MCP/pull/659) fusionnée, commit 05d2b71bacb3660c4ac634720e220d2b18f1d60d, déployée. Fiche UTL [transmise à #372](https://github.com/Patricked-code/MCP/pull/372#issuecomment-8237270683), sans réponse à ce jour.
@@ -9,7 +16,7 @@
 - Lots 03, 09, 10, 11, 15 et 19 avancés, preuves dans [EVIDENCE_INDEX](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md). Les 5 lots partiels gardent leur statut.
 - Rejoin rend projectBindingEvidence, constat du registre, sans lever la réserve de projet. Discovery comprend les noms français des 24 dimensions.
 
-NEXT_ACTION_CURRENT: Après publication, vérifier les noms français dans Discovery et projectBindingEvidence sur le serveur. Transmettre à #514 les 2 contrats modifiés et les 74 outils sans empreinte, à #617 la demande de non-applicabilité, à l’autorité GitRegistry l’absence de fiche WT-PROJECT-MCP-001. Traiter ensuite les 29 sujets et la qualification des méthodes. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Après publication, vérifier les noms français dans Discovery et projectBindingEvidence sur le serveur. Transmettre à #514 les 2 contrats modifiés et les 74 outils sans empreinte, à #617 la demande de non-applicabilité, à l’autorité GitRegistry l’absence de fiche WT-PROJECT-MCP-001. Traiter ensuite les 29 sujets et la qualification des méthodes. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-30 · Après [CP-080](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8235541394)
 
