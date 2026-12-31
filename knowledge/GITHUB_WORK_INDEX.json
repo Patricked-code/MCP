@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "06ae85f49be2c3589491ad60fa2ca73d9550532f",
+  "sourceCommit": "83602dea1ac32779243df16efb5cc0f9b3476d92",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-31T19:14:08Z",
+      "updatedAt": "2026-12-31T20:14:05Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4800,10 +4800,10 @@
     },
     {
       "number": 696,
-      "state": "open",
+      "state": "closed",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T19:57:57Z",
+      "updatedAt": "2026-12-31T20:13:31Z",
       "head": "197b2f6aefb765a661d102738b152f36df97d936",
       "url": "https://github.com/Patricked-code/MCP/pull/696"
     },
@@ -4815,6 +4815,15 @@
       "updatedAt": "2026-12-31T20:08:03Z",
       "head": "3267611154f67bd74497206e0b401268bc8e4f20",
       "url": "https://github.com/Patricked-code/MCP/pull/697"
+    },
+    {
+      "number": 698,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T20:17:34Z",
+      "updatedAt": "2026-12-31T20:17:34Z",
+      "head": "110493ac1ccbd3f68407b538cb73af90523c68dc",
+      "url": "https://github.com/Patricked-code/MCP/pull/698"
     }
   ],
   "issues": [
@@ -5809,7 +5818,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T19:45:35Z",
+      "updatedAt": "2026-12-31T20:12:00Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6099,7 +6108,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "3267611154f67bd74497206e0b401268bc8e4f20",
+      "sha": "110493ac1ccbd3f68407b538cb73af90523c68dc",
       "protected": false
     },
     {
@@ -6304,7 +6313,7 @@
     },
     {
       "name": "main",
-      "sha": "06ae85f49be2c3589491ad60fa2ca73d9550532f",
+      "sha": "83602dea1ac32779243df16efb5cc0f9b3476d92",
       "protected": true
     },
     {
