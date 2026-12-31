@@ -100,7 +100,7 @@ Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les 
 
 ## AILM-05, arguments et relecture du catalogue — 31/12/2026
 
-Candidat, non déployé. `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
+Candidat, non déployé ([#683](https://github.com/Patricked-code/MCP/pull/683)). `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
 
 - `bindScriptArguments` contrôle les valeurs fournies contre les types déclarés (D10). Rien n'est exécuté ni autorisé.
 - `validateCatalog` applique désormais les règles de construction : il refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
