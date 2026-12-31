@@ -5,13 +5,13 @@
 
 Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 
-- [ ] AILM-01 : observer en production l'inventaire et le stockage Docker.
-- [ ] D08 : dès le déploiement de #657, vérifier que claude.ai et ChatGPT se reconnectent sans intervention.
+- [x] AILM-01 : observer en production l'inventaire et le stockage Docker (31/12/2026).
+- [ ] D08 : reconnexion automatique observée pour Claude Code le 31/12/2026 ; reste à observer pour ChatGPT.
 - [ ] AILM-01 : inventorier les volumes et les sauvegardes, sans lire leur contenu.
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
-- [ ] AILM-04 : proposer au Governed Deploy un contrôle d'espace libre avant construction ; il n'en a pas aujourd'hui.
-- [ ] AILM-03 : qualifier en lecture seule les 127 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
-- [ ] AILM-04 : ajouter les identifiants des images active et précédente à l'attestation du Governed Deploy, et exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression. Changement séparé de #657.
+- [ ] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09).
+- [ ] AILM-03 : qualifier en lecture seule les 129 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
+- [ ] AILM-04 : exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression d'image.
 - [ ] AILM-04 : garder un budget de cache Docker au lieu de le vider, sinon D07 perd son effet au déploiement suivant.
 - [ ] Dépendance de D07 : mise à jour gouvernée et régulière de l'image de base et des paquets, avec preuve de reconstruction. `node:20-alpine` n'est pas fixé par empreinte et Node 20 n'est plus maintenu depuis avril 2026 : prévoir une version maintenue.
 - [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
