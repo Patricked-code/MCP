@@ -6,6 +6,7 @@
 
 | Besoin | Autorité |
 |---|---|
+| Point d’entrée du dossier | [START_HERE](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__START_HERE.md) |
 | Admission et consignes de travail | [AGENTS](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__AGENTS.md) |
 | Finalité et périmètre | [MISSION](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md) |
 | Exigences et objectifs | [INTENTIONS](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__INTENTIONS.md) |
@@ -61,6 +62,59 @@ Commande en lecture seule : `node scripts/mcp-documentary-closure.mjs --plan <SH
 Les 3 points de WT-MCP-AILM-20261127-01 viennent d’une divergence entre deux règles natives. Rejoin n’exige pas ces types pour un sous-chantier, le plan commun les exige. L’arbitrage appartient à l’autorité du plan commun, [#441](https://github.com/Patricked-code/MCP/issues/441).
 
 Un document manquant peut être remplacé par une équivalence déclarée par son autorité. Le moteur vérifie la présence et la lisibilité, pas le sens. Ce relevé ne certifie pas le patrimoine documentaire.
+
+## Inventaire du dossier au 31 décembre 2026
+
+Recherche sur main 4d0aa267 par ID, issue et nom de fichier, historique Git compris. Demandée dans [8244969468](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8244969468).
+
+| Catégorie | Trouvé hors du dossier | Traitement |
+|---|---|---|
+| Documents propres au chantier sur main | Aucun, ni déplacé ni supprimé dans l’historique | Rien à rapatrier. Les 14 documents restent, START_HERE s’ajoute |
+| Registres partagés | `docs/governance/markdown-inventory.json`, documents de WT-MCP-REJOIN-CONTINUITY-20261219-01 et WT-MCP-GITHUB-CONTROL-ORG-FIX-20261225-01 | Référencés, ils appartiennent à d’autres autorités |
+| Code et tests | `scripts/knowledge-*.mjs`, `scripts/osint-dictionary-audit.mjs`, `scripts/enrich-experience-lots.mjs`, `src/web/cockpitOsint.ts` et leurs tests | Chemins conservés |
+| Projections publiées | `knowledge/` sur `mcp/state/current` | Chemins conservés, le publieur, le lecteur et les tests en dépendent |
+
+`GITHUB_CODE_ARCHITECTURE.md` et `MCP_SOURCE_TOOLS.md` étaient figées au 17 décembre, 231 modules affichés pour 274 réels. Le publieur les régénère désormais à chaque publication, avec `renderCodeViews`. `OSINT_RELATIONS.md` reste un guide du 17 décembre : préférer `OSINT_RELATIONS.mmd`, régénéré.
+
+Sources non retrouvées dans le dépôt ni dans les espaces accessibles à cette session : corpus OSINT_529_Corpus_Mission_2026-12-25, cartographie et mandat intégral du 19 décembre. INTENTIONS et ROADMAP ne prouvent donc pas une restitution intégrale du cahier des charges d’origine.
+
+## Alimentation entre documents
+
+Règles natives `IMPACT_TYPES` de `scripts/documentary-hierarchy.mjs`. Elles désignent les documents à relire. Aucun script n’écrit dans ce dossier : chaque mise à jour est une modification relue et versionnée.
+
+| Document modifié | À relire dans le dossier |
+|---|---|
+| INTENTIONS | MEMORY, DECISIONS, MISSION, SOURCE_OF_TRUTH, ROADMAP, IMPLEMENTATION_PLAN, TASKS, TODO, SUIVI, CONTINUITY |
+| DECISIONS | MEMORY, MISSION, AGENTS, SOURCE_OF_TRUTH, EVIDENCE_INDEX, ROADMAP, IMPLEMENTATION_PLAN, TASKS, TODO, SUIVI, CONTINUITY |
+| MISSION | INTENTIONS, SOURCE_OF_TRUTH, EVIDENCE_INDEX, ROADMAP, IMPLEMENTATION_PLAN, TASKS, TODO, SUIVI, CONTINUITY |
+| ROADMAP | IMPLEMENTATION_PLAN, TASKS, TODO, SUIVI, CONTINUITY |
+| IMPLEMENTATION_PLAN | TASKS, TODO, SUIVI, EVIDENCE_INDEX, CONTINUITY |
+| TASKS | TODO, SUIVI, EVIDENCE_INDEX, CONTINUITY |
+| EVIDENCE_INDEX | TASKS, TODO, SUIVI, CONTINUITY |
+| SOURCE_OF_TRUTH | DOCUMENT_AUTHORITIES, AGENTS, MEMORY, CONTINUITY |
+| DOCUMENT_AUTHORITIES | SOURCE_OF_TRUTH, AGENTS, MEMORY, CONTINUITY |
+| AGENTS | CONTINUITY, MEMORY |
+
+ARCHITECTURE est lue dans SOURCE_OF_TRUTH et IMPLEMENTATION_PLAN, CARTOGRAPHY dans EVIDENCE_INDEX et SUIVI. Quand ces documents jouent ce rôle, ils appellent aussi les relectures d’ARCHITECTURE et de CARTOGRAPHY. Vers le projet, SUIVI, CONTINUITY, EVIDENCE_INDEX, TASKS et ROADMAP déclenchent une relecture des documents parents.
+
+## Raccordements
+
+État GitHub lu le 31 décembre. Un raccordement ne transfère ni autorité, ni tâche, ni droit.
+
+| Raccordement | Objet | État | Lien avec ce chantier |
+|---|---|---|---|
+| [#441](https://github.com/Patricked-code/MCP/issues/441) | Réconciliation globale | Ouverte | Origine et plan documentaire commun |
+| [#235](https://github.com/Patricked-code/MCP/issues/235) | Programme MCP | Ouverte | Programme parent |
+| [#372](https://github.com/Patricked-code/MCP/pull/372) | Contrats UTL | PR ouverte | Lot 01, réponse attendue sur les correspondances |
+| [#349](https://github.com/Patricked-code/MCP/issues/349), [#359](https://github.com/Patricked-code/MCP/issues/359) | Provisionnement S1/S2, pilote E2 | Ouverte, fermée | Lot 01, issues déjà présentes dans UTL |
+| [#514](https://github.com/Patricked-code/MCP/pull/514) | MCPWork | PR ouverte | Lot 09, contrats d’outils |
+| [#555](https://github.com/Patricked-code/MCP/issues/555) | CCKM | Ouverte | Lot 09, raccordement privé |
+| [#617](https://github.com/Patricked-code/MCP/issues/617) | Persistance UEW | Ouverte | Lot 03, décision attendue |
+| [#618](https://github.com/Patricked-code/MCP/issues/618) | Hiérarchie documentaire récursive et DEPTH | Ouverte | Profondeur des dossiers, compétence de cette issue |
+| [#619](https://github.com/Patricked-code/MCP/issues/619), [#621](https://github.com/Patricked-code/MCP/issues/621) | Identités et sessions, méthodologie | Ouvertes | Références, sans dépendance démontrée |
+| [#633](https://github.com/Patricked-code/MCP/issues/633) | UNIMAP | Ouverte | Composante de ce chantier |
+| [#313](https://github.com/Patricked-code/MCP/issues/313) | Bus d’agents | Ouverte | Aucun raccordement actif |
+| [#430](https://github.com/Patricked-code/MCP/pull/430) | Journal de la mission registre | PR fermée, journal actif | Réponses et attestations du lot 15 |
 
 ## Historique conservé avant la réconciliation du 30 décembre
 

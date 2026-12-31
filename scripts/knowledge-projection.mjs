@@ -237,6 +237,38 @@ async function generate(root,output,preview=false){
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
+// Two readable views of the published indexes. Same graphs as `query.mjs views`.
+export function renderCodeViews(out){
+  const a=JSON.parse(out['ARCHITECTURE_INDEX.json']),c=JSON.parse(out['CAPABILITY_INDEX.json']),head=a.sourceCommit;
+  check(SHA.test(head)&&c.sourceCommit===head,'CODE_VIEWS_SOURCE_MISMATCH');
+  const group=p=>{const parts=p.split('/');return parts.length>2?parts.slice(0,2).join('/'):parts[0]+'/';};
+  const label=p=>String(p).replace(/[^A-Za-z0-9_./ $-]/g,' '),unique=v=>[...new Set(v)].sort();
+  const link=p=>'- ['+p+'](https://github.com/'+REPO+'/blob/'+head+'/'+p.split('/').map(encodeURIComponent).join('/')+')';
+  const section=(name,lines)=>'## '+name+'\n\n```mermaid\nflowchart TD\n'+lines.join('\n')+'\n```\n';
+  const intro=(title,...rest)=>['# '+title,'Instantané public du SHA `'+head+'`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.',...rest].join('\n\n')+'\n';
+  const groups=unique(a.modules.map(group)),ids=new Map(groups.map((g,i)=>[g,'g'+i]));
+  const members=new Map(groups.map(g=>[g,a.modules.filter(p=>group(p)===g)]));
+  const architecture=[
+    intro('Architecture GitHub — découverte du code','[Navigation](README.md) · [Index architectural](../ARCHITECTURE_INDEX.json) · [Inventaire complet des fichiers](../SOURCE_INDEX.json)',"Les flèches entre modules représentent des imports statiques, et non une preuve d'exécution."),
+    section('Vue des modules',['root["Source MCP - '+a.modules.length+' modules"]',
+      ...groups.map(g=>'root --> '+ids.get(g)+'["'+label(g)+' - '+members.get(g).length+'"]'),
+      ...unique(a.imports.map(e=>[group(e.from),group(e.to)]).filter(([from,to])=>from!==to&&ids.has(from)&&ids.has(to)).map(([from,to])=>ids.get(from)+' --> '+ids.get(to)))])+'\n',
+    ...groups.map(g=>{
+      const paths=members.get(g),n=new Map(paths.map((p,i)=>[p,'n'+i]));
+      return section(g,['root["'+label(g)+'"]',...paths.map(p=>'root --> '+n.get(p)+'["'+label(p)+'"]'),
+        ...unique(a.imports.filter(e=>n.has(e.from)&&n.has(e.to)).map(e=>n.get(e.from)+' --> '+n.get(e.to)))])+'\n'+paths.map(link).join('\n')+'\n';
+    })
+  ];
+  const chunks=p=>Array.from({length:Math.ceil(p.tools.length/40)},(_,i)=>p.tools.slice(i*40,i*40+40));
+  const tools=[
+    intro('Cartographie des outils MCP dérivés du code','Ces profils sont dérivés du code, pas une attestation du serveur. La comparaison réelle et le Mermaid live sont produits par la commande runtime sur inventaire autorisé.'),
+    ...c.profiles.flatMap(p=>chunks(p).map((chunk,i)=>section(p.profile+' '+(i*40+1)+'–'+(i*40+chunk.length),
+      ['root["'+label(p.profile)+' - '+p.tools.length+' outils"]',...chunk.map((t,j)=>'root --> n'+j+'["'+label(t.name)+'"]')]))),
+    ...c.profiles.map(p=>'## Contrats — '+p.profile+'\n\n| Outil | Empreinte de contrat |\n|---|---|\n'+
+      p.tools.map(t=>'| `'+t.name+'` | `'+t.contractDigest+'` |').join('\n')+'\n')
+  ];
+  return {'discovery/GITHUB_CODE_ARCHITECTURE.md':architecture.join('\n'),'discovery/MCP_SOURCE_TOOLS.md':tools.join('\n')};
+}
 export function renderOsintMermaid(experienceJson){
   if(!experienceJson)return {status:'NO_DATA'};
   let exp;try{exp=typeof experienceJson==='string'?JSON.parse(experienceJson):experienceJson;}catch(e){return {status:'FAILED',reason:'PARSE_ERROR'};}
@@ -539,6 +571,7 @@ async function publish(output){
   }
   const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
   if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}
+  Object.assign(out,renderCodeViews(out));
   // Recheck the ten indexed files after all optional enrichments and before upload.
   verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
   const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});

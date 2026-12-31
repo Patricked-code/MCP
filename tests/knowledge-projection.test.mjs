@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -719,6 +719,7 @@ import {execFileSync as gitRead,spawnSync} from 'node:child_process';
 import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 const projectionRef=gitRead('git',['rev-parse','origin/mcp/state/current'],{encoding:'utf8'}).trim();
 const readDiscovery=name=>gitRead('git',['show',projectionRef+':knowledge/discovery/'+name],{encoding:'utf8',maxBuffer:4*1024*1024});
 const currentExperience=()=>JSON.parse(readDiscovery('EXPERIENCE_PATHS.json'));
@@ -814,6 +815,48 @@ test('OSINT #529: every family has a method, every state answers to its French n
   assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
   assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
   assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
+});
+
+// Knowledge commit that first published both views, with the indexes they came from.
+const viewsOrigin='bee5f67dbe12ef18c3ff8e2a92aa5c2a4fbac9d9';
+const viewIndexes=['ARCHITECTURE_INDEX.json','CAPABILITY_INDEX.json'];
+const indexesAt=ref=>Object.fromEntries(viewIndexes.map(n=>[n,
+  gitRead('git',['show',ref+':knowledge/'+n],{encoding:'utf8',maxBuffer:64*1024*1024})]));
+
+test('OSINT #529: code views reproduce the first published files byte for byte',()=>{
+  const views=renderCodeViews(indexesAt(viewsOrigin));
+  assert.deepEqual(Object.keys(views).sort(),['discovery/GITHUB_CODE_ARCHITECTURE.md','discovery/MCP_SOURCE_TOOLS.md']);
+  for(const [name,body] of Object.entries(views)){
+    const first=gitRead('git',['show',viewsOrigin+':knowledge/'+name],{encoding:'utf8'});
+    assert.ok(body===first,name+' differs from its first publication');
+  }
+});
+
+test('OSINT #529: code views follow the current indexes, never an older source',async()=>{
+  const out=indexesAt(projectionRef),views=renderCodeViews(out);
+  const architecture=JSON.parse(out['ARCHITECTURE_INDEX.json']),profiles=JSON.parse(out['CAPABILITY_INDEX.json']).profiles;
+  for(const body of Object.values(views)){
+    const revisions=new Set(body.match(/\b[a-f0-9]{40}\b/g));
+    assert.deepEqual([...revisions],[architecture.sourceCommit]);
+  }
+  assert.match(views['discovery/GITHUB_CODE_ARCHITECTURE.md'],new RegExp('Source MCP - '+architecture.modules.length+' modules'));
+  for(const p of profiles)assert.match(views['discovery/MCP_SOURCE_TOOLS.md'],new RegExp(p.profile+' - '+p.tools.length+' outils'));
+  // Same graphs as the published reader command, so both stay one definition.
+  const dir=mkdtempSync(join(tmpdir(),'osint-views-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),readDiscovery('query.mjs'));
+    const reader=(await import(pathToFileURL(join(dir,'query.mjs')).href)).views({
+      ...Object.fromEntries(Object.entries(out).map(([k,v])=>[k,JSON.parse(v)])),'SOURCE_INDEX.json':{files:[]}});
+    const graphs=body=>[...body.matchAll(/```mermaid\n([\s\S]*?)\n```/g)].map(m=>m[1]);
+    assert.deepEqual(graphs(views['discovery/GITHUB_CODE_ARCHITECTURE.md']),reader.graphs.map(g=>g.lines.join('\n')));
+    assert.deepEqual(graphs(views['discovery/MCP_SOURCE_TOOLS.md']),reader.tools.map(g=>g.lines.join('\n')));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('OSINT #529: code views refuse indexes from two different sources',()=>{
+  const out=indexesAt(viewsOrigin),other=JSON.parse(out['CAPABILITY_INDEX.json']);
+  other.sourceCommit='c'.repeat(40);
+  assert.throws(()=>renderCodeViews({...out,'CAPABILITY_INDEX.json':JSON.stringify(other)}),/CODE_VIEWS_SOURCE_MISMATCH/);
 });
 
 test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{
