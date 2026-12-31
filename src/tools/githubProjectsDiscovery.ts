@@ -4,6 +4,7 @@ import {
   githubJsonRequestWithPersonalProjectsCredential,
   type GitHubJsonRequestOptions, type GitHubJsonResponse
 } from '../github/connection.js';
+import { DISCOVER_QUERIES, INSPECT_QUERIES } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
 
 /** Additive read-only discovery. Existing GitRegistry remains the authority. */
@@ -23,15 +24,7 @@ const arr = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
 const targetUrl = (owner: Owner, n: number) => 'https://github.com/' +
   (OWNER_KINDS[owner] === 'user' ? 'users/' : 'orgs/') + owner + '/projects/' + n;
 
-/** Named queries are deliberately static. User input is sent only as GraphQL variables. */
-export const DISCOVER_QUERIES = {
-  user: 'query WorkersProjectsDiscoverUser($owner: String!, $first: Int!, $after: String) { viewer { login } user(login: $owner) { login projectsV2(first: $first, after: $after) { totalCount pageInfo { hasNextPage endCursor } nodes { id number title url public closed } } } }',
-  organization: 'query WorkersProjectsDiscoverOrganization($owner: String!, $first: Int!, $after: String) { viewer { login } organization(login: $owner) { login projectsV2(first: $first, after: $after) { totalCount pageInfo { hasNextPage endCursor } nodes { id number title url public closed } } } }'
-} as const;
-export const INSPECT_QUERIES = {
-  user: 'query WorkersProjectsInspectUser($owner: String!, $number: Int!) { viewer { login } user(login: $owner) { login projectV2(number: $number) { id number title url public closed viewerCanUpdate fields(first: 50) { pageInfo { hasNextPage } nodes { ... on ProjectV2FieldCommon { id name } } } views(first: 50) { pageInfo { hasNextPage } nodes { id name layout } } workflows(first: 50) { totalCount pageInfo { hasNextPage endCursor } nodes { id number name enabled createdAt updatedAt } } items(first: 1) { totalCount } } } }',
-  organization: 'query WorkersProjectsInspectOrganization($owner: String!, $number: Int!) { viewer { login } organization(login: $owner) { login projectV2(number: $number) { id number title url public closed viewerCanUpdate fields(first: 50) { pageInfo { hasNextPage } nodes { ... on ProjectV2FieldCommon { id name } } } views(first: 50) { pageInfo { hasNextPage } nodes { id name layout } } workflows(first: 50) { totalCount pageInfo { hasNextPage endCursor } nodes { id number name enabled createdAt updatedAt } } items(first: 1) { totalCount } } } }'
-} as const;
+export { DISCOVER_QUERIES, INSPECT_QUERIES };
 
 export type Project = {id: string; number: number; title: string; url: string; public: boolean; closed: boolean};
 const normalizeProject = (v: unknown, owner: Owner): Project | null => {
@@ -209,28 +202,29 @@ export async function reconcileProjects(
     requiresApproval: true, reasonCode: 'READ_ONLY_PREVIEW_NOT_PERSISTED'};
 }
 
+const READ_ONLY_TOOL = { readOnlyHint: true, destructiveHint: false } as const;
 export function registerGithubProjectsDiscoveryReadTools(server: McpServer): void {
   const pageSize = z.number().int().min(1).max(100).default(50);
   const maxPages = z.number().int().min(1).max(20).default(5);
   const after = z.string().min(1).max(1024).optional();
   server.tool('github_projects_discover',
     'Découvre une page de Projects V2 accessibles à un compte configuré, sans écriture.',
-    {owner: OwnerSchema, pageSize, after},
+    {owner: OwnerSchema, pageSize, after}, READ_ONLY_TOOL,
     async ({owner, pageSize, after}) => asText(JSON.stringify(
       await discoverProjects(owner, pageSize, after ?? null), null, 2)));
   server.tool('github_projects_inventory',
     'Inventorie les Projects V2 par pages avec preuve de complétude.',
-    {owner: OwnerSchema, maxPages},
+    {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
     async ({owner, maxPages}) => asText(JSON.stringify(
       await inventoryProjects(owner, maxPages), null, 2)));
   server.tool('github_project_inspect',
     'Inspecte un Project V2 sélectionné par propriétaire et numéro, en lecture seule.',
-    {owner: OwnerSchema, number: z.number().int().min(1).max(1000000)},
+    {owner: OwnerSchema, number: z.number().int().min(1).max(1000000)}, READ_ONLY_TOOL,
     async ({owner, number}) => asText(JSON.stringify(
       await inspectProject(owner, number), null, 2)));
   server.tool('github_projects_reconcile',
     'Prépare les jointures GitRegistry existantes sans rien créer ou modifier.',
-    {owner: OwnerSchema, maxPages},
+    {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
     async ({owner, maxPages}) => asText(JSON.stringify(
       await reconcileProjects(owner, maxPages), null, 2)));
 }

@@ -2,11 +2,13 @@
 
 ## 2026-12-31 — GitHub Projects : reprise de la PR #450 (candidat, non déployé)
 
-- Continuité : `WT-PROJECT-MCP-001::PROJECT5-FEDERATION`, dossier D07, journal #235. Branche réconciliée avec `main` `ebbb28b8`, sans réécriture d'historique.
+- Origine : chantier WORKERS (#448), sans identifiant de continuité propre. Besoin actuel : #235, dossier D07 de `WT-PROJECT-MCP-001::PROJECT5-FEDERATION` ; lot `TB-W3-GGCC-GH-ISSUES-PROJECTS` (#177). Détail : [fiche de référence](docs/governance/workers-project4-access-preflight.md).
 - Observé en direct le 31/12 : le serveur s'authentifie comme `Patricked-code`, mais le Project 4 reste `PROJECT_UNAVAILABLE_OR_UNAUTHORIZED`. Type du jeton non attesté.
-- Candidat : quatre outils de lecture pour tout Project des trois comptes déclarés, privés compris ; jeton Projects séparé et facultatif. Aucune écriture.
+- Candidat : quatre outils de lecture pour les Projects que le jeton peut voir, chez les trois propriétaires déclarés. Aucune écriture. `main` `a811fdc9` intégré, sans réécriture d'historique.
 - Corrigé à la reprise : un Project invisible pour le jeton n'est plus déclaré absent ; le fichier du jeton est contrôlé et lu par le même descripteur.
-- **NEXT_ACTION** : revue indépendante et accord du propriétaire, fusion et déploiement gouverné, puis jeton `read:project` déposé sur S1 par le propriétaire, et lecture réelle des Projects 4 et 5.
+- Corrigé après revue : les quatre outils sont classés et comptés en lecture ; seules six requêtes de lecture versionnées passent, comparées en entier ; le jeton Projects est choisi par le registre IAM des comptes, plus par un chemin fixe.
+- Suite complète sous Node 20 : 2514 réussis, 0 échec.
+- **NEXT_ACTION** : revue par un agent qui n'a pas produit le code, puis accord du propriétaire, fusion et déploiement gouverné. Ensuite, jeton `read:project` déposé sur S1 et déclaré au registre IAM, et lecture réelle des Projects 4 et 5.
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
 

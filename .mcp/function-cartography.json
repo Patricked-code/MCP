@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "9600513a16d081bbaa7ea1e99ce722d11005fc8df56e0b8f4ee8af647a5f5338",
+  "catalogueDigest": "a19348e9c8b204db79637935c9688028d5bc26f7fe62c9f14328d43fb2ff7838",
   "registeredToolCount": 249,
   "readOnlyToolCount": 170,
   "writeToolCount": 79,
@@ -3368,8 +3368,8 @@
       "description": "Inspecte un Project V2 sélectionné par propriétaire et numéro, en lecture seule.",
       "surface": "read",
       "annotations": {
-        "readOnlyHint": null,
-        "destructiveHint": null
+        "readOnlyHint": true,
+        "destructiveHint": false
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3395,7 +3395,7 @@
         ],
         "additionalProperties": false
       },
-      "contractDigest": "4ae73f33d136c2ea0ee58f6b8010172198eda6e9fa564a2821dfa2a12890d8d1"
+      "contractDigest": "9d255ba1b280d0546ffa48fcb695a05ca8ce7d64ff44d0f35f44f87de5ee558c"
     },
     {
       "name": "github_project_v2_inventory",
@@ -3497,8 +3497,8 @@
       "description": "Découvre une page de Projects V2 accessibles à un compte configuré, sans écriture.",
       "surface": "read",
       "annotations": {
-        "readOnlyHint": null,
-        "destructiveHint": null
+        "readOnlyHint": true,
+        "destructiveHint": false
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3530,7 +3530,7 @@
         ],
         "additionalProperties": false
       },
-      "contractDigest": "99cff171b0792cafb88a9163ae09fa31208f52c42f905319d1325439f7fe33b9"
+      "contractDigest": "5dd55aab412ecbc10dd1da6e2053db91988583279cbbbb9c5a13f263b4c6679e"
     },
     {
       "name": "github_projects_inventory",
@@ -3538,8 +3538,8 @@
       "description": "Inventorie les Projects V2 par pages avec preuve de complétude.",
       "surface": "read",
       "annotations": {
-        "readOnlyHint": null,
-        "destructiveHint": null
+        "readOnlyHint": true,
+        "destructiveHint": false
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3566,7 +3566,7 @@
         ],
         "additionalProperties": false
       },
-      "contractDigest": "bb6726b2688b6a5b5c0241bbe4fb5a6693336d4f40f849af7c30ffdc8452def2"
+      "contractDigest": "6d839eef9585e474d73c1d2083eb77e31438cad9175d8f1710969bf426aef173"
     },
     {
       "name": "github_projects_reconcile",
@@ -3574,8 +3574,8 @@
       "description": "Prépare les jointures GitRegistry existantes sans rien créer ou modifier.",
       "surface": "read",
       "annotations": {
-        "readOnlyHint": null,
-        "destructiveHint": null
+        "readOnlyHint": true,
+        "destructiveHint": false
       },
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3602,7 +3602,7 @@
         ],
         "additionalProperties": false
       },
-      "contractDigest": "dcd65a7f925c61d8d22737bb19a57fb92f4071a33d4418d3daccb29354c52fa5"
+      "contractDigest": "4fde56b361cf533c3ae63a65ac68cd6fb03ae6c884eb939ddb7072618cae55d1"
     },
     {
       "name": "github_registry_v2_dry_run",

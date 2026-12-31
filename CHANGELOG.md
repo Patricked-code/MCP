@@ -3,7 +3,9 @@
 ## 2026-12-31 — GitHub Projects : découverte en lecture seule (#450, candidat non déployé)
 
 - Ajoute `github_projects_discover`, `github_projects_inventory`, `github_project_inspect` et `github_projects_reconcile`. Les Projects privés sont lisibles si le jeton l'autorise ; aucune mutation.
-- Les outils Projects utilisent `/app/secrets/github_personal_projects_token` s'il existe et n'est lisible que par son propriétaire. Sans ce fichier, le jeton actuel reste utilisé ; un fichier non conforme bloque la lecture.
+- Un jeton Projects séparé peut être déclaré au registre des comptes GitHub, sous `WT-CRED-GITHUB-S1-PROJECTS-READ`. Non déclaré, le jeton actuel reste utilisé ; déclaré mais inutilisable, la lecture est refusée.
+- Les outils Projects n'envoient que six requêtes de lecture versionnées. Toute requête modifiée ou composite est refusée avant l'envoi.
+- Les quatre outils sont classés dans « issues-projects » et comptés en lecture dans la couverture et le cockpit.
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
 

@@ -6,6 +6,7 @@ import { env } from '../config/env.js';
 import { downloadGithubArchive, type ArchiveDownloadResult } from '../provisioning/sourceArchive.js';
 import { resolveGithubApiBase } from './authorizationDiagnostics.js';
 import { renderConnectConsentFields } from './connectConsent.js';
+import { isAllowedProjectsRead, selectProjectsReadCredential } from './projectsReadCredential.js';
 import {
   deriveGithubCredentialCompletion,
   renderGithubCredentialCompletion,
@@ -24,7 +25,6 @@ import type {
 } from './identityResolution.js';
 
 const DEFAULT_TOKEN_FILE = '/app/secrets/github_token';
-const PERSONAL_PROJECTS_TOKEN_FILE = '/app/secrets/github_personal_projects_token';
 const MAX_RESPONSE_BYTES = 1_000_000;
 
 export type GitHubConnectionStatus = {
@@ -249,36 +249,46 @@ export async function readProtectedTokenFile(path: string): Promise<ProtectedTok
   }
 }
 
+export type PersonalProjectsRequestDependencies = {
+  readRegistry?: () => Promise<unknown>;
+  readDedicated?: (path: string) => Promise<ProtectedTokenFile>;
+  server?: typeof githubJsonRequestWithServerCredential;
+  request?: typeof githubJsonRequest;
+};
+
 /**
- * WORKERS: optional independent credential for user-owned GitHub Projects V2.
+ * Read-only route for GitHub Projects V2, limited to PROJECTS_READ_DOCUMENTS.
  *
- * GitHub currently does not support fine-grained PATs for personal Projects.
- * A dedicated classic PAT with read:project may be provisioned as a *separate*
- * secret. Never replace GITHUB_TOKEN_FILE: repository operations keep using it.
- *
- * If the dedicated secret is absent, retain the previous read-only behavior.
- * If present but insecure, fail closed (never silently use the repo credential).
- * Secrets, GraphQL messages and authorization headers are not surfaced here.
+ * GitHub does not let fine-grained PATs read Projects owned by a user account.
+ * A separate credential may therefore be declared in the IAM account registry
+ * under PROJECTS_READ_CREDENTIAL_REF. Undeclared: the existing server credential
+ * is kept, as before. Declared but unusable, or registry invalid: fail closed.
+ * It never replaces GITHUB_TOKEN_FILE; secrets and GraphQL messages stay here.
  */
-export async function githubJsonRequestWithPersonalProjectsCredential(
-  endpoint: string,
-  options: GitHubJsonRequestOptions = {}
-): Promise<GitHubJsonResponse> {
-  const denied: GitHubJsonResponse = {
-    ok: false, status: null, json: null, tokenExpiresAt: null, oauthScopes: []
+export function createPersonalProjectsRequest(
+  dependencies: PersonalProjectsRequestDependencies = {}
+): (endpoint: string, options?: GitHubJsonRequestOptions) => Promise<GitHubJsonResponse> {
+  const readRegistry = dependencies.readRegistry ?? (async () => JSON.parse(await readFile(
+    process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json', 'utf8')) as unknown);
+  return async (endpoint, options = {}) => {
+    const denied: GitHubJsonResponse = {
+      ok: false, status: null, json: null, tokenExpiresAt: null, oauthScopes: []
+    };
+    if (!isAllowedProjectsRead(endpoint, options.method, options.jsonBody)) return denied;
+    let registry: unknown;
+    try { registry = await readRegistry(); } catch { return denied; }
+    const selection = selectProjectsReadCredential(registry, new Date().toISOString());
+    if (selection.state === 'BLOCKED') return denied;
+    if (selection.state === 'UNDECLARED') {
+      return (dependencies.server ?? githubJsonRequestWithServerCredential)(endpoint, options);
+    }
+    const credential = await (dependencies.readDedicated ?? readProtectedTokenFile)(selection.tokenFile);
+    if (credential.state !== 'ready') return denied;
+    return (dependencies.request ?? githubJsonRequest)(credential.token, endpoint, options);
   };
-  const body = options.jsonBody;
-  const query = body !== null && typeof body === 'object' && !Array.isArray(body)
-    ? (body as Record<string, unknown>).query : null;
-  // Narrow contract: the dedicated credential cannot run arbitrary GraphQL.
-  if (endpoint !== '/graphql' || options.method !== 'POST' ||
-      typeof query !== 'string' ||
-      !/^query\s+(?:WorkersProject4(?:Read|Structure)|WorkersProjects(?:DiscoverUser|DiscoverOrganization|InspectUser|InspectOrganization))\s*\(/.test(query)) return denied;
-  const credential = await readProtectedTokenFile(PERSONAL_PROJECTS_TOKEN_FILE);
-  if (credential.state === 'absent') return githubJsonRequestWithServerCredential(endpoint, options);
-  if (credential.state === 'denied') return denied;
-  return githubJsonRequest(credential.token, endpoint, options);
 }
+
+export const githubJsonRequestWithPersonalProjectsCredential = createPersonalProjectsRequest();
 
 /**
  * F.2 (TB-W3-F-03): the archive of an exact revision, fetched with the server

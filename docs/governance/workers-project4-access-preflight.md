@@ -7,7 +7,7 @@
 - Cette tranche ajoute seulement un outil de lecture, sans modifier les permissions, sans créer de token, sans accès aux contenus privés.
 
 ## Outil MCP
-`github_project_access_preflight` appelle `githubJsonRequestWithServerCredential('/graphql', ...)`, qui réutilise le jeton serveur existant et les restrictions réseau GitHub du MCP.
+`github_project_access_preflight` passe par `githubJsonRequestWithPersonalProjectsCredential`, limité aux requêtes de lecture de `src/github/projectsReadCredential.ts`. Sans jeton Projects déclaré, il réutilise le jeton serveur existant et les restrictions réseau GitHub du MCP.
 
 La requête GraphQL fixe l'owner, le numéro et vérifie :
 - `viewer.login` = `Patricked-code` ;
@@ -48,32 +48,30 @@ Pour la lecture de Projects V2 personnels, GitHub documente le scope minimal
 Voir https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
 et https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects
 
-**Patch sans régression (branche uniquement tant que la revue n'est pas terminée) :**
-- La lecture GitHub Projects utilise en priorité, *si présent et sûr*, le fichier
-  `/app/secrets/github_personal_projects_token`.
-- Ce fichier est distinct de `/app/secrets/github_token` et ne doit jamais remplacer
-  le jeton des dépôts, GitRegistry, CUG ou Governed Deploy.
-- Précondition de sécurité : fichier ordinaire, non symlink, sans droits pour
-  groupe et autres (par exemple 0600). En présence d'un fichier non conforme,
-  la lecture échoue fermée ; le jeton des dépôts n'est pas utilisé à sa place.
-- En absence de ce nouveau fichier, le comportement historique reste inchangé.
-- Les requêtes restent limitées à `POST /graphql` et à des opérations
-  de **lecture uniquement**. Aucun jeton, en-tête Authorization ou erreur
-  brute GitHub n'est renvoyé.
-- La réponse `public=false` est acceptée **en lecture** : la visibilité du
-  Project n'est jamais modifiée automatiquement. Toute publication reste
-  interdite sans admission, approbation et contrôle des données privées.
+**Raccordement au registre IAM (révisé le 31/12/2026, remplace le chemin fixe de novembre) :**
+- Le jeton Projects est une référence du registre des comptes existant
+  (`MCP_GITHUB_ACCOUNTS_FILE`), sous `WT-IAM-20261205-01`. Il se déclare dans
+  `additionalAccountCredentials` du compte `Patricked-code`, sous la référence
+  `WT-CRED-GITHUB-S1-PROJECTS-READ`. Aucun second registre, aucun chemin codé en dur.
+- Référence non déclarée (état actuel) : le jeton serveur reste utilisé, comme avant.
+  Un fichier présent mais non déclaré n'est jamais ouvert.
+- Référence déclarée mais fichier absent ou non conforme, compte inactif ou en double,
+  registre illisible ou en conflit : la lecture échoue. Le jeton des dépôts n'est pas
+  utilisé à sa place.
+- Le fichier doit être ordinaire, sans lien symbolique ni droit pour le groupe et les
+  autres (0600). Il ne remplace jamais `/app/secrets/github_token`.
+- Seules les six requêtes de lecture versionnées passent, comparées en entier. Une
+  deuxième opération, un champ ajouté ou un `operationName` est refusé avant tout envoi.
+- Aucun jeton, en-tête Authorization ou message GitHub brut n'est renvoyé. La visibilité
+  du Project n'est jamais modifiée.
 
 **Activation gouvernée (non réalisée par ce patch) :**
-1. Créer ou sélectionner hors ChatGPT un PAT classique de lecture avec le seul
-   scope `read:project` sous le compte `Patricked-code`, avec expiration
-   et politique de rotation définies. Ne communiquer le jeton dans aucun chat,
-   document, issue, commentaire ou PR.
-2. Provisionner le secret via la gestion sécurisée existante de S1, en
-   conservant le chemin et les droits attendus *dans le conteneur*. Vérifier
-   le montage et les permissions sans afficher le contenu.
-3. CI, revue indépendante, accord explicite du propriétaire, fusion gouvernée,
-   Governed Deploy MCP existant et attestation des SHA, avant tout test de production.
+1. Le propriétaire crée, hors conversation, un jeton classique `read:project` seul, sous
+   `Patricked-code`, avec une date d'expiration.
+2. Il dépose le fichier sur S1 dans `secrets/`, puis la référence est ajoutée au registre
+   des comptes par la procédure IAM. Déposer le fichier avant de déclarer la référence.
+3. CI, revue indépendante, accord explicite du propriétaire, fusion, Governed Deploy et
+   attestation des SHA précèdent tout test de production.
 4. Relancer `github_project_access_preflight` puis
    `github_project_v2_inventory`; comparer l'URL, le numéro, l'identité,
    le Node ID et la visibilité observée, sans mutation.
@@ -114,8 +112,8 @@ ou `UNVERIFIED`, jamais « absent ».
 `requiresExistingGitRegistryJoin=true`. Aucun enregistrement
 GitRegistry, chantier, Issue ou GitHub Project n'est créé. Les originaux des
 conversations WORKERS restent privés ; visibilité GitHub Project préservée.
-Le mécanisme de credential distinct dans cette même PR reste la condition
-d'accès API et nécessite une activation sécurisée et une autorisation de fusion/déploiement.
+L'accès aux Projects personnels dépend du jeton Projects décrit plus haut, déclaré au
+registre IAM ; il nécessite une autorisation de fusion et de déploiement.
 
 ## Inventaire en lecture seule des automatisations natives du Project (2026-11-22)
 
@@ -188,3 +186,75 @@ Les messages d'erreur GraphQL bruts et les jetons ne sont jamais restitués.
 - La CI doit passer intégralement, sur le SHA exact de PR.
 - Le déploiement utilise exclusivement `.github/workflows/mcp-deploy.yml`, avec attestation S1 et runtime.
 - La mémoire canonique WORKERS (sources privées) reste la première priorité métier.
+
+## Réconciliation canonique de la PR #450 (31/12/2026)
+
+| Élément | Valeur vérifiée |
+|---|---|
+| Projet parent | `WT-PROJECT-MCP-001` |
+| Chantier d'origine | WORKERS, priorité « mémoire canonique commune » : PR #448 (fusionnée le 22/11/2026), puis PR #450 |
+| Identifiant de continuité d'origine | Aucun n'est déclaré dans #448 ni #450. Aucun n'est créé ici |
+| Autorité actuelle du besoin | Issue #235, dossier D07 de `WT-PROJECT-MCP-001::PROJECT5-FEDERATION` |
+| Programme et lot | #177, `TB-W3-GGCC-GH-ISSUES-PROJECTS` (`READY`), recette `TB-W4-GGCC-E2E` (`BLOCKED`) |
+| Documents fondateurs | Cette fiche ; #448, commentaires 7078273640 et 7078426368 ; #450, commentaire 7078924531 ; #235, commentaires 7927090260 et 8230574586 |
+| Autorité des jetons | #441, `WT-IAM-20261205-01` ; propriétaires GitHub : #606 |
+
+WORKERS reste un périmètre mémoire distinct du Project 5. D07 réutilise la capacité de
+lecture ; il ne remplace pas le chantier d'origine.
+
+**Ce que chaque travail apporte**
+
+| Sujet | Déjà sur `main` | Apporté par #450 | Relève d'un autre travail |
+|---|---|---|---|
+| Project 4 | Cinq outils de lecture ciblés sur le n° 4 | Compatibilité conservée | Mémoire privée WORKERS, écritures |
+| Project 5 et autres | Rien de générique | Découverte, inventaire, inspection, candidats de jointure | Items et valeurs de champs, plan et écriture (D07-d/e), `/project5` (D10, #236) |
+| Rattachements | GitRegistry, Project Binding | Candidats non persistés | D06, #529 |
+| Identité, mémoire, modèles | #397, #555, #621, #648 | Rien | D04, D05, D11 |
+| Bus interagents | #313 | Rien | #313 |
+
+**Conditions de recette d'origine (#448) :** identité et Node ID du Project vérifiés
+indépendamment, type et portée du jeton vérifiés auprès du fournisseur sans l'exposer, puis
+préflight, inventaire et `CANONICAL_MEMORY_PREVIEW`. Les écritures et l'ingestion privée
+restent bloquées.
+
+### Lecture réelle possible par propriétaire
+
+Sources : documentation GitHub relue le 31/12/2026, registre versionné et état en direct.
+« Attendu » n'est pas « observé » : aucun Project n'a encore été lu par le MCP.
+
+| Propriétaire | Type | Jeton actuel sur cette route | Jeton fine-grained | Jeton classique `read:project` de `Patricked-code` |
+|---|---|---|---|---|
+| `Patricked-code` | Utilisateur | Observé : Project 4 non visible | Impossible, Projects personnels non pris en charge | Attendu : publics et privés |
+| `Wealthtechinnovations` | Utilisateur | Non observé | Impossible, même limite | Attendu : publics, et privés partagés avec `Patricked-code` ; les autres privés demandent un jeton de ce compte |
+| `chainsolutions-wealthtech` | Organisation | Non observé | Possible avec la permission d'organisation « Projects » en lecture | Attendu si le membre a accès et si l'organisation admet les jetons classiques |
+
+Le type du jeton serveur n'est pas attesté. L'état en direct ne rapporte aucun scope, ce qui
+suggère un jeton fine-grained sans le prouver. Les liaisons IAM par dépôt et par propriétaire
+(#606) ne sont pas modifiées ; aucune autre fonction GitHub n'utilise ce jeton.
+
+### Si le jeton classique est créé
+
+- **Raison :** GitHub refuse les Projects personnels aux jetons fine-grained et aux GitHub Apps.
+  Les Projects 4 et 5 appartiennent à un compte personnel.
+- **Permission minimale :** `read:project` seul. Un jeton classique ne peut pas être limité à un
+  Project : il lit tous ceux que le compte peut voir. C'est le risque résiduel à accepter.
+- **Rotation :** remplacer le fichier, relancer le préflight, puis révoquer l'ancien jeton sur GitHub.
+  Fichier et registre sont relus à chaque appel, sans redémarrage.
+- **Révocation :** révoquer sur GitHub, retirer la référence du registre, puis supprimer le fichier.
+  Retirer la référence rétablit le comportement actuel.
+- **Tests positifs :** préflight et inventaire du Project 4, puis `github_project_inspect` du Project 5 (privé).
+- **Tests négatifs :** fichier absent ou en 0640 refusé ; aucune écriture possible ; les outils de
+  dépôt continuent avec leur jeton.
+
+### Conditions de fusion, de déploiement et de recette
+
+1. Revue par un agent ou une personne qui n'a pas produit le code, sur le SHA exact.
+2. Branche à jour avec `main`, `validate` réussi, fils de revue résolus, accord du propriétaire.
+3. Governed Deploy existant, puis attestation `main`/S1/runtime.
+4. Sans jeton Projects : les neuf outils répondent et l'écart reste signalé, sans faux succès.
+5. Avec le jeton : comparer numéro, URL, Node ID et visibilité des Projects 4 et 5 à l'interface
+   GitHub. Ne publier aucune donnée du Project 5, qui est privé.
+
+**Limites connues :** l'inspection lit au plus 50 champs, 50 vues et 50 workflows, et compte les
+items sans les lire. La liste des trois propriétaires est fixe ; un test vérifie qu'elle correspond
+aux comptes actifs du registre versionné.

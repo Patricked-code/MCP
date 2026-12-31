@@ -4,6 +4,7 @@ import {
   type GitHubJsonResponse,
   type GitHubJsonRequestOptions
 } from '../github/connection.js';
+import { WORKERS_PROJECT4_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
 
 /**
@@ -17,19 +18,7 @@ export const WORKERS_PROJECT4 = Object.freeze({
   url: 'https://github.com/users/Patricked-code/projects/4'
 });
 
-export const WORKERS_PROJECT4_QUERY = `query WorkersProject4Read($owner: String!, $number: Int!) {
-  viewer { login }
-  user(login: $owner) {
-    projectV2(number: $number) {
-      id
-      number
-      title
-      public
-      url
-      viewerCanUpdate
-    }
-  }
-}`;
+export { WORKERS_PROJECT4_QUERY };
 
 type Request = (endpoint: string, options?: GitHubJsonRequestOptions) => Promise<GitHubJsonResponse>;
 type JsonRecord = Record<string, unknown>;

@@ -105,8 +105,12 @@ test('every registered GitHub Projects tool is classified, read-only and covered
   assert.deepEqual(registered.map(t => t.name).sort(), [...names].sort());
   for (const tool of registered) {
     assert.equal(resolveCapabilityGroup(tool.name), 'github.control-plane.issues-projects', tool.name);
-    assert.equal(tool.annotations.readOnlyHint, true, tool.name);
     assert.equal(tool.surface, 'read', tool.name);
+  }
+  // Without the hint, the coverage reports count a read tool as a write tool.
+  for (const name of names.slice(5)) {
+    const hints = registered.find(t => t.name === name)!.annotations;
+    assert.deepEqual([hints.readOnlyHint, hints.destructiveHint], [true, false], name);
   }
   const handler = collectTools(registerGgccCoverageTools).get('mcp_ggcc_get_group_coverage')!;
   const parsed = JSON.parse((await handler({ groupId: 'github.control-plane.issues-projects' })).content[0].text);

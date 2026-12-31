@@ -220,3 +220,12 @@ test('a private Project other than #4 is inspected by exact number', async () =>
   assert.deepEqual('project' in actual ? actual.project : null,p5);
   assert.equal(actual.noMutation,true);
 });
+
+test('declared Project owners match the active accounts of the durable registry', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { OWNER_KINDS } = await import('../src/tools/githubProjectsDiscovery.js');
+  const { accounts } = JSON.parse(await readFile('data/github-accounts.json', 'utf8')) as
+    { accounts: { owner: string; type: string; status: string }[] };
+  const active = Object.fromEntries(accounts.filter(a => a.status === 'active').map(a => [a.owner, a.type]));
+  assert.deepEqual({ ...OWNER_KINDS }, active);
+});

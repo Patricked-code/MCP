@@ -193,6 +193,10 @@ const TOOL_GROUP_REGISTRY: ReadonlyMap<string, CapabilityGroupId> = new Map([
   ['github_project_v2_workflow_preflight', 'github.control-plane.issues-projects'],
   ['github_project_v2_workflow_run_readonly', 'github.control-plane.issues-projects'],
   ['github_project_access_preflight', 'github.control-plane.issues-projects'],
+  ['github_projects_discover', 'github.control-plane.issues-projects'],
+  ['github_projects_inventory', 'github.control-plane.issues-projects'],
+  ['github_project_inspect', 'github.control-plane.issues-projects'],
+  ['github_projects_reconcile', 'github.control-plane.issues-projects'],
 
   ['github_get_organization_state', 'github.control-plane.org'],
   ['github_org_inventory', 'github.control-plane.org'],

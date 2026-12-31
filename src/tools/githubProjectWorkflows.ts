@@ -6,6 +6,7 @@ import {
   type GitHubJsonResponse
 } from '../github/connection.js';
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
+import { WORKERS_STRUCTURE_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
 import {
   inspectWorkersProject4Access,
@@ -18,23 +19,7 @@ import {
  * The GitHub Project is a PUBLIC projection, never the private canonical-memory store.
  * New functions compose existing identity/client/catalogue authorities; no second queue.
  */
-export const WORKERS_STRUCTURE_QUERY = `query WorkersProject4Structure($owner: String!, $number: Int!) {
-  viewer { login }
-  user(login: $owner) {
-    projectV2(number: $number) {
-      id number public url
-      fields(first: 50) {
-        pageInfo { hasNextPage }
-        nodes { ... on ProjectV2FieldCommon { id name } }
-      }
-      views(first: 50) {
-        pageInfo { hasNextPage }
-        nodes { id name layout }
-      }
-      items(first: 1) { totalCount }
-    }
-  }
-}`;
+export { WORKERS_STRUCTURE_QUERY };
 
 /** Public cockpit only. The private corpus, decisions and traceable sources live elsewhere. */
 export const PUBLIC_MEMORY_PROJECTION = Object.freeze({
