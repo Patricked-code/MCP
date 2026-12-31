@@ -1428,3 +1428,37 @@ test('session store rejects orphan, cycle and duplicate identities', async () =>
     assert.equal(SessionStoreDocumentSchema.safeParse(doc).success, true);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('autonomous governed session preserves principal, persistence, receipt and identity across transports without an agent', async () => {
+  const { directory, file, store, service } = await fixture();
+  try {
+    const { agentIdentity: _agent, ...noAgent } = OPEN_INPUT;
+    const opened = await service.openSession(noAgent as typeof OPEN_INPUT, {
+      transportSessionId: 'autonomous-A', identity: OAUTH_IDENTITY
+    });
+    const another = await service.openSession(noAgent as typeof OPEN_INPUT, {
+      transportSessionId: 'autonomous-other', identity: OAUTH_IDENTITY
+    });
+    assert.notEqual(opened.session.governedSessionId, another.session.governedSessionId);
+    assert.equal(opened.session.agentIdentity, undefined);
+    const persisted = SessionStoreDocumentSchema.parse(JSON.parse(await readFile(file, 'utf8')));
+    assert.equal(persisted.sessions.find(x => x.governedSessionId === opened.session.governedSessionId)?.agentIdentity, undefined);
+    const ack = await service.acknowledgeContext({
+      governedSessionId: opened.session.governedSessionId,
+      expectedSessionRevision: opened.session.sessionRevision, expectedStateVersion: 9
+    }, { transportSessionId: 'autonomous-A', identity: OAUTH_IDENTITY });
+    assert.ok(ack.bootstrapReceipt);
+    assert.equal(ack.bootstrapReceipt.agentIdentity, undefined);
+    const resume = { governedSessionId: ack.governedSessionId, repository: OPEN_INPUT.repository,
+      taskScope: OPEN_INPUT.taskScope, expectedSessionRevision: ack.sessionRevision };
+    await assert.rejects(service.resumeSession(resume, {
+      transportSessionId: 'foreign-autonomous', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' }
+    }), /SESSION_RESUME_PROOF_REQUIRED/);
+    const resumed = await service.resumeSession(resume, {
+      transportSessionId: 'autonomous-B', identity: { ...OAUTH_IDENTITY, clientId: 'another-client' }
+    });
+    assert.equal(resumed.governedSessionId, opened.session.governedSessionId);
+    assert.equal(resumed.agentIdentity, undefined);
+    assert.ok(store);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
