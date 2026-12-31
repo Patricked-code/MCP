@@ -254,7 +254,11 @@ export function linkJournalCheckpoints(exp,comments){
     const event=title[2].replaceAll(root,' ').replaceAll('WT-PROJECT-MCP-001',' ').replace(/[^\p{L}\p{N} .,;:()#+'’%-]/gu,' ').replace(/^[\s:.,;-]+/,'').replace(/\s+/g,' ').trim().slice(0,160);
     derived.push({id,previous,event:event||'Checkpoint du '+c.created_at.slice(0,10),evidence,recordedAt:c.created_at,kind});ids.add(id);previous=id;
   }
-  if(derived.length)continuity.initialCheckpoints=[...curated,...derived];
+  if(!derived.length)return;
+  continuity.initialCheckpoints=[...curated,...derived];
+  // Where a cold start continues. The verified checkpoint above it stays as history.
+  const {id,evidence,recordedAt}=derived.at(-1),resume=exp.framework.identityAndTracking?.resume;
+  if(resume)resume.latestJournalCheckpoint={id,evidence,recordedAt,status:kind};
 }
 export const TECHNICAL_SNAPSHOT_NOTICE='> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.\n\n';
 // Refresh the register views inside the guide. Written text stays; a missing section leaves the guide untouched.

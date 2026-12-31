@@ -885,6 +885,9 @@ test('OSINT #529: journal checkpoints join the register once, dated, without rep
   assert.equal(added[3].event,'Local simulation b');
   assert.equal(added[4].event,'Checkpoint du 2026-12-22');
   assert.ok(added.every(c=>c.kind==='JOURNAL_TITLE_NOT_VERIFIED'&&c.evidence.startsWith('https://github.com/Patricked-code/MCP/issues/529#issuecomment-')));
+  const resume=exp.framework.identityAndTracking.resume,last=added.at(-1);
+  assert.deepEqual(resume.latestJournalCheckpoint,{id:last.id,evidence:last.evidence,recordedAt:last.recordedAt,status:last.kind});
+  assert.match(resume.latestVerifiedBeforeThisUpdate,/CP-004-E$/,'verified history is not rewritten');
   const once=JSON.stringify(exp);linkJournalCheckpoints(exp,comments);
   assert.equal(JSON.stringify(exp),once,'a second publication changes nothing');
   assert.equal(renderOsintMermaid(once).status,'OK');
