@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "4996cb4ecf971079a6ffb9bd4dd955e77a23e9a0",
+  "sourceCommit": "383e8afaf9a037bc6aba68a99a6ee528ce7a4067",
   "pullRequests": [
     {
       "number": 85,
@@ -463,11 +463,11 @@
     },
     {
       "number": 647,
-      "title": "feat(#646): isolated multi-transport registry foundation",
+      "title": "feat(#646): multi-client transports, session hierarchy and durable history",
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
-      "headSha": "507cc99037e66882b49ce6b9bf6f650ae4708ebb",
-      "updatedAt": "2026-12-30T17:12:52Z",
+      "headSha": "906973e6dddb39f1de9ca5cbf903ff8be1c93b55",
+      "updatedAt": "2026-12-31T04:34:44Z",
       "base": "main",
       "draft": true
     },
@@ -476,8 +476,8 @@
       "title": "feat(ailm): attester les images et l'espace libre au déploiement S1",
       "state": "open",
       "head": "claude/ailm-deploy-image-identity-179867718111567",
-      "headSha": "218a775c8f279dbff536a9eca6e8819b162dcd8f",
-      "updatedAt": "2026-12-31T00:38:54Z",
+      "headSha": "919b209133c4c462deb6c4dfdb4d2b8aca68f014",
+      "updatedAt": "2026-12-31T04:34:48Z",
       "base": "main",
       "draft": true
     },
@@ -487,7 +487,7 @@
       "state": "open",
       "head": "claude/ailm-backup-store-179868271322236",
       "headSha": "c6abd38ab798da32da3f852bb07748e6e8a7a791",
-      "updatedAt": "2026-12-31T02:07:55Z",
+      "updatedAt": "2026-12-31T04:29:43Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2026-12-31T04:26:02Z"
+    "observedAt": "2026-12-31T04:33:54Z"
   }
 }
