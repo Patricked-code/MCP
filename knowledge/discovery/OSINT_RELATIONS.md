@@ -4,7 +4,7 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **941 nœuds, 1854 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **943 nœuds, 1857 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
 - `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62200 nœuds, 66600 relations, 128802 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La recette native précédente 26/26 est attestée sur #531 ; la présente révision, la couverture sémantique complète et le rendu navigateur restent à vérifier.
@@ -701,7 +701,7 @@ flowchart TD
 
 ## Plans, travaux, livrables, risques et validations
 
-214 nœuds · 399 relations
+215 nœuds · 401 relations
 
 ```mermaid
 flowchart TD
@@ -845,80 +845,81 @@ flowchart TD
   N138["CP-085 - CP-085 Enrichissements documentaires sections 23 26 et matrice des 29 sujets / HISTORICAL_CHECKPOINT"]
   N139["CP-086 - CP-086 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
   N140["CP-087 - CP-087 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
-  N141["PLAN-00 - Vérifier identité et issue; maintenir rattachements — Déroulé proposé : Contrôler projet/chantier/issue/branch, distinguer ancien parent, rejoin et journal dynamique #529; préserver les deux admissions. / IDENTITY_RECORDED"]
-  N142["PLAN-01 - Index exact du code; symboles et modules — Déroulé proposé : Revalider manifeste, source SHA/tree, digests, fichiers, modules, symboles et tests; traiter les écarts. / STRUCTURAL_BASELINE_EXISTS"]
-  N143["PLAN-02 - Graphe imports/appels/contrats; distinguer candidats — Déroulé proposé : Relier Mermaid code par dépôt/dossier/fichier/symbole/import/appel/contrat/test; navigation et impact inverse. / STRUCTURAL_BASELINE_EXISTS"]
-  N144["PLAN-03 - Observer GitHub/S1/runtime, contradictions — Déroulé proposé : Observer Live State, transport, profils HTTP/autonome, catalogue et contrats; rapprocher code/runtime; preuves privées protégées, écart #525 avec propriétaire. / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
-  N145["PLAN-04 - Actualiser métadonnées issues/PR et références — Déroulé proposé : Réutiliser index GitHub, pagination, fraîcheur, issues/PR/branches/états; rattacher les chantiers sources. / PARTIAL"]
-  N146["PLAN-05 - Lire commentaires/revues/décisions nouveaux — Déroulé proposé : Consommer archives commentaires/revues/décisions avant collecte; qualifier provenance et état, seulement nouveaux éléments/lacunes. / PARTIAL"]
-  N147["PLAN-06 - Réutiliser chronologie, compléter commits manquants — Déroulé proposé : Réconcilier chronologie et commits depuis archives, first-parent et commits de construction; préserver parents et SHA. / NOT_EXHAUSTIVELY_QUALIFIED"]
-  N148["PLAN-07 - Extraire démarches de découverte et acquis — Déroulé proposé : Qualifier 19 parcours existants et lacunes par preuves, conserver méthodes historiques et étapes, préparer recherche par intention. / PARTIAL"]
-  N149["PLAN-08 - Qualifier modèles de développement par domaine — Déroulé proposé : Structurer méthodes, contrats, emplacements, dépendances, contrôles et critères; familles par delta. / PARTIAL"]
-  N150["PLAN-09 - Cartographier emplacements, handlers et dépendances — Déroulé proposé : Rapprocher outils, contrats, handlers si prouvés, routes et tests, modèles d'intégration et collisions. / PARTIAL"]
-  N151["PLAN-10 - Capitaliser méthodes d'audit et d'alignement — Déroulé proposé : Capitaliser audits et alignements G1/GitHub/S1/runtime, diagnostic et contradictions; méthode ≠ autorité. / PARTIAL"]
-  N152["PLAN-11 - Relier incidents, causes, essais et résolution — Déroulé proposé : Rattacher incidents, causes prouvées/inconnues, tentatives échouées, corrections, tests et résultats. / PARTIAL"]
-  N153["PLAN-12 - Retrouver tests, fixtures et assertions — Déroulé proposé : Retrouver fixtures/tests; exécuter dès que possible suite discovery native exacte en pré-recette et après changements; distinguer tests adaptés/unitaires/CI/comportement. / PARTIAL"]
-  N154["PLAN-13 - Rapprocher CI, revues, fusion et runtime — Déroulé proposé : Qualifier GitHub→CI→review→main→Governed Deploy→attestation; préserver autorités; branche de projection non déployable. / PARTIAL"]
-  N155["PLAN-14 - Restituer par intention, issue, PR et ID — Déroulé proposé : Finaliser restitution par intention, outil, fichier, issue, PR, ID, méthode, impact; deux cartographies et journal natif sans accorder de droits. / INITIAL_IMPLEMENTATION"]
-  N156["PLAN-15 - Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif. / IMPLEMENTED_UNCERTIFIED"]
-  N157["PLAN-16 - Conserver IDs, décisions, messages et checkpoints — Déroulé proposé : Réconcilier candidat 72 et résidus #441; chronologie, provenance, décisions, messages, changements et graphes; activité continue. / INITIAL_IMPLEMENTATION"]
-  N158["PLAN-17 - Actualiser par événements et delta — Déroulé proposé : Raccorder refresh suppléments au publisher existant avec propriétaire, observer événements et comparer snapshots; conservation preuves et régénération. / NOT_AUTOMATICALLY_REFRESHED"]
-  N159["PLAN-18 - Exécuter recette et qualification couverture — Déroulé proposé : Recette terminale après validation continue : suite Node native, CI documentaire/code exact SHA, rendu/PK-FK, matrice 24 states, couverture, cold-start, maintenance et réconci / EXACT_NODE_SUITE_PENDING"]
-  N160["PLAN-19 - Maintenir via mécanismes existants — Déroulé proposé : Réutiliser pilotage périodique et publisher, fraîcheur/readback, éviter nouvel exécuteur, coordonner #525. / MAINTENANCE_LINK_PENDING"]
-  N161["WORK-01 - Identité autonome et issue propre / REALIZED"]
-  N162["WORK-02 - Projection des 19 parcours et 142 issues / REALIZED_PARTIAL_COVERAGE"]
-  N163["WORK-03 - Moteur prepare et exposition du registre / IMPLEMENTED_UNCERTIFIED"]
-  N164["WORK-04 - Raccordement des archives existantes / REFERENCED_NOT_FULLY_CONSUMED"]
-  N165["WORK-05 - Recette Node exacte / TO_DO"]
-  N166["WORK-06 - Exploitation des commentaires, revues et CI / REALIZED_PARTIAL_COVERAGE"]
-  N167["WORK-07 - Qualification des méthodes et modèles d’intégration / TO_DO"]
-  N168["WORK-08 - Qualification de la couverture par state / TO_DO"]
-  N169["WORK-09 - Raccordement actualisation différentielle / IMPLEMENTED_UNCERTIFIED"]
-  N170["WORK-10 - Maintenance existante / IMPLEMENTED_UNCERTIFIED"]
-  N171["WORK-11 - Écart PR #525 fusionnée / queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N172["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
-  N173["WORK-13 - Résolution des nouvelles intentions et inconnues / IMPLEMENTED_UNCERTIFIED"]
-  N174["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
-  N175["WORK-529-20261227-00 - Identifier les registres / REALIZED"]
-  N176["WORK-529-20261227-01 - Comparer les schémas / REALIZED_PARTIAL_COVERAGE"]
-  N177["WORK-529-20261227-02 - Vérifier la hiérarchie / REALIZED"]
-  N178["WORK-529-20261227-03 - Rapprocher la persistance avec #617 / REALIZED_PARTIAL_COVERAGE"]
-  N179["WORK-529-20261227-04 - Réconcilier les sources historiques / REALIZED"]
-  N180["WORK-529-20261227-05 - Conserver les apports du 27 décembre / REALIZED"]
-  N181["WORK-529-20261227-06 - Contrôler la filiation des versions / REALIZED"]
-  N182["WORK-529-20261227-07 - Résoudre les identifiants documentaires / REALIZED"]
-  N183["WORK-529-20261227-08 - Qualifier les circuits UTL / REALIZED"]
-  N184["WORK-529-20261227-09 - Rapprocher Programme, MCPWork et CCKM / REALIZED_PARTIAL_COVERAGE"]
-  N185["WORK-529-20261227-12 - Rejouer les contrôles / REALIZED"]
-  N186["WORK-529-20261227-13 - Vérifier la livraison / REALIZED"]
-  N187["WORK-529-20261227-14 - Qualifier les témoins UTL / REALIZED"]
-  N188["WORK-529-20261227-15 - Qualifier les lacunes / REALIZED_PARTIAL_COVERAGE"]
-  N189["WORK-529-20261227-16 - Tracer la filiation récursive / REALIZED"]
-  N190["WORK-529-20261227-17 - Vérifier la réingestion / REALIZED"]
-  N191["WORK-529-20261227-18 - Rejouer la recette après publication / REALIZED"]
-  N192["WORK-529-20261227-19 - Surveiller les écarts / REALIZED_PARTIAL_COVERAGE"]
-  N193["DEL-01 - Identité et issue #529 / REALIZED"]
-  N194["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
-  N195["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
-  N196["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
-  N197["DEL-05 - Rapport de recette exacte Node / TO_DO"]
-  N198["DEL-06 - Qualification des 24 states / TO_DO"]
-  N199["DEL-07 - Actualisation différentielle attestée / TO_DO"]
-  N200["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N201["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
-  N202["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
-  N203["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
-  N204["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
-  N205["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
-  N206["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
-  N207["RISK-02 - Suite Node exacte non exécutée / OPEN"]
-  N208["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
-  N209["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
-  N210["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N211["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
-  N212["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
-  N213["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
-  N214["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N141["CP-088 - CP-088 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
+  N142["PLAN-00 - Vérifier identité et issue; maintenir rattachements — Déroulé proposé : Contrôler projet/chantier/issue/branch, distinguer ancien parent, rejoin et journal dynamique #529; préserver les deux admissions. / IDENTITY_RECORDED"]
+  N143["PLAN-01 - Index exact du code; symboles et modules — Déroulé proposé : Revalider manifeste, source SHA/tree, digests, fichiers, modules, symboles et tests; traiter les écarts. / STRUCTURAL_BASELINE_EXISTS"]
+  N144["PLAN-02 - Graphe imports/appels/contrats; distinguer candidats — Déroulé proposé : Relier Mermaid code par dépôt/dossier/fichier/symbole/import/appel/contrat/test; navigation et impact inverse. / STRUCTURAL_BASELINE_EXISTS"]
+  N145["PLAN-03 - Observer GitHub/S1/runtime, contradictions — Déroulé proposé : Observer Live State, transport, profils HTTP/autonome, catalogue et contrats; rapprocher code/runtime; preuves privées protégées, écart #525 avec propriétaire. / BASELINE_EXISTS_FRESH_VERIFICATION_REQUIRED"]
+  N146["PLAN-04 - Actualiser métadonnées issues/PR et références — Déroulé proposé : Réutiliser index GitHub, pagination, fraîcheur, issues/PR/branches/états; rattacher les chantiers sources. / PARTIAL"]
+  N147["PLAN-05 - Lire commentaires/revues/décisions nouveaux — Déroulé proposé : Consommer archives commentaires/revues/décisions avant collecte; qualifier provenance et état, seulement nouveaux éléments/lacunes. / PARTIAL"]
+  N148["PLAN-06 - Réutiliser chronologie, compléter commits manquants — Déroulé proposé : Réconcilier chronologie et commits depuis archives, first-parent et commits de construction; préserver parents et SHA. / NOT_EXHAUSTIVELY_QUALIFIED"]
+  N149["PLAN-07 - Extraire démarches de découverte et acquis — Déroulé proposé : Qualifier 19 parcours existants et lacunes par preuves, conserver méthodes historiques et étapes, préparer recherche par intention. / PARTIAL"]
+  N150["PLAN-08 - Qualifier modèles de développement par domaine — Déroulé proposé : Structurer méthodes, contrats, emplacements, dépendances, contrôles et critères; familles par delta. / PARTIAL"]
+  N151["PLAN-09 - Cartographier emplacements, handlers et dépendances — Déroulé proposé : Rapprocher outils, contrats, handlers si prouvés, routes et tests, modèles d'intégration et collisions. / PARTIAL"]
+  N152["PLAN-10 - Capitaliser méthodes d'audit et d'alignement — Déroulé proposé : Capitaliser audits et alignements G1/GitHub/S1/runtime, diagnostic et contradictions; méthode ≠ autorité. / PARTIAL"]
+  N153["PLAN-11 - Relier incidents, causes, essais et résolution — Déroulé proposé : Rattacher incidents, causes prouvées/inconnues, tentatives échouées, corrections, tests et résultats. / PARTIAL"]
+  N154["PLAN-12 - Retrouver tests, fixtures et assertions — Déroulé proposé : Retrouver fixtures/tests; exécuter dès que possible suite discovery native exacte en pré-recette et après changements; distinguer tests adaptés/unitaires/CI/comportement. / PARTIAL"]
+  N155["PLAN-13 - Rapprocher CI, revues, fusion et runtime — Déroulé proposé : Qualifier GitHub→CI→review→main→Governed Deploy→attestation; préserver autorités; branche de projection non déployable. / PARTIAL"]
+  N156["PLAN-14 - Restituer par intention, issue, PR et ID — Déroulé proposé : Finaliser restitution par intention, outil, fichier, issue, PR, ID, méthode, impact; deux cartographies et journal natif sans accorder de droits. / INITIAL_IMPLEMENTATION"]
+  N157["PLAN-15 - Gérer inconnues et domaine nouveau — Déroulé proposé : Résoudre nouvelle intention/inconnue : identifier manque, source autorisée, acquisition minimale, qualification et ajout cumulatif. / IMPLEMENTED_UNCERTIFIED"]
+  N158["PLAN-16 - Conserver IDs, décisions, messages et checkpoints — Déroulé proposé : Réconcilier candidat 72 et résidus #441; chronologie, provenance, décisions, messages, changements et graphes; activité continue. / INITIAL_IMPLEMENTATION"]
+  N159["PLAN-17 - Actualiser par événements et delta — Déroulé proposé : Raccorder refresh suppléments au publisher existant avec propriétaire, observer événements et comparer snapshots; conservation preuves et régénération. / NOT_AUTOMATICALLY_REFRESHED"]
+  N160["PLAN-18 - Exécuter recette et qualification couverture — Déroulé proposé : Recette terminale après validation continue : suite Node native, CI documentaire/code exact SHA, rendu/PK-FK, matrice 24 states, couverture, cold-start, maintenance et réconci / EXACT_NODE_SUITE_PENDING"]
+  N161["PLAN-19 - Maintenir via mécanismes existants — Déroulé proposé : Réutiliser pilotage périodique et publisher, fraîcheur/readback, éviter nouvel exécuteur, coordonner #525. / MAINTENANCE_LINK_PENDING"]
+  N162["WORK-01 - Identité autonome et issue propre / REALIZED"]
+  N163["WORK-02 - Projection des 19 parcours et 142 issues / REALIZED_PARTIAL_COVERAGE"]
+  N164["WORK-03 - Moteur prepare et exposition du registre / IMPLEMENTED_UNCERTIFIED"]
+  N165["WORK-04 - Raccordement des archives existantes / REFERENCED_NOT_FULLY_CONSUMED"]
+  N166["WORK-05 - Recette Node exacte / TO_DO"]
+  N167["WORK-06 - Exploitation des commentaires, revues et CI / REALIZED_PARTIAL_COVERAGE"]
+  N168["WORK-07 - Qualification des méthodes et modèles d’intégration / TO_DO"]
+  N169["WORK-08 - Qualification de la couverture par state / TO_DO"]
+  N170["WORK-09 - Raccordement actualisation différentielle / IMPLEMENTED_UNCERTIFIED"]
+  N171["WORK-10 - Maintenance existante / IMPLEMENTED_UNCERTIFIED"]
+  N172["WORK-11 - Écart PR #525 fusionnée / queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N173["WORK-12 - Graphe et modèle relationnel de pilotage / IMPLEMENTED_UNCERTIFIED"]
+  N174["WORK-13 - Résolution des nouvelles intentions et inconnues / IMPLEMENTED_UNCERTIFIED"]
+  N175["WORK-14 - Maillage technique et historique multi-échelle / IMPLEMENTED_UNCERTIFIED"]
+  N176["WORK-529-20261227-00 - Identifier les registres / REALIZED"]
+  N177["WORK-529-20261227-01 - Comparer les schémas / REALIZED_PARTIAL_COVERAGE"]
+  N178["WORK-529-20261227-02 - Vérifier la hiérarchie / REALIZED"]
+  N179["WORK-529-20261227-03 - Rapprocher la persistance avec #617 / REALIZED_PARTIAL_COVERAGE"]
+  N180["WORK-529-20261227-04 - Réconcilier les sources historiques / REALIZED"]
+  N181["WORK-529-20261227-05 - Conserver les apports du 27 décembre / REALIZED"]
+  N182["WORK-529-20261227-06 - Contrôler la filiation des versions / REALIZED"]
+  N183["WORK-529-20261227-07 - Résoudre les identifiants documentaires / REALIZED"]
+  N184["WORK-529-20261227-08 - Qualifier les circuits UTL / REALIZED"]
+  N185["WORK-529-20261227-09 - Rapprocher Programme, MCPWork et CCKM / REALIZED_PARTIAL_COVERAGE"]
+  N186["WORK-529-20261227-12 - Rejouer les contrôles / REALIZED"]
+  N187["WORK-529-20261227-13 - Vérifier la livraison / REALIZED"]
+  N188["WORK-529-20261227-14 - Qualifier les témoins UTL / REALIZED"]
+  N189["WORK-529-20261227-15 - Qualifier les lacunes / REALIZED_PARTIAL_COVERAGE"]
+  N190["WORK-529-20261227-16 - Tracer la filiation récursive / REALIZED"]
+  N191["WORK-529-20261227-17 - Vérifier la réingestion / REALIZED"]
+  N192["WORK-529-20261227-18 - Rejouer la recette après publication / REALIZED"]
+  N193["WORK-529-20261227-19 - Surveiller les écarts / REALIZED_PARTIAL_COVERAGE"]
+  N194["DEL-01 - Identité et issue #529 / REALIZED"]
+  N195["DEL-02 - Projection expérience et issues / REALIZED_PARTIAL_COVERAGE"]
+  N196["DEL-03 - Moteur prepare et registre / IMPLEMENTED_UNCERTIFIED"]
+  N197["DEL-04 - Archives historiques référencées / REFERENCED_NOT_FULLY_CONSUMED"]
+  N198["DEL-05 - Rapport de recette exacte Node / TO_DO"]
+  N199["DEL-06 - Qualification des 24 states / TO_DO"]
+  N200["DEL-07 - Actualisation différentielle attestée / TO_DO"]
+  N201["DEL-08 - Graphe Mermaid intégral et vues thématiques / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N202["VAL-01 - Assertions en mémoire sur CP-002 / REPORTED_PASS"]
+  N203["VAL-02 - Contrôles identité et continuité CP-003-C / REPORTED_PASS"]
+  N204["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
+  N205["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
+  N206["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
+  N207["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
+  N208["RISK-02 - Suite Node exacte non exécutée / OPEN"]
+  N209["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
+  N210["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
+  N211["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N212["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
+  N213["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
+  N214["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
+  N215["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
   N1 -->|axe| N2
   N1 -->|axe| N3
   N1 -->|axe| N4
@@ -1058,6 +1059,7 @@ flowchart TD
   N1 -->|checkpoint| N138
   N1 -->|checkpoint| N139
   N1 -->|checkpoint| N140
+  N1 -->|checkpoint| N141
   N34 -->|suite_chronologique| N35
   N35 -->|suite_chronologique| N36
   N36 -->|suite_chronologique| N37
@@ -1164,160 +1166,161 @@ flowchart TD
   N137 -->|suite_chronologique| N138
   N138 -->|suite_chronologique| N139
   N139 -->|suite_chronologique| N140
-  N14 -->|plan| N141
-  N15 -->|plan| N142
-  N16 -->|plan| N143
-  N17 -->|plan| N144
-  N18 -->|plan| N145
-  N19 -->|plan| N146
-  N20 -->|plan| N147
-  N21 -->|plan| N148
-  N22 -->|plan| N149
-  N23 -->|plan| N150
-  N24 -->|plan| N151
-  N25 -->|plan| N152
-  N26 -->|plan| N153
-  N27 -->|plan| N154
-  N28 -->|plan| N155
-  N29 -->|plan| N156
-  N30 -->|plan| N157
-  N31 -->|plan| N158
-  N32 -->|plan| N159
-  N33 -->|plan| N160
-  N14 -->|prerequis_planifie| N142
-  N15 -->|prerequis_planifie| N143
+  N140 -->|suite_chronologique| N141
+  N14 -->|plan| N142
+  N15 -->|plan| N143
+  N16 -->|plan| N144
+  N17 -->|plan| N145
+  N18 -->|plan| N146
+  N19 -->|plan| N147
+  N20 -->|plan| N148
+  N21 -->|plan| N149
+  N22 -->|plan| N150
+  N23 -->|plan| N151
+  N24 -->|plan| N152
+  N25 -->|plan| N153
+  N26 -->|plan| N154
+  N27 -->|plan| N155
+  N28 -->|plan| N156
+  N29 -->|plan| N157
+  N30 -->|plan| N158
+  N31 -->|plan| N159
+  N32 -->|plan| N160
+  N33 -->|plan| N161
+  N14 -->|prerequis_planifie| N143
   N15 -->|prerequis_planifie| N144
   N15 -->|prerequis_planifie| N145
-  N18 -->|prerequis_planifie| N146
-  N30 -->|prerequis_planifie| N146
+  N15 -->|prerequis_planifie| N146
   N18 -->|prerequis_planifie| N147
   N30 -->|prerequis_planifie| N147
-  N19 -->|prerequis_planifie| N148
-  N20 -->|prerequis_planifie| N148
-  N21 -->|prerequis_planifie| N149
-  N16 -->|prerequis_planifie| N150
+  N18 -->|prerequis_planifie| N148
+  N30 -->|prerequis_planifie| N148
+  N19 -->|prerequis_planifie| N149
+  N20 -->|prerequis_planifie| N149
   N21 -->|prerequis_planifie| N150
-  N22 -->|prerequis_planifie| N150
-  N17 -->|prerequis_planifie| N151
+  N16 -->|prerequis_planifie| N151
   N21 -->|prerequis_planifie| N151
-  N19 -->|prerequis_planifie| N152
+  N22 -->|prerequis_planifie| N151
+  N17 -->|prerequis_planifie| N152
   N21 -->|prerequis_planifie| N152
-  N16 -->|prerequis_planifie| N153
+  N19 -->|prerequis_planifie| N153
   N21 -->|prerequis_planifie| N153
-  N19 -->|prerequis_planifie| N154
-  N20 -->|prerequis_planifie| N154
-  N24 -->|prerequis_planifie| N154
-  N26 -->|prerequis_planifie| N154
-  N16 -->|prerequis_planifie| N155
-  N17 -->|prerequis_planifie| N155
-  N21 -->|prerequis_planifie| N155
-  N22 -->|prerequis_planifie| N155
-  N23 -->|prerequis_planifie| N155
+  N16 -->|prerequis_planifie| N154
+  N21 -->|prerequis_planifie| N154
+  N19 -->|prerequis_planifie| N155
+  N20 -->|prerequis_planifie| N155
   N24 -->|prerequis_planifie| N155
-  N25 -->|prerequis_planifie| N155
   N26 -->|prerequis_planifie| N155
-  N27 -->|prerequis_planifie| N155
-  N30 -->|prerequis_planifie| N155
-  N28 -->|prerequis_planifie| N156
-  N14 -->|prerequis_planifie| N157
-  N15 -->|prerequis_planifie| N158
-  N18 -->|prerequis_planifie| N158
-  N19 -->|prerequis_planifie| N158
-  N20 -->|prerequis_planifie| N158
-  N28 -->|prerequis_planifie| N158
-  N29 -->|prerequis_planifie| N158
-  N30 -->|prerequis_planifie| N158
-  N14 -->|prerequis_planifie| N159
+  N16 -->|prerequis_planifie| N156
+  N17 -->|prerequis_planifie| N156
+  N21 -->|prerequis_planifie| N156
+  N22 -->|prerequis_planifie| N156
+  N23 -->|prerequis_planifie| N156
+  N24 -->|prerequis_planifie| N156
+  N25 -->|prerequis_planifie| N156
+  N26 -->|prerequis_planifie| N156
+  N27 -->|prerequis_planifie| N156
+  N30 -->|prerequis_planifie| N156
+  N28 -->|prerequis_planifie| N157
+  N14 -->|prerequis_planifie| N158
   N15 -->|prerequis_planifie| N159
-  N16 -->|prerequis_planifie| N159
-  N17 -->|prerequis_planifie| N159
   N18 -->|prerequis_planifie| N159
   N19 -->|prerequis_planifie| N159
   N20 -->|prerequis_planifie| N159
-  N21 -->|prerequis_planifie| N159
-  N22 -->|prerequis_planifie| N159
-  N23 -->|prerequis_planifie| N159
-  N24 -->|prerequis_planifie| N159
-  N25 -->|prerequis_planifie| N159
-  N26 -->|prerequis_planifie| N159
-  N27 -->|prerequis_planifie| N159
   N28 -->|prerequis_planifie| N159
   N29 -->|prerequis_planifie| N159
   N30 -->|prerequis_planifie| N159
-  N31 -->|prerequis_planifie| N159
-  N33 -->|prerequis_planifie| N159
+  N14 -->|prerequis_planifie| N160
+  N15 -->|prerequis_planifie| N160
+  N16 -->|prerequis_planifie| N160
+  N17 -->|prerequis_planifie| N160
+  N18 -->|prerequis_planifie| N160
+  N19 -->|prerequis_planifie| N160
+  N20 -->|prerequis_planifie| N160
+  N21 -->|prerequis_planifie| N160
+  N22 -->|prerequis_planifie| N160
+  N23 -->|prerequis_planifie| N160
+  N24 -->|prerequis_planifie| N160
+  N25 -->|prerequis_planifie| N160
+  N26 -->|prerequis_planifie| N160
+  N27 -->|prerequis_planifie| N160
+  N28 -->|prerequis_planifie| N160
+  N29 -->|prerequis_planifie| N160
+  N30 -->|prerequis_planifie| N160
   N31 -->|prerequis_planifie| N160
-  N14 -->|travail| N161
-  N161 -->|trace| N38
-  N18 -->|travail| N162
-  N162 -->|trace| N34
-  N28 -->|travail| N163
-  N163 -->|trace| N39
-  N20 -->|travail| N164
-  N164 -->|trace| N36
-  N32 -->|travail| N165
-  N19 -->|travail| N166
-  N166 -->|trace| N46
-  N22 -->|travail| N167
-  N32 -->|travail| N168
-  N31 -->|travail| N169
-  N169 -->|trace| N43
-  N33 -->|travail| N170
-  N170 -->|trace| N44
-  N17 -->|travail| N171
-  N30 -->|travail| N172
-  N172 -->|trace| N40
-  N29 -->|travail| N173
-  N173 -->|trace| N47
-  N30 -->|travail| N174
-  N174 -->|trace| N43
-  N14 -->|travail| N175
-  N15 -->|travail| N176
-  N16 -->|travail| N177
-  N17 -->|travail| N178
-  N18 -->|travail| N179
-  N19 -->|travail| N180
-  N20 -->|travail| N181
-  N21 -->|travail| N182
-  N22 -->|travail| N183
-  N23 -->|travail| N184
-  N26 -->|travail| N185
-  N27 -->|travail| N186
-  N28 -->|travail| N187
-  N29 -->|travail| N188
-  N30 -->|travail| N189
-  N31 -->|travail| N190
-  N32 -->|travail| N191
-  N33 -->|travail| N192
-  N161 -->|livrable| N193
-  N193 -->|trace| N38
+  N33 -->|prerequis_planifie| N160
+  N31 -->|prerequis_planifie| N161
+  N14 -->|travail| N162
+  N162 -->|trace| N38
+  N18 -->|travail| N163
+  N163 -->|trace| N34
+  N28 -->|travail| N164
+  N164 -->|trace| N39
+  N20 -->|travail| N165
+  N165 -->|trace| N36
+  N32 -->|travail| N166
+  N19 -->|travail| N167
+  N167 -->|trace| N46
+  N22 -->|travail| N168
+  N32 -->|travail| N169
+  N31 -->|travail| N170
+  N170 -->|trace| N43
+  N33 -->|travail| N171
+  N171 -->|trace| N44
+  N17 -->|travail| N172
+  N30 -->|travail| N173
+  N173 -->|trace| N40
+  N29 -->|travail| N174
+  N174 -->|trace| N47
+  N30 -->|travail| N175
+  N175 -->|trace| N43
+  N14 -->|travail| N176
+  N15 -->|travail| N177
+  N16 -->|travail| N178
+  N17 -->|travail| N179
+  N18 -->|travail| N180
+  N19 -->|travail| N181
+  N20 -->|travail| N182
+  N21 -->|travail| N183
+  N22 -->|travail| N184
+  N23 -->|travail| N185
+  N26 -->|travail| N186
+  N27 -->|travail| N187
+  N28 -->|travail| N188
+  N29 -->|travail| N189
+  N30 -->|travail| N190
+  N31 -->|travail| N191
+  N32 -->|travail| N192
+  N33 -->|travail| N193
   N162 -->|livrable| N194
-  N194 -->|trace| N34
+  N194 -->|trace| N38
   N163 -->|livrable| N195
-  N195 -->|trace| N39
+  N195 -->|trace| N34
   N164 -->|livrable| N196
-  N196 -->|trace| N36
+  N196 -->|trace| N39
   N165 -->|livrable| N197
-  N168 -->|livrable| N198
+  N197 -->|trace| N36
+  N166 -->|livrable| N198
   N169 -->|livrable| N199
-  N172 -->|livrable| N200
-  N1 -->|validation| N201
-  N201 -->|trace| N35
+  N170 -->|livrable| N200
+  N173 -->|livrable| N201
   N1 -->|validation| N202
-  N202 -->|trace| N39
+  N202 -->|trace| N35
   N1 -->|validation| N203
+  N203 -->|trace| N39
   N1 -->|validation| N204
   N1 -->|validation| N205
-  N205 -->|trace| N42
-  N32 -->|risque| N206
+  N1 -->|validation| N206
+  N206 -->|trace| N42
   N32 -->|risque| N207
-  N31 -->|risque| N208
-  N33 -->|risque| N209
-  N17 -->|risque| N210
-  N19 -->|risque| N211
-  N29 -->|risque| N212
-  N30 -->|risque| N213
-  N32 -->|risque| N214
+  N32 -->|risque| N208
+  N31 -->|risque| N209
+  N33 -->|risque| N210
+  N17 -->|risque| N211
+  N19 -->|risque| N212
+  N29 -->|risque| N213
+  N30 -->|risque| N214
+  N32 -->|risque| N215
 ```
 
 ## États, méthodes, lots et familles
@@ -1749,7 +1752,7 @@ flowchart TD
 
 ## Continuité chronologique, commits et prompt
 
-159 nœuds · 276 relations
+160 nœuds · 278 relations
 
 ```mermaid
 flowchart TD
@@ -1864,54 +1867,55 @@ flowchart TD
   N109["CP-085 - CP-085 Enrichissements documentaires sections 23 26 et matrice des 29 sujets / HISTORICAL_CHECKPOINT"]
   N110["CP-086 - CP-086 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
   N111["CP-087 - CP-087 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
-  N112["COMMIT:32b89cf574fadfc4753c311ef460d01cda55b733 - 32b89cf574fadfc4753c311ef460d01cda55b733 / COMMIT_REFERENCE"]
-  N113["COMMIT:b7172d6bccd0036c285b841eb5601d7ba14a682c - b7172d6bccd0036c285b841eb5601d7ba14a682c / COMMIT_REFERENCE"]
-  N114["COMMIT:deba66ed55b4ee4a92df51b29802200bb8ae10af - deba66ed55b4ee4a92df51b29802200bb8ae10af / COMMIT_REFERENCE"]
-  N115["COMMIT:1d6e5f00b7040140068017e7621e63d7a76ee7ed - 1d6e5f00b7040140068017e7621e63d7a76ee7ed / COMMIT_REFERENCE"]
-  N116["COMMIT:3070360148e87dade0d74bce3f322978cbcbadf1 - 3070360148e87dade0d74bce3f322978cbcbadf1 / COMMIT_REFERENCE"]
-  N117["COMMIT:6ccb06478bf9d65aa42c46f044edfec21799f5a3 - 6ccb06478bf9d65aa42c46f044edfec21799f5a3 / COMMIT_REFERENCE"]
-  N118["COMMIT:18b4db7a1b2ef06f485cca59e99968e89388d2b8 - 18b4db7a1b2ef06f485cca59e99968e89388d2b8 / COMMIT_REFERENCE"]
-  N119["COMMIT:9ad59ae625bf26d4ef04a245724a0ec0bc2a640c - 9ad59ae625bf26d4ef04a245724a0ec0bc2a640c / COMMIT_REFERENCE"]
-  N120["COMMIT:62d21e7593e741f3b8e28efe563c02b4c86728f4 - 62d21e7593e741f3b8e28efe563c02b4c86728f4 / COMMIT_REFERENCE"]
-  N121["COMMIT:c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 - c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 / COMMIT_REFERENCE"]
-  N122["COMMIT:d28e8d880b70d88622d64e877a97b1118071166a - d28e8d880b70d88622d64e877a97b1118071166a / COMMIT_REFERENCE"]
-  N123["COMMIT:17a683c5be59f3764c966b2c86731a2991ca3d9b - 17a683c5be59f3764c966b2c86731a2991ca3d9b / COMMIT_REFERENCE"]
-  N124["COMMIT:40d0b309356bca927442ffc3b1131e242b6834a5 - 40d0b309356bca927442ffc3b1131e242b6834a5 / COMMIT_REFERENCE"]
-  N125["COMMIT:e942544c4b2c186444c3cb5162f4663967a4f97b - e942544c4b2c186444c3cb5162f4663967a4f97b / COMMIT_REFERENCE"]
-  N126["COMMIT:7e2cd3026ddfe3a20ad8447b172268b56e2188d3 - 7e2cd3026ddfe3a20ad8447b172268b56e2188d3 / COMMIT_REFERENCE"]
-  N127["COMMIT:3a5b2352a22ed82e0ed7816da18dfd29a123912f - 3a5b2352a22ed82e0ed7816da18dfd29a123912f / COMMIT_REFERENCE"]
-  N128["COMMIT:49856af23d5dcecb0f7aa4fb7c167678dc0b10ce - 49856af23d5dcecb0f7aa4fb7c167678dc0b10ce / COMMIT_REFERENCE"]
-  N129["COMMIT:629bab7bb7ead3245214d2a2f4c915f172c0165f - 629bab7bb7ead3245214d2a2f4c915f172c0165f / COMMIT_REFERENCE"]
-  N130["COMMIT:032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 - 032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 / COMMIT_REFERENCE"]
-  N131["COMMIT:b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa - b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa / COMMIT_REFERENCE"]
-  N132["COMMIT:0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a - 0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a / COMMIT_REFERENCE"]
-  N133["COMMIT:18a9bdd993075395241ec74adf3264a038ac7e2b - 18a9bdd993075395241ec74adf3264a038ac7e2b / COMMIT_REFERENCE"]
-  N134["COMMIT:6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a - 6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a / COMMIT_REFERENCE"]
-  N135["COMMIT:14b7dbfedda90e408783be1bdbef6f02e41d1ce6 - 14b7dbfedda90e408783be1bdbef6f02e41d1ce6 / COMMIT_REFERENCE"]
-  N136["COMMIT:dfa1bbc333d396f03716f358457a7f078c208d15 - dfa1bbc333d396f03716f358457a7f078c208d15 / COMMIT_REFERENCE"]
-  N137["COMMIT:275ad26ebebba251445d6516899f98ed03a75e10 - 275ad26ebebba251445d6516899f98ed03a75e10 / COMMIT_REFERENCE"]
-  N138["COMMIT:26aa9a1aa4e46e997cba377508993f6e766fc4fc - 26aa9a1aa4e46e997cba377508993f6e766fc4fc / COMMIT_REFERENCE"]
-  N139["COMMIT:7cc3e938eaba565b42b0135237fed77a81622825 - 7cc3e938eaba565b42b0135237fed77a81622825 / COMMIT_REFERENCE"]
-  N140["COMMIT:6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 - 6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 / COMMIT_REFERENCE"]
-  N141["COMMIT:599329e079930e6ff56270dc96c3ccd41e361e7d - 599329e079930e6ff56270dc96c3ccd41e361e7d / COMMIT_REFERENCE"]
-  N142["COMMIT:1b589f7129e80f8c0aeca06a222c4f286b352595 - 1b589f7129e80f8c0aeca06a222c4f286b352595 / COMMIT_REFERENCE"]
-  N143["COMMIT:bfe523304e6c9abc4a62c67c40c78c6451555365 - bfe523304e6c9abc4a62c67c40c78c6451555365 / COMMIT_REFERENCE"]
-  N144["COMMIT:8f77ebecaf52fe326076dee4e44513cdc6c40e51 - 8f77ebecaf52fe326076dee4e44513cdc6c40e51 / COMMIT_REFERENCE"]
-  N145["COMMIT:8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 - 8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 / COMMIT_REFERENCE"]
-  N146["COMMIT:a88d229f0ba8f79de6e1f90ef45c439be26543c1 - a88d229f0ba8f79de6e1f90ef45c439be26543c1 / COMMIT_REFERENCE"]
-  N147["COMMIT:8874b67c2e4903d125bbf2b70793b40d5d04ae55 - 8874b67c2e4903d125bbf2b70793b40d5d04ae55 / COMMIT_REFERENCE"]
-  N148["COMMIT:d1df991987d34ad8a487720b9ab0d551b2683ea0 - d1df991987d34ad8a487720b9ab0d551b2683ea0 / COMMIT_REFERENCE"]
-  N149["COMMIT:ab1b652884feb2ba6373a8ffced1d92ed35c898f - ab1b652884feb2ba6373a8ffced1d92ed35c898f / COMMIT_REFERENCE"]
-  N150["COMMIT:fc48425d0792d9a59d55b88a0dc8f193f6b4c38f - fc48425d0792d9a59d55b88a0dc8f193f6b4c38f / COMMIT_REFERENCE"]
-  N151["COMMIT:a96cf13a251e8ebdf28fceb731f177fce1c9b4cc - a96cf13a251e8ebdf28fceb731f177fce1c9b4cc / COMMIT_REFERENCE"]
-  N152["COMMIT:dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 - dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 / COMMIT_REFERENCE"]
-  N153["COMMIT:2d7bfe4bd07a4d61cc816a4a90248998b4643167 - 2d7bfe4bd07a4d61cc816a4a90248998b4643167 / COMMIT_REFERENCE"]
-  N154["COMMIT:718dc456026bda622db37897e7f64da2d644e22f - 718dc456026bda622db37897e7f64da2d644e22f / COMMIT_REFERENCE"]
-  N155["COMMIT:b8fc4aae73283c2fd92869c54aac7555ee853de5 - b8fc4aae73283c2fd92869c54aac7555ee853de5 / COMMIT_REFERENCE"]
-  N156["COMMIT:e0a502f683726f223a6c7451c8e1b72e7c760fd7 - e0a502f683726f223a6c7451c8e1b72e7c760fd7 / COMMIT_REFERENCE"]
-  N157["COMMIT:0b5832035f067ec24da958f1907e42a7ef57dc8f - 0b5832035f067ec24da958f1907e42a7ef57dc8f / COMMIT_REFERENCE"]
-  N158["PROMPT - Prompt permanent de continuation / ACTIVE"]
-  N159["TC-35-TERMINAL-CERTIFICATION - 20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 e / HISTORICAL"]
+  N112["CP-088 - CP-088 Checkpoint du 2026-12-31 / HISTORICAL_CHECKPOINT"]
+  N113["COMMIT:32b89cf574fadfc4753c311ef460d01cda55b733 - 32b89cf574fadfc4753c311ef460d01cda55b733 / COMMIT_REFERENCE"]
+  N114["COMMIT:b7172d6bccd0036c285b841eb5601d7ba14a682c - b7172d6bccd0036c285b841eb5601d7ba14a682c / COMMIT_REFERENCE"]
+  N115["COMMIT:deba66ed55b4ee4a92df51b29802200bb8ae10af - deba66ed55b4ee4a92df51b29802200bb8ae10af / COMMIT_REFERENCE"]
+  N116["COMMIT:1d6e5f00b7040140068017e7621e63d7a76ee7ed - 1d6e5f00b7040140068017e7621e63d7a76ee7ed / COMMIT_REFERENCE"]
+  N117["COMMIT:3070360148e87dade0d74bce3f322978cbcbadf1 - 3070360148e87dade0d74bce3f322978cbcbadf1 / COMMIT_REFERENCE"]
+  N118["COMMIT:6ccb06478bf9d65aa42c46f044edfec21799f5a3 - 6ccb06478bf9d65aa42c46f044edfec21799f5a3 / COMMIT_REFERENCE"]
+  N119["COMMIT:18b4db7a1b2ef06f485cca59e99968e89388d2b8 - 18b4db7a1b2ef06f485cca59e99968e89388d2b8 / COMMIT_REFERENCE"]
+  N120["COMMIT:9ad59ae625bf26d4ef04a245724a0ec0bc2a640c - 9ad59ae625bf26d4ef04a245724a0ec0bc2a640c / COMMIT_REFERENCE"]
+  N121["COMMIT:62d21e7593e741f3b8e28efe563c02b4c86728f4 - 62d21e7593e741f3b8e28efe563c02b4c86728f4 / COMMIT_REFERENCE"]
+  N122["COMMIT:c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 - c5a7e07adce3b484a41a06c12fcdf4499e4d33a8 / COMMIT_REFERENCE"]
+  N123["COMMIT:d28e8d880b70d88622d64e877a97b1118071166a - d28e8d880b70d88622d64e877a97b1118071166a / COMMIT_REFERENCE"]
+  N124["COMMIT:17a683c5be59f3764c966b2c86731a2991ca3d9b - 17a683c5be59f3764c966b2c86731a2991ca3d9b / COMMIT_REFERENCE"]
+  N125["COMMIT:40d0b309356bca927442ffc3b1131e242b6834a5 - 40d0b309356bca927442ffc3b1131e242b6834a5 / COMMIT_REFERENCE"]
+  N126["COMMIT:e942544c4b2c186444c3cb5162f4663967a4f97b - e942544c4b2c186444c3cb5162f4663967a4f97b / COMMIT_REFERENCE"]
+  N127["COMMIT:7e2cd3026ddfe3a20ad8447b172268b56e2188d3 - 7e2cd3026ddfe3a20ad8447b172268b56e2188d3 / COMMIT_REFERENCE"]
+  N128["COMMIT:3a5b2352a22ed82e0ed7816da18dfd29a123912f - 3a5b2352a22ed82e0ed7816da18dfd29a123912f / COMMIT_REFERENCE"]
+  N129["COMMIT:49856af23d5dcecb0f7aa4fb7c167678dc0b10ce - 49856af23d5dcecb0f7aa4fb7c167678dc0b10ce / COMMIT_REFERENCE"]
+  N130["COMMIT:629bab7bb7ead3245214d2a2f4c915f172c0165f - 629bab7bb7ead3245214d2a2f4c915f172c0165f / COMMIT_REFERENCE"]
+  N131["COMMIT:032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 - 032d39692a6db9a4e152b3e8cbafdf6a1b6b5cc9 / COMMIT_REFERENCE"]
+  N132["COMMIT:b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa - b6d00a4a4d4fb338feaed5afc172c8027a4e0eaa / COMMIT_REFERENCE"]
+  N133["COMMIT:0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a - 0f3d9712cad819ca23fefd8dfd73b3bcaa8da00a / COMMIT_REFERENCE"]
+  N134["COMMIT:18a9bdd993075395241ec74adf3264a038ac7e2b - 18a9bdd993075395241ec74adf3264a038ac7e2b / COMMIT_REFERENCE"]
+  N135["COMMIT:6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a - 6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a / COMMIT_REFERENCE"]
+  N136["COMMIT:14b7dbfedda90e408783be1bdbef6f02e41d1ce6 - 14b7dbfedda90e408783be1bdbef6f02e41d1ce6 / COMMIT_REFERENCE"]
+  N137["COMMIT:dfa1bbc333d396f03716f358457a7f078c208d15 - dfa1bbc333d396f03716f358457a7f078c208d15 / COMMIT_REFERENCE"]
+  N138["COMMIT:275ad26ebebba251445d6516899f98ed03a75e10 - 275ad26ebebba251445d6516899f98ed03a75e10 / COMMIT_REFERENCE"]
+  N139["COMMIT:26aa9a1aa4e46e997cba377508993f6e766fc4fc - 26aa9a1aa4e46e997cba377508993f6e766fc4fc / COMMIT_REFERENCE"]
+  N140["COMMIT:7cc3e938eaba565b42b0135237fed77a81622825 - 7cc3e938eaba565b42b0135237fed77a81622825 / COMMIT_REFERENCE"]
+  N141["COMMIT:6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 - 6d2b4e24f2a9bb47db35f66ae7f5ccccd2986149 / COMMIT_REFERENCE"]
+  N142["COMMIT:599329e079930e6ff56270dc96c3ccd41e361e7d - 599329e079930e6ff56270dc96c3ccd41e361e7d / COMMIT_REFERENCE"]
+  N143["COMMIT:1b589f7129e80f8c0aeca06a222c4f286b352595 - 1b589f7129e80f8c0aeca06a222c4f286b352595 / COMMIT_REFERENCE"]
+  N144["COMMIT:bfe523304e6c9abc4a62c67c40c78c6451555365 - bfe523304e6c9abc4a62c67c40c78c6451555365 / COMMIT_REFERENCE"]
+  N145["COMMIT:8f77ebecaf52fe326076dee4e44513cdc6c40e51 - 8f77ebecaf52fe326076dee4e44513cdc6c40e51 / COMMIT_REFERENCE"]
+  N146["COMMIT:8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 - 8833daa5d9ee37396dfe3d2cf2c37e9a47c78e32 / COMMIT_REFERENCE"]
+  N147["COMMIT:a88d229f0ba8f79de6e1f90ef45c439be26543c1 - a88d229f0ba8f79de6e1f90ef45c439be26543c1 / COMMIT_REFERENCE"]
+  N148["COMMIT:8874b67c2e4903d125bbf2b70793b40d5d04ae55 - 8874b67c2e4903d125bbf2b70793b40d5d04ae55 / COMMIT_REFERENCE"]
+  N149["COMMIT:d1df991987d34ad8a487720b9ab0d551b2683ea0 - d1df991987d34ad8a487720b9ab0d551b2683ea0 / COMMIT_REFERENCE"]
+  N150["COMMIT:ab1b652884feb2ba6373a8ffced1d92ed35c898f - ab1b652884feb2ba6373a8ffced1d92ed35c898f / COMMIT_REFERENCE"]
+  N151["COMMIT:fc48425d0792d9a59d55b88a0dc8f193f6b4c38f - fc48425d0792d9a59d55b88a0dc8f193f6b4c38f / COMMIT_REFERENCE"]
+  N152["COMMIT:a96cf13a251e8ebdf28fceb731f177fce1c9b4cc - a96cf13a251e8ebdf28fceb731f177fce1c9b4cc / COMMIT_REFERENCE"]
+  N153["COMMIT:dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 - dbe5771938c1f90d2e9b3fc5d84cc256b30206b7 / COMMIT_REFERENCE"]
+  N154["COMMIT:2d7bfe4bd07a4d61cc816a4a90248998b4643167 - 2d7bfe4bd07a4d61cc816a4a90248998b4643167 / COMMIT_REFERENCE"]
+  N155["COMMIT:718dc456026bda622db37897e7f64da2d644e22f - 718dc456026bda622db37897e7f64da2d644e22f / COMMIT_REFERENCE"]
+  N156["COMMIT:b8fc4aae73283c2fd92869c54aac7555ee853de5 - b8fc4aae73283c2fd92869c54aac7555ee853de5 / COMMIT_REFERENCE"]
+  N157["COMMIT:e0a502f683726f223a6c7451c8e1b72e7c760fd7 - e0a502f683726f223a6c7451c8e1b72e7c760fd7 / COMMIT_REFERENCE"]
+  N158["COMMIT:0b5832035f067ec24da958f1907e42a7ef57dc8f - 0b5832035f067ec24da958f1907e42a7ef57dc8f / COMMIT_REFERENCE"]
+  N159["PROMPT - Prompt permanent de continuation / ACTIVE"]
+  N160["TC-35-TERMINAL-CERTIFICATION - 20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 e / HISTORICAL"]
   N1 -->|parent_direct| N2
   N2 -->|autorite_propre| N4
   N2 -->|origine_historique_non_parent| N3
@@ -2027,6 +2031,7 @@ flowchart TD
   N2 -->|checkpoint| N109
   N2 -->|checkpoint| N110
   N2 -->|checkpoint| N111
+  N2 -->|checkpoint| N112
   N5 -->|suite_chronologique| N6
   N6 -->|suite_chronologique| N7
   N7 -->|suite_chronologique| N8
@@ -2133,28 +2138,28 @@ flowchart TD
   N108 -->|suite_chronologique| N109
   N109 -->|suite_chronologique| N110
   N110 -->|suite_chronologique| N111
-  N5 -->|commit| N112
-  N6 -->|commit| N113
+  N111 -->|suite_chronologique| N112
+  N5 -->|commit| N113
   N6 -->|commit| N114
   N6 -->|commit| N115
-  N7 -->|commit| N116
+  N6 -->|commit| N116
   N7 -->|commit| N117
   N7 -->|commit| N118
   N7 -->|commit| N119
-  N8 -->|commit| N120
+  N7 -->|commit| N120
   N8 -->|commit| N121
   N8 -->|commit| N122
   N8 -->|commit| N123
-  N9 -->|commit| N124
+  N8 -->|commit| N124
   N9 -->|commit| N125
   N9 -->|commit| N126
   N9 -->|commit| N127
-  N10 -->|commit| N128
+  N9 -->|commit| N128
   N10 -->|commit| N129
   N10 -->|commit| N130
   N10 -->|commit| N131
   N10 -->|commit| N132
-  N11 -->|commit| N133
+  N10 -->|commit| N133
   N11 -->|commit| N134
   N11 -->|commit| N135
   N11 -->|commit| N136
@@ -2163,7 +2168,7 @@ flowchart TD
   N11 -->|commit| N139
   N11 -->|commit| N140
   N11 -->|commit| N141
-  N14 -->|commit| N142
+  N11 -->|commit| N142
   N14 -->|commit| N143
   N14 -->|commit| N144
   N14 -->|commit| N145
@@ -2177,17 +2182,18 @@ flowchart TD
   N14 -->|commit| N153
   N14 -->|commit| N154
   N14 -->|commit| N155
-  N18 -->|commit| N156
+  N14 -->|commit| N156
   N18 -->|commit| N157
-  N2 -->|continuation| N158
-  N158 -->|relire_autorite| N4
-  N158 -->|point_reprise_historique| N9
-  N158 -->|point_reprise_historique| N10
-  N158 -->|point_reprise_historique| N13
-  N158 -->|point_reprise_historique| N17
-  N158 -->|point_reprise_historique| N18
-  N158 -->|dernier_point_reprise_snapshot| N18
-  N158 -->|prochaine_action| N159
+  N18 -->|commit| N158
+  N2 -->|continuation| N159
+  N159 -->|relire_autorite| N4
+  N159 -->|point_reprise_historique| N9
+  N159 -->|point_reprise_historique| N10
+  N159 -->|point_reprise_historique| N13
+  N159 -->|point_reprise_historique| N17
+  N159 -->|point_reprise_historique| N18
+  N159 -->|dernier_point_reprise_snapshot| N18
+  N159 -->|prochaine_action| N160
 ```
 
 ## Sources, points d'entrée et méthodes

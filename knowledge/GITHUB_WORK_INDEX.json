@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c7fb94b34569ac8d32102331ffd004287c4c5efc",
+  "sourceCommit": "8b12010c64718bf50a0d5bcc46a109974163227c",
   "prs": [
     {
       "number": 1,
@@ -4560,8 +4560,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T05:57:47Z",
-      "head": "666651524442b952420102e283fad7565c0ded0e",
+      "updatedAt": "2026-12-31T06:26:55Z",
+      "head": "a44014769886d092278c48bec2f3f46e0f3b7434",
       "url": "https://github.com/Patricked-code/MCP/pull/669"
     },
     {
@@ -4653,6 +4653,15 @@
       "updatedAt": "2026-12-31T06:11:58Z",
       "head": "f2582dfe77ec78ff7f293bca7a4af471b4ae4fb0",
       "url": "https://github.com/Patricked-code/MCP/pull/679"
+    },
+    {
+      "number": 680,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T06:26:29Z",
+      "updatedAt": "2026-12-31T06:26:29Z",
+      "head": "ae5eaa07cd1ec1a4fca8b42267a381ad09a2ed7a",
+      "url": "https://github.com/Patricked-code/MCP/pull/680"
     }
   ],
   "issues": [
@@ -5647,7 +5656,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T06:09:58Z",
+      "updatedAt": "2026-12-31T06:27:21Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5807,7 +5816,7 @@
     },
     {
       "name": "claude/ailm-backup-store-179868271322236",
-      "sha": "666651524442b952420102e283fad7565c0ded0e",
+      "sha": "a44014769886d092278c48bec2f3f46e0f3b7434",
       "protected": false
     },
     {
@@ -5917,7 +5926,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "8cca9f6bb78600140e85525203823c1b6f3ed304",
+      "sha": "8b12010c64718bf50a0d5bcc46a109974163227c",
       "protected": false
     },
     {
@@ -6122,7 +6131,7 @@
     },
     {
       "name": "main",
-      "sha": "c7fb94b34569ac8d32102331ffd004287c4c5efc",
+      "sha": "8b12010c64718bf50a0d5bcc46a109974163227c",
       "protected": true
     },
     {
@@ -6818,6 +6827,11 @@
     {
       "name": "mcp/docs-reconcile-c56c1eb7642bc4a7a454375f73d35b49f669a112",
       "sha": "3f34ea0d58c21dc37a323ed2c1531263af904ba2",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-c7fb94b34569ac8d32102331ffd004287c4c5efc",
+      "sha": "ae5eaa07cd1ec1a4fca8b42267a381ad09a2ed7a",
       "protected": false
     },
     {

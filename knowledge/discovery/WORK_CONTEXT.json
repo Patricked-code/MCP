@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c7fb94b34569ac8d32102331ffd004287c4c5efc",
+  "sourceCommit": "8b12010c64718bf50a0d5bcc46a109974163227c",
   "pullRequests": [
     {
       "number": 85,
@@ -476,8 +476,8 @@
       "title": "feat(ailm): inventorier les sauvegardes Plesk par catégorie",
       "state": "open",
       "head": "claude/ailm-backup-store-179868271322236",
-      "headSha": "666651524442b952420102e283fad7565c0ded0e",
-      "updatedAt": "2026-12-31T05:57:47Z",
+      "headSha": "a44014769886d092278c48bec2f3f46e0f3b7434",
+      "updatedAt": "2026-12-31T06:26:55Z",
       "base": "main",
       "draft": true
     }
@@ -490,6 +490,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 30,
-    "observedAt": "2026-12-31T06:19:00Z"
+    "observedAt": "2026-12-31T06:26:28Z"
   }
 }
