@@ -94,7 +94,7 @@ Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les 
 
 **Portée** : reconnaissance par le nom seulement. Ces chiffres ne prouvent ni qu'une sauvegarde est complète, ni que chaque site est couvert, ni qu'une restauration fonctionne. Les archives comptées sont sur l'hôte qu'elles protègent ; leur copie externe n'est pas attestée ici. Un résultat à zéro ne vaudrait que pour ce dossier.
 
-**Écart, hors AILM** : `finalize-documentation` a échoué (`G1_MERGE_UNVERIFIED`, cause masquée) et #681 est restée ouverte. La fermeture automatique des corrections périmées ne fonctionne pas : son filtre GitHub exige un nom de branche complet. Analyse transmise au chantier responsable ([8246978293](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8246978293)).
+**Écart, hors AILM** : `finalize-documentation` a échoué (`G1_MERGE_UNVERIFIED`, cause masquée) et #681 est restée ouverte, ce qui a bloqué les corrections suivantes. Fusionnée ensuite avec l'accord du propriétaire (`main` `a811fdc9`). La fermeture automatique des corrections périmées ne fonctionne pas : son filtre GitHub exige un nom de branche complet. Analyse transmise au chantier responsable ([8246978293](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8246978293)).
 
 `TASK-20261127-001` est BLOCKED sur `FREEBOX_PRIVATE_CONFIGURATION_REQUIRED` : c'est la seule mesure d'AILM-01 encore absente.
 
@@ -107,4 +107,4 @@ Candidat, non déployé ([#683](https://github.com/Patricked-code/MCP/pull/683))
 - `validateCatalog` applique désormais les règles de construction : il refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
 - Le catalogue n'est pas raccordé au plan : aucun script candidat n'est configuré sur S1, et son consommateur est l'exécuteur AILM-06, bloqué.
 
-NEXT_ACTION: AILM-05 — revue de ChatGPT puis décision du propriétaire sur la PR ; AILM-01 — mesurer la capacité Freebox dès que sa configuration privée est fournie.
+NEXT_ACTION: AILM-05 — confirmation de ChatGPT sur la PR, puis fusion et déploiement selon D11 ; AILM-01 — mesurer la capacité Freebox dès que sa configuration privée est fournie.

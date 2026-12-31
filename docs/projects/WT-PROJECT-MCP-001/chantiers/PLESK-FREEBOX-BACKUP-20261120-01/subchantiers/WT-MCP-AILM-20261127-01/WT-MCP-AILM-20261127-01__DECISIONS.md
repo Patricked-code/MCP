@@ -79,3 +79,9 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Confidentialité** : un refus nomme l'argument déclaré, jamais la valeur reçue ni un nom non déclaré.
 - **Limites** : ce contrôle n'autorise aucune exécution. L'empreinte du catalogue détecte une modification, elle ne prouve pas son auteur. Un chemin accepté l'est par sa forme : liens symboliques et périmètre réel ne sont pas vérifiés. AILM-06 devra passer les valeurs en arguments séparés, sans shell, et contrôler le périmètre et l'identité de la machine.
 - **Preuve** : `tests/scriptCatalog.test.ts`.
+
+## D11 — Les PR AILM ordinaires sont fusionnées sans validation une par une — 31/12/2026
+- **Décision du propriétaire**, dans la session Claude Code : « Fusionner et déployer désormais les PR AILM ordinaires sans me demander ».
+- **Conditions**, proposées par Claude Code dans la question à laquelle il répondait : ChatGPT a relu cette version du code et n'a plus de réserve ; CI verte sur la version exacte et PR à jour avec `main` ; aucun autre déploiement en cours, espace suffisant sur S1, retour arrière possible.
+- **Exclusions, accord explicite requis** : suppression, purge, changement de permissions ou de secrets, PR hors AILM.
+- **Portée** : un accord donné à cette session, inscrit ici pour mémoire. Ce document n'accorde aucun droit : un autre agent ou une autre session demande confirmation au propriétaire. Aucune protection GitHub n'est modifiée. Le propriétaire peut retirer cet accord à tout moment.

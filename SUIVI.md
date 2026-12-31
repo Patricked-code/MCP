@@ -3,7 +3,7 @@
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
 
 - Les valeurs d'arguments sont contrôlées contre le type déclaré ; un catalogue relu obéit aux mêmes règles que sa construction. Aucune exécution, module non raccordé.
-- `TASK-20261127-002` en cours. **NEXT_ACTION** : revue de ChatGPT, puis décision du propriétaire.
+- `TASK-20261127-002` en cours. **NEXT_ACTION** : confirmation de ChatGPT, puis fusion selon l'autorisation permanente du propriétaire (D11 d'AILM).
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (déployé par #669)
 
