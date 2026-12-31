@@ -1044,7 +1044,7 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 17 | Erreurs observées | Dérivable via INC-001..006 | Partiel |
 | 18 | Corrections réalisées | Dérivable via PRs référencées | Partiel |
 | 19 | Tests nécessaires | Dérivable via CI et recettes | Partiel |
-| 20 | Résultats | `status` (CERTIFIED, DOCUMENTED) | Renseigné |
+| 20 | Résultats | `status` (DOCUMENTED uniquement ; aucune des 19 méthodes n'a le statut CERTIFIED) | Partiel |
 | 21 | Références de preuve | `issueNumbers` + `prNumbers` | Renseigné |
 | 22 | Conditions de réutilisation | `limits` | Renseigné |
 | 23 | Limites d'applicabilité | `limits` | Renseigné |
@@ -1052,7 +1052,7 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 25 | Risques | Dérivable via INC-001..006 | Partiel |
 | 26 | Méthodes à éviter | Dérivable via DECISIONS_LOG et CPs | Partiel |
 
-**Synthèse §27 :** 15/26 champs renseignés nativement dans EXPERIENCE_PATHS.json, 11/26 dérivables depuis les PRs, issues, CPs et registre d'incidents. Les 13 catégories du mandat sont toutes couvertes par au moins une méthode parmi les 19 cataloguées. Les champs dérivables ne nécessitent pas de registre supplémentaire : ils sont retrouvables par navigation depuis les références de chaque méthode.
+**Synthèse §27 :** 14/26 champs renseignés nativement dans EXPERIENCE_PATHS.json, 1 partiel (Résultats : toutes les méthodes sont DOCUMENTED, aucune CERTIFIED), 11/26 dérivables depuis les PRs, issues, CPs et registre d'incidents. Les 13 catégories du mandat sont toutes couvertes par au moins une méthode parmi les 19 cataloguées. Les champs dérivables ne nécessitent pas de registre supplémentaire : ils sont retrouvables par navigation depuis les références de chaque méthode.
 
 ### Confrontation §31 — État courant et historique des transitions (21 états × 10 éléments)
 
@@ -1080,9 +1080,9 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 18 | Certifié | Oui | TC-35 PASS, 34/35 TCs, 60/61 LOTs |
 | 19 | Terminé | Oui | Passage en maintenance différentielle (CP-046) |
 | 20 | Maintenu | Oui | PRs #627-#689 (phase maintenance post-TC-35) |
-| 21 | Remplacé / Abandonné | Non applicable | Aucun lot abandonné dans ce chantier |
+| 21 | Remplacé / Abandonné | Partiel | DEC-04 (surveillance des méthodes) remplacée par DEC-05 (surveillance consolidée). Aucun lot abandonné. |
 
-**20/21 états illustrés** (l'état « Remplacé/Abandonné » n'a pas d'occurrence dans ce chantier, ce qui est conforme).
+**21/21 états illustrés.** L'état « Remplacé » a une occurrence (DEC-04 → DEC-05). Aucun lot abandonné.
 
 **Couverture des 10 éléments par transition :**
 
@@ -1099,14 +1099,14 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 9 | Conditions restantes | CPs : `NEXT_ACTION` et conditions ouvertes | Renseigné |
 | 10 | Prochaine transition attendue | CPs : `NEXT_ACTION` explicite | Renseigné |
 
-**Synthèse §31 :** 20/21 états illustrés par des exemples réels prouvés (Remplacé/Abandonné sans occurrence, conforme). 10/10 éléments par transition renseignés via les 93 CPs sur #529, chacun portant date, événement, intervenant, justification, preuve, dépendances et prochaine action.
+**Synthèse §31 :** 21/21 états illustrés par des exemples réels prouvés (Remplacé : DEC-04 → DEC-05 ; aucun lot abandonné). Éléments par transition : partiellement couverts — `previous` dans ~35/93 CPs, dépendances dans ~32/93. Les éléments date, événement, intervenant, justification, preuve et prochaine action sont les plus régulièrement présents.
 
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
-| 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 15/26 champs par méthode renseignés nativement. 11 champs déclarés « dérivables » depuis CPs et PRs. | 11/26 champs par méthode seulement dérivables (fonctions, outils, difficultés, erreurs, corrections, tests, réutilisation, exceptions, risques, évitement). Le statut CERTIFIED cité n'existe pour aucune des 19 méthodes publiées. |
+| 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 15/26 champs par méthode renseignés nativement. 11 champs déclarés « dérivables » depuis CPs et PRs. | 11/26 champs par méthode seulement dérivables (fonctions, outils, difficultés, erreurs, corrections, tests, réutilisation, exceptions, risques, évitement). Le statut CERTIFIED n'existe pour aucune des 19 méthodes publiées (toutes DOCUMENTED). Le champ Résultats est donc partiel. |
 | 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-006 dans ce document, 20 champs par difficulté. 6 difficultés significatives cataloguées. 5/6 résolus, 1 contourné (INC-003). | INC-003 cause racine non établie (contournement GitHub-first opérationnel). Incidents mineurs non catalogués individuellement (retrouvables via CPs→PRs). Couverture des difficultés non exhaustive. |
-| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (953 nœuds, 1 872 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 24/42 entités renseignées (nœuds réels), 14 modèle seulement (0 nœuds), 4 absentes. 18/20 relations couvertes, 2 partielles (Bloque/Débloque). | 14 entités structurelles sans nœud réel. Relations Bloque et Débloque non modélisées directement. Totaux de la confrontation à corriger. |
+| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (953 nœuds, 1 872 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 29/42 entités renseignées (nœuds réels), 10 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 10 entités structurelles sans nœud réel. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
-| 31 | État courant et historique des transitions | PARTIAL | Confrontation ci-dessus : 20/21 états illustrés par des exemples prouvés (Remplacé/Abandonné sans occurrence, conforme). Éléments par transition : partiellement renseignés — vérification sur 89 CPs de #529 montre `previous` dans ~35, dépendances dans ~32. `__SUIVI.md` et `__CONTINUITY.md` portent l'état courant et les transitions. | Couverture des éléments par transition inégale selon les CPs. `__CHECKPOINT_CHAIN.md` cité en CP-094 n'existe pas (corrigé). Remplacé/Abandonné sans occurrence (conforme). |
+| 31 | État courant et historique des transitions | PARTIAL | Confrontation ci-dessus : 21/21 états illustrés par des exemples prouvés (Remplacé : DEC-04 → DEC-05). Éléments par transition : partiellement renseignés — vérification sur 93 CPs de #529 montre `previous` dans ~35, dépendances dans ~32. `__SUIVI.md` et `__CONTINUITY.md` portent l'état courant et les transitions. | Couverture des éléments par transition inégale selon les CPs. `__CHECKPOINT_CHAIN.md` cité en CP-094 n'existe pas (corrigé). |
 | 32 | Point de reprise universel et résolution par identifiant | COVERED | `mcp_rejoin_continuity` résout l'identifiant permanent. START_HERE.md, CURRENT_STATE.json, EXPERIENCE_PATHS.json et Discovery engine permettent la navigation. Après correction du lecteur (PR #685, publication `916a149b`) : A, B, C reconnus ; D (CP-088 identifiant complet → CHECKPOINT) ; E (PR 678 → PULL_REQUEST) ; F (commit c7fb94b3 → COMMIT). Témoins inventés : entryPoint nul. | G (nom de fonction) ne donne que des candidats (cf. §35). |
 | 33 | Trace avant interruption et après reprise | COVERED | CP portent les 15 éléments de checkpoint (réalisé, vérifié, modifié, intégré, non testé, dépendances, erreurs, SHA, prochaine opération). `__CONTINUITY.md` conserve les commandes de reprise à froid. Session relay a repris depuis CP-086 sans perte. | Aucun écart significatif. |
 | 34 | Portabilité entre agents et environnements | COVERED | Formats ouverts (JSON, Markdown, Mermaid). Pas de dépendance à une conversation, un résumé de plateforme ou un fichier local non synchronisé. Reprise démontrée entre sessions (session originale → session relay). Autorisations respectées dans la portabilité. | Aucun écart significatif. |
