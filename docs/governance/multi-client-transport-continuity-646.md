@@ -37,10 +37,10 @@ This is the existing chantier document extended as a versioned planning projecti
 | A05 | [x] | Complete canonical documentary dossier using existing templates | 14 documents on PR #647 · CP040 |
 | A06 | [x] | Consolidate remaining work into persistent plan | axes A/B below; update in place |
 | A07 | [ ] | Exhaustive test/evidence matrix | Changed test files indexed · requirement coverage pending |
-| A08 | [ ] | Refresh PR description and technical documentation | this document updated; PR description pending |
+| A08 | [x] | Refresh PR description and technical documentation | CP040 · PR title/body verified, dossier and programme linked |
 | A09 | [x] | Index continuity ID in existing canonical index | markdown-inventory.json on branch only · main pending |
 | A10 | [ ] | Attest parent binding | PROJECT_BINDING_NOT_ATTESTED |
-| A11 | [ ] | Connect checkpoint history to native reader | CONTINUITY marker → #646 · integration test pending |
+| A11 | [x] | Connect checkpoint history to native reader | CP041 · CI 52901881265 test 1708, isolated journal · live A12–A16 pending |
 | A12 | [ ] | Expose dossier via native entry | pending |
 | A13 | [ ] | Resolve by ID only | live NOT_FOUND |
 | A14 | [ ] | Resolve documents | live empty |
@@ -116,7 +116,7 @@ Chaque ID est un descendant documentaire de L08, rattaché à WT-MCP-MULTI-CLIEN
 
 | ID | Done | Exigence / opération |
 |---|---|---|
-| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants  — Audit direct dans IMPLEMENTATION_PLAN · consommateurs indirects et données à vérifier |
+| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants  — 10 fichiers relus dans IMPLEMENTATION_PLAN · inventaire des données à vérifier |
 | L08-02 | [ ] | Identifiant unique immuable et création/résolution idempotente |
 | L08-03 | [ ] | Indépendance constitutive agentIdentity: champ obligatoire actuel, migration compatible |
 | L08-04 | [ ] | Séparation principal IAM, client, agent facultatif, transport et session |
@@ -140,4 +140,12 @@ A05/A09/A11: native reader src/tools/missionContinuity.ts uses docs/governance/m
 
 [CP038](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228259511) · [CP039](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228596502) · [Journal courant](https://github.com/Patricked-code/MCP/issues/646). Les cases A05 et A09 concernent la branche de développement. A12–A16 restent ouvertes pour la publication et la vérification effective. Conserver les liens historiques et préciser à chaque ajout si la preuve porte sur du code, un test, un déploiement ou une recette.
 
-NEXT_ACTION_CURRENT: Vérifier la CI et le raccordement documentaire sur branche, compléter L08-01 puis L08-03. Avant intégration, réconcilier main et #647, notamment le rejet des sessions HTTP et les deux inventaires Markdown.
+Historique CP040 — Vérifier la CI et le raccordement documentaire sur branche, compléter L08-01 puis L08-03. Avant intégration, réconcilier main et #647, notamment le rejet des sessions HTTP et les deux inventaires Markdown.
+
+## CP-042 — Audit des sessions et recette documentaire
+
+[CP040](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244251403) · [CP041](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244273932) · [CI de CP041](https://github.com/Patricked-code/MCP/actions/runs/52901881265) · 2 510 tests de sûreté réussis. Le test 1708 vérifie les 14 documents, la sélection du journal #646 simulé et le refus d’autorisation implicite. A11 porte sur ce contrat isolé. A10, A12–A16 exigent des preuves distinctes.
+
+L08-01 reste ouvert pour les données persistées. Une session du périmètre visible dans la liste MCP, active et associée à un agent. Parent et permanence non exposés. Aucune conclusion sur les enregistrements privés. L08-03 doit inclure la visibilité des checkpoints dans currentState et la compatibilité des reçus. Voir les quatre scénarios dans le plan d’implémentation.
+
+NEXT_ACTION_CURRENT: L08-01, qualifier sur copie autorisée les anciennes formes de session et de reçu. L08-03, tester l’ouverture sans agent et la compatibilité des dix consommateurs avant migration. Recontrôler main, CI, revue et liaison projet avant livraison.

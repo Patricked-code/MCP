@@ -115,3 +115,8 @@
 | 78 | [4f0f692bf3](https://github.com/Patricked-code/MCP/commit/4f0f692bf33e5ed3ba880f8b194846614bdc4f9d) | feat(#646): drain admitted MCP callbacks and verify authenticated loopback and restricted STDIO | [CP-037](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8186827558) · SHA cité |
 | 79 | [355f9bf157](https://github.com/Patricked-code/MCP/commit/355f9bf157839c4308c94acb3d7ecd51a7ef9bee) | docs(#646): persist CP038 axes A/B, acceptance checklist and checkpoint index | [CP-038](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228259511) · SHA cité |
 | 80 | [507cc99037](https://github.com/Patricked-code/MCP/commit/507cc99037e66882b49ce6b9bf6f650ae4708ebb) | docs(#646): CP039 cumulative session requirements and native dossier discovery | [CP-039](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8228596502) · SHA cité |
+
+## Suite de l’historique
+
+- [CP040](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244251403) · [dossier, index et essai isolé](https://github.com/Patricked-code/MCP/commit/33d658d2194fcbc3233e7a6547a619700949a018). Les 17 contenus ont été relus sur GitHub.
+- [CP041](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244273932) · [synchronisation de la branche](https://github.com/Patricked-code/MCP/commit/2f6f64844bfe5d4aafcda31e15eac0e02ca098e3) avec main 4996cb4ecf97. 368 chemins Markdown. [CI 52901881265](https://github.com/Patricked-code/MCP/actions/runs/52901881265). Voir le journal #646 pour le verdict de chaque révision.
