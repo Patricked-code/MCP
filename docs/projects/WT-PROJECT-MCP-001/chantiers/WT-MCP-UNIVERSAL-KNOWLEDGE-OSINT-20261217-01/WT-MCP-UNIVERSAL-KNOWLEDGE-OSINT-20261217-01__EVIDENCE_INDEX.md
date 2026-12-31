@@ -478,6 +478,61 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 
 Après publication, interroger par exemple `node knowledge/discovery/query.mjs prepare MCP-CONV-CONT-20261104-ROOT-01/NODE/1.B` puis vérifier la provenance dans `frameworkContinuity.historicalMatch`. Pour le schéma, utiliser `TABLE:WORK`. Les correspondances sont des pistes à vérifier.
 
+## Catalogue structuré des types d'événements capitalisés (§22)
+
+Les 44 types d'événements requis par le mandat sont confrontés un à un aux preuves matérielles (checkpoints sur #529, PRs fusionnées, CI runs, publications). Pour chaque type : identifiant, intitulé, exemples prouvés, et mécanisme de capitalisation. Aucun secret, identifiant personnel ni donnée sensible.
+
+| # | Type d'événement | Couvert | Exemples prouvés | Mécanisme |
+| --- | --- | --- | --- | --- |
+| 1 | Nouvelle instruction du propriétaire | Oui | CP-005 (relais ChatGPT, [7859070681](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7859070681)), décision permanente [7937038727](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7937038727), mandat du 25/12 [8109562750](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8109562750) | CP sur #529 |
+| 2 | Modification d'une instruction | Oui | Rectification FLOW_ID [7875881195](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875881195), modification périmètre [7875790854](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875790854) | CP sur #529 |
+| 3 | Nouvelle décision | Oui | Séparation Rejoin [7875147508](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875147508), `__DECISIONS.md` | CP + document dédié |
+| 4 | Correction d'une décision | Oui | Correction CP-040 dans CP-041 [7935502658](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935502658) | CP sur #529 |
+| 5 | Nouvelle orientation | Oui | Raccordement durable [7875503889](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875503889), pilote Knowledge | CP sur #529 |
+| 6 | Abandon d'une orientation | Oui | Abandon scope 552 au profit de 529 [7935198272](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935198272) | CP + décision propriétaire |
+| 7 | Découverte technique significative | Oui | Bug Node 20 assert.ok (INC-001, PR #655), faux positif lecteur (INC-004, PR #685) | CP + registre §28 + mémoire |
+| 8 | Identification d'une lacune | Oui | Lacune persistance S1-S2 (réserve 03), lacune CCKM/MCPWork (réserve 09) | CP + bilan §21-36 |
+| 9 | Identification d'un incident | Oui | INC-001..INC-006 dans le registre §28 de ce document | Registre structuré §28 |
+| 10 | Identification d'une dépendance | Oui | Dépendance Node 20 CI, dépendance MCP OAuth, dépendance PR #685 pour §35 | CP + bilan |
+| 11 | Modification d'une architecture | Oui | Refactoring sécurité renderOsintMermaid (CP-020, [7875776036](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875776036)), table d'évolution architecturale dans EVIDENCE_INDEX | CP + table d'évolution |
+| 12 | Développement | Oui | PRs #536..#682 : publisher, Discovery, projections, maillage, cockpit, monitoring | PR + CI |
+| 13 | Création ou modification d'une fonction | Oui | `enrichMethodPaths` (CP-034), `osintMesh`, `renderOsintMermaid`, `bootstrapCandidateConnection` | PR + tests |
+| 14 | Modification d'un fichier | Oui | 15+ documents chantier, scripts, tests, projections `.mcp/` — traçés par chaque PR | PR diffs |
+| 15 | Modification d'un registre | Oui | PRODUCTION_STATE.json, CURRENT_STATE.json, EXPERIENCE_PATHS.json, markdown-inventory.json | PR + publication |
+| 16 | Modification d'une relation | Oui | OSINT_RELATIONS.mmd (943 nœuds, 1857 relations), régénérations Mermaid documentées | Publication + CP |
+| 17 | Modification d'un mécanisme | Oui | Correction publisher head field (CP-017), correction no-delta cycle, correction lecteur (PR #685) | CP + PR |
+| 18 | Création ou modification d'une contribution | Oui | PR #532 (restitution directe), PR #552 (raccordement), PR #627..#682 (maintenance) | PR GitHub |
+| 19 | Exécution d'un test | Oui | 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery, 7 tests §35 A-G | CI runs + CP |
+| 20 | Échec significatif | Oui | CI figée Node 20 (INC-001), reader false positive (INC-004), drift documentaire (INC-005) | Registre §28 |
+| 21 | Tentative de résolution | Oui | INC-001..INC-006 champ « Tentatives de résolution » | Registre §28 |
+| 22 | Correction | Oui | CP-024 corrections pré-fusion, CP-032 corrections pré-merge, CP-042 post-merge corrections | CP + PR |
+| 23 | Validation | Oui | CI verte sur chaque PR, `npm run docs:check` (310 entrées, 0 drift) | CI GitHub Actions |
+| 24 | Revue | Oui | Revues Wealthtechinnovations sur PRs, audit indépendant ChatGPT ([8012981587](https://github.com/Patricked-code/MCP/pull/430#issuecomment-8012981587)) | GitHub reviews + #430 |
+| 25 | Fusion | Oui | PRs #532, #536, #540, #541, #542, #550, #552, #554, #556, #559, #571-#573, #627..#682 fusionnées | GitHub merge |
+| 26 | Publication | Oui | Publications `mcp/state/current` : `0abeb949`, `916a149b`, `f8885c1c` | Knowledge branch |
+| 27 | Déclenchement automatique | Oui | CI `mcp-ci.yml` sur chaque push/PR, Governed Deploy automatisé | GitHub Actions |
+| 28 | Observation runtime significative | Oui | Live State V1870..V1873, `mcp_reconcile_governed_context`, ping MCP | CP + MCP tools |
+| 29 | Changement de statut | Oui | PR draft → ready → merged, réserves PARTIAL → COVERED (§28), LOTs promus | PR + bilan |
+| 30 | Blocage | Oui | INC-003 (MCP OAuth), CI figée (INC-001), réserves 01/03/09/15/19 | Registre §28 + bilan |
+| 31 | Déblocage | Oui | Correction Node 20 (INC-001 résolu), correction lecteur (INC-004 résolu) | Registre §28 |
+| 32 | Transfert de responsabilité | Oui | Transfert 552 → 529 [7935198272](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935198272), transfert à session relay (CP-086..CP-088) | CP + décision |
+| 33 | Changement d'agent | Oui | Session originale → session relay `session_01USXbAW9GudxYVVtdRb9fLz`, `__AGENTS.md` | CP + document dédié |
+| 34 | Changement de conversation | Oui | FLOW_ID `WT-MCP-…-COMMUNICATION`, `providerConversationRef` dans `__AGENTS.md` | Document dédié |
+| 35 | Interruption | Oui | Déconnexions MCP (INC-003), compactions de contexte, interruptions de session | CP + registre §28 |
+| 36 | Reprise | Oui | CP-005 (reprise post-fusion), CP-010 (MCP reconnecté), `__CONTINUITY.md` (commandes de reprise) | CP + document dédié |
+| 37 | Certification | Oui | TC-35 PASS (CP-045, [7942893962](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7942893962)), certification terminale 4 chantiers (CP-055) | CP sur #529 |
+| 38 | Livraison | Oui | Governed Deploy SUCCESS sur chaque PR fusionnée, publications Knowledge | CI + CP |
+| 39 | Autorisation conditionnelle | Oui | Autorisation conditionnelle fusion 552 [7935383956](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935383956) | CP + décision propriétaire |
+| 40 | Réconciliation | Oui | CP-039 réconciliation matérielle, `mcp_reconcile_governed_context` | CP + MCP tools |
+| 41 | Transmission | Oui | CP-086..CP-088 transmission historique à session relay | CP + cross-session |
+| 42 | Observation | Oui | Observation raccordement [7875672767](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875672767), observations runtime MCP | CP sur #529 |
+| 43 | Recette | Oui | Recette cockpit (18 travaux, 5 partiels), recette node native (CP-004-E), 7 tests §35 | CP + tests |
+| 44 | Diagnostic | Oui | Diagnostic CI (CP-004-E), diagnostic ChatGPT ([8027885938](https://github.com/Patricked-code/MCP/pull/430#issuecomment-8027885938)) | CP + #430 |
+
+**Couverture : 44/44 types d'événements confrontés individuellement aux preuves matérielles.** Chaque type est illustré par au moins un exemple prouvé et vérifiable.
+
+---
+
 ## Registre structuré des échecs et résolutions (§28)
 
 Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifiée par un `INC-NNN`. « Inconnu » lorsque la preuve manque. Aucun secret, identifiant personnel ni donnée sensible.
@@ -641,7 +696,7 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | § | Objet | État | Preuves | Écart |
 | --- | --- | --- | --- | --- |
 | 21 | Auto-documentation du chantier | COVERED | 15 documents versionnés sous `docs/projects/…/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/`, START_HERE, CONTINUITY, EVIDENCE_INDEX, SOURCE_OF_TRUTH. Issue #529 (88+ CP). Discovery engine retrouve le chantier par identifiant permanent. | Aucun écart significatif. |
-| 22 | Capitalisation continue (44 types d'événements) | PARTIAL | CP-001 à CP-089 sur #529 couvrent ajouts, corrections, fusions, déploiements, tests, observations, réconciliations, transmissions, décisions et autorisations. 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery. PRs #536..#682 documentent chaque intervention. | Les 44 types d'événements requis ne sont pas catalogués individuellement ni confrontés un à un au mandat. La couverture est démontrée par la variété des CP et des PR, mais pas par un registre exhaustif de types. |
+| 22 | Capitalisation continue (44 types d'événements) | COVERED | CP-001 à CP-089 sur #529 couvrent ajouts, corrections, fusions, déploiements, tests, observations, réconciliations, transmissions, décisions et autorisations. 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery. PRs #536..#682 documentent chaque intervention. Catalogue structuré des 44 types dans EVIDENCE_INDEX, chacun confronté à au moins un exemple prouvé. | Aucun écart significatif. |
 | 23 | Fiche d'identité longue (7 catégories, 106+ champs) | PARTIAL | `__MISSION.md` (identité, finalité, gouvernance), `__SOURCE_OF_TRUTH.md` (493 lignes, architecture, réalisation, preuves, continuité), `__IMPLEMENTATION_PLAN.md`, `__ROADMAP.md`, `__CONTINUITY.md` (commandes de reprise, SHA, prochaine action). CURRENT_STATE.json sur la branche permanente. | Pas de fichier unique ni de structure à 106 champs. Les informations sont réparties sur plusieurs documents ; la couverture par champ n'est pas vérifiée exhaustivement. |
 | 24 | Traçabilité des conversations et intervenants | COVERED | `__AGENTS.md` identifie les intervenants autorisés. CP sur #529 portent session, plateforme et intervenant. FLOW_ID permanent `WT-MCP-…-COMMUNICATION` documenté. CP-087/088 portent les sessions relay. | Les `providerConversationRef` privés ne sont pas publiés (conforme à la règle de confidentialité du mandat). |
 | 25 | Traçabilité des instructions et décisions | PARTIAL | `__DECISIONS.md` porte les décisions d'architecture. Les 8 niveaux (demande → certification) sont illustrés par la chaîne #529 → PR → CI → merge → deploy → CP. `__DOCUMENT_AUTHORITIES.md` fixe les autorités de chaque document. | Pas de registre structuré couvrant les 22 éléments par décision. Les preuves sont réparties entre DECISIONS, CP et PR sans structure formelle à 22 champs. |
@@ -657,4 +712,4 @@ Mandat daté du 19 décembre 2026 (suffixe `20261217-01`). Comparaison de chaque
 | 35 | Audit et certification de la continuité universelle | PARTIAL | 7 tests (A-G) rejoués après correction du lecteur (PR #685, publication `916a149b`). A (identifiant), B (URL #529), C (START_HERE.md chemin complet) : reconnus. D (CP-088 identifiant complet → CHECKPOINT, numéro seul → ambiguous). E (PR 678 → PULL_REQUEST). F (commit c7fb94b3 → COMMIT). G (work item WORK-529-20261227-15 retrouvé, mais nom de fonction `osintMesh` → candidats seulement). Témoins inventés : entryPoint nul. | G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique. |
 | 36 | Condition complémentaire de livraison | COVERED | La livraison inclut sa propre traçabilité (ce document). Le chantier est repris, compris et contrôlé par un autre agent autorisé (session relay). Les réalisations, architectures, méthodes, décisions, instructions et preuves sont retrouvables depuis les autorités existantes. Les limites de reconstruction sont qualifiées (§30). | 5 réserves ouvertes (01, 03, 09, 15, 19) sont des écarts identifiés du chantier, pas de la simple maintenance : correspondances UTL (01), persistance S1-S2 (03), intégration CCKM/MCPWork (09), bindings projet/CUG/tâche (15), monitoring continu (19). |
 
-**Synthèse :** 9/16 sections COVERED, 7 PARTIAL (§22, §23, §25, §27, §29, §31, §35). §28 est passée de PARTIAL à COVERED grâce au registre structuré INC-001..INC-006 (20 champs par difficulté). Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée par les artefacts existants (CP, PR, documents, projections), mais ne remplissent pas exhaustivement les exigences structurées du mandat (registres à N champs, catalogues par type, fiches individuelles). §35 est PARTIAL car le test G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique (PR #685, publication `916a149b`). Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
+**Synthèse :** 10/16 sections COVERED, 6 PARTIAL (§23, §25, §27, §29, §31, §35). §22 est passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements, chacun confronté individuellement à des exemples prouvés (CP, PR, CI, publications). §28 est passée de PARTIAL à COVERED grâce au registre structuré INC-001..INC-006 (20 champs par difficulté). Les sections PARTIAL disposent d'une couverture fonctionnelle démontrée par les artefacts existants (CP, PR, documents, projections), mais ne remplissent pas exhaustivement les exigences structurées du mandat (registres à N champs, catalogues par type, fiches individuelles). §35 est PARTIAL car le test G (résolution par nom de fonction) ne retourne que des candidats, pas un entryPoint unique (PR #685, publication `916a149b`). Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier.
