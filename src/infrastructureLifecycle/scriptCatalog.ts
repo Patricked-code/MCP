@@ -22,7 +22,7 @@ export type ScriptArgument = z.infer<typeof ScriptArgumentSchema>;
 export const ScriptCandidateEntrySchema = z.object({
   id: z.string().min(1).max(80).regex(/^[A-Za-z0-9_-]+$/),
   revision: z.string().regex(sha40),
-  sourcePath: z.string().regex(safePath),
+  sourcePath: z.string().regex(safePath).refine(p => p.split('/').every(x => safeSegment.test(x))),
   sha256: z.string().regex(sha256Re),
   bytes: z.number().int().min(1).max(256 * 1024),
   operation: z.string().min(1).max(40),
@@ -154,9 +154,15 @@ export function validateCatalog(raw: unknown): { valid: true; catalog: ScriptCat
   const digest = computeCatalogDigest(parsed.data.entries);
   if (digest !== parsed.data.catalogDigest) return { valid: false, reason: 'CATALOG_DIGEST_MISMATCH' };
   const ids = new Set<string>();
+  const sources = new Set<string>();
   for (const e of parsed.data.entries) {
     if (ids.has(e.id)) return { valid: false, reason: `DUPLICATE_ID: ${e.id}` };
     ids.add(e.id);
+    const source = `${e.revision}:${e.sourcePath}`;
+    if (sources.has(source)) return { valid: false, reason: `DUPLICATE_REVISION_PATH: ${e.id}` };
+    sources.add(source);
+    const argCheck = validateScriptArguments(e.arguments);
+    if (!argCheck.valid) return argCheck;
     if (e.effectAuthorized !== false || e.executionAuthorized !== false)
       return { valid: false, reason: 'AUTHORIZATION_INVARIANT_VIOLATED' };
   }
@@ -177,4 +183,44 @@ export async function catalogVerifiedScript(
   const checked = await validateMaintenanceScriptRevision(candidate, read, syntax);
   if (checked.status !== 'SOURCE_VERIFIED') return { ok: false, reason: checked.reason };
   return createScriptCandidateEntry(id, checked, operation, args, checked.bytes, true, true, now);
+}
+
+export type ScriptArgumentValue = string | number | boolean;
+export type ScriptArgumentBinding =
+  | { ok: true; values: Record<string, ScriptArgumentValue>; executionAuthorized: false }
+  | { ok: false; reason: string };
+
+const plainText = (value: unknown): value is string =>
+  typeof value === 'string' && value.length >= 1 && value.length <= 1000 && !/[\u0000-\u001f\u007f]/.test(value);
+const matchesType: Record<ScriptArgument['type'], (value: unknown) => boolean> = {
+  string: plainText,
+  integer: value => Number.isSafeInteger(value),
+  boolean: value => typeof value === 'boolean',
+  path: value => plainText(value) && value.startsWith('/') &&
+    value.slice(1).split('/').every(segment => segment !== '' && segment !== '.' && segment !== '..')
+};
+
+/** Checks argument values against the types declared in a verified catalog entry.
+ * Nothing is converted, executed or authorized. Refusals never repeat a value
+ * or an undeclared name, because either could be private. */
+export function bindScriptArguments(entry: ScriptCandidateEntry, values: unknown): ScriptArgumentBinding {
+  if (!entry.sourceVerified || !entry.syntaxVerified) return { ok: false, reason: 'CANDIDATE_NOT_VERIFIED' };
+  if (values === null || typeof values !== 'object' || Array.isArray(values))
+    return { ok: false, reason: 'ARGUMENT_VALUES_INVALID' };
+  const given = new Map<string, unknown>(Object.entries(values));
+  if ([...given.keys()].some(name => !entry.arguments.some(arg => arg.name === name)))
+    return { ok: false, reason: 'UNDECLARED_ARGUMENT' };
+  const bound: Record<string, ScriptArgumentValue> = {};
+  for (const arg of entry.arguments) {
+    // No interpreter exists for this free-text rule yet: refuse rather than ignore it.
+    if (arg.validation !== undefined) return { ok: false, reason: `VALIDATION_RULE_NOT_SUPPORTED: ${arg.name}` };
+    const value = given.get(arg.name);
+    if (value === undefined) {
+      if (arg.required) return { ok: false, reason: `MISSING_ARGUMENT: ${arg.name}` };
+      continue;
+    }
+    if (!matchesType[arg.type](value)) return { ok: false, reason: `INVALID_ARGUMENT: ${arg.name}` };
+    bound[arg.name] = value as ScriptArgumentValue;
+  }
+  return { ok: true, values: bound, executionAuthorized: false };
 }
