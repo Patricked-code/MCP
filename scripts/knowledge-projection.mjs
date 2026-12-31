@@ -260,6 +260,15 @@ export function linkJournalCheckpoints(exp,comments){
   const {id,evidence,recordedAt}=derived.at(-1),resume=exp.framework.identityAndTracking?.resume;
   if(resume)resume.latestJournalCheckpoint={id,evidence,recordedAt,status:kind};
 }
+// Merged pull requests whose title names the chantier. Numbers and commits only, no text is copied.
+export function linkDeliveries(exp,prs){
+  const continuity=exp?.framework?.continuity,root=exp?.framework?.continuityId;
+  if(!continuity||exp.framework.authorityIssue!==529||!Array.isArray(prs))return;
+  const deliveries=prs.filter(p=>Number.isSafeInteger(p?.number)&&p.merged_at&&SHA.test(p.merge_commit_sha)&&typeof p.title==='string'&&
+    (/#529(?!\d)|\bosint\b/i.test(p.title)||p.title.includes(root))).sort((x,y)=>x.number-y.number)
+    .map(p=>({pr:p.number,mergeCommit:p.merge_commit_sha,url:'https://github.com/'+REPO+'/pull/'+p.number,basis:'MERGED_TITLE_REFERENCE'}));
+  if(deliveries.length)continuity.deliveries=deliveries;
+}
 export const TECHNICAL_SNAPSHOT_NOTICE='> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.\n\n';
 // Refresh the register views inside the guide. Written text stays; a missing section leaves the guide untouched.
 export function mergeOsintRelations(existing,map){
@@ -611,7 +620,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);linkJournalCheckpoints(enriched,await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);linkJournalCheckpoints(enriched,await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;}));linkDeliveries(enriched,await list('/pulls?state=closed&sort=created&direction=asc',p=>p.number).catch(e=>{console.error('OSINT_DELIVERIES_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
