@@ -31,8 +31,8 @@
 | 09 | Empreintes de contrat de #514 et du catalogue publié | 170 identiques, 2 modifiées, 8 sans référence, 66 postérieures | Sans raccordement privé à #555 |
 | 10, 11 | Catalogue servi et publié au commit 8d95004e | 246 contrats identiques | Relevé ponctuel |
 | 15 | GitRegistry, empreinte 811c0d65835f31976616ea8d5742223da2706859489cfdf0e1478c5e40efc8fa | Aucune fiche pour WT-PROJECT-MCP-001 | Réserve maintenue |
-| 15 | [Rejoin en production](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8238968099) | TASK-20261227-001 listée | Constat déclaré dans un commentaire #529, non rejoué par cette session |
-| 19 | [Passage planifié](https://github.com/Patricked-code/MCP/actions/runs/52867120528) | Réussi | Un seul passage |
+| 15 | [Rejoin en production](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8238968099) | 14 documents, 18 travaux, TASK-20261227-001 listée. projectBindingEvidence rend PROJECT_RECORD_MISSING sur le commit bf384be7. Appels directs, [CP-082](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8239717817) | Références déclarées, aucune réserve levée |
+| 19 | [Passage planifié](https://github.com/Patricked-code/MCP/actions/runs/52867120528) | Réussi. Publications de 8d95004e et bf384be7 comparées : 32 travaux, aucune perte, aucun doublon | Un seul passage planifié |
 
 ### Sept blobs confrontés aux têtes du 30 décembre
 
