@@ -492,7 +492,7 @@ Les 44 types d'événements requis par le mandat sont confrontés un à un aux p
 | 6 | Abandon d'une orientation | Oui | Abandon scope 552 au profit de 529 [7935198272](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935198272) | CP + décision propriétaire |
 | 7 | Découverte technique significative | Oui | Bug Node 20 assert.ok (INC-001, PR #655), faux positif lecteur (INC-004, PR #685) | CP + registre §28 + mémoire |
 | 8 | Identification d'une lacune | Oui | Lacune persistance S1-S2 (réserve 03), lacune CCKM/MCPWork (réserve 09) | CP + bilan §21-36 |
-| 9 | Identification d'un incident | Oui | INC-001..INC-006 dans le registre §28 de ce document | Registre structuré §28 |
+| 9 | Identification d'un incident | Oui | INC-001..INC-016 dans le registre §28 de ce document | Registre structuré §28 |
 | 10 | Identification d'une dépendance | Oui | Dépendance Node 20 CI, dépendance MCP OAuth, dépendance PR #685 pour §35 | CP + bilan |
 | 11 | Modification d'une architecture | Oui | Refactoring sécurité renderOsintMermaid (CP-020, [7875776036](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875776036)), table d'évolution architecturale dans EVIDENCE_INDEX | CP + table d'évolution |
 | 12 | Développement | Oui | PRs #536..#682 : publisher, Discovery, projections, maillage, cockpit, monitoring | PR + CI |
@@ -504,7 +504,7 @@ Les 44 types d'événements requis par le mandat sont confrontés un à un aux p
 | 18 | Création ou modification d'une contribution | Oui | PR #532 (restitution directe), PR #552 (raccordement), PR #627..#682 (maintenance) | PR GitHub |
 | 19 | Exécution d'un test | Oui | 77 tests exploitation-recipes, 79 tests publisher, 40 tests Discovery, 7 tests §35 A-G | CI runs + CP |
 | 20 | Échec significatif | Oui | CI figée Node 20 (INC-001), reader false positive (INC-004), drift documentaire (INC-005) | Registre §28 |
-| 21 | Tentative de résolution | Oui | INC-001..INC-006 champ « Tentatives de résolution » | Registre §28 |
+| 21 | Tentative de résolution | Oui | INC-001..INC-016 champ « Tentatives de résolution » | Registre §28 |
 | 22 | Correction | Oui | CP-024 corrections pré-fusion, CP-032 corrections pré-merge, CP-042 post-merge corrections | CP + PR |
 | 23 | Validation | Oui | CI verte sur chaque PR, `npm run docs:check` (310 entrées, 0 drift) | CI GitHub Actions |
 | 24 | Revue | Oui | Revues Wealthtechinnovations sur PRs, audit indépendant ChatGPT ([8012981587](https://github.com/Patricked-code/MCP/pull/430#issuecomment-8012981587)) | GitHub reviews + #430 |
@@ -537,7 +537,7 @@ Les 44 types d'événements requis par le mandat sont confrontés un à un aux p
 
 ### Entités requises par le mandat (42) confrontées au modèle ER et au graphe matérialisé
 
-Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables logiques), `OSINT_RELATIONS.mmd` (953 nœuds, 1872 relations), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current`.
+Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables logiques), `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, source db8346d3), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current`.
 
 Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans le graphe (nœud cité). **Modèle seulement** = table ER définie mais aucun nœud réel ou nœuds sans les champs requis. **Absent** = ni table ER dédiée ni nœuds réels.
 
@@ -553,7 +553,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
 | 9 | Tâche | Renseigné | `WORK` (ER, sous-type task) | 32 nœuds `WORK-*` | Pas de champ `scope`/`claim` dans ER |
 | 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | 0 nœuds dédiés activité | Pas de champ `activityType` dans ER |
-| 11 | Opération | Modèle seulement | `CHANGE` (ER, 7 champs) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 11 | Opération | Registre seulement | `CHANGE` (ER, 7 champs) | 8 instances CHANGE-01 à CHANGE-08 dans `meshContract.changes` de `EXPERIENCE_PATHS.json`, champ `operation`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
 | 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
 | 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
 | 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
@@ -563,30 +563,30 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 18 | Conversation | Renseigné | `MESSAGE` + `PROMPT` (ER) | 13 MSG + 1 PROMPT | Pas de champ `conversation_ref` dans ER |
 | 19 | Intervenant | Modèle seulement | Attributs sur entités | 0 nœuds dédiés | Pas d'entité INTERVENANT ; auteur porté par attribut |
 | 20 | Méthode | Renseigné | `METHOD` (ER, 5 champs) | 19 nœuds `METHOD:*` | Pas de champ `attested` dans ER |
-| 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | 0 nœuds `MESH_ENTITY-*` | MESH_ENTITY défini, non peuplé |
+| 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | Absent comme instance. Thèmes voisins : STATE-02, axe STRUCTURE, entrée `ARCHITECTURE_INDEX.json` | Un thème n’est pas une instance |
 | 22 | Composant | Renseigné | `SOURCE` (ER, 3 champs) | 87 nœuds `SOURCE:*` | — |
 | 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
 | 24 | Fichier | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Maillage technique indexe 1194 fichiers |
 | 25 | Fonction | Renseigné | `MESH_ENTITY` (ER) + maillage technique | 0 nœuds ER, 20 125 dans maillage | Maillage technique, pas pilotage |
-| 26 | Modification | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 26 | Modification | Registre seulement | `CHANGE` (ER) | Mêmes 8 instances, avec `beforeRef` et `afterRef`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
 | 27 | Branche | Renseigné | Attribut `branch` sur `CHANTIER` | Maillage technique : 431 branches | Attribut, pas d'entité dédiée |
 | 28 | Commit | Renseigné | `COMMIT` (ER, 3 champs : sha, checkpoint_id, url) | 46 nœuds `COMMIT-*` | Pas de champ `author`/`message` dans ER |
 | 29 | Pull Request | Renseigné | `PULL_REQUEST` (ER, 3 champs) | 60 nœuds `PR-*` | — |
-| 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | 0 nœuds dédiés | Pas de champ `reviewers` dans ER ; reviews dans GITHUB_WORK_INDEX |
+| 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | Absent comme instance. Thèmes voisins : LOT-05, WORK-06 | Revues dans GITHUB_WORK_INDEX |
 | 31 | Test | Renseigné | Maillage technique | 0 nœuds ER, maillage : 319 tests | Maillage technique, pas pilotage |
 | 32 | Résultat | Renseigné | `STATE` (ER, 3 champs) | 24 nœuds `STATE-*` | — |
-| 33 | Incident | Absent | Registre INC-001..INC-006 (§28) | 0 nœuds ER | Pas de table ER dédiée ; registre documentaire |
-| 34 | Correction | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Pas de nœud de correction peuplé |
-| 35 | Intégration | Absent | Merge + Governed Deploy | 0 nœuds ER | Pas de table ni nœud d'intégration ; tracé par PR merge |
-| 36 | Publication | Absent | Knowledge Publication workflow | 0 nœuds ER | Pas de table ni nœud de publication |
-| 37 | Observation | Modèle seulement | `OBSERVATION` (ER, 6 champs) | 0 nœuds `OBS-*` | Table définie, aucun nœud peuplé |
+| 33 | Incident | Absent | Registre INC-001..INC-016 (§28) | Absent comme instance. Thèmes voisins : STATE-23, FAMILY-07, LOT-11 | Pas de table ER dédiée. Registre documentaire |
+| 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instance : aucun des 8 CHANGE ne décrit une correction de défaut. Thèmes voisins : FAMILY-06, LOT-11 | Pas de nœud de correction peuplé |
+| 35 | Intégration | Absent | Merge + Governed Deploy | Absent comme instance. Thèmes voisins : axe INTEGRATION, LOT-09, FAMILY-20 | Tracé par la fusion des PR |
+| 36 | Publication | Absent | Knowledge Publication workflow | Absent comme instance. Le workflow figure comme source | Pas de table ni nœud de publication |
+| 37 | Observation | Registre seulement | `OBSERVATION` (ER, 6 champs) | 27 instances OBS-* dans `meshContract.observations` de `EXPERIENCE_PATHS.json`. 0 nœud dans le graphe | Instances non tracées dans le graphe |
 | 38 | Preuve | Renseigné | `EVIDENCE` (ER, 3 champs) | 233 nœuds `EVIDENCE:*` | — |
 | 39 | Checkpoint | Renseigné | `CHECKPOINT` (ER, 8 champs : checkpoint_id, chantier_id, previous, source_commit, branch_after, evidence, recorded_at, event) | 113 nœuds `CP-*` | Champs nommés `source_commit`/`event`, pas `head_sha`/`next_action` |
 | 40 | Travail restant | Renseigné | `WORK` (ER, status filtré) | 32 nœuds `WORK-*` | — |
-| 41 | Action suivante | Modèle seulement | Attribut `event` sur `CHECKPOINT` | 0 nœuds dédiés | Champ `event` dans ER, pas `next_action` ; pas d'entité dédiée |
+| 41 | Action suivante | Registre seulement | `nextAction` sur les 32 travaux, `event` sur `CHECKPOINT` | 1 relation `prochaine_action` vers TC-35-TERMINAL-CERTIFICATION, dont le statut est HISTORICAL | Pas d’entité dédiée. La relation pointe vers une étape historique, pas vers l’action courante de `__SUIVI.md` |
 | 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
 
-**Résultat : 29/42 renseignés, 10/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
+**Résultat : 29/42 renseignés, 4/42 dans le registre seulement (opération, modification, observation, action suivante), 6/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Les numéros de nœud `N…` changent à chaque publication : citer l’identifiant. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
@@ -772,6 +772,256 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Mesures préventives | Vérification systématique de confidentialité avant commit de documents d'identité de chantier |
 | État actuel | Résolu sur `main` |
 | Références | [#668](https://github.com/Patricked-code/MCP/pull/668) |
+
+### INC-007 — Documents de connaissance non classés, contrôle documentaire en échec
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-007 |
+| Date de détection | 2026-12-17 |
+| Contexte | Branche de connaissance `mcp/state/current` |
+| Opération concernée | `Docs check` de la CI |
+| Symptôme | Contrôle en échec, étapes suivantes ignorées |
+| Erreur constatée | `markdown_inventory_drift` et `markdown_count_drift` : 296 fichiers déclarés, 303 réels |
+| Source de preuve | [7796309965](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7796309965), [7797874257](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797874257) |
+| Impact | Aucune certification possible par la CI sur la branche |
+| Hypothèses documentées | Inconnu |
+| Cause établie | `classifyMarkdownPath` ne reconnaissait pas `knowledge/`, et le générateur refuse les fichiers non classés |
+| Tentatives de résolution | Lecture des journaux, puis PR de validation séparée |
+| Résultats des tentatives | 296 catégories préservées, inventaire de 303 exact |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Classer les sept fichiers et régénérer l’inventaire |
+| Correction effectuée | [#530](https://github.com/Patricked-code/MCP/pull/530) |
+| Validation | [7797989925](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7797989925) : inconnus toujours refusés |
+| Conditions de réapparition | Nouveau Markdown sans classement |
+| Mesures préventives | Test ciblé ajouté par la PR |
+| État actuel | Résolu |
+| Références | [#530](https://github.com/Patricked-code/MCP/pull/530) |
+
+### INC-008 — WORK_CONTEXT absent de la publication automatique
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-008 |
+| Date de détection | 2026-12-19 |
+| Contexte | Publication de la connaissance |
+| Opération concernée | `buildBundle()` de `scripts/knowledge-projection.mjs` |
+| Symptôme | Champs dépassés dès que `main` avance |
+| Erreur constatée | `WORK_CONTEXT.json` conservé mais jamais régénéré |
+| Source de preuve | [7872079088](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7872079088), [#543](https://github.com/Patricked-code/MCP/pull/543) |
+| Impact | Contexte des PR inexact pour la reprise |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Le publieur produisait `GITHUB_WORK_INDEX` et jamais `WORK_CONTEXT` |
+| Tentatives de résolution | Champ `draft` ajouté aux 48 entrées, puis correction du publieur |
+| Résultats des tentatives | Le correctif des données ne traitait pas la cause |
+| Solutions inefficaces | Corriger seulement les données publiées |
+| Solution retenue | Générer le fichier à chaque publication |
+| Correction effectuée | [#543](https://github.com/Patricked-code/MCP/pull/543) |
+| Validation | [7872337584](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7872337584) : CI réussie |
+| Conditions de réapparition | Fichier publié sans générateur |
+| Mesures préventives | Test de génération ajouté par la PR |
+| État actuel | Résolu |
+| Références | [#543](https://github.com/Patricked-code/MCP/pull/543) |
+
+### INC-009 — Lecteur Discovery et graphe Mermaid en désaccord
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-009 |
+| Date de détection | 2026-12-19 |
+| Contexte | Lecteur publié sur `mcp/state/current` |
+| Opération concernée | `query.test.mjs`, tests 14 et 31 |
+| Symptôme | 30 tests réussis sur 31, puis 29 sur 31 après la fusion de #552 |
+| Erreur constatée | Libellé et statut du checkpoint différents entre le rendu et le lecteur |
+| Source de preuve | [7875594622](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7875594622), [7935846926](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935846926), [7942778423](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7942778423) |
+| Impact | Publication non conforme au lecteur |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Le publieur produisait un libellé dynamique, le lecteur gardait `CP-004` et `TO_DO` en dur |
+| Tentatives de résolution | Quatre correctifs successifs : [#554](https://github.com/Patricked-code/MCP/pull/554), [#556](https://github.com/Patricked-code/MCP/pull/556), [#557](https://github.com/Patricked-code/MCP/pull/557), [#558](https://github.com/Patricked-code/MCP/pull/558) |
+| Résultats des tentatives | #554 : chemin de reprise faux. #556 : statut encore différent. #557 : sans effet si le libellé est déjà corrigé. #558 : corrigé |
+| Solutions inefficaces | #554, #556 et #557 pris seuls |
+| Solution retenue | Remplacer le statut indépendamment du libellé |
+| Correction effectuée | [#558](https://github.com/Patricked-code/MCP/pull/558) |
+| Validation | [7942778423](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7942778423) : #558 fusionnée. [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) : 31 tests sur 31 le 26/12 |
+| Conditions de réapparition | Texte en dur dans le lecteur |
+| Mesures préventives | Simuler la publication puis lancer `query.test.mjs` |
+| État actuel | Résolu |
+| Références | [#554](https://github.com/Patricked-code/MCP/pull/554), [#556](https://github.com/Patricked-code/MCP/pull/556), [#557](https://github.com/Patricked-code/MCP/pull/557), [#558](https://github.com/Patricked-code/MCP/pull/558) |
+
+### INC-010 — Publication bloquée par la taille d’un index
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-010 |
+| Date de détection | 2026-12-26 |
+| Contexte | Publication de la connaissance |
+| Opération concernée | Étape `generate` |
+| Symptôme | Publications en échec |
+| Erreur constatée | `INDEX_DIGEST_INVALID` |
+| Source de preuve | [8085803635](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8085803635), [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) |
+| Impact | Connaissance publiée en retard de 42 commits sur `main` |
+| Hypothèses documentées | Inconnu |
+| Cause établie | La condition confondait la limite de 8 Mio et l’empreinte |
+| Tentatives de résolution | Test en échec d’abord, puis compaction sans perte |
+| Résultats des tentatives | `ARCHITECTURE_INDEX` ramené à 6 231 319 octets |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Compacter seulement les JSON au-dessus de la limite |
+| Correction effectuée | [#613](https://github.com/Patricked-code/MCP/pull/613) |
+| Validation | [8132053515](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515) : publication réussie |
+| Conditions de réapparition | Index compacté qui dépasse encore 8 Mio |
+| Mesures préventives | Limite et contrôle d’empreinte conservés |
+| État actuel | Résolu |
+| Références | [#613](https://github.com/Patricked-code/MCP/pull/613) |
+
+### INC-011 — Empreinte fausse dans le manifeste publié
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-011 |
+| Date de détection | 2026-12-26 |
+| Contexte | Manifeste de `knowledge/` |
+| Opération concernée | Contrôle indépendant des dix empreintes |
+| Symptôme | Neuf empreintes sur dix concordent |
+| Erreur constatée | `TOOL_SOURCE_LINKS.json` différent de son empreinte |
+| Source de preuve | [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) |
+| Impact | Intégrité non vérifiable pour un fichier |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Fichier enrichi après le calcul de son empreinte. Le lecteur ne vérifiait que sept entrées |
+| Tentatives de résolution | Lecteur étendu par #615, contrôle du publieur par #616 |
+| Résultats des tentatives | Neuf sur dix, puis dix sur dix |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Contrôler le manifeste après enrichissement |
+| Correction effectuée | [#616](https://github.com/Patricked-code/MCP/pull/616) |
+| Validation | [8132053515](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515) : dix sur dix |
+| Conditions de réapparition | Enrichissement après calcul de l’empreinte |
+| Mesures préventives | Dix entrées vérifiées par le lecteur |
+| État actuel | Résolu |
+| Références | [#615](https://github.com/Patricked-code/MCP/pull/615), [#616](https://github.com/Patricked-code/MCP/pull/616) |
+
+### INC-012 — Certificat TLS expiré pendant un déploiement
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-012 |
+| Date de détection | 2026-12-28 |
+| Contexte | Governed Deploy après #636 |
+| Opération concernée | Étape 4 du déploiement |
+| Symptôme | Déploiement arrêté, clôture documentaire ignorée |
+| Erreur constatée | curl 60 : certificat expiré |
+| Source de preuve | [8165500266](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165500266) |
+| Impact | Production de #636 non prouvée ce jour-là, connexions MCP refusées |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Certificat expiré. Raison du non-renouvellement inconnue |
+| Tentatives de résolution | Inconnu |
+| Résultats des tentatives | Inconnu |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Rétablissement par l’administration autorisée |
+| Correction effectuée | Inconnu |
+| Validation | [8227500630](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630) : lectures et déploiement réussis le 30/12 |
+| Conditions de réapparition | Inconnu |
+| Mesures préventives | Inconnu |
+| État actuel | Rétabli, cause du non-renouvellement inconnue |
+| Références | [52392942534](https://github.com/Patricked-code/MCP/actions/runs/52392942534) |
+
+### INC-013 — Régression d’affichage du cockpit avant fusion
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-013 |
+| Date de détection | 2026-12-30 |
+| Contexte | Développement de #650 |
+| Opération concernée | Tests du cockpit |
+| Symptôme | Tests initiaux en échec |
+| Erreur constatée | Initialisation CSS et constante dupliquée |
+| Source de preuve | [8227903158](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227903158) |
+| Impact | Aucun en production : corrigé avant fusion |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Constante dupliquée et initialisation CSS |
+| Tentatives de résolution | Deux exécutions de CI |
+| Résultats des tentatives | Suite complète réussie, 2 439 sur 2 439 |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Corriger la PR |
+| Correction effectuée | [#650](https://github.com/Patricked-code/MCP/pull/650) |
+| Validation | [8227903158](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227903158) |
+| Conditions de réapparition | Inconnu |
+| Mesures préventives | Inconnu |
+| État actuel | Résolu |
+| Références | [52792809343](https://github.com/Patricked-code/MCP/actions/runs/52792809343), [#650](https://github.com/Patricked-code/MCP/pull/650) |
+
+### INC-014 — Vues publiées figées
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-014 |
+| Date de détection | 2026-12-31 |
+| Contexte | Vues d’architecture et d’outils |
+| Opération concernée | Publication de la connaissance |
+| Symptôme | 231 modules affichés pour 274 réels |
+| Erreur constatée | Vues inchangées depuis le 17/12 |
+| Source de preuve | [8245306534](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245306534) |
+| Impact | Lecture d’une architecture dépassée |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Le publieur ne régénérait pas ces deux vues |
+| Tentatives de résolution | Fonction `renderCodeViews` |
+| Résultats des tentatives | Rendu identique aux premiers fichiers publiés |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Régénérer les vues à chaque publication |
+| Correction effectuée | [#673](https://github.com/Patricked-code/MCP/pull/673) |
+| Validation | Trois tests ajoutés |
+| Conditions de réapparition | Vue publiée sans générateur |
+| Mesures préventives | Tests de rendu dans la PR |
+| État actuel | Résolu |
+| Références | [#673](https://github.com/Patricked-code/MCP/pull/673) |
+
+### INC-015 — Clôture documentaire en échec à chaque déploiement
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-015 |
+| Date de détection | 2026-12-27 |
+| Contexte | Governed Deploy |
+| Opération concernée | Job `documentary-closure` |
+| Symptôme | Job en échec, déploiement technique réussi |
+| Erreur constatée | `DOCUMENTARY_CLOSURE_BLOCKED` |
+| Source de preuve | [8132053515](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515), [8237596653](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653), [53027146143](https://github.com/Patricked-code/MCP/actions/runs/53027146143) |
+| Impact | Clôture automatique indisponible |
+| Hypothèses documentées | Inconnu |
+| Cause établie | 20 obligations de trois autres chantiers, aucune OSINT. Le workflow exige aussi un état ATTESTED que le script ne produit pas |
+| Tentatives de résolution | Lecture du rapport |
+| Résultats des tentatives | Inconnu |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Inconnu |
+| Correction effectuée | Inconnu |
+| Validation | Inconnu |
+| Conditions de réapparition | Chaque déploiement tant que les obligations restent ouvertes |
+| Mesures préventives | Inconnu |
+| État actuel | Ouvert, hors du périmètre OSINT |
+| Références | [8237596653](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653) |
+
+### INC-016 — Bilan des sections 21 à 36 déclaré complet sans preuve suffisante
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-016 |
+| Date de détection | 2026-12-31 |
+| Contexte | Bilan du mandat complémentaire |
+| Opération concernée | Statuts de `__EVIDENCE_INDEX.md` |
+| Symptôme | 16 sections sur 16 déclarées couvertes |
+| Erreur constatée | Lacunes écrites dans les tableaux eux-mêmes |
+| Source de preuve | [8255078792](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255078792), [8255124474](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255124474) |
+| Impact | Avancement surestimé, corrigé avant fusion |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Présence d’un tableau prise pour une couverture |
+| Tentatives de résolution | Relecture croisée et comparaison aux sources |
+| Résultats des tentatives | Six sections remises en partiel |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Rectifier le bilan et citer une preuve par valeur |
+| Correction effectuée | [8255124474](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255124474), [#691](https://github.com/Patricked-code/MCP/pull/691) |
+| Validation | 10 sections couvertes, 6 partielles |
+| Conditions de réapparition | Statut écrit sans source ouverte |
+| Mesures préventives | Contrôle par script des PR, fichiers et outils cités |
+| État actuel | Résolu |
+| Références | [#691](https://github.com/Patricked-code/MCP/pull/691), [#695](https://github.com/Patricked-code/MCP/pull/695) |
 
 ---
 
@@ -1015,7 +1265,7 @@ Le mandat exige une fiche portant 107 champs en 7 catégories. `__MISSION.md` po
 | 10 | Travaux en cours | `__SUIVI.md` + EVIDENCE_INDEX : 5 sections PARTIAL | Renseigné |
 | 11 | Travaux restants | 5 réserves ouvertes (01, 03, 09, 15, 19) | Renseigné |
 | 12 | Priorités | `__ROADMAP.md` + Program Backlog ordonnancement | Renseigné |
-| 13 | Difficultés | EVIDENCE_INDEX § INC-001..INC-006 (20 champs chacun) | Renseigné |
+| 13 | Difficultés | EVIDENCE_INDEX § INC-001..INC-016 (20 champs chacun) | Renseigné |
 | 14 | Corrections | PRs de correction (#655, #685, #686) traçables | Renseigné |
 | 15 | Décisions techniques | `__DECISIONS.md` : D01, D02, D03, 30/12 | Renseigné |
 | 16 | Vérifications | Tests : 40 Discovery + 57 publisher + 65+ recipes | Renseigné |
@@ -1463,8 +1713,8 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
 | 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 16 champs sur 26 renseignés nativement. Les 10 autres sont détaillés pour chaque méthode : 103 cellules avec preuve, 49 déduites. | 38 cellules sur 190 inconnues. Le statut CERTIFIED n'existe pour aucune des 19 méthodes publiées (HISTORICAL_* pour 15 méthodes, DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED pour 3, CANDIDATE_NOT_CERTIFIED pour 1). Le champ Résultats est donc partiel. |
-| 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-006 dans ce document, 20 champs par difficulté. 6 difficultés significatives cataloguées. 5/6 résolus, 1 contourné (INC-003). | INC-003 cause racine non établie (contournement GitHub-first opérationnel). Incidents mineurs non catalogués individuellement (retrouvables via CPs→PRs). Couverture des difficultés non exhaustive. |
-| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (953 nœuds, 1 872 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 29/42 entités renseignées (nœuds réels), 10 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 10 entités structurelles sans nœud réel. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
+| 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-016 dans ce document, 20 champs par difficulté. 16 difficultés cataloguées : 13 résolues, 1 rétablie, 1 contournée et 1 ouverte. | Causes non établies pour INC-003, INC-005 et le non-renouvellement de INC-012. INC-015 ouvert, hors périmètre. Difficultés recherchées par mots dans les commentaires de #529 : liste non exhaustive. |
+| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 29/42 entités renseignées, 4 dans le registre seulement, 6 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 9 entités sans instance et 4 non tracées dans le graphe. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
 | 31 | État courant et historique des transitions | PARTIAL | Confrontation ci-dessus : 20 états illustrés, 1 partiel. Éléments par transition : partiellement renseignés — recherche par mots sur 89 CPs de #529 le 31/12/2026, checkpoint précédent dans 35, dépendances dans 32. `__SUIVI.md` et `__CONTINUITY.md` portent l'état courant et les transitions. | Couverture des éléments par transition inégale selon les CPs. `__CHECKPOINT_CHAIN.md` cité en CP-094 n'existe pas (corrigé). |
 | 32 | Point de reprise universel et résolution par identifiant | COVERED | `mcp_rejoin_continuity` résout l'identifiant permanent. START_HERE.md, CURRENT_STATE.json, EXPERIENCE_PATHS.json et Discovery engine permettent la navigation. Après correction du lecteur (PR #685, publication `916a149b`) : A, B, C reconnus ; D (CP-088 identifiant complet → CHECKPOINT) ; E (PR 678 → PULL_REQUEST) ; F (commit c7fb94b3 → COMMIT). Témoins inventés : entryPoint nul. | Aucun écart sur les tests A à G (cf. §35). |
@@ -1477,6 +1727,6 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 
 Progressions : §22 passée de PARTIAL à COVERED grâce au catalogue structuré des 44 types d'événements. §35 passée de PARTIAL à COVERED : test G résolu par PR [#686](https://github.com/Patricked-code/MCP/pull/686) (commit `9912810c`, publication `ff8b2255`), 7/7 tests PASS.
 
-Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, 18 rattachées à leur source, inconnus restants → PARTIAL), §27 (19 méthodes, 38 cellules sur 190 inconnues, statut CERTIFIED inexistant → PARTIAL), §28 (6 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (10 entités sans nœud réel, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
+Confrontation tables insérées (CP-093..CP-095) puis corrigées selon la revue relay (CP-096) : §23 (107 champs, 2 partiels + renvois généraux → PARTIAL), §25 (8 niveaux + 22 éléments, 7 décisions confrontées, 18 rattachées à leur source, inconnus restants → PARTIAL), §27 (19 méthodes, 38 cellules sur 190 inconnues, statut CERTIFIED inexistant → PARTIAL), §28 (16 INC catalogués, INC-003 cause inconnue → PARTIAL), §29 (6 entités sans instance, 4 dans le registre seulement, 3 absentes, 4 relations partielles → PARTIAL), §31 (20 états et 1 partiel, checkpoint précédent dans 35/89 CPs, `__CHECKPOINT_CHAIN.md` inexistant → PARTIAL).
 
 Les 5 réserves ouvertes (01 UTL, 03 persistance S1-S2, 09 CCKM/MCPWork, 15 bindings projet/CUG/tâche, 19 monitoring continu) sont des écarts identifiés du chantier, documentés et tracés.
