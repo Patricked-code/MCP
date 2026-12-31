@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "40fa388f208ad32d048fbe2cc8882ef3323ac386",
-  "sourceTree": "23b1cd86a2e681ac9dd6e5b5e07a6f82a075ad05",
+  "sourceCommit": "177dfe155fae8684f944fe50af37f789fb4640e5",
+  "sourceTree": "2c2e719c140ff68401057bbe1b8fcd61495434e9",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2614,9 +2614,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__CONTINUITY.md",
-      "sha": "6045c9e61a088110bacbff7eb45e6ffbf4a4f141",
+      "sha": "f3922925ed59c7ecd82b7616ebb896a4631f3346",
       "mode": "100644",
-      "size": 5484
+      "size": 7213
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DECISIONS.md",
@@ -2632,9 +2632,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "43ab224d9b1b01f3737893d008d67b85ea879798",
+      "sha": "b43c2b205bbd9a88dc2e32c0ab37af8684f8a486",
       "mode": "100644",
-      "size": 65363
+      "size": 69965
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
@@ -2656,9 +2656,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
-      "sha": "2bab7dbcacc1d4d734fa29bde7f112c9d532c4bd",
+      "sha": "a0965bae65e14cc976a6b325b31070321afa2ff9",
       "mode": "100644",
-      "size": 2370
+      "size": 8505
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__ROADMAP.md",
@@ -2674,9 +2674,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "bc075951db86c5b60b946462bf5967e19e935de2",
+      "sha": "0c6d841b37fd5cf95cc721a32b288b578121b734",
       "mode": "100644",
-      "size": 15571
+      "size": 15614
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",

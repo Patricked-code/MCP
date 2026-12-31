@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "40fa388f208ad32d048fbe2cc8882ef3323ac386",
+  "sourceCommit": "177dfe155fae8684f944fe50af37f789fb4640e5",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -197,7 +197,7 @@
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
       "kind": "CONTINUITY",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__CONTINUITY.md",
-      "sha": "6045c9e61a088110bacbff7eb45e6ffbf4a4f141"
+      "sha": "f3922925ed59c7ecd82b7616ebb896a4631f3346"
     },
     {
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
@@ -215,7 +215,7 @@
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",
       "kind": "MISSION",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
-      "sha": "2bab7dbcacc1d4d734fa29bde7f112c9d532c4bd"
+      "sha": "a0965bae65e14cc976a6b325b31070321afa2ff9"
     },
     {
       "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01",

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "40fa388f208ad32d048fbe2cc8882ef3323ac386",
+  "sourceCommit": "177dfe155fae8684f944fe50af37f789fb4640e5",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-31T00:40:22Z",
+      "updatedAt": "2026-12-31T01:06:54Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4536,6 +4536,33 @@
       "updatedAt": "2026-12-31T00:58:33Z",
       "head": "83da47e0b54fb0d713da4f280c6e14c3405f7261",
       "url": "https://github.com/Patricked-code/MCP/pull/666"
+    },
+    {
+      "number": 667,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T01:06:34Z",
+      "head": "915bfb71468964957b3f1995d1ecf796f84f1b4f",
+      "url": "https://github.com/Patricked-code/MCP/pull/667"
+    },
+    {
+      "number": 668,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T02:07:13Z",
+      "updatedAt": "2026-12-31T02:07:13Z",
+      "head": "cb5f2bae5c986dcb5ea57057ec7a9b533c777bfd",
+      "url": "https://github.com/Patricked-code/MCP/pull/668"
+    },
+    {
+      "number": 669,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T02:07:55Z",
+      "head": "c6abd38ab798da32da3f852bb07748e6e8a7a791",
+      "url": "https://github.com/Patricked-code/MCP/pull/669"
     }
   ],
   "issues": [
@@ -5502,7 +5529,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T00:37:46Z",
+      "updatedAt": "2026-12-31T02:08:10Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5530,7 +5557,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T00:59:11Z",
+      "updatedAt": "2026-12-31T01:49:27Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5689,6 +5716,11 @@
       "protected": false
     },
     {
+      "name": "claude/ailm-backup-store-179868271322236",
+      "sha": "c6abd38ab798da32da3f852bb07748e6e8a7a791",
+      "protected": false
+    },
+    {
       "name": "claude/ailm-deploy-image-identity-179867718111567",
       "sha": "218a775c8f279dbff536a9eca6e8819b162dcd8f",
       "protected": false
@@ -5770,7 +5802,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "a687a7e01a0afb80ae1900a90a14335d87d667f6",
+      "sha": "79b577d44dc81c15e7f10115bcd4266e4b017095",
       "protected": false
     },
     {
@@ -6000,7 +6032,7 @@
     },
     {
       "name": "main",
-      "sha": "40fa388f208ad32d048fbe2cc8882ef3323ac386",
+      "sha": "177dfe155fae8684f944fe50af37f789fb4640e5",
       "protected": true
     },
     {
@@ -7201,6 +7233,11 @@
     {
       "name": "mcp/oauth-log-redaction-20260805",
       "sha": "959144c90520b464a415069dc53ccbbe185ac76b",
+      "protected": false
+    },
+    {
+      "name": "mcp/oauth-refresh-startup-430-20261231",
+      "sha": "915bfb71468964957b3f1995d1ecf796f84f1b4f",
       "protected": false
     },
     {
