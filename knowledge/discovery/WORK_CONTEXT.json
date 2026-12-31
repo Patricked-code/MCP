@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "8d95004edd9aa31072af22f3e1f5b099d8920ad4",
+  "sourceCommit": "fedb39659f279aa14c57a1191d82ad92dd9d1abd",
   "pullRequests": [
     {
       "number": 85,
@@ -437,7 +437,7 @@
       "state": "open",
       "head": "mcp/capability-production-20261202",
       "headSha": "1368c1399476324595a030bc794f88009eca24de",
-      "updatedAt": "2026-12-16T20:13:33Z",
+      "updatedAt": "2026-12-31T00:30:23Z",
       "base": "main",
       "draft": true
     },
@@ -470,16 +470,26 @@
       "updatedAt": "2026-12-30T17:12:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 662,
+      "title": "OSINT #529: contract-level reconciliation, French dimensions, project registry evidence",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "67b34b8b081961035f58e18add93ab8febb2858a",
+      "updatedAt": "2026-12-31T00:30:22Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-31T00:23:27Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-31T00:31:32Z"
   }
 }
