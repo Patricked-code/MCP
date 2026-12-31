@@ -537,7 +537,7 @@ Les 44 types d'événements requis par le mandat sont confrontés un à un aux p
 
 ### Entités requises par le mandat (42) confrontées au modèle ER et au graphe matérialisé
 
-Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables logiques), `OSINT_RELATIONS.mmd` (953 nœuds, 1872 relations), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current`.
+Sources : `OSINT_RELATIONS.md` (ER diagram, 42 tables logiques), `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations), `osintMesh()` (62 200 nœuds, 66 600 relations). Publication courante sur `mcp/state/current` (HEAD `db8346d3`).
 
 Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans le graphe (nœud cité). **Modèle seulement** = table ER définie mais aucun nœud réel ou nœuds sans les champs requis. **Absent** = ni table ER dédiée ni nœuds réels.
 
@@ -547,13 +547,13 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 2 | Mission | Renseigné | `OBJECTIVE` (ER, 6 champs) | 6 nœuds `OBJ-*` | — |
 | 3 | Programme | Renseigné | `PLAN` (ER, 9 champs) | 20 nœuds `PLAN-*` | — |
 | 4 | Chantier | Renseigné | `CHANTIER` (ER, 9 champs) | N2 `WT-MCP-UNIVERSAL-…` | — |
-| 5 | Sous-chantier | Modèle seulement | `AXIS` (ER, 4 champs) | 12 nœuds thématiques N253-N264 | Les 12 axes existent (ACQUISITION..CERTIFICATION) mais sont thématiques, pas des sous-chantiers peuplés avec les champs ER |
+| 5 | Sous-chantier | Modèle seulement | `AXIS` (ER, 4 champs) | 12 nœuds thématiques N253-N264 (ACQUISITION, STRUCTURE, HISTORY, EXPERIENCE, METHODS, INTEGRATION, RUNTIME, INTELLIGENCE, RESTITUTION, CONTINUITY, REFRESH, CERTIFICATION) | Équivalent partiel : les 12 axes existent comme nœuds (relation `axe` depuis N2) mais sont thématiques, pas des sous-chantiers peuplés avec les champs ER |
 | 6 | Unité de travail | Renseigné | `WORK` (ER, 8 champs) | 32 nœuds `WORK-*` | — |
 | 7 | Plan | Renseigné | `PLAN` (ER) | 20 nœuds `PLAN-*` | — |
 | 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
 | 9 | Tâche | Renseigné | `WORK` (ER, sous-type task) | 32 nœuds `WORK-*` | Pas de champ `scope`/`claim` dans ER |
-| 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | 0 nœuds dédiés activité | Pas de champ `activityType` dans ER |
-| 11 | Opération | Modèle seulement | `CHANGE` (ER, 7 champs) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | Absent — 0 nœuds dédiés activité | `WORK` ne distingue pas les activités des tâches ; pas de champ `activityType` dans ER |
+| 11 | Opération | Modèle seulement | `CHANGE` (ER, 7 champs) | Absent — 0 nœuds `CHANGE-*` | Table ER définie (7 champs), aucun nœud peuplé dans le graphe |
 | 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
 | 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
 | 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
@@ -561,32 +561,32 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 16 | Décision | Renseigné | `DECISION` (ER, 8 champs) | 18 nœuds `DEC-*` | — |
 | 17 | Autorisation | Renseigné | `VALIDATION` (ER, 5 champs) | 5 nœuds `VAL-*` | Pas de champ `authorized_by` dans ER |
 | 18 | Conversation | Renseigné | `MESSAGE` + `PROMPT` (ER) | 13 MSG + 1 PROMPT | Pas de champ `conversation_ref` dans ER |
-| 19 | Intervenant | Modèle seulement | Attributs sur entités | 0 nœuds dédiés | Pas d'entité INTERVENANT ; auteur porté par attribut |
+| 19 | Intervenant | Modèle seulement | Attributs sur entités | Absent — 0 nœuds dédiés | Pas d'entité INTERVENANT dans le graphe ; auteur porté par attribut sur d'autres entités |
 | 20 | Méthode | Renseigné | `METHOD` (ER, 5 champs) | 19 nœuds `METHOD:*` | Pas de champ `attested` dans ER |
-| 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | 0 nœuds `MESH_ENTITY-*` | MESH_ENTITY défini, non peuplé |
+| 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | Absent comme instances — équivalents sémantiques : N286 `STATE-02 architecture`, N239 `ENTRY:knowledge/ARCHITECTURE_INDEX.json`, N254 `STRUCTURE` (axe) | `MESH_ENTITY` défini dans ER, aucun nœud instance peuplé ; couverture sémantique via STATE-02 et axe STRUCTURE |
 | 22 | Composant | Renseigné | `SOURCE` (ER, 3 champs) | 87 nœuds `SOURCE:*` | — |
 | 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
 | 24 | Fichier | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Maillage technique indexe 1194 fichiers |
 | 25 | Fonction | Renseigné | `MESH_ENTITY` (ER) + maillage technique | 0 nœuds ER, 20 125 dans maillage | Maillage technique, pas pilotage |
-| 26 | Modification | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Table définie, aucun nœud peuplé |
+| 26 | Modification | Modèle seulement | `CHANGE` (ER) | Absent — 0 nœuds `CHANGE-*` | Table ER définie, aucun nœud peuplé (même constat que #11 Opération) |
 | 27 | Branche | Renseigné | Attribut `branch` sur `CHANTIER` | Maillage technique : 431 branches | Attribut, pas d'entité dédiée |
 | 28 | Commit | Renseigné | `COMMIT` (ER, 3 champs : sha, checkpoint_id, url) | 46 nœuds `COMMIT-*` | Pas de champ `author`/`message` dans ER |
 | 29 | Pull Request | Renseigné | `PULL_REQUEST` (ER, 3 champs) | 60 nœuds `PR-*` | — |
-| 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | 0 nœuds dédiés | Pas de champ `reviewers` dans ER ; reviews dans GITHUB_WORK_INDEX |
+| 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | Absent comme instances — couverture sémantique : N270 `LOT-05 Commentaires, revues et décisions`, N752 `WORK-06 Exploitation des commentaires, revues et CI` | Pas de nœud de revue dédié ; reviews tracées dans GITHUB_WORK_INDEX, pas dans le graphe de pilotage |
 | 31 | Test | Renseigné | Maillage technique | 0 nœuds ER, maillage : 319 tests | Maillage technique, pas pilotage |
 | 32 | Résultat | Renseigné | `STATE` (ER, 3 champs) | 24 nœuds `STATE-*` | — |
-| 33 | Incident | Absent | Registre INC-001..INC-006 (§28) | 0 nœuds ER | Pas de table ER dédiée ; registre documentaire |
-| 34 | Correction | Modèle seulement | `CHANGE` (ER) | 0 nœuds `CHANGE-*` | Pas de nœud de correction peuplé |
-| 35 | Intégration | Absent | Merge + Governed Deploy | 0 nœuds ER | Pas de table ni nœud d'intégration ; tracé par PR merge |
-| 36 | Publication | Absent | Knowledge Publication workflow | 0 nœuds ER | Pas de table ni nœud de publication |
-| 37 | Observation | Modèle seulement | `OBSERVATION` (ER, 6 champs) | 0 nœuds `OBS-*` | Table définie, aucun nœud peuplé |
+| 33 | Incident | Absent | Registre INC-001..INC-006 (§28) | Absent comme instances — couverture sémantique : N315 `FAMILY-07 Résolution d'incident`, N307 `STATE-23 incidents and resolutions`, N276 `LOT-11 Incidents et corrections` | Pas de table ER INCIDENT ni de nœuds INC-* ; couverture par taxonomie (FAMILY-07), état sémantique (STATE-23) et lot (LOT-11) |
+| 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instances — couverture sémantique : N314 `FAMILY-06 Correction de bug`, N276 `LOT-11 Incidents et corrections` | Pas de nœud de correction peuplé ; couverture par taxonomie (FAMILY-06) et lot (LOT-11) |
+| 35 | Intégration | Absent | Merge + Governed Deploy | Absent comme instances — équivalent thématique : N258 `INTEGRATION` (axe OSINT-INTEGRATION), N274 `LOT-09 Modèles d'intégration`, N328 `FAMILY-20 Intégration de développements parallèles` | Pas de table ni nœud d'intégration instance ; l'axe INTEGRATION (N258) et LOT-09 couvrent le concept, les événements réels sont tracés par PR merge |
+| 36 | Publication | Absent | Knowledge Publication workflow | Absent comme instances — référence : N228 `SOURCE:.github/workflows/mcp-knowledge-publication.yml` | Pas de table ni nœud PUB-* ; le workflow de publication est référencé comme SOURCE mais pas modélisé comme entité |
+| 37 | Observation | Modèle seulement | `OBSERVATION` (ER, 6 champs) | Absent — 0 nœuds `OBS-*` | Table ER définie (6 champs), aucun nœud peuplé dans le graphe |
 | 38 | Preuve | Renseigné | `EVIDENCE` (ER, 3 champs) | 233 nœuds `EVIDENCE:*` | — |
 | 39 | Checkpoint | Renseigné | `CHECKPOINT` (ER, 8 champs : checkpoint_id, chantier_id, previous, source_commit, branch_after, evidence, recorded_at, event) | 113 nœuds `CP-*` | Champs nommés `source_commit`/`event`, pas `head_sha`/`next_action` |
 | 40 | Travail restant | Renseigné | `WORK` (ER, status filtré) | 32 nœuds `WORK-*` | — |
-| 41 | Action suivante | Modèle seulement | Attribut `event` sur `CHECKPOINT` | 0 nœuds dédiés | Champ `event` dans ER, pas `next_action` ; pas d'entité dédiée |
+| 41 | Action suivante | Modèle seulement | Attribut `event` sur `CHECKPOINT` | Absent — 0 nœuds dédiés ; N398 `REQ-06` impose le champ NEXT_ACTION dans les checkpoints | Champ `event` dans ER, pas `next_action` ; pas d'entité dédiée, porté comme attribut sur CHECKPOINT |
 | 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
 
-**Résultat : 29/42 renseignés, 10/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
+**Résultat : 29/42 renseignés, 10/42 modèle seulement, 3/42 absents.** Vérification sur le graphe publié `mcp/state/current` HEAD `db8346d3` (973 nœuds, 1 902 relations) : parmi les 13 entités sans nœuds réels dédiés, 7 disposent d'équivalents sémantiques identifiés (N286, N254, N239, N270, N752, N314, N276, N315, N307, N258, N274, N328, N228, N398) et 6 sont confirmées absentes du graphe. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
