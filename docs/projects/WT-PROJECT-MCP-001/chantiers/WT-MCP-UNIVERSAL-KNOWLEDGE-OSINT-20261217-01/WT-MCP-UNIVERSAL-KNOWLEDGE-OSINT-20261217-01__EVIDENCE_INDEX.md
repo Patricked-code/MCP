@@ -547,7 +547,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 2 | Mission | Renseigné | `OBJECTIVE` (ER, 6 champs) | 6 nœuds `OBJ-*` | — |
 | 3 | Programme | Renseigné | `PLAN` (ER, 9 champs) | 20 nœuds `PLAN-*` | — |
 | 4 | Chantier | Renseigné | `CHANTIER` (ER, 9 champs) | N2 `WT-MCP-UNIVERSAL-…` | — |
-| 5 | Sous-chantier | Modèle seulement | `AXIS` (ER, 4 champs) | 0 nœuds `AXIS-*` | Table définie, aucun nœud peuplé |
+| 5 | Sous-chantier | Modèle seulement | `AXIS` (ER, 4 champs) | 12 nœuds thématiques N253-N264 | Les 12 axes existent (ACQUISITION..CERTIFICATION) mais sont thématiques, pas des sous-chantiers peuplés avec les champs ER |
 | 6 | Unité de travail | Renseigné | `WORK` (ER, 8 champs) | 32 nœuds `WORK-*` | — |
 | 7 | Plan | Renseigné | `PLAN` (ER) | 20 nœuds `PLAN-*` | — |
 | 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
@@ -557,12 +557,12 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
 | 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
 | 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
-| 15 | Instruction | Modèle seulement | `INSTRUCTION` (ER, 6 champs) | 0 nœuds `INSTRUCTION-*` | Table définie, aucun nœud peuplé |
+| 15 | Instruction | Renseigné | `INSTRUCTION` (ER, 6 champs) | 18 nœuds REQ-01..REQ-18 | — |
 | 16 | Décision | Renseigné | `DECISION` (ER, 8 champs) | 18 nœuds `DEC-*` | — |
 | 17 | Autorisation | Renseigné | `VALIDATION` (ER, 5 champs) | 5 nœuds `VAL-*` | Pas de champ `authorized_by` dans ER |
 | 18 | Conversation | Renseigné | `MESSAGE` + `PROMPT` (ER) | 13 MSG + 1 PROMPT | Pas de champ `conversation_ref` dans ER |
 | 19 | Intervenant | Modèle seulement | Attributs sur entités | 0 nœuds dédiés | Pas d'entité INTERVENANT ; auteur porté par attribut |
-| 20 | Méthode | Renseigné | `METHOD` (ER, 5 champs) | 20 nœuds `METHOD:*` | Pas de champ `attested` dans ER |
+| 20 | Méthode | Renseigné | `METHOD` (ER, 5 champs) | 19 nœuds `METHOD:*` | Pas de champ `attested` dans ER |
 | 21 | Architecture | Modèle seulement | `SOURCE` + `MESH_ENTITY` (ER) | 0 nœuds `MESH_ENTITY-*` | MESH_ENTITY défini, non peuplé |
 | 22 | Composant | Renseigné | `SOURCE` (ER, 3 champs) | 87 nœuds `SOURCE:*` | — |
 | 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
@@ -586,7 +586,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 41 | Action suivante | Modèle seulement | Attribut `event` sur `CHECKPOINT` | 0 nœuds dédiés | Champ `event` dans ER, pas `next_action` ; pas d'entité dédiée |
 | 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
 
-**Résultat : 24/42 renseignés, 14/42 modèle seulement, 4/42 absents (incident, intégration, publication, correction dédiée).** Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
+**Résultat : 29/42 renseignés, 10/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
@@ -596,16 +596,16 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 2 | Dépend de | Oui | `prerequis_planifie` | 63 arêtes de dépendance entre plans/lots |
 | 3 | Est issu de | Oui | `historical_origin`, `origine_historique_non_parent` | Chaîne #141 → #235 → #313 → #441 → #529 |
 | 4 | Est demandé par | Oui | `demande_paraphrasee`, `cadrage` | Messages de cadrage propriétaire sur #529 |
-| 5 | Est décidé par | Oui | `decision` | Décisions d'architecture dans DECISIONS.md |
-| 6 | Est réalisé par | Oui | `contribue`, `commit` | PRs et commits liés aux lots |
+| 5 | Est décidé par | Oui | `decision` (DIRECTION → DECISION) | N373=DIR-01 → N355=DEC-01 (39 arêtes) |
+| 6 | Est réalisé par | Oui | `travail` (LOT → WORK), `commit` (CHECKPOINT → COMMIT) | N218=LOT-01 → WORK-01 (32 arêtes `travail`) ; 46 arêtes `commit` |
 | 7 | Est justifié par | Oui | `preuve_ou_provenance` | Preuves CI, SHA, attestations |
 | 8 | Est documenté par | Oui | `reference_explicite_non_semantique`, `source_referencee` | Documents chantier → entités |
-| 9 | Est implémenté par | Oui | `source_pr`, `source_issue`, `knowledge_source` | PR → code source, issue → implémentation |
+| 9 | Est implémenté par | Oui | `source_pr` (METHOD → PR), `source_issue` (entité → ISSUE) | N781=METHOD:CAPABILITY-ADDITIVE → N145=PR-502 (40 arêtes `source_pr`) |
 | 10 | Est vérifié par | Oui | `validation` | Tests, CI runs, recettes |
 | 11 | Est prouvé par | Oui | `preuve_ou_provenance`, `checkpoint` | CP avec SHA et preuves vérifiables |
-| 12 | Est corrigé par | Oui | `contribue` + `source_pr` (type=fix) | INC-001 → PR #655, INC-004 → PR #685 |
+| 12 | Est corrigé par | Partiel | `source_pr` (METHOD → PR), registre §28 | INC-001 → PR #655, INC-004 → PR #685 (documentaire, pas de relation `type=fix` dans le graphe) |
 | 13 | Remplace | Oui | `remplace_sans_effacer` | Décisions supersédées préservées |
-| 14 | Complète | Oui | `continuation`, `suite_chronologique` | CP complémentaires, lots additifs |
+| 14 | Complète | Partiel | `suite_chronologique` (112 arêtes), `continuation` (1 seule : N2=chantier → N952=PROMPT) | `suite_chronologique` couvre la complémentarité séquentielle ; `continuation` n'a qu'1 relation |
 | 15 | Poursuit | Oui | `continuation`, `prochaine_action` | NEXT_ACTION entre checkpoints |
 | 16 | Bloque | Partiel | `risque` rattache un risque au chantier | La relation `risque` ne modélise pas directement « bloque » ; les blocages sont documentés dans les registres (INC-003, réserves) |
 | 17 | Débloque | Partiel | `contribue` + résolution documentaire | La résolution (INC-001 → PR #655) est tracée par `contribue`, pas par une relation « débloque » dédiée |
@@ -613,9 +613,9 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 19 | Suit | Oui | `suite_chronologique`, `chronologie` | Séquence chronologique des CP |
 | 20 | Est associé à | Oui | `related_workstream`, `issue_observee_ou_reference` | Liens inter-chantiers (#529 ↔ #441) |
 
-**Résultat : 18/20 couverts, 2/20 partiels (Bloque, Débloque).** La relation `risque` rattache un risque mais ne modélise pas les concepts « bloque » et « débloque » en tant que tels.
+**Résultat : 16/20 couverts, 4/20 partiels (Est corrigé par, Complète, Bloque, Débloque).** Les relations `risque`, `continuation` et `source_pr` ne modélisent pas directement « bloque/débloque », « complète » et « correction typée » ; la traçabilité est assurée par la documentation (registre §28, CP) et par `suite_chronologique`.
 
-Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies, mais seules 24 ont des nœuds réels dans le graphe de pilotage (14 sont modèle seulement, 4 absentes). La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
+Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies ; 29 ont des nœuds réels dans le graphe de pilotage (10 sont modèle seulement, 3 absentes). La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
 
 ---
 
@@ -797,12 +797,12 @@ Le mandat exige de distinguer : demande initiale, proposition, décision validé
 |---|---|---|---|---|
 | 1 | Demande initiale | Le besoin exprimé | Mandat OSINT 36 sections transmis par le propriétaire | Issue [#529](https://github.com/Patricked-code/MCP/issues/529), commentaire initial |
 | 2 | Proposition | L'approche soumise | Architecture Discovery proposée : graphe structuré + publisher + query engine | D01 dans `__DECISIONS.md` (17/12/2026) |
-| 3 | Décision validée | L'arbitrage propriétaire | Architecture certifiée par TC-35 (34/35 TCs PASS) | [7943182459](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943182459) |
-| 4 | Instruction applicable | La règle en vigueur | « Réutiliser la publication planifiée et isoler la surveillance » | D03 dans `__DECISIONS.md` (30/12/2026) |
-| 5 | Autorisation | Le droit d'exécuter | Autorisation de fusion PR #559 (Rejoin) | [7999253820](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7999253820) |
+| 3 | Décision validée | L'arbitrage propriétaire | D01 validée implicitement par lancement du chantier et explicitement par TC-35 (34/35 TCs PASS) | D01 dans `__DECISIONS.md` ; [7943182459](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7943182459) est un rapport agent, pas un arbitrage formel |
+| 4 | Instruction applicable | La règle en vigueur | « Réutiliser la publication planifiée et isoler la surveillance » (D04, 30/12/2026) | D04 dans `__DECISIONS.md` ; D03 concerne le rattachement PCCPP/UNIMAP par alias, pas une instruction générale |
+| 5 | Autorisation | Le droit d'exécuter | Autorisation propriétaire de fusion PR #559 (Rejoin) | [7935383956](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7935383956) (autorisation propriétaire conditionnelle) ; 7999253820 est un rapport agent (TC-35), pas une autorisation |
 | 6 | Réalisation | L'implémentation effective | PR [#687](https://github.com/Patricked-code/MCP/pull/687) : §28 registry + §22 catalogue | Commit `6e6159d7` fusionné sur main |
 | 7 | Vérification | Le contrôle de conformité | CI validate + CodeQL + Analyze (actions + JS/TS) | 4/4 checks SUCCESS sur chaque PR |
-| 8 | Certification | L'attestation terminale | CP-089 : §28 COVERED, §22 COVERED | [8247642534](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247642534) |
+| 8 | Certification | L'attestation terminale | CP-089 : §28 COVERED, §22 COVERED (rapport agent) | [8247642534](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247642534) ; CP-089 est un rapport agent, pas une certification propriétaire formelle |
 
 Démonstration de non-confusion : la demande #529 (niveau 1) n'est pas la réalisation PR #687 (niveau 6). L'autorisation de fusion (niveau 5) n'est pas l'exécution CI (niveau 7). L'exécution CI verte (niveau 7) n'est pas la certification CP-089 (niveau 8).
 
@@ -831,7 +831,7 @@ Exemple de référence : décision D01 (architecture du framework de connaissanc
 | 17 | Instruction précédente | Aucune (décision initiale) | — |
 | 18 | Instruction complémentaire | D02 (résolution de lacune documentaire, 19/12/2026) | `__DECISIONS.md` |
 | 19 | Instruction remplacée | Aucune | — |
-| 20 | Instruction de correction | D03 (rattachement PCCPP/UNIMAP par alias, 30/12/2026) | `__DECISIONS.md` |
+| 20 | Instruction de correction | Inconnu — D03 concerne le rattachement PCCPP/UNIMAP par alias (30/12/2026), pas une correction de D01 | `__DECISIONS.md` |
 | 21 | Référence de la décision applicable | D01 reste applicable | `__DECISIONS.md` |
 | 22 | Historique des évolutions | D01 → D02 → D03 → décisions du 30/12/2026 | Filiation dans `__DECISIONS.md` |
 
