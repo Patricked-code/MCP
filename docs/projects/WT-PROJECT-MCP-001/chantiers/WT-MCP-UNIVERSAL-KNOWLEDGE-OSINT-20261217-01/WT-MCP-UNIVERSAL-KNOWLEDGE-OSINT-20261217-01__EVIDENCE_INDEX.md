@@ -429,6 +429,8 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 
 ## Couverture des 29 sujets du corpus original
 
+Évaluation déclarative faite à partir des titres (commentaire 8240167636). Le texte du corpus n'a pas été relu ni intégré : COVERED indique qu'un mécanisme existe, pas que les exigences du sujet sont vérifiées.
+
 | # | Sujet | Couverture | Mécanisme |
 |---|-------|-----------|-----------|
 | 1 | Identité et périmètre | COVERED | MISSION.md fiche d'identité longue |

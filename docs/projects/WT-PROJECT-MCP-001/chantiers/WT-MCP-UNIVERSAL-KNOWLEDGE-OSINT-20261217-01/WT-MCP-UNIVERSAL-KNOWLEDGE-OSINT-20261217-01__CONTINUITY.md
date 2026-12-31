@@ -79,7 +79,7 @@ node --test knowledge/discovery/query.test.mjs
 
 ### 29 sujets du corpus original
 
-Référencés dans CP-084 (8240899316). Le scope des 29 sujets est plus large que les 20 lots. Ce scope élargi est implémenté dans CURRENT_STATE.json et les mécanismes du publisher et Discovery.
+Référencés dans CP-084 (8240899316). Le scope des 29 sujets est plus large que les 20 lots. L'évaluation est déclarative, faite à partir des titres (commentaire 8240167636) : COVERED indique qu'un mécanisme existe, pas que le texte du corpus a été relu ni que les exigences du sujet sont vérifiées.
 
 ### Anciennes consignes archivées
 
