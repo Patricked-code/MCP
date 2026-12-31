@@ -779,6 +779,40 @@ test('OSINT #529: standalone reader extension is repeatable and rejects unknown 
   assert.throws(()=>extendReader('unrecognized'),/READER_DRIFT/);
 });
 
+test('OSINT #529: every family has a method, every state answers to its French name',async()=>{
+  const exp=currentExperience();
+  linkMaintenance(exp);
+  const once=JSON.stringify(exp);
+  linkMaintenance(exp);
+  assert.equal(JSON.stringify(exp),once);
+  const r=exp.framework.identityAndTracking,relations=r.relationalModel.methodRelations;
+  assert.equal(relations.length,19);
+  for(const rel of relations){
+    assert.equal(rel.status,'CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF');
+    for(const k of ['familyIds','stateIds'])assert.equal(new Set(rel[k]).size,rel[k].length);
+  }
+  for(const f of r.interventionTaxonomy.families)assert.ok(relations.some(x=>x.familyIds.includes(f.id)),f.id);
+  const js=extendReader(readDiscovery('query.mjs'));
+  const {resolveKnowledgeDimension}=await import('data:text/javascript;base64,'+Buffer.from(js.replace(/if\(process\.argv\[1\][\s\S]*$/,'')).toString('base64'));
+  const oauth=exp.methods.find(m=>m.id==='OAUTH-CONTINUITY');
+  assert.equal(oauth.status,'HISTORICAL_DELIVERY_REPORTED','PR 207 is merged');
+  assert.ok(!oauth.steps.some(x=>x.startsWith('Reprendre la branche')),'no advice to resume a merged branch');
+  assert.match(oauth.limits,/non assimilable/);
+  const labels=new Set();
+  for(const s of r.logicalStates){
+    // The published reader test keeps STATE-14 without method: the gap is shown, never filled by guess.
+    assert.equal(relations.some(x=>x.stateIds.includes(s.id)),!s.id.endsWith('-STATE-14'),s.id);
+    assert.ok(s.labelFr,s.id);
+    labels.add(s.labelFr);
+    for(const q of [s.labelFr,s.labelFr.toUpperCase(),s.name,s.alias])
+      assert.deepEqual(resolveKnowledgeDimension(exp,q).states.map(x=>x.id),[s.id],q);
+  }
+  assert.equal(labels.size,24);
+  assert.deepEqual(resolveKnowledgeDimension(exp,'comprehension').states[0].methodIds,[]);
+  assert.equal(resolveKnowledgeDimension(exp,'inconnu').status,'NO_DIRECT_REFERENCE');
+  assert.equal(resolveKnowledgeDimension(exp,'undefined').status,'NO_DIRECT_REFERENCE');
+});
+
 test('OSINT #529: exact historical keys grant no authority, unresolved UTL stays unknown',()=>{
   const exp=currentExperience();
   linkMaintenance(exp);

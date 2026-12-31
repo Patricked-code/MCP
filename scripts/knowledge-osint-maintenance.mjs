@@ -66,6 +66,37 @@ export function historicalCoverage(tables,s=snapshot){
     independentAttestations:{S1:'UNKNOWN',S2:'UNKNOWN',UAT:'UNKNOWN'}};
 }
 
+// French names used by the owner. The English name stays the published key.
+const stateLabels=['code source','architecture','capacités','dépendances','dépôt GitHub','serveurs','exécution','intégrations',
+  'programmes','travaux','développements candidats','développements historiques','découverte','compréhension','positionnement',
+  'intervention','audit','alignement','tests','livraison','gouvernance','continuité','incidents et résolutions','couverture des connaissances'];
+
+// Relevance candidate from the published steps of SSH-OIDC: isolate a fix, replay it.
+// STATE-14 stays without method: the published reader test forbids inventing one.
+const methodLinks=[['SSH-OIDC','familyIds','FAMILY-06']];
+
+function linkDimensions(r,g){
+  check(r.logicalStates.length===stateLabels.length,'STATE_COUNT');
+  r.logicalStates.forEach((s,i)=>{
+    check(s.id===root+'-STATE-'+String(i+1).padStart(2,'0')&&(!s.labelFr||s.labelFr===stateLabels[i]),'STATE_LABEL');
+    s.labelFr=stateLabels[i];
+  });
+  for(const [method,field,id] of methodLinks){
+    const relations=g.methodRelations.filter(m=>m.methodId===method);
+    check(relations.length===1&&relations[0].status==='CURATED_RELEVANCE_CANDIDATE_NOT_SEMANTIC_PROOF','METHOD_LINK');
+    if(!relations[0][field].includes(id))relations[0][field]=[...relations[0][field],id].sort();
+  }
+}
+
+// PR 207 was merged on 2026-12-23 (1d6cce16): its branch is no longer to be resumed.
+function actualizeOauth(methods=[]){
+  const m=methods.find(x=>x.id==='OAUTH-CONTINUITY');
+  if(m?.status!=='HISTORICAL_CANDIDATE_REPORTED')return;
+  check(m.prNumbers?.join()==='207'&&m.steps?.[0]?.startsWith('Reprendre la branche'),'OAUTH_METHOD');
+  m.status='HISTORICAL_DELIVERY_REPORTED';
+  m.steps=['Partir du code de #207 fusionné dans main, sans reprendre son ancienne branche.',...m.steps.slice(1)];
+}
+
 export function linkMaintenance(exp){
   const f=exp?.framework,r=f?.identityAndTracking,g=r?.relationalModel;
   if(g?.rootId!==root)return;
@@ -105,6 +136,8 @@ export function linkMaintenance(exp){
   if(r.resume?.nextTechnicalCheckpoint==='TC-35-TERMINAL-CERTIFICATION'){
     r.resume.nextAction='20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 et leurs preuves avant toute nouvelle certification.';
   }
+  linkDimensions(r,g);
+  actualizeOauth(exp.methods);
   r.lotEnrichmentPerformed=true;
 }
 
@@ -135,6 +168,10 @@ export function extendReader(js){
   const prior=checkpoint+'"19/20 LOTs PASS (1 PARTIAL), certification terminale TC-35 en attente de validat","PENDING");';
   check(js.includes(prior)||js.includes(dynamic),'READER_DRIFT');
   js=js.replace(prior,()=>dynamic);
+  const names='i.logicalStates.filter(x=>[x.id,x.alias,x.name].some(v=>norm(v)===term))';
+  const labelled='i.logicalStates.filter(x=>[x.id,x.alias,x.name,x.labelFr].some(v=>norm(v)===term))';
+  check(js.split(names).length+js.split(labelled).length===3,'READER_DRIFT');
+  js=js.replace(names,()=>labelled);
   const anchor='function frameworkContinuity(b,query,experience){';
   const field='directMatch:direct,identityAndTracking:';
   const extra='historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,';
