@@ -88,6 +88,15 @@ test('A missing, repeated or unusable folder setting is a failed measure, never 
       {status:'UNVERIFIED',reason:'BACKUP_STORE_UNAVAILABLE',writesPerformed:false});
   }
 });
+test('A folder setting that names a file, directly or through a link, is a failed measure',async()=>{
+  for(const target of ['file.tgz','link']){
+    const run=await runOn([],{
+      conf:root=>`DUMP_D ${join(dirname(root),target)}\n`,
+      arrange:(_root,base)=>{writeFileSync(join(base,'file.tgz'),'x');symlinkSync(join(base,'file.tgz'),join(base,'link'));}
+    });
+    assert.notEqual(run.code,0,target);assert.equal(run.stdout,'',target);
+  }
+});
 test('Backup store refuses truncated, repeated, unknown or inconsistent rows',()=>{
   const ok='candidateArchives\t1\t5\t10\t9\n',end='END\t0\t0\tPLESK_DEFAULT\n';
   assert.equal(parseBackupStore(ok+end,1).status,'OBSERVED');

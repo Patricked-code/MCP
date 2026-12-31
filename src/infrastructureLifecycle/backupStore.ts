@@ -15,6 +15,7 @@ const TIMEOUT_MS=30_000, MAX_BYTES=2_048;
  * setting. The END row proves that the listing was read to its end. */
 const row=(name:BackupStoreCategory)=>String.raw`-printf '${name}\t%s\t%T@\n'`;
 const COMMAND=String.raw`set -o pipefail; d=$(awk '$1=="DUMP_D" {n++; v=$2; if (NF!=2) n=9} END {if (n!=1 || v !~ /^\//) exit 1; print v}' /etc/psa/psa.conf) || exit 1
+[ -d "$d" ] || exit 1
 k=PLESK_CUSTOM; [ "$d" = /var/lib/psa/dumps ] && k=PLESK_DEFAULT
 LC_ALL=C find -H "$d" -xdev -regextype posix-extended \( -type d -printf 'DIR\t%D\n' \) -o \( ! -type f -printf 'SKIP\n' \) -o \( -name 'mysql.daily.*' ${row('pleskDatabaseDaily')} \) -o \( -name 'mysql.*' ${row('pleskDatabaseUpgrade')} \) -o \( -name 'backup_skel_*' ${row('pleskSkeleton')} \) -o \( -name '*.xml' ${row('metadata')} \) -o \( -regex '.*\.(tgz|tar|gz|tzst|zst|zip)(\.[0-9]+)?' ${row('candidateArchives')} \) -o ${row('other')} | LC_ALL=C awk -F '\t' -v k="$k" '
 $1=="DIR" {if (NR==1) root=$2; else if ($2!=root) skip++; next}
