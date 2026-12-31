@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "2f9e14edda11969c2a31f3cfa2ea9126315ed86242e5db5936a87676e24b6892",
+  "catalogueDigest": "d964b5d67ac14b004b1788504f57326fade694c8a0b43fbe771d12a59e14a731",
   "registeredToolCount": 245,
   "readOnlyToolCount": 166,
   "writeToolCount": 79,
@@ -6907,13 +6907,12 @@
           "repository",
           "taskScope",
           "workBranch",
-          "agentIdentity",
           "blockers",
           "nextAction"
         ],
         "additionalProperties": false
       },
-      "contractDigest": "4106f6554a3ca3765e1eb87d2128d67f6a2abc8384edb5053ed395ff89222933"
+      "contractDigest": "66be24e52e7a44ca27e36c6ae3fe2438cf5a23abd5928ae6574e28321ea3083e"
     },
     {
       "name": "mcp_pause_governed_session",

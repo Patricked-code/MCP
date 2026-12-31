@@ -228,7 +228,7 @@ export function registerGovernedSessionTools(
       permanent: z.boolean().optional(),
       taskScope: z.string().trim().min(1).max(200),
       workBranch: NullableBranchSchema,
-      agentIdentity: z.string().trim().min(1).max(200),
+      agentIdentity: z.string().trim().min(1).max(200).optional(),
       blockers: BlockersSchema,
       nextAction: NullableNextActionSchema
     },

@@ -54,7 +54,7 @@ export type OpenSessionInput = {
   targetMappingIds?: string[];
   taskScope: string;
   workBranch: string | null;
-  agentIdentity: string;
+  agentIdentity?: string;
   blockers: string[];
   nextAction: string | null;
 };
@@ -426,7 +426,7 @@ export function createGovernedSessionService(
         ...(targetScope ? { targetScope } : {}),
         taskScope: input.taskScope,
         workBranch: input.workBranch,
-        agentIdentity: input.agentIdentity,
+        ...(input.agentIdentity !== undefined ? { agentIdentity: input.agentIdentity } : {}),
         ownerPrincipalId: assurance === 'oauth_subject' ? request.identity.principalId : null,
         identityAssurance: assurance,
         resumeSecretHash,
@@ -668,7 +668,7 @@ export function createGovernedSessionService(
           schemaVersion: 1,
           bootstrapReceiptId: randomUUID(),
           governedSessionId: session.governedSessionId,
-          agentIdentity: session.agentIdentity,
+          ...(session.agentIdentity !== undefined ? { agentIdentity: session.agentIdentity } : {}),
           repository: session.repository,
           governedBranch: session.workBranch,
           ...(session.targetScope ? { targetScope: session.targetScope } : {}),

@@ -142,7 +142,7 @@ function metadataForAuditEvent(input: OperationalAuditInput): {
           repository: input.session.repository,
           taskScope: auditText(input.session.taskScope),
           status: input.session.status,
-          agentIdentity: auditText(input.session.agentIdentity),
+          ...(input.session.agentIdentity !== undefined ? { agentIdentity: auditText(input.session.agentIdentity) } : {}),
           identityAssurance: input.session.identityAssurance
         }
       };

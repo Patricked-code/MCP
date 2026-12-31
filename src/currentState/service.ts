@@ -120,7 +120,7 @@ function completeCoordinationSession(
 ): GovernedSessionPublicRecord | null {
   if (!session) return null;
   return (
-    typeof session.agentIdentity === 'string'
+    (session.agentIdentity === undefined || typeof session.agentIdentity === 'string')
     && typeof session.repository === 'string'
     && typeof session.lastHeartbeatAt === 'string'
     && typeof session.sessionRevision === 'number'
