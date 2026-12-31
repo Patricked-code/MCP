@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b3d5716a5fe6b20fb71fa2db68d3aa426b029181",
+  "sourceCommit": "5be9384a3163d49b999c0907fff32de4aa788fc6",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2026-12-31T14:03:35Z",
+      "updatedAt": "2026-12-31T19:14:08Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4770,6 +4770,24 @@
       "updatedAt": "2026-12-31T19:03:53Z",
       "head": "8e638c767730f84ee939f64d4bc8f023537c8d4e",
       "url": "https://github.com/Patricked-code/MCP/pull/692"
+    },
+    {
+      "number": 693,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T19:18:44Z",
+      "head": "6b9c24ee4d8b4bf173b02e6b84f770aa0770e03b",
+      "url": "https://github.com/Patricked-code/MCP/pull/693"
+    },
+    {
+      "number": 694,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T19:24:52Z",
+      "updatedAt": "2026-12-31T19:24:53Z",
+      "head": "16bc1491361cc903ea6331d2b62e74c9eef11629",
+      "url": "https://github.com/Patricked-code/MCP/pull/694"
     }
   ],
   "issues": [
@@ -5764,7 +5782,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T14:03:12Z",
+      "updatedAt": "2026-12-31T19:19:31Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6033,6 +6051,11 @@
       "protected": false
     },
     {
+      "name": "claude/osint-s27-17987446991571",
+      "sha": "6b9c24ee4d8b4bf173b02e6b84f770aa0770e03b",
+      "protected": false
+    },
+    {
       "name": "claude/repo-management-tools",
       "sha": "5960cd409468371d2d8d95779933e556f0ac074b",
       "protected": false
@@ -6044,7 +6067,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "8e638c767730f84ee939f64d4bc8f023537c8d4e",
+      "sha": "16bc1491361cc903ea6331d2b62e74c9eef11629",
       "protected": false
     },
     {
@@ -6249,7 +6272,7 @@
     },
     {
       "name": "main",
-      "sha": "b3d5716a5fe6b20fb71fa2db68d3aa426b029181",
+      "sha": "5be9384a3163d49b999c0907fff32de4aa788fc6",
       "protected": true
     },
     {
