@@ -689,4 +689,3 @@ test('CC-06 startup diagnostics disclose only fixed categories and keep the gene
     assert.equal(refreshStartupFailure({category: file}), 'SERVICE_INIT');
   } finally { await rm(dir, {recursive: true, force: true}); }
 });
-
