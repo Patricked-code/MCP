@@ -326,7 +326,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | curl 60 : certificat expiré |
 | Source de preuve | [8165500266](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165500266) |
 | Impact | Production de #636 non prouvée ce jour-là, connexions MCP refusées |
-| Hypothèses documentées | Inconnu |
+| Hypothèses documentées | Déduit : renouvellement non automatique. Les deux expirations sont séparées de 90 jours, durée courante d’un certificat. À vérifier par l’administration |
 | Cause établie | Certificat expiré. Raison du non-renouvellement inconnue |
 | Tentatives de résolution | Inconnu |
 | Résultats des tentatives | Inconnu |
@@ -334,10 +334,10 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Solution retenue | Rétablissement par l’administration autorisée |
 | Correction effectuée | Inconnu |
 | Validation | [8227500630](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8227500630) : lectures et déploiement réussis le 30/12 |
-| Conditions de réapparition | Inconnu |
-| Mesures préventives | Inconnu |
+| Conditions de réapparition | Déjà survenu le 2026-09-29 ([#201](https://github.com/Patricked-code/MCP/issues/201)), rétabli le même jour. Déduit : nouvelle expiration possible vers la fin mars 2027 |
+| Mesures préventives | Aucune attestée. Contrôle du renouvellement à demander à l’administration du domaine |
 | État actuel | Rétabli, cause du non-renouvellement inconnue |
-| Références | [52392942534](https://github.com/Patricked-code/MCP/actions/runs/52392942534) |
+| Références | [52392942534](https://github.com/Patricked-code/MCP/actions/runs/52392942534), [#201](https://github.com/Patricked-code/MCP/issues/201), [5900673979](https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979) |
 
 ### INC-013 — Régression d’affichage du cockpit avant fusion
 
