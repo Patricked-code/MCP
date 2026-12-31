@@ -101,7 +101,8 @@ export async function inventoryProjects(
   owner: Owner, maxPages = 5,
   request: Request = githubJsonRequestWithPersonalProjectsCredential
 ) {
-  const base = {owner, noMutation: true as const, projects: [] as Project[], complete: false};
+  const base = {owner, noMutation: true as const, projects: [] as Project[], complete: false,
+    completenessScope: 'CREDENTIAL_VISIBLE_ONLY' as const};
   if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 20) {
     return {...base, status: 'BLOCKED', reasonCode: 'INVALID_PAGE_LIMIT'};
   }
@@ -198,8 +199,11 @@ export async function reconcileProjects(
   return {owner, status: inventory.status, noMutation: true,
     inventoryComplete: inventory.complete, discovered: inventory.projects.length,
     knownWorkersProject4: workersProject,
-    knownWorkersProject4VerifiedAbsent: owner === 'Patricked-code' &&
-      inventory.complete && inventory.status === 'SUCCESS_READ_ONLY' && workersProject === null,
+    completenessScope: inventory.completenessScope,
+    // GitHub hides an unauthorized Project exactly like a missing one: never claim absence.
+    knownWorkersProject4Observation: owner !== 'Patricked-code' ? null
+      : workersProject ? 'VISIBLE' as const
+      : inventory.complete ? 'NOT_VISIBLE_TO_CREDENTIAL' as const : 'UNVERIFIED' as const,
     joinCandidates: inventory.projects.map(p => ({id: p.id, number: p.number, url: p.url})),
     registrationApplied: false, requiresExistingGitRegistryJoin: true,
     requiresApproval: true, reasonCode: 'READ_ONLY_PREVIEW_NOT_PERSISTED'};

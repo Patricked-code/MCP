@@ -99,6 +99,9 @@ sans répertoire canonique concurrent ni registre des tâches supplémentaire :
 La découverte respecte les projets accessibles au credential authentifié ;
 la complétude prouve seulement l'exhaustivité *de la visibilité de ce credential*,
 pas l'existence ou l'absence de projets privés hors de son périmètre.
+Les réponses le disent : `completenessScope=CREDENTIAL_VISIBLE_ONLY`, et
+`knownWorkersProject4Observation` vaut `VISIBLE`, `NOT_VISIBLE_TO_CREDENTIAL`
+ou `UNVERIFIED`, jamais « absent ».
 
 **API officielles :**
 - User : `user(login) { projectsV2(first, after) }`.

@@ -1,5 +1,6 @@
 import { consoleDocument } from '../web/consoleUi.js';
-import { mkdir, readFile, writeFile, chmod, stat, lstat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, chmod, stat, open } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
 import { dirname } from 'node:path';
 import { env } from '../config/env.js';
 import { downloadGithubArchive, type ArchiveDownloadResult } from '../provisioning/sourceArchive.js';
@@ -218,6 +219,36 @@ export async function githubJsonRequestWithServerCredential(
   return githubJsonRequest(token, endpoint, options);
 }
 
+export type ProtectedTokenFile =
+  | { state: 'absent' }
+  | { state: 'denied' }
+  | { state: 'ready'; token: string };
+
+/**
+ * Checks and reads one secret through the same descriptor, so the file cannot
+ * be swapped between both. Symlinks, non-regular files and any group/other
+ * permission are denied; only a file that does not exist is `absent`.
+ */
+export async function readProtectedTokenFile(path: string): Promise<ProtectedTokenFile> {
+  let handle;
+  try {
+    handle = await open(path, fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_NONBLOCK);
+  } catch (error) {
+    return (error as NodeJS.ErrnoException | null)?.code === 'ENOENT'
+      ? { state: 'absent' } : { state: 'denied' };
+  }
+  try {
+    const info = await handle.stat();
+    if (!info.isFile() || (info.mode & 0o077) !== 0) return { state: 'denied' };
+    const token = (await handle.readFile('utf8')).trim();
+    return token ? { state: 'ready', token } : { state: 'denied' };
+  } catch {
+    return { state: 'denied' };
+  } finally {
+    await handle.close().catch(() => undefined);
+  }
+}
+
 /**
  * WORKERS: optional independent credential for user-owned GitHub Projects V2.
  *
@@ -243,24 +274,10 @@ export async function githubJsonRequestWithPersonalProjectsCredential(
   if (endpoint !== '/graphql' || options.method !== 'POST' ||
       typeof query !== 'string' ||
       !/^query\s+(?:WorkersProject4(?:Read|Structure)|WorkersProjects(?:DiscoverUser|DiscoverOrganization|InspectUser|InspectOrganization))\s*\(/.test(query)) return denied;
-  let file;
-  try {
-    file = await lstat(PERSONAL_PROJECTS_TOKEN_FILE);
-  } catch (error) {
-    if (typeof error === 'object' && error !== null && 'code' in error &&
-        error.code === 'ENOENT') {
-      return githubJsonRequestWithServerCredential(endpoint, options);
-    }
-    return denied;
-  }
-  if (!file.isFile() || (file.mode & 0o077) !== 0) return denied;
-  try {
-    const token = (await readFile(PERSONAL_PROJECTS_TOKEN_FILE, 'utf8')).trim();
-    if (!token) return denied;
-    return githubJsonRequest(token, endpoint, options);
-  } catch {
-    return denied;
-  }
+  const credential = await readProtectedTokenFile(PERSONAL_PROJECTS_TOKEN_FILE);
+  if (credential.state === 'absent') return githubJsonRequestWithServerCredential(endpoint, options);
+  if (credential.state === 'denied') return denied;
+  return githubJsonRequest(credential.token, endpoint, options);
 }
 
 /**

@@ -136,3 +136,30 @@ test('transport exception stays bounded and read-only', async () => {
   assert.equal(result.noMutation, true);
   assert.doesNotMatch(JSON.stringify(result), /sensitive/);
 });
+
+test('dedicated Projects token file is read only when regular and owner-only', async () => {
+  const { readProtectedTokenFile } = await import('../src/github/connection.js');
+  const { mkdtemp, writeFile, chmod, symlink, mkdir, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const dir = await mkdtemp(join(tmpdir(), 'projects-credential-'));
+  try {
+    const file = join(dir, 'credential');
+    assert.deepEqual(await readProtectedTokenFile(file), { state: 'absent' });
+    await writeFile(file, 'fixture-value\n', { mode: 0o600 });
+    assert.deepEqual(await readProtectedTokenFile(file), { state: 'ready', token: 'fixture-value' });
+    await symlink(file, join(dir, 'link'));
+    assert.deepEqual(await readProtectedTokenFile(join(dir, 'link')), { state: 'denied' });
+    await symlink(join(dir, 'missing'), join(dir, 'dangling'));
+    assert.deepEqual(await readProtectedTokenFile(join(dir, 'dangling')), { state: 'denied' });
+    await mkdir(join(dir, 'folder'), { mode: 0o700 });
+    assert.deepEqual(await readProtectedTokenFile(join(dir, 'folder')), { state: 'denied' });
+    await chmod(file, 0o640);
+    assert.deepEqual(await readProtectedTokenFile(file), { state: 'denied' });
+    await chmod(file, 0o600);
+    await writeFile(file, '  \n');
+    assert.deepEqual(await readProtectedTokenFile(file), { state: 'denied' });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

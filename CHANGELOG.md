@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## 2026-12-31 — GitHub Projects : découverte en lecture seule (#450, candidat non déployé)
+
+- Ajoute `github_projects_discover`, `github_projects_inventory`, `github_project_inspect` et `github_projects_reconcile`. Les Projects privés sont lisibles si le jeton l'autorise ; aucune mutation.
+- Les outils Projects utilisent `/app/secrets/github_personal_projects_token` s'il existe et n'est lisible que par son propriétaire. Sans ce fichier, le jeton actuel reste utilisé ; un fichier non conforme bloque la lecture.
+
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
 
 - `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers du dossier de sauvegarde configuré dans Plesk, par catégorie, avec taille logique et dates de modification, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.

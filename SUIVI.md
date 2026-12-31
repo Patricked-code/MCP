@@ -1,5 +1,13 @@
 # SUIVI.md
 
+## 2026-12-31 — GitHub Projects : reprise de la PR #450 (candidat, non déployé)
+
+- Continuité : `WT-PROJECT-MCP-001::PROJECT5-FEDERATION`, dossier D07, journal #235. Branche réconciliée avec `main` `ebbb28b8`, sans réécriture d'historique.
+- Observé en direct le 31/12 : le serveur s'authentifie comme `Patricked-code`, mais le Project 4 reste `PROJECT_UNAVAILABLE_OR_UNAUTHORIZED`. Type du jeton non attesté.
+- Candidat : quatre outils de lecture pour tout Project des trois comptes déclarés, privés compris ; jeton Projects séparé et facultatif. Aucune écriture.
+- Corrigé à la reprise : un Project invisible pour le jeton n'est plus déclaré absent ; le fichier du jeton est contrôlé et lu par le même descripteur.
+- **NEXT_ACTION** : revue indépendante et accord du propriétaire, fusion et déploiement gouverné, puis jeton `read:project` déposé sur S1 par le propriétaire, et lecture réelle des Projects 4 et 5.
+
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
 
 - Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.

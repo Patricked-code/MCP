@@ -189,3 +189,34 @@ test('static queries are read-only, named, and never interpolate caller input', 
     assert.match(query,/\$owner/);
   }
 });
+
+test('a Project invisible to the credential is never reported as absent', async () => {
+  const empty=await reconcileProjects('Patricked-code',5,mockPage([]));
+  assert.equal(empty.status,'SUCCESS_READ_ONLY');
+  assert.equal(empty.completenessScope,'CREDENTIAL_VISIBLE_ONLY');
+  assert.equal(empty.knownWorkersProject4,null);
+  assert.equal(empty.knownWorkersProject4Observation,'NOT_VISIBLE_TO_CREDENTIAL');
+  assert.equal('knownWorkersProject4VerifiedAbsent' in empty,false);
+  const visible=await reconcileProjects('Patricked-code',5,mockPage(projects));
+  assert.equal(visible.knownWorkersProject4Observation,'VISIBLE');
+  const partial=await reconcileProjects('Patricked-code',1,mockPage([projects[0]],2,true,'NEXT'));
+  assert.equal(partial.knownWorkersProject4Observation,'UNVERIFIED');
+  const inventory=await inventoryProjects('Patricked-code',5,mockPage([]));
+  assert.equal(inventory.completenessScope,'CREDENTIAL_VISIBLE_ONLY');
+});
+
+test('a private Project other than #4 is inspected by exact number', async () => {
+  const p5={id:'PVT_5',number:5,title:'Private',url:'https://github.com/users/Patricked-code/projects/5',public:false,closed:false};
+  const actual=await inspectProject('Patricked-code',5,async(_endpoint,opts)=>{
+    const body=opts?.jsonBody as {query:string;variables:{owner:string;number:number}};
+    assert.equal(body.query,INSPECT_QUERIES.user,'static user query');
+    assert.deepEqual(body.variables,{owner:'Patricked-code',number:5});
+    const none={pageInfo:{hasNextPage:false},nodes:[]};
+    return response({viewer:{login:'Patricked-code'},user:{login:'Patricked-code',
+      projectV2:{...p5,viewerCanUpdate:true,fields:none,views:none,
+        workflows:{...none,totalCount:0},items:{totalCount:0}}}});
+  });
+  assert.equal(actual.status,'SUCCESS_READ_ONLY');
+  assert.deepEqual('project' in actual ? actual.project : null,p5);
+  assert.equal(actual.noMutation,true);
+});
