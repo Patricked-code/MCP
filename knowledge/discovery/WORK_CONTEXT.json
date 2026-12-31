@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6e6159d79454e2d4c66e4f2d8d979dd511e6f0b0",
+  "sourceCommit": "9912810cc3688d519077d3de50866aff0e741d32",
   "pullRequests": [
     {
       "number": 85,
@@ -492,14 +492,14 @@
       "draft": true
     },
     {
-      "number": 686,
-      "title": "feat(osint): resolve the chantier's own functions by name (#529)",
+      "number": 689,
+      "title": "feat(osint): §29 maillage confrontation — 42/42 entities, 20/20 relations",
       "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "81c5260fd6b5fa7596e722872a3c00bf46da8a44",
-      "updatedAt": "2026-12-31T07:29:47Z",
+      "head": "claude/great-ptolemy-evwq1b",
+      "headSha": "be55a0d7d5643c2d960e1c5d7d4e2e031ed8a40f",
+      "updatedAt": "2026-12-31T07:39:19Z",
       "base": "main",
-      "draft": true
+      "draft": false
     }
   ],
   "coverage": {
@@ -509,7 +509,7 @@
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2026-12-31T07:30:08Z"
+    "draftCount": 31,
+    "observedAt": "2026-12-31T07:38:33Z"
   }
 }

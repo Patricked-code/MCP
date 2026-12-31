@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6e6159d79454e2d4c66e4f2d8d979dd511e6f0b0",
+  "sourceCommit": "9912810cc3688d519077d3de50866aff0e741d32",
   "prs": [
     {
       "number": 1,
@@ -4710,11 +4710,11 @@
     },
     {
       "number": 686,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2026-12-31T07:29:47Z",
-      "head": "81c5260fd6b5fa7596e722872a3c00bf46da8a44",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T07:38:33Z",
+      "updatedAt": "2026-12-31T07:38:34Z",
+      "head": "03d88bda33aa0ef62b54bd439a93bf0ba97e6569",
       "url": "https://github.com/Patricked-code/MCP/pull/686"
     },
     {
@@ -4734,6 +4734,15 @@
       "updatedAt": "2026-12-31T07:25:34Z",
       "head": "e594e88232121a024b010082147199082ca3bdd9",
       "url": "https://github.com/Patricked-code/MCP/pull/688"
+    },
+    {
+      "number": 689,
+      "state": "open",
+      "draft": false,
+      "mergedAt": null,
+      "updatedAt": "2026-12-31T07:39:19Z",
+      "head": "be55a0d7d5643c2d960e1c5d7d4e2e031ed8a40f",
+      "url": "https://github.com/Patricked-code/MCP/pull/689"
     }
   ],
   "issues": [
@@ -5728,7 +5737,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T07:29:38Z",
+      "updatedAt": "2026-12-31T07:36:11Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5983,7 +5992,7 @@
     },
     {
       "name": "claude/great-ptolemy-evwq1b",
-      "sha": "ecc3ccf1ac90474c3177143b04f18fbc9e6e2892",
+      "sha": "be55a0d7d5643c2d960e1c5d7d4e2e031ed8a40f",
       "protected": false
     },
     {
@@ -6008,7 +6017,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "81c5260fd6b5fa7596e722872a3c00bf46da8a44",
+      "sha": "03d88bda33aa0ef62b54bd439a93bf0ba97e6569",
       "protected": false
     },
     {
@@ -6213,7 +6222,7 @@
     },
     {
       "name": "main",
-      "sha": "6e6159d79454e2d4c66e4f2d8d979dd511e6f0b0",
+      "sha": "9912810cc3688d519077d3de50866aff0e741d32",
       "protected": true
     },
     {

@@ -55,6 +55,8 @@ function resolveEntryPoint(query,framework){
     const delivery=list(continuity?.deliveries).find(d=>d?.pr===Number(pr[1]));
     return delivery?result('PULL_REQUEST',delivery.pr,delivery.url,false):null;
   }
+  const named=list(continuity?.components).filter(c=>c?.name===key.replace(/\(\)$/,''));
+  if(named.length)return result('COMPONENT',named[0].name,named[0].evidence[0],named[0].evidence.length>1);
   if(!/^[a-f0-9]{7,40}$/i.test(key))return null;
   const commits=list(continuity?.deliveries).filter(d=>String(d?.mergeCommit).startsWith(key.toLowerCase()));
   return commits.length===1?result('COMMIT',commits[0].mergeCommit,commits[0].url,false):null;
