@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "37d0dbb71249cf8f600cf7bc450812822da81c5d",
+  "sourceCommit": "df557bc660078fd6b47f3a2a5501e2667f688c36",
   "prs": [
     {
       "number": 1,
@@ -4518,6 +4518,15 @@
       "updatedAt": "2026-12-31T00:45:33Z",
       "head": "f06881d9851f33c7da409d3a7cc7380c3b38cf5d",
       "url": "https://github.com/Patricked-code/MCP/pull/664"
+    },
+    {
+      "number": 665,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T00:51:33Z",
+      "updatedAt": "2026-12-31T00:51:33Z",
+      "head": "5f329006d7000a970f7a382ce2a8b10709b7c28c",
+      "url": "https://github.com/Patricked-code/MCP/pull/665"
     }
   ],
   "issues": [
@@ -5512,7 +5521,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T00:15:24Z",
+      "updatedAt": "2026-12-31T00:46:44Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -5777,7 +5786,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "adaabb62aa3e9e455fa3328429ba8070242f16ac",
+      "sha": "5f329006d7000a970f7a382ce2a8b10709b7c28c",
       "protected": false
     },
     {
@@ -5982,7 +5991,7 @@
     },
     {
       "name": "main",
-      "sha": "37d0dbb71249cf8f600cf7bc450812822da81c5d",
+      "sha": "df557bc660078fd6b47f3a2a5501e2667f688c36",
       "protected": true
     },
     {
