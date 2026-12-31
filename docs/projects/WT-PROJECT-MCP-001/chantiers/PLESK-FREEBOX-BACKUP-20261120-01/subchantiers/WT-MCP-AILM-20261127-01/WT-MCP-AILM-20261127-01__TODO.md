@@ -11,6 +11,8 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] AILM-01 : inventorier les sauvegardes, sans lire leur contenu (#669).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [x] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09, #663, 31/12/2026).
+- [ ] D09 : observer un refus réel et un retour arrière réel ; rendre l'attestation lisible par un outil.
+- [ ] Dépendance : `documentary-closure` échoue après chaque déploiement, sans bloquer le déploiement technique. Cause à traiter par le chantier responsable.
 - [ ] AILM-03 : qualifier en lecture seule les 129 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
 - [ ] AILM-04 : exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression d'image.
 - [ ] AILM-04 : garder un budget de cache Docker au lieu de le vider, sinon D07 perd son effet au déploiement suivant.

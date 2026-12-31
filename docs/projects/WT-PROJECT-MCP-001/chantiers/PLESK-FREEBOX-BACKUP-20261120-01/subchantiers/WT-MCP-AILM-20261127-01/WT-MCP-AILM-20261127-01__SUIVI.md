@@ -81,6 +81,6 @@ D09, #663 : fusion autorisée par le propriétaire dans la session Claude Code, 
 
 ## Inventaire des sauvegardes — 31/12/2026
 
-Candidat, non déployé : `backupStore` ([#669](https://github.com/Patricked-code/MCP/pull/669)). Il compte les fichiers du dossier Plesk par catégorie, sans renvoyer de nom. Il ne prouve ni une sauvegarde complète, ni une restauration.
+Candidat, non déployé : `backupStore` ([#669](https://github.com/Patricked-code/MCP/pull/669)). Il compte les fichiers du dossier Plesk par catégorie, sans renvoyer de nom. Il ne prouve ni une sauvegarde complète, ni une restauration. Un résultat à zéro ne vaut que pour ce dossier : il ne prouve pas l'absence de sauvegarde ailleurs, et `skippedEntries` limite la couverture.
 
 NEXT_ACTION: AILM-01 — décision du propriétaire sur #669, puis audit en direct des sauvegardes de S1 et S2 ; brancher la capacité Freebox dès que sa configuration privée est fournie.
