@@ -9,6 +9,8 @@
 - Lot 17 : le publieur actualise les vues du registre dans OSINT_RELATIONS.md et garde le texte rédigé.
 - [#675](https://github.com/Patricked-code/MCP/pull/675) fusionnée, commit f7fe5e12a098d33201e35f0a326464882b9c601e, déployée. Guide publié à 758 nœuds et 1 575 relations, 40 tests du lecteur réussis.
 - Découverte historique exécutée depuis CP-003. Le registre s’arrêtait à CP-004-E, le publieur le complète avec les checkpoints de #529.
+- [#677](https://github.com/Patricked-code/MCP/pull/677) fusionnée, commit 4c766e1adf2c466ba6350230a6c903c70f5f8c68, déployée. 107 checkpoints publiés, 40 tests du lecteur réussis.
+- Origine du registre établie, 190 champs et 55 clés étrangères recomptés. La reprise publiée pointe vers le dernier checkpoint de #529.
 
 NEXT_ACTION_CURRENT: Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Revoir le bilan des sections 21 à 36 avec les intitulés du commentaire 8240167636, puis intégrer les textes complets après contrôle de confidentialité. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 

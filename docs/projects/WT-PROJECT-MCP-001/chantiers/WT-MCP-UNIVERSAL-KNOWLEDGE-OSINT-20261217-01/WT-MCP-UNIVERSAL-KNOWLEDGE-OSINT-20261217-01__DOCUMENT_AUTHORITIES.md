@@ -136,6 +136,28 @@ Lecture directe de GitHub, sans Rejoin : 675 issues et PR, 2 309 commentaires, 5
 
 **Numéros absents de #529.** CP-052, 055, 057, 059 à 062 et 069 sont dans #430. CP-056 et 058 sont dans #430 et #441. CP-048, 051 et 068 n’ont aucun titre retrouvé. CP-031 n’en a pas pour ce chantier.
 
+### Origine et producteurs du registre
+
+Historique complet de `knowledge/discovery/EXPERIENCE_PATHS.json` sur `mcp/state/current`, 74 commits lus.
+
+| Date | Commit | Apport |
+|---|---|---|
+| 17/12 | [32b89cf5](https://github.com/Patricked-code/MCP/commit/32b89cf574fadfc4753c311ef460d01cda55b733) | Création, 19 méthodes |
+| 17/12 | [49856af2](https://github.com/Patricked-code/MCP/commit/49856af23d5dcecb0f7aa4fb7c167678dc0b10ce) | `identityAndTracking`, 18 champs, 20 lots |
+| 17/12 | [18a9bdd9](https://github.com/Patricked-code/MCP/commit/18a9bdd993075395241ec74adf3264a038ac7e2b) | `relationalModel`, 29 tables |
+| 17/12 | [6b21dc0c](https://github.com/Patricked-code/MCP/commit/6b21dc0cbf4aea4f7ca5c170ea1ca4374efde35a) | 36 tables |
+| 17/12 | [8f77ebec](https://github.com/Patricked-code/MCP/commit/8f77ebecaf52fe326076dee4e44513cdc6c40e51) | 42 tables |
+| 19/12 | [d4c72031](https://github.com/Patricked-code/MCP/commit/d4c72031c117545ce3c168786cf85bdd4dfa3aaa) | Première évolution de structure par le publieur, 23 champs |
+| 27/12 | [af7ebae7](https://github.com/Patricked-code/MCP/commit/af7ebae793e94e6e11cd2291d5cae36ee544d231) | 32 travaux, dont 18 complémentaires |
+
+Contenu mesuré le 31 décembre : 42 tables, 190 champs, 55 clés étrangères, 40 familles, 23 champs d’identité.
+
+Chaîne : #529 et `main`, puis `scripts/knowledge-projection.mjs` avec `scripts/knowledge-osint-maintenance.mjs`, puis `EXPERIENCE_PATHS.json`, puis `query.mjs` et les vues. Le fichier publié est une projection. Aucune base de données ne le porte.
+
+La reprise publiée indique le dernier checkpoint titré de #529, dans `resume.latestJournalCheckpoint`. CP-004-E reste l’ancien point vérifié.
+
+**Identifiant en attente.** Le commentaire [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388) attribue WT-MCP-URHKD-20261231-01 à un sous-chantier. Rien n’est inscrit sous cet identifiant avant confirmation directe du propriétaire.
+
 **Non couvert** : branches et commits hors index, sources privées, corpus du 25 décembre, mandat du 19 décembre.
 
 ## Historique conservé avant la réconciliation du 30 décembre
