@@ -114,7 +114,29 @@ ARCHITECTURE est lue dans SOURCE_OF_TRUTH et IMPLEMENTATION_PLAN, CARTOGRAPHY da
 | [#619](https://github.com/Patricked-code/MCP/issues/619), [#621](https://github.com/Patricked-code/MCP/issues/621) | Identités et sessions, méthodologie | Ouvertes | Références, sans dépendance démontrée |
 | [#633](https://github.com/Patricked-code/MCP/issues/633) | UNIMAP | Ouverte | Composante de ce chantier |
 | [#313](https://github.com/Patricked-code/MCP/issues/313) | Bus d’agents | Ouverte | Aucun raccordement actif |
+| [#606](https://github.com/Patricked-code/MCP/issues/606), [#646](https://github.com/Patricked-code/MCP/issues/646) | Contrôle GitHub, transports multi-clients | Ouvertes | Citent #529, sans dépendance démontrée |
 | [#430](https://github.com/Patricked-code/MCP/pull/430) | Journal de la mission registre | PR fermée, journal actif | Réponses et attestations du lot 15 |
+
+## Découverte historique, recette du 31 décembre 2026
+
+Demande : commentaires [8245705636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245705636) et [8245728961](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245728961). Le nom URHKD qu’ils proposent désigne une démarche déjà portée par la méthode KNOWLEDGE-RECONCILIATION et par `query.mjs`. Aucun identifiant ni registre n’est créé.
+
+Lecture directe de GitHub, sans Rejoin : 675 issues et PR, 2 309 commentaires, 563 remarques de revue. Les liens sont des citations dans les textes. Ils ne prouvent ni dépendance ni causalité.
+
+| Contrôle | Résultat |
+|---|---|
+| Ancres | [CP-003](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323), [CP-003-A](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793741496), [CP-003-B](https://github.com/Patricked-code/MCP/issues/529#issuecomment-7793863809), #524, #525 et #526 retrouvées |
+| De l’origine à aujourd’hui | CP-003 vers #529, puis #673 |
+| D’aujourd’hui à l’origine | #673 vers #529, puis CP-003. Les six ancres sont atteintes |
+| Éléments portant l’ID | 191 : 172 commentaires, 16 PR, 3 issues |
+| Éléments citant #529 sans l’ID, hors #529 | 97, surtout dans #430, #555, #552, #606 et #621 |
+| Références non résolues | 339 cibles, conservées comme inconnues : autres dépôts, éléments supprimés ou nombres mal interprétés |
+
+**Écart trouvé.** Le registre publié s’arrêtait à CP-004-E. Le publieur y ajoute désormais les checkpoints titrés de #529, avec leur date et leur lien. Un numéro réutilisé garde ses deux entrées. Un titre ne vaut pas vérification du contenu.
+
+**Numéros absents de #529.** CP-052, 055, 057, 059 à 062 et 069 sont dans #430. CP-056 et 058 sont dans #430 et #441. CP-048, 051 et 068 n’ont aucun titre retrouvé. CP-031 n’en a pas pour ce chantier.
+
+**Non couvert** : branches et commits hors index, sources privées, corpus du 25 décembre, mandat du 19 décembre.
 
 ## Historique conservé avant la réconciliation du 30 décembre
 

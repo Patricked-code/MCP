@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {TECHNICAL_SNAPSHOT_NOTICE,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {TECHNICAL_SNAPSHOT_NOTICE,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -857,6 +857,44 @@ test('OSINT #529: code views refuse indexes from two different sources',()=>{
   const out=indexesAt(viewsOrigin),other=JSON.parse(out['CAPABILITY_INDEX.json']);
   other.sourceCommit='c'.repeat(40);
   assert.throws(()=>renderCodeViews({...out,'CAPABILITY_INDEX.json':JSON.stringify(other)}),/CODE_VIEWS_SOURCE_MISMATCH/);
+});
+
+const journalComment=(id,body,extra={})=>({id,body,created_at:'2026-12-22T0'+(id%10)+':00:00Z',user:{login:'Patricked-code'},author_association:'OWNER',...extra});
+const checkpointsOf=exp=>exp.framework.continuity.initialCheckpoints;
+
+test('OSINT #529: journal checkpoints join the register once, dated, without replacing curated ones',()=>{
+  const exp=currentExperience();checkpointsOf(exp).splice(0,Infinity,...checkpointsOf(exp).filter(c=>!c.kind));
+  const curated=structuredClone(checkpointsOf(exp)),root=exp.framework.continuityId;
+  const known=Number(curated.at(-1).evidence.split('-').at(-1));
+  const comments=[
+    journalComment(1003,'## CP-032 — Local "simulation" <b>\nDetails'),
+    journalComment(1000,'### '+root+' — CP-005 / structure'),
+    journalComment(1001,'**CP-017 — Post-correction**\n\nText'),
+    journalComment(1002,'## CP-032 — Reconciled catalog'),
+    journalComment(known,'## CP-004-E — already curated'),
+    journalComment(1004,'## ACK — reply to CP-024'),
+    journalComment(1005,'## CP-099 — outsider',{user:{login:'someone'},author_association:'NONE'}),
+    journalComment(1006,'## CP-087 · '+root+' · WT-PROJECT-MCP-001'),
+    journalComment(1007,null)
+  ];
+  linkJournalCheckpoints(exp,comments);
+  const all=checkpointsOf(exp),added=all.slice(curated.length);
+  assert.deepEqual(all.slice(0,curated.length),curated,'curated entries must survive');
+  assert.deepEqual(added.map(c=>c.id.slice(root.length+1)),['CP-005','CP-017','CP-032','CP-032-C1003','CP-087'],'both uses of a reused number are kept');
+  assert.deepEqual(added.map(c=>c.previous),[curated.at(-1).id,...added.slice(0,-1).map(c=>c.id)]);
+  assert.equal(added[3].event,'Local simulation b');
+  assert.equal(added[4].event,'Checkpoint du 2026-12-22');
+  assert.ok(added.every(c=>c.kind==='JOURNAL_TITLE_NOT_VERIFIED'&&c.evidence.startsWith('https://github.com/Patricked-code/MCP/issues/529#issuecomment-')));
+  const once=JSON.stringify(exp);linkJournalCheckpoints(exp,comments);
+  assert.equal(JSON.stringify(exp),once,'a second publication changes nothing');
+  assert.equal(renderOsintMermaid(once).status,'OK');
+});
+
+test('OSINT #529: an unreadable journal keeps the checkpoints already published',()=>{
+  const exp=currentExperience();linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);
+  const before=JSON.stringify(exp);
+  linkJournalCheckpoints(exp,null);linkJournalCheckpoints(exp,[]);
+  assert.equal(JSON.stringify(exp),before);
 });
 
 // Last knowledge commit where the relational guide was generated together with its register.

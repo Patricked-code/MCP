@@ -237,6 +237,25 @@ async function generate(root,output,preview=false){
   check(realpathSync(output)===output,'OUTPUT_SYMLINK');for(const [k,v] of Object.entries(out)){const fp=resolve(output,k);mkdirSync(resolve(fp,'..'),{recursive:true});writeFileSync(fp,v,{flag:'wx'});}
   console.log('PROJECTION_GENERATED '+head);
 }
+// Checkpoints titled in the #529 journal, linked by evidence. A title is not a verified result.
+export function linkJournalCheckpoints(exp,comments){
+  const continuity=exp?.framework?.continuity,root=exp?.framework?.continuityId;
+  if(!Array.isArray(continuity?.initialCheckpoints)||exp.framework.authorityIssue!==529||!Array.isArray(comments))return;
+  const kind='JOURNAL_TITLE_NOT_VERIFIED',curated=continuity.initialCheckpoints.filter(c=>c.kind!==kind);
+  const known=new Set(curated.map(c=>c.evidence)),ids=new Set(curated.map(c=>c.id)),derived=[];
+  let previous=curated.at(-1)?.id??null;
+  for(const c of [...comments].sort((a,b)=>a.created_at<b.created_at?-1:a.created_at>b.created_at?1:a.id-b.id)){
+    // The repository is public: only the owner's own journal entries count.
+    if(!Number.isSafeInteger(c.id)||c.author_association!=='OWNER'||typeof c.body!=='string')continue;
+    const title=/^\s*(?:#{1,6}\s+)?(?:\*\*)?(?:WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01\s+[—·-]\s+)?(CP-\d{3}(?:-[A-Z0-9]+)*)(?![\w-])([^\n]*)/.exec(c.body);
+    const evidence='https://github.com/'+REPO+'/issues/529#issuecomment-'+c.id;
+    if(!title||known.has(evidence))continue;
+    let id=root+'-'+title[1];if(ids.has(id))id+='-C'+c.id;
+    const event=title[2].replaceAll(root,' ').replaceAll('WT-PROJECT-MCP-001',' ').replace(/[^\p{L}\p{N} .,;:()#+'’%-]/gu,' ').replace(/^[\s:.,;-]+/,'').replace(/\s+/g,' ').trim().slice(0,160);
+    derived.push({id,previous,event:event||'Checkpoint du '+c.created_at.slice(0,10),evidence,recordedAt:c.created_at,kind});ids.add(id);previous=id;
+  }
+  if(derived.length)continuity.initialCheckpoints=[...curated,...derived];
+}
 export const TECHNICAL_SNAPSHOT_NOTICE='> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.\n\n';
 // Refresh the register views inside the guide. Written text stays; a missing section leaves the guide untouched.
 export function mergeOsintRelations(existing,map){
@@ -588,7 +607,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);linkJournalCheckpoints(enriched,await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
