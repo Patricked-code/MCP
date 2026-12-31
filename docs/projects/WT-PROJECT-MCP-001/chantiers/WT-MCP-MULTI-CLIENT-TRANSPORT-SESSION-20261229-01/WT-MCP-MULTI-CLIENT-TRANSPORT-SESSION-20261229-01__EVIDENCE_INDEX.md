@@ -120,3 +120,7 @@
 
 - [CP040](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244251403) · [dossier, index et essai isolé](https://github.com/Patricked-code/MCP/commit/33d658d2194fcbc3233e7a6547a619700949a018). Les 17 contenus ont été relus sur GitHub.
 - [CP041](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8244273932) · [synchronisation de la branche](https://github.com/Patricked-code/MCP/commit/2f6f64844bfe5d4aafcda31e15eac0e02ca098e3) avec main 4996cb4ecf97. 368 chemins Markdown. [CI 52901881265](https://github.com/Patricked-code/MCP/actions/runs/52901881265). Voir le journal #646 pour le verdict de chaque révision.
+
+## CP043–044
+
+[CP043](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252215481) : CI 52952854964, 2531/2532, test 1154 échoue sur OPERATIONAL_STORE_INVALID_UPDATE. [CP044](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252274107) : commit 84724854eb4a50357fbecbd81e05f84158cfc711, [CI 52953337839](https://github.com/Patricked-code/MCP/actions/runs/52953337839), 2533/2533. Tests 1155 et 262–263 : deux sessions sans agent, persistance sur fichier temporaire, conservation du reçu historique avec agent, audit, refus d’un principal étranger, changement de client/transport et projection de coordination. Schéma de stockage et reçu restent en version 1. Pas de migration de données réelles ni recette de production.

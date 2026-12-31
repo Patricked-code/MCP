@@ -33,3 +33,9 @@ Dix fichiers source contenant agentIdentity repérés par recherche GitHub puis 
 2. Charger une session antérieure avec agent et reçu. Vérifier la conservation de l’identité et le refus d’un heartbeat incompatible.
 3. Changer de client et de transport avec le même principal après nouvelle admission. Vérifier le point de travail puis refuser le même essai sous un autre principal.
 4. Comparer les compteurs avant et après migration sur copie autorisée. Restaurer la sauvegarde dans une destination distincte et vérifier les relations parent-enfant. Ne publier que les agrégats.
+
+## CP044 — Validation du changement
+
+[CP043](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252215481) : CI 52952854964, 2531/2532, test 1154 échoue sur OPERATIONAL_STORE_INVALID_UPDATE. [CP044](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252274107) : commit 84724854eb4a50357fbecbd81e05f84158cfc711, [CI 52953337839](https://github.com/Patricked-code/MCP/actions/runs/52953337839), 2533/2533. Tests 1155 et 262–263 : deux sessions sans agent, persistance sur fichier temporaire, conservation du reçu historique avec agent, audit, refus d’un principal étranger, changement de client/transport et projection de coordination. Schéma de stockage et reçu restent en version 1. Pas de migration de données réelles ni recette de production.
+
+agentIdentity devient facultatif dans l’ouverture, GovernedSessionRecord et BootstrapReceipt. En l’absence du champ, le service ne l’écrit pas et la projection ne l’invente pas. Le principal OAuth, la preuve de reprise, les verrous, le contrôle de révision et les correspondances des agents candidats restent inchangés. Le journal d’audit omet uniquement la métadonnée facultative. Vérification des données réelles sur une copie autorisée à traiter dans L08-13.

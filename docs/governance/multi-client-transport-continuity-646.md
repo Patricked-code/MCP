@@ -116,9 +116,9 @@ Chaque ID est un descendant documentaire de L08, rattaché à WT-MCP-MULTI-CLIEN
 
 | ID | Done | Exigence / opération |
 |---|---|---|
-| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants  — 10 fichiers relus dans IMPLEMENTATION_PLAN · inventaire des données à vérifier |
+| L08-01 | [ ] | Audit schémas, outils, consommateurs et données existants  — 10 fichiers relus dans IMPLEMENTATION_PLAN · inventaire des données à vérifier  · formes synthétiques vérifiées CP044, données réelles L08-13 ouvertes |
 | L08-02 | [ ] | Identifiant unique immuable et création/résolution idempotente |
-| L08-03 | [ ] | Indépendance constitutive agentIdentity: champ obligatoire actuel, migration compatible |
+| L08-03 | [x] | Indépendance constitutive agentIdentity sur branche, compatibilité des schémas et reçus · CP044 |
 | L08-04 | [ ] | Séparation principal IAM, client, agent facultatif, transport et session |
 | L08-05 | [ ] | Session projet racine et descendants récursifs; parentSessionId/permanent CP028 |
 | L08-06 | [ ] | Intégrité parent/enfant, cycles, doublons, périmètres et accès CP029–030 |
@@ -148,4 +148,12 @@ Historique CP040 — Vérifier la CI et le raccordement documentaire sur branche
 
 L08-01 reste ouvert pour les données persistées. Une session du périmètre visible dans la liste MCP, active et associée à un agent. Parent et permanence non exposés. Aucune conclusion sur les enregistrements privés. L08-03 doit inclure la visibilité des checkpoints dans currentState et la compatibilité des reçus. Voir les quatre scénarios dans le plan d’implémentation.
 
-NEXT_ACTION_CURRENT: L08-01, qualifier sur copie autorisée les anciennes formes de session et de reçu. L08-03, tester l’ouverture sans agent et la compatibilité des dix consommateurs avant migration. Recontrôler main, CI, revue et liaison projet avant livraison.
+Historique CP042 — L08-01, qualifier sur copie autorisée les anciennes formes de session et de reçu. L08-03, tester l’ouverture sans agent et la compatibilité des dix consommateurs avant migration. Recontrôler main, CI, revue et liaison projet avant livraison.
+
+## CP-044 — Autonomie constitutive des sessions
+
+[CP043](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252215481) : CI 52952854964, 2531/2532, test 1154 échoue sur OPERATIONAL_STORE_INVALID_UPDATE. [CP044](https://github.com/Patricked-code/MCP/issues/646#issuecomment-8252274107) : commit 84724854eb4a50357fbecbd81e05f84158cfc711, [CI 52953337839](https://github.com/Patricked-code/MCP/actions/runs/52953337839), 2533/2533. Tests 1155 et 262–263 : deux sessions sans agent, persistance sur fichier temporaire, conservation du reçu historique avec agent, audit, refus d’un principal étranger, changement de client/transport et projection de coordination. Schéma de stockage et reçu restent en version 1. Pas de migration de données réelles ni recette de production.
+
+La case L08-03 porte sur le contrat testé sur branche. L08-01 reste ouverte pour les données persistées réelles; L08-04 à L08-15 conservent leurs critères propres. Le contrat des agents candidats (candidateContinuity et agentCoordination) conserve une identité d’agent obligatoire lorsqu’un agent participe. Aucun rapprochement entre deux absences d’identité.
+
+NEXT_ACTION_CURRENT: L08-01/L08-13 vérifier une copie autorisée des données historiques et la restauration; L08-04/L08-08–11 compléter registre individuel et reprise réelle intertransport. Revue indépendante et A10 avant toute livraison.
