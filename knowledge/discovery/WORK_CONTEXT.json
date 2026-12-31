@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b7780c1566c5e28481c8d8e5061cf44885140991",
+  "sourceCommit": "4d0aa2672d49223632102095c2ec914f10bdd781",
   "pullRequests": [
     {
       "number": 85,
@@ -476,30 +476,20 @@
       "title": "feat(ailm): inventorier les sauvegardes Plesk par catégorie",
       "state": "open",
       "head": "claude/ailm-backup-store-179868271322236",
-      "headSha": "53d5b6b99beac1174c6250c392c254395015daa5",
-      "updatedAt": "2026-12-31T04:56:42Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 671,
-      "title": "OSINT #529: trace the documentary foundations and measured gaps",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "fbf1b66c574a8345f250a790c5bdab7cd53381e2",
-      "updatedAt": "2026-12-31T05:04:06Z",
+      "headSha": "0f4890192e84a49993f2f953a37473255289e503",
+      "updatedAt": "2026-12-31T05:15:27Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 48,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2026-12-31T05:10:14Z"
+    "draftCount": 30,
+    "observedAt": "2026-12-31T05:18:11Z"
   }
 }

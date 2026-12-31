@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "b7780c1566c5e28481c8d8e5061cf44885140991",
-  "sourceTree": "52646065bb2a950acc36480abe1b984220e68ec7",
+  "sourceCommit": "4d0aa2672d49223632102095c2ec914f10bdd781",
+  "sourceTree": "da1501042d7150ebfee8019dc76496d24964d79f",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2626,9 +2626,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md",
-      "sha": "c760f5dba9360a2f4de648221c0a6c1773574c2a",
+      "sha": "87119cf4e184cf4ee55098fed19ad34951c1e12a",
       "mode": "100644",
-      "size": 3891
+      "size": 7827
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
@@ -2674,9 +2674,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "0c6d841b37fd5cf95cc721a32b288b578121b734",
+      "sha": "5e044b61f3df11211f7c49d927547423b98209af",
       "mode": "100644",
-      "size": 15614
+      "size": 16606
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
@@ -2686,9 +2686,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TODO.md",
-      "sha": "36dcd639877af87bc1c9aeb597e2b3675e0b8a82",
+      "sha": "17c5af379821a17d4d45a45f393fd3352bdffc8f",
       "mode": "100644",
-      "size": 11082
+      "size": 11449
     },
     {
       "path": "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
