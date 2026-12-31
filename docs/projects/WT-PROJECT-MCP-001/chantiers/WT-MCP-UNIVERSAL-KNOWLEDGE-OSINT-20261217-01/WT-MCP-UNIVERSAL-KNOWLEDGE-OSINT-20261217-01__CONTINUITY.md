@@ -83,4 +83,4 @@ Référencés dans CP-084 (8240899316). Le scope des 29 sujets est plus large qu
 
 This document makes the existing mission discoverable by the native continuity resolver. It is not a Project Binding, CUG installation, runtime task, claim, lock, permission or deployment receipt.
 
-NEXT_ACTION: Enrichir la fiche d'identité (section 23), structurer les évolutions architecturales (section 26), résoudre les réserves 01/15 par enrichissement des registres existants.
+NEXT_ACTION: Relever les réponses de #372, #514, #617 et de la mission registre sur #430, ainsi que les passages planifiés suivants de observe-osint-sources. Obtenir de l'auteur la liste des 29 sujets et le texte des sections 21 à 36 du mandat. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.

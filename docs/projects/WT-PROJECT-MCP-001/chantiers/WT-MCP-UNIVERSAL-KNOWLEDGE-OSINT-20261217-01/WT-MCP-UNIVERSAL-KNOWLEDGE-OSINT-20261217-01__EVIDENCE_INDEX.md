@@ -402,13 +402,13 @@ Surveiller les écarts · REALIZED_PARTIAL_COVERAGE · [Source 1](https://github
 
 | Référence | Type | Source | Résultat | SHA/Run |
 |-----------|------|--------|----------|---------|
-| PR #627 | Cockpit OSINT route | main | Merged | — |
-| PR #629 | Scheduled monitoring | main | Merged | — |
-| PR #631 | UNIMAP component | main | Merged | — |
-| PR #636 | Reader tests | main | Merged | — |
-| PR #650-#651 | Knowledge maintenance | main | Merged | — |
-| PR #654-#655 | Discovery enrichments | main | Merged | — |
-| PR #659-#660 | Publisher corrections | main | Merged | — |
+| PR #627 | Contributions historiques et recherche par identifiant | main | Merged | — |
+| PR #629 | Revue documentaire de #627 | main | Merged | — |
+| PR #631 | Réconciliation des 18 travaux | main | Merged | — |
+| PR #636 | Réconciliation automatique état de production | main | Merged | — |
+| PR #650-#651 | Cockpit OSINT route + UNIMAP component | main | Merged | — |
+| PR #654-#655 | Contrôle des 42 tables + Discovery enrichments | main | Merged | — |
+| PR #659-#660 | Fiche UTL, recette cockpit, tâches natives Rejoin + réconciliation production | main | Merged | — |
 | PR #662 | Reader integration | main | Merged | — |
 | PR #665 | Published reader CI test | main | Merged | df557bc6 |
 | CP-084 | ACK ChatGPT coordination + section 23 coverage | GitHub #529 | Posted | 8240899316 |

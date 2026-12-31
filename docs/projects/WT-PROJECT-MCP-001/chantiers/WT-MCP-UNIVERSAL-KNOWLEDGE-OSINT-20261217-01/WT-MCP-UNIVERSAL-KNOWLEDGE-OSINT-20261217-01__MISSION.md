@@ -10,7 +10,7 @@ Le propriétaire valide le périmètre et la recette. Les contributeurs identifi
 
 ## Historique conservé avant la réconciliation du 30 décembre
 
-> Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 31/12/2026 ; aucun droit runtime implicite.
+> Project UID documentaire : WT-PROJECT-MCP-001. Continuité : WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01. État au 19/12/2026 ; aucun droit runtime implicite.
 
 Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal Intelligent Knowledge OSINT Framework. Construire un framework universel de capitalisation de connaissance, d'indexation structurée, de découverte intelligente et de continuité entre conversations et agents. Branche permanente de connaissance : `mcp/state/current`. Branche candidate de contribution : `mcp/osint-certification-529`. PR de référence : [#532](https://github.com/Patricked-code/MCP/pull/532). Critère terminal : autonomie réelle, qualification des 24 dimensions et 40 familles, certification terminale LOT-18.
 
@@ -28,8 +28,8 @@ Mandat [#529](https://github.com/Patricked-code/MCP/issues/529) : MCP Universal 
 | Nature | Framework de connaissance, d'indexation, de découverte et de continuité |
 | Origine | Issue [#441](https://github.com/Patricked-code/MCP/issues/441) (WT-MCP-GLOBAL-RECONCILIATION-20261121-01), transféré comme chantier autonome le 2026-12-17 |
 | Date de création | 2026-12-17T03:19:47Z (issue #529) |
-| Propriétaire | Eric (contact@wealthtechinnovations.com via GitHub Patricked-code) |
-| Initiateur | Eric, mandate via ChatGPT et Claude Code sessions successives |
+| Propriétaire | GitHub [Patricked-code](https://github.com/Patricked-code) |
+| Initiateur | Propriétaire, mandate via ChatGPT et Claude Code sessions successives |
 | Autorité exclusive | [Issue #529](https://github.com/Patricked-code/MCP/issues/529) |
 | Projet parent | WT-PROJECT-MCP-001 |
 | Mission parente | WT-MCP-REGISTRY-RESOLUTION-20261121-01 (origine historique) |
