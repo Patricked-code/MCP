@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "fedb39659f279aa14c57a1191d82ad92dd9d1abd",
+  "sourceCommit": "bf384be7e895ceb950ce297f89c899263ae11ea9",
   "prs": [
     {
       "number": 1,
@@ -4494,12 +4494,21 @@
     },
     {
       "number": 662,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-31T00:37:43Z",
+      "updatedAt": "2026-12-31T00:37:43Z",
+      "head": "adaabb62aa3e9e455fa3328429ba8070242f16ac",
+      "url": "https://github.com/Patricked-code/MCP/pull/662"
+    },
+    {
+      "number": 663,
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T00:30:22Z",
-      "head": "67b34b8b081961035f58e18add93ab8febb2858a",
-      "url": "https://github.com/Patricked-code/MCP/pull/662"
+      "updatedAt": "2026-12-31T00:38:17Z",
+      "head": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
+      "url": "https://github.com/Patricked-code/MCP/pull/663"
     }
   ],
   "issues": [
@@ -5438,7 +5447,7 @@
       "number": 359,
       "state": "closed",
       "closedAt": "2026-10-30T06:07:07Z",
-      "updatedAt": "2026-12-30T16:32:38Z",
+      "updatedAt": "2026-12-31T00:38:12Z",
       "url": "https://github.com/Patricked-code/MCP/issues/359"
     },
     {
@@ -5466,7 +5475,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T00:22:10Z",
+      "updatedAt": "2026-12-31T00:37:46Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -5653,6 +5662,11 @@
       "protected": false
     },
     {
+      "name": "claude/ailm-deploy-image-identity-179867718111567",
+      "sha": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
+      "protected": false
+    },
+    {
       "name": "claude/cockpit-enrichment-k03-k06",
       "sha": "4b935ca1654682647db82a7610840ba229ae284c",
       "protected": false
@@ -5754,7 +5768,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "67b34b8b081961035f58e18add93ab8febb2858a",
+      "sha": "adaabb62aa3e9e455fa3328429ba8070242f16ac",
       "protected": false
     },
     {
@@ -5959,7 +5973,7 @@
     },
     {
       "name": "main",
-      "sha": "fedb39659f279aa14c57a1191d82ad92dd9d1abd",
+      "sha": "bf384be7e895ceb950ce297f89c899263ae11ea9",
       "protected": true
     },
     {

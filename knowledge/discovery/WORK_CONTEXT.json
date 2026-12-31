@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "fedb39659f279aa14c57a1191d82ad92dd9d1abd",
+  "sourceCommit": "bf384be7e895ceb950ce297f89c899263ae11ea9",
   "pullRequests": [
     {
       "number": 85,
@@ -472,12 +472,12 @@
       "draft": true
     },
     {
-      "number": 662,
-      "title": "OSINT #529: contract-level reconciliation, French dimensions, project registry evidence",
+      "number": 663,
+      "title": "feat(ailm): attester les images et l'espace libre au déploiement S1",
       "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "67b34b8b081961035f58e18add93ab8febb2858a",
-      "updatedAt": "2026-12-31T00:30:22Z",
+      "head": "claude/ailm-deploy-image-identity-179867718111567",
+      "headSha": "a60256c8d1881a0c5846fe2aa34b05f1c8834ddc",
+      "updatedAt": "2026-12-31T00:38:17Z",
       "base": "main",
       "draft": true
     }
@@ -490,6 +490,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 30,
-    "observedAt": "2026-12-31T00:31:32Z"
+    "observedAt": "2026-12-31T00:37:42Z"
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "fedb39659f279aa14c57a1191d82ad92dd9d1abd",
+  "sourceCommit": "bf384be7e895ceb950ce297f89c899263ae11ea9",
   "coverage": {
     "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
     "issueCount": 142,
@@ -2065,7 +2065,7 @@
     {
       "id": "OAUTH-CONTINUITY",
       "title": "Évolution OAuth et reprise de branche existante",
-      "status": "HISTORICAL_CANDIDATE_REPORTED",
+      "status": "HISTORICAL_DELIVERY_REPORTED",
       "issueNumbers": [
         346
       ],
@@ -2085,7 +2085,7 @@
         "src/oauth.ts"
       ],
       "steps": [
-        "Reprendre la branche propriétaire existante; réconcilier le nouveau main.",
+        "Partir du code de #207 fusionné dans main, sans reprendre son ancienne branche.",
         "Tester les transitions de renouvellement, rejeu et refus sans mutation indue.",
         "Vérifier les blobs, CI exacte et conditions de déploiement; ne pas publier de secrets."
       ],
@@ -2335,57 +2335,57 @@
       {
         "path": "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
         "blobSha": "925786ea3bc20089d508f86ffe104d12a575d94f",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
       },
       {
         "path": "docs/governance/architecture-chronology-issue65-20261009.json",
         "blobSha": "af0d8782df887a3adc541227ca53f7fa034ebda7",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/architecture-chronology-issue65-20261009.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/architecture-chronology-issue65-20261009.json"
       },
       {
         "path": "docs/governance/gwb02-review-coverage-manifest-20261015.json",
         "blobSha": "7e7bcb664d1d3107601658e97fd7adbdf4d63ec5",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/gwb02-review-coverage-manifest-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/gwb02-review-coverage-manifest-20261015.json"
       },
       {
         "path": "docs/governance/gwb03-pr-review-findings-triage-20261015.json",
         "blobSha": "8a07d2091feecc55e3d2356a04a459c786f4d409",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
       },
       {
         "path": "docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json",
         "blobSha": "e168a33b8e43d14b63b0ee9e120334d6741a28aa",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
       },
       {
         "path": "docs/governance/program-backlog-convergence.json",
         "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/governance/program-backlog-convergence.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/governance/program-backlog-convergence.json"
       },
       {
         "path": "docs/gwc/canonical-memory/current.json",
         "blobSha": "c12b0ff7331ec4a311d7110953ef1b06e2a9c266",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/docs/gwc/canonical-memory/current.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/docs/gwc/canonical-memory/current.json"
       },
       {
         "path": "scripts/documentary-hierarchy.mjs",
         "blobSha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/scripts/documentary-hierarchy.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/scripts/documentary-hierarchy.mjs"
       },
       {
         "path": "src/governance/workEntryTrace.ts",
         "blobSha": "e7c999f6786ed583512bb8ce8790e30d15dab3f2",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/src/governance/workEntryTrace.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/src/governance/workEntryTrace.ts"
       },
       {
         "path": "src/governance/workEntryContinuityIndex.ts",
         "blobSha": "bb547a07873075add76bcc4e3208462b5c9cf932",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/src/governance/workEntryContinuityIndex.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/src/governance/workEntryContinuityIndex.ts"
       },
       {
         "path": "capsules/grt-repository-creation/src/resume.mjs",
         "blobSha": "f581f4ac19930fded392c512fbf699b0620b0aca",
-        "url": "https://github.com/Patricked-code/MCP/blob/fedb39659f279aa14c57a1191d82ad92dd9d1abd/capsules/grt-repository-creation/src/resume.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/bf384be7e895ceb950ce297f89c899263ae11ea9/capsules/grt-repository-creation/src/resume.mjs"
       }
     ],
     "archiveCoverage": [
@@ -3642,168 +3642,192 @@
           "alias": "STATE-01",
           "name": "source code",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "code source"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-02",
           "alias": "STATE-02",
           "name": "architecture",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "architecture"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-03",
           "alias": "STATE-03",
           "name": "capabilities",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "capacités"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-04",
           "alias": "STATE-04",
           "name": "dependencies",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "dépendances"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-05",
           "alias": "STATE-05",
           "name": "GitHub repository",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "dépôt GitHub"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-06",
           "alias": "STATE-06",
           "name": "servers",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "serveurs"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-07",
           "alias": "STATE-07",
           "name": "runtime",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "exécution"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-08",
           "alias": "STATE-08",
           "name": "integrations",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "intégrations"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-09",
           "alias": "STATE-09",
           "name": "programs",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "programmes"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-10",
           "alias": "STATE-10",
           "name": "work",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "travaux"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-11",
           "alias": "STATE-11",
           "name": "candidate developments",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "développements candidats"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-12",
           "alias": "STATE-12",
           "name": "historical developments",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "développements historiques"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-13",
           "alias": "STATE-13",
           "name": "discovery",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "découverte"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-14",
           "alias": "STATE-14",
           "name": "understanding",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "compréhension"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-15",
           "alias": "STATE-15",
           "name": "positioning",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "positionnement"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-16",
           "alias": "STATE-16",
           "name": "intervention",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "intervention"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-17",
           "alias": "STATE-17",
           "name": "audit",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "audit"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-18",
           "alias": "STATE-18",
           "name": "alignment",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "alignement"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-19",
           "alias": "STATE-19",
           "name": "tests",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "tests"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-20",
           "alias": "STATE-20",
           "name": "delivery",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "livraison"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-21",
           "alias": "STATE-21",
           "name": "governance",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "gouvernance"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-22",
           "alias": "STATE-22",
           "name": "continuity",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "continuité"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-23",
           "alias": "STATE-23",
           "name": "incidents and resolutions",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "incidents et résolutions"
         },
         {
           "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-STATE-24",
           "alias": "STATE-24",
           "name": "knowledge coverage",
           "kind": "LOGICAL_DIMENSION_NOT_INDEPENDENT_STORE",
-          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED"
+          "coverage": "INDIVIDUAL_SEMANTIC_COVERAGE_NOT_CERTIFIED",
+          "labelFr": "couverture des connaissances"
         }
       ],
       "interventionTaxonomy": {
@@ -8250,6 +8274,7 @@
               "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-LOT-11"
             ],
             "familyIds": [
+              "FAMILY-06",
               "FAMILY-07",
               "FAMILY-21",
               "FAMILY-22",
