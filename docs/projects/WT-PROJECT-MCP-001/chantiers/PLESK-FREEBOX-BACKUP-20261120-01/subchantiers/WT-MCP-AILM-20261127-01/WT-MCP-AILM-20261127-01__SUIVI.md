@@ -81,6 +81,29 @@ D09, #663 : fusion autorisée par le propriétaire dans la session Claude Code, 
 
 ## Inventaire des sauvegardes — 31/12/2026
 
-Candidat, non déployé : `backupStore` ([#669](https://github.com/Patricked-code/MCP/pull/669)). Il compte les fichiers du dossier Plesk par catégorie, sans renvoyer de nom. Il ne prouve ni une sauvegarde complète, ni une restauration. Un résultat à zéro ne vaut que pour ce dossier : il ne prouve pas l'absence de sauvegarde ailleurs, et `skippedEntries` limite la couverture.
+[#669](https://github.com/Patricked-code/MCP/pull/669) (`backupStore`) : fusion autorisée par le propriétaire dans la session Claude Code, avis favorable de ChatGPT ([8245353276](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8245353276)). `main` `ebbb28b8`, déploiement réussi à 06:33 UTC, conteneur sain, connexion MCP rétablie seule, 24,97 Go libres sur S1.
 
-NEXT_ACTION: AILM-01 — décision du propriétaire sur #669, puis audit en direct des sauvegardes de S1 et S2 ; brancher la capacité Freebox dès que sa configuration privée est fournie.
+Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les deux hôtes, aucune entrée ignorée :
+
+| Archives candidates | S1 | S2 |
+| --- | --- | --- |
+| Fichiers | 1 554 | 1 839 |
+| Taille logique | 3,34 Go | 21,52 Go |
+| Plus récente (UTC) | 31/12/2026 01:15 | 31/12/2026 01:13 |
+| Plus ancienne (UTC) | 25/12/2026 | 06/10/2026 |
+
+**Portée** : reconnaissance par le nom seulement. Ces chiffres ne prouvent ni qu'une sauvegarde est complète, ni que chaque site est couvert, ni qu'une restauration fonctionne. Les archives comptées sont sur l'hôte qu'elles protègent ; leur copie externe n'est pas attestée ici. Un résultat à zéro ne vaudrait que pour ce dossier.
+
+**Écart** : l'étape `finalize-documentation` de ce déploiement a échoué (`G1_MERGE_UNVERIFIED`, code qui masque la cause). La correction automatique #681 reste ouverte, CI verte ; elle ne relève pas d'AILM et n'a pas été fusionnée ici.
+
+`TASK-20261127-001` est BLOCKED sur `FREEBOX_PRIVATE_CONFIGURATION_REQUIRED` : c'est la seule mesure d'AILM-01 encore absente.
+
+## AILM-05, arguments et relecture du catalogue — 31/12/2026
+
+Candidat, non déployé. `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
+
+- `bindScriptArguments` contrôle les valeurs fournies contre les types déclarés (D10). Rien n'est exécuté ni autorisé.
+- `validateCatalog` applique désormais les règles de construction : il refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
+- Le catalogue n'est pas raccordé au plan : aucun script candidat n'est configuré sur S1, et son consommateur est l'exécuteur AILM-06, bloqué.
+
+NEXT_ACTION: AILM-05 — revue de ChatGPT puis décision du propriétaire sur la PR ; AILM-01 — mesurer la capacité Freebox dès que sa configuration privée est fournie.

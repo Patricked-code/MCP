@@ -70,3 +70,11 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Rattachement** : AILM-01 (ressources exactes, capacité mesurée). La politique de rétention AILM-04 n'est pas engagée : elle dépend d'AILM-03.
 - **Limite** : l'attestation reste sur S1 et n'est pas encore lue par un outil. Un refus bloque aussi le déploiement d'un correctif : il faut alors libérer de l'espace avec l'accord du propriétaire.
 - **Preuve** : `tests/s1DeployImageIdentity.test.ts` exécute le script réel avec des commandes simulées.
+
+## D10 — Une valeur d'argument non vérifiable est refusée — 31/12/2026
+- **Origine** : le catalogue AILM-05 déclarait des arguments typés, mais aucune valeur n'était contrôlée. Un catalogue relu acceptait aussi des entrées que sa construction refuse.
+- **Décision** : `bindScriptArguments` n'accepte que des valeurs déclarées et du type exact, sans conversion (`"3"` n'est pas un entier). Un chemin est absolu, sans `..`, et un texte ne contient aucun caractère de contrôle. Un script dont la source ou la syntaxe n'est pas vérifiée ne reçoit aucun argument.
+- **Règle libre `validation`** : rien ne sait encore l'interpréter. Une entrée qui en déclare une est refusée au lieu de l'ignorer en silence.
+- **Confidentialité** : un refus nomme l'argument déclaré, jamais la valeur reçue ni un nom non déclaré.
+- **Limite** : ce contrôle n'autorise aucune exécution. Le passage sûr des valeurs au script reste à la charge de l'exécuteur AILM-06.
+- **Preuve** : `tests/scriptCatalog.test.ts`.
