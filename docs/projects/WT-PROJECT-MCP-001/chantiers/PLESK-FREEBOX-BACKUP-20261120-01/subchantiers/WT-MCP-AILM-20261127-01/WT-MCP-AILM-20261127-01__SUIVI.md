@@ -103,6 +103,7 @@ Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les 
 Candidat, non déployé ([#683](https://github.com/Patricked-code/MCP/pull/683)). `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
 
 - `bindScriptArguments` contrôle les valeurs fournies contre les types déclarés (D10). Rien n'est exécuté ni autorisé.
+- Relecture de ChatGPT traitée : catalogue revalidé à chaque appel, objets non ordinaires refusés.
 - `validateCatalog` applique désormais les règles de construction : il refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
 - Le catalogue n'est pas raccordé au plan : aucun script candidat n'est configuré sur S1, et son consommateur est l'exécuteur AILM-06, bloqué.
 

@@ -200,14 +200,31 @@ const matchesType: Record<ScriptArgument['type'], (value: unknown) => boolean> =
     value.slice(1).split('/').every(segment => segment !== '' && segment !== '.' && segment !== '..')
 };
 
-/** Checks argument values against the types declared in a verified catalog entry.
+/** Own, enumerable data properties of an ordinary object; anything else would be silently dropped. */
+function plainData(value: unknown): Map<string, unknown> | null {
+  if (value === null || typeof value !== 'object') return null;
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) return null;
+  const data = new Map<string, unknown>();
+  for (const key of Reflect.ownKeys(value)) {
+    const property = Object.getOwnPropertyDescriptor(value, key);
+    if (typeof key !== 'string' || !property?.enumerable || !('value' in property)) return null;
+    data.set(key, property.value);
+  }
+  return data;
+}
+
+/** Checks argument values against the types declared in a verified entry of a revalidated catalog.
  * Nothing is converted, executed or authorized. Refusals never repeat a value
  * or an undeclared name, because either could be private. */
-export function bindScriptArguments(entry: ScriptCandidateEntry, values: unknown): ScriptArgumentBinding {
+export function bindScriptArguments(catalog: unknown, id: string, values: unknown): ScriptArgumentBinding {
+  const checked = validateCatalog(catalog);
+  if (!checked.valid) return { ok: false, reason: checked.reason };
+  const entry = lookupCandidate(checked.catalog, id);
+  if (!entry) return { ok: false, reason: 'CANDIDATE_NOT_FOUND' };
   if (!entry.sourceVerified || !entry.syntaxVerified) return { ok: false, reason: 'CANDIDATE_NOT_VERIFIED' };
-  if (values === null || typeof values !== 'object' || Array.isArray(values))
-    return { ok: false, reason: 'ARGUMENT_VALUES_INVALID' };
-  const given = new Map<string, unknown>(Object.entries(values));
+  const given = plainData(values);
+  if (!given) return { ok: false, reason: 'ARGUMENT_VALUES_INVALID' };
   if ([...given.keys()].some(name => !entry.arguments.some(arg => arg.name === name)))
     return { ok: false, reason: 'UNDECLARED_ARGUMENT' };
   const bound: Record<string, ScriptArgumentValue> = {};

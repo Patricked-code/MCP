@@ -74,7 +74,8 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 ## D10 — Une valeur d'argument non vérifiable est refusée — 31/12/2026
 - **Origine** : le catalogue AILM-05 déclarait des arguments typés, mais aucune valeur n'était contrôlée. Un catalogue relu acceptait aussi des entrées que sa construction refuse.
 - **Décision** : `bindScriptArguments` n'accepte que des valeurs déclarées et du type exact, sans conversion (`"3"` n'est pas un entier). Un chemin est absolu, sans `..`, et un texte ne contient aucun caractère de contrôle. Un script dont la source ou la syntaxe n'est pas vérifiée ne reçoit aucun argument.
+- **Durcissements** (relecture de ChatGPT, [8246854441](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8246854441)) : l'entrée est prise dans le catalogue, revalidé à chaque appel, jamais fournie par l'appelant. Seul un objet ordinaire est accepté : `Date`, `Map`, prototype hérité, symbole, propriété cachée et accesseur sont refusés, car leurs valeurs seraient perdues en silence.
 - **Règle libre `validation`** : rien ne sait encore l'interpréter. Une entrée qui en déclare une est refusée au lieu de l'ignorer en silence.
 - **Confidentialité** : un refus nomme l'argument déclaré, jamais la valeur reçue ni un nom non déclaré.
-- **Limite** : ce contrôle n'autorise aucune exécution. Le passage sûr des valeurs au script reste à la charge de l'exécuteur AILM-06.
+- **Limites** : ce contrôle n'autorise aucune exécution. L'empreinte du catalogue détecte une modification, elle ne prouve pas son auteur. Un chemin accepté l'est par sa forme : liens symboliques et périmètre réel ne sont pas vérifiés. AILM-06 devra passer les valeurs en arguments séparés, sans shell, et contrôler le périmètre et l'identité de la machine.
 - **Preuve** : `tests/scriptCatalog.test.ts`.

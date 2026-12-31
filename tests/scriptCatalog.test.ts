@@ -229,13 +229,13 @@ describe('TB-W3-AILM-05: argument values are checked against their declared type
   const make = (list = declared, syntax = true, source = true) => {
     const r = createScriptCandidateEntry('v1', candidate, 'PRC17A', list, 50, syntax, source, fixedNow);
     assert.ok(r.ok);
-    return r.entry;
+    return r.catalog;
   };
 
   test('declared values are accepted unchanged and authorize nothing', () => {
     const values = { TARGET_HOST: 's2', DRY_RUN: false, KEEP: 0, DESTINATION: '/srv/backup/s2' };
-    assert.deepEqual(bindScriptArguments(make(), values), { ok: true, values, executionAuthorized: false });
-    assert.deepEqual(bindScriptArguments(make(), { TARGET_HOST: 's2' }),
+    assert.deepEqual(bindScriptArguments(make(), 'v1', values), { ok: true, values, executionAuthorized: false });
+    assert.deepEqual(bindScriptArguments(make(), 'v1', { TARGET_HOST: 's2' }),
       { ok: true, values: { TARGET_HOST: 's2' }, executionAuthorized: false });
   });
 
@@ -256,22 +256,53 @@ describe('TB-W3-AILM-05: argument values are checked against their declared type
       [null, 'ARGUMENT_VALUES_INVALID'], [[], 'ARGUMENT_VALUES_INVALID'], ['x', 'ARGUMENT_VALUES_INVALID']
     ];
     for (const [values, reason] of cases)
-      assert.deepEqual(bindScriptArguments(make(), values), { ok: false, reason }, JSON.stringify(values));
+      assert.deepEqual(bindScriptArguments(make(), 'v1', values), { ok: false, reason }, JSON.stringify(values));
   });
 
   test('a path value is absolute and normalized', () => {
     for (const DESTINATION of ['srv/x', '/', '/srv/../etc', '/srv//x', '/srv/./x', '/srv/x/', '/srv/x\ny', '~/x'])
-      assert.deepEqual(bindScriptArguments(make(), { TARGET_HOST: 's2', DESTINATION }),
+      assert.deepEqual(bindScriptArguments(make(), 'v1', { TARGET_HOST: 's2', DESTINATION }),
         { ok: false, reason: 'INVALID_ARGUMENT: DESTINATION' }, DESTINATION);
   });
 
   test('a declared rule nothing can check is refused, never ignored', () => {
-    assert.deepEqual(bindScriptArguments(make([{ ...declared[0]!, validation: '^s[12]$' }]), { TARGET_HOST: 's2' }),
+    assert.deepEqual(bindScriptArguments(make([{ ...declared[0]!, validation: '^s[12]$' }]), 'v1', { TARGET_HOST: 's2' }),
       { ok: false, reason: 'VALIDATION_RULE_NOT_SUPPORTED: TARGET_HOST' });
   });
 
   test('an unverified script receives no arguments', () => {
     for (const unverified of [make(declared, false, true), make(declared, true, false)])
-      assert.deepEqual(bindScriptArguments(unverified, { TARGET_HOST: 's2' }), { ok: false, reason: 'CANDIDATE_NOT_VERIFIED' });
+      assert.deepEqual(bindScriptArguments(unverified, 'v1', { TARGET_HOST: 's2' }), { ok: false, reason: 'CANDIDATE_NOT_VERIFIED' });
+  });
+
+  test('only plain data is accepted, nothing is silently dropped', () => {
+    const optional = make([{ ...declared[1]! }]);
+    const hidden = Object.defineProperty({}, 'DRY_RUN', { value: true, enumerable: false });
+    const computed = Object.defineProperty({}, 'DRY_RUN', { get: () => true, enumerable: true });
+    for (const [label, values] of [
+      ['Date', new Date()], ['Map', new Map([['DRY_RUN', true]])], ['inherited', Object.create({ DRY_RUN: true })],
+      ['class', new (class { DRY_RUN = true; })()], ['symbol', { [Symbol('DRY_RUN')]: true }],
+      ['hidden', hidden], ['accessor', computed], ['function', () => true]
+    ] as const)
+      assert.deepEqual(bindScriptArguments(optional, 'v1', values), { ok: false, reason: 'ARGUMENT_VALUES_INVALID' }, label);
+    assert.ok(bindScriptArguments(optional, 'v1', Object.assign(Object.create(null), { DRY_RUN: true })).ok);
+  });
+
+  test('a prototype name is neither accepted as a value nor declarable', () => {
+    assert.deepEqual(bindScriptArguments(make(), 'v1', JSON.parse('{"TARGET_HOST":"s2","__proto__":{"DRY_RUN":true}}')),
+      { ok: false, reason: 'UNDECLARED_ARGUMENT' });
+    const catalog = make();
+    const entries = [{ ...catalog.entries[0]!, arguments: [{ ...declared[0]!, name: '__proto__' }] }];
+    assert.deepEqual(bindScriptArguments({ ...catalog, entries, catalogDigest: computeCatalogDigest(entries) }, 'v1', {}),
+      { ok: false, reason: 'CATALOG_SCHEMA_INVALID' });
+  });
+
+  test('the entry comes from a revalidated catalog, never from the caller', () => {
+    const values = { TARGET_HOST: 's2' };
+    const catalog = make(declared, false);
+    const forged = { ...catalog, entries: [{ ...catalog.entries[0]!, syntaxVerified: true }] };
+    assert.deepEqual(bindScriptArguments(forged, 'v1', values), { ok: false, reason: 'CATALOG_DIGEST_MISMATCH' });
+    assert.deepEqual(bindScriptArguments(catalog.entries[0], 'v1', values), { ok: false, reason: 'CATALOG_SCHEMA_INVALID' });
+    assert.deepEqual(bindScriptArguments(make(), 'v2', values), { ok: false, reason: 'CANDIDATE_NOT_FOUND' });
   });
 });
