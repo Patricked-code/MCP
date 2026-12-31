@@ -43,6 +43,22 @@ function runtime(b,inventory,now=Date.now()){
  const mermaids=[];const present=rows.filter(r=>r.runtimeDigest);for(let i=0;i<present.length;i+=40)mermaids.push(["flowchart TD",'root["Runtime MCP - '+live.size+' outils"]',...present.slice(i,i+40).map((r,j)=>'root --> n'+j+'["'+label(r.name)+' - '+r.status+'"]')].join("\n"));
  return {status:rows.every(r=>r.status==="ALIGNED")&&p.catalogueDigest===cat.catalogueDigest?"ALIGNED":"DIFFERENCES",sourceCommit:h,observedAt:ls.generatedAt,rows,mermaids,public:false,permissionsGranted:false};
 }
+function resolveEntryPoint(query,framework){
+  const root=framework?.continuityId,continuity=framework?.continuity,key=String(query).trim();
+  const list=v=>Array.isArray(v)?v:[];
+  const result=(type,id,evidence,ambiguous)=>({type,id,continuityId:root,evidence,ambiguous,permissionsGranted:false});
+  const bare=/^CP-\d{3}(?:-[A-Z0-9]+)*$/i.test(key),wanted=(bare?root+'-'+key:key).toUpperCase();
+  const checkpoint=list(continuity?.initialCheckpoints).find(c=>String(c?.id).toUpperCase()===wanted||c?.evidence===key);
+  if(checkpoint)return result('CHECKPOINT',checkpoint.id,checkpoint.evidence,bare);
+  const pr=/^(?:https:\/\/github\.com\/Patricked-code\/MCP\/pull\/|PR\s*#?|#)(\d+)$/i.exec(key);
+  if(pr){
+    const delivery=list(continuity?.deliveries).find(d=>d?.pr===Number(pr[1]));
+    return delivery?result('PULL_REQUEST',delivery.pr,delivery.url,false):null;
+  }
+  if(!/^[a-f0-9]{7,40}$/i.test(key))return null;
+  const commits=list(continuity?.deliveries).filter(d=>String(d?.mergeCommit).startsWith(key.toLowerCase()));
+  return commits.length===1?result('COMMIT',commits[0].mergeCommit,commits[0].url,false):null;
+}
 function lookupHistoricalId(query,model){
   const c=model?.additionalCoverage;
   if(!c||c.permissionsGranted!==false||c.historicalOnly!==true)return null;
@@ -67,7 +83,8 @@ function frameworkContinuity(b,query,experience){
  const src=b["SOURCE_INDEX.json"],files=new Map(src.files.map(x=>[x.path,x.sha]));
  const references=(f.sources??[]).filter(x=>typeof x.path==="string"&&/^[a-f0-9]{40}$/.test(x.blobSha)&&x.url==="https://github.com/Patricked-code/MCP/blob/"+experience.sourceCommit+"/"+x.path).map(x=>({...x,sourceStatus:files.get(x.path)===x.blobSha?"BLOB_UNCHANGED_IN_INDEX":"CHANGED_OR_UNKNOWN"}));
  const direct=String(query).toUpperCase().includes(id)||/universal intelligent knowledge osint framework/i.test(query)||/(?:\bissue\s*#?\s*529\b|https:\/\/github\.com\/Patricked-code\/MCP\/issues\/529\b)/i.test(query);
- return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,hierarchy:f.hierarchy??null,authorityIssue:529,authorityUrl:"https://github.com/Patricked-code/MCP/issues/529",relatedWorkstreams:f.relatedWorkstreams??[],transfer:f.continuity?.transfer??null,historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,directMatch:direct,identityAndTracking:direct?(f.identityAndTracking??null):null,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
+ const entryPoint=resolveEntryPoint(query,f);
+ return {status:"HISTORICAL_NAVIGATION_ONLY",continuityId:id,parentContinuityId:f.parentContinuityId,hierarchy:f.hierarchy??null,authorityIssue:529,authorityUrl:"https://github.com/Patricked-code/MCP/issues/529",relatedWorkstreams:f.relatedWorkstreams??[],transfer:f.continuity?.transfer??null,entryPoint,historicalMatch:src.sourceCommit===experience.sourceCommit?lookupHistoricalId(query,f.identityAndTracking?.relationalModel):null,directMatch:direct||entryPoint?.ambiguous===false,identityAndTracking:direct?(f.identityAndTracking??null):null,permissionsGranted:false,dimensions:f.dimensions,archiveCoverage:f.archiveCoverage,references,checkpoints:f.continuity?.initialCheckpoints??[],nextActions:f.nextActions,unknownIntentRule:f.unknownIntentRule,requiresCurrentVerification:true};
 }
 function historicalKnowledge(b,query,experience){
  const unknown={status:"MISSING_OR_INVALID",permissionsGranted:false,historicalOnly:true,methods:[],issues:[],candidatePaths:[],requiresCurrentVerification:true};
@@ -223,6 +240,14 @@ function prepare(b,query,links,work,live=null,experience=null){
  if(typeof query!=="string"||!query.trim()||query.length>500)throw Error("INVALID_QUERY");
  const a=b["ARCHITECTURE_INDEX.json"],s=b["SOURCE_INDEX.json"],c=b["CAPABILITY_INDEX.json"],g=b["GITHUB_WORK_INDEX.json"],d=b["CONTINUITY_INDEX.json"],h=a.sourceCommit;
  const scope=exactScope(b,query,experience);
+ if(scope&&!scope.repository&&scope.status!=="SOURCE_MISMATCH"){
+  const entryPoint=resolveEntryPoint(query,experience?.framework);
+  if(entryPoint?.ambiguous===false&&frameworkContinuity(b,query,experience).entryPoint){
+    const located=unobservedScope(scope,query);
+    located.frameworkContinuity.entryPoint=entryPoint;
+    return located;
+  }
+ }
  if(scope&&!scope.repository){
   const unknown=unobservedScope(scope,query);
   if(scope.status!=="SOURCE_MISMATCH"&&/^WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-WORK-529-20261227-[0-9]{2}$/.test(query)){

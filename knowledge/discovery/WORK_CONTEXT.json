@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "ebbb28b8c58f6208613228ff2eb4bbec3bf7363f",
+  "sourceCommit": "815bbb86c8666776c256edda70d3071038419652",
   "pullRequests": [
     {
       "number": 85,
@@ -366,8 +366,8 @@
       "title": "feat(workers): discover GitHub Projects V2 + isolated read-only credential",
       "state": "open",
       "head": "fix/workers-project4-dedicated-read-credential-20261122",
-      "headSha": "cbdc77f3756dfabead9eea90ee29f15510a4a820",
-      "updatedAt": "2026-11-22T13:25:35Z",
+      "headSha": "92bdc7a9fa3f1b5e21afd0d9644eafec5a4fbb64",
+      "updatedAt": "2026-12-31T06:56:13Z",
       "base": "main",
       "draft": false
     },
@@ -470,16 +470,56 @@
       "updatedAt": "2026-12-31T04:34:59Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 681,
+      "title": "docs(mcp): réconcilier l’état de production ebbb28b8c58f",
+      "state": "open",
+      "head": "mcp/docs-reconcile-ebbb28b8c58f6208613228ff2eb4bbec3bf7363f",
+      "headSha": "e102e8bc80f197884900cbc2154445114a2e69b1",
+      "updatedAt": "2026-12-31T06:37:29Z",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "number": 682,
+      "title": "docs(osint): bilan sections 21-36 du mandat complementaire",
+      "state": "open",
+      "head": "claude/great-ptolemy-evwq1b",
+      "headSha": "4d7c0d8d6db9c5a0141a1717f9e1d181a11265c4",
+      "updatedAt": "2026-12-31T06:54:21Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 683,
+      "title": "feat(ailm): contrôler les arguments typés du catalogue de scripts",
+      "state": "open",
+      "head": "claude/ailm-script-admission-179869914926458",
+      "headSha": "35fca93be2c837757d770946b34a5b49da758fed",
+      "updatedAt": "2026-12-31T06:52:08Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 684,
+      "title": "feat(rejoin): résoudre le sélecteur Project5 depuis son journal déclaré (#235, D03)",
+      "state": "open",
+      "head": "claude/affectionate-wright-syq6h2",
+      "headSha": "4386b7c98f9464979afd410fdb93fb3e1a238907",
+      "updatedAt": "2026-12-31T06:43:25Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 47,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 29,
-    "observedAt": "2026-12-31T06:30:08Z"
+    "draftCount": 32,
+    "observedAt": "2026-12-31T07:02:48Z"
   }
 }
