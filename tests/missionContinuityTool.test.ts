@@ -932,3 +932,86 @@ test('the reader keeps the work rows when only the PCCPP source fails',async()=>
   assert.equal(doc.text,source);
   assert.equal(doc.intentions,null);
 });
+
+// D03 (#235): a project root dossier may anchor a documentary selector whose
+// journal is another issue. The issue is read from the document on main, never
+// from the caller, and #430 stays the journal when the document declares none.
+const PROJECT_ROOT='WT-PROJECT-MCP-001';
+const P5=PROJECT_ROOT+'::PROJECT5-FEDERATION';
+const P5_ENTRY=8230574586, P5_CURRENT=8244286979;
+const P5_OBSERVED='2026-12-31T07:00:00.000Z';
+const JOURNAL_235='<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":235} -->';
+function projectRootFiles(journal=JOURNAL_235,path='docs/projects/'+PROJECT_ROOT+'/'+PROJECT_ROOT+'__CONTINUITY.md'){
+  return [...old,{path,content:'# Racine\n'+selectorMarker(P5,P5_ENTRY,P5_CURRENT)+'\n'+journal+'\n'}];
+}
+function p5Comment(id:number,body:string,overrides:Record<string,unknown>={}){
+  return {id,issue_url:'https://api.github.com/repos/Patricked-code/MCP/issues/235',
+    user:{login:'Patricked-code',id:270385782},created_at:'2026-12-30T18:26:36Z',updated_at:'2026-12-30T18:26:36Z',body,...overrides};
+}
+const p5Entry=p5Comment(P5_ENTRY,'## Point d\'entrée documentaire — '+P5+' — V001');
+const p5Current=p5Comment(P5_CURRENT,'## D03\nPérimètre exact : '+P5+'. Suite additive.\nNEXT_ACTION_CURRENT : réattester puis matérialiser le RED.',
+  {created_at:'2026-12-31T04:34:11Z',updated_at:'2026-12-31T04:34:11Z'});
+function p5Reader(files=projectRootFiles(),program=[p5Entry,p5Current],checkpoints:Record<string,unknown>[]=[],calls:string[]=[]):GithubContinuityReader{
+  const upstream=scopedReader(files,program);
+  return async endpoint=>{
+    calls.push(endpoint);
+    if(endpoint.startsWith('/repos/Patricked-code/MCP/issues/235/comments?')){
+      return {ok:true,status:200,json:endpoint.endsWith('&page=1')?checkpoints:[]};
+    }
+    return upstream(endpoint);
+  };
+}
+test('D03: project root selector resolves its entry, current state and action from the declared journal only',async()=>{
+  const calls:string[]=[];
+  const result=await recoverMissionFromGithub(P5,p5Reader(undefined,undefined,[],calls),{observedAt:P5_OBSERVED});
+  assert.equal(result.status,'PARTIAL');
+  assert.equal(result.continuityId,PROJECT_ROOT);
+  assert.equal(result.requestedSelector,P5);
+  assert.equal(result.projectUid,PROJECT_ROOT);
+  assert.equal(result.parentContinuityId,null);
+  assert.deepEqual(result.documentarySelection?.programReferences.map(x=>x.source),[P5_ENTRY,P5_CURRENT]
+    .map(id=>'https://github.com/Patricked-code/MCP/issues/235#issuecomment-'+id));
+  assert.match(result.documentaryNextAction?.text??'',/matérialiser le RED/);
+  // Documentary comments are never promoted to a native checkpoint.
+  assert.equal(result.latestVerifiedCheckpoint,null);
+  assert.ok(result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'),'missing checkpoint must stay explicit');
+  assert.ok(result.blockers.includes('PROJECT_BINDING_NOT_ATTESTED'),'binding must stay unattested');
+  assert.equal(result.automaticExecutionAuthorized,false);
+  assert.equal(calls.some(x=>x.includes('/issues/430/')),false);
+});
+test('D03: a later exact-scope checkpoint is read from the declared journal',async()=>{
+  const next=p5Comment(8250000001,'### Checkpoint — '+P5+'\n**PROGRAMME_CURRENT_ID** : '+P5_CURRENT
+    +'\n**NEXT_ACTION_CURRENT** : poursuivre D03.',{created_at:'2026-12-31T06:00:00Z',updated_at:'2026-12-31T06:00:00Z'});
+  const foreign={...next,id:8250000002,issue_url:JOURNAL};
+  const result=await recoverMissionFromGithub(P5,p5Reader(undefined,undefined,[next,foreign]),{observedAt:P5_OBSERVED});
+  assert.deepEqual(result.checkpointHistory.map(x=>x.source),
+    ['https://github.com/Patricked-code/MCP/issues/235#issuecomment-8250000001']);
+  assert.match(result.documentaryNextAction?.text??'',/poursuivre D03/);
+});
+test('D03: a journal that is absent, invalid, duplicated or not the declared one is refused',async()=>{
+  const sample='```md\n'+JOURNAL_235+'\n```';
+  for(const journal of ['',sample,'<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":441} -->']){
+    await assert.rejects(()=>recoverMissionFromGithub(P5,p5Reader(projectRootFiles(journal)),{observedAt:P5_OBSERVED}),
+      /CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED/);
+  }
+  for(const journal of [JOURNAL_235+'\n'+JOURNAL_235,'<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":"235"} -->',
+    '<!-- MCP_CONTINUITY_JOURNAL_V1 {"issue":0} -->','<!-- MCP_CONTINUITY_JOURNAL_V1 {broken} -->']){
+    await assert.rejects(()=>recoverMissionFromGithub(P5,p5Reader(projectRootFiles(journal)),{observedAt:P5_OBSERVED}),
+      /CONTINUITY_JOURNAL_DECLARATION_INVALID/);
+  }
+  for(const bad of [{user:{login:'Patricked-code',id:1}},{user:{login:'other',id:270385782}},
+    {issue_url:JOURNAL},{body:'## D03\n'+P5+'-AUTRE\nNEXT_ACTION_CURRENT : non.'}]){
+    await assert.rejects(()=>recoverMissionFromGithub(P5,p5Reader(undefined,[p5Entry,{...p5Current,...bad}]),{observedAt:P5_OBSERVED}),
+      /CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED/);
+  }
+});
+test('D03: the project root path is exact and an undeclared selector stays NOT_FOUND',async()=>{
+  for(const path of ['docs/projects/OTHER/'+PROJECT_ROOT+'__CONTINUITY.md','docs/'+PROJECT_ROOT+'__CONTINUITY.md',
+    'docs/projects/'+PROJECT_ROOT+'/notes/'+PROJECT_ROOT+'__CONTINUITY.md']){
+    const result=await recoverMissionFromGithub(P5,p5Reader(projectRootFiles(JOURNAL_235,path)),{observedAt:P5_OBSERVED});
+    assert.equal(result.status,'NOT_FOUND',path);
+  }
+  const other=await recoverMissionFromGithub(PROJECT_ROOT+'::AUTRE',p5Reader(),{observedAt:P5_OBSERVED});
+  assert.equal(other.status,'NOT_FOUND');
+  assert.deepEqual(other.missingAuthorities,['CONTINUITY_SELECTOR_NOT_INDEXED']);
+});
