@@ -75,3 +75,46 @@ Un commentaire GitHub sans commit sur `main` attend le passage planifié, prévu
 Aucune extension n’est proposée tant qu’une lecture réelle n’en a pas besoin.
 
 Flux : sources GitHub à une révision précise, producteurs, projection sur `mcp/state/current`, lecteur, puis vérification contre la source. Le registre est un modèle logique de 42 tables. Aucune base de données ne le porte.
+
+## Inscrire une entité, en quinze étapes
+
+Ordre de D07, appliqué à URHKD.
+
+| Étape | Support | Constat pour URHKD |
+| --- | --- | --- |
+| 1. Besoin | Commentaire du propriétaire | [8245705636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245705636) |
+| 2. Qualification | Comparaison aux méthodes existantes | Sous-chantier méthodologique, D02 dans DECISIONS |
+| 3. Recherche d'identité | Dépôt, issues, registre | Identifiant utilisé nulle part ailleurs |
+| 4. Identifiant | Règle `WT-MCP-<nom>-<date>-<numéro>` | `WT-MCP-URHKD-20261231-01` |
+| 5. Constitution | Dossier sous `subchantiers/` | 13 documents |
+| 6. Filiation | Chemin et Rejoin | Parent OSINT retrouvé |
+| 7. Autorités | SOURCE_OF_TRUTH | #529, sans nouvelle autorité |
+| 8. Inscription | `markdown-inventory.json` | 13 entrées, aucun doublon sur 367 |
+| 9. Mandat | MANDATE | Actes listés |
+| 10. Modèles et composants | ARCHITECTURE | Composants existants seulement |
+| 11. Continuité | CONTINUITY et SUIVI | Une seule prochaine action |
+| 12. Maillage | Publication | 13 documents dans l'index |
+| 13. Interrogation | Lecteur et Rejoin | Retrouvé par les deux |
+| 14. Vérification | Contrôle documentaire, CI, relecture en production | Réussie |
+| 15. Activation gouvernée | Autorités runtime | Non faite. Rejoin signale l'absence de liaison au projet, au CUG et aux tâches |
+
+L'inscription est documentaire. Elle ne donne aucun droit et n'active rien. La refaire sans changement ne produit aucune différence, car l'identifiant et les chemins sont fixes.
+
+## Organisation atomique
+
+| Élément | Support | Propre ou partagé |
+| --- | --- | --- |
+| Constitution, mandat | MANDATE | Propre |
+| Autorités | SOURCE_OF_TRUTH, #529 | Propre, autorité partagée |
+| Architecture, méthodes | ARCHITECTURE | Propre, composants partagés |
+| Registres, moteurs | `EXPERIENCE_PATHS.json`, `query.mjs` | Partagés |
+| Documentation | 13 fichiers et 3 équivalences | Propre |
+| Travaux | TASKS, TODO, ROADMAP | Propre, sans tâche runtime |
+| Communication | Journal de #529 | Partagé |
+| Historique, évolutions | Git, SUIVI, DECISIONS | Propre et partagé |
+| Preuves | EVIDENCE_INDEX | Propre |
+| Continuité | CONTINUITY | Propre |
+| Découvrabilité | Inventaire, index publié | Partagée |
+| Certification | #529 | Partagée, non prononcée |
+
+Le regroupement est logique. Aucun fichier partagé n'est copié ni déplacé.

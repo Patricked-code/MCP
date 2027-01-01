@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,linkDiscovery,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
@@ -957,6 +957,7 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     }
     const out=name=>join(dir,'knowledge/discovery',name),exp=currentExperience();
     linkMaintenance(exp);
+    linkOwnerDecisions(exp,ownerActs);assert.equal(exp.framework.identityAndTracking.relationalModel.decisions.filter(d=>ownerActs.some(c=>d.evidence.endsWith('-'+c.id))).length,12);
     const map=renderOsintMermaid(JSON.stringify(exp));
     assert.equal(map.status,'OK');
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
@@ -1156,4 +1157,21 @@ test('OSINT #529: the registry records its own discovery once, and only with its
   const linked=new Set(exp.framework.continuity.initialCheckpoints.map(c=>c.id));for(const x of mine())assert.ok(linked.has(x.checkpointId),x.id);
   linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);linkDiscovery(exp);
   assert.equal(mine().length,0);linkDiscovery(null);linkDiscovery({});
+});
+
+const ownerActs=[7875147508,7875334647,7875982946,7935198272,7937038727,7942359195,8109562750,8228531789,8244948581,8244969468,8245894388,8245999726]
+  .map(id=>({...journalComment(id,'Décision'),created_at:'2026-12-31T00:00:00Z'}));
+test('OSINT #529: later owner decisions join the registry without touching earlier ones',()=>{
+  const exp=currentExperience(),g=exp.framework.identityAndTracking.relationalModel;
+  const late=x=>/-(DEC-(19|2\d|30)|REQ-(19|2[01]))$/.test(x.id),early=()=>JSON.stringify([g.decisions,g.instructions].map(l=>l.filter(x=>!late(x))));
+  const before=early();linkOwnerDecisions(exp,ownerActs);const once=JSON.stringify(exp);linkOwnerDecisions(exp,ownerActs);
+  assert.equal(JSON.stringify(exp),once);assert.equal(early(),before);
+  assert.equal(g.decisions.filter(late).length,12);assert.equal(g.instructions.filter(late).length,3);
+  const ids=l=>new Set(l.map(x=>x.id)),goals=ids(g.objectives),lots=ids(exp.framework.identityAndTracking.logicalLots),acts=ids(g.decisions);
+  for(const d of g.decisions.filter(late)){assert.ok(d.goalIds.every(x=>goals.has(x)),d.id);assert.ok(d.recordedAt);}
+  for(const r of g.instructions.filter(late))assert.ok(acts.has(r.decisionId)&&lots.has(r.lotId),r.id);
+  linkOwnerDecisions(exp,null);assert.equal(JSON.stringify(exp),once,'an unavailable journal keeps what is known');
+  linkOwnerDecisions(exp,ownerActs.filter(c=>c.id!==7937038727));
+  assert.ok(!g.decisions.some(d=>d.id.endsWith('-DEC-23'))&&!g.instructions.some(r=>r.id.endsWith('-REQ-19')),'a missing act is withdrawn with its instruction');
+  assert.equal(exp.permissionsGranted,false);linkOwnerDecisions({},ownerActs);linkOwnerDecisions(null,ownerActs);
 });

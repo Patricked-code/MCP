@@ -85,3 +85,50 @@ Les 70 colonnes des 21 autres tables, relevées de la même façon sur la public
 | Liens entre entités, 11 tables | 25 | Tous lus, sauf ceux de DECISION_OBJECTIVE (`goalIds`) |
 | PROJECT, CHANTIER, PULL_REQUEST, SOURCE, COMMIT, PROMPT | 25 | Le bloc `identity` n'est jamais lu par nom : statut du projet, dépôt, date de création et admission runtime restent dans le registre. Non lus aussi : l'adresse des commits, le texte et la preuve du prompt, l'empreinte et l'adresse des 20 autorités sources |
 | EVIDENCE, MESH_ENTITY, MESH_RELATION, UNRESOLVED_REFERENCE | 20 | Calculées par le lecteur lui-même. La dernière est vide |
+
+## À quoi servent les 42 tables
+
+La structure, les clés et les types sont dans la [SOURCE_OF_TRUTH parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SOURCE_OF_TRUTH.md). Cette liste ajoute la finalité et la dernière évolution réelle du contenu, relue dans l'historique de `EXPERIENCE_PATHS.json` jusqu'au 1er janvier 2027. Aucune table n'est portée par une base de données.
+
+| Table | Répond à la question | Dernière évolution |
+| --- | --- | --- |
+| PROJECT | À quel projet appartient le chantier ? | 17/12 |
+| CHANTIER | Quelle est l'identité du chantier ? | 17/12 |
+| OBJECTIVE | Que vise-t-on ? | 17/12 |
+| DIRECTION | Quelle orientation sert un objectif ? | 17/12 |
+| DECISION | Qu'a décidé le propriétaire, et qu'est-ce que cela remplace ? | 17/12 |
+| INSTRUCTION | Que faut-il faire à la suite d'une décision ? | 17/12 |
+| MESSAGE | Quelle demande, reformulée, est à l'origine ? | 17/12 |
+| AXIS | Dans quel grand axe ranger un lot ? | 17/12 |
+| LOT | Quelles sont les vingt parts du programme ? | 22/12 |
+| PLAN | Dans quel ordre et sous quelle condition traiter un lot ? | 28/12 |
+| WORK | Quels travaux, où en sont-ils, quelle suite ? | 28/12 |
+| DELIVERABLE | Qu'a produit un travail ? | 17/12 |
+| RISK | Quel risque pèse sur un lot, comment le réduire ? | 17/12 |
+| VALIDATION | Qu'est-ce qui a été contrôlé, sur quel périmètre ? | 17/12 |
+| STATE | Quel aspect de la connaissance est couvert ? | 31/12 |
+| FAMILY | De quel type d'intervention s'agit-il ? | 17/12 |
+| METHOD | Quelle méthode existe, avec quelles limites ? | 31/12 |
+| ISSUE | Quelles issues ont fondé le registre ? | 17/12 |
+| PULL_REQUEST | Quelles PR sont citées par une méthode ou une autorité ? | 31/12 |
+| SOURCE | Sur quelle version de fichier s'appuie-t-on ? | 24/12 |
+| ENTRY_POINT | Par où entrer ? | 17/12 |
+| CHECKPOINT | Où en était-on à une date donnée ? | À chaque checkpoint |
+| COMMIT | Quels commits portent un checkpoint ? | 17/12 |
+| EVIDENCE | Quelle adresse prouve une affirmation ? | Calculée |
+| PROMPT | Comment reprendre à froid ? | À chaque checkpoint |
+| OBSERVATION | Qu'a-t-on constaté, sur quelle révision ? | 01/01 |
+| CHANGE | Qu'est-ce qui a changé, de quoi vers quoi ? | 01/01 |
+| OBJECTIVE_LOT, OBJECTIVE_STATE | Quels lots et aspects servent un objectif ? | 17/12 |
+| DECISION_OBJECTIVE | Quel objectif sert une décision ? | 17/12 |
+| DIRECTION_DECISION | Quelles décisions portent une orientation ? | 17/12 |
+| METHOD_ISSUE, METHOD_PR, METHOD_EVIDENCE | D'où vient une méthode ? | 31/12 |
+| METHOD_LOT, METHOD_STATE, METHOD_FAMILY | Où s'applique une méthode ? | 31/12 |
+| ISSUE_REFERENCE | Quelles issues se citent ? | 17/12 |
+| RELATION_TYPE | Que veut dire un lien ? | 17/12 |
+| MESH_ENTITY, MESH_RELATION | Comment relier fichiers, fonctions, outils et pilotage ? | Calculées à chaque lecture |
+| UNRESOLVED_REFERENCE | Quelle cible citée reste introuvable ? | Vide |
+
+Pour une table de liens, la date est celle de la liste qui la porte. Une évolution peut venir d'un autre champ de cette liste.
+
+**Lacune.** Décisions, instructions, demandes, risques, validations et issues étaient figés au 17 décembre. `linkOwnerDecisions` ajoute douze décisions et trois instructions publiées dans #529 du 19 au 31 décembre. Les demandes, risques, validations et issues restent figés. Le maillage, lui, lit les issues et PR à jour dans `GITHUB_WORK_INDEX`.
