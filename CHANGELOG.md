@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-31 — Rejoin : sélecteur Project5 et journal déclaré (#235, candidat non déployé)
+
+- `mcp_rejoin_continuity` : reconnaît le dossier racine d'un projet (`docs/projects/<UID>/<UID>__<TYPE>.md`).
+- Un sélecteur peut avoir pour journal l'issue déclarée par `MCP_CONTINUITY_JOURNAL_V1` dans son document ; sans déclaration, #430 reste le journal. Une déclaration invalide ou en double est refusée.
+- L'identifiant du projet seul ne reprend pas les checkpoints des chantiers qui partagent son journal. Un dossier sous `chantiers/` garde les siens, même si son identifiant est celui du projet.
+
 ## 2027-01-01 — OSINT : sous-chantier URHKD et contrôle du dictionnaire (#529)
 
 - Ajoute le dossier documentaire du sous-chantier `WT-MCP-URHKD-20261231-01`.

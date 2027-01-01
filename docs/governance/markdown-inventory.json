@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 367,
+  "trackedCount": 368,
   "categories": {
     "canonical": 7,
-    "documentation": 216,
+    "documentation": 217,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -356,6 +356,10 @@
     },
     {
       "path": "docs/OAUTH_CHATGPT_CLAUDE_GITHUB.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/WT-PROJECT-MCP-001__CONTINUITY.md",
       "category": "documentation"
     },
     {

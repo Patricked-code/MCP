@@ -29,7 +29,8 @@ const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}$/;
 const SELECTOR_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}::[A-Z][A-Z0-9_-]{2,63}$/;
 const INPUT_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{5,120}(?:::[A-Z][A-Z0-9_-]{2,63})?$/;
 const SELECTOR_MARKER = '<!-- MCP_CONTINUITY_SELECTOR_V1 ';
-const JOURNAL_ISSUE_URL = 'https://api.github.com'+BASE+'/issues/430';
+const JOURNAL_MARKER = '<!-- MCP_CONTINUITY_JOURNAL_V1 ';
+const DEFAULT_JOURNAL_ISSUE = 430;
 const MAX_FILES = 20;
 const MAX_FILE_BYTES = 180_000;
 const MAX_EVENTS = 400;
@@ -86,6 +87,12 @@ function missionPath(path: string, id: string): {
   projectUid: string; parentContinuityId: string | null; type: string
 } | null {
   const pieces = path.split('/');
+  // Dossier of the project itself: docs/projects/<UID>/<UID>__<TYPE>.md.
+  if (pieces.length === 4 && pieces[0] === 'docs' && pieces[1] === 'projects' && pieces[2] === id) {
+    const type = pieces[3]!.startsWith(id + '__') && pieces[3]!.endsWith('.md')
+      ? pieces[3]!.slice(id.length + 2, -3) : '';
+    return /^[A-Za-z0-9_]+$/.test(type) ? {projectUid: id, parentContinuityId: null, type} : null;
+  }
   if (pieces.length < 6 || pieces[0] !== 'docs' || pieces[1] !== 'projects'
     || !pieces[2] || pieces[3] !== 'chantiers') return null;
   const filename = pieces[pieces.length - 1]!;
@@ -331,6 +338,21 @@ function readSelectorDeclaration(
   if(matches.length>1)throw new Error('CONTINUITY_SELECTOR_CONFLICT');
   return matches[0]??null;
 }
+// The issue holding a selector's comments is declared by the same document on
+// main, never by the caller. Without a declaration, #430 stays the journal.
+function selectorJournalIssue(doc:MissionDocumentObservation):number{
+  const lines=topLevelMarkdownLines(doc.text).map(x=>x.line).filter(x=>x.startsWith(JOURNAL_MARKER));
+  if(!lines.length)return DEFAULT_JOURNAL_ISSUE;
+  let issue:unknown;
+  if(lines.length===1&&lines[0]!.length<=1024&&lines[0]!.endsWith(' -->')){
+    try{issue=record(JSON.parse(lines[0]!.slice(JOURNAL_MARKER.length,-4)))?.issue;}catch{}
+  }
+  if(!positiveCommentId(issue))throw new Error('CONTINUITY_JOURNAL_DECLARATION_INVALID');
+  return issue;
+}
+function commentSource(issue:number,id:number):string{
+  return 'https://github.com/'+REPOSITORY+(issue===DEFAULT_JOURNAL_ISSUE?'/pull/':'/issues/')+issue+'#issuecomment-'+id;
+}
 function selectorAction(body:string):string|null{
   const actions=topLevelMarkdownLines(body).flatMap(({line})=>{
     const m=/^\s*(?:\*\*)?NEXT_ACTION_CURRENT(?:\s+\([^()\n]{1,160}\))?(?:\*\*)?\s*:\s*(?:\*\*)?\s*(\S.*)$/.exec(line);
@@ -339,21 +361,21 @@ function selectorAction(body:string):string|null{
   return actions.length===1?actions[0]!.slice(0,1000):null;
 }
 function checkSelectorComment(
-  comment:Record<string,unknown>,expectedId:number,observedAt:string
+  comment:Record<string,unknown>,expectedId:number,observedAt:string,journalIssue:number
 ):DocumentaryProgramReference|null{
   const user=record(comment.user),createdAt=comment.created_at,updatedAt=comment.updated_at;
-  if(comment.id!==expectedId||comment.issue_url!==JOURNAL_ISSUE_URL
+  if(comment.id!==expectedId||comment.issue_url!=='https://api.github.com'+BASE+'/issues/'+journalIssue
     ||user?.login!=='Patricked-code'||user.id!==270385782
     ||typeof createdAt!=='string'||typeof updatedAt!=='string'
     ||!Number.isFinite(Date.parse(createdAt))||!Number.isFinite(Date.parse(updatedAt))
     ||Date.parse(createdAt)>Date.parse(updatedAt)||Date.parse(updatedAt)>Date.parse(observedAt)){
     return null;
   }
-  return {id:String(expectedId),source:'https://github.com/'+REPOSITORY+'/pull/430#issuecomment-'+expectedId,
+  return {id:String(expectedId),source:commentSource(journalIssue,expectedId),
     createdAt,updatedAt,author:'Patricked-code',sourceVerification:'VERIFIED',claimsVerification:'DECLARED'};
 }
 async function readSelectorProgram(
-  read:GithubContinuityReader,declaration:SelectorDeclaration,observedAt:string
+  read:GithubContinuityReader,declaration:SelectorDeclaration,observedAt:string,journalIssue:number
 ):Promise<{references:DocumentaryProgramReference[];action:NonNullable<MissionColdReadResult['documentaryNextAction']>}>{
   const references:DocumentaryProgramReference[]=[];
   let action:MissionColdReadResult['documentaryNextAction']=null;
@@ -361,7 +383,7 @@ async function readSelectorProgram(
     let item:Record<string,unknown>;
     try{item=await fetchJson(read,BASE+'/issues/comments/'+id);}
     catch{throw new Error('CONTINUITY_SELECTOR_JOURNAL_UNVERIFIED');}
-    const reference=checkSelectorComment(item,id,observedAt);
+    const reference=checkSelectorComment(item,id,observedAt,journalIssue);
     // The immutable document anchors the comment IDs; the comment must also
     // carry this exact documentary selector, not a prefix or another scope.
     const selectorTokens=typeof item.body==='string'
@@ -418,7 +440,7 @@ async function readCanonicalCheckpoints(
   scope?:SelectorCheckpointScope,journalOverride?:number
 ):Promise<{items:EvidencedCheckpoint[];error:string|null}>{
   const items:EvidencedCheckpoint[]=[];
-  const journalIssue = journalOverride ?? (!scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : 430);
+  const journalIssue = journalOverride ?? (!scope && continuityId === 'WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01' ? 529 : DEFAULT_JOURNAL_ISSUE);
   const seen=new Set<number>();
   try{
     const pageSize=scope?25:100,maxPages=400/pageSize;
@@ -444,7 +466,7 @@ async function readCanonicalCheckpoints(
             /^\*\*PROGRAMME_CURRENT_ID\*\*\s*:/.test(line.trim()));
           if(versions.length!==1||versions[0]!.trim()!=='**PROGRAMME_CURRENT_ID** : '+scope.currentCommentId
             ||Date.parse(at)<Date.parse(scope.notBefore))continue;
-          if(!checkSelectorComment(c,id,observedAt))continue;
+          if(!checkSelectorComment(c,id,observedAt,journalIssue))continue;
           action=selectorAction(body);
           if(!action)return {items,error:'CONTINUITY_SELECTOR_ACTION_INVALID'};
         }else{
@@ -457,8 +479,7 @@ async function readCanonicalCheckpoints(
             ||(continuityId===OSINT_ROOT && /^\s*NEXT_ACTION_CURRENT\s+—\s+\S/i.test(line)))??null;
         }
         seen.add(id);
-        items.push({id:String(id),source:'https://github.com/'+REPOSITORY+
-          (journalIssue===430?'/pull/430':'/issues/'+journalIssue)+'#issuecomment-'+id,createdAt:at,author:'Patricked-code',
+        items.push({id:String(id),source:commentSource(journalIssue,id),createdAt:at,author:'Patricked-code',
           sourceVerification:'VERIFIED',claimsVerification:'DECLARED',
           documentaryNextAction:action?action.trim().slice(0,1000):null});
       }
@@ -589,13 +610,15 @@ export async function recoverMissionFromGithub(
   let documentarySelection:DocumentarySelection|undefined;
   let scope:SelectorCheckpointScope|undefined;
   let selectedAction:MissionColdReadResult['documentaryNextAction']=null;
+  let selectorJournal:number|undefined;
   if(requestedSelector){
     if(parents[0])throw new Error('CONTINUITY_SELECTOR_PARENT_REQUIRED');
     const continuity=observations.find(x=>x.type==='CONTINUITY');
     if(!continuity)throw new Error('CONTINUITY_SELECTOR_SOURCE_UNVERIFIED');
     const match=readSelectorDeclaration(continuity,requestedSelector,continuityId);
     if(!match)return notFound('CONTINUITY_SELECTOR_NOT_INDEXED');
-    const program=await readSelectorProgram(read,match.declaration,observedAt);
+    selectorJournal=selectorJournalIssue(continuity);
+    const program=await readSelectorProgram(read,match.declaration,observedAt,selectorJournal);
     documentarySelection={selector:requestedSelector,source:sourceUrl(sha,continuity.path)+'#L'+match.line,
       verification:'DECLARED',programReferences:program.references};
     scope={selector:requestedSelector,currentCommentId:match.declaration.currentCommentId,
@@ -657,8 +680,11 @@ export async function recoverMissionFromGithub(
   }
   // GitHub verifies existence/author/date, not claims within comments.
   // The parent journal is not a checkpoint authority for the child.
-  const checkpointRead=parents[0]?{items:[] as EvidencedCheckpoint[],error:null}
-    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope,journalOverride);
+  // Nor is a project's shared journal: its checkpoints belong to their own work.
+  // A dossier under `chantiers/` keeps its own, even when its ID is the project UID.
+  const projectRootOnly=found.every(x=>x.path.split('/').length===4);
+  const checkpointRead=parents[0]||(projectRootOnly&&!scope)?{items:[] as EvidencedCheckpoint[],error:null}
+    :await readCanonicalCheckpoints(read,continuityId,observedAt,scope,selectorJournal??journalOverride);
   const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
   let documentaryNextAction=requestedSelector
     ?(checkpointRead.error?null:selectedAction)

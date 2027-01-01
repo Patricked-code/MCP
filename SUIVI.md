@@ -1,5 +1,14 @@
 # SUIVI.md
 
+## 2026-12-31 — D03 (#235) : résolution du sélecteur Project5 (candidat, non déployé)
+
+- Observé en direct sur `ebbb28b8` : `mcp_rejoin_continuity` renvoie `NOT_FOUND` pour `WT-PROJECT-MCP-001::PROJECT5-FEDERATION`. RED reproduit par 4 tests.
+- Admission : demande directe du propriétaire, travail GitHub seulement. Aucune tâche, session ni verrou créés ; aucune PR ouverte ne modifie `src/tools/missionContinuity.ts`.
+- Candidat : un dossier racine de projet est reconnu, et le journal d'un sélecteur vient du document publié sur `main` (#430 par défaut). Un journal invalide, un autre auteur ou une autre issue est refusé.
+- E2 et Rejoin restent distincts : E2 trouve UTE par le corps de #648 mais sans checkpoint natif ; Rejoin ne lit que `main`, où le dossier UTE n'est pas. UTE reste `NOT_FOUND` tant que sa branche n'est pas admise.
+- 01/01/2027, réserves de la revue de ChatGPT traitées (#684, commentaire 8290018932) : l'exclusion des checkpoints ne vise plus que le dossier racine ; tests ajoutés pour les déclarations multiples, les autres périmètres et les commentaires édités.
+- **NEXT_ACTION** : relecture au SHA exact et décision du propriétaire sur la PR, puis déploiement gouverné et recette en direct du sélecteur.
+
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 
 - Méthode de découverte historique rattachée au chantier OSINT, 14 domaines rapprochés de l'existant. Aucune tâche runtime créée.
