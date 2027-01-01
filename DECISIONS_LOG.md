@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2026-12-31 — AILM : autorisation permanente pour les PR ordinaires (#492)
+
+**Décision du propriétaire** : les PR AILM ordinaires sont fusionnées et déployées sans validation une par une, sous conditions. Suppressions, purges, permissions, secrets et PR hors AILM restent soumis à son accord (D11 d'AILM).
+
 ## 2026-12-31 — AILM : le déploiement atteste ses images et contrôle l'espace libre (#492)
 
 **Décision** : le Governed Deploy enregistre l'identité des images et refuse de construire sous 2 Gio ou 50 000 inodes libres (D09). Contrepartie : un disque plein bloque aussi un correctif urgent jusqu'à libération d'espace autorisée.
