@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "5d2ebf373329b6e05745e816cbdd148fae476e7b",
+  "sourceCommit": "ce00d14558afb553920c74cae8914061e51d6966",
   "pullRequests": [
     {
       "number": 85,
@@ -367,7 +367,7 @@
       "state": "open",
       "head": "fix/workers-project4-dedicated-read-credential-20261122",
       "headSha": "9eb12f432e6d6ee6035af9e6b4994cd3b6d85dfe",
-      "updatedAt": "2026-12-31T07:29:42Z",
+      "updatedAt": "2027-01-01T20:17:30Z",
       "base": "main",
       "draft": false
     },
@@ -477,7 +477,7 @@
       "state": "open",
       "head": "claude/affectionate-wright-syq6h2",
       "headSha": "4386b7c98f9464979afd410fdb93fb3e1a238907",
-      "updatedAt": "2026-12-31T07:29:42Z",
+      "updatedAt": "2027-01-01T20:17:29Z",
       "base": "main",
       "draft": true
     },
@@ -490,16 +490,26 @@
       "updatedAt": "2026-12-31T20:29:33Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 702,
+      "title": "feat(ailm): compter les jours couverts par les sauvegardes Plesk",
+      "state": "open",
+      "head": "claude/ailm-backup-days-179883452429256",
+      "headSha": "bed58c8bb860eadf4b8cf451d1e7d6383bc98fff",
+      "updatedAt": "2027-01-01T20:19:58Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-01T20:14:27Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-01T20:22:33Z"
   }
 }
