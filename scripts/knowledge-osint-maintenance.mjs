@@ -346,6 +346,22 @@ export function linkLaterControls(exp){
     status:'REPORTED_PASS',checkpointId:at(id),scope,evidence:issue+id}))];
 }
 
+// Publication times of the comments that carry the first decisions, read on GitHub on 1 January 2027.
+// DEC-10 and DEC-12 come from the edited body of #529 and stay undated.
+const decisionSources={'01':['441','7793686323','2026-12-17T03:12:18Z'],'02':['441','7793686323','2026-12-17T03:12:18Z'],
+  '03':['441','7793588819','2026-12-17T03:07:27Z'],'04':['441','7793741496','2026-12-17T03:14:58Z'],'05':['529','7793863809','2026-12-17T03:21:16Z'],
+  '06':['529','7793956737','2026-12-17T03:26:14Z'],'07':['441','7789342868','2026-12-16T23:35:05Z'],'08':['235','7336100128','2026-12-02T05:36:00Z'],
+  '11':['441','7789480333','2026-12-16T23:41:27Z']};
+export function linkDecisionDates(exp){
+  const f=exp?.framework,g=f?.identityAndTracking?.relationalModel;
+  if(f?.authorityIssue!==529||g?.rootId!==root||!Array.isArray(g.decisions))return;
+  for(const d of g.decisions){
+    const found=decisionSources[d.id.slice(-2)];if(!found||d.id!==root+'-DEC-'+d.id.slice(-2)||d.recordedAt)continue;
+    const source='https://github.com/Patricked-code/MCP/issues/'+found[0]+'#issuecomment-'+found[1];
+    d.recordedAt=found[2];if(d.evidence!==source)d.sourceEvidence=source;
+  }
+}
+
 // One historical reconciliation. Never infer that a later projection is certified.
 export function applyCp073(exp,previousBlob){
   // These two inputs differ only by source revision and its URLs.
