@@ -9,7 +9,9 @@
 - [x] D11 : rapprocher les champs demandés des tables OBSERVATION et CHANGE avant toute extension.
 - [x] D12 : relire le registre depuis trois révisions de l’historique Git.
 - [x] D05 : classer les 23 champs et relire leur évolution.
-- [ ] D06 : usage des 70 colonnes de liens et de valeurs calculées.
+- [x] D03 : inscrire la découverte dans le registre et la relire.
+- [x] D06 : usage des 190 colonnes.
+- [ ] D06 : finalité de chaque table.
 - [x] D12 : provoquer une interruption de publication dans un test.
 - [x] Recette de reprise après interruption d’une découverte.
 - [x] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.

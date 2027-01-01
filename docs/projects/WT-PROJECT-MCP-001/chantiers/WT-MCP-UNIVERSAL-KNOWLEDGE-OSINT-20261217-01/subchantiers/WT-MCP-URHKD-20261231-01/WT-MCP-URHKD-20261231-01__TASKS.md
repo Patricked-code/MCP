@@ -9,10 +9,10 @@ Ces domaines sont des références du mandat [8245999726](https://github.com/Pat
 | --- | --- | --- | --- |
 | D01 | Lieu de stockage de la construction retrouvée | Fait | Table « Origine et producteurs du registre » du parent |
 | D02 | Cinq patrimoines : constitutif, structurel, historique, méthodologique, probatoire | Fait | Matrice dans ARCHITECTURE |
-| D03 | Enregistrer la découverte elle-même | Partiel | Le producteur inscrit une observation et un changement rattachés à CP-088. Relecture après publication à faire |
+| D03 | Enregistrer la découverte elle-même | Fait | OBS-28 et CHANGE-09 relus sur la publication f5b14c99, rattachés à CP-088 |
 | D04 | Six niveaux, des autorités aux interfaces | Fait | Droits et fraîcheur par niveau dans ARCHITECTURE |
 | D05 | 23 champs natifs et huit vues | Fait | Champs classés et évolution relue sur 102 versions, voir CARTOGRAPHY |
-| D06 | Dictionnaire des 42 tables | Partiel | Comptages et contrôle automatique des 42 tables. Usage relevé pour 120 colonnes sur 190, voir CARTOGRAPHY |
+| D06 | Dictionnaire des 42 tables | Partiel | Comptages et contrôle automatique des 42 tables. Usage relevé pour les 190 colonnes, voir CARTOGRAPHY. Finalité de chaque table à rédiger |
 | D07 | Procédure d’inscription en 15 étapes | Partiel | Première application : ce dossier |
 | D08 | Cinq couches de mémoire | Fait | Couches, règles et synchronisation relue dans ARCHITECTURE |
 | D09 | Organisation atomique | Partiel | Dossier et équivalences, sans migration |
@@ -22,4 +22,4 @@ Ces domaines sont des références du mandat [8245999726](https://github.com/Pat
 | D13 | Déjà stocké ou non | Partiel | Écarts tenus dans TODO |
 | D14 | Ordre de poursuite | Fait | Voir ROADMAP |
 
-Bilan : 8 faits, 6 partiels. Détail des origines : [DOCUMENT_AUTHORITIES parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
+Bilan : 9 faits, 5 partiels. Détail des origines : [DOCUMENT_AUTHORITIES parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).

@@ -76,4 +76,12 @@ Relevé à l'exécution sur la publication e74f3c1c, en notant chaque champ lu p
 | VALIDATION | `scope` |
 | RELATION_TYPE | `type`, `meaning` |
 
-Non lu par nom ne veut pas dire inutile : ces valeurs restent dans le fichier et l'audit contrôle celles des 42 tables. Un lecteur qui cherche une date de décision ou une mesure de réduction d'un risque doit toutefois ouvrir le registre, le graphe ne les montre pas. Les 70 colonnes des 21 autres tables, qui sont des liens ou des valeurs calculées, ne sont pas relevées une par une.
+Non lu par nom ne veut pas dire inutile : ces valeurs restent dans le fichier et l'audit contrôle celles des 42 tables. Un lecteur qui cherche une date de décision ou une mesure de réduction d'un risque doit toutefois ouvrir le registre, le graphe ne les montre pas.
+
+Les 70 colonnes des 21 autres tables, relevées de la même façon sur la publication [f5b14c99](https://github.com/Patricked-code/MCP/commit/f5b14c99e3923f3a9979140824102d6846f90e69) :
+
+| Groupe | Colonnes | Constat |
+| --- | --- | --- |
+| Liens entre entités, 11 tables | 25 | Tous lus, sauf ceux de DECISION_OBJECTIVE (`goalIds`) |
+| PROJECT, CHANTIER, PULL_REQUEST, SOURCE, COMMIT, PROMPT | 25 | Le bloc `identity` n'est jamais lu par nom : statut du projet, dépôt, date de création et admission runtime restent dans le registre. Non lus aussi : l'adresse des commits, le texte et la preuve du prompt, l'empreinte et l'adresse des 20 autorités sources |
+| EVIDENCE, MESH_ENTITY, MESH_RELATION, UNRESOLVED_REFERENCE | 20 | Calculées par le lecteur lui-même. La dernière est vide |
