@@ -1,5 +1,5 @@
 // Global knowledge: public-source adapter of the existing Current State collector.
-import {extendReader,linkMaintenance,applyCp073} from './knowledge-osint-maintenance.mjs';
+import {extendReader,linkComponents,linkMaintenance,applyCp073} from './knowledge-osint-maintenance.mjs';
 import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowledge-publication-integrity.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -261,6 +261,7 @@ export function linkJournalCheckpoints(exp,comments){
   if(resume)resume.latestJournalCheckpoint={id,evidence,recordedAt,status:kind};
 }
 // Merged pull requests whose title names the chantier. Numbers and commits only, no text is copied.
+export const OSINT_SCRIPTS=['knowledge-osint-drift','knowledge-osint-maintenance','knowledge-osint-snapshot','knowledge-projection','knowledge-publication-integrity','osint-dictionary-audit'].map(n=>'scripts/'+n+'.mjs');
 export function linkDeliveries(exp,prs){
   const continuity=exp?.framework?.continuity,root=exp?.framework?.continuityId;
   if(!continuity||exp.framework.authorityIssue!==529||!Array.isArray(prs))return;
@@ -638,6 +639,10 @@ async function publish(output){
   if(mermaidResult.status==='OK'&&JSON.parse(out['discovery/EXPERIENCE_PATHS.json']).framework?.identityAndTracking?.relationalModel?.additionalCoverage){
     check(queryJs,'OSINT_QUERY_REQUIRED');
     out['discovery/query.mjs']=extendReader(out['discovery/query.mjs']??queryJs);
+    const exp=JSON.parse(out['discovery/EXPERIENCE_PATHS.json']);
+    linkComponents(exp,[...OSINT_SCRIPTS.map(path=>({path,ref:expected,text:git(['show',expected+':'+path])})),
+      {path:'knowledge/discovery/query.mjs',ref:BRANCH,text:out['discovery/query.mjs']}],JSON.parse(out['ARCHITECTURE_INDEX.json']).symbols);
+    out['discovery/EXPERIENCE_PATHS.json']=json(exp);
   }
   const queryTest=await patchBlob('knowledge/discovery/query.test.mjs');
   if(queryTest){let patched=queryTest;patched=patched.replace(/r\.resume\.prompt\.includes\("CP-004"\)/g,'r.resume.prompt.includes("#529")');if(patched!==queryTest){out['discovery/query.test.mjs']=patched;console.log('QUERY_TEST_MJS_PATCHED');}}

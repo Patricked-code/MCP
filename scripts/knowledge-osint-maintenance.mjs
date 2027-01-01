@@ -176,15 +176,38 @@ export function resolveEntryPoint(query,framework){
     const delivery=list(continuity?.deliveries).find(d=>d?.pr===Number(pr[1]));
     return delivery?result('PULL_REQUEST',delivery.pr,delivery.url,false):null;
   }
+  const named=list(continuity?.components).filter(c=>c?.name===key.replace(/\(\)$/,''));
+  if(named.length)return result('COMPONENT',named[0].name,named[0].evidence[0],named[0].evidence.length>1);
   if(!/^[a-f0-9]{7,40}$/i.test(key))return null;
   const commits=list(continuity?.deliveries).filter(d=>String(d?.mergeCommit).startsWith(key.toLowerCase()));
   return commits.length===1?result('COMMIT',commits[0].mergeCommit,commits[0].url,false):null;
+}
+
+// Top-level functions of the chantier's own scripts. The general index covers TypeScript only.
+// Plain words and names also used elsewhere in the repository stay unattributed.
+export function linkComponents(exp,sources,symbols){
+  const continuity=exp?.framework?.continuity;
+  if(!continuity||exp.framework.authorityIssue!==529||!sources?.length)return;
+  const elsewhere=new Set((symbols??[]).map(x=>x.name)),found=new Map(),reader=new Set();
+  for(const {path,ref,text} of sources){
+    const fromReader=path.startsWith('knowledge/'),url='https://github.com/Patricked-code/MCP/blob/'+ref+'/'+path;
+    for(const [,name] of text.matchAll(/^(?:export )?(?:async )?function (\w+)/gm)){
+      if(!/[a-z][A-Z]/.test(name)||elsewhere.has(name))continue;
+      const known=found.get(name);
+      // The published reader embeds copies of functions maintained in scripts/.
+      if(!known||reader.has(name)&&!fromReader){found.set(name,[url]);fromReader?reader.add(name):reader.delete(name);}
+      else if(!fromReader&&!known.includes(url))known.push(url);
+    }
+  }
+  if(found.size)continuity.components=[...found].map(([name,evidence])=>({name,evidence})).sort((a,b)=>a.name<b.name?-1:1);
 }
 
 export function extendReader(js){
   js=extendHistoricalLookup(js);
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
+  // Generated copy from an earlier publication: refresh it before the drift checks.
+  js=js.replace(/^function resolveEntryPoint\(query,framework\)\{\n[\s\S]*?\n\}\n/m,()=>fn);
   // A full checkpoint identifier looks like an unknown chantier: answer before that early return.
   const unknownScope='if(scope&&!scope.repository){\n  const unknown=unobservedScope(scope,query);';
   const known=`if(scope&&!scope.repository&&scope.status!=="SOURCE_MISMATCH"){

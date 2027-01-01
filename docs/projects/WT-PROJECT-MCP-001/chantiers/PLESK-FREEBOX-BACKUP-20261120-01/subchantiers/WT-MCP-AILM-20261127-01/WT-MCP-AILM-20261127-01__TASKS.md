@@ -7,7 +7,7 @@ La Governed Task Queue est la seule autorité. Ce tableau la recopie au 31/12/20
 
 | Tâche | Blueprint | État observé |
 | --- | --- | --- |
-| `TASK-20261127-001` | `TB-W3-AILM-01` | IN_PROGRESS : #657 déployée ; capacité Freebox, volumes et sauvegardes restent à observer |
-| `TASK-20261127-002` | `TB-W3-AILM-05` | READY, sans propriétaire |
+| `TASK-20261127-001` | `TB-W3-AILM-01` | BLOCKED : #657, #663 et #669 déployées et observées ; seule la capacité Freebox manque (configuration privée) |
+| `TASK-20261127-002` | `TB-W3-AILM-05` | IN_PROGRESS le 31/12/2026, session gouvernée propre |
 
 Les autres blueprints `TB-W3-AILM-*` n'ont pas de tâche runtime. Dépendances : [TASKS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__TASKS.md).

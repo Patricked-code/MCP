@@ -2,13 +2,35 @@
 
 > WT-PROJECT-MCP-001 · [#529](https://github.com/Patricked-code/MCP/issues/529) · Réconciliation du 30/12/2026 · [Orientation](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md) · [État de reprise](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md)
 
+## 2026-12-31 · Après [CP-096](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8255124474)
+
+- [#686](https://github.com/Patricked-code/MCP/pull/686) fusionnée, commit 9912810cc3688d519077d3de50866aff0e741d32, déployée. Tests A à G reconnus sur la publication ff8b2255, requêtes témoins sans rattachement.
+- Bilan des sections 21 à 36 : 10 couvertes, 6 partielles (23, 25, 27, 28, 29 et 31). L’annonce « 16/16 » de CP-095 est rectifiée. Les tableaux de confrontation de [#689](https://github.com/Patricked-code/MCP/pull/689) sont repris après vérification de leurs sources.
+- Publication planifiée [52982593724](https://github.com/Patricked-code/MCP/actions/runs/52982593724) réussie le 31/12/2026 à 14:33 UTC. Aucune réponse aux demandes OSINT sur #372, #514, #617, #441 et #430 au relevé de 18:51 UTC.
+- [#691](https://github.com/Patricked-code/MCP/pull/691) fusionnée, commit 31d6111ac48ba0c4bbe329574bd93e2f5d270480, déployée. Tests A à G reconnus sur la publication 36e1c450. Les sept décisions de DECISIONS sont ensuite confrontées aux 22 éléments de la section 25.
+- [#692](https://github.com/Patricked-code/MCP/pull/692) fusionnée, commit b3d5716a5fe6b20fb71fa2db68d3aa426b029181, déployée. Les 18 décisions du graphe sont ensuite rattachées à leur source : 10 attribuées au propriétaire, une partiellement.
+- [#694](https://github.com/Patricked-code/MCP/pull/694) fusionnée, commit 5be9384a3163d49b999c0907fff32de4aa788fc6, déployée. Section 27 ensuite détaillée à partir de [#693](https://github.com/Patricked-code/MCP/pull/693), relue et corrigée. Section 31 mesurée sur 89 checkpoints.
+- [#695](https://github.com/Patricked-code/MCP/pull/695) fusionnée, commit db8346d3ff1b20a7aaea5469a580afbe1b7c17c9, déployée. Dix incidents ajoutés ensuite au registre (INC-007 à INC-016). Section 29 corrigée à partir de [#696](https://github.com/Patricked-code/MCP/pull/696) : 8 changements et 27 observations existaient déjà dans le registre.
+- [#697](https://github.com/Patricked-code/MCP/pull/697) fusionnée, commit 06ae85f49be2c3589491ad60fa2ca73d9550532f, déployée. Les ajouts des sections 28 et 29 annoncés à la ligne précédente y sont livrés. Section 23 ensuite relue champ par champ : 102 renseignés, 5 partiels.
+- [#698](https://github.com/Patricked-code/MCP/pull/698) fusionnée, commit 83602dea1ac32779243df16efb5cc0f9b3476d92, déployée. Section 27 : cellules inconnues ramenées de 38 à 24. Section 29 : changements et observations déjà présents dans le maillage technique, aucun code ajouté. INC-012 est une récidive de [#201](https://github.com/Patricked-code/MCP/issues/201) : renouvellement du certificat à faire contrôler.
+
+NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par la source de DEC-07, DEC-10, DEC-11 et DEC-12 (section 25), puis les entités sans instance de la section 29. Dans les prochains checkpoints, écrire le motif de chaque transition (section 31). Pour la section 25, préciser la source de DEC-07, DEC-10, DEC-11 et DEC-12. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
+## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
+
+- [#685](https://github.com/Patricked-code/MCP/pull/685) fusionnée, commit 815bbb86c8666776c256edda70d3071038419652, déployée. Tests A à F reconnus sur la publication 916a149b, requêtes témoins sans rattachement.
+- [#682](https://github.com/Patricked-code/MCP/pull/682) fusionnée, commit c170d858fa46cbea789b154f739db6295b232d10, déployée. Bilan des sections 21 à 36 : 8 couvertes, 8 partielles.
+- Test G : les fonctions du chantier manquaient dans l’index, limité à TypeScript. Le publieur les ajoute à partir des scripts et du lecteur. À vérifier sur la publication réelle avant de changer le statut de la section 35.
+
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier le test G sur la publication réelle, puis actualiser la section 35 dans EVIDENCE_INDEX. Compléter ensuite les sections partielles 23, 25, 27, 28, 29 et 31. Relever les réponses de #372, #514, #617, #441, de la mission registre sur #430 et la suite donnée à #681. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+
 ## 2026-12-31 · Après [CP-089](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246637445)
 
 - Connecteur MCP relu : GitHub, S1 et runtime sur ebbb28b8c58f6208613228ff2eb4bbec3bf7363f. Rejoin retrouve CP-088 et TASK-20261227-001. Réserves de projet, CUG et tâche maintenues.
 - [#678](https://github.com/Patricked-code/MCP/pull/678) fusionnée, commit c7fb94b34569ac8d32102331ffd004287c4c5efc. La reprise publiée pointe bien vers le dernier checkpoint titré.
 - Tests de reconstruction A à G rejoués avec une requête témoin. L’identifiant du chantier sortait aussi pour une requête inventée : le succès annoncé pour D, E et F n’était pas démontré. Le lecteur reconnaît maintenant un checkpoint complet, une PR livrée et son commit. Détail dans [DOCUMENT_AUTHORITIES](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
 
-NEXT_ACTION_CURRENT: Vérifier les points d’entrée sur la publication réelle. Relire la PR #682, bilan des sections 21 à 36. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+> Ancienne consigne archivée NEXT_ACTION_CURRENT: Vérifier les points d’entrée sur la publication réelle. Relire la PR #682, bilan des sections 21 à 36. Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430, ainsi que les passages planifiés de observe-osint-sources. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-087](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245597485)
 

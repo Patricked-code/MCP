@@ -166,10 +166,13 @@ Commande : `node knowledge/discovery/query.mjs prepare "<entrée>"`. Lire `frame
 | Identifiant complet ou URL d’un checkpoint | `CHECKPOINT` avec son commentaire source |
 | Numéro seul, par exemple CP-088 | `CHECKPOINT` marqué `ambiguous`, d’autres chantiers utilisent la même numérotation |
 | PR fusionnée du chantier ou son commit | `PULL_REQUEST` ou `COMMIT` avec l’URL de la PR |
+| Nom exact d’une fonction du chantier, par exemple osintMesh | `COMPONENT` avec son fichier source |
 | Travail complémentaire | `historicalMatch` de type `WORK` |
 | Requête inconnue, PR ou commit d’un autre chantier | `entryPoint` nul |
 
-Une PR est rattachée si elle est fusionnée et si son titre cite #529, l’identifiant ou le mot OSINT. Seuls son numéro et son commit sont publiés. Une PR du chantier au titre différent, une PR ouverte et un commit intermédiaire ne sont pas reconnus. Un nom de fonction donne des candidats, sans rattachement au chantier.
+Une PR est rattachée si elle est fusionnée et si son titre cite #529, l’identifiant ou le mot OSINT. Seuls son numéro et son commit sont publiés. Une PR du chantier au titre différent, une PR ouverte et un commit intermédiaire ne sont pas reconnus.
+
+Les fonctions viennent des 6 scripts du chantier et du lecteur publié. L’index technique général ne couvre que TypeScript, il ne les contenait pas. Un nom d’un seul mot, une fonction interne ou un nom aussi présent ailleurs dans le dépôt donne des candidats, sans rattachement.
 
 **Identifiant en attente.** Le commentaire [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388) attribue WT-MCP-URHKD-20261231-01 à un sous-chantier. Rien n’est inscrit sous cet identifiant avant confirmation directe du propriétaire.
 

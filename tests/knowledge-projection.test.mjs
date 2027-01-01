@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
+import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
@@ -1078,4 +1079,31 @@ test('OSINT #529: a checkpoint, a pull request or a commit leads back to the cha
   for(const q of ['zzqx-inexistant-4711','CP-999','WT-OTHER-20260101-01-CP-088','PR #669','PR #700','ebbb28b8','deadbeef','undefined','diagnostic OAuth']){
     assert.equal(at(q).entryPoint,null,q);assert.equal(at(q).directMatch,false,q);
   }
+});
+
+test('OSINT components: only distinctive, unshared function names are attributed',()=>{
+  const exp=entryExperience(),head='c'.repeat(40);
+  linkComponents(exp,[
+    {path:'scripts/knowledge-osint-maintenance.mjs',ref:head,text:'export function extendReader(js){}\nfunction check(x){}\nconst text="function notDeclared(){}";\n  function nestedHelper(){}\nasync function sharedName(){}\nfunction twiceDefined(){}'},
+    {path:'scripts/knowledge-projection.mjs',ref:head,text:'export async function publishAll(){}\nfunction twiceDefined(){}'},
+    {path:'knowledge/discovery/query.mjs',ref:'mcp/state/current',text:'function osintMesh(){}\nfunction extendReader(){}'}],
+    [{name:'sharedName',path:'src/other.ts'}]);
+  const f=exp.framework,names=f.continuity.components.map(c=>c.name);
+  assert.deepEqual(names,['extendReader','osintMesh','publishAll','twiceDefined']);
+  const mesh=resolveEntryPoint('osintMesh',f);
+  assert.equal(mesh.type,'COMPONENT');assert.equal(mesh.ambiguous,false);assert.equal(mesh.permissionsGranted,false);
+  assert.equal(mesh.evidence,'https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/query.mjs');
+  assert.equal(resolveEntryPoint('extendReader()',f).evidence,'https://github.com/Patricked-code/MCP/blob/'+head+'/scripts/knowledge-osint-maintenance.mjs');
+  const twice=resolveEntryPoint('twiceDefined',f);
+  assert.equal(twice.ambiguous,true);assert.deepEqual(twice.id,'twiceDefined');
+  for(const q of ['check','sharedName','notDeclared','nestedHelper','OSINTMESH','osintMeshes','constructor','où est osintMesh'])assert.equal(resolveEntryPoint(q,f),null,q);
+  const before=JSON.stringify(exp);linkComponents(exp,[],[]);assert.equal(JSON.stringify(exp),before);
+});
+
+test('OSINT reader: an earlier entry-point function is upgraded in place, any other drift is refused',()=>{
+  const js=extendReader(readDiscovery('query.mjs')),current=resolveEntryPoint.toString();
+  const earlier=js.replace(current,()=>'function resolveEntryPoint(query,framework){\n  if(query){\n    return null;\n  }\n  return null;\n}');
+  assert.notEqual(earlier,js);
+  assert.equal(extendReader(earlier),js);
+  assert.throws(()=>extendReader(js.replace(' const entryPoint=resolveEntryPoint(query,f);',' const entryPoint=null;')),/READER_DRIFT/);
 });
