@@ -11,7 +11,11 @@
 - [x] D05 : classer les 23 champs et relire leur évolution.
 - [x] D03 : inscrire la découverte dans le registre et la relire.
 - [x] D06 : usage des 190 colonnes.
-- [ ] D06 : finalité de chaque table.
+- [x] D06 : finalité de chaque table.
+- [x] Registre : douze décisions et trois instructions du 19 au 31 décembre ajoutées au producteur.
+- [ ] Registre : demandes, risques et validations encore figés au 17 décembre.
+- [ ] Lecteur : signaler les 20 autorités sources modifiées depuis leur citation.
+- [ ] Graphe : relier décisions et objectifs sans casser les contrôles de fidélité.
 - [x] D12 : provoquer une interruption de publication dans un test.
 - [x] Recette de reprise après interruption d’une découverte.
 - [x] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.

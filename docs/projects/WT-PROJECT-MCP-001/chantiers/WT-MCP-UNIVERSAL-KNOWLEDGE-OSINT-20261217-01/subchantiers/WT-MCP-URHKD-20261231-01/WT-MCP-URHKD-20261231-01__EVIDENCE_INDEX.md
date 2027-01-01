@@ -120,3 +120,36 @@ Pour être vu des deux côtés, un checkpoint porte un titre `CP-nnn`, l'identif
 | Après inscription, Rejoin sur `main` 78902487 | 13 documents, parent et 3 documents hérités retrouvés. Statut `PARTIAL`, aucun checkpoint rattaché |
 | Après inscription, lecteur sur [e74f3c1c](https://github.com/Patricked-code/MCP/commit/e74f3c1caf8d08001bcc122747e3f3224cd121d2) | Identifiant et parent retrouvés, 3 documents de continuité indexés |
 | Maillage | Nœud de continuité présent. La filiation reste portée par le chemin, sans relation dédiée |
+
+## Chaîne de la découverte
+
+| Date | État à ce moment | Preuve | Ce qui a été corrigé ensuite |
+| --- | --- | --- | --- |
+| 17/12 | CP-003 au chantier d'origine | [7793686323](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323) | Autorité passée de #441 à #529 |
+| 17/12 | Identité du chantier, 18 champs | [49856af2](https://github.com/Patricked-code/MCP/commit/49856af23d5dcecb0f7aa4fb7c167678dc0b10ce) | 23 champs depuis le 19/12 |
+| 17/12 | 42 tables | [8f77ebec](https://github.com/Patricked-code/MCP/commit/8f77ebecaf52fe326076dee4e44513cdc6c40e51) | 190 champs le même jour |
+| 31/12 | Registre retrouvé sans Rejoin, arrêté à CP-004-E | [CP-088](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246418221) | Journal ajouté par #677 |
+| 31/12 | Registre qualifié de projection, sans base de données | [CP-088](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246418221) | Aucune |
+| 01/01 | Journal ajouté, table CHECKPOINT en écart | [CP-105](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8290942563) | Corrigé par #704 |
+| 01/01 | URHKD inscrit, découverte dans le registre | [CP-106](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8291817682) | Aucune |
+
+Contrôle du delta, entre les publications de `78902487` et `784fd81c` : 189 entités ajoutées, 34 modifiées, 139 non observées, 79 099 inchangées. CP-105 apparaît dans les ajouts. La même publication comparée à elle-même ne donne aucune différence. « Non observée » ne veut pas dire supprimée.
+
+## Ce qui est stocké, ce qui ne l'est pas
+
+Relevé du 1er janvier 2027.
+
+| Connaissance | Où elle est | État | Action |
+| --- | --- | --- | --- |
+| Fichiers du dépôt | `SOURCE_INDEX`, 1 207 fichiers | Attesté, aucun écart avec `main` | Aucune |
+| Checkpoints titrés de #529 | Registre | Attesté pour les titres, contenu non vérifié | Aucune |
+| Checkpoints sans numéro en titre | #529 et Rejoin seulement | Partiel, 19 entrées | Lire les deux sources |
+| Décisions et instructions après le 17/12 | #529 et DECISIONS | Absentes du registre au relevé. Douze décisions et trois instructions ajoutées au producteur | Relire après publication. Liste choisie à la main : les autres actes restent dans #529 |
+| Issues et PR | `GITHUB_WORK_INDEX`, 161 issues et 550 PR | Attesté. La table ISSUE en garde 142, figées | Lire l'index pour l'état courant |
+| Commentaires des autres issues | GitHub | Non publiés dans le registre | Découverte directe au besoin |
+| Inscription d'URHKD | Dossier, inventaire, index, Rejoin | Attesté | Aucune |
+| Accusés de réception | Commentaires de #529 | Hors registre quand ils n'ont pas de titre CP | Aucune |
+| Corpus du 25 décembre | Non fourni | Inconnu | Attendu du propriétaire |
+| Sources privées | Hors du dépôt public | Non publiées, par règle | Aucune |
+
+Publié ne veut pas dire inscrit : un fichier peut figurer dans l'index sans être déclaré dans l'inventaire, et Rejoin ne lit que l'inventaire.
