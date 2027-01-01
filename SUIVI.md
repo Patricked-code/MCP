@@ -5,7 +5,7 @@
 - Audit réel à 20:14 UTC : 222 archives candidates sur S1, toutes du 1er janvier, contre 1 554 la veille (depuis le 25/12). S2 garde les siennes depuis le 06/10. Rotation Plesk probable, non vérifiée ; aucune suppression par AILM.
 - `backupStore` ajoute `distinctDays` par catégorie, pour que ce cas soit visible : déployé par #702 (`bb9699ec`), 1 jour observé sur S1 et 21 sur S2.
 - `backupSchedule` lit la programmation Plesk, sans la modifier (candidat, non déployé).
-- **NEXT_ACTION** : relecture de ChatGPT, puis fusion selon D11 d'AILM ; observer la limite de conservation de S1.
+- **NEXT_ACTION** : revue automatisée, puis fusion selon D11 d'AILM, modifiée le 01/01/2027 ; observer la limite de conservation de S1.
 
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 

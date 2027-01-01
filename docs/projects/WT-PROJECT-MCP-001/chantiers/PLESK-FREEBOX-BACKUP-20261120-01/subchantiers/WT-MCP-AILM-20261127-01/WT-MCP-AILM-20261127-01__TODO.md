@@ -27,4 +27,4 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] AILM-08 : vérifier qu'une archive se restaure et que chaque site est couvert ; l'inventaire ne le prouve pas.
 - [ ] AILM-12 : pages du cockpit par projet et par périmètre.
 
-**Attendu du propriétaire** : maintien ou remplacement de la condition de relecture par ChatGPT dans D11 ([demande transmise](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8290845223), D11 inchangée d'ici là), réglage de rétention des sauvegardes Plesk de S1, configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.
+**Attendu du propriétaire** : réglage de rétention des sauvegardes Plesk de S1, configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.
