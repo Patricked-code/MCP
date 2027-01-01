@@ -2,11 +2,15 @@ import type { Host, ReadOnlyTransport } from './capacityProbe.js';
 
 const ENGINES=['POSTGRESQL','MYSQL','REDIS','MONGODB'] as const;
 export type DataEngine=typeof ENGINES[number];
-export type DataVolume={name:string;project:string|null;use:'DATABASE'|'NO_ENGINE_DETECTED'|'UNMOUNTED';engines:DataEngine[]};
+export type DataVolume={name:string;project:string|null;
+  /** Created by Docker without a name: it can disappear with its container. */
+  anonymous:boolean;
+  /** DATABASE_ENGINE volumes may hold data, dumps or configuration. */
+  mountedBy:'DATABASE_ENGINE'|'NO_ENGINE_DETECTED'|'NONE';engines:DataEngine[]};
 export type DataStoreObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;volumes:DataVolume[];
-      engines:{engine:DataEngine;project:string|null;containers:number;running:number;namedVolumes:number}[];
+      engines:{engine:DataEngine;project:string|null;containers:number;running:number;volumes:number}[];
       /** `withHostPaths` counts containers that mount a server folder, which may hold data outside any volume. */
       containers:{total:number;running:number;withHostPaths:number};
       /** null when Plesk could not be read: unknown, never zero. */
@@ -62,11 +66,11 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
   const invalid=unknown('DATA_STORES_UNVERIFIED');
   const volumeRows=lines(volumeOutput),containerRows=lines(containerOutput);
   if(!volumeRows||!containerRows||!Number.isSafeInteger(observedAtMs)||observedAtMs<0)return invalid;
-  const volumes=new Map<string,{project:string|null;users:Set<string>;engines:Set<DataEngine>}>();
+  const volumes=new Map<string,{project:string|null;mounted:boolean;projects:Set<string>;engines:Set<DataEngine>}>();
   for(const row of volumeRows){
     const [name,project,...rest]=row.split('\t');
     if(!name||!NAME.test(name)||project===undefined||rest.length||(project!==''&&!NAME.test(project))||volumes.has(name))return invalid;
-    volumes.set(name,{project:project||null,users:new Set(),engines:new Set()});
+    volumes.set(name,{project:project||null,mounted:false,projects:new Set(),engines:new Set()});
   }
   const engines=new Map<string,{engine:DataEngine;project:string|null;containers:number;running:number;volumes:Set<string>}>();
   let running=0,withHostPaths=0;
@@ -83,7 +87,7 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
     if(state==='running')running++;
     if(mounts.some(x=>x![0]==='bind'))withHostPaths++;
     const engine=engineOf(image,ports as string[]);
-    for(const name of named){const volume=volumes.get(name)!;volume.users.add(project);if(engine)volume.engines.add(engine);}
+    for(const name of named){const volume=volumes.get(name)!;volume.mounted=true;if(project)volume.projects.add(project);if(engine)volume.engines.add(engine);}
     if(!engine)continue;
     const key=engine+'\t'+project;
     const group=engines.get(key)??{engine,project:project||null,containers:0,running:0,volumes:new Set<string>()};
@@ -93,10 +97,11 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
   }
   const order=(a:string,b:string)=>a<b?-1:a>b?1:0;
   return {status:'OBSERVED',observedAtMs,
-    volumes:[...volumes].sort(([a],[b])=>order(a,b)).map(([name,x])=>({name,project:x.project??(x.users.size===1?[...x.users][0]||null:null),
-      use:x.engines.size?'DATABASE' as const:x.users.size?'NO_ENGINE_DETECTED' as const:'UNMOUNTED' as const,engines:[...x.engines].sort(order)})),
+    volumes:[...volumes].sort(([a],[b])=>order(a,b)).map(([name,x])=>({name,project:x.project??(x.projects.size===1?[...x.projects][0]!:null),
+      anonymous:/^[0-9a-f]{64}$/.test(name),
+      mountedBy:x.engines.size?'DATABASE_ENGINE' as const:x.mounted?'NO_ENGINE_DETECTED' as const:'NONE' as const,engines:[...x.engines].sort(order)})),
     engines:[...engines].sort(([a],[b])=>order(a,b)).map(([,x])=>({engine:x.engine,project:x.project,
-      containers:x.containers,running:x.running,namedVolumes:x.volumes.size})),
+      containers:x.containers,running:x.running,volumes:x.volumes.size})),
     containers:{total:containerRows.length,running,withHostPaths},
     pleskDatabases:parsePleskDatabases(databaseOutput),backupCoverage:'NOT_ASSESSED',writesPerformed:false};
 }
@@ -108,12 +113,18 @@ export async function collectDataStores(host:Host,read:ReadOnlyTransport,now:()=
       return result.code===0&&result.stderr.trim()===''&&Number.isSafeInteger(ended)&&ended>=started&&ended-started<=TIMEOUT_MS?result.stdout:null;
     }catch{return null;}
   };
-  const observedAtMs=now();
-  // Containers first: a volume created in between is then listed, not reported as missing.
-  const containers=await fetch(CONTAINERS);
-  const volumes=containers===null?null:await fetch(VOLUMES);
-  if(containers===null||volumes===null)return unknown('DATA_STORES_UNAVAILABLE');
-  return parseDataStores(volumes,containers,await fetch(DATABASES),observedAtMs);
+  let result=unknown('DATA_STORES_UNAVAILABLE'),databases:string|null|undefined;
+  // A short-lived container or volume removed between two reads breaks one attempt: read again once.
+  for(let attempt=0;attempt<2&&result.status!=='OBSERVED';attempt++){
+    const observedAtMs=now();
+    // Containers first: a volume created in between is then listed, not reported as missing.
+    const containers=await fetch(CONTAINERS);
+    const volumes=containers===null?null:await fetch(VOLUMES);
+    if(containers===null||volumes===null){result=unknown('DATA_STORES_UNAVAILABLE');continue;}
+    if(databases===undefined)databases=await fetch(DATABASES);
+    result=parseDataStores(volumes,containers,databases,observedAtMs);
+  }
+  return result;
 }
 export async function observeDataStores(host:Host):Promise<DataStoreObservation>{
   try{const {runReadOnlyCommand}=await import('../ssh/client.js');return await collectDataStores(host,runReadOnlyCommand);}
