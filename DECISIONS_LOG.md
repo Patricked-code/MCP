@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2027-01-01 — GitHub Projects : un Project privé demande une identité individuelle (#450)
+
+**Décision** : les outils Projects ne décrivent un Project privé qu'à un appelant `oauth_subject`, identité déjà établie par `src/auth.ts`. Le jeton MCP partagé porte aussi `mcp:read` sans identifier personne : il ne voit que les Projects publics et le nombre de Projects retenus. `readOnlyHint` n'est pas un contrôle d'accès. Limite : la règle ne distingue pas deux sujets OAuth entre eux.
+
 ## 2026-12-31 — GitHub Projects : le jeton de lecture passe par le registre IAM (#450)
 
 **Décision** : le jeton Projects est une référence `additionalAccountCredentials` du registre des comptes (`WT-IAM-20261205-01`), pas un fichier à chemin fixe. Une référence déclarée mais inutilisable bloque la lecture, sans repli sur le jeton des dépôts. Contrepartie : l'activation demande deux gestes, déposer le fichier puis déclarer la référence. Aucun jeton n'est créé ni déclaré par cette décision.

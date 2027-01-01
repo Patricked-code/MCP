@@ -8,6 +8,7 @@ import {
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
 import { WORKERS_STRUCTURE_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
+import { privateProjectRefusal } from './githubProjectsPrivacy.js';
 import {
   inspectWorkersProject4Access,
   WORKERS_PROJECT4,
@@ -88,7 +89,8 @@ export async function inspectProjectStructure(
   const fieldConnection = object(project.fields);
   const viewConnection = object(project.views);
   const items = object(project.items);
-  if (!fieldConnection || !viewConnection || !items) return { ...base, status: 'UNVERIFIED', reasonCode: 'INVENTORY_INCOMPLETE' };
+  if (!fieldConnection || !viewConnection || !items || !Array.isArray(fieldConnection.nodes)
+    || !Array.isArray(viewConnection.nodes)) return { ...base, status: 'UNVERIFIED', reasonCode: 'INVENTORY_INCOMPLETE' };
   const fields = arr(fieldConnection.nodes).map(object).map(v => ({
     id: str(v?.id) ?? '', name: str(v?.name) ?? ''
   }));
@@ -166,7 +168,16 @@ export async function runProjectWorkflowReadOnly(
     access, inventory, proposal };
 }
 
-export function registerWorkersProjectWorkflowsReadTools(server: McpServer): void {
+export function registerWorkersProjectWorkflowsReadTools(
+  server: McpServer, request: Response = githubJsonRequestWithPersonalProjectsCredential
+): void {
+  const run = async (workflow: Workflow, extra: unknown): Promise<WorkflowResult> => {
+    const result = await runProjectWorkflowReadOnly(workflow, request);
+    // Two reads may observe a visibility change: either one being private withholds both.
+    const refusal = privateProjectRefusal(
+      result.access?.public === false || result.inventory?.public === false ? false : undefined, extra);
+    return refusal ? { workflow, target: result.target, steps: [], ...refusal } : result;
+  };
   server.tool(
     'github_project_v2_workflow_catalogue',
     'Répertorie les workflows GitHub Projects WORKERS réalisables ou explicitement bloqués, sans prétendre exécuter la mémoire privée.',
@@ -190,15 +201,18 @@ export function registerWorkersProjectWorkflowsReadTools(server: McpServer): voi
     'github_project_v2_inventory',
     'Inventorie en lecture seule les champs, vues et compteurs du Project personnel Patricked-code/4.',
     {},
-    async () => asText(JSON.stringify(await inspectProjectStructure(), null, 2))
+    async (_input, extra) => {
+      const result = await inspectProjectStructure(request);
+      return asText(JSON.stringify(privateProjectRefusal(result.public, extra) ?? result, null, 2));
+    }
   );
 
   server.tool(
     'github_project_v2_workflow_preflight',
     'Vérifie les préconditions de workflow de WORKERS via GitHub GraphQL sans modification.',
     { workflow: WorkflowSchema },
-    async ({ workflow }) => {
-      const result = await runProjectWorkflowReadOnly(workflow);
+    async ({ workflow }, extra) => {
+      const result = await run(workflow, extra);
       return asText(JSON.stringify({
         workflow, target: result.target, preflightStatus: result.status,
         steps: result.steps, reasonCode: result.reasonCode ?? null,
@@ -212,6 +226,6 @@ export function registerWorkersProjectWorkflowsReadTools(server: McpServer): voi
     'github_project_v2_workflow_run_readonly',
     'Exécute une chaîne de vérifications GitHub Projects (accès, inventaire, comparaison) sans mutation.',
     { workflow: WorkflowSchema },
-    async ({ workflow }) => asText(JSON.stringify(await runProjectWorkflowReadOnly(workflow), null, 2))
+    async ({ workflow }, extra) => asText(JSON.stringify(await run(workflow, extra), null, 2))
   );
 }

@@ -229,3 +229,141 @@ test('declared Project owners match the active accounts of the durable registry'
   const active = Object.fromEntries(accounts.filter(a => a.status === 'active').map(a => [a.owner, a.type]));
   assert.deepEqual({ ...OWNER_KINDS }, active);
 });
+
+const inspected = (overrides: Record<string, unknown> = {}) => response({viewer: {login: 'Patricked-code'},
+  user: {login: 'Patricked-code', projectV2: {...projects[1], viewerCanUpdate: false,
+    fields: {pageInfo: {hasNextPage: false}, nodes: [{id: 'fld', name: 'Champ prive'}]},
+    views: {pageInfo: {hasNextPage: false}, nodes: [{id: 'view', name: 'Vue', layout: 'TABLE_LAYOUT'}]},
+    workflows: {totalCount: 0, pageInfo: {hasNextPage: false, endCursor: null}, nodes: []},
+    items: {totalCount: 2}, ...overrides}}});
+
+test('a malformed list is never reported as an empty success', async () => {
+  const page = {hasNextPage: false};
+  for (const nodes of [undefined, null, {}, 'x']) {
+    const listed = await discoverProjects('Patricked-code', 50, null,
+      async () => response(discoveryPage(nodes as never, 0, false, null)));
+    assert.equal(listed.status, 'UNVERIFIED', 'discover ' + String(nodes));
+    assert.equal(listed.projects, undefined);
+    for (const key of ['fields', 'views', 'workflows']) {
+      const result = await inspectProject('Patricked-code', 4, async () => inspected(
+        {[key]: {pageInfo: page, nodes, totalCount: 0}}));
+      assert.equal(result.status, 'UNVERIFIED', key + ' ' + String(nodes));
+      assert.equal(result.reasonCode, 'INVALID_PROJECT_STRUCTURE');
+    }
+  }
+  const valid = await inspectProject('Patricked-code', 4, async () => inspected());
+  assert.equal(valid.status, 'SUCCESS_READ_ONLY', 'a real empty workflow list stays valid');
+});
+
+test('counters that contradict the returned list are refused', async () => {
+  const cases: [string, typeof projects, number, boolean, string | null][] = [
+    ['single page with fewer than announced', [projects[0]], 2, false, null],
+    ['more than announced', projects, 1, true, 'next'],
+    ['next page announced after the last Project', projects, 2, true, 'next'],
+    ['empty page announcing another', [], 2, true, 'next']
+  ];
+  for (const [label, nodes, count, more, cursor] of cases) {
+    const result = await discoverProjects('Patricked-code', 50, null, mockPage(nodes, count, more, cursor));
+    assert.equal(result.status, 'UNVERIFIED', label);
+  }
+  const tooMany = await discoverProjects('Patricked-code', 1, null, mockPage(projects, 2));
+  assert.equal(tooMany.status, 'UNVERIFIED', 'more than the requested page size');
+  const workflows = await inspectProject('Patricked-code', 4, async () => inspected({workflows: {totalCount: 1,
+    pageInfo: {hasNextPage: true, endCursor: 'next'}, nodes: [{id: 'W', number: 1, name: 'A', enabled: true,
+      createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z'}]}}));
+  assert.equal(workflows.status, 'UNVERIFIED', 'workflow page announced after the last workflow');
+});
+
+test('malformed GraphQL errors are a rejection, not a success', async () => {
+  const result = await discoverProjects('Patricked-code', 50, null, async () => response(
+    discoveryPage([], 0, false, null), {message: 'private detail'}));
+  assert.equal(result.reasonCode, 'GRAPHQL_REJECTED');
+});
+
+test('inventory refuses a change of authenticated account or a reused Project number', async () => {
+  const org = (login: string, node: Record<string, unknown>, more: boolean) => response({viewer: {login},
+    organization: {login: 'chainsolutions-wealthtech', projectsV2: {totalCount: 2,
+      pageInfo: {hasNextPage: more, endCursor: more ? 'next' : null}, nodes: [node]}}});
+  const node = (id: string, number: number) => ({id, number, title: id, public: true, closed: false,
+    url: 'https://github.com/orgs/chainsolutions-wealthtech/projects/' + number});
+  const run = async (second: GitHubJsonResponse) => {
+    let n = 0;
+    return inventoryProjects('chainsolutions-wealthtech', 5,
+      async () => n++ === 0 ? org('Patricked-code', node('A', 1), true) : second);
+  };
+  assert.equal((await run(org('Patricked-code', node('B', 2), false))).status, 'SUCCESS_READ_ONLY');
+  const changed = await run(org('someone-else', node('B', 2), false));
+  assert.deepEqual([changed.status, changed.reasonCode, changed.complete], ['UNVERIFIED', 'PRINCIPAL_DRIFT', false]);
+  const reused = await run(org('Patricked-code', node('B', 1), false));
+  assert.deepEqual([reused.status, reused.reasonCode, reused.complete], ['UNVERIFIED', 'PAGINATION_DRIFT', false]);
+  const samePage = await discoverProjects('Patricked-code', 50, null,
+    mockPage([projects[0], {...projects[0], id: 'PVT_other'}]));
+  assert.equal(samePage.reasonCode, 'PROJECT_IDENTITY_INVALID');
+});
+
+type Handler = (...args: unknown[]) => Promise<{content: {text: string}[]}>;
+async function projectTools(isPublic: boolean) {
+  const {registerGithubProjectsDiscoveryReadTools} = await import('../src/tools/githubProjectsDiscovery.js');
+  const {registerWorkersProject4AccessReadTool, WORKERS_PROJECT4_QUERY} = await import('../src/tools/githubProjectAccess.js');
+  const {registerWorkersProjectWorkflowsReadTools} = await import('../src/tools/githubProjectWorkflows.js');
+  const secret = {...projects[1], title: 'TITRE-PRIVE', public: isPublic};
+  const open = {...projects[0], title: 'Ouvert', public: true};
+  const request = async (_endpoint: string, options?: GitHubJsonRequestOptions) => {
+    const {query} = options!.jsonBody as {query: string};
+    if (query === DISCOVER_QUERIES.user) return response(discoveryPage([open, secret], 2, false, null));
+    if (query === WORKERS_PROJECT4_QUERY || query === INSPECT_QUERIES.user) {
+      return inspected({...secret});
+    }
+    return inspected({...secret});
+  };
+  const handlers = new Map<string, Handler>();
+  const server = {tool: (name: string, ...rest: unknown[]) => { handlers.set(name, rest.at(-1) as Handler); }};
+  registerGithubProjectsDiscoveryReadTools(server as never, request);
+  registerWorkersProject4AccessReadTool(server as never, request);
+  registerWorkersProjectWorkflowsReadTools(server as never, request);
+  const owner = 'Patricked-code';
+  const inputs: Record<string, Record<string, unknown>> = {
+    github_projects_discover: {owner, pageSize: 50}, github_projects_inventory: {owner, maxPages: 5},
+    github_projects_reconcile: {owner, maxPages: 5}, github_project_inspect: {owner, number: 4},
+    github_project_access_preflight: {}, github_project_v2_inventory: {},
+    github_project_v2_workflow_preflight: {workflow: 'PROJECT_INVENTORY'},
+    github_project_v2_workflow_run_readonly: {workflow: 'CANONICAL_MEMORY_PREVIEW'}
+  };
+  return async (extra: unknown) => Object.fromEntries(await Promise.all(Object.entries(inputs).map(
+    async ([name, input]) => [name, (await handlers.get(name)!(input, extra)).content[0]!.text]))) as Record<string, string>;
+}
+const individual = {authInfo: {scopes: ['mcp:read'], extra: {identityAssurance: 'oauth_subject', governedPrincipalId: 'oauth:fixture'}}};
+const shared = {authInfo: {scopes: ['mcp:read'], extra: {identityAssurance: 'shared_credential', governedPrincipalId: null}}};
+const PRIVATE_DETAIL = /TITRE-PRIVE|PVT_4|Champ prive|"Vue"/;
+
+test('a private Project is described only to an individually authenticated caller, by every Projects tool', async () => {
+  const run = await projectTools(false);
+  const bad = [shared, undefined, {}, {authInfo: {extra: {identityAssurance: 'oauth_subject'}}},
+    {authInfo: {extra: {identityAssurance: 'oauth_subject', governedPrincipalId: 'fixture'}}}];
+  for (const extra of bad) {
+    for (const [name, text] of Object.entries(await run(extra))) {
+      assert.doesNotMatch(text, PRIVATE_DETAIL, name);
+      assert.match(text, /PRIVATE_PROJECT_IDENTITY_REQUIRED/, name);
+    }
+  }
+  const limited = await run(shared);
+  const inventory = JSON.parse(limited.github_projects_inventory!);
+  assert.deepEqual(inventory.projects.map((p: {title: string}) => p.title), ['Ouvert'], 'public Projects stay listed');
+  assert.equal(inventory.complete, false);
+  assert.equal(inventory.status, 'PARTIAL');
+  const reconciled = JSON.parse(limited.github_projects_reconcile!);
+  assert.equal(reconciled.knownWorkersProject4, null);
+  assert.equal(reconciled.knownWorkersProject4Observation, 'UNVERIFIED', 'withheld is never reported as not visible');
+  const full = await run(individual);
+  for (const name of ['github_projects_discover', 'github_projects_inventory', 'github_projects_reconcile',
+    'github_project_inspect', 'github_project_access_preflight', 'github_project_v2_inventory',
+    'github_project_v2_workflow_run_readonly']) {
+    assert.match(full[name]!, PRIVATE_DETAIL, name);
+  }
+  assert.doesNotMatch(Object.values(full).join(''), /PRIVATE_PROJECT_IDENTITY_REQUIRED/);
+});
+
+test('public Projects stay readable with the shared credential', async () => {
+  const run = await projectTools(true);
+  assert.deepEqual(await run(shared), await run(individual));
+});

@@ -293,3 +293,30 @@ test('the versioned account registry stays valid and keeps the current behaviour
   await request('/graphql', { method: 'POST', jsonBody: { query: WORKERS_PROJECT4_QUERY } });
   assert.deepEqual(calls.map(c => c.via), ['server']);
 });
+
+test('a Projects reference declared in the wrong place is refused, never ignored', async () => {
+  const send = (request: Awaited<ReturnType<typeof projectsHarness>>['request']) =>
+    request('/graphql', { method: 'POST', jsonBody: { query: WORKERS_PROJECT4_QUERY } });
+  const onOtherAccount = projectsRegistry();
+  onOtherAccount.accounts[0]!.additionalAccountCredentials = declared;
+  const asJournal = projectsRegistry();
+  Object.assign(asJournal.accounts[1]!, { e2JournalCredentialRef: PROJECTS_REF, e2JournalTokenFile: PROJECTS_FILE });
+  for (const [label, registry] of [['other account', onOtherAccount], ['journal slot', asJournal]] as const) {
+    const { request, calls } = await projectsHarness(registry);
+    assert.equal((await send(request)).ok, false, label);
+    assert.equal(calls.length, 0, `${label}: no silent fallback`);
+  }
+});
+
+test('the versioned account registry declares no Projects credential and keeps the existing one', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const registry = JSON.parse(await readFile(new URL('../data/github-accounts.json', import.meta.url), 'utf8'));
+  const { request, calls, reads } = await projectsHarness(registry);
+  const body = { method: 'POST' as const, jsonBody: { query: WORKERS_PROJECT4_QUERY } };
+  assert.equal((await request('/graphql', body)).ok, true);
+  assert.deepEqual([calls.map(c => c.via), reads], [['server'], []]);
+  registry.accounts.find((a: { owner: string }) => a.owner === 'Patricked-code').additionalAccountCredentials = declared;
+  const withSlot = await projectsHarness(registry);
+  await withSlot.request('/graphql', body);
+  assert.deepEqual(withSlot.calls.map(c => c.via), ['dedicated'], 'the real registry shape accepts the declaration');
+});

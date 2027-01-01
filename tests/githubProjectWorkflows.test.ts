@@ -189,3 +189,18 @@ test('GraphQL result with errors is always unverified',async ()=>{
   const r=await inspectProjectStructure(async ()=>({...response(null),json:{errors:[{message:'denied'}]}}));
   assert.equal(r.status,'UNVERIFIED');
 });
+
+test('a structure without its lists is unverified, never an empty inventory', async () => {
+  for (const key of ['fields', 'views'] as const) {
+    for (const nodes of [undefined, null, {}]) {
+      const project = { id: 'PVT_fixture', number: 4, public: true,
+        url: 'https://github.com/users/Patricked-code/projects/4',
+        fields: { pageInfo: { hasNextPage: false }, nodes: [] }, views: { pageInfo: { hasNextPage: false }, nodes: [] },
+        items: { totalCount: 0 }, [key]: { pageInfo: { hasNextPage: false }, nodes } };
+      const result = await inspectProjectStructure(async () => ({ ok: true, status: 200, tokenExpiresAt: null,
+        oauthScopes: [], json: { data: { viewer: { login: 'Patricked-code' }, user: { projectV2: project } } } }));
+      assert.equal(result.status, 'UNVERIFIED', key);
+      assert.equal(result.fields, undefined);
+    }
+  }
+});

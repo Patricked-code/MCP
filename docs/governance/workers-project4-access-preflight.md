@@ -258,3 +258,17 @@ suggère un jeton fine-grained sans le prouver. Les liaisons IAM par dépôt et 
 **Limites connues :** l'inspection lit au plus 50 champs, 50 vues et 50 workflows, et compte les
 items sans les lire. La liste des trois propriétaires est fixe ; un test vérifie qu'elle correspond
 aux comptes actifs du registre versionné.
+
+## Lecteurs admis pour les Projects privés (01/01/2027)
+
+| Appelant | Project public | Project privé |
+|---|---|---|
+| OAuth identifié (`oauth_subject`) | Décrit | Décrit |
+| Jeton MCP partagé, ou identité absente | Décrit | Compté, non décrit : `PRIVATE_PROJECT_IDENTITY_REQUIRED` |
+
+La règle vaut pour les neuf outils Projects, dont ceux du Project 4 qui refusaient auparavant tout
+Project privé. Un inventaire qui retient un Project est `PARTIAL` et incomplet. Elle ne distingue pas
+deux sujets OAuth : restreindre un sujet précis relève de la politique IAM (#441).
+
+Recette à ajouter : vérifier avec le jeton partagé qu'aucun titre, identifiant, champ ou vue du
+Project 5 n'est renvoyé.

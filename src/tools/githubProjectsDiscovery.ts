@@ -5,6 +5,7 @@ import {
   type GitHubJsonRequestOptions, type GitHubJsonResponse
 } from '../github/connection.js';
 import { DISCOVER_QUERIES, INSPECT_QUERIES } from '../github/projectsReadCredential.js';
+import { PRIVATE_PROJECT_IDENTITY_REQUIRED, privateProjectRefusal, withholdPrivateProjects } from './githubProjectsPrivacy.js';
 import { asText } from './format.js';
 
 /** Additive read-only discovery. Existing GitRegistry remains the authority. */
@@ -20,7 +21,6 @@ type Rec = Record<string, unknown>;
 const obj = (v: unknown): Rec | null => v && typeof v === 'object' && !Array.isArray(v) ? v as Rec : null;
 const str = (v: unknown): string | null => typeof v === 'string' && v.length > 0 ? v : null;
 const num = (v: unknown): number | null => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? v : null;
-const arr = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
 const targetUrl = (owner: Owner, n: number) => 'https://github.com/' +
   (OWNER_KINDS[owner] === 'user' ? 'users/' : 'orgs/') + owner + '/projects/' + n;
 
@@ -40,7 +40,7 @@ const requestGraphql = async (query: string, variables: Rec, request: Request) =
 const unwrap = (response: GitHubJsonResponse | null, kind: 'user' | 'organization', owner: Owner) => {
   if (!response || !response.ok || response.status !== 200) return {error: 'GITHUB_REQUEST_FAILED'} as const;
   const body = obj(response.json);
-  if (!body || arr(body.errors).length) return {error: 'GRAPHQL_REJECTED'} as const;
+  if (!body || (body.errors != null && !(Array.isArray(body.errors) && body.errors.length === 0))) return {error: 'GRAPHQL_REJECTED'} as const;
   const data = obj(body.data), viewer = str(obj(data?.viewer)?.login);
   if (!viewer) return {error: 'VIEWER_UNVERIFIED'} as const;
   if (owner === 'Patricked-code' && viewer.toLowerCase() !== owner.toLowerCase()) {
@@ -81,8 +81,16 @@ export async function discoverProjects(
       (page.hasNextPage && !str(page.endCursor))) {
     return {...base, status: 'UNVERIFIED', reasonCode: 'INVALID_PROJECT_PAGE'};
   }
-  const parsed = arr(connection.nodes).map(v => normalizeProject(v, owner));
-  if (parsed.some(v => !v) || new Set(parsed.map(v => v!.id)).size !== parsed.length) {
+  if (!Array.isArray(connection.nodes)) return {...base, status: 'UNVERIFIED', reasonCode: 'INVALID_PROJECT_PAGE'};
+  const listed = connection.nodes.length;
+  // A later page cannot be checked against the total alone: inventoryProjects does it.
+  if (listed > first || listed > totalCount || (page.hasNextPage && (listed === 0 || listed === totalCount)) ||
+      (!page.hasNextPage && after === null && listed !== totalCount)) {
+    return {...base, status: 'UNVERIFIED', reasonCode: 'PROJECT_TOTAL_MISMATCH'};
+  }
+  const parsed = connection.nodes.map(v => normalizeProject(v, owner));
+  if (parsed.some(v => !v) || new Set(parsed.map(v => v!.id)).size !== parsed.length ||
+      new Set(parsed.map(v => v!.number)).size !== parsed.length) {
     return {...base, status: 'UNVERIFIED', reasonCode: 'PROJECT_IDENTITY_INVALID'};
   }
   return {...base, status: 'SUCCESS_READ_ONLY', authenticatedLogin: result.viewer, totalCount,
@@ -99,20 +107,25 @@ export async function inventoryProjects(
   if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 20) {
     return {...base, status: 'BLOCKED', reasonCode: 'INVALID_PAGE_LIMIT'};
   }
-  const projects: Project[] = [], ids = new Set<string>(), cursors = new Set<string>();
-  let cursor: string | null = null, count: number | null = null;
+  const projects: Project[] = [], ids = new Set<string>(), numbers = new Set<number>(), cursors = new Set<string>();
+  let cursor: string | null = null, count: number | null = null, login: string | undefined;
   for (let i = 0; i < maxPages; i++) {
     const page = await discoverProjects(owner, 100, cursor, request);
     if (page.status !== 'SUCCESS_READ_ONLY' || !page.projects || page.totalCount === undefined) {
       return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
         pagesRead: i, reasonCode: page.reasonCode ?? 'PROJECT_PAGE_FAILED'};
     }
+    login ??= page.authenticatedLogin;
+    if (!login || page.authenticatedLogin !== login) {
+      return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
+        pagesRead: i + 1, reasonCode: 'PRINCIPAL_DRIFT'};
+    }
     count ??= page.totalCount;
-    if (count !== page.totalCount || page.projects.some(p => ids.has(p.id))) {
+    if (count !== page.totalCount || page.projects.some(p => ids.has(p.id) || numbers.has(p.number))) {
       return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
         pagesRead: i + 1, reasonCode: 'PAGINATION_DRIFT'};
     }
-    for (const p of page.projects) { ids.add(p.id); projects.push(p); }
+    for (const p of page.projects) { ids.add(p.id); numbers.add(p.number); projects.push(p); }
     if (!page.hasNextPage) {
       if (projects.length !== count) return {...base, status: 'UNVERIFIED', projects,
         discovered: projects.length, pagesRead: i + 1, reasonCode: 'PROJECT_TOTAL_MISMATCH'};
@@ -144,21 +157,22 @@ export async function inspectProject(
     reasonCode: 'PROJECT_UNAVAILABLE_OR_IDENTITY_MISMATCH'};
   const fc = obj(p?.fields), vc = obj(p?.views), wc = obj(p?.workflows),
     count = num(obj(p?.items)?.totalCount), workflowCount = num(wc?.totalCount);
-  if (!fc || !vc || !wc || count === null || workflowCount === null ||
+  if (!fc || !vc || !wc || !Array.isArray(fc.nodes) || !Array.isArray(vc.nodes) ||
+      !Array.isArray(wc.nodes) || count === null || workflowCount === null ||
       typeof obj(fc.pageInfo)?.hasNextPage !== 'boolean' ||
       typeof obj(vc.pageInfo)?.hasNextPage !== 'boolean' ||
       typeof obj(wc.pageInfo)?.hasNextPage !== 'boolean') {
     return {...base, status: 'UNVERIFIED', reasonCode: 'INVALID_PROJECT_STRUCTURE'};
   }
-  const fields = arr(fc.nodes).map(x => {
+  const fields = fc.nodes.map(x => {
     const v = obj(x); return str(v?.id) && str(v?.name) ? {id: str(v?.id)!, name: str(v?.name)!} : null;
   });
-  const views = arr(vc.nodes).map(x => {
+  const views = vc.nodes.map(x => {
     const v = obj(x);
     return str(v?.id) && str(v?.name) && str(v?.layout)
       ? {id: str(v?.id)!, name: str(v?.name)!, layout: str(v?.layout)!} : null;
   });
-  const workflows = arr(wc.nodes).map(x => {
+  const workflows = wc.nodes.map(x => {
     const v = obj(x), number = num(v?.number);
     return str(v?.id) && str(v?.name) && number !== null && number > 0 &&
       typeof v?.enabled === 'boolean' && str(v.createdAt) && str(v.updatedAt)
@@ -169,7 +183,8 @@ export async function inspectProject(
   if (fields.some(x => !x) || views.some(x => !x) || workflows.some(x => !x) ||
       new Set(workflows.map(x => x!.id)).size !== workflows.length ||
       (!obj(wc.pageInfo)?.hasNextPage && workflows.length !== workflowCount) ||
-      (obj(wc.pageInfo)?.hasNextPage === true && !str(obj(wc.pageInfo)?.endCursor))) {
+      (obj(wc.pageInfo)?.hasNextPage === true &&
+        (workflows.length >= workflowCount || !str(obj(wc.pageInfo)?.endCursor)))) {
     return {...base, status: 'UNVERIFIED', reasonCode: 'INVALID_PROJECT_STRUCTURE'};
   }
   const partial = obj(fc.pageInfo)?.hasNextPage === true ||
@@ -186,7 +201,12 @@ export async function reconcileProjects(
   owner: Owner, maxPages = 5,
   request: Request = githubJsonRequestWithPersonalProjectsCredential
 ) {
-  const inventory = await inventoryProjects(owner, maxPages, request);
+  return reconcileInventory(owner, await inventoryProjects(owner, maxPages, request));
+}
+
+function reconcileInventory(
+  owner: Owner, inventory: Awaited<ReturnType<typeof inventoryProjects>> & {privateProjectsWithheld?: number}
+) {
   const workersProject = owner === 'Patricked-code'
     ? inventory.projects.find(p => p.number === 4) ?? null : null;
   return {owner, status: inventory.status, noMutation: true,
@@ -199,32 +219,39 @@ export async function reconcileProjects(
       : inventory.complete ? 'NOT_VISIBLE_TO_CREDENTIAL' as const : 'UNVERIFIED' as const,
     joinCandidates: inventory.projects.map(p => ({id: p.id, number: p.number, url: p.url})),
     registrationApplied: false, requiresExistingGitRegistryJoin: true,
-    requiresApproval: true, reasonCode: 'READ_ONLY_PREVIEW_NOT_PERSISTED'};
+    requiresApproval: true, reasonCode: 'READ_ONLY_PREVIEW_NOT_PERSISTED',
+    ...(inventory.privateProjectsWithheld === undefined ? {} : {
+      privateProjectsWithheld: inventory.privateProjectsWithheld, withheldReason: PRIVATE_PROJECT_IDENTITY_REQUIRED})};
 }
 
 const READ_ONLY_TOOL = { readOnlyHint: true, destructiveHint: false } as const;
-export function registerGithubProjectsDiscoveryReadTools(server: McpServer): void {
+export function registerGithubProjectsDiscoveryReadTools(
+  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential
+): void {
   const pageSize = z.number().int().min(1).max(100).default(50);
   const maxPages = z.number().int().min(1).max(20).default(5);
   const after = z.string().min(1).max(1024).optional();
   server.tool('github_projects_discover',
     'Découvre une page de Projects V2 accessibles à un compte configuré, sans écriture.',
     {owner: OwnerSchema, pageSize, after}, READ_ONLY_TOOL,
-    async ({owner, pageSize, after}) => asText(JSON.stringify(
-      await discoverProjects(owner, pageSize, after ?? null), null, 2)));
+    async ({owner, pageSize, after}, extra) => asText(JSON.stringify(
+      withholdPrivateProjects(await discoverProjects(owner, pageSize, after ?? null, request), extra), null, 2)));
   server.tool('github_projects_inventory',
     'Inventorie les Projects V2 par pages avec preuve de complétude.',
     {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
-    async ({owner, maxPages}) => asText(JSON.stringify(
-      await inventoryProjects(owner, maxPages), null, 2)));
+    async ({owner, maxPages}, extra) => asText(JSON.stringify(
+      withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra), null, 2)));
   server.tool('github_project_inspect',
     'Inspecte un Project V2 sélectionné par propriétaire et numéro, en lecture seule.',
     {owner: OwnerSchema, number: z.number().int().min(1).max(1000000)}, READ_ONLY_TOOL,
-    async ({owner, number}) => asText(JSON.stringify(
-      await inspectProject(owner, number), null, 2)));
+    async ({owner, number}, extra) => {
+      const result = await inspectProject(owner, number, request);
+      const refusal = privateProjectRefusal('project' in result ? result.project?.public : undefined, extra);
+      return asText(JSON.stringify(refusal ? {owner, number, ...refusal} : result, null, 2));
+    });
   server.tool('github_projects_reconcile',
     'Prépare les jointures GitRegistry existantes sans rien créer ou modifier.',
     {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
-    async ({owner, maxPages}) => asText(JSON.stringify(
-      await reconcileProjects(owner, maxPages), null, 2)));
+    async ({owner, maxPages}, extra) => asText(JSON.stringify(reconcileInventory(owner,
+      withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra)), null, 2)));
 }

@@ -85,5 +85,11 @@ export function selectProjectsReadCredential(registry: unknown, observedAt: stri
   const account = matches[0];
   if (matches.length !== 1 || account.type !== 'user' || account.status !== 'active') return { state: 'BLOCKED' };
   const slot = resolveDeclaredGithubAccountCredentialSlot(account, PROJECTS_READ_CREDENTIAL_REF);
-  return slot ? { state: 'DECLARED', tokenFile: slot.tokenFile } : { state: 'UNDECLARED' };
+  if (slot) return { state: 'DECLARED', tokenFile: slot.tokenFile };
+  // Declared on another account or in another slot: an error, not an absence.
+  const misplaced = accounts.some(row => row.credentialRef === PROJECTS_READ_CREDENTIAL_REF
+    || row.e2JournalCredentialRef === PROJECTS_READ_CREDENTIAL_REF
+    || (Array.isArray(row.additionalAccountCredentials) && row.additionalAccountCredentials
+      .some((entry: unknown) => record(entry)?.credentialRef === PROJECTS_READ_CREDENTIAL_REF)));
+  return { state: misplaced ? 'BLOCKED' : 'UNDECLARED' };
 }

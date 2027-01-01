@@ -6,6 +6,7 @@ import {
 } from '../github/connection.js';
 import { WORKERS_PROJECT4_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
+import { privateProjectRefusal } from './githubProjectsPrivacy.js';
 
 /**
  * WORKERS bootstrap P0: query exactly one personal-account ProjectV2.
@@ -114,11 +115,16 @@ export async function inspectWorkersProject4Access(
   };
 }
 
-export function registerWorkersProject4AccessReadTool(server: McpServer): void {
+export function registerWorkersProject4AccessReadTool(
+  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential
+): void {
   server.tool(
     'github_project_access_preflight',
     'Vérifie en lecture seule le Project personnel Patricked-code/4 avec le jeton GitHub MCP déjà configuré. Aucune mutation ni secret révélé.',
     {},
-    async () => asText(JSON.stringify(await inspectWorkersProject4Access(), null, 2))
+    async (_input, extra) => {
+      const result = await inspectWorkersProject4Access(request);
+      return asText(JSON.stringify(privateProjectRefusal(result.public, extra) ?? result, null, 2));
+    }
   );
 }
