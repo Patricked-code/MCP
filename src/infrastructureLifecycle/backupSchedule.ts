@@ -4,7 +4,7 @@ const LEVELS=['SERVER','RESELLER','CLIENT','DOMAIN','OTHER'] as const;
 const DESTINATIONS=['LOCAL','FTP','EXTENSION','OTHER'] as const;
 export type BackupScheduleGroup={level:typeof LEVELS[number];destination:typeof DESTINATIONS[number];active:boolean;
   periodSeconds:number;fullBackupPeriodSeconds:number|null;
-  /** Plesk's "maximum number of full backups to store"; null when Plesk sets no limit. */
+  /** Plesk's "maximum number of full backups to store", for each scheduled task of the group; null when Plesk sets no limit. */
   maxFullBackups:number|null;tasks:number;lastRunAt:string|null};
 export type BackupScheduleObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}

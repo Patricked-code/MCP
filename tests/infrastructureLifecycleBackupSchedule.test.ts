@@ -27,7 +27,7 @@ test('Truncated, repeated, unknown or inconsistent schedule rows are refused',()
     'SERVER\tLOCAL\t1\t86400\t0\t2\t1\tNULL\n'+END(1)])
     assert.deepEqual(parseBackupSchedule(value,1),{status:'UNVERIFIED',reason:'BACKUP_SCHEDULE_UNVERIFIED',writesPerformed:false},JSON.stringify(value));
 });
-test('The schedule is read with one fixed SELECT that returns no name, address or prefix',async()=>{
+test('The schedule is read with one fixed command, SELECT only, that returns no name, address or prefix',async()=>{
   const seen:unknown[]=[];
   await collectBackupSchedule('s1',async(...args)=>{seen.push(args);return {stdout:END(0),stderr:'',code:0};},()=>1);
   const [host,command]=seen[0] as [string,string];
