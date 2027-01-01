@@ -214,5 +214,8 @@ test('process startup wires registration ahead of the HTTP listener and periodic
   const listener = server.indexOf('app.listen(env.PORT');
   assert.ok(boot >= 0 && listener > boot);
   assert.ok(server.includes('const mcpServer = createTransportServer();'));
-  assert.match(entry, /startHttpServer\(\)\.then\(\(\) => \{\s*startLiveStateEngine\(\);/);
+  // The host now receives bounded shutdown callbacks, but registration and
+  // listener creation must still precede background startup. The shutdown
+  // guard also prevents deferred startup after a signal.
+  assert.match(entry, /startHttpServer\(\{[\s\S]*?stopBackground:\s*async\s*\(\)\s*=>\s*\{[\s\S]*?drainBackground:\s*\(\)\s*=>\s*liveStateEngine\.drain\(\)\s*\}\)\.then\(\(\)\s*=>\s*\{\s*if\s*\(stopping\)\s*return;\s*startLiveStateEngine\(\);\s*stopCug\s*=\s*startConfiguredCugPilotReceiptConsumer\(\);/);
 });

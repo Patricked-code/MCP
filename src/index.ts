@@ -1,12 +1,24 @@
 import { startHttpServer } from './server.js';
 import { logger } from './logger.js';
-import { startLiveStateEngine } from './liveState/engine.js';
+import { liveStateEngine, startLiveStateEngine } from './liveState/engine.js';
 import { startConfiguredCugPilotReceiptConsumer } from './cug/receiptConsumerWiring.js';
 
+let stopping = false;
+let stopCug: (() => Promise<void>) | undefined;
+
 // HTTP tool registration must precede the first Live State observation.
-startHttpServer().then(() => {
+startHttpServer({
+  stopBackground: async () => {
+    stopping = true;
+    liveStateEngine.stopPolling();
+    const results = await Promise.allSettled([liveStateEngine.drain(), stopCug?.()]);
+    if (results.some(result => result.status === 'rejected')) throw new Error('BACKGROUND_SHUTDOWN_FAILED');
+  },
+  drainBackground: () => liveStateEngine.drain()
+}).then(() => {
+  if (stopping) return;
   startLiveStateEngine();
-  startConfiguredCugPilotReceiptConsumer();
+  stopCug = startConfiguredCugPilotReceiptConsumer();
 }).catch((error) => {
   logger.fatal({ error }, 'Impossible de démarrer wealthtech_ssh_bridge');
 });

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "04218d0c6ba3f1f3617c320ceea8010b9a9dfb7ec72d375d2d3f4bbae8ad6a1e",
+  "catalogueDigest": "d964b5d67ac14b004b1788504f57326fade694c8a0b43fbe771d12a59e14a731",
   "registeredToolCount": 245,
   "readOnlyToolCount": 166,
   "writeToolCount": 79,
@@ -6848,6 +6848,14 @@
               "maxLength": 300
             }
           },
+          "parentSessionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "permanent": {
+            "type": "boolean"
+          },
           "taskScope": {
             "type": "string",
             "minLength": 1,
@@ -6899,13 +6907,12 @@
           "repository",
           "taskScope",
           "workBranch",
-          "agentIdentity",
           "blockers",
           "nextAction"
         ],
         "additionalProperties": false
       },
-      "contractDigest": "db141f024faf2267a79eb8205e511b5b1c15aa59ce90941001f933f78fc100ba"
+      "contractDigest": "66be24e52e7a44ca27e36c6ae3fe2438cf5a23abd5928ae6574e28321ea3083e"
     },
     {
       "name": "mcp_pause_governed_session",

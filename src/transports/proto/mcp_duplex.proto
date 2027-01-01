@@ -1,0 +1,10 @@
+syntax = "proto3";
+package wealthtech.mcp.transport.v1;
+
+// Custom transport, not an official MCP wire protocol.
+service McpDuplex {
+  rpc Exchange(stream JsonEnvelope) returns (stream JsonEnvelope);
+}
+message JsonEnvelope {
+  bytes json = 1;
+}

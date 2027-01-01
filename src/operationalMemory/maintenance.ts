@@ -19,7 +19,7 @@ type MaintenanceOptions<Timer extends TimerHandle> = {
 };
 
 export type OperationalMemoryMaintenance = {
-  stop(): void;
+  stop(): Promise<void>;
 };
 
 export function startOperationalMemoryMaintenance<Timer extends TimerHandle = NodeJS.Timeout>(
@@ -31,30 +31,38 @@ export function startOperationalMemoryMaintenance<Timer extends TimerHandle = No
   const clearTimer = options.clearInterval ?? ((timer) => {
     globalThis.clearInterval(timer as unknown as NodeJS.Timeout);
   });
-  let cycleRunning = false;
+  let stopped = false;
+  let inFlight: Promise<void> | undefined;
   const timer = setTimer(() => {
-    if (cycleRunning) return;
-    cycleRunning = true;
-    void (async () => {
-      const [expiredSessionCount, expiredLockCount] = await Promise.all([
-        options.expireSessions(),
-        options.expireLocks?.() ?? Promise.resolve(0)
+    if (stopped || inFlight) return;
+    const cycle = Promise.resolve().then(async () => {
+      // Do not let an early rejection hide its still-running sibling write.
+      const [sessions, locks] = await Promise.allSettled([
+        Promise.resolve().then(options.expireSessions),
+        Promise.resolve().then(() => options.expireLocks?.() ?? 0)
       ]);
+      if (sessions.status === 'rejected') throw sessions.reason;
+      if (locks.status === 'rejected') throw locks.reason;
       await options.reconcileSessionLockIds?.();
       const requeuedTaskCount = await (options.requeueTerminalTasks?.() ?? Promise.resolve(0));
-      await options.onCycle?.({ expiredSessionCount, expiredLockCount, requeuedTaskCount });
-    })().catch((error) => options.onError?.(error)).finally(() => {
-      cycleRunning = false;
+      await options.onCycle?.({
+        expiredSessionCount: sessions.value, expiredLockCount: locks.value, requeuedTaskCount
+      });
+    });
+    inFlight = cycle.finally(() => { inFlight = undefined; });
+    void inFlight.catch(error => {
+      try { options.onError?.(error); } catch { /* reporting cannot leave an unhandled rejection */ }
     });
   }, options.intervalMs ?? 60_000);
   timer.unref?.();
-  let stopped = false;
 
   return {
     stop() {
-      if (stopped) return;
-      stopped = true;
-      clearTimer(timer);
+      if (!stopped) {
+        stopped = true;
+        clearTimer(timer);
+      }
+      return inFlight ?? Promise.resolve();
     }
   };
 }

@@ -72,7 +72,7 @@ export const BootstrapReceiptSchema = z.object({
   schemaVersion: z.literal(1),
   bootstrapReceiptId: GovernedIdSchema,
   governedSessionId: GovernedIdSchema,
-  agentIdentity: z.string().trim().min(1).max(200),
+  agentIdentity: z.string().trim().min(1).max(200).optional(),
   repository: RepositoryTargetSchema,
   governedBranch: BranchSchema.nullable(),
   targetScope: TargetScopeSchema.optional(),
@@ -166,10 +166,12 @@ export type ClientToolSurfaceAttestation = z.infer<typeof ClientToolSurfaceAttes
 export const GovernedSessionRecordSchema = z.object({
   schemaVersion: z.literal(1),
   governedSessionId: GovernedIdSchema,
+  parentSessionId: GovernedIdSchema.optional(),
+  permanent: z.boolean().optional(),
   repository: RepositoryTargetSchema,
   taskScope: z.string().trim().min(1).max(200),
   workBranch: BranchSchema.nullable(),
-  agentIdentity: z.string().trim().min(1).max(200),
+  agentIdentity: z.string().trim().min(1).max(200).optional(),
   ownerPrincipalId: z.string().trim().min(1).max(256).nullable(),
   identityAssurance: IdentityAssuranceSchema,
   resumeSecretHash: z.string().min(64).max(512),
@@ -226,7 +228,23 @@ export const SessionStoreDocumentSchema = z.object({
   schemaVersion: z.literal(1),
   storeRevision: z.number().int().nonnegative(),
   sessions: z.array(GovernedSessionRecordSchema).max(MAX_GOVERNED_SESSION_RECORDS)
-}).strict();
+}).strict().superRefine((document, context) => {
+  const byId = new Map(document.sessions.map(s => [s.governedSessionId, s]));
+  if (byId.size !== document.sessions.length) context.addIssue({ code: z.ZodIssueCode.custom, path: ['sessions'], message: 'Duplicate session identity' });
+  for (const session of document.sessions) {
+    const seen = new Set([session.governedSessionId]);
+    let parentId = session.parentSessionId;
+    while (parentId) {
+      const parent = byId.get(parentId);
+      if (!parent || seen.has(parentId) || parent.repository !== session.repository) {
+        context.addIssue({ code: z.ZodIssueCode.custom, path: ['sessions'], message: 'Invalid session ancestry' });
+        break;
+      }
+      seen.add(parentId);
+      parentId = parent.parentSessionId;
+    }
+  }
+});
 export type SessionStoreDocument = z.infer<typeof SessionStoreDocumentSchema>;
 
 export const GovernedLockStatusSchema = z.enum(['ACTIVE', 'RELEASED', 'EXPIRED']);

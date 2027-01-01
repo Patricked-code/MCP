@@ -271,7 +271,7 @@ export function wrapGw17ContextAcknowledgement(
 export type AgentCoordinationSessionProjection = Readonly<{
   authority: 'Governed Session';
   governedSessionId: string;
-  agentIdentity: string;
+  agentIdentity?: string;
   repository: string;
   workBranch: string | null;
   status: GovernedSessionPublicRecord['status'];
@@ -288,7 +288,7 @@ export function projectGovernedSessionForCoordination(
   return Object.freeze({
     authority: 'Governed Session',
     governedSessionId: session.governedSessionId,
-    agentIdentity: session.agentIdentity,
+    ...(session.agentIdentity !== undefined ? { agentIdentity: session.agentIdentity } : {}),
     repository: session.repository,
     workBranch: session.workBranch,
     status: session.status,

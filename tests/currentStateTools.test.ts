@@ -173,7 +173,8 @@ test('AF-18 current state uses the same deterministic taskId tie-break as the qu
 });
 
 
-test('UAC-19 current-state inventory composes read-only coordination supervision from existing authorities', async () => {
+for (const agentIdentity of ['chatgpt', undefined]) {
+test('UAC-19 current-state coordination preserves session with agent: '+String(agentIdentity), async () => {
   const governedSessionId = '88888888-8888-4888-8888-888888888888';
   const activeLockId = '99999999-9999-4999-8999-999999999999';
   const service = createCurrentStateService({
@@ -220,7 +221,7 @@ test('UAC-19 current-state inventory composes read-only coordination supervision
           repository: 'Patricked-code/MCP',
           taskScope: 'coordination.universal',
           workBranch: 'mcp/universal-agent-coordination-20260923',
-          agentIdentity: 'chatgpt',
+          ...(agentIdentity !== undefined ? { agentIdentity } : {}),
           ownerPrincipalId: 'oauth:test',
           identityAssurance: 'oauth_subject',
           status: 'ACTIVE',
@@ -285,7 +286,7 @@ test('UAC-19 current-state inventory composes read-only coordination supervision
   assert.equal(coordination.projectionKind, 'READ_ONLY_AGENT_COORDINATION_SUPERVISION');
   assert.equal(coordination.authoritative, false);
   assert.equal(coordination.session.governedSessionId, governedSessionId);
-  assert.equal(coordination.session.agentIdentity, 'chatgpt');
+  assert.equal(coordination.session.agentIdentity, agentIdentity);
   assert.equal(coordination.task.taskId, 'TASK-20260924-156');
   assert.equal(coordination.ownership.ownershipState, 'OWNED');
   assert.equal(coordination.ownership.ownerGovernedSessionId, governedSessionId);
@@ -301,3 +302,5 @@ test('UAC-19 current-state inventory composes read-only coordination supervision
   assert.equal(coordination.authorizationInferred, false);
   assert.equal(coordination.mutationPerformed, false);
 });
+
+}

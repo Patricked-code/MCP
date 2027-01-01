@@ -9,7 +9,7 @@ test('MCP initialize conserve un transport authentifié sans sélectionner de se
   const source = await readFile(SERVER_FILE, 'utf8');
 
   assert.match(source, /onsessioninitialized:\s*\(newSessionId: string\)\s*=>\s*\{/);
-  assert.match(source, /transports\[newSessionId\]\s*=\s*transport/);
+  assert.match(source, /transports\.register\(newSessionId,\s*transport\)/);
   assert.doesNotMatch(source, /autoResumeGovernedSessionForTransport/);
   assert.doesNotMatch(source, /autoResumeCompatibleSession/);
   assert.doesNotMatch(source, /sessionRequestFromToolExtra/);
@@ -30,7 +30,7 @@ test('les requêtes HTTP ne dépendent plus d un rattachement gouverné implicit
 
   assert.doesNotMatch(source, /transportBootstraps/);
   assert.match(source, /await\s+transport\.handleRequest\(req,\s*res,\s*req\.body\)/);
-  assert.match(source, /await\s+transports\[sessionId\]\.handleRequest\(req,\s*res\)/);
+  assert.match(source, /await\s+transport\.handleRequest\(req,\s*res\)/);
   assert.match(source, /sessions\.unbindTransport\(transport\.sessionId\)/);
 });
 

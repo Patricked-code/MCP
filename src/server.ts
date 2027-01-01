@@ -5,6 +5,10 @@ import escapeHtmlString from 'escape-html';
 import { readFile, stat } from 'node:fs/promises';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { createTransportHistory, createTransportHistorySink } from './transports/history.js';
+import { HttpHostTransportRegistry } from './transports/httpRegistry.js';
+import { HttpActivity } from './transports/httpActivity.js';
+import { createGracefulShutdown } from './transports/shutdown.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { env } from './config/env.js';
@@ -405,7 +409,7 @@ async function renderDashboardPage(): Promise<string> {
 </html>`;
 }
 
-function startGovernedOperationalMemoryMaintenance(): void {
+function startGovernedOperationalMemoryMaintenance(): ReturnType<typeof startOperationalMemoryMaintenance> | undefined {
   if (!operationalMemoryConfig.enabled) return;
   const operational = getGovernedSessionToolDependencies();
   const tasks = getGovernedTaskToolDependencies();
@@ -414,7 +418,7 @@ function startGovernedOperationalMemoryMaintenance(): void {
     maxBytes: operationalMemoryConfig.eventMaxBytes,
     archives: operationalMemoryConfig.eventArchives
   });
-  startOperationalMemoryMaintenance({
+  return startOperationalMemoryMaintenance({
     expireSessions: () => operational.sessions.expireIdleSessions(),
     expireLocks: () => operational.locks.expireLocks(),
     reconcileSessionLockIds: () => operational.locks.reconcileSessionLockIds(),
@@ -455,14 +459,15 @@ function renderAccountPage(account: string, githubPageHtml: string): string {
   );
 }
 
-export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
-  const server = new McpServer({
+export function buildMcpServer(pairing?:PleskWebTransportPairing, activity?: HttpActivity): McpServer {
+  const instance = new McpServer({
     name: 'wealthtech_ssh_bridge',
     version: '0.1.0'
   }, {
     instructions: governedContextInstructions(operationalMemoryConfig.enabled)
   });
 
+  const server = activity?.registrations(instance) ?? instance;
   registerReadOnlyTools(decorateRegistrationCatalogServer(server, 'read'));
   registerCugAdmissionTool(decorateRegistrationCatalogServer(server, 'read'), cugAdmission);
   registerGrtResumeTool(decorateRegistrationCatalogServer(server, 'read'), cugGrtResumeRead);
@@ -509,7 +514,7 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
     ));
   }
 
-  return server;
+  return instance;
 }
 
 /** Register the actual HTTP profile before accepting requests or collecting
@@ -517,21 +522,26 @@ export function buildMcpServer(pairing?:PleskWebTransportPairing): McpServer {
  * transports receive fresh SDK servers with the same registration contract.
  * No tool handler is invoked and no governed session or transport is created.
  */
-export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing): () => McpServer {
-  let first: McpServer | undefined = buildMcpServer(pairing);
-  return () => {
-    if (!first) return buildMcpServer(pairing);
+export function createHttpMcpServerFactory(pairing: PleskWebTransportPairing) {
+  const activity = new HttpActivity();
+  let first: McpServer | undefined = buildMcpServer(pairing, activity);
+  return Object.assign(() => {
+    if (!first) return buildMcpServer(pairing, activity);
     const server = first;
     first = undefined;
     return server;
-  };
+  }, { activity });
 }
 
-export async function startHttpServer(): Promise<void> {
+export async function startHttpServer(options: {
+  /** Optional local-only profile. The OS assigns a free port on IPv4 loopback. */
+  onLoopbackListening?: (port: number) => void;
+  stopBackground?: () => void | Promise<void>;
+  drainBackground?: () => void | Promise<void>;
+} = {}): Promise<void> {
   if (operationalMemoryConfig.enabled) {
     await getGovernedTaskToolDependencies().ready();
   }
-  startGovernedOperationalMemoryMaintenance();
   const pairing=createPleskWebTransportPairing({
     now:()=>Date.now(),
     lookupSessionId:id=>getGovernedSessionToolDependencies().sessions.lookupGovernedSessionId(id),
@@ -539,6 +549,14 @@ export async function startHttpServer(): Promise<void> {
   });
   const createTransportServer = createHttpMcpServerFactory(pairing);
   const app = express();
+  let stopping = false;
+  app.use((_req, res, next) => {
+    if (stopping) {
+      res.status(503).json({ error: 'server_shutting_down' });
+      return;
+    }
+    next();
+  });
   app.use(createGithubDeployRouter({
     verifyOidc: verifyGithubOidcToken,
     readG1Evidence: async (sha) => {
@@ -1203,20 +1221,44 @@ export async function startHttpServer(): Promise<void> {
     next();
   });
 
-  const transports: Record<string, StreamableHTTPServerTransport> = {};
+  // Bound live transport instances; governed work sessions remain independent.
+  const transportHistory = operationalMemoryConfig.enabled
+    ? createTransportHistory(operationalMemoryConfig.transportHistoryPath) : undefined;
+  const historySink = transportHistory ? createTransportHistorySink(event => transportHistory.append(event), operationalMemoryConfig.transportHistoryQueueCapacity) : undefined;
+  const transports = new HttpHostTransportRegistry(env.MCP_HTTP_TRANSPORT_CAPACITY, event => {
+    if (historySink) void historySink.enqueue(event).catch(() => {
+      logger.error({ reasonCode: 'transport_history_write_failed', history: historySink.snapshot() },
+        'Transport history observation not confirmed');
+    });
+  });
 
   app.post('/mcp', async (req, res) => {
+    // Recheck after body parsing and authentication on already-open sockets.
+    if (stopping) {
+      res.status(503).json({ error: 'server_shutting_down' });
+      return;
+    }
+    createTransportServer.activity.trackResponse(res);
+    let releaseReservation: (() => void) | undefined;
+    let initializingTransport: StreamableHTTPServerTransport | undefined;
     try {
       const sessionId = req.header('mcp-session-id') ?? undefined;
       let transport: StreamableHTTPServerTransport;
 
-      if (sessionId && transports[sessionId]) {
-        transport = transports[sessionId];
+      const existingTransport = sessionId ? transports.get(sessionId) : undefined;
+      if (existingTransport) {
+        transport = existingTransport;
       } else if (!sessionId && isInitializeRequest(req.body)) {
+        releaseReservation = transports.reserve();
+        if (!releaseReservation) {
+          res.status(503).json({ error: 'transport_capacity_reached' });
+          return;
+        }
         transport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId: string) => {
-            transports[newSessionId] = transport;
+            transports.register(newSessionId, transport);
+            releaseReservation?.();
             // OAuth authenticates the caller, but never selects a governed work session.
             // A client must explicitly call mcp_open_governed_session or
             // mcp_resume_governed_session to bind this transport.
@@ -1224,9 +1266,9 @@ export async function startHttpServer(): Promise<void> {
           }
         });
 
+        initializingTransport = transport;
         transport.onclose = () => {
-          if (transport.sessionId) {
-            delete transports[transport.sessionId];
+          if (transport.sessionId && transports.remove(transport.sessionId, transport)) {
             if (operationalMemoryConfig.enabled) {
               getGovernedSessionToolDependencies().sessions.unbindTransport(transport.sessionId);
             }
@@ -1241,30 +1283,89 @@ export async function startHttpServer(): Promise<void> {
       }
 
       await transport.handleRequest(req, res, req.body);
+      if (initializingTransport && !initializingTransport.sessionId) await initializingTransport.close();
     } catch (error) {
+      if (initializingTransport) {
+        try { await initializingTransport.close(); } catch (closeError) { logger.error({ error: closeError }, 'Erreur fermeture transport MCP'); }
+      }
       logger.error({ error }, 'Erreur MCP POST');
       if (!res.headersSent) {
         res.status(500).json({ error: 'internal_server_error' });
       }
+    } finally {
+      releaseReservation?.();
     }
   });
 
   const handleSessionRequest = async (req: express.Request, res: express.Response) => {
     const sessionId = req.header('mcp-session-id') ?? undefined;
 
-    if (!sessionId || !transports[sessionId]) {
+    const transport = sessionId ? transports.get(sessionId) : undefined;
+    if (!transport) {
       rejectMcpSession(req, res);
       return;
     }
 
-    await transports[sessionId].handleRequest(req, res);
+    await transport.handleRequest(req, res);
   };
 
   app.get('/mcp', handleSessionRequest);
   app.delete('/mcp', handleSessionRequest);
 
   const listenHost = '0.0.0.0';
-  app.listen(env.PORT, listenHost, () => {
+  const listener = options.onLoopbackListening
+    ? app.listen(0, '127.0.0.1')
+    : app.listen(env.PORT, listenHost);
+  listener.once('listening', () => {
+    const address = listener.address();
+    if (options.onLoopbackListening && address && typeof address !== 'string') {
+      options.onLoopbackListening(address.port);
+      return;
+    }
     logger.info({ port: env.PORT, host: listenHost, writeToolsEnabled: env.ENABLE_WRITE_TOOLS }, 'wealthtech_ssh_bridge démarré');
   });
+  const maintenance = startGovernedOperationalMemoryMaintenance();
+  let historyFailuresAtSignal = 0;
+  const shutdown = createGracefulShutdown({
+    timeoutMs: 15000,
+    quiesce: [
+      () => new Promise<void>((resolve, reject) => {
+        listener.close(error => error ? reject(error) : resolve());
+      }),
+      // Let accepted calls finish before closing the SDK streams. The listener
+      // drains in parallel so persistent GETs cannot deadlock the shutdown.
+      async () => {
+        await createTransportServer.activity.drain();
+        await transports.closeAll();
+      },
+      () => maintenance?.stop(),
+      () => options.stopBackground?.()
+    ],
+    drain: [
+      async () => {
+        if (!historySink) return;
+        await historySink.close();
+        const history = historySink.snapshot();
+        logger.info({ reasonCode: 'transport_history_drained', history }, 'Transport history drain complete');
+        if (history.unconfirmed > historyFailuresAtSignal) throw new Error('TRANSPORT_HISTORY_DRAIN_FAILED');
+      },
+      () => options.drainBackground?.()
+    ]
+  });
+  const requestShutdown = () => {
+    if (stopping) return;
+    stopping = true;
+    historyFailuresAtSignal = historySink?.snapshot().unconfirmed ?? 0;
+    void shutdown().then(result => {
+      if (result === 'timeout') {
+        logger.error({ reasonCode: 'http_shutdown_timeout', history: historySink?.snapshot() }, 'MCP shutdown deadline exceeded');
+      } else if (result === 'failed') {
+        logger.error({ reasonCode: 'http_shutdown_failed' }, 'MCP shutdown failed');
+      }
+      process.exit(result === 'closed' ? 0 : 1);
+    });
+  };
+  // Repeated signals share the same deadline rather than interrupting a drain.
+  process.on('SIGTERM', requestShutdown);
+  process.on('SIGINT', requestShutdown);
 }

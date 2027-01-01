@@ -46,13 +46,15 @@ export type SessionRequest = {
 };
 
 export type OpenSessionInput = {
+  parentSessionId?: string;
+  permanent?: boolean;
   repository: GovernedRepositoryTarget;
   targetScope?: TargetScope;
   /** B3.2: mapping ids resolved server-side against the Live State TargetContext. */
   targetMappingIds?: string[];
   taskScope: string;
   workBranch: string | null;
-  agentIdentity: string;
+  agentIdentity?: string;
   blockers: string[];
   nextAction: string | null;
 };
@@ -284,7 +286,9 @@ function retainSessionsForAppend(
   const requiredSlots = sessions.length + 1 - MAX_GOVERNED_SESSION_RECORDS;
   if (requiredSlots <= 0) return sessions;
 
+  const parents = new Set(sessions.map(session => session.parentSessionId).filter(Boolean));
   const removable = sessions.filter((session) => {
+    if (session.permanent || parents.has(session.governedSessionId)) return false;
     const expiredAt = session.expiredAt ? Date.parse(session.expiredAt) : Number.NaN;
     const permanentlyExpired = session.status === 'EXPIRED' && (
       !Number.isFinite(expiredAt)
@@ -416,11 +420,13 @@ export function createGovernedSessionService(
       const record: GovernedSessionRecord = {
         schemaVersion: 1,
         governedSessionId,
+        ...(input.parentSessionId ? { parentSessionId: input.parentSessionId } : {}),
+        ...(input.permanent !== undefined ? { permanent: input.permanent } : {}),
         repository: input.repository,
         ...(targetScope ? { targetScope } : {}),
         taskScope: input.taskScope,
         workBranch: input.workBranch,
-        agentIdentity: input.agentIdentity,
+        ...(input.agentIdentity !== undefined ? { agentIdentity: input.agentIdentity } : {}),
         ownerPrincipalId: assurance === 'oauth_subject' ? request.identity.principalId : null,
         identityAssurance: assurance,
         resumeSecretHash,
@@ -444,7 +450,13 @@ export function createGovernedSessionService(
       };
 
       try {
-        await options.store.update((document) => ({
+        await options.store.update((document) => {
+          if (input.parentSessionId) {
+            const parent = document.sessions.find(s => s.governedSessionId === input.parentSessionId);
+            if (!parent || !canAccess(parent, request) || parent.repository !== input.repository || parent.status === 'CLOSED' || parent.status === 'EXPIRED') fail('SESSION_PARENT_UNAVAILABLE');
+            if (!targetScopeEquals(parent.targetScope, targetScope)) fail('SESSION_PARENT_SCOPE_MISMATCH');
+          }
+          return {
           ...document,
           storeRevision: document.storeRevision + 1,
           sessions: [
@@ -455,7 +467,7 @@ export function createGovernedSessionService(
             ),
             record
           ]
-        }));
+        }; });
       } catch (error) {
         options.bindings.unbind(request.transportSessionId);
         throw error;
@@ -485,7 +497,7 @@ export function createGovernedSessionService(
         if (!current) fail('SESSION_NOT_FOUND');
         previousTransportFingerprint = current.currentTransport?.fingerprint ?? null;
         if (current.status === 'CLOSED') fail('SESSION_CLOSED');
-        if (current.status === 'EXPIRED') {
+        if (current.status === 'EXPIRED' && !current.permanent) {
           const expiredAt = current.expiredAt ? Date.parse(current.expiredAt) : Number.NaN;
           if (
             !Number.isFinite(expiredAt)
@@ -572,7 +584,7 @@ export function createGovernedSessionService(
         if (session.repository !== input.repository) return false;
         if (!targetScopeEquals(session.targetScope, input.targetScope)) return false;
         if (session.ownerPrincipalId !== request.identity.principalId) return false;
-        if (session.status === 'CLOSED') return false;
+        if (session.status === 'CLOSED' || session.permanent) return false;
         if (session.status !== 'EXPIRED') return true;
         const expiredAt = session.expiredAt ? Date.parse(session.expiredAt) : Number.NaN;
         return Number.isFinite(expiredAt)
@@ -656,7 +668,7 @@ export function createGovernedSessionService(
           schemaVersion: 1,
           bootstrapReceiptId: randomUUID(),
           governedSessionId: session.governedSessionId,
-          agentIdentity: session.agentIdentity,
+          ...(session.agentIdentity !== undefined ? { agentIdentity: session.agentIdentity } : {}),
           repository: session.repository,
           governedBranch: session.workBranch,
           ...(session.targetScope ? { targetScope: session.targetScope } : {}),

@@ -7,7 +7,8 @@ import test from 'node:test';
 
 import { createAtomicJsonStore } from '../src/operationalMemory/atomicStore.js';
 import { startOperationalMemoryMaintenance } from '../src/operationalMemory/maintenance.js';
-import type { OperationalAuditInput } from '../src/operationalMemory/operationalAudit.js';
+import { createOperationalAudit, type OperationalAuditInput } from '../src/operationalMemory/operationalAudit.js';
+import { createOperationalEventJournal } from '../src/operationalMemory/eventJournal.js';
 import {
   createGovernedSessionService,
   type RequestIdentity
@@ -1382,4 +1383,94 @@ test('session collision evidence excludes principal, agent and task text', async
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('explicit child sessions preserve independent IDs and reject foreign parent access', async () => {
+  const { directory, store, service, bindings } = await fixture();
+  try {
+    const parent = await service.openSession({ ...OPEN_INPUT, permanent: true }, { transportSessionId: 'parent', identity: OAUTH_IDENTITY });
+    const childInput = { ...OPEN_INPUT, parentSessionId: parent.session.governedSessionId, permanent: true };
+    await assert.rejects(service.openSession(childInput, { transportSessionId: 'foreign', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' } }), /SESSION_PARENT_UNAVAILABLE/);
+    assert.equal(bindings.lookup('foreign'), null);
+    const child = await service.openSession(childInput, { transportSessionId: 'child', identity: OAUTH_IDENTITY });
+    const grandchild = await service.openSession({ ...childInput, parentSessionId: child.session.governedSessionId }, { transportSessionId: 'grandchild', identity: OAUTH_IDENTITY });
+    assert.notEqual(child.session.governedSessionId, parent.session.governedSessionId);
+    assert.equal(child.session.parentSessionId, parent.session.governedSessionId);
+    assert.equal(grandchild.session.parentSessionId, child.session.governedSessionId);
+    assert.equal((await store.read()).sessions.length, 3);
+    assert.equal((await store.read()).sessions.every(s => s.permanent === true), true);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('permanent expired session requires explicit authenticated recovery beyond grace', async () => {
+  let clock = new Date('2026-08-13T07:00:00Z');
+  const { directory, store, service } = await fixture({ now: () => clock, resumeGraceSeconds: 3600 });
+  try {
+    const opened = await service.openSession({ ...OPEN_INPUT, permanent: true }, { transportSessionId: 'original', identity: OAUTH_IDENTITY });
+    await store.update(doc => ({ ...doc, sessions: doc.sessions.map(s => ({ ...s, status: 'EXPIRED' as const, expiredAt: clock.toISOString(), currentTransport: null })) }));
+    clock = new Date('2026-08-20T07:00:00Z');
+    const input = { governedSessionId: opened.session.governedSessionId, repository: OPEN_INPUT.repository, taskScope: OPEN_INPUT.taskScope, expectedSessionRevision: opened.session.sessionRevision };
+    await assert.rejects(service.resumeSession(input, { transportSessionId: 'foreign', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' } }), /SESSION_RESUME_PROOF_REQUIRED/);
+    const result = await service.resumeSession(input, { transportSessionId: 'new', identity: OAUTH_IDENTITY });
+    assert.equal(result.governedSessionId, opened.session.governedSessionId);
+    assert.equal(result.status, 'ACTIVE');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('session store rejects orphan, cycle and duplicate identities', async () => {
+  const { directory, store, service } = await fixture();
+  try {
+    await service.openSession(OPEN_INPUT, { transportSessionId: 'graph-root', identity: OAUTH_IDENTITY });
+    const doc = await store.read();
+    const root = doc.sessions[0];
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [{ ...root, parentSessionId: randomUUID() }] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [{ ...root, parentSessionId: root.governedSessionId }] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse({ ...doc, sessions: [root, root] }).success, false);
+    assert.equal(SessionStoreDocumentSchema.safeParse(doc).success, true);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('autonomous governed session preserves principal, persistence, receipt and identity across transports without an agent', async () => {
+  const auditDir = await mkdtemp(join(tmpdir(), 'mcp-autonomous-audit-'));
+  const auditFile = join(auditDir, 'events.jsonl');
+  const audit = createOperationalAudit(createOperationalEventJournal({ filePath: auditFile, maxBytes: 65_536, archives: 2 }));
+  const { directory, file, service } = await fixture({ audit });
+  try {
+    const { agentIdentity: _agent, ...noAgent } = OPEN_INPUT;
+    const opened = await service.openSession(noAgent, {
+      transportSessionId: 'autonomous-A', identity: OAUTH_IDENTITY
+    });
+    const another = await service.openSession(noAgent, {
+      transportSessionId: 'autonomous-other', identity: OAUTH_IDENTITY
+    });
+    assert.notEqual(opened.session.governedSessionId, another.session.governedSessionId);
+    assert.equal(opened.session.agentIdentity, undefined);
+    const persisted = SessionStoreDocumentSchema.parse(JSON.parse(await readFile(file, 'utf8')));
+    assert.equal(persisted.sessions.find(x => x.governedSessionId === opened.session.governedSessionId)?.agentIdentity, undefined);
+    const ack = await service.acknowledgeContext({
+      governedSessionId: opened.session.governedSessionId,
+      expectedSessionRevision: opened.session.sessionRevision, expectedStateVersion: 9
+    }, { transportSessionId: 'autonomous-A', identity: OAUTH_IDENTITY });
+    assert.ok(ack.bootstrapReceipt);
+    assert.equal(ack.bootstrapReceipt.agentIdentity, undefined);
+    const resume = { governedSessionId: ack.governedSessionId, repository: OPEN_INPUT.repository,
+      taskScope: OPEN_INPUT.taskScope, expectedSessionRevision: ack.sessionRevision };
+    await assert.rejects(service.resumeSession(resume, {
+      transportSessionId: 'foreign-autonomous', identity: { ...OAUTH_IDENTITY, principalId: 'oauth:foreign' }
+    }), /SESSION_RESUME_PROOF_REQUIRED/);
+    const resumed = await service.resumeSession(resume, {
+      transportSessionId: 'autonomous-B', identity: { ...OAUTH_IDENTITY, clientId: 'another-client' }
+    });
+    assert.equal(resumed.governedSessionId, opened.session.governedSessionId);
+    assert.equal(resumed.agentIdentity, undefined);
+    const legacy = await service.openSession(OPEN_INPUT, { transportSessionId: 'legacy-agent', identity: OAUTH_IDENTITY });
+    const legacyAck = await service.acknowledgeContext({ governedSessionId: legacy.session.governedSessionId, expectedSessionRevision: legacy.session.sessionRevision, expectedStateVersion: 9 }, { transportSessionId: 'legacy-agent', identity: OAUTH_IDENTITY });
+    const reload = SessionStoreDocumentSchema.parse(JSON.parse(await readFile(file, 'utf8')));
+    assert.equal(reload.sessions.find(x => x.governedSessionId === legacyAck.governedSessionId)?.bootstrapReceipt?.agentIdentity, OPEN_INPUT.agentIdentity);
+    const openedEvents = (await readFile(auditFile, 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(event => event.type === 'session.opened');
+    assert.equal(openedEvents.length, 3);
+    assert.ok(openedEvents.every(event => event.governedSessionId));
+    assert.equal('agentIdentity' in openedEvents[0].metadata, false);
+    assert.equal('agentIdentity' in openedEvents[2].metadata, true);
+  } finally { await rm(directory, { recursive: true, force: true }); await rm(auditDir, { recursive: true, force: true }); }
 });
