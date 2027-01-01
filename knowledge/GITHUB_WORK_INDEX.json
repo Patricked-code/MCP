@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c5a836b88adb6def9610a4f9ce364efac7072661",
+  "sourceCommit": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2027-01-01T22:16:36Z",
+      "updatedAt": "2027-01-01T23:14:23Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -5070,12 +5070,21 @@
     },
     {
       "number": 726,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T23:22:46Z",
+      "updatedAt": "2027-01-01T23:22:46Z",
+      "head": "c37e015b4fff4550c4d07743a7b7b52c652a9abb",
+      "url": "https://github.com/Patricked-code/MCP/pull/726"
+    },
+    {
+      "number": 727,
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-01T23:02:18Z",
-      "head": "50d868584c443d2774e919724aef02b85e2b17ac",
-      "url": "https://github.com/Patricked-code/MCP/pull/726"
+      "updatedAt": "2027-01-01T23:23:36Z",
+      "head": "d7b1310f3f65c2a5d8567852573316996c3cba3d",
+      "url": "https://github.com/Patricked-code/MCP/pull/727"
     }
   ],
   "issues": [
@@ -6042,7 +6051,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T23:02:18Z",
+      "updatedAt": "2027-01-01T23:13:25Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -6070,7 +6079,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T22:25:22Z",
+      "updatedAt": "2027-01-01T23:08:36Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6249,13 +6258,18 @@
       "protected": false
     },
     {
+      "name": "claude/ailm-data-stores-179884563032154",
+      "sha": "d7b1310f3f65c2a5d8567852573316996c3cba3d",
+      "protected": false
+    },
+    {
       "name": "claude/ailm-deploy-image-identity-179867718111567",
       "sha": "919b209133c4c462deb6c4dfdb4d2b8aca68f014",
       "protected": false
     },
     {
       "name": "claude/ailm-retention-evidence-179884450010341",
-      "sha": "50d868584c443d2774e919724aef02b85e2b17ac",
+      "sha": "c37e015b4fff4550c4d07743a7b7b52c652a9abb",
       "protected": false
     },
     {
@@ -6380,7 +6394,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "64b2be3d634c6d40aa065b650065800de5482891",
+      "sha": "c5a836b88adb6def9610a4f9ce364efac7072661",
       "protected": false
     },
     {
@@ -6585,7 +6599,7 @@
     },
     {
       "name": "main",
-      "sha": "c5a836b88adb6def9610a4f9ce364efac7072661",
+      "sha": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
       "protected": true
     },
     {

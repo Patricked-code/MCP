@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c5a836b88adb6def9610a4f9ce364efac7072661",
+  "sourceCommit": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
   "pullRequests": [
     {
       "number": 85,
@@ -492,12 +492,12 @@
       "draft": true
     },
     {
-      "number": 726,
-      "title": "docs(ailm): consigner la cause de l'historique court des sauvegardes de S1",
+      "number": 727,
+      "title": "feat(ailm): inventorier les bases de données et volumes par projet (#492)",
       "state": "open",
-      "head": "claude/ailm-retention-evidence-179884450010341",
-      "headSha": "50d868584c443d2774e919724aef02b85e2b17ac",
-      "updatedAt": "2027-01-01T23:02:18Z",
+      "head": "claude/ailm-data-stores-179884563032154",
+      "headSha": "d7b1310f3f65c2a5d8567852573316996c3cba3d",
+      "updatedAt": "2027-01-01T23:23:36Z",
       "base": "main",
       "draft": true
     }
@@ -510,6 +510,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 32,
-    "observedAt": "2027-01-01T23:03:07Z"
+    "observedAt": "2027-01-01T23:22:46Z"
   }
 }
