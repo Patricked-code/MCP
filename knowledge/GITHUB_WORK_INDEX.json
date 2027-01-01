@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "cd6eba5bae2e07953aafa4b38d99a19a587d586b",
+  "sourceCommit": "bb9699ec26d5b7e38faad3a6496e1e159dd09eaa",
   "prs": [
     {
       "number": 1,
@@ -4854,11 +4854,11 @@
     },
     {
       "number": 702,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-01T21:01:33Z",
-      "head": "cd079dd03d125164dd730b7ba631b9af149c361d",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T21:08:29Z",
+      "updatedAt": "2027-01-01T21:08:30Z",
+      "head": "62ed831bba568cca975569edab652815cbea0745",
       "url": "https://github.com/Patricked-code/MCP/pull/702"
     },
     {
@@ -4896,6 +4896,15 @@
       "updatedAt": "2027-01-01T20:56:55Z",
       "head": "f120e95a95f5558c3ac3c6918aec99a5e73c81e8",
       "url": "https://github.com/Patricked-code/MCP/pull/706"
+    },
+    {
+      "number": 707,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-01T21:08:31Z",
+      "head": "989b39916239f2a2378a59e1dae9aff53cd4546c",
+      "url": "https://github.com/Patricked-code/MCP/pull/707"
     }
   ],
   "issues": [
@@ -5890,7 +5899,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T20:31:05Z",
+      "updatedAt": "2027-01-01T21:06:39Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6055,7 +6064,7 @@
     },
     {
       "name": "claude/ailm-backup-days-179883452429256",
-      "sha": "cd079dd03d125164dd730b7ba631b9af149c361d",
+      "sha": "62ed831bba568cca975569edab652815cbea0745",
       "protected": false
     },
     {
@@ -6190,7 +6199,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "be0e0cc0616fe0fe6c55d43fd4036c4db13acce2",
+      "sha": "989b39916239f2a2378a59e1dae9aff53cd4546c",
       "protected": false
     },
     {
@@ -6395,7 +6404,7 @@
     },
     {
       "name": "main",
-      "sha": "cd6eba5bae2e07953aafa4b38d99a19a587d586b",
+      "sha": "bb9699ec26d5b7e38faad3a6496e1e159dd09eaa",
       "protected": true
     },
     {

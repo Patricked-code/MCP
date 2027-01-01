@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "cd6eba5bae2e07953aafa4b38d99a19a587d586b",
+  "sourceCommit": "bb9699ec26d5b7e38faad3a6496e1e159dd09eaa",
   "pullRequests": [
     {
       "number": 85,
@@ -482,12 +482,12 @@
       "draft": true
     },
     {
-      "number": 702,
-      "title": "feat(ailm): compter les jours couverts par les sauvegardes Plesk",
+      "number": 707,
+      "title": "docs(osint): comparer un à un Rejoin et le registre de connaissance",
       "state": "open",
-      "head": "claude/ailm-backup-days-179883452429256",
-      "headSha": "cd079dd03d125164dd730b7ba631b9af149c361d",
-      "updatedAt": "2027-01-01T21:01:33Z",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "989b39916239f2a2378a59e1dae9aff53cd4546c",
+      "updatedAt": "2027-01-01T21:08:31Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2027-01-01T21:03:02Z"
+    "observedAt": "2027-01-01T21:08:29Z"
   }
 }
