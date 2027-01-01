@@ -11,7 +11,7 @@ L'ordre M01 à M12 vient de [8245999726](https://github.com/Patricked-code/MCP/i
 | M02 | Origine du registre | C01 | Fait, 74 commits lus |
 | M03 | Producteurs et autorités primaires | C01, C04 | Fait |
 | M04 | Champs d'identité et descendants | C03 | Fait, évolution relue sur 102 versions |
-| M05 | Tables et relations | C03 | Partiel, usage relevé pour 120 champs sur 190 |
+| M05 | Tables et relations | C03 | Partiel, usage relevé, finalité par table à rédiger |
 | M06 | Mécanismes d'inscription | C00, C06 | Appliqué à URHKD, voir [EVIDENCE_INDEX](./WT-MCP-URHKD-20261231-01__EVIDENCE_INDEX.md) |
 | M07 | Registres physiques | C04 | Fait, aucune base de données attestée |
 | M08 | Projections contre sources | C07 | Partiel, titres seulement |

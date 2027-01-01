@@ -9,7 +9,8 @@
 - 01/01/2027 : Rejoin et le registre comparés un à un sur le chantier parent.
 - 01/01/2027 : 23 champs d'identité classés, évolution relue sur 102 versions, usage par champ relevé, interruption de publication provoquée en test.
 - 01/01/2027 : nouvelle écriture de publication exécutée en production, six niveaux et cinq couches relus.
+- 01/01/2027 : découverte du registre relue dans la publication, usage des 190 colonnes relevé.
 
 Aucune certification. Les recettes portent sur le chantier parent, avec une application à Rejoin, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Relire l'observation de la découverte sur la publication (D03), puis relever l'usage des 70 colonnes restantes (D06).
+NEXT_ACTION_CURRENT: Rédiger la finalité des 42 tables (D06), puis traiter D07, D09, D10 et D13.
