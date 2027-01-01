@@ -10,5 +10,6 @@
 | Claude Code | Inscription, recettes, intégration, preuves |
 
 - Lire [SUIVI](./WT-MCP-URHKD-20261231-01__SUIVI.md), puis les derniers commentaires de #529, avant d'écrire.
+- Titrer un checkpoint `CP-nnn`, avec l'identifiant complet et une ligne `NEXT_ACTION_CURRENT`.
 - Une seule session écrit à la fois dans ce dossier.
 - Règles communes : [AGENTS.md](../../../../../../../AGENTS.md), [CLAUDE.md](../../../../../../../CLAUDE.md) et [AGENTS parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__AGENTS.md).

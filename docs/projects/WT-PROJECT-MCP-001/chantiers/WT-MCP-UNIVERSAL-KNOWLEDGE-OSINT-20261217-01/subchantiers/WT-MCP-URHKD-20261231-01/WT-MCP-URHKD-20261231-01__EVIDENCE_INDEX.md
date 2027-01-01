@@ -21,9 +21,9 @@ Demandées par [8245728961](https://github.com/Patricked-code/MCP/issues/529#iss
 | Reprise après interruption | Parcours du maillage interrompu deux fois puis repris, même résultat qu’en continu, voir plus bas | Réussi |
 | Delta sans duplication | Même état : 0 ajout, 0 changement. Entre `06ae85f4` et `ce00d145` : 171 ajouts, 27 changements, 8 absences | Réussi |
 | Communications historiques | CP-023 résolu. #313 et #552 ne sont pas des points d'entrée du chantier | Réussi |
-| Comparaison avec Rejoin | Rejoin rend 15 documents et 88 checkpoints du parent. Le détail n'est pas comparé un à un | Partiel |
+| Comparaison avec Rejoin | Documents identiques, checkpoints comparés un à un, écarts expliqués plus bas | Réussi |
 
-Bilan : 11 réussies, 2 partielles.
+Bilan : 12 réussies, 1 partielle.
 
 ### Contradiction trouvée dans le dictionnaire
 
@@ -93,6 +93,21 @@ Parcours à trois niveaux depuis le chantier parent, sur le maillage de la publi
 | Reprise sur une autre source | 0 | Refusée, `SOURCE_CHANGED` |
 
 Un état de reprise contient la source, la file et les éléments déjà vus. Il ne sert que sur la même source.
+
+## Comparaison entre Rejoin et le registre
+
+Chantier parent, `main` cd6eba5b pour Rejoin et publication e74f3c1c pour le registre, avant CP-105.
+
+| Élément | Rejoin | Registre | Communs |
+| --- | --- | --- | --- |
+| Documents du dossier | 15 | 15 | 15 |
+| Checkpoints de #529 | 88 | 123 | 69 |
+
+- 54 checkpoints manquent à Rejoin. Il exige l'identifiant complet dans les 900 premiers caractères. Les 54 ont été relus : 48 ne le contiennent pas et 6 le citent plus loin.
+- 19 entrées manquent au registre, qui exige un titre `CP-nnn`. Ce sont des checkpoints sans numéro en titre, mais aussi des instructions, des témoins et des accusés de réception que Rejoin retient parce qu'ils citent un checkpoint.
+- Aucune des deux listes ne suffit seule. Leur réunion donne 142 commentaires.
+
+Pour être vu des deux côtés, un checkpoint porte un titre `CP-nnn`, l'identifiant complet et une ligne `NEXT_ACTION_CURRENT`. Les anciens commentaires ne sont pas réécrits.
 
 ## Inscription d'URHKD
 

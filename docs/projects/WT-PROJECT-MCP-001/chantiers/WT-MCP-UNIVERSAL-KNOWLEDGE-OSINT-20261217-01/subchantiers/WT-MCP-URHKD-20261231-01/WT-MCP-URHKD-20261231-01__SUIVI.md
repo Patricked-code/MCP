@@ -6,7 +6,8 @@
 - 31/12/2026 : méthode, identifiant et mandat publiés dans #529. Première découverte exécutée sur le chantier parent, [#675](https://github.com/Patricked-code/MCP/pull/675), [#677](https://github.com/Patricked-code/MCP/pull/677) et [#678](https://github.com/Patricked-code/MCP/pull/678).
 - 01/01/2027 : création autorisée par le propriétaire. Dossier inscrit, treize recettes évaluées, quatorze domaines rapprochés de l’existant. L’audit du dictionnaire a révélé un écart introduit par #677, corrigé dans la même livraison.
 - 01/01/2027 : URHKD et son parent retrouvés par Rejoin et par le lecteur publié, 41 tables cohérentes sur la publication [e74f3c1c](https://github.com/Patricked-code/MCP/commit/e74f3c1caf8d08001bcc122747e3f3224cd121d2).
+- 01/01/2027 : Rejoin et le registre comparés un à un sur le chantier parent.
 
 Aucune certification. Les recettes portent sur le chantier parent, avec une application à Rejoin, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Comparer un à un les documents et checkpoints rendus par Rejoin avec ceux de la découverte, puis traiter les domaines partiels de TASKS.
+NEXT_ACTION_CURRENT: Traiter les domaines partiels de TASKS, en commençant par les champs d'identité (D05) et l'usage par champ (D06).
