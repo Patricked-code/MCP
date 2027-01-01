@@ -10,7 +10,8 @@ export type DataVolume={name:string;project:string|null;
 export type DataStoreObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;volumes:DataVolume[];
-      engines:{engine:DataEngine;project:string|null;containers:number;running:number;volumes:number}[];
+      /** `recognisedByPortOnly`: no known image name, so possibly a pooler or a backup tool. */
+      engines:{engine:DataEngine;project:string|null;containers:number;running:number;recognisedByPortOnly:number;volumes:number}[];
       /** `withHostPaths` counts containers that mount a server folder, which may hold data outside any volume. */
       containers:{total:number;running:number;withHostPaths:number};
       /** null when Plesk could not be read: unknown, never zero. */
@@ -32,7 +33,7 @@ const IMAGES:readonly (readonly [RegExp,DataEngine])[]=[
 const PORTS:Record<string,DataEngine>={5432:'POSTGRESQL',3306:'MYSQL',6379:'REDIS',27017:'MONGODB'};
 const STATES=['created','running','paused','restarting','removing','exited','dead'];
 const NAME=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,254}$/;
-const PORT=/^(\d{1,5})\/(?:tcp|udp|sctp)$/, MOUNT=/^(?:volume:(.+)|bind|tmpfs|image|npipe|cluster)$/;
+const PORT=/^(\d{1,5})(?:\/(?:tcp|udp|sctp))?$/, MOUNT=/^(?:volume:(.+)|bind|tmpfs|image|npipe|cluster)$/;
 const unknown=(reason:string):DataStoreObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
 function lines(value:string):string[]|null{
   if(typeof value!=='string'||Buffer.byteLength(value,'utf8')>MAX_BYTES)return null;
@@ -42,9 +43,10 @@ function lines(value:string):string[]|null{
 }
 /** Lists end every item with a comma, so a cut list is refused. */
 const items=(value:string):string[]|null=>value===''?[]:value.endsWith(',')?value.slice(0,-1).split(','):null;
-function engineOf(image:string,ports:string[]):DataEngine|null{
+function engineOf(image:string,ports:string[]):{engine:DataEngine;byPort:boolean}|null{
   const repository=image.split('@')[0]!.split('/').pop()!.split(':')[0]!;
-  return IMAGES.find(([pattern])=>pattern.test(repository))?.[1]??ports.map(x=>PORTS[x]).find(x=>x!==undefined)??null;
+  const named=IMAGES.find(([pattern])=>pattern.test(repository))?.[1],guessed=ports.map(x=>PORTS[x]).find(x=>x!==undefined);
+  return named?{engine:named,byPort:false}:guessed?{engine:guessed,byPort:true}:null;
 }
 function parsePleskDatabases(value:string|null){
   const rows=value===null?null:lines(value),end=/^END\t(\d{1,9})$/.exec(rows?.pop()??'');
@@ -72,7 +74,7 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
     if(!name||!NAME.test(name)||project===undefined||rest.length||(project!==''&&!NAME.test(project))||volumes.has(name))return invalid;
     volumes.set(name,{project:project||null,mounted:false,projects:new Set(),engines:new Set()});
   }
-  const engines=new Map<string,{engine:DataEngine;project:string|null;containers:number;running:number;volumes:Set<string>}>();
+  const engines=new Map<string,{engine:DataEngine;project:string|null;containers:number;running:number;byPort:number;volumes:Set<string>}>();
   let running=0,withHostPaths=0;
   for(const row of containerRows){
     const parts=row.split('\t');
@@ -86,12 +88,12 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
     if(named.some(x=>!volumes.has(x)))return invalid;
     if(state==='running')running++;
     if(mounts.some(x=>x![0]==='bind'))withHostPaths++;
-    const engine=engineOf(image,ports as string[]);
+    const found=engineOf(image,ports as string[]),engine=found?.engine;
     for(const name of named){const volume=volumes.get(name)!;volume.mounted=true;if(project)volume.projects.add(project);if(engine)volume.engines.add(engine);}
-    if(!engine)continue;
+    if(!found||!engine)continue;
     const key=engine+'\t'+project;
-    const group=engines.get(key)??{engine,project:project||null,containers:0,running:0,volumes:new Set<string>()};
-    group.containers++;if(state==='running')group.running++;
+    const group=engines.get(key)??{engine,project:project||null,containers:0,running:0,byPort:0,volumes:new Set<string>()};
+    group.containers++;if(found.byPort)group.byPort++;if(state==='running')group.running++;
     for(const name of named)group.volumes.add(name);
     engines.set(key,group);
   }
@@ -101,25 +103,28 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
       anonymous:/^[0-9a-f]{64}$/.test(name),
       mountedBy:x.engines.size?'DATABASE_ENGINE' as const:x.mounted?'NO_ENGINE_DETECTED' as const:'NONE' as const,engines:[...x.engines].sort(order)})),
     engines:[...engines].sort(([a],[b])=>order(a,b)).map(([,x])=>({engine:x.engine,project:x.project,
-      containers:x.containers,running:x.running,volumes:x.volumes.size})),
+      containers:x.containers,running:x.running,recognisedByPortOnly:x.byPort,volumes:x.volumes.size})),
     containers:{total:containerRows.length,running,withHostPaths},
     pleskDatabases:parsePleskDatabases(databaseOutput),backupCoverage:'NOT_ASSESSED',writesPerformed:false};
 }
 export async function collectDataStores(host:Host,read:ReadOnlyTransport,now:()=>number=Date.now):Promise<DataStoreObservation>{
   if(host!=='s1'&&host!=='s2')return unknown('INVALID_HOST');
+  let stalled=false;
   const fetch=async(command:string):Promise<string|null>=>{
     try{
       const started=now(),result=await read(host,command,TIMEOUT_MS,MAX_BYTES),ended=now();
-      return result.code===0&&result.stderr.trim()===''&&Number.isSafeInteger(ended)&&ended>=started&&ended-started<=TIMEOUT_MS?result.stdout:null;
-    }catch{return null;}
+      if(!Number.isSafeInteger(ended)||ended<started||ended-started>TIMEOUT_MS){stalled=true;return null;}
+      return result.code===0&&result.stderr.trim()===''?result.stdout:null;
+    }catch{stalled=true;return null;}
   };
   let result=unknown('DATA_STORES_UNAVAILABLE'),databases:string|null|undefined;
-  // A short-lived container or volume removed between two reads breaks one attempt: read again once.
-  for(let attempt=0;attempt<2&&result.status!=='OBSERVED';attempt++){
+  // A short-lived container or volume removed between two reads breaks one attempt: read again once,
+  // but never after a timeout or a lost connection.
+  for(let attempt=0;attempt<2&&!stalled&&result.status!=='OBSERVED';attempt++){
     const observedAtMs=now();
-    // Containers first: a volume created in between is then listed, not reported as missing.
-    const containers=await fetch(CONTAINERS);
-    const volumes=containers===null?null:await fetch(VOLUMES);
+    // Volumes first: one created in between is then missing and read again, never reported as unused.
+    const volumes=await fetch(VOLUMES);
+    const containers=volumes===null?null:await fetch(CONTAINERS);
     if(containers===null||volumes===null){result=unknown('DATA_STORES_UNAVAILABLE');continue;}
     if(databases===undefined)databases=await fetch(DATABASES);
     result=parseDataStores(volumes,containers,databases,observedAtMs);

@@ -18,7 +18,7 @@ test('Each volume is listed with its project and the database engine that uses i
       {name:'shop_db',project:'shop',anonymous:false,mountedBy:'DATABASE_ENGINE',engines:['POSTGRESQL']},
       {name:'shop_files',project:'shop',anonymous:false,mountedBy:'NO_ENGINE_DETECTED',engines:[]}
     ],
-    engines:[{engine:'POSTGRESQL',project:'shop',containers:1,running:1,volumes:1}],
+    engines:[{engine:'POSTGRESQL',project:'shop',containers:1,running:1,recognisedByPortOnly:0,volumes:1}],
     containers:{total:3,running:2,withHostPaths:1},
     pleskDatabases:[{engine:'MYSQL',databases:14,sites:9}],
     backupCoverage:'NOT_ASSESSED',writesPerformed:false});
@@ -38,10 +38,16 @@ test('An engine is recognised by its image, or by its port when the image is ren
     ['p\tmongo:7\trunning\t\t',['MONGODB']],
     ['p\tinternal/db:3\texited\t5431/tcp,5432/tcp,\t',['POSTGRESQL']],
     ['p\t0123456789ab\trunning\t6379/tcp,\t',['REDIS']],
+    ['p\tinternal/cache:1\trunning\t6379,\t',['REDIS']],
     ['p\tinternal/app:3\trunning\t8080/tcp,\t',[]],
     ['p\tdpage/pgadmin4\trunning\t80/tcp,443/tcp,\t',[]],
     ['p\tprom/mysqld-exporter\trunning\t9104/tcp,\t',[]]
   ] as const)assert.deepEqual(engines(row),expected,row);
+});
+test('An engine guessed from a port alone is counted apart: a pooler or backup tool can declare the same port',()=>{
+  const result=parseDataStores('','p\tpostgres:16\trunning\t5432/tcp,\t\np\tinternal/pooler:1\trunning\t5432/tcp,\t\n',databases,1);
+  assert.equal(result.status,'OBSERVED');
+  if(result.status==='OBSERVED')assert.deepEqual(result.engines,[{engine:'POSTGRESQL',project:'p',containers:2,running:2,recognisedByPortOnly:1,volumes:0}]);
 });
 test('A volume shared by an engine and an application stays attached to the engine',()=>{
   const result=parseDataStores('v\tp\n','p\tapp:1\trunning\t\tvolume:v,\np\tpostgres:16\texited\t\tvolume:v,\n',databases,1);
@@ -75,12 +81,26 @@ test('A container or volume removed during the read costs one retry, not the inv
     const seen:string[]=[];
     const result=await collectDataStores('s1',async(_,command)=>{
       seen.push(command.split(' ').slice(0,2).join(' '));
-      if(command.startsWith('docker ps'))return seen.length===1?failure:{stdout:containers,stderr:'',code:0};
+      if(command.startsWith('docker ps'))return seen.length===2?failure:{stdout:containers,stderr:'',code:0};
       return {stdout:command.startsWith('plesk')?databases:volumes,stderr:'',code:0};
     },()=>1);
     assert.equal(result.status,'OBSERVED');
     assert.deepEqual([seen.filter(x=>x==='docker ps').length,seen.filter(x=>x==='plesk db').length],[2,1]);
   }
+});
+test('Volumes are read before containers, so a volume created in between is re-read, never called unused',async()=>{
+  const seen:string[]=[];
+  await collectDataStores('s1',async(_,command)=>{seen.push(command.split(' ').slice(0,2).join(' '));
+    return {stdout:command.startsWith('plesk')?databases:command.startsWith('docker volume')?volumes:containers,stderr:'',code:0};},()=>1);
+  assert.deepEqual(seen,['docker volume','docker ps','plesk db']);
+});
+test('A Docker that hangs is not asked twice',async()=>{
+  const unavailable={status:'UNVERIFIED',reason:'DATA_STORES_UNAVAILABLE',writesPerformed:false};
+  let calls=0,clock=0;
+  assert.deepEqual(await collectDataStores('s1',async()=>{calls++;throw Error('timeout');},()=>1),unavailable);
+  assert.equal(calls,1);
+  assert.deepEqual(await collectDataStores('s1',async()=>{calls++;return {stdout:'',stderr:'',code:0};},()=>(clock+=60_000)),unavailable);
+  assert.equal(calls,2);
 });
 test('A host without Docker data or Plesk database is observed as empty',()=>{
   const result=parseDataStores('','','END\t0\n',1);
