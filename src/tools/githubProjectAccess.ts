@@ -1,14 +1,16 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
-  githubJsonRequestWithServerCredential,
+  githubJsonRequestWithPersonalProjectsCredential,
   type GitHubJsonResponse,
   type GitHubJsonRequestOptions
 } from '../github/connection.js';
+import { WORKERS_PROJECT4_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
+import { admitPrivateProjects, privateProjectRefusal, type PrivateProjectsAdmission } from './githubProjectsPrivacy.js';
 
 /**
  * WORKERS bootstrap P0: query exactly one personal-account ProjectV2.
- * Uses the existing server credential and allowlisted GitHub GraphQL client.
+ * Uses a separate read-only credential when securely provisioned, otherwise the existing server credential.
  * No PAT creation, no scope escalation, no mutation, no repository writes.
  */
 export const WORKERS_PROJECT4 = Object.freeze({
@@ -17,19 +19,7 @@ export const WORKERS_PROJECT4 = Object.freeze({
   url: 'https://github.com/users/Patricked-code/projects/4'
 });
 
-export const WORKERS_PROJECT4_QUERY = `query WorkersProject4Read($owner: String!, $number: Int!) {
-  viewer { login }
-  user(login: $owner) {
-    projectV2(number: $number) {
-      id
-      number
-      title
-      public
-      url
-      viewerCanUpdate
-    }
-  }
-}`;
+export { WORKERS_PROJECT4_QUERY };
 
 type Request = (endpoint: string, options?: GitHubJsonRequestOptions) => Promise<GitHubJsonResponse>;
 type JsonRecord = Record<string, unknown>;
@@ -57,7 +47,7 @@ export type WorkersProject4AccessResult = {
 
 /** Result intentionally excludes token, HTTP headers, and GraphQL error messages. */
 export async function inspectWorkersProject4Access(
-  request: Request = githubJsonRequestWithServerCredential
+  request: Request = githubJsonRequestWithPersonalProjectsCredential
 ): Promise<WorkersProject4AccessResult> {
   const base: WorkersProject4AccessResult = {
     target: WORKERS_PROJECT4.url, noMutation: true, status: 'NOT_VERIFIED'
@@ -103,7 +93,7 @@ export async function inspectWorkersProject4Access(
   if (
     !projectNodeId ||
     project.number !== WORKERS_PROJECT4.number ||
-    project.public !== true ||
+    typeof project.public !== 'boolean' ||
     !url ||
     url.toLowerCase() !== WORKERS_PROJECT4.url.toLowerCase()
   ) {
@@ -119,17 +109,24 @@ export async function inspectWorkersProject4Access(
     projectNodeId,
     projectNumber: WORKERS_PROJECT4.number,
     title: string(project.title),
-    public: true,
+    public: project.public as boolean,
     viewerCanUpdate: project.viewerCanUpdate,
     notice: 'viewerCanUpdate is informational and does not authorize a mutation.'
   };
 }
 
-export function registerWorkersProject4AccessReadTool(server: McpServer): void {
+export function registerWorkersProject4AccessReadTool(
+  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential,
+  admit: PrivateProjectsAdmission = admitPrivateProjects
+): void {
   server.tool(
     'github_project_access_preflight',
     'Vérifie en lecture seule le Project personnel Patricked-code/4 avec le jeton GitHub MCP déjà configuré. Aucune mutation ni secret révélé.',
     {},
-    async () => asText(JSON.stringify(await inspectWorkersProject4Access(), null, 2))
+    async (_input, extra) => {
+      const result = await inspectWorkersProject4Access(request);
+      return asText(JSON.stringify(await privateProjectRefusal({ owner: WORKERS_PROJECT4.owner,
+        public: result.public, authenticatedLogin: result.authenticatedLogin }, extra, admit) ?? result, null, 2));
+    }
   );
 }

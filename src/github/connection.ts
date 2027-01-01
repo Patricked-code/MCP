@@ -1,10 +1,12 @@
 import { consoleDocument } from '../web/consoleUi.js';
-import { mkdir, readFile, writeFile, chmod, stat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, chmod, stat, open } from 'node:fs/promises';
+import { constants as fsConstants } from 'node:fs';
 import { dirname } from 'node:path';
 import { env } from '../config/env.js';
 import { downloadGithubArchive, type ArchiveDownloadResult } from '../provisioning/sourceArchive.js';
 import { resolveGithubApiBase } from './authorizationDiagnostics.js';
 import { renderConnectConsentFields } from './connectConsent.js';
+import { isAllowedProjectsRead, selectProjectsReadCredential } from './projectsReadCredential.js';
 import {
   deriveGithubCredentialCompletion,
   renderGithubCredentialCompletion,
@@ -216,6 +218,77 @@ export async function githubJsonRequestWithServerCredential(
   }
   return githubJsonRequest(token, endpoint, options);
 }
+
+export type ProtectedTokenFile =
+  | { state: 'absent' }
+  | { state: 'denied' }
+  | { state: 'ready'; token: string };
+
+/**
+ * Checks and reads one secret through the same descriptor, so the file cannot
+ * be swapped between both. Symlinks, non-regular files and any group/other
+ * permission are denied; only a file that does not exist is `absent`.
+ */
+export async function readProtectedTokenFile(path: string): Promise<ProtectedTokenFile> {
+  let handle;
+  try {
+    handle = await open(path, fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_NONBLOCK);
+  } catch (error) {
+    return (error as NodeJS.ErrnoException | null)?.code === 'ENOENT'
+      ? { state: 'absent' } : { state: 'denied' };
+  }
+  try {
+    const info = await handle.stat();
+    if (!info.isFile() || (info.mode & 0o077) !== 0) return { state: 'denied' };
+    const token = (await handle.readFile('utf8')).trim();
+    return token ? { state: 'ready', token } : { state: 'denied' };
+  } catch {
+    return { state: 'denied' };
+  } finally {
+    await handle.close().catch(() => undefined);
+  }
+}
+
+export type PersonalProjectsRequestDependencies = {
+  readRegistry?: () => Promise<unknown>;
+  readDedicated?: (path: string) => Promise<ProtectedTokenFile>;
+  server?: typeof githubJsonRequestWithServerCredential;
+  request?: typeof githubJsonRequest;
+};
+
+/**
+ * Read-only route for GitHub Projects V2, limited to PROJECTS_READ_DOCUMENTS.
+ *
+ * GitHub does not let fine-grained PATs read Projects owned by a user account.
+ * A separate credential may therefore be declared in the IAM account registry
+ * under PROJECTS_READ_CREDENTIAL_REF. Undeclared: the existing server credential
+ * is kept, as before. Declared but unusable, or registry invalid: fail closed.
+ * It never replaces GITHUB_TOKEN_FILE; secrets and GraphQL messages stay here.
+ */
+export function createPersonalProjectsRequest(
+  dependencies: PersonalProjectsRequestDependencies = {}
+): (endpoint: string, options?: GitHubJsonRequestOptions) => Promise<GitHubJsonResponse> {
+  const readRegistry = dependencies.readRegistry ?? (async () => JSON.parse(await readFile(
+    process.env.MCP_GITHUB_ACCOUNTS_FILE || '/app/data/github-accounts.json', 'utf8')) as unknown);
+  return async (endpoint, options = {}) => {
+    const denied: GitHubJsonResponse = {
+      ok: false, status: null, json: null, tokenExpiresAt: null, oauthScopes: []
+    };
+    if (!isAllowedProjectsRead(endpoint, options.method, options.jsonBody)) return denied;
+    let registry: unknown;
+    try { registry = await readRegistry(); } catch { return denied; }
+    const selection = selectProjectsReadCredential(registry, new Date().toISOString());
+    if (selection.state === 'BLOCKED') return denied;
+    if (selection.state === 'UNDECLARED') {
+      return (dependencies.server ?? githubJsonRequestWithServerCredential)(endpoint, options);
+    }
+    const credential = await (dependencies.readDedicated ?? readProtectedTokenFile)(selection.tokenFile);
+    if (credential.state !== 'ready') return denied;
+    return (dependencies.request ?? githubJsonRequest)(credential.token, endpoint, options);
+  };
+}
+
+export const githubJsonRequestWithPersonalProjectsCredential = createPersonalProjectsRequest();
 
 /**
  * F.2 (TB-W3-F-03): the archive of an exact revision, fetched with the server

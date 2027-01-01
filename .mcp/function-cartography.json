@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "generatedFrom": "runtime-registration",
   "catalogueVersion": 1,
-  "catalogueDigest": "04218d0c6ba3f1f3617c320ceea8010b9a9dfb7ec72d375d2d3f4bbae8ad6a1e",
-  "registeredToolCount": 245,
-  "readOnlyToolCount": 166,
+  "catalogueDigest": "a19348e9c8b204db79637935c9688028d5bc26f7fe62c9f14328d43fb2ff7838",
+  "registeredToolCount": 249,
+  "readOnlyToolCount": 170,
   "writeToolCount": 79,
   "resourceCount": 2,
   "tools": [
@@ -3363,6 +3363,41 @@
       "contractDigest": "5436c353e5a4a256f78f8dfa119c066c61c187a76d04a3cd5782d67aff8d8690"
     },
     {
+      "name": "github_project_inspect",
+      "title": null,
+      "description": "Inspecte un Project V2 sélectionné par propriétaire et numéro, en lecture seule.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "enum": [
+              "Patricked-code",
+              "Wealthtechinnovations",
+              "chainsolutions-wealthtech"
+            ]
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "owner",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "9d255ba1b280d0546ffa48fcb695a05ca8ce7d64ff44d0f35f44f87de5ee558c"
+    },
+    {
       "name": "github_project_v2_inventory",
       "title": null,
       "description": "Inventorie en lecture seule les champs, vues et compteurs du Project personnel Patricked-code/4.",
@@ -3455,6 +3490,119 @@
         "additionalProperties": false
       },
       "contractDigest": "7a187ee97738c815248533416ffecdb30ded7a9649d460d7bb138e8352599186"
+    },
+    {
+      "name": "github_projects_discover",
+      "title": null,
+      "description": "Découvre une page de Projects V2 accessibles à un compte configuré, sans écriture.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "enum": [
+              "Patricked-code",
+              "Wealthtechinnovations",
+              "chainsolutions-wealthtech"
+            ]
+          },
+          "pageSize": {
+            "default": 50,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "owner",
+          "pageSize"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "5dd55aab412ecbc10dd1da6e2053db91988583279cbbbb9c5a13f263b4c6679e"
+    },
+    {
+      "name": "github_projects_inventory",
+      "title": null,
+      "description": "Inventorie les Projects V2 par pages avec preuve de complétude.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "enum": [
+              "Patricked-code",
+              "Wealthtechinnovations",
+              "chainsolutions-wealthtech"
+            ]
+          },
+          "maxPages": {
+            "default": 5,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "owner",
+          "maxPages"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "6d839eef9585e474d73c1d2083eb77e31438cad9175d8f1710969bf426aef173"
+    },
+    {
+      "name": "github_projects_reconcile",
+      "title": null,
+      "description": "Prépare les jointures GitRegistry existantes sans rien créer ou modifier.",
+      "surface": "read",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "enum": [
+              "Patricked-code",
+              "Wealthtechinnovations",
+              "chainsolutions-wealthtech"
+            ]
+          },
+          "maxPages": {
+            "default": 5,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "owner",
+          "maxPages"
+        ],
+        "additionalProperties": false
+      },
+      "contractDigest": "4fde56b361cf533c3ae63a65ac68cd6fb03ae6c884eb939ddb7072618cae55d1"
     },
     {
       "name": "github_registry_v2_dry_run",

@@ -1,12 +1,14 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
-  githubJsonRequestWithServerCredential,
+  githubJsonRequestWithPersonalProjectsCredential,
   type GitHubJsonRequestOptions,
   type GitHubJsonResponse
 } from '../github/connection.js';
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
+import { WORKERS_STRUCTURE_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
+import { admitPrivateProjects, privateProjectRefusal, type PrivateProjectsAdmission } from './githubProjectsPrivacy.js';
 import {
   inspectWorkersProject4Access,
   WORKERS_PROJECT4,
@@ -18,23 +20,7 @@ import {
  * The GitHub Project is a PUBLIC projection, never the private canonical-memory store.
  * New functions compose existing identity/client/catalogue authorities; no second queue.
  */
-export const WORKERS_STRUCTURE_QUERY = `query WorkersProject4Structure($owner: String!, $number: Int!) {
-  viewer { login }
-  user(login: $owner) {
-    projectV2(number: $number) {
-      id number public url
-      fields(first: 50) {
-        pageInfo { hasNextPage }
-        nodes { ... on ProjectV2FieldCommon { id name } }
-      }
-      views(first: 50) {
-        pageInfo { hasNextPage }
-        nodes { id name layout }
-      }
-      items(first: 1) { totalCount }
-    }
-  }
-}`;
+export { WORKERS_STRUCTURE_QUERY };
 
 /** Public cockpit only. The private corpus, decisions and traceable sources live elsewhere. */
 export const PUBLIC_MEMORY_PROJECTION = Object.freeze({
@@ -66,6 +52,7 @@ export type ProjectInventory = {
   status: 'READ_ACCESS_VERIFIED' | 'BLOCKED' | 'UNVERIFIED' | 'PARTIAL';
   reasonCode?: string;
   projectNodeId?: string;
+  public?: boolean;
   fields?: { id: string; name: string }[];
   views?: { id: string; name: string; layout: string | null }[];
   itemsTotalCount?: number;
@@ -74,7 +61,7 @@ export type ProjectInventory = {
 };
 
 export async function inspectProjectStructure(
-  request: Response = githubJsonRequestWithServerCredential
+  request: Response = githubJsonRequestWithPersonalProjectsCredential
 ): Promise<ProjectInventory> {
   const base = { target: WORKERS_PROJECT4.url, noMutation: true as const };
   let response: GitHubJsonResponse;
@@ -96,13 +83,14 @@ export async function inspectProjectStructure(
   }
   const project = object(object(data?.user)?.projectV2);
   if (!project || str(project.id) === null || project.number !== WORKERS_PROJECT4.number ||
-      project.public !== true || str(project.url)?.toLowerCase() !== WORKERS_PROJECT4.url.toLowerCase()) {
+      typeof project.public !== 'boolean' || str(project.url)?.toLowerCase() !== WORKERS_PROJECT4.url.toLowerCase()) {
     return { ...base, status: 'BLOCKED', reasonCode: 'PROJECT_UNAVAILABLE_OR_IDENTITY_MISMATCH' };
   }
   const fieldConnection = object(project.fields);
   const viewConnection = object(project.views);
   const items = object(project.items);
-  if (!fieldConnection || !viewConnection || !items) return { ...base, status: 'UNVERIFIED', reasonCode: 'INVENTORY_INCOMPLETE' };
+  if (!fieldConnection || !viewConnection || !items || !Array.isArray(fieldConnection.nodes)
+    || !Array.isArray(viewConnection.nodes)) return { ...base, status: 'UNVERIFIED', reasonCode: 'INVENTORY_INCOMPLETE' };
   const fields = arr(fieldConnection.nodes).map(object).map(v => ({
     id: str(v?.id) ?? '', name: str(v?.name) ?? ''
   }));
@@ -121,6 +109,7 @@ export async function inspectProjectStructure(
     ...base,
     status: paginationIncomplete ? 'PARTIAL' : 'READ_ACCESS_VERIFIED',
     projectNodeId: str(project.id)!,
+    public: project.public as boolean,
     fields,
     views,
     itemsTotalCount: Number(items.totalCount),
@@ -142,7 +131,7 @@ export type WorkflowResult = {
 
 export async function runProjectWorkflowReadOnly(
   workflow: Workflow,
-  request: Response = githubJsonRequestWithServerCredential
+  request: Response = githubJsonRequestWithPersonalProjectsCredential
 ): Promise<WorkflowResult> {
   const base = { workflow, target: WORKERS_PROJECT4.url, noMutation: true as const };
   const access = await inspectWorkersProject4Access(request);
@@ -179,7 +168,20 @@ export async function runProjectWorkflowReadOnly(
     access, inventory, proposal };
 }
 
-export function registerWorkersProjectWorkflowsReadTools(server: McpServer): void {
+export function registerWorkersProjectWorkflowsReadTools(
+  server: McpServer, request: Response = githubJsonRequestWithPersonalProjectsCredential,
+  admit: PrivateProjectsAdmission = admitPrivateProjects
+): void {
+  // Both reads already require the authenticated account to be the Project owner.
+  const refuse = (visibility: boolean | undefined, extra: unknown) => privateProjectRefusal({
+    owner: WORKERS_PROJECT4.owner, public: visibility, authenticatedLogin: WORKERS_PROJECT4.owner }, extra, admit);
+  const run = async (workflow: Workflow, extra: unknown): Promise<WorkflowResult> => {
+    const result = await runProjectWorkflowReadOnly(workflow, request);
+    // Two reads may observe a visibility change: either one being private withholds both.
+    const refusal = await refuse(
+      result.access?.public === false || result.inventory?.public === false ? false : undefined, extra);
+    return refusal ? { workflow, target: result.target, steps: [], ...refusal } : result;
+  };
   server.tool(
     'github_project_v2_workflow_catalogue',
     'Répertorie les workflows GitHub Projects WORKERS réalisables ou explicitement bloqués, sans prétendre exécuter la mémoire privée.',
@@ -192,7 +194,9 @@ export function registerWorkersProjectWorkflowsReadTools(server: McpServer): voi
         workflows: WORKERS_WORKFLOW_CONTRACTS,
         exposedMcpFunctions: ['github_project_access_preflight', 'github_project_v2_inventory',
           'github_project_v2_workflow_catalogue', 'github_project_v2_workflow_preflight',
-          'github_project_v2_workflow_run_readonly'].map(name => ({ name, registered: registered.has(name) }))
+          'github_project_v2_workflow_run_readonly', 'github_projects_discover',
+          'github_projects_inventory', 'github_project_inspect',
+          'github_projects_reconcile'].map(name => ({ name, registered: registered.has(name) }))
       }, null, 2));
     }
   );
@@ -201,15 +205,18 @@ export function registerWorkersProjectWorkflowsReadTools(server: McpServer): voi
     'github_project_v2_inventory',
     'Inventorie en lecture seule les champs, vues et compteurs du Project personnel Patricked-code/4.',
     {},
-    async () => asText(JSON.stringify(await inspectProjectStructure(), null, 2))
+    async (_input, extra) => {
+      const result = await inspectProjectStructure(request);
+      return asText(JSON.stringify(await refuse(result.public, extra) ?? result, null, 2));
+    }
   );
 
   server.tool(
     'github_project_v2_workflow_preflight',
     'Vérifie les préconditions de workflow de WORKERS via GitHub GraphQL sans modification.',
     { workflow: WorkflowSchema },
-    async ({ workflow }) => {
-      const result = await runProjectWorkflowReadOnly(workflow);
+    async ({ workflow }, extra) => {
+      const result = await run(workflow, extra);
       return asText(JSON.stringify({
         workflow, target: result.target, preflightStatus: result.status,
         steps: result.steps, reasonCode: result.reasonCode ?? null,
@@ -223,6 +230,6 @@ export function registerWorkersProjectWorkflowsReadTools(server: McpServer): voi
     'github_project_v2_workflow_run_readonly',
     'Exécute une chaîne de vérifications GitHub Projects (accès, inventaire, comparaison) sans mutation.',
     { workflow: WorkflowSchema },
-    async ({ workflow }) => asText(JSON.stringify(await runProjectWorkflowReadOnly(workflow), null, 2))
+    async ({ workflow }, extra) => asText(JSON.stringify(await run(workflow, extra), null, 2))
   );
 }

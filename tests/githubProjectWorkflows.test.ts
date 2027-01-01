@@ -75,6 +75,24 @@ test('inventory uses exact personal-project target and no mutation', async () =>
   assert.equal(result.noMutation, true);
 });
 
+test('private Project structure is readable but never published or mutated', async () => {
+  const res = await runProjectWorkflowReadOnly('CANONICAL_MEMORY_PREVIEW', fakeRequest({
+    access: {
+      ...access,
+      user: {projectV2: {...access.user.projectV2, public: false}}
+    },
+    structure: {
+      ...structure,
+      user: {projectV2: {...structure.user.projectV2, public: false}}
+    }
+  }));
+  assert.equal(res.status, 'SUCCESS_READ_ONLY');
+  assert.equal(res.access?.public, false);
+  assert.equal(res.inventory?.public, false);
+  assert.equal(res.proposal?.requiresApproval, true);
+  assert.equal(res.noMutation, true);
+});
+
 test('workflow ACCESS_PREFLIGHT is one bounded API read', async () => {
   const count={n:0};
   const result=await runProjectWorkflowReadOnly('ACCESS_PREFLIGHT', fakeRequest({count}));
@@ -170,4 +188,19 @@ test('workflow stops before inventory if account access fails',async ()=>{
 test('GraphQL result with errors is always unverified',async ()=>{
   const r=await inspectProjectStructure(async ()=>({...response(null),json:{errors:[{message:'denied'}]}}));
   assert.equal(r.status,'UNVERIFIED');
+});
+
+test('a structure without its lists is unverified, never an empty inventory', async () => {
+  for (const key of ['fields', 'views'] as const) {
+    for (const nodes of [undefined, null, {}]) {
+      const project = { id: 'PVT_fixture', number: 4, public: true,
+        url: 'https://github.com/users/Patricked-code/projects/4',
+        fields: { pageInfo: { hasNextPage: false }, nodes: [] }, views: { pageInfo: { hasNextPage: false }, nodes: [] },
+        items: { totalCount: 0 }, [key]: { pageInfo: { hasNextPage: false }, nodes } };
+      const result = await inspectProjectStructure(async () => ({ ok: true, status: 200, tokenExpiresAt: null,
+        oauthScopes: [], json: { data: { viewer: { login: 'Patricked-code' }, user: { projectV2: project } } } }));
+      assert.equal(result.status, 'UNVERIFIED', key);
+      assert.equal(result.fields, undefined);
+    }
+  }
 });

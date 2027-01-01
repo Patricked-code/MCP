@@ -1,5 +1,15 @@
 # CHANGELOG.md
 
+## 2026-12-31 — GitHub Projects : découverte en lecture seule (#450, candidat non déployé)
+
+- Ajoute `github_projects_discover`, `github_projects_inventory`, `github_project_inspect` et `github_projects_reconcile`. Aucune mutation.
+- Un jeton Projects séparé peut être déclaré au registre des comptes GitHub, sous `WT-CRED-GITHUB-S1-PROJECTS-READ`. Non déclaré, le jeton actuel reste utilisé ; déclaré mais inutilisable, la lecture est refusée.
+- Les outils Projects n'envoient que six requêtes de lecture versionnées. Toute requête modifiée ou composite est refusée avant l'envoi.
+- Un Project privé n'est décrit qu'à un sujet OAuth lié à son propriétaire par `.mcp/identity-policy.json`. Sinon, le résultat signale seulement que des Projects sont retenus, y compris pour les outils du Project 4.
+- `github_project_inspect` donne le nombre de champs et de vues, et dit si chaque liste est complète.
+- Une réponse GitHub incomplète ou incohérente (liste absente, compteur faux, changement de compte entre pages) est `UNVERIFIED`, jamais un succès vide.
+- Les quatre outils sont classés dans « issues-projects » et comptés en lecture dans la couverture et le cockpit.
+
 ## 2027-01-01 — OSINT : sous-chantier URHKD et contrôle du dictionnaire (#529)
 
 - Ajoute le dossier documentaire du sous-chantier `WT-MCP-URHKD-20261231-01`.
