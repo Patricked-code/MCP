@@ -9,7 +9,7 @@ Ces domaines sont des références du mandat [8245999726](https://github.com/Pat
 | --- | --- | --- | --- |
 | D01 | Lieu de stockage de la construction retrouvée | Fait | Table « Origine et producteurs du registre » du parent |
 | D02 | Cinq patrimoines : constitutif, structurel, historique, méthodologique, probatoire | Fait | Matrice dans ARCHITECTURE |
-| D03 | Enregistrer la découverte elle-même | Partiel | Section du parent et CP-088. Absente des observations du registre |
+| D03 | Enregistrer la découverte elle-même | Partiel | Le producteur inscrit une observation et un changement rattachés à CP-088. Relecture après publication à faire |
 | D04 | Six niveaux, des autorités aux interfaces | Fait | Droits et fraîcheur par niveau dans ARCHITECTURE |
 | D05 | 23 champs natifs et huit vues | Fait | Champs classés et évolution relue sur 102 versions, voir CARTOGRAPHY |
 | D06 | Dictionnaire des 42 tables | Partiel | Comptages et contrôle automatique des 42 tables. Usage relevé pour 120 colonnes sur 190, voir CARTOGRAPHY |

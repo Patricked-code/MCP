@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
@@ -968,11 +968,13 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
     assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
     // The declared dictionary must still describe what the publication contains, journal checkpoints included.
-    linkJournalCheckpoints(exp,[journalComment(9000000001,'## CP-900 — Simulated')]);
+    for(const comments of [[journalComment(8246418221,'## CP-088 · suite')],[journalComment(9000000001,'## CP-900 — Simulated')]]){
+    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
     const audit=await auditDirectory(join(dir,'knowledge'));
     assert.deepEqual(audit.results.filter(r=>!['CONSISTENT','EMPTY'].includes(r.verdict)),[]);
     assert.deepEqual(audit.negativeControls.missed,[]);
+    }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -1144,4 +1146,14 @@ test('publication refuses a moved source, a moved branch and an unchanged tree',
   let s=projectionStore();await assert.rejects(s.run({recheck:async()=>{throw Error('MAIN_MOVED');}}),/MAIN_MOVED/);assert.equal(s.store.ref,h);
   s=projectionStore(null,{moved:true});await assert.rejects(s.run(),/PROJECTION_HEAD_MOVED/);assert.equal(s.store.calls.includes('PATCH refs'),false);
   s=projectionStore();await s.run({parentTree:'1'.repeat(40)});assert.deepEqual(s.store.calls,['POST trees']);
+});
+test('OSINT #529: the registry records its own discovery once, and only with its checkpoint',()=>{
+  const exp=currentExperience(),mesh=exp.framework.identityAndTracking.relationalModel.meshContract;
+  const mine=()=>[...mesh.observations,...mesh.changes].filter(x=>/-(OBS-28|CHANGE-09)$/.test(x.id));
+  linkJournalCheckpoints(exp,[journalComment(8246418221,'## CP-088 · suite')]);
+  linkDiscovery(exp);const once=JSON.stringify(exp);linkDiscovery(exp);
+  assert.equal(JSON.stringify(exp),once);assert.equal(mine().length,2);
+  const linked=new Set(exp.framework.continuity.initialCheckpoints.map(c=>c.id));for(const x of mine())assert.ok(linked.has(x.checkpointId),x.id);
+  linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);linkDiscovery(exp);
+  assert.equal(mine().length,0);linkDiscovery(null);linkDiscovery({});
 });

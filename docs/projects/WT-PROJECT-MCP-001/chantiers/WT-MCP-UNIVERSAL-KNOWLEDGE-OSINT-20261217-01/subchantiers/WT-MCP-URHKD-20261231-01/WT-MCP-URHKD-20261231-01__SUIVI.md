@@ -12,4 +12,4 @@
 
 Aucune certification. Les recettes portent sur le chantier parent, avec une application à Rejoin, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Inscrire la découverte du registre dans les observations natives (D03), puis relever l'usage des 70 colonnes restantes (D06).
+NEXT_ACTION_CURRENT: Relire l'observation de la découverte sur la publication (D03), puis relever l'usage des 70 colonnes restantes (D06).

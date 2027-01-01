@@ -259,6 +259,22 @@ function extendHistoricalLookup(js){
   return js.replace(anchor,()=>fn+anchor).replace(field,()=>extra+field).replace(early,()=>fallback);
 }
 
+// The registry records how it was itself found again. Both rows follow their journal
+// checkpoint: without it they are withdrawn, so no reference is left dangling.
+export function linkDiscovery(exp){
+  const f=exp?.framework,mesh=f?.identityAndTracking?.relationalModel?.meshContract;
+  if(f?.authorityIssue!==529||!Array.isArray(mesh?.observations)||!Array.isArray(mesh.changes))return;
+  const evidence=issue+'8246418221',checkpointId=f.continuity?.initialCheckpoints?.find(c=>c.evidence===evidence)?.id;
+  const rows={
+    observations:{id:root+'-OBS-28',scope:"Registre d'identité et modèle de 42 tables retrouvés en lisant EXPERIENCE_PATHS.json, sans Rejoin. Projection, pas une autorité ni une base de données. Le registre s'arrêtait à CP-004-E",
+      status:'HISTORICAL_DISCOVERY_REPORTED',evidence,sourceRevision:'c7fb94b34569ac8d32102331ffd004287c4c5efc'},
+    changes:{id:root+'-CHANGE-09',operation:'EXTEND_CHECKPOINT_HISTORY',scope:'Checkpoints du journal #529 ajoutés au registre, titres non certifiés',
+      beforeRef:'CP-004-E',afterRef:'4c766e1adf2c466ba6350230a6c903c70f5f8c68',status:'HISTORICAL_CHANGE_REPORTED'}
+  };
+  for(const [name,row] of Object.entries(rows))
+    mesh[name]=[...mesh[name].filter(x=>x.id!==row.id),...(checkpointId?[{...row,checkpointId}]:[])];
+}
+
 // One historical reconciliation. Never infer that a later projection is certified.
 export function applyCp073(exp,previousBlob){
   // These two inputs differ only by source revision and its URLs.
