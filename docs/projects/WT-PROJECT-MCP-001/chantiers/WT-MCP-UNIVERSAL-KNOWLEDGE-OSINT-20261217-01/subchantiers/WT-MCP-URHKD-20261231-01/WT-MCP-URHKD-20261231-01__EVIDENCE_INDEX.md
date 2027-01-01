@@ -16,7 +16,7 @@ Demandées par [8245728961](https://github.com/Patricked-code/MCP/issues/529#iss
 | Cycle | 3 groupes cycliques conservés, de 2, 7 et 21 fichiers. La requête ciblée se termine | Réussi |
 | Document partagé | Un même fichier garde jusqu'à 4 sources distinctes, aucune relation en double sur 84 979 | Réussi |
 | Version remplacée | DEC-05 remplace DEC-04, les deux sont conservées | Réussi |
-| Source inaccessible | 339 cibles de la découverte directe restent inconnues, sans motif individuel. Le maillage n’en compte aucune : 23 PR gardent un ancien statut « non résolu » mais sont présentes dans l’index des travaux | Partiel |
+| Source inaccessible | Les 339 cibles non résolues sont qualifiées, aucune n’est une source manquante du dépôt, voir plus bas. Dans le maillage, 23 PR gardent un ancien statut « non résolu » mais sont présentes dans l’index des travaux. Les sources privées ne sont pas testées | Partiel |
 | Contradiction | Le suivi annonçait 41 tables cohérentes, l’audit en trouvait 40. Cause établie et corrigée, voir plus bas | Réussi |
 | Reprise après interruption | Parcours du maillage interrompu deux fois puis repris, même résultat qu’en continu, voir plus bas | Réussi |
 | Delta sans duplication | Même état : 0 ajout, 0 changement. Entre `06ae85f4` et `ce00d145` : 171 ajouts, 27 changements, 8 absences | Réussi |
@@ -43,6 +43,34 @@ Bilan : 11 réussies, 2 partielles.
 Trois révisions relues depuis Git : 32b89cf5, 8f77ebec et b8762468. Le registre a la même empreinte que dans l’historique et le lecteur de chaque révision répond. Le contrôle d’intégrité n’existe que sur la plus récente.
 
 Interruption d'une publication : le code prépare les fichiers et le commit, puis déplace la branche en une seule opération, sans forçage et avec relecture. Un arrêt avant cette étape laisse l'ancienne version. Ce constat vient de la lecture de `scripts/knowledge-projection.mjs`, aucun arrêt réel n'a été provoqué.
+
+## Les 339 références non résolues
+
+Relevé du 31 décembre relu le 1er janvier, avec le texte autour de chaque nombre.
+
+| Motif | Nombre |
+| --- | --- |
+| Numéro d'exécution CI pris pour une issue | 246 |
+| Issue, PR ou commentaire d'un autre dépôt | 45 |
+| Suite de dix chiffres au milieu d'une empreinte | 27 |
+| Les deux premiers motifs à la fois | 8 |
+| Numéro de test, de liste ou identifiant natif GitHub | 13 |
+
+Le défaut vient de la reconnaissance des nombres. La prochaine passe devra écarter ces motifs et garder les autres dépôts comme sources externes non lues. Le tri CI repose sur les mots voisins, il reste approché.
+
+## Application à un second chantier
+
+`WT-MCP-REJOIN-CONTINUITY-20261219-01`, en lecture, sur le même relevé du 31 décembre.
+
+| Contrôle | Résultat |
+| --- | --- |
+| Éléments portant l'identifiant | 71 : 70 commentaires et 1 PR |
+| Lieux | #430 pour 58, #529 pour 8, #441 et #235 pour 2 chacun, #559 pour 1 |
+| Origine | [7874351288](https://github.com/Patricked-code/MCP/issues/430#issuecomment-7874351288), 19 décembre 20:40 UTC |
+| Dernier élément | [8245597040](https://github.com/Patricked-code/MCP/issues/441#issuecomment-8245597040), 31 décembre 05:44 UTC |
+| Origine vers dernier, puis retour | Atteint dans les deux sens, 22 étapes |
+
+La méthode ne dépend donc pas d'OSINT. Elle trouve des citations, pas des causes.
 
 ## Consommateurs des 42 tables
 

@@ -130,7 +130,7 @@ Lecture directe de GitHub, sans Rejoin : 675 issues et PR, 2 309 commentaires, 5
 | D’aujourd’hui à l’origine | #673 vers #529, puis CP-003. Les six ancres sont atteintes |
 | Éléments portant l’ID | 191 : 172 commentaires, 16 PR, 3 issues |
 | Éléments citant #529 sans l’ID, hors #529 | 97, surtout dans #430, #555, #552, #606 et #621 |
-| Références non résolues | 339 cibles, conservées comme inconnues : autres dépôts, éléments supprimés ou nombres mal interprétés |
+| Références non résolues | 339 cibles, qualifiées le 1er janvier : exécutions CI, autres dépôts, empreintes, numéros de test. Aucune source manquante du dépôt, [détail](./subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__EVIDENCE_INDEX.md) |
 
 **Écart trouvé.** Le registre publié s’arrêtait à CP-004-E. Le publieur y ajoute désormais les checkpoints titrés de #529, avec leur date et leur lien. Un numéro réutilisé garde ses deux entrées. Un titre ne vaut pas vérification du contenu.
 
