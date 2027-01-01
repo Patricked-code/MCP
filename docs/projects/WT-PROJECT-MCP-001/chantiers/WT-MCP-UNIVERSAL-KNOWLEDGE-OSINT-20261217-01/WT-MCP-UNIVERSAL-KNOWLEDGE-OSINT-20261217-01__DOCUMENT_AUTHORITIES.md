@@ -119,7 +119,7 @@ ARCHITECTURE est lue dans SOURCE_OF_TRUTH et IMPLEMENTATION_PLAN, CARTOGRAPHY da
 
 ## Découverte historique, recette du 31 décembre 2026
 
-Demande : commentaires [8245705636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245705636) et [8245728961](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245728961). Le nom URHKD qu’ils proposent désigne une démarche déjà portée par la méthode KNOWLEDGE-RECONCILIATION et par `query.mjs`. Aucun identifiant ni registre n’est créé.
+Demande : commentaires [8245705636](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245705636) et [8245728961](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245728961). Le nom URHKD qu’ils proposent désigne une démarche déjà portée par la méthode KNOWLEDGE-RECONCILIATION et par `query.mjs`. Aucun registre n’est créé. L’identifiant est inscrit depuis le 1er janvier 2027, voir plus bas.
 
 Lecture directe de GitHub, sans Rejoin : 675 issues et PR, 2 309 commentaires, 563 remarques de revue. Les liens sont des citations dans les textes. Ils ne prouvent ni dépendance ni causalité.
 
@@ -174,7 +174,7 @@ Une PR est rattachée si elle est fusionnée et si son titre cite #529, l’iden
 
 Les fonctions viennent des 6 scripts du chantier et du lecteur publié. L’index technique général ne couvre que TypeScript, il ne les contenait pas. Un nom d’un seul mot, une fonction interne ou un nom aussi présent ailleurs dans le dépôt donne des candidats, sans rattachement.
 
-**Identifiant en attente.** Le commentaire [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388) attribue WT-MCP-URHKD-20261231-01 à un sous-chantier. Rien n’est inscrit sous cet identifiant avant confirmation directe du propriétaire.
+**Sous-chantier URHKD.** `WT-MCP-URHKD-20261231-01`, attribué par [8245894388](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8245894388), est inscrit depuis le 1er janvier 2027 avec l’accord direct du propriétaire. Son dossier porte la méthode, ses recettes et ses écarts : [CONTINUITY](./subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__CONTINUITY.md). L’historique d’OSINT reste ici.
 
 **Non couvert** : branches et commits hors index, sources privées, corpus du 25 décembre, mandat du 19 décembre.
 
