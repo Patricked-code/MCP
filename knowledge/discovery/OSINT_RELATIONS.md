@@ -4,7 +4,7 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **1013 nœuds, 1941 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **1019 nœuds, 1950 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
 - `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62200 nœuds, 66600 relations, 128802 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La recette native précédente 26/26 est attestée sur #531 ; la présente révision, la couverture sémantique complète et le rendu navigateur restent à vérifier.
@@ -722,7 +722,7 @@ flowchart TD
 
 ## Plans, travaux, livrables, risques et validations
 
-237 nœuds · 445 relations
+243 nœuds · 454 relations
 
 ```mermaid
 flowchart TD
@@ -954,15 +954,21 @@ flowchart TD
   N226["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
   N227["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
   N228["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
-  N229["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
-  N230["RISK-02 - Suite Node exacte non exécutée / OPEN"]
-  N231["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
-  N232["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
-  N233["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N234["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
-  N235["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
-  N236["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
-  N237["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N229["VAL-06 - Audit du dictionnaire des 42 tables / REPORTED_PASS"]
+  N230["VAL-07 - Interruption d'une publication / REPORTED_PASS"]
+  N231["VAL-08 - Conservation des champs d'identité / REPORTED_PASS"]
+  N232["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
+  N233["RISK-02 - Suite Node exacte non exécutée / SETTLED_REPORTED"]
+  N234["RISK-03 - Actualisation des compléments non raccordée / SETTLED_REPORTED"]
+  N235["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
+  N236["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N237["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
+  N238["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
+  N239["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
+  N240["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N241["RISK-10 - Clôture documentaire en échec après déploiement / OPEN"]
+  N242["RISK-11 - Rejoin et le registre ne voient pas les mêmes checkpoints / CONTROL_REQUIRED"]
+  N243["RISK-12 - Citations de références restées à une ancienne révision / CONTROL_REQUIRED"]
   N1 -->|axe| N2
   N1 -->|axe| N3
   N1 -->|axe| N4
@@ -1399,15 +1405,24 @@ flowchart TD
   N1 -->|validation| N227
   N1 -->|validation| N228
   N228 -->|trace| N42
-  N32 -->|risque| N229
-  N32 -->|risque| N230
-  N31 -->|risque| N231
-  N33 -->|risque| N232
-  N17 -->|risque| N233
-  N19 -->|risque| N234
-  N29 -->|risque| N235
-  N30 -->|risque| N236
-  N32 -->|risque| N237
+  N1 -->|validation| N229
+  N229 -->|trace| N161
+  N1 -->|validation| N230
+  N230 -->|trace| N162
+  N1 -->|validation| N231
+  N231 -->|trace| N162
+  N32 -->|risque| N232
+  N32 -->|risque| N233
+  N31 -->|risque| N234
+  N33 -->|risque| N235
+  N17 -->|risque| N236
+  N19 -->|risque| N237
+  N29 -->|risque| N238
+  N30 -->|risque| N239
+  N32 -->|risque| N240
+  N32 -->|risque| N241
+  N28 -->|risque| N242
+  N33 -->|risque| N243
 ```
 
 ## États, méthodes, lots et familles

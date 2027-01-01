@@ -830,188 +830,194 @@ flowchart TD
   N829["VAL-03 - Recette Node intégrale / NOT_EXECUTED"]
   N830["VAL-04 - Validation du modèle relationnel / IMPLEMENTATION_IN_CURRENT_PASS"]
   N831["VAL-05 - CI exact HEAD CP-003-D / FAILURE_REPORTED_AND_LOG_READ"]
-  N832["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
-  N833["RISK-02 - Suite Node exacte non exécutée / OPEN"]
-  N834["RISK-03 - Actualisation des compléments non raccordée / OPEN"]
-  N835["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
-  N836["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
-  N837["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
-  N838["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
-  N839["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
-  N840["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
-  N841["METHOD:CAPABILITY-ADDITIVE - Ajout groupé de capacités MCP / HISTORICAL_DELIVERY_REPORTED"]
-  N842["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235 - https://github.com/Patricked-code/MCP/issues/235 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N843["EVIDENCE:https://github.com/Patricked-code/MCP/pull/502 - https://github.com/Patricked-code/MCP/pull/502 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N844["EVIDENCE:https://github.com/Patricked-code/MCP/pull/504 - https://github.com/Patricked-code/MCP/pull/504 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N845["EVIDENCE:https://github.com/Patricked-code/MCP/pull/511 - https://github.com/Patricked-code/MCP/pull/511 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N846["EVIDENCE:https://github.com/Patricked-code/MCP/pull/507 - https://github.com/Patricked-code/MCP/pull/507 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N847["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333796706 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333796706 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N848["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N849["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N850["SOURCE:src/tools/currentState.ts - src/tools/currentState.ts / STATIC_PATH_CANDIDATE"]
-  N851["SOURCE:src/currentState/toolCatalog.ts - src/currentState/toolCatalog.ts / STATIC_PATH_CANDIDATE"]
-  N852["SOURCE:src/currentState/capabilityDiscovery.ts - src/currentState/capabilityDiscovery.ts / STATIC_PATH_CANDIDATE"]
-  N853["SOURCE:tests/capabilityCatalogueTools.test.ts - tests/capabilityCatalogueTools.test.ts / STATIC_PATH_CANDIDATE"]
-  N854["SOURCE:tests/capabilityDiscoveryProjection.test.ts - tests/capabilityDiscoveryProjection.test.ts / STATIC_PATH_CANDIDATE"]
-  N855["METHOD:CAPABILITY-QUEUE - Extension de la file de tâches par projections / CANDIDATE_NOT_CERTIFIED"]
-  N856["EVIDENCE:https://github.com/Patricked-code/MCP/pull/510 - https://github.com/Patricked-code/MCP/pull/510 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N857["EVIDENCE:https://github.com/Patricked-code/MCP/pull/513 - https://github.com/Patricked-code/MCP/pull/513 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N858["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N859["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N860["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N861["SOURCE:src/operationalMemory/taskQueue.ts - src/operationalMemory/taskQueue.ts / STATIC_PATH_CANDIDATE"]
-  N862["SOURCE:src/tools/governedTasks.ts - src/tools/governedTasks.ts / STATIC_PATH_CANDIDATE"]
-  N863["METHOD:S1-RECOVERY - Récupération et alignement serveur / HISTORICAL_NO_GO_AND_SUPERSESSION"]
-  N864["EVIDENCE:https://github.com/Patricked-code/MCP/issues/17 - https://github.com/Patricked-code/MCP/issues/17 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N865["EVIDENCE:https://github.com/Patricked-code/MCP/issues/29 - https://github.com/Patricked-code/MCP/issues/29 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N866["EVIDENCE:https://github.com/Patricked-code/MCP/issues/32 - https://github.com/Patricked-code/MCP/issues/32 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N867["EVIDENCE:https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169 - https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N868["EVIDENCE:https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655 - https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N869["SOURCE:docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md - docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md / STATIC_PATH_CANDIDATE"]
-  N870["SOURCE:docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md - docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md / STATIC_PATH_CANDIDATE"]
-  N871["SOURCE:docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md - docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md / STATIC_PATH_CANDIDATE"]
-  N872["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json / STATIC_PATH_CANDIDATE"]
-  N873["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json / STATIC_PATH_CANDIDATE"]
-  N874["SOURCE:tests/externalGovernedRecoveryProfile.test.ts - tests/externalGovernedRecoveryProfile.test.ts / STATIC_PATH_CANDIDATE"]
-  N875["SOURCE:tests/externalGovernedRecoverySelection.test.ts - tests/externalGovernedRecoverySelection.test.ts / STATIC_PATH_CANDIDATE"]
-  N876["METHOD:PROTECTED-DELIVERY - Intégration et protection de main / HISTORICAL_DELIVERY_REPORTED"]
-  N877["EVIDENCE:https://github.com/Patricked-code/MCP/issues/24 - https://github.com/Patricked-code/MCP/issues/24 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N878["EVIDENCE:https://github.com/Patricked-code/MCP/pull/18 - https://github.com/Patricked-code/MCP/pull/18 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N879["EVIDENCE:https://github.com/Patricked-code/MCP/pull/25 - https://github.com/Patricked-code/MCP/pull/25 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N880["EVIDENCE:https://github.com/Patricked-code/MCP/pull/26 - https://github.com/Patricked-code/MCP/pull/26 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N881["EVIDENCE:https://github.com/Patricked-code/MCP/pull/27 - https://github.com/Patricked-code/MCP/pull/27 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N882["EVIDENCE:https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344 - https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N883["METHOD:GITHUB-EXPOSURE - Couverture Git/GitHub et exposition cliente / HISTORICAL_AUDIT_REPORTED"]
-  N884["EVIDENCE:https://github.com/Patricked-code/MCP/issues/177 - https://github.com/Patricked-code/MCP/issues/177 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N885["EVIDENCE:https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719 - https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N886["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N887["SOURCE:src/governance/toolSurfaceAttestation.ts - src/governance/toolSurfaceAttestation.ts / STATIC_PATH_CANDIDATE"]
-  N888["SOURCE:tests/clientToolSurfaceCoverage.test.ts - tests/clientToolSurfaceCoverage.test.ts / STATIC_PATH_CANDIDATE"]
-  N889["METHOD:SSH-OIDC - Incident SSH OIDC repository / HISTORICAL_DELIVERY_REPORTED"]
-  N890["EVIDENCE:https://github.com/Patricked-code/MCP/issues/192 - https://github.com/Patricked-code/MCP/issues/192 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N891["EVIDENCE:https://github.com/Patricked-code/MCP/pull/191 - https://github.com/Patricked-code/MCP/pull/191 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N892["EVIDENCE:https://github.com/Patricked-code/MCP/pull/193 - https://github.com/Patricked-code/MCP/pull/193 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N893["EVIDENCE:https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568 - https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N894["SOURCE:.github/workflows/repository-ssh-ca-bootstrap.yml - .github/workflows/repository-ssh-ca-bootstrap.yml / STATIC_PATH_CANDIDATE"]
-  N895["SOURCE:capsules/grt-repository-creation/src/resume.d.mts - capsules/grt-repository-creation/src/resume.d.mts / STATIC_PATH_CANDIDATE"]
-  N896["SOURCE:capsules/grt-repository-creation/test/grt-fixture.json - capsules/grt-repository-creation/test/grt-fixture.json / STATIC_PATH_CANDIDATE"]
-  N897["SOURCE:capsules/grt-repository-creation/test/isolation.test.mjs - capsules/grt-repository-creation/test/isolation.test.mjs / STATIC_PATH_CANDIDATE"]
-  N898["SOURCE:capsules/grt-repository-creation/test/resume.test.mjs - capsules/grt-repository-creation/test/resume.test.mjs / STATIC_PATH_CANDIDATE"]
-  N899["SOURCE:docs/governance/cug-grt-capsule.md - docs/governance/cug-grt-capsule.md / STATIC_PATH_CANDIDATE"]
-  N900["SOURCE:docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md - docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md / STATIC_PATH_CANDIDATE"]
-  N901["METHOD:TLS-RECOVERY - Rétablissement TLS et reprise gouvernée / HISTORICAL_DELIVERY_REPORTED"]
-  N902["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201 - https://github.com/Patricked-code/MCP/issues/201 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N903["EVIDENCE:https://github.com/Patricked-code/MCP/pull/203 - https://github.com/Patricked-code/MCP/pull/203 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N904["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061 - https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N905["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979 - https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N906["SOURCE:docs/reports/MCP_CODE_INVENTORY_20260708_175029.md - docs/reports/MCP_CODE_INVENTORY_20260708_175029.md / STATIC_PATH_CANDIDATE"]
-  N907["SOURCE:scripts/mcp-autonomy-e2e-certification.mjs - scripts/mcp-autonomy-e2e-certification.mjs / STATIC_PATH_CANDIDATE"]
-  N908["METHOD:TARGET-BINDING - Sélection de cible et multiprojet / HISTORICAL_DELIVERY_REPORTED"]
-  N909["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220 - https://github.com/Patricked-code/MCP/issues/220 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N910["EVIDENCE:https://github.com/Patricked-code/MCP/pull/224 - https://github.com/Patricked-code/MCP/pull/224 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N911["EVIDENCE:https://github.com/Patricked-code/MCP/pull/225 - https://github.com/Patricked-code/MCP/pull/225 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N912["EVIDENCE:https://github.com/Patricked-code/MCP/pull/226 - https://github.com/Patricked-code/MCP/pull/226 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N913["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427 - https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N914["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670 - https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N915["SOURCE:.mcp/server-map.json - .mcp/server-map.json / STATIC_PATH_CANDIDATE"]
-  N916["SOURCE:src/operationalMemory/targetScope.ts - src/operationalMemory/targetScope.ts / STATIC_PATH_CANDIDATE"]
-  N917["METHOD:AUTOCONTINUE - Continuité sans gates humaines artificielles / HISTORICAL_DELIVERY_REPORTED"]
-  N918["EVIDENCE:https://github.com/Patricked-code/MCP/issues/221 - https://github.com/Patricked-code/MCP/issues/221 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N919["EVIDENCE:https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410 - https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N920["SOURCE:tests/programIntakes220to222Convergence.test.ts - tests/programIntakes220to222Convergence.test.ts / STATIC_PATH_CANDIDATE"]
-  N921["METHOD:DISPATCH - Distribution autonome et reprise propriétaire / HISTORICAL_DELIVERY_REPORTED"]
-  N922["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222 - https://github.com/Patricked-code/MCP/issues/222 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N923["EVIDENCE:https://github.com/Patricked-code/MCP/pull/227 - https://github.com/Patricked-code/MCP/pull/227 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N924["EVIDENCE:https://github.com/Patricked-code/MCP/pull/229 - https://github.com/Patricked-code/MCP/pull/229 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N925["EVIDENCE:https://github.com/Patricked-code/MCP/pull/231 - https://github.com/Patricked-code/MCP/pull/231 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N926["EVIDENCE:https://github.com/Patricked-code/MCP/pull/232 - https://github.com/Patricked-code/MCP/pull/232 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N927["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462 - https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N928["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668 - https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N929["SOURCE:src/governance/nextWorkProjection.ts - src/governance/nextWorkProjection.ts / STATIC_PATH_CANDIDATE"]
-  N930["SOURCE:src/governance/programBlueprintMaterialization.ts - src/governance/programBlueprintMaterialization.ts / STATIC_PATH_CANDIDATE"]
-  N931["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N932["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236 - https://github.com/Patricked-code/MCP/issues/236 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N933["EVIDENCE:https://github.com/Patricked-code/MCP/issues/425 - https://github.com/Patricked-code/MCP/issues/425 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N934["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741 - https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N935["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988 - https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N936["SOURCE:src/server.ts - src/server.ts / STATIC_PATH_CANDIDATE"]
-  N937["SOURCE:src/governedContext/dashboard.ts - src/governedContext/dashboard.ts / STATIC_PATH_CANDIDATE"]
-  N938["SOURCE:src/cug/page.ts - src/cug/page.ts / STATIC_PATH_CANDIDATE"]
-  N939["SOURCE:src/cug/journeyGuide.ts - src/cug/journeyGuide.ts / STATIC_PATH_CANDIDATE"]
-  N940["SOURCE:tests/governedDashboard.test.ts - tests/governedDashboard.test.ts / STATIC_PATH_CANDIDATE"]
-  N941["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
-  N942["EVIDENCE:https://github.com/Patricked-code/MCP/issues/262 - https://github.com/Patricked-code/MCP/issues/262 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N943["EVIDENCE:https://github.com/Patricked-code/MCP/issues/268 - https://github.com/Patricked-code/MCP/issues/268 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N944["EVIDENCE:https://github.com/Patricked-code/MCP/pull/261 - https://github.com/Patricked-code/MCP/pull/261 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N945["EVIDENCE:https://github.com/Patricked-code/MCP/pull/267 - https://github.com/Patricked-code/MCP/pull/267 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N946["EVIDENCE:https://github.com/Patricked-code/MCP/pull/271 - https://github.com/Patricked-code/MCP/pull/271 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N947["EVIDENCE:https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360 - https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N948["EVIDENCE:https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250 - https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N949["SOURCE:src/provisioning/routes.ts - src/provisioning/routes.ts / STATIC_PATH_CANDIDATE"]
-  N950["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N951["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313 - https://github.com/Patricked-code/MCP/issues/313 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N952["EVIDENCE:https://github.com/Patricked-code/MCP/pull/354 - https://github.com/Patricked-code/MCP/pull/354 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N953["EVIDENCE:https://github.com/Patricked-code/MCP/pull/355 - https://github.com/Patricked-code/MCP/pull/355 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N954["EVIDENCE:https://github.com/Patricked-code/MCP/pull/356 - https://github.com/Patricked-code/MCP/pull/356 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N955["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085 - https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N956["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071 - https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N957["SOURCE:.mcp/agents.json - .mcp/agents.json / STATIC_PATH_CANDIDATE"]
-  N958["SOURCE:AGENTS_ARCHITECTURE.md - AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
-  N959["SOURCE:MCP_AGENT_ROLES.md - MCP_AGENT_ROLES.md / STATIC_PATH_CANDIDATE"]
-  N960["SOURCE:MCP_AGENT_RULES.md - MCP_AGENT_RULES.md / STATIC_PATH_CANDIDATE"]
-  N961["SOURCE:docs/AGENTS_ARCHITECTURE.md - docs/AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
-  N962["SOURCE:docs/governance/universal-agent-coordination-plan.md - docs/governance/universal-agent-coordination-plan.md / STATIC_PATH_CANDIDATE"]
-  N963["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
-  N964["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346 - https://github.com/Patricked-code/MCP/issues/346 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N965["EVIDENCE:https://github.com/Patricked-code/MCP/pull/207 - https://github.com/Patricked-code/MCP/pull/207 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N966["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719 - https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N967["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001 - https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N968["SOURCE:src/oauth.ts - src/oauth.ts / STATIC_PATH_CANDIDATE"]
-  N969["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
-  N970["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359 - https://github.com/Patricked-code/MCP/issues/359 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N971["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492 - https://github.com/Patricked-code/MCP/issues/492 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N972["EVIDENCE:https://github.com/Patricked-code/MCP/pull/515 - https://github.com/Patricked-code/MCP/pull/515 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N973["EVIDENCE:https://github.com/Patricked-code/MCP/pull/517 - https://github.com/Patricked-code/MCP/pull/517 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N974["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212 - https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N975["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114 - https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N976["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N977["EVIDENCE:https://github.com/Patricked-code/MCP/pull/345 - https://github.com/Patricked-code/MCP/pull/345 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N978["SOURCE:src/deploy/githubOidc.ts - src/deploy/githubOidc.ts / STATIC_PATH_CANDIDATE"]
-  N979["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
-  N980["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349 - https://github.com/Patricked-code/MCP/issues/349 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N981["EVIDENCE:https://github.com/Patricked-code/MCP/pull/364 - https://github.com/Patricked-code/MCP/pull/364 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N982["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967 - https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N983["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412 - https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N984["SOURCE:.github/workflows/mcp-auto-intake-discovery.yml - .github/workflows/mcp-auto-intake-discovery.yml / STATIC_PATH_CANDIDATE"]
-  N985["SOURCE:.github/workflows/mcp-readonly-evidence.yml - .github/workflows/mcp-readonly-evidence.yml / STATIC_PATH_CANDIDATE"]
-  N986["SOURCE:.github/workflows/repository-creation-capsule-ci.yml - .github/workflows/repository-creation-capsule-ci.yml / STATIC_PATH_CANDIDATE"]
-  N987["SOURCE:.github/workflows/stablecoin-fast-forward.yml - .github/workflows/stablecoin-fast-forward.yml / STATIC_PATH_CANDIDATE"]
-  N988["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
-  N989["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397 - https://github.com/Patricked-code/MCP/issues/397 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N990["EVIDENCE:https://github.com/Patricked-code/MCP/pull/6 - https://github.com/Patricked-code/MCP/pull/6 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N991["EVIDENCE:https://github.com/Patricked-code/MCP/pull/39 - https://github.com/Patricked-code/MCP/pull/39 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N992["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802 - https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N993["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384 - https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N994["SOURCE:memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md - memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md / STATIC_PATH_CANDIDATE"]
-  N995["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
-  N996["EVIDENCE:https://github.com/Patricked-code/MCP/pull/498 - https://github.com/Patricked-code/MCP/pull/498 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N997["EVIDENCE:https://github.com/Patricked-code/MCP/pull/500 - https://github.com/Patricked-code/MCP/pull/500 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N998["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N999["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N1000["SOURCE:BACKUP_RESTORE.md - BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
-  N1001["SOURCE:docs/BACKUP_RESTORE.md - docs/BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
-  N1002["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md / STATIC_PATH_CANDIDATE"]
-  N1003["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md / STATIC_PATH_CANDIDATE"]
-  N1004["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md / STATIC_PATH_CANDIDATE"]
-  N1005["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md / STATIC_PATH_CANDIDATE"]
-  N1006["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md / STATIC_PATH_CANDIDATE"]
-  N1007["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md / STATIC_PATH_CANDIDATE"]
-  N1008["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
-  N1009["EVIDENCE:https://github.com/Patricked-code/MCP/issues/441 - https://github.com/Patricked-code/MCP/issues/441 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N1010["EVIDENCE:https://github.com/Patricked-code/MCP/pull/524 - https://github.com/Patricked-code/MCP/pull/524 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N1011["EVIDENCE:https://github.com/Patricked-code/MCP/pull/525 - https://github.com/Patricked-code/MCP/pull/525 / REFERENCE_NOT_CURRENT_VERDICT"]
-  N1012["PROMPT - Prompt permanent de continuation / ACTIVE"]
-  N1013["TC-35-TERMINAL-CERTIFICATION - 20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 e / HISTORICAL"]
+  N832["VAL-06 - Audit du dictionnaire des 42 tables / REPORTED_PASS"]
+  N833["VAL-07 - Interruption d'une publication / REPORTED_PASS"]
+  N834["VAL-08 - Conservation des champs d'identité / REPORTED_PASS"]
+  N835["RISK-01 - Couverture sémantique non exhaustive / OPEN"]
+  N836["RISK-02 - Suite Node exacte non exécutée / SETTLED_REPORTED"]
+  N837["RISK-03 - Actualisation des compléments non raccordée / SETTLED_REPORTED"]
+  N838["RISK-04 - Lecture automatisation 404 / BLOCKED_READBACK"]
+  N839["RISK-05 - PR #525 fusionnée et queue REVIEW / RELATED_OWNER_RECONCILIATION"]
+  N840["RISK-06 - Risque de publier une information privée / CONTROL_REQUIRED"]
+  N841["RISK-07 - Sources historiques obsolètes / CONTROL_REQUIRED"]
+  N842["RISK-08 - Graphe très grand : limites du moteur de rendu / CONTROL_REQUIRED"]
+  N843["RISK-09 - CI de documentation en échec sur branche de connaissance / OPEN_REQUIRES_GOVERNED_RECONCILIATION"]
+  N844["RISK-10 - Clôture documentaire en échec après déploiement / OPEN"]
+  N845["RISK-11 - Rejoin et le registre ne voient pas les mêmes checkpoints / CONTROL_REQUIRED"]
+  N846["RISK-12 - Citations de références restées à une ancienne révision / CONTROL_REQUIRED"]
+  N847["METHOD:CAPABILITY-ADDITIVE - Ajout groupé de capacités MCP / HISTORICAL_DELIVERY_REPORTED"]
+  N848["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235 - https://github.com/Patricked-code/MCP/issues/235 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N849["EVIDENCE:https://github.com/Patricked-code/MCP/pull/502 - https://github.com/Patricked-code/MCP/pull/502 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N850["EVIDENCE:https://github.com/Patricked-code/MCP/pull/504 - https://github.com/Patricked-code/MCP/pull/504 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N851["EVIDENCE:https://github.com/Patricked-code/MCP/pull/511 - https://github.com/Patricked-code/MCP/pull/511 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N852["EVIDENCE:https://github.com/Patricked-code/MCP/pull/507 - https://github.com/Patricked-code/MCP/pull/507 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N853["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333796706 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333796706 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N854["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334832597 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N855["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336370526 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N856["SOURCE:src/tools/currentState.ts - src/tools/currentState.ts / STATIC_PATH_CANDIDATE"]
+  N857["SOURCE:src/currentState/toolCatalog.ts - src/currentState/toolCatalog.ts / STATIC_PATH_CANDIDATE"]
+  N858["SOURCE:src/currentState/capabilityDiscovery.ts - src/currentState/capabilityDiscovery.ts / STATIC_PATH_CANDIDATE"]
+  N859["SOURCE:tests/capabilityCatalogueTools.test.ts - tests/capabilityCatalogueTools.test.ts / STATIC_PATH_CANDIDATE"]
+  N860["SOURCE:tests/capabilityDiscoveryProjection.test.ts - tests/capabilityDiscoveryProjection.test.ts / STATIC_PATH_CANDIDATE"]
+  N861["METHOD:CAPABILITY-QUEUE - Extension de la file de tâches par projections / CANDIDATE_NOT_CERTIFIED"]
+  N862["EVIDENCE:https://github.com/Patricked-code/MCP/pull/510 - https://github.com/Patricked-code/MCP/pull/510 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N863["EVIDENCE:https://github.com/Patricked-code/MCP/pull/513 - https://github.com/Patricked-code/MCP/pull/513 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N864["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7334736815 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N865["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7336349166 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N866["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7790320002 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N867["SOURCE:src/operationalMemory/taskQueue.ts - src/operationalMemory/taskQueue.ts / STATIC_PATH_CANDIDATE"]
+  N868["SOURCE:src/tools/governedTasks.ts - src/tools/governedTasks.ts / STATIC_PATH_CANDIDATE"]
+  N869["METHOD:S1-RECOVERY - Récupération et alignement serveur / HISTORICAL_NO_GO_AND_SUPERSESSION"]
+  N870["EVIDENCE:https://github.com/Patricked-code/MCP/issues/17 - https://github.com/Patricked-code/MCP/issues/17 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N871["EVIDENCE:https://github.com/Patricked-code/MCP/issues/29 - https://github.com/Patricked-code/MCP/issues/29 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N872["EVIDENCE:https://github.com/Patricked-code/MCP/issues/32 - https://github.com/Patricked-code/MCP/issues/32 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N873["EVIDENCE:https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169 - https://github.com/Patricked-code/MCP/issues/17#issuecomment-5189967169 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N874["EVIDENCE:https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655 - https://github.com/Patricked-code/MCP/issues/29#issuecomment-5189647655 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N875["SOURCE:docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md - docs/audits/2026-08-05/ALIGNMENT_EXECUTION_STATUS_PRE_RECOVERY.md / STATIC_PATH_CANDIDATE"]
+  N876["SOURCE:docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md - docs/audits/2026-08-05/MCP_PRE29_RECOVERY_AUDIT.md / STATIC_PATH_CANDIDATE"]
+  N877["SOURCE:docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md - docs/audits/2026-08-05/MCP_RUNTIME_RECOVERY_ATTESTATION.md / STATIC_PATH_CANDIDATE"]
+  N878["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/bundle.json / STATIC_PATH_CANDIDATE"]
+  N879["SOURCE:docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json - docs/gwc/canonical-memory/pr95-e-gwc4-intake003-recovery-complete/sources/gwc4-intake003-recovery.json / STATIC_PATH_CANDIDATE"]
+  N880["SOURCE:tests/externalGovernedRecoveryProfile.test.ts - tests/externalGovernedRecoveryProfile.test.ts / STATIC_PATH_CANDIDATE"]
+  N881["SOURCE:tests/externalGovernedRecoverySelection.test.ts - tests/externalGovernedRecoverySelection.test.ts / STATIC_PATH_CANDIDATE"]
+  N882["METHOD:PROTECTED-DELIVERY - Intégration et protection de main / HISTORICAL_DELIVERY_REPORTED"]
+  N883["EVIDENCE:https://github.com/Patricked-code/MCP/issues/24 - https://github.com/Patricked-code/MCP/issues/24 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N884["EVIDENCE:https://github.com/Patricked-code/MCP/pull/18 - https://github.com/Patricked-code/MCP/pull/18 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N885["EVIDENCE:https://github.com/Patricked-code/MCP/pull/25 - https://github.com/Patricked-code/MCP/pull/25 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N886["EVIDENCE:https://github.com/Patricked-code/MCP/pull/26 - https://github.com/Patricked-code/MCP/pull/26 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N887["EVIDENCE:https://github.com/Patricked-code/MCP/pull/27 - https://github.com/Patricked-code/MCP/pull/27 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N888["EVIDENCE:https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344 - https://github.com/Patricked-code/MCP/issues/24#issuecomment-5189452344 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N889["METHOD:GITHUB-EXPOSURE - Couverture Git/GitHub et exposition cliente / HISTORICAL_AUDIT_REPORTED"]
+  N890["EVIDENCE:https://github.com/Patricked-code/MCP/issues/177 - https://github.com/Patricked-code/MCP/issues/177 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N891["EVIDENCE:https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719 - https://github.com/Patricked-code/MCP/issues/177#issuecomment-6456443719 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N892["EVIDENCE:https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402 - https://github.com/Patricked-code/MCP/issues/235#issuecomment-7333388402 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N893["SOURCE:src/governance/toolSurfaceAttestation.ts - src/governance/toolSurfaceAttestation.ts / STATIC_PATH_CANDIDATE"]
+  N894["SOURCE:tests/clientToolSurfaceCoverage.test.ts - tests/clientToolSurfaceCoverage.test.ts / STATIC_PATH_CANDIDATE"]
+  N895["METHOD:SSH-OIDC - Incident SSH OIDC repository / HISTORICAL_DELIVERY_REPORTED"]
+  N896["EVIDENCE:https://github.com/Patricked-code/MCP/issues/192 - https://github.com/Patricked-code/MCP/issues/192 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N897["EVIDENCE:https://github.com/Patricked-code/MCP/pull/191 - https://github.com/Patricked-code/MCP/pull/191 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N898["EVIDENCE:https://github.com/Patricked-code/MCP/pull/193 - https://github.com/Patricked-code/MCP/pull/193 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N899["EVIDENCE:https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568 - https://github.com/Patricked-code/MCP/issues/192#issuecomment-5849267568 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N900["SOURCE:.github/workflows/repository-ssh-ca-bootstrap.yml - .github/workflows/repository-ssh-ca-bootstrap.yml / STATIC_PATH_CANDIDATE"]
+  N901["SOURCE:capsules/grt-repository-creation/src/resume.d.mts - capsules/grt-repository-creation/src/resume.d.mts / STATIC_PATH_CANDIDATE"]
+  N902["SOURCE:capsules/grt-repository-creation/test/grt-fixture.json - capsules/grt-repository-creation/test/grt-fixture.json / STATIC_PATH_CANDIDATE"]
+  N903["SOURCE:capsules/grt-repository-creation/test/isolation.test.mjs - capsules/grt-repository-creation/test/isolation.test.mjs / STATIC_PATH_CANDIDATE"]
+  N904["SOURCE:capsules/grt-repository-creation/test/resume.test.mjs - capsules/grt-repository-creation/test/resume.test.mjs / STATIC_PATH_CANDIDATE"]
+  N905["SOURCE:docs/governance/cug-grt-capsule.md - docs/governance/cug-grt-capsule.md / STATIC_PATH_CANDIDATE"]
+  N906["SOURCE:docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md - docs/governance/pr350-provisioning-grt-s1-checkpoint-20261023.md / STATIC_PATH_CANDIDATE"]
+  N907["METHOD:TLS-RECOVERY - Rétablissement TLS et reprise gouvernée / HISTORICAL_DELIVERY_REPORTED"]
+  N908["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201 - https://github.com/Patricked-code/MCP/issues/201 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N909["EVIDENCE:https://github.com/Patricked-code/MCP/pull/203 - https://github.com/Patricked-code/MCP/pull/203 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N910["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061 - https://github.com/Patricked-code/MCP/issues/201#issuecomment-5898048061 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N911["EVIDENCE:https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979 - https://github.com/Patricked-code/MCP/issues/201#issuecomment-5900673979 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N912["SOURCE:docs/reports/MCP_CODE_INVENTORY_20260708_175029.md - docs/reports/MCP_CODE_INVENTORY_20260708_175029.md / STATIC_PATH_CANDIDATE"]
+  N913["SOURCE:scripts/mcp-autonomy-e2e-certification.mjs - scripts/mcp-autonomy-e2e-certification.mjs / STATIC_PATH_CANDIDATE"]
+  N914["METHOD:TARGET-BINDING - Sélection de cible et multiprojet / HISTORICAL_DELIVERY_REPORTED"]
+  N915["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220 - https://github.com/Patricked-code/MCP/issues/220 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N916["EVIDENCE:https://github.com/Patricked-code/MCP/pull/224 - https://github.com/Patricked-code/MCP/pull/224 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N917["EVIDENCE:https://github.com/Patricked-code/MCP/pull/225 - https://github.com/Patricked-code/MCP/pull/225 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N918["EVIDENCE:https://github.com/Patricked-code/MCP/pull/226 - https://github.com/Patricked-code/MCP/pull/226 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N919["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427 - https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982319427 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N920["EVIDENCE:https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670 - https://github.com/Patricked-code/MCP/issues/220#issuecomment-5982505670 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N921["SOURCE:.mcp/server-map.json - .mcp/server-map.json / STATIC_PATH_CANDIDATE"]
+  N922["SOURCE:src/operationalMemory/targetScope.ts - src/operationalMemory/targetScope.ts / STATIC_PATH_CANDIDATE"]
+  N923["METHOD:AUTOCONTINUE - Continuité sans gates humaines artificielles / HISTORICAL_DELIVERY_REPORTED"]
+  N924["EVIDENCE:https://github.com/Patricked-code/MCP/issues/221 - https://github.com/Patricked-code/MCP/issues/221 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N925["EVIDENCE:https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410 - https://github.com/Patricked-code/MCP/issues/221#issuecomment-5982320410 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N926["SOURCE:tests/programIntakes220to222Convergence.test.ts - tests/programIntakes220to222Convergence.test.ts / STATIC_PATH_CANDIDATE"]
+  N927["METHOD:DISPATCH - Distribution autonome et reprise propriétaire / HISTORICAL_DELIVERY_REPORTED"]
+  N928["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222 - https://github.com/Patricked-code/MCP/issues/222 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N929["EVIDENCE:https://github.com/Patricked-code/MCP/pull/227 - https://github.com/Patricked-code/MCP/pull/227 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N930["EVIDENCE:https://github.com/Patricked-code/MCP/pull/229 - https://github.com/Patricked-code/MCP/pull/229 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N931["EVIDENCE:https://github.com/Patricked-code/MCP/pull/231 - https://github.com/Patricked-code/MCP/pull/231 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N932["EVIDENCE:https://github.com/Patricked-code/MCP/pull/232 - https://github.com/Patricked-code/MCP/pull/232 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N933["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462 - https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982321462 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N934["EVIDENCE:https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668 - https://github.com/Patricked-code/MCP/issues/222#issuecomment-5982983668 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N935["SOURCE:src/governance/nextWorkProjection.ts - src/governance/nextWorkProjection.ts / STATIC_PATH_CANDIDATE"]
+  N936["SOURCE:src/governance/programBlueprintMaterialization.ts - src/governance/programBlueprintMaterialization.ts / STATIC_PATH_CANDIDATE"]
+  N937["METHOD:COCKPIT - Extension frontend sur l'exposition MCP existante / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N938["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236 - https://github.com/Patricked-code/MCP/issues/236 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N939["EVIDENCE:https://github.com/Patricked-code/MCP/issues/425 - https://github.com/Patricked-code/MCP/issues/425 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N940["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741 - https://github.com/Patricked-code/MCP/issues/236#issuecomment-5991560741 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N941["EVIDENCE:https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988 - https://github.com/Patricked-code/MCP/issues/236#issuecomment-6204257988 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N942["SOURCE:src/server.ts - src/server.ts / STATIC_PATH_CANDIDATE"]
+  N943["SOURCE:src/governedContext/dashboard.ts - src/governedContext/dashboard.ts / STATIC_PATH_CANDIDATE"]
+  N944["SOURCE:src/cug/page.ts - src/cug/page.ts / STATIC_PATH_CANDIDATE"]
+  N945["SOURCE:src/cug/journeyGuide.ts - src/cug/journeyGuide.ts / STATIC_PATH_CANDIDATE"]
+  N946["SOURCE:tests/governedDashboard.test.ts - tests/governedDashboard.test.ts / STATIC_PATH_CANDIDATE"]
+  N947["METHOD:PROVISIONING-AUDIT - Audit de provisionnement et contrats de domaine / HISTORICAL_AUDIT_REPORTED"]
+  N948["EVIDENCE:https://github.com/Patricked-code/MCP/issues/262 - https://github.com/Patricked-code/MCP/issues/262 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N949["EVIDENCE:https://github.com/Patricked-code/MCP/issues/268 - https://github.com/Patricked-code/MCP/issues/268 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N950["EVIDENCE:https://github.com/Patricked-code/MCP/pull/261 - https://github.com/Patricked-code/MCP/pull/261 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N951["EVIDENCE:https://github.com/Patricked-code/MCP/pull/267 - https://github.com/Patricked-code/MCP/pull/267 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N952["EVIDENCE:https://github.com/Patricked-code/MCP/pull/271 - https://github.com/Patricked-code/MCP/pull/271 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N953["EVIDENCE:https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360 - https://github.com/Patricked-code/MCP/issues/262#issuecomment-6220401360 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N954["EVIDENCE:https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250 - https://github.com/Patricked-code/MCP/issues/268#issuecomment-6220730250 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N955["SOURCE:src/provisioning/routes.ts - src/provisioning/routes.ts / STATIC_PATH_CANDIDATE"]
+  N956["METHOD:AGENT-BUS - Coordination inter-agents et partage des surfaces / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N957["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313 - https://github.com/Patricked-code/MCP/issues/313 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N958["EVIDENCE:https://github.com/Patricked-code/MCP/pull/354 - https://github.com/Patricked-code/MCP/pull/354 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N959["EVIDENCE:https://github.com/Patricked-code/MCP/pull/355 - https://github.com/Patricked-code/MCP/pull/355 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N960["EVIDENCE:https://github.com/Patricked-code/MCP/pull/356 - https://github.com/Patricked-code/MCP/pull/356 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N961["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085 - https://github.com/Patricked-code/MCP/issues/313#issuecomment-6509612085 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N962["EVIDENCE:https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071 - https://github.com/Patricked-code/MCP/issues/313#issuecomment-6510782071 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N963["SOURCE:.mcp/agents.json - .mcp/agents.json / STATIC_PATH_CANDIDATE"]
+  N964["SOURCE:AGENTS_ARCHITECTURE.md - AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
+  N965["SOURCE:MCP_AGENT_ROLES.md - MCP_AGENT_ROLES.md / STATIC_PATH_CANDIDATE"]
+  N966["SOURCE:MCP_AGENT_RULES.md - MCP_AGENT_RULES.md / STATIC_PATH_CANDIDATE"]
+  N967["SOURCE:docs/AGENTS_ARCHITECTURE.md - docs/AGENTS_ARCHITECTURE.md / STATIC_PATH_CANDIDATE"]
+  N968["SOURCE:docs/governance/universal-agent-coordination-plan.md - docs/governance/universal-agent-coordination-plan.md / STATIC_PATH_CANDIDATE"]
+  N969["METHOD:OAUTH-CONTINUITY - Évolution OAuth et reprise de branche existante / HISTORICAL_DELIVERY_REPORTED"]
+  N970["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346 - https://github.com/Patricked-code/MCP/issues/346 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N971["EVIDENCE:https://github.com/Patricked-code/MCP/pull/207 - https://github.com/Patricked-code/MCP/pull/207 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N972["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719 - https://github.com/Patricked-code/MCP/issues/346#issuecomment-7645269719 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N973["EVIDENCE:https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001 - https://github.com/Patricked-code/MCP/issues/346#issuecomment-7646143001 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N974["SOURCE:src/oauth.ts - src/oauth.ts / STATIC_PATH_CANDIDATE"]
+  N975["METHOD:E2-RECOVERY - Deux portes d'entrée et reçus de continuité / HISTORICAL_DELIVERY_REPORTED"]
+  N976["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359 - https://github.com/Patricked-code/MCP/issues/359 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N977["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492 - https://github.com/Patricked-code/MCP/issues/492 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N978["EVIDENCE:https://github.com/Patricked-code/MCP/pull/515 - https://github.com/Patricked-code/MCP/pull/515 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N979["EVIDENCE:https://github.com/Patricked-code/MCP/pull/517 - https://github.com/Patricked-code/MCP/pull/517 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N980["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212 - https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445545212 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N981["EVIDENCE:https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114 - https://github.com/Patricked-code/MCP/issues/359#issuecomment-7445801114 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N982["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7449338284 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N983["EVIDENCE:https://github.com/Patricked-code/MCP/pull/345 - https://github.com/Patricked-code/MCP/pull/345 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N984["SOURCE:src/deploy/githubOidc.ts - src/deploy/githubOidc.ts / STATIC_PATH_CANDIDATE"]
+  N985["METHOD:GD-U - Évolution du provisionnement universel / DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED"]
+  N986["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349 - https://github.com/Patricked-code/MCP/issues/349 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N987["EVIDENCE:https://github.com/Patricked-code/MCP/pull/364 - https://github.com/Patricked-code/MCP/pull/364 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N988["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967 - https://github.com/Patricked-code/MCP/issues/349#issuecomment-6529485967 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N989["EVIDENCE:https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412 - https://github.com/Patricked-code/MCP/issues/349#issuecomment-6530080412 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N990["SOURCE:.github/workflows/mcp-auto-intake-discovery.yml - .github/workflows/mcp-auto-intake-discovery.yml / STATIC_PATH_CANDIDATE"]
+  N991["SOURCE:.github/workflows/mcp-readonly-evidence.yml - .github/workflows/mcp-readonly-evidence.yml / STATIC_PATH_CANDIDATE"]
+  N992["SOURCE:.github/workflows/repository-creation-capsule-ci.yml - .github/workflows/repository-creation-capsule-ci.yml / STATIC_PATH_CANDIDATE"]
+  N993["SOURCE:.github/workflows/stablecoin-fast-forward.yml - .github/workflows/stablecoin-fast-forward.yml / STATIC_PATH_CANDIDATE"]
+  N994["METHOD:LOOP-MEMORY - Filiation des prescriptions, mémoire et reprise / HISTORICAL_AUDIT_REPORTED"]
+  N995["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397 - https://github.com/Patricked-code/MCP/issues/397 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N996["EVIDENCE:https://github.com/Patricked-code/MCP/pull/6 - https://github.com/Patricked-code/MCP/pull/6 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N997["EVIDENCE:https://github.com/Patricked-code/MCP/pull/39 - https://github.com/Patricked-code/MCP/pull/39 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N998["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802 - https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790476802 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N999["EVIDENCE:https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384 - https://github.com/Patricked-code/MCP/issues/397#issuecomment-6790665384 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1000["SOURCE:memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md - memory/LOOP_ENGINEERING_INSTRUCTIONS_DOCX_EXTRACT_20260702.md / STATIC_PATH_CANDIDATE"]
+  N1001["METHOD:AILM - Maintenance, sauvegardes et cycle de vie infrastructure / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
+  N1002["EVIDENCE:https://github.com/Patricked-code/MCP/pull/498 - https://github.com/Patricked-code/MCP/pull/498 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1003["EVIDENCE:https://github.com/Patricked-code/MCP/pull/500 - https://github.com/Patricked-code/MCP/pull/500 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1004["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209352980 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1005["EVIDENCE:https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676 - https://github.com/Patricked-code/MCP/issues/492#issuecomment-7209366676 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1006["SOURCE:BACKUP_RESTORE.md - BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
+  N1007["SOURCE:docs/BACKUP_RESTORE.md - docs/BACKUP_RESTORE.md / STATIC_PATH_CANDIDATE"]
+  N1008["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/AILM-492_IMPLEMENTATION_CHECKPOINT.md / STATIC_PATH_CANDIDATE"]
+  N1009["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md / STATIC_PATH_CANDIDATE"]
+  N1010["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md / STATIC_PATH_CANDIDATE"]
+  N1011["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DECISIONS.md / STATIC_PATH_CANDIDATE"]
+  N1012["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__DOCUMENT_AUTHORITIES.md / STATIC_PATH_CANDIDATE"]
+  N1013["SOURCE:docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md - docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md / STATIC_PATH_CANDIDATE"]
+  N1014["METHOD:KNOWLEDGE-RECONCILIATION - Réconciliation et connaissance permanente / HISTORICAL_PARTIAL_DELIVERY_REPORTED"]
+  N1015["EVIDENCE:https://github.com/Patricked-code/MCP/issues/441 - https://github.com/Patricked-code/MCP/issues/441 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1016["EVIDENCE:https://github.com/Patricked-code/MCP/pull/524 - https://github.com/Patricked-code/MCP/pull/524 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1017["EVIDENCE:https://github.com/Patricked-code/MCP/pull/525 - https://github.com/Patricked-code/MCP/pull/525 / REFERENCE_NOT_CURRENT_VERDICT"]
+  N1018["PROMPT - Prompt permanent de continuation / ACTIVE"]
+  N1019["TC-35-TERMINAL-CERTIFICATION - 20 LOTs historiques, TC-35 consigné dans CP-046. Vérifier les compléments #529 e / HISTORICAL"]
   N1 -->|parent_direct| N2
   N2 -->|autorite_propre| N144
   N2 -->|origine_historique_non_parent| N139
@@ -2116,529 +2122,538 @@ flowchart TD
   N2 -->|validation| N830
   N2 -->|validation| N831
   N831 -->|trace| N461
-  N283 -->|risque| N832
-  N283 -->|risque| N833
-  N282 -->|risque| N834
-  N284 -->|risque| N835
-  N268 -->|risque| N836
-  N270 -->|risque| N837
-  N280 -->|risque| N838
-  N281 -->|risque| N839
-  N283 -->|risque| N840
-  N2 -->|methode_capitalisee| N841
-  N841 -->|source_issue| N80
-  N841 -->|source_pr| N145
-  N841 -->|source_pr| N146
-  N841 -->|source_pr| N147
-  N841 -->|source_pr| N148
-  N841 -->|preuve_ou_provenance| N842
-  N841 -->|preuve_ou_provenance| N843
-  N841 -->|preuve_ou_provenance| N844
-  N841 -->|preuve_ou_provenance| N845
-  N841 -->|preuve_ou_provenance| N846
-  N841 -->|preuve_ou_provenance| N847
-  N841 -->|preuve_ou_provenance| N848
-  N841 -->|preuve_ou_provenance| N849
-  N841 -->|preuve_ou_provenance| N397
-  N841 -->|positionnement_candidat| N850
-  N841 -->|positionnement_candidat| N851
-  N841 -->|positionnement_candidat| N852
-  N841 -->|positionnement_candidat| N853
-  N841 -->|positionnement_candidat| N854
-  N2 -->|methode_capitalisee| N855
-  N855 -->|source_issue| N80
-  N855 -->|source_pr| N149
-  N855 -->|source_pr| N150
-  N855 -->|preuve_ou_provenance| N842
-  N855 -->|preuve_ou_provenance| N856
-  N855 -->|preuve_ou_provenance| N857
-  N855 -->|preuve_ou_provenance| N858
-  N855 -->|preuve_ou_provenance| N859
-  N855 -->|preuve_ou_provenance| N860
-  N855 -->|positionnement_candidat| N861
-  N855 -->|positionnement_candidat| N862
-  N855 -->|positionnement_candidat| N850
-  N2 -->|methode_capitalisee| N863
-  N863 -->|source_issue| N5
-  N863 -->|source_issue| N7
-  N863 -->|source_issue| N8
-  N863 -->|preuve_ou_provenance| N864
-  N863 -->|preuve_ou_provenance| N865
-  N863 -->|preuve_ou_provenance| N866
-  N863 -->|preuve_ou_provenance| N867
-  N863 -->|preuve_ou_provenance| N868
-  N863 -->|positionnement_candidat| N869
-  N863 -->|positionnement_candidat| N870
-  N863 -->|positionnement_candidat| N871
-  N863 -->|positionnement_candidat| N872
-  N863 -->|positionnement_candidat| N873
-  N863 -->|positionnement_candidat| N231
-  N863 -->|positionnement_candidat| N874
-  N863 -->|positionnement_candidat| N875
-  N2 -->|methode_capitalisee| N876
-  N876 -->|source_issue| N6
-  N876 -->|source_pr| N151
-  N876 -->|source_pr| N152
-  N876 -->|source_pr| N153
-  N876 -->|source_pr| N154
-  N876 -->|preuve_ou_provenance| N877
-  N876 -->|preuve_ou_provenance| N878
-  N876 -->|preuve_ou_provenance| N879
-  N876 -->|preuve_ou_provenance| N880
-  N876 -->|preuve_ou_provenance| N881
-  N876 -->|preuve_ou_provenance| N882
-  N876 -->|positionnement_candidat| N222
-  N876 -->|positionnement_candidat| N229
-  N876 -->|positionnement_candidat| N230
-  N2 -->|methode_capitalisee| N883
-  N883 -->|source_issue| N62
-  N883 -->|source_issue| N80
-  N883 -->|source_pr| N145
-  N883 -->|preuve_ou_provenance| N884
-  N883 -->|preuve_ou_provenance| N842
-  N883 -->|preuve_ou_provenance| N843
-  N883 -->|preuve_ou_provenance| N885
-  N883 -->|preuve_ou_provenance| N886
-  N883 -->|positionnement_candidat| N887
-  N883 -->|positionnement_candidat| N224
-  N883 -->|positionnement_candidat| N888
+  N2 -->|validation| N832
+  N832 -->|trace| N698
+  N2 -->|validation| N833
+  N833 -->|trace| N700
+  N2 -->|validation| N834
+  N834 -->|trace| N700
+  N283 -->|risque| N835
+  N283 -->|risque| N836
+  N282 -->|risque| N837
+  N284 -->|risque| N838
+  N268 -->|risque| N839
+  N270 -->|risque| N840
+  N280 -->|risque| N841
+  N281 -->|risque| N842
+  N283 -->|risque| N843
+  N283 -->|risque| N844
+  N279 -->|risque| N845
+  N284 -->|risque| N846
+  N2 -->|methode_capitalisee| N847
+  N847 -->|source_issue| N80
+  N847 -->|source_pr| N145
+  N847 -->|source_pr| N146
+  N847 -->|source_pr| N147
+  N847 -->|source_pr| N148
+  N847 -->|preuve_ou_provenance| N848
+  N847 -->|preuve_ou_provenance| N849
+  N847 -->|preuve_ou_provenance| N850
+  N847 -->|preuve_ou_provenance| N851
+  N847 -->|preuve_ou_provenance| N852
+  N847 -->|preuve_ou_provenance| N853
+  N847 -->|preuve_ou_provenance| N854
+  N847 -->|preuve_ou_provenance| N855
+  N847 -->|preuve_ou_provenance| N397
+  N847 -->|positionnement_candidat| N856
+  N847 -->|positionnement_candidat| N857
+  N847 -->|positionnement_candidat| N858
+  N847 -->|positionnement_candidat| N859
+  N847 -->|positionnement_candidat| N860
+  N2 -->|methode_capitalisee| N861
+  N861 -->|source_issue| N80
+  N861 -->|source_pr| N149
+  N861 -->|source_pr| N150
+  N861 -->|preuve_ou_provenance| N848
+  N861 -->|preuve_ou_provenance| N862
+  N861 -->|preuve_ou_provenance| N863
+  N861 -->|preuve_ou_provenance| N864
+  N861 -->|preuve_ou_provenance| N865
+  N861 -->|preuve_ou_provenance| N866
+  N861 -->|positionnement_candidat| N867
+  N861 -->|positionnement_candidat| N868
+  N861 -->|positionnement_candidat| N856
+  N2 -->|methode_capitalisee| N869
+  N869 -->|source_issue| N5
+  N869 -->|source_issue| N7
+  N869 -->|source_issue| N8
+  N869 -->|preuve_ou_provenance| N870
+  N869 -->|preuve_ou_provenance| N871
+  N869 -->|preuve_ou_provenance| N872
+  N869 -->|preuve_ou_provenance| N873
+  N869 -->|preuve_ou_provenance| N874
+  N869 -->|positionnement_candidat| N875
+  N869 -->|positionnement_candidat| N876
+  N869 -->|positionnement_candidat| N877
+  N869 -->|positionnement_candidat| N878
+  N869 -->|positionnement_candidat| N879
+  N869 -->|positionnement_candidat| N231
+  N869 -->|positionnement_candidat| N880
+  N869 -->|positionnement_candidat| N881
+  N2 -->|methode_capitalisee| N882
+  N882 -->|source_issue| N6
+  N882 -->|source_pr| N151
+  N882 -->|source_pr| N152
+  N882 -->|source_pr| N153
+  N882 -->|source_pr| N154
+  N882 -->|preuve_ou_provenance| N883
+  N882 -->|preuve_ou_provenance| N884
+  N882 -->|preuve_ou_provenance| N885
+  N882 -->|preuve_ou_provenance| N886
+  N882 -->|preuve_ou_provenance| N887
+  N882 -->|preuve_ou_provenance| N888
+  N882 -->|positionnement_candidat| N222
+  N882 -->|positionnement_candidat| N229
+  N882 -->|positionnement_candidat| N230
   N2 -->|methode_capitalisee| N889
-  N889 -->|source_issue| N70
-  N889 -->|source_pr| N155
-  N889 -->|source_pr| N156
+  N889 -->|source_issue| N62
+  N889 -->|source_issue| N80
+  N889 -->|source_pr| N145
   N889 -->|preuve_ou_provenance| N890
+  N889 -->|preuve_ou_provenance| N848
+  N889 -->|preuve_ou_provenance| N849
   N889 -->|preuve_ou_provenance| N891
   N889 -->|preuve_ou_provenance| N892
-  N889 -->|preuve_ou_provenance| N893
+  N889 -->|positionnement_candidat| N893
+  N889 -->|positionnement_candidat| N224
   N889 -->|positionnement_candidat| N894
-  N889 -->|positionnement_candidat| N895
-  N889 -->|positionnement_candidat| N215
-  N889 -->|positionnement_candidat| N896
-  N889 -->|positionnement_candidat| N897
-  N889 -->|positionnement_candidat| N898
-  N889 -->|positionnement_candidat| N899
-  N889 -->|positionnement_candidat| N900
-  N2 -->|methode_capitalisee| N901
-  N901 -->|source_issue| N73
-  N901 -->|source_pr| N157
-  N901 -->|preuve_ou_provenance| N902
-  N901 -->|preuve_ou_provenance| N903
-  N901 -->|preuve_ou_provenance| N904
-  N901 -->|preuve_ou_provenance| N905
-  N901 -->|positionnement_candidat| N869
-  N901 -->|positionnement_candidat| N870
-  N901 -->|positionnement_candidat| N871
-  N901 -->|positionnement_candidat| N872
-  N901 -->|positionnement_candidat| N873
-  N901 -->|positionnement_candidat| N906
-  N901 -->|positionnement_candidat| N231
-  N901 -->|positionnement_candidat| N907
-  N2 -->|methode_capitalisee| N908
-  N908 -->|source_issue| N77
-  N908 -->|source_pr| N158
-  N908 -->|source_pr| N159
-  N908 -->|source_pr| N160
-  N908 -->|preuve_ou_provenance| N909
-  N908 -->|preuve_ou_provenance| N910
-  N908 -->|preuve_ou_provenance| N911
-  N908 -->|preuve_ou_provenance| N912
-  N908 -->|preuve_ou_provenance| N913
-  N908 -->|preuve_ou_provenance| N914
-  N908 -->|positionnement_candidat| N915
-  N908 -->|positionnement_candidat| N916
-  N908 -->|positionnement_candidat| N233
-  N2 -->|methode_capitalisee| N917
-  N917 -->|source_issue| N78
-  N917 -->|source_pr| N158
-  N917 -->|preuve_ou_provenance| N918
-  N917 -->|preuve_ou_provenance| N910
-  N917 -->|preuve_ou_provenance| N919
-  N917 -->|positionnement_candidat| N217
-  N917 -->|positionnement_candidat| N210
-  N917 -->|positionnement_candidat| N920
-  N2 -->|methode_capitalisee| N921
-  N921 -->|source_issue| N79
-  N921 -->|source_pr| N158
-  N921 -->|source_pr| N161
-  N921 -->|source_pr| N162
-  N921 -->|source_pr| N163
-  N921 -->|source_pr| N164
-  N921 -->|preuve_ou_provenance| N922
-  N921 -->|preuve_ou_provenance| N910
-  N921 -->|preuve_ou_provenance| N923
-  N921 -->|preuve_ou_provenance| N924
-  N921 -->|preuve_ou_provenance| N925
-  N921 -->|preuve_ou_provenance| N926
-  N921 -->|preuve_ou_provenance| N927
-  N921 -->|preuve_ou_provenance| N928
-  N921 -->|positionnement_candidat| N929
-  N921 -->|positionnement_candidat| N930
-  N921 -->|positionnement_candidat| N861
-  N921 -->|positionnement_candidat| N862
-  N2 -->|methode_capitalisee| N931
-  N931 -->|source_issue| N81
-  N931 -->|source_issue| N138
-  N931 -->|preuve_ou_provenance| N932
-  N931 -->|preuve_ou_provenance| N933
-  N931 -->|preuve_ou_provenance| N934
-  N931 -->|preuve_ou_provenance| N935
-  N931 -->|positionnement_candidat| N936
-  N931 -->|positionnement_candidat| N937
-  N931 -->|positionnement_candidat| N938
-  N931 -->|positionnement_candidat| N939
-  N931 -->|positionnement_candidat| N940
-  N2 -->|methode_capitalisee| N941
-  N941 -->|source_issue| N82
-  N941 -->|source_issue| N86
-  N941 -->|source_pr| N165
-  N941 -->|source_pr| N166
-  N941 -->|source_pr| N167
-  N941 -->|preuve_ou_provenance| N942
-  N941 -->|preuve_ou_provenance| N943
-  N941 -->|preuve_ou_provenance| N944
-  N941 -->|preuve_ou_provenance| N945
-  N941 -->|preuve_ou_provenance| N946
-  N941 -->|preuve_ou_provenance| N947
-  N941 -->|preuve_ou_provenance| N948
-  N941 -->|positionnement_candidat| N949
-  N941 -->|positionnement_candidat| N233
-  N2 -->|methode_capitalisee| N950
-  N950 -->|source_issue| N111
-  N950 -->|source_pr| N168
-  N950 -->|source_pr| N169
-  N950 -->|source_pr| N170
-  N950 -->|preuve_ou_provenance| N951
-  N950 -->|preuve_ou_provenance| N952
-  N950 -->|preuve_ou_provenance| N953
-  N950 -->|preuve_ou_provenance| N954
-  N950 -->|preuve_ou_provenance| N955
-  N950 -->|preuve_ou_provenance| N956
-  N950 -->|positionnement_candidat| N957
-  N950 -->|positionnement_candidat| N216
-  N950 -->|positionnement_candidat| N958
-  N950 -->|positionnement_candidat| N959
-  N950 -->|positionnement_candidat| N960
-  N950 -->|positionnement_candidat| N961
-  N950 -->|positionnement_candidat| N205
-  N950 -->|positionnement_candidat| N962
-  N2 -->|methode_capitalisee| N963
-  N963 -->|source_issue| N133
-  N963 -->|source_pr| N171
-  N963 -->|preuve_ou_provenance| N964
-  N963 -->|preuve_ou_provenance| N965
-  N963 -->|preuve_ou_provenance| N966
-  N963 -->|preuve_ou_provenance| N967
-  N963 -->|positionnement_candidat| N968
+  N2 -->|methode_capitalisee| N895
+  N895 -->|source_issue| N70
+  N895 -->|source_pr| N155
+  N895 -->|source_pr| N156
+  N895 -->|preuve_ou_provenance| N896
+  N895 -->|preuve_ou_provenance| N897
+  N895 -->|preuve_ou_provenance| N898
+  N895 -->|preuve_ou_provenance| N899
+  N895 -->|positionnement_candidat| N900
+  N895 -->|positionnement_candidat| N901
+  N895 -->|positionnement_candidat| N215
+  N895 -->|positionnement_candidat| N902
+  N895 -->|positionnement_candidat| N903
+  N895 -->|positionnement_candidat| N904
+  N895 -->|positionnement_candidat| N905
+  N895 -->|positionnement_candidat| N906
+  N2 -->|methode_capitalisee| N907
+  N907 -->|source_issue| N73
+  N907 -->|source_pr| N157
+  N907 -->|preuve_ou_provenance| N908
+  N907 -->|preuve_ou_provenance| N909
+  N907 -->|preuve_ou_provenance| N910
+  N907 -->|preuve_ou_provenance| N911
+  N907 -->|positionnement_candidat| N875
+  N907 -->|positionnement_candidat| N876
+  N907 -->|positionnement_candidat| N877
+  N907 -->|positionnement_candidat| N878
+  N907 -->|positionnement_candidat| N879
+  N907 -->|positionnement_candidat| N912
+  N907 -->|positionnement_candidat| N231
+  N907 -->|positionnement_candidat| N913
+  N2 -->|methode_capitalisee| N914
+  N914 -->|source_issue| N77
+  N914 -->|source_pr| N158
+  N914 -->|source_pr| N159
+  N914 -->|source_pr| N160
+  N914 -->|preuve_ou_provenance| N915
+  N914 -->|preuve_ou_provenance| N916
+  N914 -->|preuve_ou_provenance| N917
+  N914 -->|preuve_ou_provenance| N918
+  N914 -->|preuve_ou_provenance| N919
+  N914 -->|preuve_ou_provenance| N920
+  N914 -->|positionnement_candidat| N921
+  N914 -->|positionnement_candidat| N922
+  N914 -->|positionnement_candidat| N233
+  N2 -->|methode_capitalisee| N923
+  N923 -->|source_issue| N78
+  N923 -->|source_pr| N158
+  N923 -->|preuve_ou_provenance| N924
+  N923 -->|preuve_ou_provenance| N916
+  N923 -->|preuve_ou_provenance| N925
+  N923 -->|positionnement_candidat| N217
+  N923 -->|positionnement_candidat| N210
+  N923 -->|positionnement_candidat| N926
+  N2 -->|methode_capitalisee| N927
+  N927 -->|source_issue| N79
+  N927 -->|source_pr| N158
+  N927 -->|source_pr| N161
+  N927 -->|source_pr| N162
+  N927 -->|source_pr| N163
+  N927 -->|source_pr| N164
+  N927 -->|preuve_ou_provenance| N928
+  N927 -->|preuve_ou_provenance| N916
+  N927 -->|preuve_ou_provenance| N929
+  N927 -->|preuve_ou_provenance| N930
+  N927 -->|preuve_ou_provenance| N931
+  N927 -->|preuve_ou_provenance| N932
+  N927 -->|preuve_ou_provenance| N933
+  N927 -->|preuve_ou_provenance| N934
+  N927 -->|positionnement_candidat| N935
+  N927 -->|positionnement_candidat| N936
+  N927 -->|positionnement_candidat| N867
+  N927 -->|positionnement_candidat| N868
+  N2 -->|methode_capitalisee| N937
+  N937 -->|source_issue| N81
+  N937 -->|source_issue| N138
+  N937 -->|preuve_ou_provenance| N938
+  N937 -->|preuve_ou_provenance| N939
+  N937 -->|preuve_ou_provenance| N940
+  N937 -->|preuve_ou_provenance| N941
+  N937 -->|positionnement_candidat| N942
+  N937 -->|positionnement_candidat| N943
+  N937 -->|positionnement_candidat| N944
+  N937 -->|positionnement_candidat| N945
+  N937 -->|positionnement_candidat| N946
+  N2 -->|methode_capitalisee| N947
+  N947 -->|source_issue| N82
+  N947 -->|source_issue| N86
+  N947 -->|source_pr| N165
+  N947 -->|source_pr| N166
+  N947 -->|source_pr| N167
+  N947 -->|preuve_ou_provenance| N948
+  N947 -->|preuve_ou_provenance| N949
+  N947 -->|preuve_ou_provenance| N950
+  N947 -->|preuve_ou_provenance| N951
+  N947 -->|preuve_ou_provenance| N952
+  N947 -->|preuve_ou_provenance| N953
+  N947 -->|preuve_ou_provenance| N954
+  N947 -->|positionnement_candidat| N955
+  N947 -->|positionnement_candidat| N233
+  N2 -->|methode_capitalisee| N956
+  N956 -->|source_issue| N111
+  N956 -->|source_pr| N168
+  N956 -->|source_pr| N169
+  N956 -->|source_pr| N170
+  N956 -->|preuve_ou_provenance| N957
+  N956 -->|preuve_ou_provenance| N958
+  N956 -->|preuve_ou_provenance| N959
+  N956 -->|preuve_ou_provenance| N960
+  N956 -->|preuve_ou_provenance| N961
+  N956 -->|preuve_ou_provenance| N962
+  N956 -->|positionnement_candidat| N963
+  N956 -->|positionnement_candidat| N216
+  N956 -->|positionnement_candidat| N964
+  N956 -->|positionnement_candidat| N965
+  N956 -->|positionnement_candidat| N966
+  N956 -->|positionnement_candidat| N967
+  N956 -->|positionnement_candidat| N205
+  N956 -->|positionnement_candidat| N968
   N2 -->|methode_capitalisee| N969
-  N969 -->|source_issue| N136
-  N969 -->|source_issue| N140
-  N969 -->|source_pr| N172
-  N969 -->|source_pr| N173
+  N969 -->|source_issue| N133
+  N969 -->|source_pr| N171
   N969 -->|preuve_ou_provenance| N970
   N969 -->|preuve_ou_provenance| N971
   N969 -->|preuve_ou_provenance| N972
   N969 -->|preuve_ou_provenance| N973
-  N969 -->|preuve_ou_provenance| N974
-  N969 -->|preuve_ou_provenance| N975
-  N969 -->|preuve_ou_provenance| N976
-  N969 -->|preuve_ou_provenance| N977
-  N969 -->|positionnement_candidat| N223
-  N969 -->|positionnement_candidat| N231
-  N969 -->|positionnement_candidat| N978
-  N969 -->|positionnement_candidat| N230
-  N2 -->|methode_capitalisee| N979
-  N979 -->|source_issue| N135
-  N979 -->|source_pr| N174
-  N979 -->|preuve_ou_provenance| N980
-  N979 -->|preuve_ou_provenance| N981
-  N979 -->|preuve_ou_provenance| N982
-  N979 -->|preuve_ou_provenance| N983
-  N979 -->|positionnement_candidat| N984
-  N979 -->|positionnement_candidat| N229
-  N979 -->|positionnement_candidat| N230
-  N979 -->|positionnement_candidat| N228
-  N979 -->|positionnement_candidat| N985
-  N979 -->|positionnement_candidat| N986
-  N979 -->|positionnement_candidat| N894
-  N979 -->|positionnement_candidat| N987
-  N2 -->|methode_capitalisee| N988
-  N988 -->|source_issue| N137
-  N988 -->|source_pr| N175
-  N988 -->|source_pr| N176
-  N988 -->|preuve_ou_provenance| N989
-  N988 -->|preuve_ou_provenance| N990
-  N988 -->|preuve_ou_provenance| N991
-  N988 -->|preuve_ou_provenance| N992
-  N988 -->|preuve_ou_provenance| N993
-  N988 -->|positionnement_candidat| N216
-  N988 -->|positionnement_candidat| N994
-  N2 -->|methode_capitalisee| N995
-  N995 -->|source_issue| N140
-  N995 -->|source_issue| N136
-  N995 -->|source_pr| N177
-  N995 -->|source_pr| N178
-  N995 -->|source_pr| N172
-  N995 -->|preuve_ou_provenance| N971
-  N995 -->|preuve_ou_provenance| N970
-  N995 -->|preuve_ou_provenance| N996
-  N995 -->|preuve_ou_provenance| N997
-  N995 -->|preuve_ou_provenance| N972
-  N995 -->|preuve_ou_provenance| N998
-  N995 -->|preuve_ou_provenance| N999
-  N995 -->|preuve_ou_provenance| N976
-  N995 -->|positionnement_candidat| N1000
-  N995 -->|positionnement_candidat| N1001
-  N995 -->|positionnement_candidat| N1002
-  N995 -->|positionnement_candidat| N1003
-  N995 -->|positionnement_candidat| N1004
-  N995 -->|positionnement_candidat| N1005
-  N995 -->|positionnement_candidat| N1006
-  N995 -->|positionnement_candidat| N1007
-  N2 -->|methode_capitalisee| N1008
-  N1008 -->|source_issue| N139
-  N1008 -->|source_pr| N179
-  N1008 -->|source_pr| N180
-  N1008 -->|preuve_ou_provenance| N1009
-  N1008 -->|preuve_ou_provenance| N1010
-  N1008 -->|preuve_ou_provenance| N1011
-  N1008 -->|preuve_ou_provenance| N773
-  N1008 -->|preuve_ou_provenance| N785
-  N1008 -->|preuve_ou_provenance| N783
-  N1008 -->|positionnement_candidat| N226
-  N1008 -->|positionnement_candidat| N227
-  N1008 -->|positionnement_candidat| N228
-  N272 -->|methode_candidate| N841
-  N273 -->|methode_candidate| N841
-  N274 -->|methode_candidate| N841
-  N277 -->|methode_candidate| N841
-  N278 -->|methode_candidate| N841
-  N285 -->|methode_candidate| N841
-  N287 -->|methode_candidate| N841
-  N288 -->|methode_candidate| N841
-  N297 -->|methode_candidate| N841
-  N299 -->|methode_candidate| N841
-  N303 -->|methode_candidate| N841
-  N304 -->|methode_candidate| N841
-  N309 -->|methode_candidate| N841
-  N310 -->|methode_candidate| N841
-  N342 -->|methode_candidate| N841
-  N343 -->|methode_candidate| N841
-  N344 -->|methode_candidate| N841
-  N345 -->|methode_candidate| N841
-  N273 -->|methode_candidate| N855
-  N274 -->|methode_candidate| N855
-  N277 -->|methode_candidate| N855
-  N287 -->|methode_candidate| N855
-  N288 -->|methode_candidate| N855
-  N294 -->|methode_candidate| N855
-  N295 -->|methode_candidate| N855
-  N299 -->|methode_candidate| N855
-  N303 -->|methode_candidate| N855
-  N312 -->|methode_candidate| N855
-  N333 -->|methode_candidate| N855
-  N342 -->|methode_candidate| N855
-  N268 -->|methode_candidate| N863
-  N275 -->|methode_candidate| N863
-  N276 -->|methode_candidate| N863
-  N290 -->|methode_candidate| N863
-  N291 -->|methode_candidate| N863
-  N301 -->|methode_candidate| N863
-  N302 -->|methode_candidate| N863
-  N307 -->|methode_candidate| N863
-  N315 -->|methode_candidate| N863
-  N322 -->|methode_candidate| N863
-  N323 -->|methode_candidate| N863
-  N325 -->|methode_candidate| N863
-  N346 -->|methode_candidate| N863
-  N277 -->|methode_candidate| N876
-  N278 -->|methode_candidate| N876
-  N283 -->|methode_candidate| N876
-  N289 -->|methode_candidate| N876
-  N295 -->|methode_candidate| N876
-  N303 -->|methode_candidate| N876
-  N304 -->|methode_candidate| N876
-  N305 -->|methode_candidate| N876
-  N327 -->|methode_candidate| N876
-  N328 -->|methode_candidate| N876
-  N343 -->|methode_candidate| N876
-  N344 -->|methode_candidate| N876
-  N345 -->|methode_candidate| N876
-  N274 -->|methode_candidate| N883
-  N275 -->|methode_candidate| N883
-  N277 -->|methode_candidate| N883
-  N287 -->|methode_candidate| N883
-  N289 -->|methode_candidate| N883
-  N292 -->|methode_candidate| N883
-  N301 -->|methode_candidate| N883
-  N303 -->|methode_candidate| N883
-  N319 -->|methode_candidate| N883
-  N320 -->|methode_candidate| N883
-  N323 -->|methode_candidate| N883
-  N340 -->|methode_candidate| N883
+  N969 -->|positionnement_candidat| N974
+  N2 -->|methode_capitalisee| N975
+  N975 -->|source_issue| N136
+  N975 -->|source_issue| N140
+  N975 -->|source_pr| N172
+  N975 -->|source_pr| N173
+  N975 -->|preuve_ou_provenance| N976
+  N975 -->|preuve_ou_provenance| N977
+  N975 -->|preuve_ou_provenance| N978
+  N975 -->|preuve_ou_provenance| N979
+  N975 -->|preuve_ou_provenance| N980
+  N975 -->|preuve_ou_provenance| N981
+  N975 -->|preuve_ou_provenance| N982
+  N975 -->|preuve_ou_provenance| N983
+  N975 -->|positionnement_candidat| N223
+  N975 -->|positionnement_candidat| N231
+  N975 -->|positionnement_candidat| N984
+  N975 -->|positionnement_candidat| N230
+  N2 -->|methode_capitalisee| N985
+  N985 -->|source_issue| N135
+  N985 -->|source_pr| N174
+  N985 -->|preuve_ou_provenance| N986
+  N985 -->|preuve_ou_provenance| N987
+  N985 -->|preuve_ou_provenance| N988
+  N985 -->|preuve_ou_provenance| N989
+  N985 -->|positionnement_candidat| N990
+  N985 -->|positionnement_candidat| N229
+  N985 -->|positionnement_candidat| N230
+  N985 -->|positionnement_candidat| N228
+  N985 -->|positionnement_candidat| N991
+  N985 -->|positionnement_candidat| N992
+  N985 -->|positionnement_candidat| N900
+  N985 -->|positionnement_candidat| N993
+  N2 -->|methode_capitalisee| N994
+  N994 -->|source_issue| N137
+  N994 -->|source_pr| N175
+  N994 -->|source_pr| N176
+  N994 -->|preuve_ou_provenance| N995
+  N994 -->|preuve_ou_provenance| N996
+  N994 -->|preuve_ou_provenance| N997
+  N994 -->|preuve_ou_provenance| N998
+  N994 -->|preuve_ou_provenance| N999
+  N994 -->|positionnement_candidat| N216
+  N994 -->|positionnement_candidat| N1000
+  N2 -->|methode_capitalisee| N1001
+  N1001 -->|source_issue| N140
+  N1001 -->|source_issue| N136
+  N1001 -->|source_pr| N177
+  N1001 -->|source_pr| N178
+  N1001 -->|source_pr| N172
+  N1001 -->|preuve_ou_provenance| N977
+  N1001 -->|preuve_ou_provenance| N976
+  N1001 -->|preuve_ou_provenance| N1002
+  N1001 -->|preuve_ou_provenance| N1003
+  N1001 -->|preuve_ou_provenance| N978
+  N1001 -->|preuve_ou_provenance| N1004
+  N1001 -->|preuve_ou_provenance| N1005
+  N1001 -->|preuve_ou_provenance| N982
+  N1001 -->|positionnement_candidat| N1006
+  N1001 -->|positionnement_candidat| N1007
+  N1001 -->|positionnement_candidat| N1008
+  N1001 -->|positionnement_candidat| N1009
+  N1001 -->|positionnement_candidat| N1010
+  N1001 -->|positionnement_candidat| N1011
+  N1001 -->|positionnement_candidat| N1012
+  N1001 -->|positionnement_candidat| N1013
+  N2 -->|methode_capitalisee| N1014
+  N1014 -->|source_issue| N139
+  N1014 -->|source_pr| N179
+  N1014 -->|source_pr| N180
+  N1014 -->|preuve_ou_provenance| N1015
+  N1014 -->|preuve_ou_provenance| N1016
+  N1014 -->|preuve_ou_provenance| N1017
+  N1014 -->|preuve_ou_provenance| N773
+  N1014 -->|preuve_ou_provenance| N785
+  N1014 -->|preuve_ou_provenance| N783
+  N1014 -->|positionnement_candidat| N226
+  N1014 -->|positionnement_candidat| N227
+  N1014 -->|positionnement_candidat| N228
+  N272 -->|methode_candidate| N847
+  N273 -->|methode_candidate| N847
+  N274 -->|methode_candidate| N847
+  N277 -->|methode_candidate| N847
+  N278 -->|methode_candidate| N847
+  N285 -->|methode_candidate| N847
+  N287 -->|methode_candidate| N847
+  N288 -->|methode_candidate| N847
+  N297 -->|methode_candidate| N847
+  N299 -->|methode_candidate| N847
+  N303 -->|methode_candidate| N847
+  N304 -->|methode_candidate| N847
+  N309 -->|methode_candidate| N847
+  N310 -->|methode_candidate| N847
+  N342 -->|methode_candidate| N847
+  N343 -->|methode_candidate| N847
+  N344 -->|methode_candidate| N847
+  N345 -->|methode_candidate| N847
+  N273 -->|methode_candidate| N861
+  N274 -->|methode_candidate| N861
+  N277 -->|methode_candidate| N861
+  N287 -->|methode_candidate| N861
+  N288 -->|methode_candidate| N861
+  N294 -->|methode_candidate| N861
+  N295 -->|methode_candidate| N861
+  N299 -->|methode_candidate| N861
+  N303 -->|methode_candidate| N861
+  N312 -->|methode_candidate| N861
+  N333 -->|methode_candidate| N861
+  N342 -->|methode_candidate| N861
+  N268 -->|methode_candidate| N869
+  N275 -->|methode_candidate| N869
+  N276 -->|methode_candidate| N869
+  N290 -->|methode_candidate| N869
+  N291 -->|methode_candidate| N869
+  N301 -->|methode_candidate| N869
+  N302 -->|methode_candidate| N869
+  N307 -->|methode_candidate| N869
+  N315 -->|methode_candidate| N869
+  N322 -->|methode_candidate| N869
+  N323 -->|methode_candidate| N869
+  N325 -->|methode_candidate| N869
+  N346 -->|methode_candidate| N869
+  N277 -->|methode_candidate| N882
+  N278 -->|methode_candidate| N882
+  N283 -->|methode_candidate| N882
+  N289 -->|methode_candidate| N882
+  N295 -->|methode_candidate| N882
+  N303 -->|methode_candidate| N882
+  N304 -->|methode_candidate| N882
+  N305 -->|methode_candidate| N882
+  N327 -->|methode_candidate| N882
+  N328 -->|methode_candidate| N882
+  N343 -->|methode_candidate| N882
+  N344 -->|methode_candidate| N882
+  N345 -->|methode_candidate| N882
   N274 -->|methode_candidate| N889
-  N276 -->|methode_candidate| N889
+  N275 -->|methode_candidate| N889
+  N277 -->|methode_candidate| N889
+  N287 -->|methode_candidate| N889
+  N289 -->|methode_candidate| N889
   N292 -->|methode_candidate| N889
-  N300 -->|methode_candidate| N889
+  N301 -->|methode_candidate| N889
   N303 -->|methode_candidate| N889
-  N307 -->|methode_candidate| N889
-  N314 -->|methode_candidate| N889
-  N315 -->|methode_candidate| N889
-  N329 -->|methode_candidate| N889
-  N330 -->|methode_candidate| N889
+  N319 -->|methode_candidate| N889
+  N320 -->|methode_candidate| N889
+  N323 -->|methode_candidate| N889
   N340 -->|methode_candidate| N889
-  N268 -->|methode_candidate| N901
-  N276 -->|methode_candidate| N901
-  N278 -->|methode_candidate| N901
-  N290 -->|methode_candidate| N901
-  N291 -->|methode_candidate| N901
-  N302 -->|methode_candidate| N901
-  N304 -->|methode_candidate| N901
-  N307 -->|methode_candidate| N901
-  N315 -->|methode_candidate| N901
-  N338 -->|methode_candidate| N901
-  N345 -->|methode_candidate| N901
-  N346 -->|methode_candidate| N901
-  N268 -->|methode_candidate| N908
-  N274 -->|methode_candidate| N908
-  N290 -->|methode_candidate| N908
-  N292 -->|methode_candidate| N908
-  N299 -->|methode_candidate| N908
-  N305 -->|methode_candidate| N908
-  N331 -->|methode_candidate| N908
-  N336 -->|methode_candidate| N908
-  N341 -->|methode_candidate| N908
-  N278 -->|methode_candidate| N917
-  N281 -->|methode_candidate| N917
-  N284 -->|methode_candidate| N917
-  N294 -->|methode_candidate| N917
-  N304 -->|methode_candidate| N917
-  N305 -->|methode_candidate| N917
-  N306 -->|methode_candidate| N917
-  N326 -->|methode_candidate| N917
-  N339 -->|methode_candidate| N917
-  N345 -->|methode_candidate| N917
-  N274 -->|methode_candidate| N921
-  N281 -->|methode_candidate| N921
-  N293 -->|methode_candidate| N921
-  N294 -->|methode_candidate| N921
-  N305 -->|methode_candidate| N921
-  N306 -->|methode_candidate| N921
-  N326 -->|methode_candidate| N921
-  N332 -->|methode_candidate| N921
-  N333 -->|methode_candidate| N921
-  N334 -->|methode_candidate| N921
-  N273 -->|methode_candidate| N931
-  N274 -->|methode_candidate| N931
-  N286 -->|methode_candidate| N931
-  N288 -->|methode_candidate| N931
-  N292 -->|methode_candidate| N931
-  N299 -->|methode_candidate| N931
-  N311 -->|methode_candidate| N931
-  N312 -->|methode_candidate| N931
-  N335 -->|methode_candidate| N931
-  N268 -->|methode_candidate| N941
-  N275 -->|methode_candidate| N941
-  N290 -->|methode_candidate| N941
-  N292 -->|methode_candidate| N941
-  N301 -->|methode_candidate| N941
-  N302 -->|methode_candidate| N941
-  N317 -->|methode_candidate| N941
-  N320 -->|methode_candidate| N941
-  N336 -->|methode_candidate| N941
-  N273 -->|methode_candidate| N950
-  N274 -->|methode_candidate| N950
-  N281 -->|methode_candidate| N950
-  N286 -->|methode_candidate| N950
-  N292 -->|methode_candidate| N950
-  N294 -->|methode_candidate| N950
-  N306 -->|methode_candidate| N950
-  N332 -->|methode_candidate| N950
-  N333 -->|methode_candidate| N950
-  N334 -->|methode_candidate| N950
-  N274 -->|methode_candidate| N963
-  N276 -->|methode_candidate| N963
-  N277 -->|methode_candidate| N963
-  N292 -->|methode_candidate| N963
-  N295 -->|methode_candidate| N963
-  N303 -->|methode_candidate| N963
-  N307 -->|methode_candidate| N963
-  N315 -->|methode_candidate| N963
-  N329 -->|methode_candidate| N963
-  N330 -->|methode_candidate| N963
-  N331 -->|methode_candidate| N963
-  N278 -->|methode_candidate| N969
-  N281 -->|methode_candidate| N969
-  N304 -->|methode_candidate| N969
-  N305 -->|methode_candidate| N969
-  N306 -->|methode_candidate| N969
-  N313 -->|methode_candidate| N969
-  N326 -->|methode_candidate| N969
-  N332 -->|methode_candidate| N969
-  N345 -->|methode_candidate| N969
-  N346 -->|methode_candidate| N969
-  N268 -->|methode_candidate| N979
-  N274 -->|methode_candidate| N979
-  N290 -->|methode_candidate| N979
-  N292 -->|methode_candidate| N979
-  N299 -->|methode_candidate| N979
-  N336 -->|methode_candidate| N979
-  N337 -->|methode_candidate| N979
-  N340 -->|methode_candidate| N979
-  N271 -->|methode_candidate| N988
-  N272 -->|methode_candidate| N988
-  N281 -->|methode_candidate| N988
-  N296 -->|methode_candidate| N988
-  N297 -->|methode_candidate| N988
-  N306 -->|methode_candidate| N988
-  N308 -->|methode_candidate| N988
-  N321 -->|methode_candidate| N988
-  N326 -->|methode_candidate| N988
-  N348 -->|methode_candidate| N988
-  N268 -->|methode_candidate| N995
-  N275 -->|methode_candidate| N995
-  N276 -->|methode_candidate| N995
-  N278 -->|methode_candidate| N995
-  N290 -->|methode_candidate| N995
-  N291 -->|methode_candidate| N995
-  N302 -->|methode_candidate| N995
-  N304 -->|methode_candidate| N995
-  N307 -->|methode_candidate| N995
-  N336 -->|methode_candidate| N995
-  N337 -->|methode_candidate| N995
-  N338 -->|methode_candidate| N995
-  N347 -->|methode_candidate| N995
-  N266 -->|methode_candidate| N1008
-  N267 -->|methode_candidate| N1008
-  N268 -->|methode_candidate| N1008
-  N271 -->|methode_candidate| N1008
-  N272 -->|methode_candidate| N1008
-  N275 -->|methode_candidate| N1008
-  N279 -->|methode_candidate| N1008
-  N281 -->|methode_candidate| N1008
-  N282 -->|methode_candidate| N1008
-  N283 -->|methode_candidate| N1008
-  N284 -->|methode_candidate| N1008
-  N285 -->|methode_candidate| N1008
-  N286 -->|methode_candidate| N1008
-  N287 -->|methode_candidate| N1008
-  N288 -->|methode_candidate| N1008
-  N289 -->|methode_candidate| N1008
-  N291 -->|methode_candidate| N1008
-  N296 -->|methode_candidate| N1008
-  N297 -->|methode_candidate| N1008
-  N301 -->|methode_candidate| N1008
-  N302 -->|methode_candidate| N1008
-  N306 -->|methode_candidate| N1008
-  N308 -->|methode_candidate| N1008
-  N316 -->|methode_candidate| N1008
-  N318 -->|methode_candidate| N1008
-  N321 -->|methode_candidate| N1008
-  N322 -->|methode_candidate| N1008
-  N323 -->|methode_candidate| N1008
-  N324 -->|methode_candidate| N1008
-  N325 -->|methode_candidate| N1008
-  N347 -->|methode_candidate| N1008
-  N348 -->|methode_candidate| N1008
+  N274 -->|methode_candidate| N895
+  N276 -->|methode_candidate| N895
+  N292 -->|methode_candidate| N895
+  N300 -->|methode_candidate| N895
+  N303 -->|methode_candidate| N895
+  N307 -->|methode_candidate| N895
+  N314 -->|methode_candidate| N895
+  N315 -->|methode_candidate| N895
+  N329 -->|methode_candidate| N895
+  N330 -->|methode_candidate| N895
+  N340 -->|methode_candidate| N895
+  N268 -->|methode_candidate| N907
+  N276 -->|methode_candidate| N907
+  N278 -->|methode_candidate| N907
+  N290 -->|methode_candidate| N907
+  N291 -->|methode_candidate| N907
+  N302 -->|methode_candidate| N907
+  N304 -->|methode_candidate| N907
+  N307 -->|methode_candidate| N907
+  N315 -->|methode_candidate| N907
+  N338 -->|methode_candidate| N907
+  N345 -->|methode_candidate| N907
+  N346 -->|methode_candidate| N907
+  N268 -->|methode_candidate| N914
+  N274 -->|methode_candidate| N914
+  N290 -->|methode_candidate| N914
+  N292 -->|methode_candidate| N914
+  N299 -->|methode_candidate| N914
+  N305 -->|methode_candidate| N914
+  N331 -->|methode_candidate| N914
+  N336 -->|methode_candidate| N914
+  N341 -->|methode_candidate| N914
+  N278 -->|methode_candidate| N923
+  N281 -->|methode_candidate| N923
+  N284 -->|methode_candidate| N923
+  N294 -->|methode_candidate| N923
+  N304 -->|methode_candidate| N923
+  N305 -->|methode_candidate| N923
+  N306 -->|methode_candidate| N923
+  N326 -->|methode_candidate| N923
+  N339 -->|methode_candidate| N923
+  N345 -->|methode_candidate| N923
+  N274 -->|methode_candidate| N927
+  N281 -->|methode_candidate| N927
+  N293 -->|methode_candidate| N927
+  N294 -->|methode_candidate| N927
+  N305 -->|methode_candidate| N927
+  N306 -->|methode_candidate| N927
+  N326 -->|methode_candidate| N927
+  N332 -->|methode_candidate| N927
+  N333 -->|methode_candidate| N927
+  N334 -->|methode_candidate| N927
+  N273 -->|methode_candidate| N937
+  N274 -->|methode_candidate| N937
+  N286 -->|methode_candidate| N937
+  N288 -->|methode_candidate| N937
+  N292 -->|methode_candidate| N937
+  N299 -->|methode_candidate| N937
+  N311 -->|methode_candidate| N937
+  N312 -->|methode_candidate| N937
+  N335 -->|methode_candidate| N937
+  N268 -->|methode_candidate| N947
+  N275 -->|methode_candidate| N947
+  N290 -->|methode_candidate| N947
+  N292 -->|methode_candidate| N947
+  N301 -->|methode_candidate| N947
+  N302 -->|methode_candidate| N947
+  N317 -->|methode_candidate| N947
+  N320 -->|methode_candidate| N947
+  N336 -->|methode_candidate| N947
+  N273 -->|methode_candidate| N956
+  N274 -->|methode_candidate| N956
+  N281 -->|methode_candidate| N956
+  N286 -->|methode_candidate| N956
+  N292 -->|methode_candidate| N956
+  N294 -->|methode_candidate| N956
+  N306 -->|methode_candidate| N956
+  N332 -->|methode_candidate| N956
+  N333 -->|methode_candidate| N956
+  N334 -->|methode_candidate| N956
+  N274 -->|methode_candidate| N969
+  N276 -->|methode_candidate| N969
+  N277 -->|methode_candidate| N969
+  N292 -->|methode_candidate| N969
+  N295 -->|methode_candidate| N969
+  N303 -->|methode_candidate| N969
+  N307 -->|methode_candidate| N969
+  N315 -->|methode_candidate| N969
+  N329 -->|methode_candidate| N969
+  N330 -->|methode_candidate| N969
+  N331 -->|methode_candidate| N969
+  N278 -->|methode_candidate| N975
+  N281 -->|methode_candidate| N975
+  N304 -->|methode_candidate| N975
+  N305 -->|methode_candidate| N975
+  N306 -->|methode_candidate| N975
+  N313 -->|methode_candidate| N975
+  N326 -->|methode_candidate| N975
+  N332 -->|methode_candidate| N975
+  N345 -->|methode_candidate| N975
+  N346 -->|methode_candidate| N975
+  N268 -->|methode_candidate| N985
+  N274 -->|methode_candidate| N985
+  N290 -->|methode_candidate| N985
+  N292 -->|methode_candidate| N985
+  N299 -->|methode_candidate| N985
+  N336 -->|methode_candidate| N985
+  N337 -->|methode_candidate| N985
+  N340 -->|methode_candidate| N985
+  N271 -->|methode_candidate| N994
+  N272 -->|methode_candidate| N994
+  N281 -->|methode_candidate| N994
+  N296 -->|methode_candidate| N994
+  N297 -->|methode_candidate| N994
+  N306 -->|methode_candidate| N994
+  N308 -->|methode_candidate| N994
+  N321 -->|methode_candidate| N994
+  N326 -->|methode_candidate| N994
+  N348 -->|methode_candidate| N994
+  N268 -->|methode_candidate| N1001
+  N275 -->|methode_candidate| N1001
+  N276 -->|methode_candidate| N1001
+  N278 -->|methode_candidate| N1001
+  N290 -->|methode_candidate| N1001
+  N291 -->|methode_candidate| N1001
+  N302 -->|methode_candidate| N1001
+  N304 -->|methode_candidate| N1001
+  N307 -->|methode_candidate| N1001
+  N336 -->|methode_candidate| N1001
+  N337 -->|methode_candidate| N1001
+  N338 -->|methode_candidate| N1001
+  N347 -->|methode_candidate| N1001
+  N266 -->|methode_candidate| N1014
+  N267 -->|methode_candidate| N1014
+  N268 -->|methode_candidate| N1014
+  N271 -->|methode_candidate| N1014
+  N272 -->|methode_candidate| N1014
+  N275 -->|methode_candidate| N1014
+  N279 -->|methode_candidate| N1014
+  N281 -->|methode_candidate| N1014
+  N282 -->|methode_candidate| N1014
+  N283 -->|methode_candidate| N1014
+  N284 -->|methode_candidate| N1014
+  N285 -->|methode_candidate| N1014
+  N286 -->|methode_candidate| N1014
+  N287 -->|methode_candidate| N1014
+  N288 -->|methode_candidate| N1014
+  N289 -->|methode_candidate| N1014
+  N291 -->|methode_candidate| N1014
+  N296 -->|methode_candidate| N1014
+  N297 -->|methode_candidate| N1014
+  N301 -->|methode_candidate| N1014
+  N302 -->|methode_candidate| N1014
+  N306 -->|methode_candidate| N1014
+  N308 -->|methode_candidate| N1014
+  N316 -->|methode_candidate| N1014
+  N318 -->|methode_candidate| N1014
+  N321 -->|methode_candidate| N1014
+  N322 -->|methode_candidate| N1014
+  N323 -->|methode_candidate| N1014
+  N324 -->|methode_candidate| N1014
+  N325 -->|methode_candidate| N1014
+  N347 -->|methode_candidate| N1014
+  N348 -->|methode_candidate| N1014
   N2 -->|issue_observee_ou_reference| N3
   N2 -->|issue_observee_ou_reference| N4
   N2 -->|issue_observee_ou_reference| N5
@@ -2887,69 +2902,69 @@ flowchart TD
   N2 -->|point_entree| N250
   N2 -->|point_entree| N251
   N2 -->|point_entree| N252
-  N2 -->|source_referencee| N850
-  N2 -->|source_referencee| N851
-  N2 -->|source_referencee| N852
-  N2 -->|source_referencee| N853
-  N2 -->|source_referencee| N854
-  N2 -->|source_referencee| N861
-  N2 -->|source_referencee| N862
-  N2 -->|source_referencee| N869
-  N2 -->|source_referencee| N870
-  N2 -->|source_referencee| N871
-  N2 -->|source_referencee| N872
-  N2 -->|source_referencee| N873
-  N2 -->|source_referencee| N874
+  N2 -->|source_referencee| N856
+  N2 -->|source_referencee| N857
+  N2 -->|source_referencee| N858
+  N2 -->|source_referencee| N859
+  N2 -->|source_referencee| N860
+  N2 -->|source_referencee| N867
+  N2 -->|source_referencee| N868
   N2 -->|source_referencee| N875
-  N2 -->|source_referencee| N887
-  N2 -->|source_referencee| N888
+  N2 -->|source_referencee| N876
+  N2 -->|source_referencee| N877
+  N2 -->|source_referencee| N878
+  N2 -->|source_referencee| N879
+  N2 -->|source_referencee| N880
+  N2 -->|source_referencee| N881
+  N2 -->|source_referencee| N893
   N2 -->|source_referencee| N894
-  N2 -->|source_referencee| N895
-  N2 -->|source_referencee| N896
-  N2 -->|source_referencee| N897
-  N2 -->|source_referencee| N898
-  N2 -->|source_referencee| N899
   N2 -->|source_referencee| N900
+  N2 -->|source_referencee| N901
+  N2 -->|source_referencee| N902
+  N2 -->|source_referencee| N903
+  N2 -->|source_referencee| N904
+  N2 -->|source_referencee| N905
   N2 -->|source_referencee| N906
-  N2 -->|source_referencee| N907
-  N2 -->|source_referencee| N915
-  N2 -->|source_referencee| N916
-  N2 -->|source_referencee| N920
-  N2 -->|source_referencee| N929
-  N2 -->|source_referencee| N930
+  N2 -->|source_referencee| N912
+  N2 -->|source_referencee| N913
+  N2 -->|source_referencee| N921
+  N2 -->|source_referencee| N922
+  N2 -->|source_referencee| N926
+  N2 -->|source_referencee| N935
   N2 -->|source_referencee| N936
-  N2 -->|source_referencee| N937
-  N2 -->|source_referencee| N938
-  N2 -->|source_referencee| N939
-  N2 -->|source_referencee| N940
-  N2 -->|source_referencee| N949
-  N2 -->|source_referencee| N957
-  N2 -->|source_referencee| N958
-  N2 -->|source_referencee| N959
-  N2 -->|source_referencee| N960
-  N2 -->|source_referencee| N961
-  N2 -->|source_referencee| N962
+  N2 -->|source_referencee| N942
+  N2 -->|source_referencee| N943
+  N2 -->|source_referencee| N944
+  N2 -->|source_referencee| N945
+  N2 -->|source_referencee| N946
+  N2 -->|source_referencee| N955
+  N2 -->|source_referencee| N963
+  N2 -->|source_referencee| N964
+  N2 -->|source_referencee| N965
+  N2 -->|source_referencee| N966
+  N2 -->|source_referencee| N967
   N2 -->|source_referencee| N968
-  N2 -->|source_referencee| N978
+  N2 -->|source_referencee| N974
   N2 -->|source_referencee| N984
-  N2 -->|source_referencee| N985
-  N2 -->|source_referencee| N986
-  N2 -->|source_referencee| N987
-  N2 -->|source_referencee| N994
+  N2 -->|source_referencee| N990
+  N2 -->|source_referencee| N991
+  N2 -->|source_referencee| N992
+  N2 -->|source_referencee| N993
   N2 -->|source_referencee| N1000
-  N2 -->|source_referencee| N1001
-  N2 -->|source_referencee| N1002
-  N2 -->|source_referencee| N1003
-  N2 -->|source_referencee| N1004
-  N2 -->|source_referencee| N1005
   N2 -->|source_referencee| N1006
   N2 -->|source_referencee| N1007
-  N2 -->|continuation| N1012
-  N1012 -->|relire_autorite| N144
-  N1012 -->|point_reprise_historique| N456
-  N1012 -->|point_reprise_historique| N457
-  N1012 -->|point_reprise_historique| N461
-  N1012 -->|point_reprise_historique| N468
-  N1012 -->|point_reprise_historique| N470
-  N1012 -->|dernier_point_reprise_snapshot| N470
-  N1012 -->|prochaine_action| N1013
+  N2 -->|source_referencee| N1008
+  N2 -->|source_referencee| N1009
+  N2 -->|source_referencee| N1010
+  N2 -->|source_referencee| N1011
+  N2 -->|source_referencee| N1012
+  N2 -->|source_referencee| N1013
+  N2 -->|continuation| N1018
+  N1018 -->|relire_autorite| N144
+  N1018 -->|point_reprise_historique| N456
+  N1018 -->|point_reprise_historique| N457
+  N1018 -->|point_reprise_historique| N461
+  N1018 -->|point_reprise_historique| N468
+  N1018 -->|point_reprise_historique| N470
+  N1018 -->|dernier_point_reprise_snapshot| N470
+  N1018 -->|prochaine_action| N1019

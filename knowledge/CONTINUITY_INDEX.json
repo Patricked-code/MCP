@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "33844866f8fc632caf722b4308f759232d0baf0f",
+  "sourceCommit": "74739a1659586855e235ef110205042cd79c48d2",
   "documents": [
     {
       "id": "PLESK-FREEBOX-BACKUP-20261120-01",
@@ -239,7 +239,7 @@
       "id": "WT-MCP-URHKD-20261231-01",
       "kind": "ROADMAP",
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__ROADMAP.md",
-      "sha": "a3903f2238ae673ede279acd6523a25f916b122f"
+      "sha": "48fdafddc2cadfb5c6d664161ae19d6caaa7f514"
     }
   ],
   "coverage": "DOCUMENT_PATHS_ONLY"

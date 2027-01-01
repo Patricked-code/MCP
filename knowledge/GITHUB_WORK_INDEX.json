@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "33844866f8fc632caf722b4308f759232d0baf0f",
+  "sourceCommit": "74739a1659586855e235ef110205042cd79c48d2",
   "prs": [
     {
       "number": 1,
@@ -5025,10 +5025,10 @@
     },
     {
       "number": 721,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-01T22:29:51Z",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T22:32:33Z",
+      "updatedAt": "2027-01-01T22:32:33Z",
       "head": "07104454f618025511decf45ca3553222990d770",
       "url": "https://github.com/Patricked-code/MCP/pull/721"
     }
@@ -6535,7 +6535,7 @@
     },
     {
       "name": "main",
-      "sha": "33844866f8fc632caf722b4308f759232d0baf0f",
+      "sha": "74739a1659586855e235ef110205042cd79c48d2",
       "protected": true
     },
     {
