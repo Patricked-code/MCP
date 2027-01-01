@@ -148,12 +148,11 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 - **Risque** : après chaque complète, S1 n'a qu'un point de retour, sur le même disque que les sites. Une seconde tâche, hebdomadaire, est désactivée ; son dernier passage date du 15/10/2026.
 - **Recommandation au propriétaire** : garder 2 sauvegardes complètes sur S1. La série du 25 au 31/12 pesait 3,34 Go et S1 a 26,5 Go libres. Réglage à faire dans Plesk ; AILM ne modifie rien.
 
-## Patrimoine privé rapproché — 01/01/2027, 23:30 UTC
+## Patrimoine privé rapproché — 01/01/2027
 
 - **Accès** : le connecteur Drive privé du propriétaire fonctionne ici, en lecture. Couverture et limites de lecture : [CARTOGRAPHY](./WT-MCP-AILM-20261127-01__CARTOGRAPHY.md).
-- **Cadence Plesk** : le propriétaire avait déjà approuvé une cible le 07/12/2026 (D12). Elle n'est pas appliquée : S1 et S2 sont encore en quotidien, avec une complète par semaine.
-- **Archives locales de S2** : leur total observé (21,52 Go) égale celui relevé le 07/12 pour deux anciennes séries, d'octobre et de novembre, absentes alors du catalogue distant. Ce sont donc très probablement ces séries, pas la sortie de la tâche actuelle. Aucune suppression sans restauration prouvée.
-- **Freebox** : un opérateur a relevé la capacité et le catalogue distant le 16/12, hors MCP. Ces chiffres sont privés et datés ; ils ne remplacent pas une mesure directe.
-- **Écart principal** : aucun outil ne dit, base par base et volume par volume, ce qui est sauvegardé. C'est l'unité suivante d'AILM-01, en lecture seule.
+- **Archives locales de S2** : l'essentiel du volume provient probablement d'anciennes séries, mais des fichiers récents s'y mêlent (dernier du 01/01/2027, 21 jours distincts). Le dossier ne doit pas être traité comme un seul lot obsolète. À séparer par date ; aucune suppression.
+- **Cadence Plesk** : une décision antérieure du propriétaire existe dans ses documents privés. La consulter avant de proposer un changement ; AILM ne modifie aucun réglage.
+- **Écart principal** : aucun outil ne relie chaque base et chaque volume au mécanisme qui le sauvegarde. C'est l'unité suivante d'AILM-01, en lecture seule.
 
 NEXT_ACTION: AILM-01 — inventorier en lecture seule les volumes et moteurs de bases par projet, avec leur mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

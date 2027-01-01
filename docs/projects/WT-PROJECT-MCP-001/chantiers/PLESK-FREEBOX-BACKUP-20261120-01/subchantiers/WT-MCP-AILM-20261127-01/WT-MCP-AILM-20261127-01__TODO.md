@@ -12,9 +12,9 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [x] AILM-01 : compter les jours couverts par les archives (`distinctDays`, #702, 01/01/2027).
 - [x] AILM-01 : lire la programmation et la limite de conservation des sauvegardes Plesk (`backupSchedule`, #709, 01/01/2027).
 - [ ] Propriétaire : porter à 2 les sauvegardes complètes gardées sur S1, dans Plesk.
-- [x] AILM-01 : origine probable des archives locales de S2 : deux anciennes séries, octobre et novembre (01/01/2027). Aucune suppression.
+- [ ] AILM-01 : relier les archives locales de S2 à leur programmation, sans suppression ; séparer les anciennes séries des fichiers récents.
 - [ ] AILM-01 : inventorier les volumes et moteurs de bases par projet, avec leur mécanisme de sauvegarde.
-- [ ] AILM-07 : comparer la programmation Plesk à la cadence cible (D12), sans la modifier.
+- [ ] AILM-07 : comparer la programmation Plesk à la cadence voulue par le propriétaire, sans la modifier.
 - [ ] AILM-01 : mesurer la capacité Freebox (configuration privée attendue).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [x] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09, #663, 31/12/2026).
