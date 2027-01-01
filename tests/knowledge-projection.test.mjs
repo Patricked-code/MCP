@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
 import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
-import {TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -1116,4 +1116,32 @@ test('OSINT reader: an earlier entry-point function is upgraded in place, any ot
   assert.notEqual(earlier,js);
   assert.equal(extendReader(earlier),js);
   assert.throws(()=>extendReader(js.replace(' const entryPoint=resolveEntryPoint(query,f);',' const entryPoint=null;')),/READER_DRIFT/);
+});
+
+// Branch store: objects can pile up, only the ref decides what readers see.
+const projectionStore=(failAt,{moved=false}={})=>{
+  const store={ref:h,calls:[]},tree='1'.repeat(40),commit='2'.repeat(40);
+  const request=async(path,method='GET',body)=>{
+    const step=method+' '+path.split('/')[2];store.calls.push(step);
+    if(step===failAt)throw Error('INTERRUPTED');
+    if(step==='POST trees')return {sha:tree};
+    if(step==='POST commits'){assert.deepEqual(body.parents,[h]);if(moved)store.ref='3'.repeat(40);return {sha:commit};}
+    if(step==='PATCH refs'){assert.equal(body.force,false);store.ref=body.sha;return {object:{sha:body.sha}};}
+    return {object:{sha:store.ref}};
+  };
+  const run=(extra={})=>commitProjection(request,{out:{'a.json':'{}'},expected:h,prev:h,parentTree:'4'.repeat(40),recheck:async()=>{},...extra});
+  return {store,run,commit};
+};
+test('interrupted publication leaves the previous version readable, and a retry completes it',async()=>{
+  for(const step of ['POST trees','POST commits','GET ref','PATCH refs']){
+    const {store,run}=projectionStore(step);
+    await assert.rejects(run(),/INTERRUPTED/,step);assert.equal(store.ref,h,step);
+  }
+  const {store,run,commit}=projectionStore();await run();
+  assert.equal(store.ref,commit);assert.equal(store.calls.filter(c=>c==='PATCH refs').length,1);
+});
+test('publication refuses a moved source, a moved branch and an unchanged tree',async()=>{
+  let s=projectionStore();await assert.rejects(s.run({recheck:async()=>{throw Error('MAIN_MOVED');}}),/MAIN_MOVED/);assert.equal(s.store.ref,h);
+  s=projectionStore(null,{moved:true});await assert.rejects(s.run(),/PROJECTION_HEAD_MOVED/);assert.equal(s.store.calls.includes('PATCH refs'),false);
+  s=projectionStore();await s.run({parentTree:'1'.repeat(40)});assert.deepEqual(s.store.calls,['POST trees']);
 });
