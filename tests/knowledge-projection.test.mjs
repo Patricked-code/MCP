@@ -892,7 +892,8 @@ test('OSINT #529: journal checkpoints join the register once, dated, without rep
   assert.match(resume.latestVerifiedBeforeThisUpdate,/CP-004-E$/,'verified history is not rewritten');
   const once=JSON.stringify(exp);linkJournalCheckpoints(exp,comments);
   assert.equal(JSON.stringify(exp),once,'a second publication changes nothing');
-  assert.equal(renderOsintMermaid(once).status,'OK');
+  linkLaterControls(exp); // as in production: validations of a checkpoint absent from this journal are withdrawn
+  assert.equal(renderOsintMermaid(JSON.stringify(exp)).status,'OK');
   const fields=Object.fromEntries(exp.framework.identityAndTracking.relationalModel.tables.find(t=>t.name==='CHECKPOINT').fields.map(f=>[f.field,f]));
   for(const name of ['source_commit','branch_after'])assert.deepEqual([fields[name].nullable,fields[name].type],[true,'text?'],'a journal comment declares no commit');
   assert.equal(fields.evidence.nullable,false,'the other required fields stay required');
