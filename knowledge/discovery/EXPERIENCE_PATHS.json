@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "DERIVED_PUBLIC_HISTORICAL_EXPERIENCE_NOT_AUTHORITY",
   "repository": "Patricked-code/MCP",
-  "sourceCommit": "2bb9ce7e778eeb91870d5af110b9e6610531de3f",
+  "sourceCommit": "c5a836b88adb6def9610a4f9ce364efac7072661",
   "coverage": {
     "issues": "PAGINATED_BY_STATE_NON_ATOMIC_PLUS_DIRECTLY_OBSERVED_NEW_ISSUE_529",
     "issueCount": 142,
@@ -2335,57 +2335,57 @@
       {
         "path": "docs/governance/agent-historical-continuity-breadcrumbs-20261016.md",
         "blobSha": "925786ea3bc20089d508f86ffe104d12a575d94f",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/agent-historical-continuity-breadcrumbs-20261016.md"
       },
       {
         "path": "docs/governance/architecture-chronology-issue65-20261009.json",
         "blobSha": "af0d8782df887a3adc541227ca53f7fa034ebda7",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/architecture-chronology-issue65-20261009.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/architecture-chronology-issue65-20261009.json"
       },
       {
         "path": "docs/governance/gwb02-review-coverage-manifest-20261015.json",
         "blobSha": "7e7bcb664d1d3107601658e97fd7adbdf4d63ec5",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/gwb02-review-coverage-manifest-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/gwb02-review-coverage-manifest-20261015.json"
       },
       {
         "path": "docs/governance/gwb03-pr-review-findings-triage-20261015.json",
         "blobSha": "8a07d2091feecc55e3d2356a04a459c786f4d409",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/gwb03-pr-review-findings-triage-20261015.json"
       },
       {
         "path": "docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json",
         "blobSha": "e168a33b8e43d14b63b0ee9e120334d6741a28aa",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/gwb04-94-blueprint-source-test-trace-20261015.json"
       },
       {
         "path": "docs/governance/program-backlog-convergence.json",
         "blobSha": "f01e9b1a59963d3a818475bbd24415a179fb8266",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/governance/program-backlog-convergence.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/governance/program-backlog-convergence.json"
       },
       {
         "path": "docs/gwc/canonical-memory/current.json",
         "blobSha": "c12b0ff7331ec4a311d7110953ef1b06e2a9c266",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/docs/gwc/canonical-memory/current.json"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/docs/gwc/canonical-memory/current.json"
       },
       {
         "path": "scripts/documentary-hierarchy.mjs",
         "blobSha": "6c8c7655c3bcd546353e0f6d8abc0ef5e84145c6",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/documentary-hierarchy.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/documentary-hierarchy.mjs"
       },
       {
         "path": "src/governance/workEntryTrace.ts",
         "blobSha": "e7c999f6786ed583512bb8ce8790e30d15dab3f2",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/src/governance/workEntryTrace.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/src/governance/workEntryTrace.ts"
       },
       {
         "path": "src/governance/workEntryContinuityIndex.ts",
         "blobSha": "bb547a07873075add76bcc4e3208462b5c9cf932",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/src/governance/workEntryContinuityIndex.ts"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/src/governance/workEntryContinuityIndex.ts"
       },
       {
         "path": "capsules/grt-repository-creation/src/resume.mjs",
         "blobSha": "f581f4ac19930fded392c512fbf699b0620b0aca",
-        "url": "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/capsules/grt-repository-creation/src/resume.mjs"
+        "url": "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/capsules/grt-repository-creation/src/resume.mjs"
       }
     ],
     "archiveCoverage": [
@@ -3805,67 +3805,73 @@
           "mergeCommit": "2bb9ce7e778eeb91870d5af110b9e6610531de3f",
           "url": "https://github.com/Patricked-code/MCP/pull/723",
           "basis": "MERGED_TITLE_REFERENCE"
+        },
+        {
+          "pr": 725,
+          "mergeCommit": "c5a836b88adb6def9610a4f9ce364efac7072661",
+          "url": "https://github.com/Patricked-code/MCP/pull/725",
+          "basis": "MERGED_TITLE_REFERENCE"
         }
       ],
       "components": [
         {
           "name": "actualizeOauth",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "applyCp073",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "auditDictionary",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/osint-dictionary-audit.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/osint-dictionary-audit.mjs"
           ]
         },
         {
           "name": "auditDirectory",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/osint-dictionary-audit.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/osint-dictionary-audit.mjs"
           ]
         },
         {
           "name": "buildBundle",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "buildMarkdownInventory",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "collectPages",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "commitProjection",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "enrichExperienceLots",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "enrichMethodPaths",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
@@ -3877,25 +3883,25 @@
         {
           "name": "extendHistoricalLookup",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "extendReader",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "extractToolLinks",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "finalizeToolSourceLinks",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-publication-integrity.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-publication-integrity.mjs"
           ]
         },
         {
@@ -3907,7 +3913,7 @@
         {
           "name": "historicalCoverage",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
@@ -3919,13 +3925,13 @@
         {
           "name": "impactCandidates",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "indexSyntax",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
@@ -3937,61 +3943,67 @@
         {
           "name": "inspectSources",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-drift.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-drift.mjs"
           ]
         },
         {
           "name": "linkComponents",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkDecisionDates",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkDeliveries",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "linkDimensions",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkDiscovery",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
+          ]
+        },
+        {
+          "name": "linkIncidents",
+          "evidence": [
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkJournalCheckpoints",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "linkLaterControls",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkMaintenance",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "linkOwnerDecisions",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
@@ -4003,37 +4015,37 @@
         {
           "name": "lookupHistoricalId",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
           "name": "mergeDiscoveryReadme",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "mergeOsintRelations",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "mergeToolSourceLinks",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "negativeControls",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/osint-dictionary-audit.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/osint-dictionary-audit.mjs"
           ]
         },
         {
           "name": "observationTime",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-publication-integrity.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-publication-integrity.mjs"
           ]
         },
         {
@@ -4057,19 +4069,19 @@
         {
           "name": "parseTree",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "previousToolLinks",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-publication-integrity.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-publication-integrity.mjs"
           ]
         },
         {
           "name": "protectionVerified",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
@@ -4081,7 +4093,7 @@
         {
           "name": "readPrevious",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-publication-integrity.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-publication-integrity.mjs"
           ]
         },
         {
@@ -4093,25 +4105,25 @@
         {
           "name": "renderCodeViews",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "renderDiscoveryReadme",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "renderOsintMermaid",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "resolveEntryPoint",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-osint-maintenance.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-osint-maintenance.mjs"
           ]
         },
         {
@@ -4123,19 +4135,19 @@
         {
           "name": "rewriteSourceUrls",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "trustedMain",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "trustedPreview",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
@@ -4147,13 +4159,13 @@
         {
           "name": "verifyBundle",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
           "name": "verifyPublicationProtection",
           "evidence": [
-            "https://github.com/Patricked-code/MCP/blob/2bb9ce7e778eeb91870d5af110b9e6610531de3f/scripts/knowledge-projection.mjs"
+            "https://github.com/Patricked-code/MCP/blob/c5a836b88adb6def9610a4f9ce364efac7072661/scripts/knowledge-projection.mjs"
           ]
         },
         {
@@ -11075,6 +11087,153 @@
               "afterRef": "4c766e1adf2c466ba6350230a6c903c70f5f8c68",
               "status": "HISTORICAL_CHANGE_REPORTED",
               "checkpointId": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-CP-088"
+            }
+          ],
+          "incidents": [
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-001",
+              "title": "CI figée Node 20 / assert.ok sans message",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                655
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-002",
+              "title": "Pagination manquante sur le canal #430",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": []
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-003",
+              "title": "Déconnexions récurrentes du connecteur MCP OAuth",
+              "status": "Contournement en place — cause racine non résolue",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": []
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-004",
+              "title": "Faux positif du lecteur Discovery (entryPoint sur requête inventée)",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                685
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-005",
+              "title": "Drift documentaire post-déploiement",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                571
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-006",
+              "title": "Donnée personnelle dans une version de travail de MISSION.md",
+              "status": "Résolu sur `main`",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                668
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-007",
+              "title": "Documents de connaissance non classés, contrôle documentaire en échec",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                530
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-008",
+              "title": "WORK_CONTEXT absent de la publication automatique",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                543
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-009",
+              "title": "Lecteur Discovery et graphe Mermaid en désaccord",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                558
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-010",
+              "title": "Publication bloquée par la taille d’un index",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                613
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-011",
+              "title": "Empreinte fausse dans le manifeste publié",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                616
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-012",
+              "title": "Certificat TLS expiré pendant un déploiement",
+              "status": "Rétabli, cause du non-renouvellement inconnue",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": []
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-013",
+              "title": "Régression d’affichage du cockpit avant fusion",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                650
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-014",
+              "title": "Vues publiées figées",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                673
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-015",
+              "title": "Clôture documentaire en échec à chaque déploiement",
+              "status": "Ouvert, hors du périmètre OSINT",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": []
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-016",
+              "title": "Bilan des sections 21 à 36 déclaré complet sans preuve suffisante",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                691
+              ]
+            },
+            {
+              "id": "WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-INC-017",
+              "title": "Test du registre en échec après une publication",
+              "status": "Résolu",
+              "evidence": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
+              "correctedByPrs": [
+                723
+              ]
             }
           ]
         },
