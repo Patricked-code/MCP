@@ -15,7 +15,7 @@
 - [x] Registre : douze décisions et trois instructions du 19 au 31 décembre ajoutées au producteur.
 - [ ] Registre : demandes, risques et validations encore figés au 17 décembre.
 - [x] Lecteur : champ `sourceAuthorityStatus`, qui signale les autorités sources modifiées depuis leur citation.
-- [ ] Graphe : relier décisions et objectifs sans casser les contrôles de fidélité.
+- [x] Graphe : décisions reliées aux objectifs dans le maillage, carte historique inchangée.
 - [x] D12 : provoquer une interruption de publication dans un test.
 - [x] Recette de reprise après interruption d’une découverte.
 - [x] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.

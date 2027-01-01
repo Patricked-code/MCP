@@ -207,6 +207,9 @@ export function extendReader(js){
   // Authorities are cited at a fixed revision: say which ones moved, never move the citation.
   const before=',references,checkpoints:f.continuity',status=',sourceAuthorityStatus:(f.identityAndTracking?.sourceAuthorities??[]).map(x=>({path:x.path,citedBlobSha:x.blobSha,status:!files.has(x.path)?"ABSENT_FROM_INDEX":files.get(x.path)===x.blobSha?"UNCHANGED":"CHANGED_SINCE_CITED"}))';
   if(!js.includes('sourceAuthorityStatus')){check(js.split(before).length===2,'READER_DRIFT');js=js.replace(before,()=>status+before);}
+  // Mesh only: the relational map keeps reproducing its historical versions byte for byte.
+  const loop=' for(const x of base.edges)put(',goals=' for(const d of experience.framework.identityAndTracking.relationalModel.decisions)for(const o of d.goalIds??[])put(d.id,o,"sert_objectif","EXPERIENCE_PATHS.json","PARENT_OR_ASSOCIATION",experience.sourceCommit);\n';
+  if(!js.includes(goals)){check(js.split(loop).length===2,'READER_DRIFT');js=js.replace(loop,()=>goals+loop);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
