@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "bb9699ec26d5b7e38faad3a6496e1e159dd09eaa",
+  "sourceCommit": "ddc10b007f7c3551372cdee45562b979319416d9",
   "pullRequests": [
     {
       "number": 85,
@@ -486,8 +486,8 @@
       "title": "docs(osint): comparer un à un Rejoin et le registre de connaissance",
       "state": "open",
       "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "989b39916239f2a2378a59e1dae9aff53cd4546c",
-      "updatedAt": "2027-01-01T21:08:31Z",
+      "headSha": "fd6dbc4f0a1f6bf5fedc467ffe5f8315dae667d6",
+      "updatedAt": "2027-01-01T21:13:46Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2027-01-01T21:08:29Z"
+    "observedAt": "2027-01-01T21:15:24Z"
   }
 }
