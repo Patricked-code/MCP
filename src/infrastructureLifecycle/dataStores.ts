@@ -117,7 +117,7 @@ export async function collectDataStores(host:Host,read:ReadOnlyTransport,now:()=
       return result.code===0&&result.stderr.trim()===''?result.stdout:null;
     }catch{stalled=true;return null;}
   };
-  let result=unknown('DATA_STORES_UNAVAILABLE'),databases:string|null|undefined;
+  let result=unknown('DATA_STORES_UNAVAILABLE');
   // A short-lived container or volume removed between two reads breaks one attempt: read again once,
   // but never after a timeout or a lost connection.
   for(let attempt=0;attempt<2&&!stalled&&result.status!=='OBSERVED';attempt++){
@@ -126,10 +126,9 @@ export async function collectDataStores(host:Host,read:ReadOnlyTransport,now:()=
     const volumes=await fetch(VOLUMES);
     const containers=volumes===null?null:await fetch(CONTAINERS);
     if(containers===null||volumes===null){result=unknown('DATA_STORES_UNAVAILABLE');continue;}
-    if(databases===undefined)databases=await fetch(DATABASES);
-    result=parseDataStores(volumes,containers,databases,observedAtMs);
+    result=parseDataStores(volumes,containers,null,observedAtMs);
   }
-  return result;
+  return result.status==='OBSERVED'?{...result,pleskDatabases:parsePleskDatabases(await fetch(DATABASES))}:result;
 }
 export async function observeDataStores(host:Host):Promise<DataStoreObservation>{
   try{const {runReadOnlyCommand}=await import('../ssh/client.js');return await collectDataStores(host,runReadOnlyCommand);}

@@ -94,6 +94,16 @@ test('Volumes are read before containers, so a volume created in between is re-r
     return {stdout:command.startsWith('plesk')?databases:command.startsWith('docker volume')?volumes:containers,stderr:'',code:0};},()=>1);
   assert.deepEqual(seen,['docker volume','docker ps','plesk db']);
 });
+test('A Plesk read that hangs never cancels the Docker retry',async()=>{
+  let reads=0;
+  const result=await collectDataStores('s1',async(_,command)=>{
+    if(command.startsWith('plesk'))throw Error('timeout');
+    if(command.startsWith('docker volume'))return {stdout:++reads===1?'':volumes,stderr:'',code:0};
+    return {stdout:containers,stderr:'',code:0};
+  },()=>1);
+  assert.equal(result.status,'OBSERVED');
+  if(result.status==='OBSERVED')assert.deepEqual([result.volumes.length,result.pleskDatabases],[3,null]);
+});
 test('A Docker that hangs is not asked twice',async()=>{
   const unavailable={status:'UNVERIFIED',reason:'DATA_STORES_UNAVAILABLE',writesPerformed:false};
   let calls=0,clock=0;
