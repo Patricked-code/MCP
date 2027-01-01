@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "beedcebcfd00c6436e1742cf2cc53101e50105b9",
+  "sourceCommit": "cd6eba5bae2e07953aafa4b38d99a19a587d586b",
   "pullRequests": [
     {
       "number": 85,
@@ -487,29 +487,19 @@
       "state": "open",
       "head": "claude/ailm-backup-days-179883452429256",
       "headSha": "cd079dd03d125164dd730b7ba631b9af149c361d",
-      "updatedAt": "2027-01-01T20:23:52Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 705,
-      "title": "docs(osint): relire URHKD en production et prouver la reprise après interruption",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "930e0721b6ae6a0f15eab78f48b5f360d0cee384",
-      "updatedAt": "2027-01-01T20:55:28Z",
+      "updatedAt": "2027-01-01T21:01:33Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-01T20:56:54Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-01T21:03:02Z"
   }
 }
