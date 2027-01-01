@@ -95,6 +95,8 @@ Le [SQL examiné](https://github.com/Patricked-code/MCP/blob/6516b4ab6d320739016
 
 Lignes par table : PROJECT 1 · CHANTIER 1 · OBJECTIVE 6 · DECISION 18 · INSTRUCTION 18 · MESSAGE 13 · AXIS 12 · LOT 20 · STATE 24 · FAMILY 40 · METHOD 19 · ISSUE 142 · PULL_REQUEST 37 · SOURCE 30 · ENTRY_POINT 18 · PLAN 20 · WORK 32 · CHECKPOINT 14 · COMMIT 46 · EVIDENCE 137 · RISK 9 · PROMPT 1 · OBJECTIVE_LOT 20 · OBJECTIVE_STATE 43 · DECISION_OBJECTIVE 39 · METHOD_ISSUE 26 · METHOD_PR 40 · METHOD_EVIDENCE 108 · ISSUE_REFERENCE 41 · DIRECTION 6 · DIRECTION_DECISION 39 · DELIVERABLE 8 · VALIDATION 5 · METHOD_LOT 61 · METHOD_STATE 92 · METHOD_FAMILY 78 · RELATION_TYPE 16 · MESH_ENTITY 77 700 · MESH_RELATION 82 590 · OBSERVATION 27 · CHANGE 8 · UNRESOLVED_REFERENCE 0.
 
+Relevé du 1er janvier 2027 : l’ajout des checkpoints du journal (#677) avait mis `CHECKPOINT` en écart. `source_commit` et `branch_after` sont désormais facultatifs pour cette table. Résultat après correction : 41 cohérentes, 1 vide, 165 236 lignes. Les tests de publication vérifient maintenant ce contrôle. Détail : [preuves URHKD](./subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__EVIDENCE_INDEX.md).
+
 ```sh
 node scripts/osint-dictionary-audit.mjs <copie locale de knowledge>
 ```
