@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,linkDiscovery,linkOwnerDecisions,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
@@ -969,8 +969,8 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
     assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
     // The declared dictionary must still describe what the publication contains, journal checkpoints included.
-    for(const comments of [[journalComment(8246418221,'## CP-088 · suite')],[journalComment(9000000001,'## CP-900 — Simulated')]]){
-    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);
+    for(const comments of [[journalComment(8246418221,'## CP-088 · suite'),...laterCheckpoints],[journalComment(9000000001,'## CP-900 — Simulated')]]){
+    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);linkLaterControls(exp);
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
     const audit=await auditDirectory(join(dir,'knowledge'));
     assert.deepEqual(audit.results.filter(r=>!['CONSISTENT','EMPTY'].includes(r.verdict)),[]);
@@ -1204,4 +1204,21 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.deepEqual(mesh.edges.filter(e=>Object.values(e).includes('sert_objectif')).map(e=>e.from+'>'+e.to).sort(),wanted);
     assert.ok(!q.osintRelations(exp).edges.some(e=>e.relation==='sert_objectif'));
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+const laterCheckpoints=[journalComment(8290942563,'## CP-105 · suite'),journalComment(8291817682,'## CP-106 · suite')];
+test('OSINT #529: later risks and validations follow their checkpoint and keep the earlier status',()=>{
+  const exp=currentExperience();linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);linkLaterControls(exp);
+  const g=exp.framework.identityAndTracking.relationalModel,risk=n=>g.risks.find(r=>r.id.endsWith('-RISK-'+n));
+  const before=structuredClone([g.risks,g.validationRecords]);
+  assert.equal(before[0].length,9);assert.equal(before[1].length,5);
+  linkJournalCheckpoints(exp,laterCheckpoints);linkLaterControls(exp);const once=JSON.stringify(exp);linkLaterControls(exp);assert.equal(JSON.stringify(exp),once);
+  assert.equal(g.risks.length,12);assert.equal(g.validationRecords.length,8);
+  for(const n of ['02','03']){assert.equal(risk(n).status,'SETTLED_REPORTED');assert.equal(risk(n).settled.previousStatus,'OPEN');}
+  assert.deepEqual(g.risks.slice(0,9).filter(r=>!r.settled),before[0].filter(r=>!/-0[23]$/.test(r.id)));
+  assert.deepEqual(g.validationRecords.slice(0,5),before[1]);
+  const lots=new Set(exp.framework.identityAndTracking.logicalLots.map(l=>l.id)),cps=new Set(exp.framework.continuity.initialCheckpoints.map(c=>c.id));
+  assert.ok(g.risks.every(r=>lots.has(r.lotId)));assert.ok(g.validationRecords.slice(5).every(v=>cps.has(v.checkpointId)));
+  linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);linkLaterControls(exp);
+  assert.deepEqual([g.risks,g.validationRecords],before);linkLaterControls(null);linkLaterControls({});
 });

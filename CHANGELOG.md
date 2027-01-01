@@ -14,6 +14,7 @@
 - `linkOwnerDecisions` inscrit douze décisions et trois instructions publiées dans #529 du 19 au 31 décembre, retirées si le commentaire d'origine manque.
 - Lecteur de connaissance : `sourceAuthorityStatus` signale les autorités citées qui ont changé depuis leur citation.
 - Maillage de connaissance : relation `sert_objectif` entre une décision et ses objectifs. La carte historique ne change pas.
+- `linkLaterControls` ajoute au registre trois risques et trois validations, et marque deux risques réglés en gardant leur ancien statut.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 
