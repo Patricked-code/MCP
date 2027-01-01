@@ -5,7 +5,8 @@
 
 - 31/12/2026 : méthode, identifiant et mandat publiés dans #529. Première découverte exécutée sur le chantier parent, [#675](https://github.com/Patricked-code/MCP/pull/675), [#677](https://github.com/Patricked-code/MCP/pull/677) et [#678](https://github.com/Patricked-code/MCP/pull/678).
 - 01/01/2027 : création autorisée par le propriétaire. Dossier inscrit, treize recettes évaluées, quatorze domaines rapprochés de l’existant. L’audit du dictionnaire a révélé un écart introduit par #677, corrigé dans la même livraison.
+- 01/01/2027 : URHKD et son parent retrouvés par Rejoin et par le lecteur publié, 41 tables cohérentes sur la publication [e74f3c1c](https://github.com/Patricked-code/MCP/commit/e74f3c1caf8d08001bcc122747e3f3224cd121d2).
 
 Aucune certification. Les recettes portent sur le chantier parent, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Vérifier que Rejoin et le lecteur publié retrouvent `WT-MCP-URHKD-20261231-01` et son parent, confirmer 41 tables cohérentes sur la publication, puis relever les consommateurs des 42 tables (D06).
+NEXT_ACTION_CURRENT: Appliquer la méthode en lecture à un second chantier, puis relever le motif des 339 références non résolues.

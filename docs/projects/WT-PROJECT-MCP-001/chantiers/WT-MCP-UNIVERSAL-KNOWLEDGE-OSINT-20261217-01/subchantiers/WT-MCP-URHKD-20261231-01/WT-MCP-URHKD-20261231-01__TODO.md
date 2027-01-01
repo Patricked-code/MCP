@@ -5,11 +5,12 @@
 
 - [x] D02 et D08 : matrice des cinq patrimoines et des cinq couches, avec support et règle d'écriture.
 - [x] D06 : contrôle automatique des 42 tables rétabli et rendu permanent.
-- [ ] D06 : consommateurs de chacune des 42 tables.
+- [x] D06 : consommateurs recherchés pour les 42 tables.
 - [x] D11 : rapprocher les champs demandés des tables OBSERVATION et CHANGE avant toute extension.
 - [x] D12 : relire le registre depuis trois révisions de l’historique Git.
-- [ ] D12 : tester une interruption de publication.
-- [ ] Recette de reprise après interruption d’une découverte.
+- [ ] D12 : provoquer une interruption de publication dans un test.
+- [x] Recette de reprise après interruption d’une découverte.
+- [ ] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.
 - [ ] Recette des sources inaccessibles : motif des 339 cibles non résolues de la découverte directe.
-- [ ] Après publication : vérifier que le lecteur et Rejoin retrouvent URHKD et son parent.
+- [x] Après publication : vérifier que le lecteur et Rejoin retrouvent URHKD et son parent.
 - [ ] Journal d'un sous-chantier dans Rejoin : suivre [#684](https://github.com/Patricked-code/MCP/pull/684), sans modifier ce chantier.
