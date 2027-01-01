@@ -378,6 +378,7 @@ function osintMesh(experience,b,links=null,work=null,options={}){
  const n=new Map(base.nodes.map(x=>[x.id,{...x,provenance:"EXPERIENCE_PATHS.json",sourceRevision:experience.sourceCommit}]));
  const edges=new Map();
  const put=(from,to,relation,provenance,kind,sourceRevision=rev)=>{if(!n.has(from)||!n.has(to))throw Error("MESH_DANGLING "+from+" "+to);edges.set(JSON.stringify([from,to,relation,provenance]),{from,to,relation,provenance,kind,sourceRevision});};
+ for(const d of experience.framework.identityAndTracking.relationalModel.decisions)for(const o of d.goalIds??[])put(d.id,o,"sert_objectif","EXPERIENCE_PATHS.json","PARENT_OR_ASSOCIATION",experience.sourceCommit);
  for(const x of base.edges)put(x.from,x.to,x.relation,"EXPERIENCE_PATHS.json",(x.relation.includes("candidate")||x.relation==="prerequis_planifie")?"CANDIDATE_RELEVANCE":x.relation.includes("reference_explicite")?"EXPLICIT_REFERENCE":x.relation==="preuve_ou_provenance"||x.relation==="trace"?"HISTORICAL_EVIDENCE":"PARENT_OR_ASSOCIATION",experience.sourceCommit);
  const add=(id,kind,label,metadata={},provenance="SOURCE_INDEX.json")=>{const old=n.get(id);if(old)n.set(id,{...old,...metadata,canonicalProvenance:provenance,canonicalRevision:rev});else n.set(id,{id,kind,label,...metadata,provenance,sourceRevision:rev});return id};
  const file=p=>"SOURCE:"+p,dir=p=>"DIRECTORY:"+p,sha=s=>"COMMIT:"+s,pr=x=>"PR-"+x,iss=x=>"ISSUE-"+x;

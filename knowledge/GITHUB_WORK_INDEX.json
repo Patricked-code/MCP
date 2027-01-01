@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "232e30530385218dcd2cf4c8d049f20bf68dfc37",
+  "sourceCommit": "50ab4595c4509ef166c2e7f702776a40f0b5a9ef",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2027-01-01T20:19:07Z",
+      "updatedAt": "2027-01-01T22:16:36Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4920,8 +4920,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-01T21:18:40Z",
-      "head": "6370707eff9e9179ae05a41adc40f5f669ae6933",
+      "updatedAt": "2027-01-01T22:19:45Z",
+      "head": "e53203793fb8286ac53f0186559c5ba57b7b10f0",
       "url": "https://github.com/Patricked-code/MCP/pull/709"
     },
     {
@@ -4995,6 +4995,24 @@
       "updatedAt": "2027-01-01T22:11:27Z",
       "head": "3d1a10a410b5ab42853d5920e9f254f030a0a957",
       "url": "https://github.com/Patricked-code/MCP/pull/717"
+    },
+    {
+      "number": 718,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T22:18:08Z",
+      "updatedAt": "2027-01-01T22:18:08Z",
+      "head": "caf04102e251a73c4e7003c624ab31b98d893579",
+      "url": "https://github.com/Patricked-code/MCP/pull/718"
+    },
+    {
+      "number": 719,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T22:21:37Z",
+      "updatedAt": "2027-01-01T22:21:37Z",
+      "head": "e3d31a0f3a137ecb0f3e5d02603183e1391e9477",
+      "url": "https://github.com/Patricked-code/MCP/pull/719"
     }
   ],
   "issues": [
@@ -6159,7 +6177,7 @@
     },
     {
       "name": "claude/ailm-backup-schedule-179883811130875",
-      "sha": "6370707eff9e9179ae05a41adc40f5f669ae6933",
+      "sha": "e53203793fb8286ac53f0186559c5ba57b7b10f0",
       "protected": false
     },
     {
@@ -6294,7 +6312,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "3d1a10a410b5ab42853d5920e9f254f030a0a957",
+      "sha": "e3d31a0f3a137ecb0f3e5d02603183e1391e9477",
       "protected": false
     },
     {
@@ -6499,7 +6517,7 @@
     },
     {
       "name": "main",
-      "sha": "232e30530385218dcd2cf4c8d049f20bf68dfc37",
+      "sha": "50ab4595c4509ef166c2e7f702776a40f0b5a9ef",
       "protected": true
     },
     {
@@ -6950,6 +6968,11 @@
     {
       "name": "mcp/docs-reconcile-22410169813f2726c51912d077329e21219c5682",
       "sha": "7f3a423fc12a3d147185a8da00089f6af1d99d90",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-232e30530385218dcd2cf4c8d049f20bf68dfc37",
+      "sha": "caf04102e251a73c4e7003c624ab31b98d893579",
       "protected": false
     },
     {

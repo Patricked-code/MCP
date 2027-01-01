@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "232e30530385218dcd2cf4c8d049f20bf68dfc37",
+  "sourceCommit": "50ab4595c4509ef166c2e7f702776a40f0b5a9ef",
   "pullRequests": [
     {
       "number": 85,
@@ -486,8 +486,8 @@
       "title": "feat(ailm): lire la programmation des sauvegardes Plesk en lecture seule",
       "state": "open",
       "head": "claude/ailm-backup-schedule-179883811130875",
-      "headSha": "6370707eff9e9179ae05a41adc40f5f669ae6933",
-      "updatedAt": "2027-01-01T21:18:40Z",
+      "headSha": "e53203793fb8286ac53f0186559c5ba57b7b10f0",
+      "updatedAt": "2027-01-01T22:19:45Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2027-01-01T22:11:26Z"
+    "observedAt": "2027-01-01T22:21:36Z"
   }
 }
