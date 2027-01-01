@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c523e8bd26d6a29973ddac918b85f63a7ef65d20",
+  "sourceCommit": "676e97cfe524a2b8bafbbbbc2cdf4a4a8604f883",
   "prs": [
     {
       "number": 1,
@@ -4932,6 +4932,24 @@
       "updatedAt": "2027-01-01T21:30:26Z",
       "head": "f0604420375bb4d5b93c7317fd504afd4ea164cb",
       "url": "https://github.com/Patricked-code/MCP/pull/710"
+    },
+    {
+      "number": 711,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T21:37:35Z",
+      "updatedAt": "2027-01-01T21:37:35Z",
+      "head": "ac447628b5425afb18afcae2fe6ad599ae63d0fd",
+      "url": "https://github.com/Patricked-code/MCP/pull/711"
+    },
+    {
+      "number": 712,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-01T21:37:40Z",
+      "head": "56fbf683bd343985357214efbc3840a790d396e8",
+      "url": "https://github.com/Patricked-code/MCP/pull/712"
     }
   ],
   "issues": [
@@ -5478,7 +5496,7 @@
       "number": 235,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T21:21:13Z",
+      "updatedAt": "2027-01-01T21:38:20Z",
       "url": "https://github.com/Patricked-code/MCP/issues/235"
     },
     {
@@ -6231,7 +6249,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "c523e8bd26d6a29973ddac918b85f63a7ef65d20",
+      "sha": "56fbf683bd343985357214efbc3840a790d396e8",
       "protected": false
     },
     {
@@ -6436,7 +6454,7 @@
     },
     {
       "name": "main",
-      "sha": "c523e8bd26d6a29973ddac918b85f63a7ef65d20",
+      "sha": "676e97cfe524a2b8bafbbbbc2cdf4a4a8604f883",
       "protected": true
     },
     {
@@ -7152,6 +7170,11 @@
     {
       "name": "mcp/docs-reconcile-c4b065fcfe380edefa4dd9963c4551078d985ac5",
       "sha": "2f02bdbaa880d7574674df47cd00ff6187437506",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-c523e8bd26d6a29973ddac918b85f63a7ef65d20",
+      "sha": "ac447628b5425afb18afcae2fe6ad599ae63d0fd",
       "protected": false
     },
     {
