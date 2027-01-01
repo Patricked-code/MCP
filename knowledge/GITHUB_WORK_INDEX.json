@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c43a294df2baf1187d3c9dee332d5f5eac04d2a8",
+  "sourceCommit": "1a6c0eca2bddd77fe94d9ce47fa65acaf6bf7393",
   "prs": [
     {
       "number": 1,
@@ -4977,6 +4977,24 @@
       "updatedAt": "2027-01-01T22:00:25Z",
       "head": "b14155ae46898abc9e0ed987206a88cb61514ac9",
       "url": "https://github.com/Patricked-code/MCP/pull/715"
+    },
+    {
+      "number": 716,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T22:07:56Z",
+      "updatedAt": "2027-01-01T22:07:56Z",
+      "head": "ece6264748d3e1132544f845e3376e837aae3d8f",
+      "url": "https://github.com/Patricked-code/MCP/pull/716"
+    },
+    {
+      "number": 717,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-01T22:09:03Z",
+      "head": "3d1a10a410b5ab42853d5920e9f254f030a0a957",
+      "url": "https://github.com/Patricked-code/MCP/pull/717"
     }
   ],
   "issues": [
@@ -5523,7 +5541,7 @@
       "number": 235,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T21:38:20Z",
+      "updatedAt": "2027-01-01T22:09:05Z",
       "url": "https://github.com/Patricked-code/MCP/issues/235"
     },
     {
@@ -6276,7 +6294,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "b14155ae46898abc9e0ed987206a88cb61514ac9",
+      "sha": "3d1a10a410b5ab42853d5920e9f254f030a0a957",
       "protected": false
     },
     {
@@ -6481,7 +6499,7 @@
     },
     {
       "name": "main",
-      "sha": "c43a294df2baf1187d3c9dee332d5f5eac04d2a8",
+      "sha": "1a6c0eca2bddd77fe94d9ce47fa65acaf6bf7393",
       "protected": true
     },
     {
@@ -7192,6 +7210,11 @@
     {
       "name": "mcp/docs-reconcile-c26-pr387-20261109",
       "sha": "e646c2d493003bd4c8d8810bb6a44f9ce037ed26",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-c43a294df2baf1187d3c9dee332d5f5eac04d2a8",
+      "sha": "ece6264748d3e1132544f845e3376e837aae3d8f",
       "protected": false
     },
     {
