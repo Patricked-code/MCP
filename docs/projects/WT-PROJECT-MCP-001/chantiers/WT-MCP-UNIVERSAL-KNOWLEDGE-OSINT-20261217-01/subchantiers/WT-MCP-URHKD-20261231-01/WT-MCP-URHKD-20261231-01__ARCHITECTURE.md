@@ -35,6 +35,33 @@ Les deux premiers et le dernier mêlent documents propres et projections génér
 | Historique | Git, commentaires, checkpoints | Ajout, sans réécriture |
 | Exploitation | Live State, file de tâches, Governed Deploy | Autorités runtime, hors de ce dossier |
 
+### Synchronisation entre les couches
+
+Relue le 1er janvier 2027 sur la publication [785aace3](https://github.com/Patricked-code/MCP/commit/785aace389fd6378a0103a1246a7573b29eed4be), source `c523e8bd`.
+
+| Passage | Contrôle | Résultat |
+| --- | --- | --- |
+| Autorité vers connaissance | Empreintes de `SOURCE_INDEX` contre l'arbre de `main` | 1 207 fichiers, aucun écart, aucun fichier hors index |
+| Autorité vers identité | Dossier URHKD dans l'inventaire et dans l'index | 13 documents sur 13 des deux côtés |
+| Historique vers connaissance | Dernier checkpoint de #529 dans le registre | CP-105 présent |
+| Exploitation | Live State, recalculé à la demande | État courant, validité déclarée de 60 secondes |
+| Références figées | 20 autorités sources citées par le registre | 11 inchangées, 9 modifiées depuis leur citation |
+
+Les 9 dernières ne sont pas une panne : le registre garde la version citée à l'origine. Le lecteur signale un tel changement pour les 11 sources du cadre, pas pour ces 20 autorités.
+
+## Six niveaux, droits et fraîcheur
+
+| Niveau | Contenu | Qui peut écrire | Fraîcheur constatée |
+| --- | --- | --- | --- |
+| Autorités originales | Issues, PR, documents sur `main` | Auteurs GitHub. `main` exige une PR et la CI | Immédiate |
+| Registres constitutifs | Dossier du chantier, inventaire documentaire | Par PR | À la fusion |
+| Producteurs | `knowledge-projection.mjs`, `knowledge-osint-maintenance.mjs` | Par PR | À la fusion |
+| Modèle | 23 champs et 42 tables de `EXPERIENCE_PATHS.json` | Le workflow de publication | Comme la projection |
+| Projections et index | Branche `mcp/state/current` | Le workflow. Suppression et réécriture d'historique interdites par règle | 1,3 à 2,2 minutes après chaque nouvelle révision de `main`, sur les 75 publiées depuis le 25 décembre |
+| Interfaces | `query.mjs`, Rejoin, cockpit | Lecture seule, aucune permission accordée | Rejoin lit `main` en direct, le lecteur lit la dernière publication |
+
+Un commentaire GitHub sans commit sur `main` attend le passage planifié, prévu aux minutes 17 et 47. Ce délai n'est pas mesuré ici. Reste inconnu : les droits effectifs de chaque compte GitHub.
+
 ## Champs d’une découverte
 
 | Élément demandé par D11 | Support natif |

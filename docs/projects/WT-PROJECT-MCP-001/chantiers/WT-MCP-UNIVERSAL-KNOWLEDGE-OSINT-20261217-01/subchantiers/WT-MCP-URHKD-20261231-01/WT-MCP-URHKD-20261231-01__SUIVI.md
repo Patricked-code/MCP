@@ -8,7 +8,8 @@
 - 01/01/2027 : URHKD et son parent retrouvés par Rejoin et par le lecteur publié, 41 tables cohérentes sur la publication [e74f3c1c](https://github.com/Patricked-code/MCP/commit/e74f3c1caf8d08001bcc122747e3f3224cd121d2).
 - 01/01/2027 : Rejoin et le registre comparés un à un sur le chantier parent.
 - 01/01/2027 : 23 champs d'identité classés, évolution relue sur 102 versions, usage par champ relevé, interruption de publication provoquée en test.
+- 01/01/2027 : nouvelle écriture de publication exécutée en production, six niveaux et cinq couches relus.
 
 Aucune certification. Les recettes portent sur le chantier parent, avec une application à Rejoin, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Relever les droits et la fraîcheur par niveau (D04), puis la synchronisation entre les cinq couches de mémoire (D08).
+NEXT_ACTION_CURRENT: Inscrire la découverte du registre dans les observations natives (D03), puis relever l'usage des 70 colonnes restantes (D06).
