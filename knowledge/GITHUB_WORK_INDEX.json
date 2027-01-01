@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "80c106cb5426ce81d460aee140050de09cdb3d80",
+  "sourceCommit": "5d2ebf373329b6e05745e816cbdd148fae476e7b",
   "prs": [
     {
       "number": 1,
@@ -4683,11 +4683,11 @@
     },
     {
       "number": 683,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2026-12-31T07:26:50Z",
-      "head": "28acdc0cfb73c9cd1db92523c71e7ab9ab49bdd3",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T20:14:28Z",
+      "updatedAt": "2027-01-01T20:14:28Z",
+      "head": "e7c826378a1a1bca726c4252230c9573717f4751",
       "url": "https://github.com/Patricked-code/MCP/pull/683"
     },
     {
@@ -5808,7 +5808,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T07:19:49Z",
+      "updatedAt": "2027-01-01T20:13:29Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -6011,7 +6011,7 @@
     },
     {
       "name": "claude/ailm-script-admission-179869914926458",
-      "sha": "28acdc0cfb73c9cd1db92523c71e7ab9ab49bdd3",
+      "sha": "e7c826378a1a1bca726c4252230c9573717f4751",
       "protected": false
     },
     {
@@ -6336,7 +6336,7 @@
     },
     {
       "name": "main",
-      "sha": "80c106cb5426ce81d460aee140050de09cdb3d80",
+      "sha": "5d2ebf373329b6e05745e816cbdd148fae476e7b",
       "protected": true
     },
     {
