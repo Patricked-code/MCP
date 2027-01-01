@@ -256,6 +256,9 @@ export function linkJournalCheckpoints(exp,comments){
   }
   if(!derived.length)return;
   continuity.initialCheckpoints=[...curated,...derived];
+  // A journal comment declares no commit: say so in the model instead of publishing a broken required field.
+  const columns=exp.framework.identityAndTracking?.relationalModel?.tables?.find(t=>t.name==='CHECKPOINT')?.fields??[];
+  for(const column of columns)if(['source_commit','branch_after'].includes(column.field)){column.nullable=true;column.type='text?';}
   // Where a cold start continues. The verified checkpoint above it stays as history.
   const {id,evidence,recordedAt}=derived.at(-1),resume=exp.framework.identityAndTracking?.resume;
   if(resume)resume.latestJournalCheckpoint={id,evidence,recordedAt,status:kind};
