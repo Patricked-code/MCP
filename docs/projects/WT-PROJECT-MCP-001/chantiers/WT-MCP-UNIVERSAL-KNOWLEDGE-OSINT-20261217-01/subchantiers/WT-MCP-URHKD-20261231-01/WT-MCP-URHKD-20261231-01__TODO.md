@@ -13,13 +13,13 @@
 - [x] D06 : usage des 190 colonnes.
 - [x] D06 : finalité de chaque table.
 - [x] Registre : douze décisions et trois instructions du 19 au 31 décembre ajoutées au producteur.
-- [ ] Registre : demandes, risques et validations encore figés au 17 décembre.
+- [x] Registre : risques et validations actualisés. Demandes laissées à leur commentaire d'origine, sans copie.
 - [x] Lecteur : champ `sourceAuthorityStatus`, qui signale les autorités sources modifiées depuis leur citation.
-- [ ] Graphe : relier décisions et objectifs sans casser les contrôles de fidélité.
+- [x] Graphe : décisions reliées aux objectifs dans le maillage, carte historique inchangée.
 - [x] D12 : provoquer une interruption de publication dans un test.
 - [x] Recette de reprise après interruption d’une découverte.
 - [x] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.
 - [x] Motif des 339 cibles non résolues de la découverte directe.
-- [ ] Recette des sources inaccessibles : cas d’une source privée, sans la publier.
+- [x] Recette des sources inaccessibles : cas d’une source privée, sans la publier.
 - [x] Après publication : vérifier que le lecteur et Rejoin retrouvent URHKD et son parent.
 - [ ] Journal d'un sous-chantier dans Rejoin : suivre [#684](https://github.com/Patricked-code/MCP/pull/684), sans modifier ce chantier.

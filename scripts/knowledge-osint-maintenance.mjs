@@ -207,6 +207,9 @@ export function extendReader(js){
   // Authorities are cited at a fixed revision: say which ones moved, never move the citation.
   const before=',references,checkpoints:f.continuity',status=',sourceAuthorityStatus:(f.identityAndTracking?.sourceAuthorities??[]).map(x=>({path:x.path,citedBlobSha:x.blobSha,status:!files.has(x.path)?"ABSENT_FROM_INDEX":files.get(x.path)===x.blobSha?"UNCHANGED":"CHANGED_SINCE_CITED"}))';
   if(!js.includes('sourceAuthorityStatus')){check(js.split(before).length===2,'READER_DRIFT');js=js.replace(before,()=>status+before);}
+  // Mesh only: the relational map keeps reproducing its historical versions byte for byte.
+  const loop=' for(const x of base.edges)put(',goals=' for(const d of experience.framework.identityAndTracking.relationalModel.decisions)for(const o of d.goalIds??[])put(d.id,o,"sert_objectif","EXPERIENCE_PATHS.json","PARENT_OR_ASSOCIATION",experience.sourceCommit);\n';
+  if(!js.includes(goals)){check(js.split(loop).length===2,'READER_DRIFT');js=js.replace(loop,()=>goals+loop);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -310,6 +313,37 @@ export function linkOwnerDecisions(exp,comments){
   const owned=new Set([...ownerDecisions.map(d=>root+'-DEC-'+d[0]),...ownerInstructions.map(r=>root+'-REQ-'+r[0])]);
   g.decisions=[...g.decisions.filter(d=>!owned.has(d.id)),...decisions];
   g.instructions=[...g.instructions.filter(r=>!owned.has(r.id)),...instructions];
+}
+
+// Risks and validations observed after the original model. Each row follows its journal checkpoint;
+// an earlier status is kept beside the new one, never erased.
+const laterRisks=[
+  ['10','18','8291817682','Clôture documentaire en échec après déploiement','OPEN','Lire le résultat de documentary-closure séparément de celui de deploy.'],
+  ['11','14','8290942563','Rejoin et le registre ne voient pas les mêmes checkpoints','CONTROL_REQUIRED','Lire les deux sources. Titrer chaque checkpoint avec CP et l\'identifiant complet.'],
+  ['12','19','8291817682','Citations de références restées à une ancienne révision','CONTROL_REQUIRED','Lire sourceAuthorityStatus avant de s\'appuyer sur une référence citée.']
+];
+const settledRisks=[
+  ['02','8291817682','Recette Node exécutée à chaque contrôle automatique de la publication.'],
+  ['03','8291817682','Le publisher actualise les compléments à chaque évolution de main.']
+];
+const laterValidations=[
+  ['06','8290942563','Audit du dictionnaire des 42 tables','41 tables cohérentes, 1 vide, 73 contre-exemples détectés sur 73'],
+  ['07','8291817682','Interruption d\'une publication','Panne simulée à chacune des quatre étapes finales, sur un dépôt simulé'],
+  ['08','8291817682','Conservation des champs d\'identité','102 versions publiées relues, aucun des 23 champs perdu']
+];
+export function linkLaterControls(exp){
+  const f=exp?.framework,g=f?.identityAndTracking?.relationalModel;
+  if(f?.authorityIssue!==529||g?.rootId!==root||!Array.isArray(g.risks)||!Array.isArray(g.validationRecords))return;
+  const at=id=>f.continuity?.initialCheckpoints?.find(c=>c.evidence===issue+id)?.id;
+  const owned=new Set([...laterRisks.map(r=>root+'-RISK-'+r[0]),...laterValidations.map(v=>root+'-VAL-'+v[0])]);
+  g.risks=[...g.risks.filter(r=>!owned.has(r.id)).map(r=>{
+    const {settled,...row}=r,found=settledRisks.find(x=>r.id===root+'-RISK-'+x[0]);
+    if(!found)return r;
+    const earlier=settled?{...row,status:settled.previousStatus}:row;
+    return at(found[1])?{...earlier,status:'SETTLED_REPORTED',settled:{previousStatus:earlier.status,reason:found[2],evidence:issue+found[1]}}:earlier;
+  }),...laterRisks.filter(r=>at(r[2])).map(([n,lot,id,title,status,mitigation])=>({id:root+'-RISK-'+n,title,status,lotId:root+'-LOT-'+lot,mitigation,evidence:issue+id}))];
+  g.validationRecords=[...g.validationRecords.filter(v=>!owned.has(v.id)),...laterValidations.filter(v=>at(v[1])).map(([n,id,title,scope])=>({id:root+'-VAL-'+n,title,
+    status:'REPORTED_PASS',checkpointId:at(id),scope,evidence:issue+id}))];
 }
 
 // One historical reconciliation. Never infer that a later projection is certified.

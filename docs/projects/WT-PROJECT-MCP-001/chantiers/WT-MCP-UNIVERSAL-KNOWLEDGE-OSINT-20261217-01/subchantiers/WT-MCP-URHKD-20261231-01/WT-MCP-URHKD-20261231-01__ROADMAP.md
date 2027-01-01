@@ -18,6 +18,6 @@ L'ordre M01 à M12 vient de [8245999726](https://github.com/Patricked-code/MCP/i
 | M09 | Lacunes réelles | C05 | En cours |
 | M10 | Capitalisation native | C06 | En cours |
 | M11 | Découverte depuis les identifiants | C07, C10 | OSINT fait, URHKD à relire après publication |
-| M12 | Conservation, reprise, non-régression | C09, C11 | Partiel |
+| M12 | Conservation, reprise, non-régression | C09, C11 | Fait, voir EVIDENCE_INDEX |
 
 C08, communication : flux du parent dans #529, sans nouveau bus.

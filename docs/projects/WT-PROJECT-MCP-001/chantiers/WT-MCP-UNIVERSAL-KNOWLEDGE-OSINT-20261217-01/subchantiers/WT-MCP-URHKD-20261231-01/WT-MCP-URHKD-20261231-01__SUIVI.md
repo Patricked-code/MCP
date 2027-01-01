@@ -12,7 +12,9 @@
 - 01/01/2027 : découverte du registre relue dans la publication, usage des 190 colonnes relevé.
 - 01/01/2027 : D06, D07, D09, D10 et D13 livrés. Lacune trouvée : les décisions du registre s'arrêtaient au 17 décembre. Le producteur en ajoute douze, avec trois instructions, relues après publication.
 - 01/01/2027 : le lecteur indique pour chacune des 20 autorités citées si elle a changé. Essai sur la publication fd9aa136 : 9 modifiées, 11 identiques.
+- 01/01/2027 : le maillage relie chaque décision à ses objectifs, soit 61 liens.
+- 01/01/2027 : risques et validations du registre actualisés, recette des sources privées réussie. 13 recettes sur 13.
 
 Aucune certification. Les recettes portent sur le chantier parent, avec une application à Rejoin, pas sur toute entité du MCP.
 
-NEXT_ACTION_CURRENT: Relier décisions et objectifs dans le graphe, puis traiter les demandes, risques et validations figés au 17 décembre.
+NEXT_ACTION_CURRENT: Relire la publication, puis reprendre au chantier parent les inconnues des §25, §27 et §29.
