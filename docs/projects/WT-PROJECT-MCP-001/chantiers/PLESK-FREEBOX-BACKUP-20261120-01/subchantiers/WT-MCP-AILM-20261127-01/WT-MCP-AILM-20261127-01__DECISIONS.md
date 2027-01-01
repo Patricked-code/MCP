@@ -86,3 +86,13 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Modification du 01/01/2027**, décidée par le propriétaire dans la même session (« Remplacer la relecture ») : pour les PR AILM de documentation ou de lecture seule, une revue automatisée indépendante, sans constat bloquant sur la version exacte, remplace la relecture de ChatGPT. Les autres conditions ne changent pas. ChatGPT relit toujours les PR capables d'agir sur les serveurs.
 - **Exclusions, accord explicite requis** : suppression, purge, changement de permissions ou de secrets, PR hors AILM.
 - **Portée** : un accord donné à cette session, inscrit ici pour mémoire. Ce document n'accorde aucun droit : un autre agent ou une autre session demande confirmation au propriétaire. Aucune protection GitHub n'est modifiée. Le propriétaire peut retirer cet accord à tout moment.
+
+## D12 — Cadence Plesk cible
+
+**Source** : décision du propriétaire du 07/12/2026, retrouvée dans son journal privé le 01/01/2027. Elle est reprise ici, pas renouvelée.
+
+- Plesk : incrémentale chaque semaine, complète chaque mois, une seule programmation active par serveur, destination Freebox.
+- La série courante est vérifiée et la précédente reste conservée pendant la transition.
+- Les sauvegardes SQL, Redis et de volumes gardent leur propre rythme.
+
+**État** : non appliquée. Le passage en hebdomadaire porte à sept jours la perte possible entre deux sauvegardes Plesk ; il suppose une copie externe vérifiée. Cette décision n'autorise AILM à modifier aucun réglage.

@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2027-01-01 — AILM D12 : cadence Plesk cible retrouvée
+
+Décision du propriétaire du 07/12/2026, reprise de son journal privé : incrémentale hebdomadaire, complète mensuelle, une programmation active par serveur, série précédente conservée pendant la transition. Non appliquée ; aucun réglage modifié par AILM.
+
 ## 2027-01-01 — OSINT : sous-chantier URHKD, sans second moteur ni registre (#529)
 
 **Décision du propriétaire** : créer `WT-MCP-URHKD-20261231-01` sous le chantier OSINT. Il spécialise la méthode KNOWLEDGE-RECONCILIATION et réutilise `query.mjs`. Détail : [DECISIONS URHKD](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__DECISIONS.md).
