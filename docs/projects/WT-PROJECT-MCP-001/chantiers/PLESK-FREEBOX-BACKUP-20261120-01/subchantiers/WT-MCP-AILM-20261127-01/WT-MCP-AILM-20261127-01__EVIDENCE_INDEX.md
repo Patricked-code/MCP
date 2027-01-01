@@ -12,9 +12,9 @@
 | [8234945705](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8234945705) | Prise en charge et état en direct | Observé le 30/12/2026 |
 | `tests/infrastructureLifecycleDockerInventory.test.ts`, `…DockerStorage.test.ts`, `…Service.test.ts` | Correctif AILM-01 | Déployé et observé le 31/12/2026 (#657) |
 | `tests/dockerImageLayering.test.ts`, mesure LAB et relevés S1 (D07) | Croissance disque par déploiement | Déployé et mesuré le 31/12/2026 (#657) |
-| `tests/scriptCatalog.test.ts` | Catalogue AILM-05 : intégrité déployée ; arguments et relecture (D10) testés, non déployés | Module non raccordé |
+| `tests/scriptCatalog.test.ts` | Catalogue AILM-05 : intégrité, arguments et relecture (D10) | Déployé le 01/01/2027 (#683) ; module non raccordé |
 | `tests/missionContinuityTool.test.ts` | Résolution par le seul identifiant AILM | Observé en direct le 31/12/2026, `PARTIAL` |
 | `tests/s1DeployImageIdentity.test.ts` | Identité des images et espace libre (D09) | Déployé le 31/12/2026 (#663) ; refus et retour arrière réels non observés |
-| `tests/infrastructureLifecycleBackupStore.test.ts` | Inventaire des sauvegardes par catégorie | Déployé et observé sur S1 et S2 le 31/12/2026 (#669) |
+| `tests/infrastructureLifecycleBackupStore.test.ts` | Inventaire des sauvegardes par catégorie | Déployé et observé sur S1 et S2 le 31/12/2026 (#669) ; `distinctDays` testé, non déployé |
 
 Preuves antérieures : [EVIDENCE_INDEX parent](../../PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md). Aucun gain d'espace, transfert ou restauration n'est attesté ici.

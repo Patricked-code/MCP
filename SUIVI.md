@@ -1,9 +1,15 @@
 # SUIVI.md
 
-## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
+## 2027-01-01 — AILM-01 : S1 ne conserve qu'une nuit de sauvegardes Plesk
+
+- Audit réel à 20:14 UTC : 222 archives candidates sur S1, toutes du 1er janvier, contre 1 554 la veille (depuis le 25/12). S2 garde les siennes depuis le 06/10. Rotation Plesk probable, non vérifiée ; aucune suppression par AILM.
+- `backupStore` ajoute `distinctDays` par catégorie, pour que ce cas soit visible (candidat, non déployé).
+- **NEXT_ACTION** : relecture de ChatGPT, puis fusion selon D11 d'AILM ; réglage de rétention à confirmer par le propriétaire.
+
+## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (déployé le 01/01/2027 par #683)
 
 - Les valeurs d'arguments sont contrôlées contre le type déclaré ; un catalogue relu obéit aux mêmes règles que sa construction. Aucune exécution, module non raccordé.
-- `TASK-20261127-002` en cours. **NEXT_ACTION** : confirmation de ChatGPT, puis fusion selon l'autorisation permanente du propriétaire (D11 d'AILM).
+- `main` `5d2ebf37`, déployé et sain. `TASK-20261127-002` est BLOCKED : aucun script candidat n'est configuré sur S1.
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (déployé par #669)
 

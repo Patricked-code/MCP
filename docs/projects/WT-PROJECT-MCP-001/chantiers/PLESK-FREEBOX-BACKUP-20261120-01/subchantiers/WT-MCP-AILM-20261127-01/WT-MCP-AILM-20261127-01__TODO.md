@@ -9,6 +9,7 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] D08 : reconnexion automatique observée pour Claude Code le 31/12/2026 ; reste à observer pour ChatGPT.
 - [x] AILM-01 : mesurer les volumes Docker (`dockerStorage`, 31/12/2026).
 - [x] AILM-01 : inventorier les sauvegardes, sans lire leur contenu (#669, 31/12/2026).
+- [ ] AILM-01 : compter les jours couverts par les archives (`distinctDays`, candidat).
 - [ ] AILM-01 : mesurer la capacité Freebox (configuration privée attendue).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [x] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09, #663, 31/12/2026).
@@ -20,9 +21,9 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] Dépendance de D07 : mise à jour gouvernée et régulière de l'image de base et des paquets, avec preuve de reconstruction. `node:20-alpine` n'est pas fixé par empreinte et Node 20 n'est plus maintenu depuis avril 2026 : prévoir une version maintenue.
 - [ ] AILM-03 : réconcilier les deux modules `resourceClassification`.
 - [ ] AILM-02 : mesurer RAM, swap, CPU, E/S et OOM au lieu de les recevoir de l'appelant.
-- [ ] AILM-05 : contrôler les valeurs d'arguments et la relecture du catalogue (D10, candidat, `TASK-20261127-002`).
+- [x] AILM-05 : contrôler les valeurs d'arguments et la relecture du catalogue (D10, #683, 01/01/2027).
 - [ ] AILM-05 : raccorder le catalogue au plan quand des scripts candidats sont configurés.
 - [ ] AILM-08 : vérifier qu'une archive se restaure et que chaque site est couvert ; l'inventaire ne le prouve pas.
 - [ ] AILM-12 : pages du cockpit par projet et par périmètre.
 
-**Attendu du propriétaire** : configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.
+**Attendu du propriétaire** : réglage de rétention des sauvegardes Plesk de S1, configuration privée Freebox et reçus PRC17, identité machine de l'exécuteur, autorisation explicite avant toute suppression réelle.

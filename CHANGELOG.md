@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, candidat non déployé)
+## 2027-01-01 — AILM-01 : jours couverts par les sauvegardes (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : `backupStore` ajoute `distinctDays` par catégorie, le nombre de jours UTC où au moins un fichier a été modifié. Champ additif ; les autres valeurs ne changent pas.
+
+## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 
 - Ajoute `bindScriptArguments` : refuse une valeur absente, non déclarée ou du mauvais type, sans la répéter dans le motif. L'entrée est lue dans le catalogue revalidé.
 - `validateCatalog` refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
