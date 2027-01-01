@@ -77,7 +77,7 @@ La méthode ne dépend donc pas d'OSINT. Elle trouve des citations, pas des caus
 Recherche textuelle de la clé de stockage dans le lecteur, le publieur, la maintenance et les tests. Elle montre un usage possible, pas son résultat.
 
 - 40 tables ont leur clé citée par le lecteur ou le publieur.
-- `DECISION_OBJECTIVE` (`goalIds`, 39 liens) et `RELATION_TYPE` (`relationTypes`, 16 types) ne sont lues que par l'audit. Le graphe ne montre donc pas quel objectif sert une décision. Le lien se lit dans le registre, champ `decisions[].goalIds`.
+- `DECISION_OBJECTIVE` (`goalIds`, 39 liens) et `RELATION_TYPE` (`relationTypes`, 16 types) ne sont lues que par l'audit. La carte historique ne montre donc pas quel objectif sert une décision. Le lien se lit dans le registre, champ `decisions[].goalIds`, et dans le maillage, relation `sert_objectif`. La carte reste inchangée, car trois tests la comparent à ses anciennes versions.
 - Ajout de cette relation essayé puis retiré : il fait échouer trois contrôles qui protègent la reproduction fidèle des vues déjà publiées. Ces contrôles priment sur un gain d'affichage.
 
 ## Reprise après interruption

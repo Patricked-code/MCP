@@ -1188,3 +1188,20 @@ test('OSINT #529: the reader flags the cited authorities that changed since they
     assert.deepEqual(r,cited.map((x,i)=>({path:x.path,citedBlobSha:x.blobSha,status:['UNCHANGED','CHANGED_SINCE_CITED','ABSENT_FROM_INDEX'][i]})));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('OSINT #529: in the mesh every decision reaches its objectives, the historical map is unchanged',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'osint-goals-')),git={encoding:'utf8',maxBuffer:64*1024*1024};
+  try{
+    for(const path of gitRead('git',['ls-tree','-r','--name-only',projectionRef,'knowledge/'],git).trim().split('\n')){
+      mkdirSync(join(dir,path,'..'),{recursive:true});writeFileSync(join(dir,path),gitRead('git',['show',projectionRef+':'+path],git));
+    }
+    const js=extendReader(readDiscovery('query.mjs'));assert.equal(extendReader(js),js);
+    writeFileSync(join(dir,'knowledge/discovery/query.mjs'),js);
+    const q=await import(pathToFileURL(join(dir,'knowledge/discovery/query.mjs'))),exp=currentExperience();linkOwnerDecisions(exp,ownerActs);
+    const wanted=exp.framework.identityAndTracking.relationalModel.decisions.flatMap(d=>d.goalIds.map(o=>d.id+'>'+o)).sort();
+    const mesh=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{});
+    assert.ok(wanted.length>=61);
+    assert.deepEqual(mesh.edges.filter(e=>Object.values(e).includes('sert_objectif')).map(e=>e.from+'>'+e.to).sort(),wanted);
+    assert.ok(!q.osintRelations(exp).edges.some(e=>e.relation==='sert_objectif'));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
