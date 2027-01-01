@@ -103,7 +103,7 @@ Chantier parent, `main` cd6eba5b pour Rejoin et publication e74f3c1c pour le reg
 | Documents du dossier | 15 | 15 | 15 |
 | Checkpoints de #529 | 88 | 123 | 69 |
 
-- 54 checkpoints manquent à Rejoin. Il exige l'identifiant complet dans les 900 premiers caractères. Six ont été relus, aucun ne le contient.
+- 54 checkpoints manquent à Rejoin. Il exige l'identifiant complet dans les 900 premiers caractères. Les 54 ont été relus : 48 ne le contiennent pas et 6 le citent plus loin.
 - 19 entrées manquent au registre, qui exige un titre `CP-nnn`. Ce sont des checkpoints sans numéro en titre, mais aussi des instructions, des témoins et des accusés de réception que Rejoin retient parce qu'ils citent un checkpoint.
 - Aucune des deux listes ne suffit seule. Leur réunion donne 142 commentaires.
 
