@@ -123,6 +123,14 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 - **Constat** : les archives du 25 au 31/12 ne sont plus dans le dossier de S1. Le jeu restant a été écrit en quatre minutes, la nuit du 1er janvier.
 - **Hypothèse, non vérifiée** : rotation Plesk, une sauvegarde complète hebdomadaire remplaçant la série précédente. Aucun outil AILM ne supprime ni ne planifie quoi que ce soit.
 - **Risque** : si ce jeu est incomplet ou illisible, ce dossier n'offre pas de repli antérieur. Une copie externe n'est pas attestée ici.
-- **Suite** : `distinctDays` (candidat) donne le nombre de jours UTC où des fichiers ont été modifiés ; un grand nombre de fichiers ne peut plus cacher une seule nuit. Réglage de rétention à confirmer dans Plesk par le propriétaire ; aucun changement sans son accord.
+- **Suite** : `distinctDays` (déployé par #702) donne le nombre de jours UTC où des fichiers ont été modifiés ; un grand nombre de fichiers ne peut plus cacher une seule nuit. Réglage de rétention à confirmer dans Plesk par le propriétaire ; aucun changement sans son accord.
 
-NEXT_ACTION: AILM-01 — faire relire puis déployer `distinctDays`, puis mesurer la capacité Freebox dès que sa configuration privée est fournie ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Jours couverts en production et programmation Plesk — 01/01/2027, 21:12 UTC
+
+- [#702](https://github.com/Patricked-code/MCP/pull/702) fusionnée (`bb9699ec`), déployée, conteneur sain sur cette révision. Relecture de ChatGPT sans réserve bloquante ([8290845223](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8290845223)).
+- **Observé en direct**, archives candidates : S1 `distinctDays` 1 (222 fichiers), S2 `distinctDays` 21 (1 841 fichiers, du 06/10/2026 au 01/01/2027). `distinctDays` compte des jours de modification de fichiers, pas des points de restauration.
+- **Candidat** : `backupSchedule` lit la programmation des sauvegardes dans la base de Plesk (niveau, destination, période, limite de sauvegardes complètes, dernier passage). Une seule commande fixe, deux `SELECT` (les groupes, puis le total de contrôle) ; aucun nom de site, d'adresse ou de stockage ne sort du serveur. Il dira si une limite explique la perte d'historique de S1. Il ne prouve ni succès ni restauration, et ne change aucun réglage.
+- **LAB** : requête exécutée sur MariaDB 10.11 avec `ONLY_FULL_GROUP_BY` ; table vide, table remplie et table absente vérifiées. Le schéma réel de S1 et S2 reste à observer : s'il diffère, la mesure est refusée, jamais inventée.
+- **`documentary-closure`** : reproduit localement sur `bb9699ec`, 23 écarts documentaires. Trois concernaient AILM ; ils sont traités par la déclaration d'équivalence de [SOURCE_OF_TRUTH](./WT-MCP-AILM-20261127-01__SOURCE_OF_TRUTH.md). Les 20 autres appartiennent au chantier parent PLESK (3), à `WT-IAM-20261205-01` (15) et à `WT-MCP-REJOIN-CONTINUITY-20261219-01` (2).
+
+NEXT_ACTION: AILM-01 — déployer `backupSchedule` après revue automatisée (D11 modifiée le 01/01/2027), observer S1 et S2, puis mesurer la capacité Freebox dès que sa configuration privée est fournie ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

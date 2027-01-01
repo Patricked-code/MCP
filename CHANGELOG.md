@@ -1,6 +1,11 @@
 # CHANGELOG.md
 
-## 2027-01-01 — AILM-01 : jours couverts par les sauvegardes (#492, candidat non déployé)
+## 2027-01-01 — AILM-01 : programmation des sauvegardes Plesk (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupSchedule`, la programmation Plesk regroupée par niveau, destination, période et limite de sauvegardes complètes. Lecture seule, champ additif, aucun nom de site.
+- AILM déclare ses équivalences documentaires dans son `SOURCE_OF_TRUTH`.
+
+## 2027-01-01 — AILM-01 : jours couverts par les sauvegardes (#492, déployé par #702)
 
 - `mcp_infrastructure_lifecycle` : `backupStore` ajoute `distinctDays` par catégorie, le nombre de jours UTC où au moins un fichier a été modifié. Champ additif ; les autres valeurs ne changent pas.
 

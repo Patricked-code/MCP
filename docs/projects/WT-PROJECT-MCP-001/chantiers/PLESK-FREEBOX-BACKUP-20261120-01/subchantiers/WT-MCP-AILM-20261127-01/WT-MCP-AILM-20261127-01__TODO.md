@@ -9,12 +9,13 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [ ] D08 : reconnexion automatique observée pour Claude Code le 31/12/2026 ; reste à observer pour ChatGPT.
 - [x] AILM-01 : mesurer les volumes Docker (`dockerStorage`, 31/12/2026).
 - [x] AILM-01 : inventorier les sauvegardes, sans lire leur contenu (#669, 31/12/2026).
-- [ ] AILM-01 : compter les jours couverts par les archives (`distinctDays`, candidat).
+- [x] AILM-01 : compter les jours couverts par les archives (`distinctDays`, #702, 01/01/2027).
+- [ ] AILM-01 : lire la programmation et la limite de conservation des sauvegardes Plesk (`backupSchedule`, candidat).
 - [ ] AILM-01 : mesurer la capacité Freebox (configuration privée attendue).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.
 - [x] AILM-01 : déployer le contrôle d'espace libre et l'identité des images (D09, #663, 31/12/2026).
 - [ ] D09 : observer un refus réel et un retour arrière réel ; rendre l'attestation lisible par un outil.
-- [ ] Dépendance : `documentary-closure` échoue après chaque déploiement, sans bloquer le déploiement technique. Cause à traiter par le chantier responsable.
+- [ ] Dépendance : `documentary-closure` échoue après chaque déploiement, sans bloquer le déploiement technique. Cause : 23 écarts documentaires, dont 3 d'AILM traités le 01/01/2027 ; les autres relèvent de leurs chantiers.
 - [ ] AILM-03 : qualifier en lecture seule les 129 images et les 9 conteneurs arrêtés restants sur S1, sans nouvelle suppression ([relevé opérateur](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8238925727)).
 - [ ] AILM-04 : exiger un inventaire (identifiant, étiquettes, date, commit) avant toute suppression d'image.
 - [ ] AILM-04 : garder un budget de cache Docker au lieu de le vider, sinon D07 perd son effet au déploiement suivant.

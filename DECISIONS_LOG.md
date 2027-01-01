@@ -4,6 +4,10 @@
 
 **Décision du propriétaire** : créer `WT-MCP-URHKD-20261231-01` sous le chantier OSINT. Il spécialise la méthode KNOWLEDGE-RECONCILIATION et réutilise `query.mjs`. Détail : [DECISIONS URHKD](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__DECISIONS.md).
 
+## 2027-01-01 — AILM : une revue automatisée remplace la relecture de ChatGPT pour les PR sans effet (#492)
+
+**Décision du propriétaire** : pour les PR AILM de documentation ou de lecture seule, une revue automatisée sans constat bloquant sur la version exacte suffit. Les autres conditions et exclusions de D11 ne changent pas. Détail : D11 du dossier AILM.
+
 ## 2026-12-31 — AILM : autorisation permanente pour les PR ordinaires (#492)
 
 **Décision du propriétaire** : les PR AILM ordinaires sont fusionnées et déployées sans validation une par une, sous conditions. Suppressions, purges, permissions, secrets et PR hors AILM restent soumis à son accord (D11 d'AILM).
