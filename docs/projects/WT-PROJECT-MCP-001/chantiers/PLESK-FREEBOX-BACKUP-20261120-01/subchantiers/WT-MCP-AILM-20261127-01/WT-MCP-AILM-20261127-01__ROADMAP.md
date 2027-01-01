@@ -7,11 +7,11 @@ Autorité de planification : [Program Backlog V2](../../../../../../governance/p
 
 | Lot | Sujet | Planification | Réel | Constat |
 | --- | --- | --- | --- | --- |
-| AILM-01 | Inventaire | READY | EN COURS | Capacités S1/S2 observées. Inventaire Docker et mesure du stockage : voir [SUIVI](./WT-MCP-AILM-20261127-01__SUIVI.md). Fichiers et sauvegardes non inventoriés. |
+| AILM-01 | Inventaire | READY | EN COURS | Capacités S1/S2 observées. Inventaire Docker et mesure du stockage : voir [SUIVI](./WT-MCP-AILM-20261127-01__SUIVI.md). Sauvegardes Plesk inventoriées par catégorie ; capacité Freebox non mesurée. |
 | AILM-02 | Observabilité | BLOCKED | PARTIEL | [#603](https://github.com/Patricked-code/MCP/pull/603) : l'évaluateur reçoit ses métriques de l'appelant ; aucune mesure réelle RAM, CPU ou E/S. |
 | AILM-03 | Classification | BLOCKED | PARTIEL | [#590](https://github.com/Patricked-code/MCP/pull/590) et [#603](https://github.com/Patricked-code/MCP/pull/603) : deux modules `resourceClassification` ; celui de `src/infrastructure` n'est importé nulle part. |
 | AILM-04 | Rétention | BLOCKED | MANQUANT | [#604](https://github.com/Patricked-code/MCP/pull/604) hors `main`, non reprise (D05). |
-| AILM-05 | Cycle de vie des scripts | READY | PARTIEL | [#500](https://github.com/Patricked-code/MCP/pull/500) et [#585](https://github.com/Patricked-code/MCP/pull/585). Catalogue lié à la révision vérifiée (non déployé). Manifeste privé et identité machine absents. |
+| AILM-05 | Cycle de vie des scripts | READY | PARTIEL | [#500](https://github.com/Patricked-code/MCP/pull/500) et [#585](https://github.com/Patricked-code/MCP/pull/585). Catalogue lié à la révision vérifiée (déployé, non raccordé) ; contrôle des arguments candidat. Manifeste privé et identité machine absents. |
 | AILM-06 | Exécuteurs | BLOCKED | MANQUANT | Aucun exécuteur raccordé. |
 | AILM-07 | Sauvegarde | BLOCKED | PARTIEL | Deux timers S2 vers Freebox actifs ; sauvegardes non certifiées. |
 | AILM-08 | Restauration | BLOCKED | MANQUANT | Aucune restauration isolée attestée. |
