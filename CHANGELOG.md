@@ -1,6 +1,6 @@
 # CHANGELOG.md
 
-## 2027-01-01 — AILM-01 : programmation des sauvegardes Plesk (#492, candidat non déployé)
+## 2027-01-01 — AILM-01 : programmation des sauvegardes Plesk (#492, déployé par #709)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupSchedule`, la programmation Plesk regroupée par niveau, destination, période et limite de sauvegardes complètes. Lecture seule, champ additif, aucun nom de site.
 - AILM déclare ses équivalences documentaires dans son `SOURCE_OF_TRUTH`.

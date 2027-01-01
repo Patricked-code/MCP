@@ -133,4 +133,20 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 - **LAB** : requête exécutée sur MariaDB 10.11 avec `ONLY_FULL_GROUP_BY` ; table vide, table remplie et table absente vérifiées. Le schéma réel de S1 et S2 reste à observer : s'il diffère, la mesure est refusée, jamais inventée.
 - **`documentary-closure`** : reproduit localement sur `bb9699ec`, 23 écarts documentaires. Trois concernaient AILM ; ils sont traités par la déclaration d'équivalence de [SOURCE_OF_TRUTH](./WT-MCP-AILM-20261127-01__SOURCE_OF_TRUTH.md). Les 20 autres appartiennent au chantier parent PLESK (3), à `WT-IAM-20261205-01` (15) et à `WT-MCP-REJOIN-CONTINUITY-20261219-01` (2).
 
-NEXT_ACTION: AILM-01 — déployer `backupSchedule` après revue automatisée (D11 modifiée le 01/01/2027), observer S1 et S2, puis mesurer la capacité Freebox dès que sa configuration privée est fournie ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Cause de l'historique court de S1 — 01/01/2027, 23:00 UTC
+
+- [#709](https://github.com/Patricked-code/MCP/pull/709) fusionnée (`9a7e0055`) après une revue automatisée sans problème important, puis déployée. S1 exécute `2bb9ce7e`, qui la contient ; conteneur sain.
+
+| Programmation Plesk active | S1 | S2 |
+| --- | --- | --- |
+| Fréquence | chaque jour, complète chaque semaine | chaque jour, complète chaque semaine |
+| Sauvegardes complètes gardées | **1** | 2 |
+| Destination | serveur lui-même | stockage d'une extension Plesk |
+| Dernier passage | 01/01/2027, 01:17 UTC | 01/01/2027, 01:15 UTC |
+
+- **Cause, établie par le réglage et les fichiers** : S1 ne garde qu'une sauvegarde complète. Quand la nouvelle complète hebdomadaire se termine, Plesk retire la précédente et ses incrémentales. La suppression elle-même n'a pas été observée dans les journaux de Plesk.
+- **Risque** : après chaque complète, S1 n'a qu'un point de retour, sur le même disque que les sites. Une seconde tâche, hebdomadaire, est désactivée ; son dernier passage date du 15/10/2026.
+- **Recommandation au propriétaire** : garder 2 sauvegardes complètes sur S1. La série du 25 au 31/12 pesait 3,34 Go et S1 a 26,5 Go libres. Réglage à faire dans Plesk ; AILM ne modifie rien.
+- **À vérifier sur S2** : la tâche écrit vers une extension, mais le dossier local contient encore 1 841 archives candidates. Leur lien avec cette tâche n'est pas établi ; aucune suppression.
+
+NEXT_ACTION: AILM-01 — décision du propriétaire sur la limite de S1, puis mesure de la capacité Freebox dès que sa configuration privée est fournie ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
