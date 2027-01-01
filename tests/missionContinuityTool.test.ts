@@ -1024,3 +1024,44 @@ test('D03: the bare project ID never adopts the checkpoints of the work sharing 
   assert.equal(result.documentaryNextAction,null);
   assert.ok(result.blockers.includes('VERIFIED_CHECKPOINT_MISSING'),'missing checkpoint must stay explicit');
 });
+test('D03: a dossier whose own continuity equals its project UID keeps its #430 checkpoints',async()=>{
+  const id='WT-LEGACY-SAME-ID-01';
+  const legacy={path:'docs/projects/'+id+'/chantiers/'+id+'/'+id+'__CONTINUITY.md',content:'# Historique\n'};
+  const checkpoint={id:8250000010,user:{login:'Patricked-code',id:270385782},created_at:'2026-12-11T18:00:00Z',
+    updated_at:'2026-12-11T18:00:00Z',body:'## Checkpoint — '+id+'\nNEXT_ACTION_CURRENT: reprendre'};
+  const root={path:'docs/projects/'+id+'/'+id+'__MISSION.md',content:'# Racine\n'};
+  for(const files of [[...old,legacy],[...old,root,legacy]]){
+    const result=await recoverMissionFromGithub(id,reader(files,false,[checkpoint]),{observedAt:P5_OBSERVED});
+    assert.deepEqual(result.checkpointHistory.map(x=>x.id),['8250000010'],files.length+' files');
+  }
+  const rootOnly=await recoverMissionFromGithub(id,reader([...old,root],false,[checkpoint]),{observedAt:P5_OBSERVED});
+  assert.deepEqual(rootOnly.checkpointHistory,[]);
+});
+test('D03: an edited, re-scoped or foreign comment cannot redirect the declared journal',async()=>{
+  const next=p5Comment(8250000001,'### Checkpoint — '+P5+'\n**PROGRAMME_CURRENT_ID** : '+P5_CURRENT
+    +'\n**NEXT_ACTION_CURRENT** : poursuivre D03.',{created_at:'2026-12-31T06:00:00Z',updated_at:'2026-12-31T06:00:00Z'});
+  const read=(program:Record<string,unknown>[],checkpoints:Record<string,unknown>[])=>
+    recoverMissionFromGithub(P5,p5Reader(undefined,program,checkpoints),{observedAt:P5_OBSERVED});
+  const body=String(next.body);
+  for(const [label,edited] of Object.entries({
+    'edited after the observation':{...next,updated_at:'2026-12-31T08:00:00Z'},
+    'edited to another scope':{...next,body:body.replace(P5,P5+'-AUTRE')},
+    'edited to another programme':{...next,body:body.replace(String(P5_CURRENT),'1')},
+    'programme stated twice':{...next,body:body+'\n**PROGRAMME_CURRENT_ID** : '+P5_CURRENT},
+    'another author':{...next,user:{login:'other',id:1}}
+  })){
+    const result=await read([p5Entry,p5Current],[edited]);
+    assert.deepEqual(result.checkpointHistory,[],label);
+    assert.match(result.documentaryNextAction?.text??'',/matérialiser le RED/,label);
+  }
+  // A programme rewritten after a checkpoint supersedes it instead of mixing both.
+  const rewritten=await read([p5Entry,{...p5Current,updated_at:'2026-12-31T06:30:00Z'}],[next]);
+  assert.deepEqual(rewritten.checkpointHistory,[]);
+  const marker=(selector:string)=>({path:'docs/projects/'+PROJECT_ROOT+'/'+PROJECT_ROOT+'__CONTINUITY.md',
+    content:selectorMarker(selector,P5_ENTRY,P5_CURRENT)+'\n'+JOURNAL_235+'\n'});
+  await assert.rejects(()=>recoverMissionFromGithub(P5,p5Reader([...old,marker('WT-AUTRE-PROJET-01::PROJECT5-FEDERATION')]),
+    {observedAt:P5_OBSERVED}),/CONTINUITY_SELECTOR_DECLARATION_INVALID/);
+  const twice=marker(P5);twice.content+=selectorMarker(P5,P5_ENTRY,P5_CURRENT+1)+'\n';
+  await assert.rejects(()=>recoverMissionFromGithub(P5,p5Reader([...old,twice]),{observedAt:P5_OBSERVED}),
+    /CONTINUITY_SELECTOR_CONFLICT/);
+});

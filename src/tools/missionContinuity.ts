@@ -681,7 +681,9 @@ export async function recoverMissionFromGithub(
   // GitHub verifies existence/author/date, not claims within comments.
   // The parent journal is not a checkpoint authority for the child.
   // Nor is a project's shared journal: its checkpoints belong to their own work.
-  const checkpointRead=parents[0]||(continuityId===projectUids[0]&&!scope)?{items:[] as EvidencedCheckpoint[],error:null}
+  // A dossier under `chantiers/` keeps its own, even when its ID is the project UID.
+  const projectRootOnly=found.every(x=>x.path.split('/').length===4);
+  const checkpointRead=parents[0]||(projectRootOnly&&!scope)?{items:[] as EvidencedCheckpoint[],error:null}
     :await readCanonicalCheckpoints(read,continuityId,observedAt,scope,selectorJournal??journalOverride);
   const latestVerifiedCheckpoint=checkpointRead.items.at(-1)??null;
   let documentaryNextAction=requestedSelector

@@ -4,9 +4,7 @@
 
 - `mcp_rejoin_continuity` : reconnaît le dossier racine d'un projet (`docs/projects/<UID>/<UID>__<TYPE>.md`).
 - Un sélecteur peut avoir pour journal l'issue déclarée par `MCP_CONTINUITY_JOURNAL_V1` dans son document ; sans déclaration, #430 reste le journal. Une déclaration invalide ou en double est refusée.
-- L'identifiant du projet seul ne reprend pas les checkpoints des chantiers qui partagent son journal.
-
-## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
+- L'identifiant du projet seul ne reprend pas les checkpoints des chantiers qui partagent son journal. Un dossier sous `chantiers/` garde les siens, même si son identifiant est celui du projet.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, candidat non déployé)
 

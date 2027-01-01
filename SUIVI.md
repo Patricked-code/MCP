@@ -6,9 +6,8 @@
 - Admission : demande directe du propriétaire, travail GitHub seulement. Aucune tâche, session ni verrou créés ; aucune PR ouverte ne modifie `src/tools/missionContinuity.ts`.
 - Candidat : un dossier racine de projet est reconnu, et le journal d'un sélecteur vient du document publié sur `main` (#430 par défaut). Un journal invalide, un autre auteur ou une autre issue est refusé.
 - E2 et Rejoin restent distincts : E2 trouve UTE par le corps de #648 mais sans checkpoint natif ; Rejoin ne lit que `main`, où le dossier UTE n'est pas. UTE reste `NOT_FOUND` tant que sa branche n'est pas admise.
-- **NEXT_ACTION** : revue et décision du propriétaire sur la PR, puis déploiement gouverné et recette en direct du sélecteur.
-
-## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
+- 01/01/2027, réserves de la revue de ChatGPT traitées (#684, commentaire 8290018932) : l'exclusion des checkpoints ne vise plus que le dossier racine ; tests ajoutés pour les déclarations multiples, les autres périmètres et les commentaires édités.
+- **NEXT_ACTION** : relecture au SHA exact et décision du propriétaire sur la PR, puis déploiement gouverné et recette en direct du sélecteur.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
 
