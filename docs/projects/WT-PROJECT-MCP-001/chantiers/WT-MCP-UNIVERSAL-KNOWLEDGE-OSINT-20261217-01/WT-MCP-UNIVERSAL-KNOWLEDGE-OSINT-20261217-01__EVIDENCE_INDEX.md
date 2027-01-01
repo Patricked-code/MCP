@@ -575,7 +575,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 30 | Revue | Modèle seulement | Attribut sur `PULL_REQUEST` | Absent comme instance. Thèmes voisins : LOT-05, WORK-06 | Revues dans GITHUB_WORK_INDEX |
 | 31 | Test | Renseigné | Maillage technique | 0 nœuds ER, maillage : 319 tests | Maillage technique, pas pilotage |
 | 32 | Résultat | Renseigné | `STATE` (ER, 3 champs) | 24 nœuds `STATE-*` | — |
-| 33 | Incident | Absent | Registre INC-001..INC-016 (§28) | Absent comme instance. Thèmes voisins : STATE-23, FAMILY-07, LOT-11 | Pas de table ER dédiée. Registre documentaire |
+| 33 | Incident | Renseigné | `meshContract.incidents`, sans table ER | 17 nœuds `INC-*` du maillage technique, lus dans `__MEMORY.md` à chaque publication | Absents du graphe `.mmd`. Le registre documentaire reste la seule source |
 | 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instance : aucun des 8 CHANGE ne décrit une correction de défaut. Thèmes voisins : FAMILY-06, LOT-11 | Pas de nœud de correction peuplé |
 | 35 | Intégration | Absent | Merge + Governed Deploy | Absent comme instance. Thèmes voisins : axe INTEGRATION, LOT-09, FAMILY-20 | Tracé par la fusion des PR |
 | 36 | Publication | Absent | Knowledge Publication workflow | Absent comme instance. Le workflow figure comme source | Pas de table ni nœud de publication |
@@ -586,7 +586,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 41 | Action suivante | Registre seulement | `nextAction` sur les 32 travaux, `event` sur `CHECKPOINT` | 1 relation `prochaine_action` vers TC-35-TERMINAL-CERTIFICATION, dont le statut est HISTORICAL | Pas d’entité dédiée. La relation pointe vers une étape historique, pas vers l’action courante de `__SUIVI.md` |
 | 42 | Instruction de continuation | Renseigné | `PROMPT` (ER) + `__CONTINUITY.md` | 1 nœud `PROMPT-*` | — |
 
-**Résultat : 33/42 renseignés, 1/42 dans le registre seulement (action suivante), 5/42 modèle seulement, 3/42 absents (incident, intégration, publication).** Les numéros de nœud `N…` changent à chaque publication : citer l’identifiant. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
+**Résultat : 34/42 renseignés, 1/42 dans le registre seulement (action suivante), 5/42 modèle seulement, 2/42 absents (intégration, publication).** Les numéros de nœud `N…` changent à chaque publication : citer l’identifiant. Le maillage technique (`osintMesh`, 62 200 nœuds) couvre les dimensions absentes du graphe de pilotage. Le modèle ER est complet mais le peuplement effectif ne couvre pas toutes les tables.
 
 ### Types de relations requis par le mandat (20) confrontés aux relations matérialisées
 
@@ -603,7 +603,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 9 | Est implémenté par | Oui | `source_pr` (METHOD → PR), `source_issue` (entité → ISSUE) | N781=METHOD:CAPABILITY-ADDITIVE → N145=PR-502 (40 arêtes `source_pr`) |
 | 10 | Est vérifié par | Oui | `validation` | Tests, CI runs, recettes |
 | 11 | Est prouvé par | Oui | `preuve_ou_provenance`, `checkpoint` | CP avec SHA et preuves vérifiables |
-| 12 | Est corrigé par | Partiel | `source_pr` (METHOD → PR), registre §28 | INC-001 → PR #655, INC-004 → PR #685 (documentaire, pas de relation `type=fix` dans le graphe) |
+| 12 | Est corrigé par | Oui | `est_corrige_par` (incident → PR), maillage technique | INC-001 → PR-655, INC-004 → PR-685 |
 | 13 | Remplace | Oui | `remplace_sans_effacer` | Décisions supersédées préservées |
 | 14 | Complète | Partiel | `suite_chronologique` (112 arêtes), `continuation` (1 seule : N2=chantier → N952=PROMPT) | `suite_chronologique` couvre la complémentarité séquentielle ; `continuation` n'a qu'1 relation |
 | 15 | Poursuit | Oui | `continuation`, `prochaine_action` | NEXT_ACTION entre checkpoints |
@@ -613,15 +613,15 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 19 | Suit | Oui | `suite_chronologique`, `chronologie` | Séquence chronologique des CP |
 | 20 | Est associé à | Oui | `related_workstream`, `issue_observee_ou_reference` | Liens inter-chantiers (#529 ↔ #441) |
 
-**Résultat : 16/20 couverts, 4/20 partiels (Est corrigé par, Complète, Bloque, Débloque).** Les relations `risque`, `continuation` et `source_pr` ne modélisent pas directement « bloque/débloque », « complète » et « correction typée » ; la traçabilité est assurée par la documentation (registre §28, CP) et par `suite_chronologique`.
+**Résultat : 17/20 couverts, 3/20 partiels (Complète, Bloque, Débloque).** Les relations `risque` et `continuation` ne modélisent pas directement « bloque/débloque » et « complète » ; la traçabilité est assurée par la documentation (registre §28, CP) et par `suite_chronologique`.
 
-Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies ; 32 sont renseignées, 1 dans le registre seulement, 6 modèle seulement et 3 absentes. La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
+Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`) couvrent largement les 20 types requis par le mandat. Les 42 entités du modèle ER sont toutes définies ; 34 sont renseignées, 1 dans le registre seulement, 5 modèle seulement et 2 absentes. La navigation bidirectionnelle est assurée par `osintMesh()` et le graphe Mermaid.
 
 ---
 
 ## Registre structuré des échecs et résolutions (§28)
 
-Le registre INC-001 à INC-016 est tenu dans [MEMORY](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md), pour garder ce document sous la limite de lecture du MCP (180 000 octets).
+Le registre INC-001 à INC-017 est tenu dans [MEMORY](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md), pour garder ce document sous la limite de lecture du MCP (180 000 octets).
 
 ---
 
@@ -1313,8 +1313,8 @@ Un outil est cité seulement si son nom figure dans le diff d'une PR de la méth
 
 | 26 | Traçabilité de l'architecture et évolutions | COVERED | Table d'évolution architecturale déjà dans EVIDENCE_INDEX (8 phases : envisagée → certifiée). `__SOURCE_OF_TRUTH.md` porte l'architecture technique (publisher, Discovery, projections, maillage). PRs documentent chaque évolution. | Les 9 états définis par le mandat sont couverts par 8 phases effectives. L'état « historique » est implicite dans les archives. |
 | 27 | Capitalisation des méthodes et savoir-faire | PARTIAL | 19 méthodes cataloguées dans `EXPERIENCE_PATHS.json`. 13/13 catégories du mandat couvertes. 16 champs sur 26 renseignés nativement. Les 10 autres sont détaillés pour chaque méthode : 136 cellules avec preuve, 49 déduites. | 5 cellules sur 190 inconnues. Le statut CERTIFIED n'existe pour aucune des 19 méthodes publiées (HISTORICAL_* pour 15 méthodes, DOCUMENTED_METHOD_NOT_FULLY_CERTIFIED pour 3, CANDIDATE_NOT_CERTIFIED pour 1). Le champ Résultats est donc partiel. |
-| 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-016 dans `__MEMORY.md`, 20 champs par difficulté. 16 difficultés cataloguées : 13 résolues, 1 rétablie, 1 contournée et 1 ouverte. | Causes non établies pour INC-003, INC-005 et le non-renouvellement de INC-012. INC-015 ouvert, hors périmètre. Difficultés recherchées par mots dans les commentaires de #529 : liste non exhaustive. |
-| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 33/42 entités renseignées, 1 dans le registre seulement, 6 modèle seulement, 3 absentes. 16/20 relations couvertes, 4 partielles (Est corrigé par, Complète, Bloque, Débloque). | 9 entités sans instance et l’action suivante sans entité dédiée. Relations Est corrigé par, Complète, Bloque et Débloque non modélisées directement dans le graphe. |
+| 28 | Capitalisation des échecs et résolutions | PARTIAL | Registre structuré INC-001..INC-017 dans `__MEMORY.md`, 20 champs par difficulté. 17 difficultés cataloguées : 14 résolues, 1 rétablie, 1 contournée et 1 ouverte. | Causes non établies pour INC-003, INC-005 et le non-renouvellement de INC-012. INC-015 ouvert, hors périmètre. Difficultés recherchées par mots dans les commentaires de #529 : liste non exhaustive. |
+| 29 | Maillage hiérarchique et relationnel | PARTIAL | Deux niveaux de maillage : (1) graphe de pilotage `OSINT_RELATIONS.mmd` (973 nœuds, 1 902 relations, 42 tables ER) sur `mcp/state/current`, (2) maillage technique `osintMesh()` (62 200 nœuds, 66 600 relations). 34/42 entités renseignées, 1 dans le registre seulement, 5 modèle seulement, 2 absentes. 17/20 relations couvertes, 3 partielles (Complète, Bloque, Débloque). | 7 entités sans instance et l’action suivante sans entité dédiée. Relations Complète, Bloque et Débloque non modélisées directement dans le graphe. |
 | 30 | Reconstruction rétrospective | COVERED | Reconstruction historique complète réalisée et transmise à la session relay (CP-086). Sources : #529, #441, PRs, branches, commits, diffs, reviews, CI runs, registres, fichiers de connaissance. 7 états d'information distingués dans la pratique. | Certaines conversations historiques restent inaccessibles (`providerConversationRef=null`). Limite qualifiée conformément au mandat. |
 | 31 | État courant et historique des transitions | PARTIAL | Confrontation ci-dessus : 20 états illustrés, 1 partiel. Éléments par transition : partiellement renseignés — recherche par mots sur 89 CPs de #529 le 31/12/2026, checkpoint précédent dans 35, dépendances dans 32. `__SUIVI.md` et `__CONTINUITY.md` portent l'état courant et les transitions. | Couverture des éléments par transition inégale selon les CPs. `__CHECKPOINT_CHAIN.md` cité en CP-094 n'existe pas (corrigé). |
 | 32 | Point de reprise universel et résolution par identifiant | COVERED | `mcp_rejoin_continuity` résout l'identifiant permanent. START_HERE.md, CURRENT_STATE.json, EXPERIENCE_PATHS.json et Discovery engine permettent la navigation. Après correction du lecteur (PR #685, publication `916a149b`) : A, B, C reconnus ; D (CP-088 identifiant complet → CHECKPOINT) ; E (PR 678 → PULL_REQUEST) ; F (commit c7fb94b3 → COMMIT). Témoins inventés : entryPoint nul. | Aucun écart sur les tests A à G (cf. §35). |
