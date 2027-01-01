@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "50ab4595c4509ef166c2e7f702776a40f0b5a9ef",
+  "sourceCommit": "33844866f8fc632caf722b4308f759232d0baf0f",
   "pullRequests": [
     {
       "number": 85,
@@ -490,16 +490,26 @@
       "updatedAt": "2027-01-01T22:19:45Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 721,
+      "title": "feat(osint): actualiser les risques et validations du registre",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "07104454f618025511decf45ca3553222990d770",
+      "updatedAt": "2027-01-01T22:29:51Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-01T22:21:36Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-01T22:28:57Z"
   }
 }
