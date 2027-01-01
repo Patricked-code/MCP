@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c7ce23038e6d0aca544559ca8a7c7b3854a71ecb",
+  "sourceCommit": "789024871f1ce6a560e1392306cb7f2450d7c4f3",
   "prs": [
     {
       "number": 1,
@@ -2814,8 +2814,8 @@
       "state": "open",
       "draft": false,
       "mergedAt": null,
-      "updatedAt": "2027-01-01T20:24:42Z",
-      "head": "14f70a2dd8029bbdbcf6ba54d1a9157556dff352",
+      "updatedAt": "2027-01-01T20:49:09Z",
+      "head": "24a103c05d8a4a224d15c7abe3d4b2f7eb409444",
       "url": "https://github.com/Patricked-code/MCP/pull/450"
     },
     {
@@ -4695,8 +4695,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-01T20:24:44Z",
-      "head": "c480f0d24e1a25779d558cad85065c6aea31bcdd",
+      "updatedAt": "2027-01-01T20:49:07Z",
+      "head": "84022bd2687da91bc54834388e10753bcfdddb37",
       "url": "https://github.com/Patricked-code/MCP/pull/684"
     },
     {
@@ -4836,10 +4836,10 @@
     },
     {
       "number": 700,
-      "state": "open",
+      "state": "closed",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T20:29:33Z",
+      "updatedAt": "2027-01-01T20:42:15Z",
       "head": "b77557e656e93632380f09f89521e615afee77d8",
       "url": "https://github.com/Patricked-code/MCP/pull/700"
     },
@@ -4869,6 +4869,15 @@
       "updatedAt": "2027-01-01T20:40:17Z",
       "head": "68b48b45231531733591b569aa9a36ce8fad2993",
       "url": "https://github.com/Patricked-code/MCP/pull/703"
+    },
+    {
+      "number": 704,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T20:50:02Z",
+      "updatedAt": "2027-01-01T20:50:02Z",
+      "head": "159ff76c2e4939f203f88f30f2ac91fc7e93dfd6",
+      "url": "https://github.com/Patricked-code/MCP/pull/704"
     }
   ],
   "issues": [
@@ -5415,7 +5424,7 @@
       "number": 235,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T20:24:41Z",
+      "updatedAt": "2027-01-01T20:49:08Z",
       "url": "https://github.com/Patricked-code/MCP/issues/235"
     },
     {
@@ -6023,7 +6032,7 @@
     },
     {
       "name": "claude/affectionate-wright-syq6h2",
-      "sha": "c480f0d24e1a25779d558cad85065c6aea31bcdd",
+      "sha": "84022bd2687da91bc54834388e10753bcfdddb37",
       "protected": false
     },
     {
@@ -6163,7 +6172,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "68b48b45231531733591b569aa9a36ce8fad2993",
+      "sha": "159ff76c2e4939f203f88f30f2ac91fc7e93dfd6",
       "protected": false
     },
     {
@@ -6353,7 +6362,7 @@
     },
     {
       "name": "fix/workers-project4-dedicated-read-credential-20261122",
-      "sha": "14f70a2dd8029bbdbcf6ba54d1a9157556dff352",
+      "sha": "24a103c05d8a4a224d15c7abe3d4b2f7eb409444",
       "protected": false
     },
     {
@@ -6368,7 +6377,7 @@
     },
     {
       "name": "main",
-      "sha": "c7ce23038e6d0aca544559ca8a7c7b3854a71ecb",
+      "sha": "789024871f1ce6a560e1392306cb7f2450d7c4f3",
       "protected": true
     },
     {

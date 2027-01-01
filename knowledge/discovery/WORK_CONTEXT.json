@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c7ce23038e6d0aca544559ca8a7c7b3854a71ecb",
+  "sourceCommit": "789024871f1ce6a560e1392306cb7f2450d7c4f3",
   "pullRequests": [
     {
       "number": 85,
@@ -366,8 +366,8 @@
       "title": "feat(workers): discover GitHub Projects V2 + isolated read-only credential",
       "state": "open",
       "head": "fix/workers-project4-dedicated-read-credential-20261122",
-      "headSha": "14f70a2dd8029bbdbcf6ba54d1a9157556dff352",
-      "updatedAt": "2027-01-01T20:24:42Z",
+      "headSha": "24a103c05d8a4a224d15c7abe3d4b2f7eb409444",
+      "updatedAt": "2027-01-01T20:49:09Z",
       "base": "main",
       "draft": false
     },
@@ -476,18 +476,8 @@
       "title": "feat(rejoin): résoudre le sélecteur Project5 depuis son journal déclaré (#235, D03)",
       "state": "open",
       "head": "claude/affectionate-wright-syq6h2",
-      "headSha": "c480f0d24e1a25779d558cad85065c6aea31bcdd",
-      "updatedAt": "2027-01-01T20:24:44Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 700,
-      "title": "docs(osint): rattacher DEC-07/10/11/12 à leurs sources (§25) (#529)",
-      "state": "open",
-      "head": "claude/osint-s25-provenance-1798748948",
-      "headSha": "b77557e656e93632380f09f89521e615afee77d8",
-      "updatedAt": "2026-12-31T20:29:33Z",
+      "headSha": "84022bd2687da91bc54834388e10753bcfdddb37",
+      "updatedAt": "2027-01-01T20:49:07Z",
       "base": "main",
       "draft": true
     },
@@ -503,13 +493,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-01T20:40:16Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-01T20:50:01Z"
   }
 }
