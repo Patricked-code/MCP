@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c47581f74852b2ce89b99173b82853b64de69399",
+  "sourceCommit": "22a6df320150123a485b12affe89db60bcd41f1d",
   "pullRequests": [
     {
       "number": 85,
@@ -490,26 +490,16 @@
       "updatedAt": "2027-01-01T21:18:40Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 714,
-      "title": "docs(osint): relire la découverte publiée et relever l'usage des 190 colonnes",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "b71d5ac68a57fa2f6ebb7844b2ad7784599859ef",
-      "updatedAt": "2027-01-01T21:47:30Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-01T21:47:19Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-01T21:49:53Z"
   }
 }
