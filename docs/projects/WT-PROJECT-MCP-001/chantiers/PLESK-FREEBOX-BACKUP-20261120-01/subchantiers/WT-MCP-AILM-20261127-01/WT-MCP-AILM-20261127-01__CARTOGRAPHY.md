@@ -12,6 +12,7 @@
 | `src/governance/resourceClassification.ts`, `src/infrastructure/resourceClassification.ts` | Classification, doublon à réconcilier | 03 |
 | `src/infrastructureLifecycle/scriptRevision.ts`, `scriptValidation.ts`, `scriptCatalog.ts` | Révision, syntaxe, catalogue | 05 |
 | `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts | 01 |
+| `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
 | `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2 | 07 |
 | `src/infrastructureLifecycle/privateReceiptObservation.ts`, `src/infrastructureLifecycle/backupReceipt.ts`, `src/infrastructureLifecycle/prc17Operation.ts` | Reçus privés et contrat PRC17 | 07, 08 |
 | `src/tools/cleanupPlan.ts`, `src/infrastructureLifecycle/maintenancePlan.ts` | Plans en lecture seule | 09 |
