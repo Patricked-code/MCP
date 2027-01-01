@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "676e97cfe524a2b8bafbbbbc2cdf4a4a8604f883",
+  "sourceCommit": "784fd81c7582ec45c1ed2683b9e8cf1952646400",
   "pullRequests": [
     {
       "number": 85,
@@ -490,26 +490,16 @@
       "updatedAt": "2027-01-01T21:18:40Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 712,
-      "title": "feat(osint): inscrire la découverte du registre, relever droits et fraîcheur",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "56fbf683bd343985357214efbc3840a790d396e8",
-      "updatedAt": "2027-01-01T21:37:40Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-01T21:37:34Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-01T21:39:49Z"
   }
 }

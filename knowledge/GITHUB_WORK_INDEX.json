@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "676e97cfe524a2b8bafbbbbc2cdf4a4a8604f883",
+  "sourceCommit": "784fd81c7582ec45c1ed2683b9e8cf1952646400",
   "prs": [
     {
       "number": 1,
@@ -4944,10 +4944,10 @@
     },
     {
       "number": 712,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-01T21:37:40Z",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-01T21:39:50Z",
+      "updatedAt": "2027-01-01T21:39:50Z",
       "head": "56fbf683bd343985357214efbc3840a790d396e8",
       "url": "https://github.com/Patricked-code/MCP/pull/712"
     }
@@ -6249,7 +6249,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "56fbf683bd343985357214efbc3840a790d396e8",
+      "sha": "784fd81c7582ec45c1ed2683b9e8cf1952646400",
       "protected": false
     },
     {
@@ -6454,7 +6454,7 @@
     },
     {
       "name": "main",
-      "sha": "676e97cfe524a2b8bafbbbbc2cdf4a4a8604f883",
+      "sha": "784fd81c7582ec45c1ed2683b9e8cf1952646400",
       "protected": true
     },
     {
