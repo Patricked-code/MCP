@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { collectDataStores, parseDataStores } from '../src/infrastructureLifecycle/dataStores.js';
+import { createInfrastructureLifecycleService } from '../src/infrastructureLifecycle/service.js';
+import { assertReadOnlyCommand } from '../src/ssh/safety.js';
+
+const volumes='shop_db\tshop\nshop_files\tshop\nold_cache\t\n';
+const containers='shop\tpostgres:16-alpine\trunning\t5432/tcp\tshop_db\n'+
+  'shop\tregistry.example:5000/shop-app:1\trunning\t0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp\tshop_files,/srv/secret-path\n'+
+  '\tcustom:1\texited\t\t\n';
+const databases='MYSQL\t14\t9\nEND\t14\n';
+
+test('Each volume is listed with its project and the database engine that uses it',()=>{
+  const result=parseDataStores(volumes,containers,databases,5);
+  assert.deepEqual(result,{status:'OBSERVED',observedAtMs:5,
+    volumes:[
+      {name:'old_cache',project:null,use:'UNMOUNTED',engines:[]},
+      {name:'shop_db',project:'shop',use:'DATABASE',engines:['POSTGRESQL']},
+      {name:'shop_files',project:'shop',use:'NO_ENGINE_DETECTED',engines:[]}
+    ],
+    engines:[{engine:'POSTGRESQL',project:'shop',containers:1,running:1,namedVolumes:1}],
+    containers:{total:3,running:2,withHostPaths:1},
+    pleskDatabases:[{engine:'MYSQL',databases:14,sites:9}],
+    backupCoverage:'NOT_ASSESSED',writesPerformed:false});
+  assert.ok(!JSON.stringify(result).includes('secret-path'));
+});
+test('An engine is recognised by its image, or by its port when the image is renamed',()=>{
+  const engines=(row:string)=>{
+    const result=parseDataStores('',row+'\n',databases,1);
+    assert.equal(result.status,'OBSERVED',row);
+    return result.status==='OBSERVED'?result.engines.map(x=>x.engine):[];
+  };
+  for(const [row,expected] of [
+    ['p\tdocker.io/library/redis:7\trunning\t6379/tcp\t',['REDIS']],
+    ['p\tvalkey/valkey:8\trunning\t\t',['REDIS']],
+    ['p\tmariadb@sha256:'+'a'.repeat(64)+'\texited\t\t',['MYSQL']],
+    ['p\tmysql\trunning\t3306/tcp, 33060/tcp\t',['MYSQL']],
+    ['p\ttimescale/timescaledb:latest-pg16\trunning\t\t',['POSTGRESQL']],
+    ['p\tmongo:7\trunning\t\t',['MONGODB']],
+    ['p\tinternal/db:3\trunning\t127.0.0.1:15432->5432/tcp\t',['POSTGRESQL']],
+    ['p\t0123456789ab\trunning\t6379/tcp\t',['REDIS']],
+    ['p\tinternal/app:3\trunning\t0.0.0.0:5432->8080/tcp\t',[]],
+    ['p\tdpage/pgadmin4\trunning\t80/tcp, 443/tcp\t',[]],
+    ['p\tprom/mysqld-exporter\trunning\t9104/tcp\t',[]]
+  ] as const)assert.deepEqual(engines(row),expected,row);
+});
+test('A volume shared by an engine and an application stays a database volume',()=>{
+  const result=parseDataStores('v\tp\n','p\tapp:1\trunning\t\tv\np\tpostgres:16\texited\t\tv\n',databases,1);
+  assert.equal(result.status,'OBSERVED');
+  if(result.status==='OBSERVED')assert.deepEqual(result.volumes,[{name:'v',project:'p',use:'DATABASE',engines:['POSTGRESQL']}]);
+});
+test('An anonymous volume takes the project of its only user, and stays unknown when projects share it',()=>{
+  const project=(containers:string)=>{
+    const result=parseDataStores('v\t\n',containers,databases,1);
+    assert.equal(result.status,'OBSERVED');
+    return result.status==='OBSERVED'?result.volumes[0]?.project:undefined;
+  };
+  assert.equal(project('p\tredis:7\trunning\t\tv\n'),'p');
+  assert.equal(project('p\tredis:7\trunning\t\tv\np\tapp:1\texited\t\tv\n'),'p');
+  assert.equal(project('p\tredis:7\trunning\t\tv\nq\tapp:1\trunning\t\tv\n'),null);
+  assert.equal(project('\tredis:7\trunning\t\tv\n'),null);
+});
+test('A host without Docker data or Plesk database is observed as empty',()=>{
+  const result=parseDataStores('','','END\t0\n',1);
+  assert.equal(result.status,'OBSERVED');
+  if(result.status==='OBSERVED')assert.deepEqual([result.volumes,result.engines,result.containers.total,result.pleskDatabases],[[],[],0,[]]);
+});
+test('Unreadable Plesk databases do not hide Docker data and are never reported as zero',()=>{
+  for(const value of [null,'','MYSQL\t2\t1\nEND\t3\n','MYSQL\t2\t1\n','MYSQL\t2\t1\nMYSQL\t1\t1\nEND\t3\n','MYSQL\t2\t3\nEND\t2\n','name\t2\t1\nEND\t2\n']){
+    const result=parseDataStores(volumes,containers,value,1);
+    assert.equal(result.status,'OBSERVED');
+    if(result.status==='OBSERVED'){assert.equal(result.pleskDatabases,null,JSON.stringify(value));assert.equal(result.volumes.length,3);}
+  }
+});
+test('Truncated, repeated or malformed Docker rows are refused, without their content',()=>{
+  const refused={status:'UNVERIFIED',reason:'DATA_STORES_UNVERIFIED',writesPerformed:false};
+  for(const [v,c] of [['a\tp',''],['a\tp\na\tp\n',''],['a b\tp\n',''],['a\n',''],['a\tp\tx\n',''],['a\tp/q\n',''],
+    ['','p\tapp:1\trunning\t\t'],['','p\tapp:1\trunning\t\n'],['','p\t\trunning\t\t\n'],['','p\tapp:1\tunknown\t\t\n'],
+    ['','p\tapp 1\trunning\t\t\n'],['','p\tapp:1\trunning\tx\t\n'],['a\tp\n[sortie plafonnée]\n','']])
+    assert.deepEqual(parseDataStores(v!,c!,databases,1),refused,JSON.stringify([v,c]));
+});
+test('A mounted volume missing from the volume list is refused, not silently dropped',()=>{
+  assert.equal(parseDataStores('a\tp\n','p\tapp:1\trunning\t\tb\n',databases,1).status,'UNVERIFIED');
+});
+test('Only three fixed read-only commands run, and none returns a database name',async()=>{
+  const seen:string[]=[];
+  const result=await collectDataStores('s2',async(host,command)=>{
+    assert.equal(host,'s2');seen.push(command);
+    return {stdout:command.startsWith('plesk')?databases:command.includes('volume')?volumes:containers,stderr:'',code:0};
+  },()=>1);
+  assert.equal(result.status,'OBSERVED');assert.equal(seen.length,3);
+  for(const command of seen){assertReadOnlyCommand(command);assert.match(command,/^(docker (volume ls|ps) |plesk db -Ne "SELECT [^"$`\\]+"$)/);}
+  assert.doesNotMatch(seen.find(x=>x.startsWith('plesk'))!,/\b(name|insert|update|delete|replace|alter|drop|into)\b/i);
+});
+test('A failed Docker read is unavailable; a failed Plesk read only blanks its own part',async()=>{
+  const read=(failing:string)=>async(_:unknown,command:string)=>{
+    if(command.startsWith(failing))return {stdout:'',stderr:'AILM_FIXTURE_CONFIDENTIAL_84',code:1};
+    return {stdout:command.startsWith('plesk')?databases:command.includes('volume')?volumes:containers,stderr:'',code:0};
+  };
+  const unavailable={status:'UNVERIFIED',reason:'DATA_STORES_UNAVAILABLE',writesPerformed:false};
+  assert.deepEqual(await collectDataStores('s1',read('docker volume'),()=>1),unavailable);
+  assert.deepEqual(await collectDataStores('s1',read('docker ps'),()=>1),unavailable);
+  const partial=await collectDataStores('s1',read('plesk'),()=>1);
+  assert.equal(partial.status,'OBSERVED');
+  if(partial.status==='OBSERVED')assert.equal(partial.pleskDatabases,null);
+  assert.ok(!JSON.stringify(partial).includes('AILM_FIXTURE_CONFIDENTIAL_84'));
+  let clock=0;
+  assert.deepEqual(await collectDataStores('s1',read('none'),()=>(clock+=60_000)),unavailable);
+});
+test('AILM reports data stores per host for audit only and hides probe errors',async()=>{
+  const seen:string[]=[];
+  const run=createInfrastructureLifecycleService(
+    async(host,target,kind)=>({host,target,kind,status:'UNVERIFIED',reason:'PROBE_UNAVAILABLE',writesPerformed:false}),
+    async()=>null,()=>1000,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,async host=>{
+      seen.push(host);if(host==='s2')throw Error('AILM_FIXTURE_CONFIDENTIAL_85');
+      return parseDataStores('','','END\t0\n',1);
+    });
+  await run('all','status');assert.deepEqual(seen,[]);
+  const result=await run('all','audit');
+  assert.deepEqual(result.observations.map(x=>x.dataStores?.status),['OBSERVED','UNVERIFIED']);
+  assert.ok(!JSON.stringify(result).includes('AILM_FIXTURE_CONFIDENTIAL_85'));
+});

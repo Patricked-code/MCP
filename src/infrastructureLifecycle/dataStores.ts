@@ -1,0 +1,116 @@
+import type { Host, ReadOnlyTransport } from './capacityProbe.js';
+
+const ENGINES=['POSTGRESQL','MYSQL','REDIS','MONGODB'] as const;
+export type DataEngine=typeof ENGINES[number];
+export type DataVolume={name:string;project:string|null;use:'DATABASE'|'NO_ENGINE_DETECTED'|'UNMOUNTED';engines:DataEngine[]};
+export type DataStoreObservation=
+  | {status:'UNVERIFIED';reason:string;writesPerformed:false}
+  | {status:'OBSERVED';observedAtMs:number;volumes:DataVolume[];
+      engines:{engine:DataEngine;project:string|null;containers:number;running:number;namedVolumes:number}[];
+      /** `withHostPaths` counts containers that also store data outside a named volume. */
+      containers:{total:number;running:number;withHostPaths:number};
+      /** null when Plesk could not be read: unknown, never zero. */
+      pleskDatabases:{engine:string;databases:number;sites:number}[]|null;
+      backupCoverage:'NOT_ASSESSED';writesPerformed:false};
+const TIMEOUT_MS=15_000, MAX_BYTES=100_000, MAX_ROWS=500;
+const PROJECT='{{.Label "com.docker.compose.project"}}';
+const VOLUMES=`docker volume ls --format '{{.Name}}\\t${PROJECT}'`;
+const CONTAINERS=`docker ps --all --no-trunc --format '${PROJECT}\\t{{.Image}}\\t{{.State}}\\t{{.Ports}}\\t{{.Mounts}}'`;
+/** Counts only: no database, site or user name leaves the host. */
+const DATABASES=`plesk db -Ne "SELECT CASE type WHEN 'mysql' THEN 'MYSQL' WHEN 'postgresql' THEN 'POSTGRESQL' ELSE 'OTHER' END, COUNT(*), COUNT(DISTINCT dom_id) FROM data_bases GROUP BY 1 ORDER BY 1; SELECT 'END', COUNT(*) FROM data_bases"`;
+const IMAGES:readonly (readonly [RegExp,DataEngine])[]=[
+  [/^(postgres|postgresql|postgis|timescaledb|timescaledb-ha|pgvector)$/,'POSTGRESQL'],
+  [/^(mysql|mysql-server|mariadb|percona)$/,'MYSQL'],
+  [/^(redis|redis-stack|redis-stack-server|valkey)$/,'REDIS'],
+  [/^(mongo|mongodb)$/,'MONGODB']];
+const PORTS:Record<string,DataEngine>={5432:'POSTGRESQL',3306:'MYSQL',6379:'REDIS',27017:'MONGODB'};
+const STATES=['created','running','paused','restarting','removing','exited','dead'];
+const NAME=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,254}$/;
+const PORT=/^(?:[^\s,]{1,80}->)?(\d{1,5})(?:-\d{1,5})?\/(?:tcp|udp|sctp)$/;
+const unknown=(reason:string):DataStoreObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
+function lines(value:string):string[]|null{
+  if(typeof value!=='string'||Buffer.byteLength(value,'utf8')>MAX_BYTES)return null;
+  if(value==='')return [];
+  const rows=value.split('\n');
+  return rows.pop()===''&&rows.length<=MAX_ROWS?rows:null;
+}
+function engineOf(image:string,ports:string[]):DataEngine|null{
+  const repository=image.split('@')[0]!.split('/').pop()!.split(':')[0]!;
+  return IMAGES.find(([pattern])=>pattern.test(repository))?.[1]??ports.map(x=>PORTS[x]).find(x=>x!==undefined)??null;
+}
+function parsePleskDatabases(value:string|null){
+  const rows=value===null?null:lines(value),end=/^END\t(\d{1,9})$/.exec(rows?.pop()??'');
+  if(!rows||!end)return null;
+  const result:{engine:string;databases:number;sites:number}[]=[];
+  for(const row of rows){
+    const match=/^(MYSQL|POSTGRESQL|OTHER)\t(\d{1,9})\t(\d{1,9})$/.exec(row);
+    if(!match||result.some(x=>x.engine===match[1]))return null;
+    const databases=Number(match[2]),sites=Number(match[3]);
+    if(databases<1||sites>databases)return null;
+    result.push({engine:match[1]!,databases,sites});
+  }
+  return result.reduce((sum,x)=>sum+x.databases,0)===Number(end[1])?result:null;
+}
+/** Where data lives, by Compose project. An engine is recognised by its image name, then by its
+ * published or exposed port. A renamed image on the host network shows no port, so
+ * NO_ENGINE_DETECTED never means that a volume holds no database. Nothing here proves a backup. */
+export function parseDataStores(volumeOutput:string,containerOutput:string,databaseOutput:string|null,observedAtMs:number):DataStoreObservation{
+  const invalid=unknown('DATA_STORES_UNVERIFIED');
+  const volumeRows=lines(volumeOutput),containerRows=lines(containerOutput);
+  if(!volumeRows||!containerRows||!Number.isSafeInteger(observedAtMs)||observedAtMs<0)return invalid;
+  const volumes=new Map<string,{project:string|null;users:Set<string>;engines:Set<DataEngine>}>();
+  for(const row of volumeRows){
+    const [name,project,...rest]=row.split('\t');
+    if(!name||!NAME.test(name)||project===undefined||rest.length||(project!==''&&!NAME.test(project))||volumes.has(name))return invalid;
+    volumes.set(name,{project:project||null,users:new Set(),engines:new Set()});
+  }
+  const engines=new Map<string,{engine:DataEngine;project:string|null;containers:number;running:number;volumes:Set<string>}>();
+  let running=0,withHostPaths=0;
+  for(const row of containerRows){
+    const parts=row.split('\t');
+    if(parts.length!==5)return invalid;
+    const [project,image,state,portList,mountList]=parts as [string,string,string,string,string];
+    if((project!==''&&!NAME.test(project))||!/^[a-zA-Z0-9][a-zA-Z0-9._:/@-]{0,400}$/.test(image)||!STATES.includes(state))return invalid;
+    const ports=portList===''?[]:portList.split(', ').map(x=>PORT.exec(x)?.[1]);
+    if(ports.some(x=>x===undefined))return invalid;
+    const mounts=mountList===''?[]:mountList.split(','),named=mounts.filter(x=>!x.startsWith('/'));
+    if(named.some(x=>!volumes.has(x)))return invalid;
+    if(state==='running')running++;
+    if(named.length<mounts.length)withHostPaths++;
+    const engine=engineOf(image,ports as string[]);
+    for(const name of named){const volume=volumes.get(name)!;volume.users.add(project);if(engine)volume.engines.add(engine);}
+    if(!engine)continue;
+    const key=engine+'\t'+project;
+    const group=engines.get(key)??{engine,project:project||null,containers:0,running:0,volumes:new Set<string>()};
+    group.containers++;if(state==='running')group.running++;
+    for(const name of named)group.volumes.add(name);
+    engines.set(key,group);
+  }
+  const order=(a:string,b:string)=>a<b?-1:a>b?1:0;
+  return {status:'OBSERVED',observedAtMs,
+    volumes:[...volumes].sort(([a],[b])=>order(a,b)).map(([name,x])=>({name,project:x.project??(x.users.size===1?[...x.users][0]||null:null),
+      use:x.engines.size?'DATABASE' as const:x.users.size?'NO_ENGINE_DETECTED' as const:'UNMOUNTED' as const,engines:[...x.engines].sort(order)})),
+    engines:[...engines].sort(([a],[b])=>order(a,b)).map(([,x])=>({engine:x.engine,project:x.project,
+      containers:x.containers,running:x.running,namedVolumes:x.volumes.size})),
+    containers:{total:containerRows.length,running,withHostPaths},
+    pleskDatabases:parsePleskDatabases(databaseOutput),backupCoverage:'NOT_ASSESSED',writesPerformed:false};
+}
+export async function collectDataStores(host:Host,read:ReadOnlyTransport,now:()=>number=Date.now):Promise<DataStoreObservation>{
+  if(host!=='s1'&&host!=='s2')return unknown('INVALID_HOST');
+  const fetch=async(command:string):Promise<string|null>=>{
+    try{
+      const started=now(),result=await read(host,command,TIMEOUT_MS,MAX_BYTES),ended=now();
+      return result.code===0&&result.stderr.trim()===''&&Number.isSafeInteger(ended)&&ended>=started&&ended-started<=TIMEOUT_MS?result.stdout:null;
+    }catch{return null;}
+  };
+  const observedAtMs=now();
+  // Containers first: a volume created in between is then listed, not reported as missing.
+  const containers=await fetch(CONTAINERS);
+  const volumes=containers===null?null:await fetch(VOLUMES);
+  if(containers===null||volumes===null)return unknown('DATA_STORES_UNAVAILABLE');
+  return parseDataStores(volumes,containers,await fetch(DATABASES),observedAtMs);
+}
+export async function observeDataStores(host:Host):Promise<DataStoreObservation>{
+  try{const {runReadOnlyCommand}=await import('../ssh/client.js');return await collectDataStores(host,runReadOnlyCommand);}
+  catch{return unknown('DATA_STORES_UNAVAILABLE');}
+}

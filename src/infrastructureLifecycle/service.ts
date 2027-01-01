@@ -4,6 +4,7 @@ import { observeDockerStorage, type DockerStorageObservation } from './dockerSto
 import { observeBackupAutomation, type BackupAutomationObservation } from './backupAutomation.js';
 import { observeBackupStore, type BackupStoreObservation } from './backupStore.js';
 import { observeBackupSchedule, type BackupScheduleObservation } from './backupSchedule.js';
+import { observeDataStores, type DataStoreObservation } from './dataStores.js';
 import { observePrivateReceipts, type PrivateReceiptObservation } from './privateReceiptObservation.js';
 import { observeFreeboxCapacity, type FreeboxCapacityObservation } from './freeboxCapacity.js';
 import { observeScriptValidation,type ScriptValidationObservation } from './scriptValidation.js';
@@ -29,14 +30,14 @@ const unavailable = [
   'GOVERNED_EFFECT_EXECUTOR_REQUIRED'
 ] as const;
 export function createInfrastructureLifecycleService(
-  capacity:CapacityReader, cleanup:CleanupReader, now:()=>number=Date.now, docker?: (host:Host)=>Promise<DockerReferenceObservation>, backupAutomation?:()=>Promise<BackupAutomationObservation>, privateReceipts?:()=>Promise<PrivateReceiptObservation>, freeboxCapacity?:()=>Promise<FreeboxCapacityObservation>, scriptValidation?:()=>Promise<ScriptValidationObservation>, dockerStorage?:(host:Host)=>Promise<DockerStorageObservation>, backupStore?:(host:Host)=>Promise<BackupStoreObservation>, backupSchedule?:(host:Host)=>Promise<BackupScheduleObservation>
+  capacity:CapacityReader, cleanup:CleanupReader, now:()=>number=Date.now, docker?: (host:Host)=>Promise<DockerReferenceObservation>, backupAutomation?:()=>Promise<BackupAutomationObservation>, privateReceipts?:()=>Promise<PrivateReceiptObservation>, freeboxCapacity?:()=>Promise<FreeboxCapacityObservation>, scriptValidation?:()=>Promise<ScriptValidationObservation>, dockerStorage?:(host:Host)=>Promise<DockerStorageObservation>, backupStore?:(host:Host)=>Promise<BackupStoreObservation>, backupSchedule?:(host:Host)=>Promise<BackupScheduleObservation>, dataStores?:(host:Host)=>Promise<DataStoreObservation>
 ) {
   // A single active read cycle per server. No queued or overlapping SSH scans.
   const active=new Set<Host>();
   let freeboxActive=false;
   let scriptValidationActive=false;
   async function observe(host:Host, operation:AilmOperation) {
-    if(active.has(host)) return {host,status:'BUSY' as const,measurements:[],aliases:[],cleanup:null,dockerReferences:null,dockerStorage:null,backupStore:null,backupSchedule:null,privateReceipts:null};
+    if(active.has(host)) return {host,status:'BUSY' as const,measurements:[],aliases:[],cleanup:null,dockerReferences:null,dockerStorage:null,backupStore:null,backupSchedule:null,dataStores:null,privateReceipts:null};
     active.add(host);
     try {
       const measurements:CapacityObservation[]=[];
@@ -68,6 +69,10 @@ export function createInfrastructureLifecycleService(
       if(backupSchedule) {
         try {schedule=await backupSchedule(host);} catch {schedule={status:'UNVERIFIED',reason:'BACKUP_SCHEDULE_UNAVAILABLE',writesPerformed:false};}
       }
+      let stores:DataStoreObservation|null=null;
+      if(dataStores) {
+        try {stores=await dataStores(host);} catch {stores={status:'UNVERIFIED',reason:'DATA_STORES_UNAVAILABLE',writesPerformed:false};}
+      }
       let receipts:PrivateReceiptObservation|null=null;
       if(host==='s2'&&privateReceipts){
         try{receipts=await privateReceipts();}catch{receipts={status:'UNVERIFIED',reason:'PRIVATE_EVIDENCE_PROBE_UNAVAILABLE',effectAuthorized:false,writesPerformed:false};}
@@ -77,7 +82,7 @@ export function createInfrastructureLifecycleService(
         try { review=await cleanup(host); } catch { review={status:'UNVERIFIED',reasonCode:'CLEANUP_OBSERVATION_UNAVAILABLE'}; }
       }
       return {host,status:measurements.every(x=>x.status==='OBSERVED')?'OBSERVED' as const:'PARTIAL' as const,
-        measurements,aliases,cleanup:review,dockerReferences,dockerStorage:storage,backupStore:backups,backupSchedule:schedule,privateReceipts:receipts};
+        measurements,aliases,cleanup:review,dockerReferences,dockerStorage:storage,backupStore:backups,backupSchedule:schedule,dataStores:stores,privateReceipts:receipts};
     } finally {active.delete(host);}
   }
   return async function run(scope:unknown,operation:unknown) {
@@ -121,5 +126,5 @@ export const runInfrastructureLifecycle=createInfrastructureLifecycleService(
   observeMcpCapacity,async host=>{
     const {observeServerCleanupPlan}=await import('../tools/cleanupPlan.js');
     return observeServerCleanupPlan(host);
-  },Date.now,observeDockerReferences,observeBackupAutomation,observePrivateReceipts,observeFreeboxCapacity,observeScriptValidation,observeDockerStorage,observeBackupStore,observeBackupSchedule
+  },Date.now,observeDockerReferences,observeBackupAutomation,observePrivateReceipts,observeFreeboxCapacity,observeScriptValidation,observeDockerStorage,observeBackupStore,observeBackupSchedule,observeDataStores
 );
