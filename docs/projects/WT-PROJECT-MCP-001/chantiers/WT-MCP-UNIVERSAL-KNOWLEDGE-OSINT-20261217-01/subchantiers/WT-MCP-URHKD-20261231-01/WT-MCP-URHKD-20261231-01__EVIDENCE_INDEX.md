@@ -144,7 +144,7 @@ Relevé du 1er janvier 2027.
 | Fichiers du dépôt | `SOURCE_INDEX`, 1 207 fichiers | Attesté, aucun écart avec `main` | Aucune |
 | Checkpoints titrés de #529 | Registre | Attesté pour les titres, contenu non vérifié | Aucune |
 | Checkpoints sans numéro en titre | #529 et Rejoin seulement | Partiel, 19 entrées | Lire les deux sources |
-| Décisions et instructions après le 17/12 | #529 et DECISIONS | Absentes du registre au relevé. Douze décisions et trois instructions ajoutées au producteur | Relire après publication. Liste choisie à la main : les autres actes restent dans #529 |
+| Décisions et instructions après le 17/12 | #529 et DECISIONS | Douze décisions et trois instructions publiées, relues sur [fd9aa136](https://github.com/Patricked-code/MCP/commit/fd9aa1368fb3646d67d3dd36ef5996bb198adb70) : 30 décisions, 41 tables cohérentes | Liste choisie à la main : les autres actes restent dans #529 |
 | Issues et PR | `GITHUB_WORK_INDEX`, 161 issues et 550 PR | Attesté. La table ISSUE en garde 142, figées | Lire l'index pour l'état courant |
 | Commentaires des autres issues | GitHub | Non publiés dans le registre | Découverte directe au besoin |
 | Inscription d'URHKD | Dossier, inventaire, index, Rejoin | Attesté | Aucune |

@@ -204,6 +204,9 @@ export function linkComponents(exp,sources,symbols){
 
 export function extendReader(js){
   js=extendHistoricalLookup(js);
+  // Authorities are cited at a fixed revision: say which ones moved, never move the citation.
+  const before=',references,checkpoints:f.continuity',status=',sourceAuthorityStatus:(f.identityAndTracking?.sourceAuthorities??[]).map(x=>({path:x.path,citedBlobSha:x.blobSha,status:!files.has(x.path)?"ABSENT_FROM_INDEX":files.get(x.path)===x.blobSha?"UNCHANGED":"CHANGED_SINCE_CITED"}))';
+  if(!js.includes('sourceAuthorityStatus')){check(js.split(before).length===2,'READER_DRIFT');js=js.replace(before,()=>status+before);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.

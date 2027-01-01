@@ -1175,3 +1175,16 @@ test('OSINT #529: later owner decisions join the registry without touching earli
   assert.ok(!g.decisions.some(d=>d.id.endsWith('-DEC-23'))&&!g.instructions.some(r=>r.id.endsWith('-REQ-19')),'a missing act is withdrawn with its instruction');
   assert.equal(exp.permissionsGranted,false);linkOwnerDecisions({},ownerActs);linkOwnerDecisions(null,ownerActs);
 });
+
+test('OSINT #529: the reader flags the cited authorities that changed since they were cited',async()=>{
+  const js=extendReader(readDiscovery('query.mjs'));assert.equal(extendReader(js),js);
+  const dir=mkdtempSync(join(tmpdir(),'osint-authorities-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),js+'\nexport {frameworkContinuity as continuityForTest};');
+    const {continuityForTest}=await import(pathToFileURL(join(dir,'query.mjs')));
+    const exp=currentExperience(),cited=exp.framework.identityAndTracking.sourceAuthorities.slice(0,3),files=[{path:cited[0].path,sha:cited[0].blobSha},{path:cited[1].path,sha:'0'.repeat(40)}];
+    exp.framework.identityAndTracking.sourceAuthorities=cited;
+    const r=continuityForTest({'SOURCE_INDEX.json':{sourceCommit:exp.sourceCommit,files}},'issue 529',exp).sourceAuthorityStatus;
+    assert.deepEqual(r,cited.map((x,i)=>({path:x.path,citedBlobSha:x.blobSha,status:['UNCHANGED','CHANGED_SINCE_CITED','ABSENT_FROM_INDEX'][i]})));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
