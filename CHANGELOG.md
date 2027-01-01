@@ -21,6 +21,7 @@
 - Maillage de connaissance : relation `sert_objectif` entre une décision et ses objectifs. La carte historique ne change pas.
 - `linkLaterControls` ajoute au registre trois risques et trois validations, et marque deux risques réglés en gardant leur ancien statut.
 - `linkDecisionDates` date neuf des premières décisions d'après leur commentaire source. Méthodes (§27) : 19 cases inconnues renseignées, 5 restent inconnues.
+- `linkIncidents` projette dans le maillage les incidents tenus dans `__MEMORY.md`, reliés aux PR qui les corrigent. INC-017 ajouté.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 

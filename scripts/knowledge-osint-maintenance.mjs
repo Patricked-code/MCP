@@ -210,6 +210,8 @@ export function extendReader(js){
   // Mesh only: the relational map keeps reproducing its historical versions byte for byte.
   const loop=' for(const x of base.edges)put(',goals=' for(const d of experience.framework.identityAndTracking.relationalModel.decisions)for(const o of d.goalIds??[])put(d.id,o,"sert_objectif","EXPERIENCE_PATHS.json","PARENT_OR_ASSOCIATION",experience.sourceCommit);\n';
   if(!js.includes(goals)){check(js.split(loop).length===2,'READER_DRIFT');js=js.replace(loop,()=>goals+loop);}
+  const last=' const unresolved=[...n.values()].filter(',incidents=' for(const x of contract?.incidents??[]){const iid=add(x.id,"incident",x.title,{status:x.status},"meshContract.incidents");put(root,iid,"incident","meshContract.incidents","PARENT_OR_ASSOCIATION");put(iid,fileRef(x.evidence,"meshContract.incidents"),"incident_document","meshContract.incidents","HISTORICAL_EVIDENCE");for(const number of x.correctedByPrs??[])if(n.has(pr(number)))put(iid,pr(number),"est_corrige_par","meshContract.incidents","HISTORICAL_EVIDENCE");}\n';
+  if(!js.includes(incidents)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>incidents+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -360,6 +362,22 @@ export function linkDecisionDates(exp){
     const source='https://github.com/Patricked-code/MCP/issues/'+found[0]+'#issuecomment-'+found[1];
     d.recordedAt=found[2];if(d.evidence!==source)d.sourceEvidence=source;
   }
+}
+
+// Incidents stay written once, in the MEMORY authority of the chantier: this only projects them for the mesh.
+export const INCIDENT_SOURCE='docs/projects/WT-PROJECT-MCP-001/chantiers/'+root+'/'+root+'__MEMORY.md';
+export function linkIncidents(exp,markdown){
+  const f=exp?.framework,mesh=f?.identityAndTracking?.relationalModel?.meshContract;
+  if(f?.authorityIssue!==529||f.continuityId!==root||!mesh||typeof markdown!=='string')return;
+  const sections=markdown.split(/^### (?=INC-\d{3} — )/m).slice(1),seen=new Set();
+  const incidents=sections.map(text=>{
+    const [,id,title]=/^(INC-\d{3}) — (.+)$/m.exec(text);check(!seen.has(id),'OSINT_INCIDENT_DUPLICATE');seen.add(id);
+    const cell=name=>text.split('\n').find(l=>l.startsWith('| '+name+' | '))?.slice(name.length+5).replace(/ \|$/,'').trim();
+    const status=cell('État actuel');check(status,'OSINT_INCIDENT_INCOMPLETE');
+    return {id:root+'-'+id,title,status,evidence:INCIDENT_SOURCE,
+      correctedByPrs:[...new Set([...(cell('Correction effectuée')??'').matchAll(/\/Patricked-code\/MCP\/pull\/(\d+)/g)].map(m=>Number(m[1])))]};
+  });
+  if(incidents.length)mesh.incidents=incidents;
 }
 
 // One historical reconciliation. Never infer that a later projection is certified.
