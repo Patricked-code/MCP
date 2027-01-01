@@ -4,8 +4,9 @@
 
 - Audit réel à 20:14 UTC : 222 archives candidates sur S1, toutes du 1er janvier, contre 1 554 la veille (depuis le 25/12). S2 garde les siennes depuis le 06/10. Rotation Plesk probable, non vérifiée ; aucune suppression par AILM.
 - `backupStore` ajoute `distinctDays` par catégorie, pour que ce cas soit visible : déployé par #702 (`bb9699ec`), 1 jour observé sur S1 et 21 sur S2.
-- `backupSchedule` lit la programmation Plesk, sans la modifier (candidat, non déployé).
-- **NEXT_ACTION** : revue automatisée, puis fusion selon D11 d'AILM, modifiée le 01/01/2027 ; observer la limite de conservation de S1.
+- `backupSchedule` lit la programmation Plesk, sans la modifier : déployé par #709 (`9a7e0055`). Cause établie : S1 ne garde qu'une sauvegarde complète, S2 en garde deux.
+- Patrimoine privé rapproché du code : [couverture besoin par besoin](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md).
+- **NEXT_ACTION** : inventorier les volumes et bases par projet, en lecture seule. Le propriétaire choisit la limite de S1 dans Plesk (2 recommandées) ; AILM ne modifie aucun réglage.
 
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 

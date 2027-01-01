@@ -19,3 +19,27 @@
 | `src/infrastructureLifecycle/freeboxCapacity.ts` | Capacité Freebox | 10 |
 | `src/web/infrastructureLifecycle.ts`, `src/web/cockpitInfra.ts` | Cockpit | 12 |
 | `src/deploy/s1Deploy.ts` | Crée les images de déploiement ; appartient au Governed Deploy | Dépendance |
+
+## Couverture des besoins historiques — 01/01/2027
+
+Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8293156639). Les besoins viennent du patrimoine documentaire privé du propriétaire, lu en lecture seule. Ce tableau ne donne que des besoins et l'état du code ; les constats propres aux serveurs restent dans les sources privées. « Existant » décrit le code de `main` ; aucune ligne ne vaut certification.
+
+| Besoin d'origine | Lot | Existant | Manque |
+| --- | --- | --- | --- |
+| Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie | Volumes et moteurs de bases par projet, avec le mécanisme qui les sauvegarde |
+| Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
+| Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
+| Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 | Résultat du dernier passage et reçus |
+| PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07 | Aucun module AILM | Observation, raccordement aux mécanismes existants, restauration |
+| Images Docker et retour arrière | 01, 03, 04 | `dockerInventory`, `dockerStorage`, contrôle d'espace libre (D09) | Classement image par image, politique de conservation |
+| Capacité et conservation sur la Freebox | 10 | `freeboxCapacity`, prêt, non configuré | Configuration privée ; lecture du catalogue distant ; conservation |
+| Transferts vérifiés | 07 | `backupReceipt`, `privateReceiptObservation`, `prc17Operation` | Raccordement aux reçus privés |
+| Restauration isolée | 08 | Structure du reçu de restauration | Exécution et preuve |
+| Fabrique de scripts : version, syntaxe, arguments, admission | 05 | `scriptRevision`, `scriptValidation`, `scriptCatalog` | Scripts candidats déclarés ; raccordement au plan |
+| Exécution sans présence humaine, sans second ordonnanceur | 06 | Sélection de travail existante (`src/governance/nextWorkProjection.ts`), hors AILM | Identité machine, exécuteur admis, reçus |
+| Mesures RAM, swap, CPU, E/S, prévision | 02 | Évaluateur, métriques fournies par l'appelant | Mesure réelle |
+| Nettoyage ciblé après restauration prouvée | 09 | `cleanupPlan`, `maintenancePlan`, lecture seule | Dépend de 04 et 08 |
+| Cockpit : état, politiques, programmation, par projet | 12 | Vue AILM en lecture seule | Pages par projet et par politique |
+| Certification : panne réseau, disque, arrêt, concurrence | 13 | Tests unitaires | Recettes isolées |
+
+**Lecture** : partielle. Étendue exacte dans le [reçu publié dans #492](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8293236005).
