@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "789024871f1ce6a560e1392306cb7f2450d7c4f3",
+  "sourceCommit": "beedcebcfd00c6436e1742cf2cc53101e50105b9",
   "pullRequests": [
     {
       "number": 85,
@@ -366,8 +366,8 @@
       "title": "feat(workers): discover GitHub Projects V2 + isolated read-only credential",
       "state": "open",
       "head": "fix/workers-project4-dedicated-read-credential-20261122",
-      "headSha": "24a103c05d8a4a224d15c7abe3d4b2f7eb409444",
-      "updatedAt": "2027-01-01T20:49:09Z",
+      "headSha": "35e298a1815e17641d71c624439ed6fbf0e98dd1",
+      "updatedAt": "2027-01-01T20:54:37Z",
       "base": "main",
       "draft": false
     },
@@ -476,8 +476,8 @@
       "title": "feat(rejoin): résoudre le sélecteur Project5 depuis son journal déclaré (#235, D03)",
       "state": "open",
       "head": "claude/affectionate-wright-syq6h2",
-      "headSha": "84022bd2687da91bc54834388e10753bcfdddb37",
-      "updatedAt": "2027-01-01T20:49:07Z",
+      "headSha": "83ed9758549131dfebe1daaccf24b57f7ad6dae1",
+      "updatedAt": "2027-01-01T20:54:37Z",
       "base": "main",
       "draft": true
     },
@@ -490,16 +490,26 @@
       "updatedAt": "2027-01-01T20:23:52Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 705,
+      "title": "docs(osint): relire URHKD en production et prouver la reprise après interruption",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "930e0721b6ae6a0f15eab78f48b5f360d0cee384",
+      "updatedAt": "2027-01-01T20:55:28Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-01T20:50:01Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-01T20:56:54Z"
   }
 }
