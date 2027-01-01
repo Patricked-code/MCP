@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 import { createHash } from 'node:crypto';
 import {
   createScriptCandidateEntry, addToCatalog, lookupCandidate,
-  validateCatalog, computeCatalogDigest, validateScriptArguments, catalogVerifiedScript,
+  validateCatalog, computeCatalogDigest, validateScriptArguments, catalogVerifiedScript, bindScriptArguments,
   type ScriptArgument, type ScriptCatalog, type ScriptCandidateEntry
 } from '../src/infrastructureLifecycle/scriptCatalog.js';
 
@@ -192,5 +192,117 @@ describe('TB-W3-AILM-05: catalog integrity and verified admission', () => {
       { ok: false, reason: 'SCRIPT_SOURCE_DIGEST_MISMATCH' });
     assert.deepEqual(await catalogVerifiedScript('v1', verified, 'PRC17A', args, read, async () => false),
       { ok: false, reason: 'SCRIPT_SYNTAX_NOT_VERIFIED' });
+  });
+});
+
+describe('TB-W3-AILM-05: a reloaded catalog obeys the rules used to build it', () => {
+  const entry = () => {
+    const r = createScriptCandidateEntry('v1', candidate, 'PRC17A', args, 50, true, true, fixedNow);
+    assert.ok(r.ok);
+    return r.entry;
+  };
+  const reload = (entries: ScriptCandidateEntry[]) =>
+    validateCatalog({ schemaVersion: 1, entries, catalogDigest: computeCatalogDigest(entries) });
+
+  test('path leaving scripts/ is refused even with a matching digest', () => {
+    for (const sourcePath of ['scripts/a/../../b.sh', 'scripts/a//b.sh', 'scripts/a/./b.sh'])
+      assert.deepEqual(reload([{ ...entry(), sourcePath }]), { valid: false, reason: 'CATALOG_SCHEMA_INVALID' }, sourcePath);
+  });
+
+  test('duplicate argument names are refused', () => {
+    assert.deepEqual(reload([{ ...entry(), arguments: [args[0]!, { ...args[0]!, type: 'integer' }] }]),
+      { valid: false, reason: 'DUPLICATE_ARGUMENT: TARGET_HOST' });
+  });
+
+  test('two entries for the same script revision are refused', () => {
+    assert.deepEqual(reload([entry(), { ...entry(), id: 'v2' }]), { valid: false, reason: 'DUPLICATE_REVISION_PATH: v2' });
+  });
+});
+
+describe('TB-W3-AILM-05: argument values are checked against their declared type', () => {
+  const declared: ScriptArgument[] = [
+    { name: 'TARGET_HOST', type: 'string', required: true, description: '' },
+    { name: 'DRY_RUN', type: 'boolean', required: false, description: '' },
+    { name: 'KEEP', type: 'integer', required: false, description: '' },
+    { name: 'DESTINATION', type: 'path', required: false, description: '' }
+  ];
+  const make = (list = declared, syntax = true, source = true) => {
+    const r = createScriptCandidateEntry('v1', candidate, 'PRC17A', list, 50, syntax, source, fixedNow);
+    assert.ok(r.ok);
+    return r.catalog;
+  };
+
+  test('declared values are accepted unchanged and authorize nothing', () => {
+    const values = { TARGET_HOST: 's2', DRY_RUN: false, KEEP: 0, DESTINATION: '/srv/backup/s2' };
+    assert.deepEqual(bindScriptArguments(make(), 'v1', values), { ok: true, values, executionAuthorized: false });
+    assert.deepEqual(bindScriptArguments(make(), 'v1', { TARGET_HOST: 's2' }),
+      { ok: true, values: { TARGET_HOST: 's2' }, executionAuthorized: false });
+  });
+
+  test('missing, undeclared and mistyped values are refused without echoing them', () => {
+    const cases: [unknown, string][] = [
+      [{}, 'MISSING_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: undefined }, 'MISSING_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: 's2', EXTRA: 'private-value' }, 'UNDECLARED_ARGUMENT'],
+      [{ TARGET_HOST: 7 }, 'INVALID_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: '' }, 'INVALID_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: 'a\nb' }, 'INVALID_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: 'a\0b' }, 'INVALID_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: 'x'.repeat(1001) }, 'INVALID_ARGUMENT: TARGET_HOST'],
+      [{ TARGET_HOST: 's2', DRY_RUN: 'false' }, 'INVALID_ARGUMENT: DRY_RUN'],
+      [{ TARGET_HOST: 's2', KEEP: '3' }, 'INVALID_ARGUMENT: KEEP'],
+      [{ TARGET_HOST: 's2', KEEP: 1.5 }, 'INVALID_ARGUMENT: KEEP'],
+      [{ TARGET_HOST: 's2', KEEP: 2 ** 53 }, 'INVALID_ARGUMENT: KEEP'],
+      [null, 'ARGUMENT_VALUES_INVALID'], [[], 'ARGUMENT_VALUES_INVALID'], ['x', 'ARGUMENT_VALUES_INVALID']
+    ];
+    for (const [values, reason] of cases)
+      assert.deepEqual(bindScriptArguments(make(), 'v1', values), { ok: false, reason }, JSON.stringify(values));
+  });
+
+  test('a path value is absolute and normalized', () => {
+    for (const DESTINATION of ['srv/x', '/', '/srv/../etc', '/srv//x', '/srv/./x', '/srv/x/', '/srv/x\ny', '~/x'])
+      assert.deepEqual(bindScriptArguments(make(), 'v1', { TARGET_HOST: 's2', DESTINATION }),
+        { ok: false, reason: 'INVALID_ARGUMENT: DESTINATION' }, DESTINATION);
+  });
+
+  test('a declared rule nothing can check is refused, never ignored', () => {
+    assert.deepEqual(bindScriptArguments(make([{ ...declared[0]!, validation: '^s[12]$' }]), 'v1', { TARGET_HOST: 's2' }),
+      { ok: false, reason: 'VALIDATION_RULE_NOT_SUPPORTED: TARGET_HOST' });
+  });
+
+  test('an unverified script receives no arguments', () => {
+    for (const unverified of [make(declared, false, true), make(declared, true, false)])
+      assert.deepEqual(bindScriptArguments(unverified, 'v1', { TARGET_HOST: 's2' }), { ok: false, reason: 'CANDIDATE_NOT_VERIFIED' });
+  });
+
+  test('only plain data is accepted, nothing is silently dropped', () => {
+    const optional = make([{ ...declared[1]! }]);
+    const hidden = Object.defineProperty({}, 'DRY_RUN', { value: true, enumerable: false });
+    const computed = Object.defineProperty({}, 'DRY_RUN', { get: () => true, enumerable: true });
+    for (const [label, values] of [
+      ['Date', new Date()], ['Map', new Map([['DRY_RUN', true]])], ['inherited', Object.create({ DRY_RUN: true })],
+      ['class', new (class { DRY_RUN = true; })()], ['symbol', { [Symbol('DRY_RUN')]: true }],
+      ['hidden', hidden], ['accessor', computed], ['function', () => true]
+    ] as const)
+      assert.deepEqual(bindScriptArguments(optional, 'v1', values), { ok: false, reason: 'ARGUMENT_VALUES_INVALID' }, label);
+    assert.ok(bindScriptArguments(optional, 'v1', Object.assign(Object.create(null), { DRY_RUN: true })).ok);
+  });
+
+  test('a prototype name is neither accepted as a value nor declarable', () => {
+    assert.deepEqual(bindScriptArguments(make(), 'v1', JSON.parse('{"TARGET_HOST":"s2","__proto__":{"DRY_RUN":true}}')),
+      { ok: false, reason: 'UNDECLARED_ARGUMENT' });
+    const catalog = make();
+    const entries = [{ ...catalog.entries[0]!, arguments: [{ ...declared[0]!, name: '__proto__' }] }];
+    assert.deepEqual(bindScriptArguments({ ...catalog, entries, catalogDigest: computeCatalogDigest(entries) }, 'v1', {}),
+      { ok: false, reason: 'CATALOG_SCHEMA_INVALID' });
+  });
+
+  test('the entry comes from a revalidated catalog, never from the caller', () => {
+    const values = { TARGET_HOST: 's2' };
+    const catalog = make(declared, false);
+    const forged = { ...catalog, entries: [{ ...catalog.entries[0]!, syntaxVerified: true }] };
+    assert.deepEqual(bindScriptArguments(forged, 'v1', values), { ok: false, reason: 'CATALOG_DIGEST_MISMATCH' });
+    assert.deepEqual(bindScriptArguments(catalog.entries[0], 'v1', values), { ok: false, reason: 'CATALOG_SCHEMA_INVALID' });
+    assert.deepEqual(bindScriptArguments(make(), 'v2', values), { ok: false, reason: 'CANDIDATE_NOT_FOUND' });
   });
 });

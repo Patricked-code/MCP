@@ -39,7 +39,9 @@ node --test knowledge/discovery/query.test.mjs
 - Candidate branch: `mcp/osint-certification-529`.
 - External governed recovery (E2 / GitHub-first), no parallel program or runtime authority.
 
-## État courant (post CP-084, 2026-12-31)
+## Relevé daté de CP-084 (31/12/2026)
+
+> Valeurs historiques. L’état courant et la prochaine action sont dans [SUIVI](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md).
 
 - **main HEAD:** `40fa388f208ad32d048fbe2cc8882ef3323ac386`
 - **mcp/state/current HEAD:** `943258b66ecb356546f8d558075baea8d0197842`

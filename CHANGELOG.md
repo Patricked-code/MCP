@@ -8,6 +8,13 @@
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, candidat non déployé)
 
+## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, candidat non déployé)
+
+- Ajoute `bindScriptArguments` : refuse une valeur absente, non déclarée ou du mauvais type, sans la répéter dans le motif. L'entrée est lue dans le catalogue revalidé.
+- `validateCatalog` refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
+
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (#492, déployé le 31/12 par #669)
+
 - `mcp_infrastructure_lifecycle` : ajoute `backupStore` par hôte. Il compte les fichiers du dossier de sauvegarde configuré dans Plesk, par catégorie, avec taille logique et dates de modification, archives `.tzst` comprises. Aucun nom de fichier ou de site n'est renvoyé.
 
 ## 2026-12-31 — AILM-01 : identité des images et espace libre au déploiement (#492, déployé le 31/12 par #663)

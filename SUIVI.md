@@ -10,10 +10,18 @@
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (candidat, non déployé)
 
+## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
+
+- Les valeurs d'arguments sont contrôlées contre le type déclaré ; un catalogue relu obéit aux mêmes règles que sa construction. Aucune exécution, module non raccordé.
+- `TASK-20261127-002` en cours. **NEXT_ACTION** : confirmation de ChatGPT, puis fusion selon l'autorisation permanente du propriétaire (D11 d'AILM).
+
+## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (déployé par #669)
+
 - Observé en direct : `list_backups_s1` et `list_backups_s2` mélangent sauvegardes, journaux et fichiers de dépendances, s'arrêtent à 200 lignes et ignorent les archives `.tzst`. Ils ne prouvent ni la présence ni l'absence de sauvegardes de sites.
-- Candidat : `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
+- `backupStore` sépare les archives candidates, reconnues à leur nom, les bases internes de Plesk et les squelettes vides. Lecture seule ; la restauration reste non vérifiée.
 - Les volumes Docker sont déjà mesurés par `dockerStorage` : aucun sur S1, 6 sur S2 (4,83 Go).
-- **NEXT_ACTION** : revue et décision du propriétaire, puis audit en direct pour savoir si S1 et S2 ont des archives de sites récentes.
+- `main` `ebbb28b8`, déployé et sain. Audit réel à 06:38 UTC : archives candidates du 31/12 vers 01:15 UTC sur S1 (3,34 Go) et S2 (21,52 Go). Ni l'intégrité, ni la couverture par site, ni la restauration ne sont prouvées.
+- `TASK-20261127-001` est BLOCKED : il ne manque que la capacité Freebox, faute de configuration privée.
 
 ## 2026-12-31 — AILM : #657 et #663 déployées et vérifiées
 

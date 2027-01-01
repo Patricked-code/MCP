@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
-import {TECHNICAL_SNAPSHOT_NOTICE,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -1031,4 +1032,78 @@ test('OSINT cockpit table agrees with the dated CP-073 cohort in the publication
   assert.equal(lines.length,18);
   assert.deepEqual(lines.sort(),g.work.filter(w=>w.cp073&&w.id.startsWith(id+'-WORK-529-20261227-'))
     .map(w=>'| '+[w.id,w.action,w.status,w.acceptance,w.nextAction].join(' | ')+' |').sort());
+});
+
+const osintPull=(number,title,sha,merged=true)=>({number,title,merge_commit_sha:sha,merged_at:merged?'2026-12-31T00:00:00Z':null,body:'never copied'});
+const entryExperience=()=>{
+  const exp=currentExperience();linkMaintenance(exp);
+  linkJournalCheckpoints(exp,[journalComment(8246418221,'## CP-088 · suite')]);
+  linkDeliveries(exp,[
+    osintPull(678,'OSINT #529: resume','c7fb94b34569ac8d32102331ffd004287c4c5efc'),
+    osintPull(655,'feat(osint): show the principle','4150827a6dcaf3524e6f27fc85bf3972ef2a4675'),
+    osintPull(669,'feat(ailm): other chantier','ebbb28b8c58f6208613228ff2eb4bbec3bf7363f'),
+    osintPull(700,'OSINT #529: not merged','a'.repeat(40),false),
+    osintPull(701,'feat: issue #5290 is another one','b'.repeat(40))]);
+  return exp;
+};
+
+test('OSINT #529: deliveries keep merged pull requests that name the chantier, without their text',()=>{
+  const exp=entryExperience(),c=exp.framework.continuity;
+  assert.deepEqual(c.deliveries.map(d=>d.pr),[655,678]);
+  assert.deepEqual(c.deliveries.slice(1),[{pr:678,mergeCommit:'c7fb94b34569ac8d32102331ffd004287c4c5efc',url:'https://github.com/Patricked-code/MCP/pull/678',basis:'MERGED_TITLE_REFERENCE'}]);
+  const before=JSON.stringify(exp);
+  linkDeliveries(exp,null);linkDeliveries(exp,[]);
+  assert.equal(JSON.stringify(exp),before,'an unreadable list never erases the previous one');
+});
+
+test('OSINT #529: a checkpoint, a pull request or a commit leads back to the chantier, an unknown query does not',async()=>{
+  const exp=entryExperience(),root=exp.framework.continuityId;
+  const js=extendReader(readDiscovery('query.mjs'));
+  assert.equal(extendReader(js),js);
+  const {frameworkContinuity}=await import('data:text/javascript;base64,'+Buffer.from(js.replace(/if\(process\.argv\[1\][\s\S]*$/,'')).toString('base64'));
+  const at=q=>frameworkContinuity({'SOURCE_INDEX.json':{sourceCommit:exp.sourceCommit,files:[]}},q,exp);
+  const cp='https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246418221';
+  for(const [q,type,evidence] of [
+    [root+'-CP-088','CHECKPOINT',cp],[cp,'CHECKPOINT',cp],
+    ['https://github.com/Patricked-code/MCP/pull/678','PULL_REQUEST','https://github.com/Patricked-code/MCP/pull/678'],
+    ['PR #678','PULL_REQUEST','https://github.com/Patricked-code/MCP/pull/678'],
+    ['c7fb94b34569ac8d32102331ffd004287c4c5efc','COMMIT','https://github.com/Patricked-code/MCP/pull/678'],
+    ['c7fb94b3','COMMIT','https://github.com/Patricked-code/MCP/pull/678']]){
+    const f=at(q);
+    assert.equal(f.entryPoint?.type,type,q);assert.equal(f.entryPoint.evidence,evidence,q);
+    assert.equal(f.entryPoint.continuityId,root);assert.equal(f.directMatch,true,q);assert.equal(f.permissionsGranted,false);
+  }
+  // Other chantiers number their checkpoints the same way.
+  const bare=at('CP-088');
+  assert.equal(bare.entryPoint.ambiguous,true);assert.equal(bare.directMatch,false);
+  for(const q of ['zzqx-inexistant-4711','CP-999','WT-OTHER-20260101-01-CP-088','PR #669','PR #700','ebbb28b8','deadbeef','undefined','diagnostic OAuth']){
+    assert.equal(at(q).entryPoint,null,q);assert.equal(at(q).directMatch,false,q);
+  }
+});
+
+test('OSINT components: only distinctive, unshared function names are attributed',()=>{
+  const exp=entryExperience(),head='c'.repeat(40);
+  linkComponents(exp,[
+    {path:'scripts/knowledge-osint-maintenance.mjs',ref:head,text:'export function extendReader(js){}\nfunction check(x){}\nconst text="function notDeclared(){}";\n  function nestedHelper(){}\nasync function sharedName(){}\nfunction twiceDefined(){}'},
+    {path:'scripts/knowledge-projection.mjs',ref:head,text:'export async function publishAll(){}\nfunction twiceDefined(){}'},
+    {path:'knowledge/discovery/query.mjs',ref:'mcp/state/current',text:'function osintMesh(){}\nfunction extendReader(){}'}],
+    [{name:'sharedName',path:'src/other.ts'}]);
+  const f=exp.framework,names=f.continuity.components.map(c=>c.name);
+  assert.deepEqual(names,['extendReader','osintMesh','publishAll','twiceDefined']);
+  const mesh=resolveEntryPoint('osintMesh',f);
+  assert.equal(mesh.type,'COMPONENT');assert.equal(mesh.ambiguous,false);assert.equal(mesh.permissionsGranted,false);
+  assert.equal(mesh.evidence,'https://github.com/Patricked-code/MCP/blob/mcp/state/current/knowledge/discovery/query.mjs');
+  assert.equal(resolveEntryPoint('extendReader()',f).evidence,'https://github.com/Patricked-code/MCP/blob/'+head+'/scripts/knowledge-osint-maintenance.mjs');
+  const twice=resolveEntryPoint('twiceDefined',f);
+  assert.equal(twice.ambiguous,true);assert.deepEqual(twice.id,'twiceDefined');
+  for(const q of ['check','sharedName','notDeclared','nestedHelper','OSINTMESH','osintMeshes','constructor','où est osintMesh'])assert.equal(resolveEntryPoint(q,f),null,q);
+  const before=JSON.stringify(exp);linkComponents(exp,[],[]);assert.equal(JSON.stringify(exp),before);
+});
+
+test('OSINT reader: an earlier entry-point function is upgraded in place, any other drift is refused',()=>{
+  const js=extendReader(readDiscovery('query.mjs')),current=resolveEntryPoint.toString();
+  const earlier=js.replace(current,()=>'function resolveEntryPoint(query,framework){\n  if(query){\n    return null;\n  }\n  return null;\n}');
+  assert.notEqual(earlier,js);
+  assert.equal(extendReader(earlier),js);
+  assert.throws(()=>extendReader(js.replace(' const entryPoint=resolveEntryPoint(query,f);',' const entryPoint=null;')),/READER_DRIFT/);
 });

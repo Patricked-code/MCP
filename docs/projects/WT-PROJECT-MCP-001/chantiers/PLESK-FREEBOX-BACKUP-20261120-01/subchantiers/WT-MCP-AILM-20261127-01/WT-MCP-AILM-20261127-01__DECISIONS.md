@@ -70,3 +70,18 @@ Rejoin sait déjà résoudre `chantiers/<parent>/subchantiers/<enfant>/`. Le dos
 - **Rattachement** : AILM-01 (ressources exactes, capacité mesurée). La politique de rétention AILM-04 n'est pas engagée : elle dépend d'AILM-03.
 - **Limite** : l'attestation reste sur S1 et n'est pas encore lue par un outil. Un refus bloque aussi le déploiement d'un correctif : il faut alors libérer de l'espace avec l'accord du propriétaire.
 - **Preuve** : `tests/s1DeployImageIdentity.test.ts` exécute le script réel avec des commandes simulées.
+
+## D10 — Une valeur d'argument non vérifiable est refusée — 31/12/2026
+- **Origine** : le catalogue AILM-05 déclarait des arguments typés, mais aucune valeur n'était contrôlée. Un catalogue relu acceptait aussi des entrées que sa construction refuse.
+- **Décision** : `bindScriptArguments` n'accepte que des valeurs déclarées et du type exact, sans conversion (`"3"` n'est pas un entier). Un chemin est absolu, sans `..`, et un texte ne contient aucun caractère de contrôle. Un script dont la source ou la syntaxe n'est pas vérifiée ne reçoit aucun argument.
+- **Durcissements** (relecture de ChatGPT, [8246854441](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8246854441)) : l'entrée est prise dans le catalogue, revalidé à chaque appel, jamais fournie par l'appelant. Seul un objet ordinaire est accepté : `Date`, `Map`, prototype hérité, symbole, propriété cachée et accesseur sont refusés, car leurs valeurs seraient perdues en silence.
+- **Règle libre `validation`** : rien ne sait encore l'interpréter. Une entrée qui en déclare une est refusée au lieu de l'ignorer en silence.
+- **Confidentialité** : un refus nomme l'argument déclaré, jamais la valeur reçue ni un nom non déclaré.
+- **Limites** : ce contrôle n'autorise aucune exécution. L'empreinte du catalogue détecte une modification, elle ne prouve pas son auteur. Un chemin accepté l'est par sa forme : liens symboliques et périmètre réel ne sont pas vérifiés. AILM-06 devra passer les valeurs en arguments séparés, sans shell, et contrôler le périmètre et l'identité de la machine.
+- **Preuve** : `tests/scriptCatalog.test.ts`.
+
+## D11 — Les PR AILM ordinaires sont fusionnées sans validation une par une — 31/12/2026
+- **Décision du propriétaire**, dans la session Claude Code : « Fusionner et déployer désormais les PR AILM ordinaires sans me demander ».
+- **Conditions**, proposées par Claude Code dans la question à laquelle il répondait : ChatGPT a relu cette version du code et n'a plus de réserve ; CI verte sur la version exacte et PR à jour avec `main` ; aucun autre déploiement en cours, espace suffisant sur S1, retour arrière possible.
+- **Exclusions, accord explicite requis** : suppression, purge, changement de permissions ou de secrets, PR hors AILM.
+- **Portée** : un accord donné à cette session, inscrit ici pour mémoire. Ce document n'accorde aucun droit : un autre agent ou une autre session demande confirmation au propriétaire. Aucune protection GitHub n'est modifiée. Le propriétaire peut retirer cet accord à tout moment.
