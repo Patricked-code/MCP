@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
+import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
 import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
@@ -892,6 +893,9 @@ test('OSINT #529: journal checkpoints join the register once, dated, without rep
   const once=JSON.stringify(exp);linkJournalCheckpoints(exp,comments);
   assert.equal(JSON.stringify(exp),once,'a second publication changes nothing');
   assert.equal(renderOsintMermaid(once).status,'OK');
+  const fields=Object.fromEntries(exp.framework.identityAndTracking.relationalModel.tables.find(t=>t.name==='CHECKPOINT').fields.map(f=>[f.field,f]));
+  for(const name of ['source_commit','branch_after'])assert.deepEqual([fields[name].nullable,fields[name].type],[true,'text?'],'a journal comment declares no commit');
+  assert.equal(fields.evidence.nullable,false,'the other required fields stay required');
 });
 
 test('OSINT #529: an unreadable journal keeps the checkpoints already published',()=>{
@@ -943,7 +947,7 @@ test('OSINT #529: a guide whose sections moved is left untouched, never half ref
   assert.equal(mergeOsintRelations(null,map),null);
 });
 
-test('OSINT #529: the published reader suite passes on the next simulated publication',()=>{
+test('OSINT #529: the published reader suite passes on the next simulated publication',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'osint-next-'));
   try{
     const git={encoding:'utf8',maxBuffer:64*1024*1024};
@@ -963,6 +967,12 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     const run=spawnSync(process.execPath,['--test',out('query.test.mjs')],{encoding:'utf8',env,timeout:120000});
     assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
     assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
+    // The declared dictionary must still describe what the publication contains, journal checkpoints included.
+    linkJournalCheckpoints(exp,[journalComment(9000000001,'## CP-900 — Simulated')]);
+    writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
+    const audit=await auditDirectory(join(dir,'knowledge'));
+    assert.deepEqual(audit.results.filter(r=>!['CONSISTENT','EMPTY'].includes(r.verdict)),[]);
+    assert.deepEqual(audit.negativeControls.missed,[]);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 

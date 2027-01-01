@@ -1,5 +1,10 @@
 # SUIVI.md
 
+## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
+
+- Méthode de découverte historique rattachée au chantier OSINT, 14 domaines rapprochés de l'existant. Aucune tâche runtime créée.
+- Écart du dictionnaire introduit par #677 trouvé et corrigé. **NEXT_ACTION** : [SUIVI URHKD](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__SUIVI.md).
+
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
 
 - Les valeurs d'arguments sont contrôlées contre le type déclaré ; un catalogue relu obéit aux mêmes règles que sa construction. Aucune exécution, module non raccordé.

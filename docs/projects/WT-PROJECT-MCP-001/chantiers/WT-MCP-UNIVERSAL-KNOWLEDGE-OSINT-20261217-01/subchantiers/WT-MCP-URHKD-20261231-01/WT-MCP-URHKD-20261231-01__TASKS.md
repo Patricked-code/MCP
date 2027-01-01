@@ -8,18 +8,18 @@ Ces domaines sont des références du mandat [8245999726](https://github.com/Pat
 | Domaine | Objet | État | Preuve ou reste à faire |
 | --- | --- | --- | --- |
 | D01 | Lieu de stockage de la construction retrouvée | Fait | Table « Origine et producteurs du registre » du parent |
-| D02 | Cinq patrimoines : constitutif, structurel, historique, méthodologique, probatoire | À faire | Matrice de couverture à établir |
+| D02 | Cinq patrimoines : constitutif, structurel, historique, méthodologique, probatoire | Fait | Matrice dans ARCHITECTURE |
 | D03 | Enregistrer la découverte elle-même | Partiel | Section du parent et CP-088. Absente des observations du registre |
 | D04 | Six niveaux, des autorités aux interfaces | Partiel | Chaîne des producteurs établie. Droits et fraîcheur par niveau à relever |
 | D05 | 23 champs natifs et huit vues | Partiel | Champs comptés, vues non inventoriées |
-| D06 | Dictionnaire des 42 tables | Partiel | Comptages faits. Producteurs, consommateurs et tests par table à relever |
+| D06 | Dictionnaire des 42 tables | Partiel | Comptages et contrôle automatique des 42 tables. Consommateurs par table à relever |
 | D07 | Procédure d’inscription en 15 étapes | Partiel | Première application : ce dossier |
-| D08 | Cinq couches de mémoire | À faire | Supports connus, règles de lecture et d’écriture à réunir |
+| D08 | Cinq couches de mémoire | Partiel | Couches et règles réunies. Synchronisation entre couches non vérifiée |
 | D09 | Organisation atomique | Partiel | Dossier et équivalences, sans migration |
 | D10 | Mémoire des découvertes et des évolutions | Partiel | Historique des commits et delta vérifiés |
-| D11 | Champs à conserver par découverte | À faire | À rapprocher des tables OBSERVATION et CHANGE |
-| D12 | Éviter la disparition de la connaissance | Partiel | Republication identique et delta vérifiés, restauration non testée |
+| D11 | Champs à conserver par découverte | Fait | Rapprochement dans ARCHITECTURE, trois éléments sans champ |
+| D12 | Éviter la disparition de la connaissance | Partiel | Republication, delta et relecture de trois révisions vérifiés. Interruption non testée |
 | D13 | Déjà stocké ou non | Partiel | Écarts tenus dans TODO |
 | D14 | Ordre de poursuite | Fait | Voir ROADMAP |
 
-Bilan : 2 faits, 9 partiels, 3 à faire. Détail des origines : [DOCUMENT_AUTHORITIES parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
+Bilan : 4 faits, 10 partiels. Détail des origines : [DOCUMENT_AUTHORITIES parent](../../WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md).
