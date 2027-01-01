@@ -7,15 +7,17 @@ export type DataStoreObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;volumes:DataVolume[];
       engines:{engine:DataEngine;project:string|null;containers:number;running:number;namedVolumes:number}[];
-      /** `withHostPaths` counts containers that also store data outside a named volume. */
+      /** `withHostPaths` counts containers that mount a server folder, which may hold data outside any volume. */
       containers:{total:number;running:number;withHostPaths:number};
       /** null when Plesk could not be read: unknown, never zero. */
       pleskDatabases:{engine:string;databases:number;sites:number}[]|null;
       backupCoverage:'NOT_ASSESSED';writesPerformed:false};
 const TIMEOUT_MS=15_000, MAX_BYTES=100_000, MAX_ROWS=500;
-const PROJECT='{{.Label "com.docker.compose.project"}}';
-const VOLUMES=`docker volume ls --format '{{.Name}}\\t${PROJECT}'`;
-const CONTAINERS=`docker ps --all --no-trunc --format '${PROJECT}\\t{{.Image}}\\t{{.State}}\\t{{.Ports}}\\t{{.Mounts}}'`;
+const LABEL='"com.docker.compose.project"';
+const VOLUMES=`docker volume ls --format '{{.Name}}\\t{{.Label ${LABEL}}}'`;
+/** `inspect`, not `ps`: it gives each mount's type and keeps the ports of a stopped container.
+ * Folder mounts are printed as their type only, so no server path leaves the host. */
+const CONTAINERS=`docker ps --all --quiet | xargs -r docker container inspect --format '{{index .Config.Labels ${LABEL}}}{{"\\t"}}{{.Config.Image}}{{"\\t"}}{{.State.Status}}{{"\\t"}}{{range $port, $_ := .Config.ExposedPorts}}{{$port}},{{end}}{{"\\t"}}{{range .Mounts}}{{.Type}}{{if eq .Type "volume"}}:{{.Name}}{{end}},{{end}}'`;
 /** Counts only: no database, site or user name leaves the host. */
 const DATABASES=`plesk db -Ne "SELECT CASE type WHEN 'mysql' THEN 'MYSQL' WHEN 'postgresql' THEN 'POSTGRESQL' ELSE 'OTHER' END, COUNT(*), COUNT(DISTINCT dom_id) FROM data_bases GROUP BY 1 ORDER BY 1; SELECT 'END', COUNT(*) FROM data_bases"`;
 const IMAGES:readonly (readonly [RegExp,DataEngine])[]=[
@@ -26,7 +28,7 @@ const IMAGES:readonly (readonly [RegExp,DataEngine])[]=[
 const PORTS:Record<string,DataEngine>={5432:'POSTGRESQL',3306:'MYSQL',6379:'REDIS',27017:'MONGODB'};
 const STATES=['created','running','paused','restarting','removing','exited','dead'];
 const NAME=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,254}$/;
-const PORT=/^(?:[^\s,]{1,80}->)?(\d{1,5})(?:-\d{1,5})?\/(?:tcp|udp|sctp)$/;
+const PORT=/^(\d{1,5})\/(?:tcp|udp|sctp)$/, MOUNT=/^(?:volume:(.+)|bind|tmpfs|image|npipe|cluster)$/;
 const unknown=(reason:string):DataStoreObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
 function lines(value:string):string[]|null{
   if(typeof value!=='string'||Buffer.byteLength(value,'utf8')>MAX_BYTES)return null;
@@ -34,6 +36,8 @@ function lines(value:string):string[]|null{
   const rows=value.split('\n');
   return rows.pop()===''&&rows.length<=MAX_ROWS?rows:null;
 }
+/** Lists end every item with a comma, so a cut list is refused. */
+const items=(value:string):string[]|null=>value===''?[]:value.endsWith(',')?value.slice(0,-1).split(','):null;
 function engineOf(image:string,ports:string[]):DataEngine|null{
   const repository=image.split('@')[0]!.split('/').pop()!.split(':')[0]!;
   return IMAGES.find(([pattern])=>pattern.test(repository))?.[1]??ports.map(x=>PORTS[x]).find(x=>x!==undefined)??null;
@@ -52,8 +56,8 @@ function parsePleskDatabases(value:string|null){
   return result.reduce((sum,x)=>sum+x.databases,0)===Number(end[1])?result:null;
 }
 /** Where data lives, by Compose project. An engine is recognised by its image name, then by its
- * published or exposed port. A renamed image on the host network shows no port, so
- * NO_ENGINE_DETECTED never means that a volume holds no database. Nothing here proves a backup. */
+ * exposed port. A renamed image that declares no port is missed, so NO_ENGINE_DETECTED
+ * never means that a volume holds no database. Nothing here proves a backup. */
 export function parseDataStores(volumeOutput:string,containerOutput:string,databaseOutput:string|null,observedAtMs:number):DataStoreObservation{
   const invalid=unknown('DATA_STORES_UNVERIFIED');
   const volumeRows=lines(volumeOutput),containerRows=lines(containerOutput);
@@ -71,12 +75,13 @@ export function parseDataStores(volumeOutput:string,containerOutput:string,datab
     if(parts.length!==5)return invalid;
     const [project,image,state,portList,mountList]=parts as [string,string,string,string,string];
     if((project!==''&&!NAME.test(project))||!/^[a-zA-Z0-9][a-zA-Z0-9._:/@-]{0,400}$/.test(image)||!STATES.includes(state))return invalid;
-    const ports=portList===''?[]:portList.split(', ').map(x=>PORT.exec(x)?.[1]);
-    if(ports.some(x=>x===undefined))return invalid;
-    const mounts=mountList===''?[]:mountList.split(','),named=mounts.filter(x=>!x.startsWith('/'));
+    const ports=items(portList)?.map(x=>PORT.exec(x)?.[1]);
+    const mounts=items(mountList)?.map(x=>MOUNT.exec(x));
+    if(!ports||!mounts||ports.some(x=>x===undefined)||mounts.some(x=>!x))return invalid;
+    const named=mounts.flatMap(x=>x![1]??[]);
     if(named.some(x=>!volumes.has(x)))return invalid;
     if(state==='running')running++;
-    if(named.length<mounts.length)withHostPaths++;
+    if(mounts.some(x=>x![0]==='bind'))withHostPaths++;
     const engine=engineOf(image,ports as string[]);
     for(const name of named){const volume=volumes.get(name)!;volume.users.add(project);if(engine)volume.engines.add(engine);}
     if(!engine)continue;
