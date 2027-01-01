@@ -1,5 +1,9 @@
 # DECISIONS_LOG.md
 
+## 2027-01-01 — OSINT : sous-chantier URHKD, sans second moteur ni registre (#529)
+
+**Décision du propriétaire** : créer `WT-MCP-URHKD-20261231-01` sous le chantier OSINT. Il spécialise la méthode KNOWLEDGE-RECONCILIATION et réutilise `query.mjs`. Détail : [DECISIONS URHKD](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__DECISIONS.md).
+
 ## 2026-12-31 — AILM : autorisation permanente pour les PR ordinaires (#492)
 
 **Décision du propriétaire** : les PR AILM ordinaires sont fusionnées et déployées sans validation une par une, sous conditions. Suppressions, purges, permissions, secrets et PR hors AILM restent soumis à son accord (D11 d'AILM).

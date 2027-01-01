@@ -6,6 +6,12 @@
 - Un sélecteur peut avoir pour journal l'issue déclarée par `MCP_CONTINUITY_JOURNAL_V1` dans son document ; sans déclaration, #430 reste le journal. Une déclaration invalide ou en double est refusée.
 - L'identifiant du projet seul ne reprend pas les checkpoints des chantiers qui partagent son journal. Un dossier sous `chantiers/` garde les siens, même si son identifiant est celui du projet.
 
+## 2027-01-01 — OSINT : sous-chantier URHKD et contrôle du dictionnaire (#529)
+
+- Ajoute le dossier documentaire du sous-chantier `WT-MCP-URHKD-20261231-01`.
+- Publication de la connaissance : `source_commit` et `branch_after` deviennent facultatifs pour les checkpoints, car ceux du journal ne déclarent aucun commit.
+- `scripts/osint-dictionary-audit.mjs` : le contre-exemple d'orphelin reste valable sur un échantillon. Les tests de publication passent cet audit.
+
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, candidat non déployé)
 
 - Ajoute `bindScriptArguments` : refuse une valeur absente, non déclarée ou du mauvais type, sans la répéter dans le motif. L'entrée est lue dans le catalogue revalidé.

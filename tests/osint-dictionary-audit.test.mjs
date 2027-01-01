@@ -37,3 +37,9 @@ test('negative controls detect an injected duplicate and orphan', () => {
   assert.deepEqual(controls.map(c => c.table + ':' + c.control), ['LOT:DUPLICATE', 'WORK:DUPLICATE', 'WORK:ORPHAN']);
   assert.ok(controls.every(c => c.detected));
 });
+
+test('an orphan control stays valid when a sampled table already holds orphans', () => {
+  const sampled = rows(); sampled.WORK = [...sampled.WORK, { ...sampled.WORK[0], work_id: 'W-SAMPLED', lot_id: 'OUTSIDE-SAMPLE' }];
+  const control = negativeControls(tables, sampled).find(c => c.table === 'WORK' && c.control === 'ORPHAN');
+  assert.equal(control.detected, true);
+});

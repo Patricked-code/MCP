@@ -121,9 +121,11 @@ export function negativeControls(tables, rowsByTable) {
     if (!row) return [];
     const verdictOf = extra => auditDictionary(tables, { ...rowsByTable, [t.name]: [...rowsByTable[t.name], extra] }).find(r => r.table === t.name);
     const foreign = t.fields.find(x => x.foreignKey);
+    // A sampled table can already hold orphans: the control must add exactly one.
+    const before = foreign ? auditDictionary(tables, rowsByTable).find(r => r.table === t.name).orphans[foreign.field] ?? 0 : 0;
     return [
       { table: t.name, control: 'DUPLICATE', detected: verdictOf({ ...row }).duplicateKeys === 1 },
-      ...(foreign ? [{ table: t.name, control: 'ORPHAN', detected: verdictOf({ ...row, [foreign.field]: 'ABSENT-REFERENCE' }).orphans[foreign.field] === 1 }] : [])
+      ...(foreign ? [{ table: t.name, control: 'ORPHAN', detected: verdictOf({ ...row, [foreign.field]: 'ABSENT-REFERENCE' }).orphans[foreign.field] === before + 1 }] : [])
     ];
   });
 }
