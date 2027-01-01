@@ -201,7 +201,7 @@ Ce résultat n'accorde aucun droit. Ne pas enregistrer de données live dans ce 
 - 19 méthodes capitalisées
 - 49 PR ouvertes observées
 - 245 outils MCP référencés
-- 1207 fichiers indexés
+- 1209 fichiers indexés
 
 ## Reprise par ID
 

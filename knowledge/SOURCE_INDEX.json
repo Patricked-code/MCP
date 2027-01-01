@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "74739a1659586855e235ef110205042cd79c48d2",
-  "sourceTree": "4d55753ff732d578d84e50811097569eba91e774",
+  "sourceCommit": "2bb9ce7e778eeb91870d5af110b9e6610531de3f",
+  "sourceTree": "a7b2b4bdd3bbeb0a4ccaf86d72ff193f4d41e0ca",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "85a76ff0869d2469f09b88b285d03e82055139b0",
+      "sha": "42513a43704be03d037ab6e26df6414914705a34",
       "mode": "100644",
-      "size": 163494
+      "size": 164056
     },
     {
       "path": "CLAUDE.md",
@@ -280,9 +280,9 @@
     },
     {
       "path": "DECISIONS_LOG.md",
-      "sha": "56cd6cdfa7525af9cda1fdc6a78da4b948e32e59",
+      "sha": "955574a7db34cf11079536533dbf1a9f7a7a6e95",
       "mode": "100644",
-      "size": 233324
+      "size": 233691
     },
     {
       "path": "DEPLOYMENT_PRODUCTION.md",
@@ -526,7 +526,7 @@
     },
     {
       "path": "PRODUCTION_STATE.json",
-      "sha": "95e222af3b55cab5bd2b9c21176564474e56c1fb",
+      "sha": "a10ba90baf65caab48779fd34c63a35c539671ba",
       "mode": "100644",
       "size": 34317
     },
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "a71a40ff4b193f776d6c59bb8ec56fb0140aeaaa",
+      "sha": "613179654c774b5def7897439c8906fd8f4d3786",
       "mode": "100644",
-      "size": 358029
+      "size": 358172
     },
     {
       "path": "TASKS.md",
@@ -2080,7 +2080,7 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__AGENTS.md",
-      "sha": "ee48e3ddcbe663627bd0a7626ddef560f008c61a",
+      "sha": "e6ddb536647b4c279f50727d282191d4e410b36b",
       "mode": "100644",
       "size": 3992
     },
@@ -2092,9 +2092,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md",
-      "sha": "2e74256e931a7d212b7063aa97492e82596375a5",
+      "sha": "d3ff9d945988af433c1aaed186cfcb0d2b1e9d22",
       "mode": "100644",
-      "size": 1892
+      "size": 2019
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CONTINUITY.md",
@@ -2104,15 +2104,15 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__DECISIONS.md",
-      "sha": "fe703c978118d219bac793863a9cd8ce9496d71e",
+      "sha": "60075a9ad2bc45ac31596d382b9598cccb168bbc",
       "mode": "100644",
-      "size": 11860
+      "size": 12255
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md",
-      "sha": "7acb30c2f8f482f1eb88001a0b02e75285d0b65a",
+      "sha": "5a9cf10c6aff81a2ce742da869e6056264d57b1f",
       "mode": "100644",
-      "size": 2710
+      "size": 2925
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md",
@@ -2134,27 +2134,27 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SOURCE_OF_TRUTH.md",
-      "sha": "aed8bf0f972fb5ca0165ad96c5291f9225f7364e",
+      "sha": "28c623612c0f150b59f16c761b97680c6168a904",
       "mode": "100644",
-      "size": 1439
+      "size": 2847
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md",
-      "sha": "30031e20836ca2ab72fd1514e4222710a3853279",
+      "sha": "b249c806b355e8069a2f2e4dee3e0099a1d40809",
       "mode": "100644",
-      "size": 11445
+      "size": 13179
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TASKS.md",
-      "sha": "78d0bc72c76e881860695fbc756b524dd4fa5013",
+      "sha": "80e99d9144fa8129e46c75688664216408e28021",
       "mode": "100644",
-      "size": 934
+      "size": 962
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TODO.md",
-      "sha": "4d07341f10be75fee26e29cb3e1f63bc0e59df99",
+      "sha": "bf3e82782268bf0210ebf0335ad976ef0885affa",
       "mode": "100644",
-      "size": 2914
+      "size": 3109
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
@@ -2632,9 +2632,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "d76a247dcbdba838182188ed6b88865a18044dec",
+      "sha": "6570aaed193cae4c0be99f7a92df39457c402cda",
       "mode": "100644",
-      "size": 163194
+      "size": 167255
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
@@ -3442,9 +3442,9 @@
     },
     {
       "path": "scripts/knowledge-osint-maintenance.mjs",
-      "sha": "cc85c21ac08a5e5fe88c34d0d693aa4f8b193ce9",
+      "sha": "108fc10b90f89bfa3c170c24bc78ecacb26f7198",
       "mode": "100644",
-      "size": 27220
+      "size": 28394
     },
     {
       "path": "scripts/knowledge-osint-snapshot.mjs",
@@ -3454,9 +3454,9 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "368f65780150db4bd37dca59fe9ac3141b73519e",
+      "sha": "73ef48139c2c461d27d675471c7005e3569aa7a7",
       "mode": "100644",
-      "size": 72704
+      "size": 72750
     },
     {
       "path": "scripts/knowledge-publication-integrity.mjs",
@@ -4227,6 +4227,12 @@
       "size": 8359
     },
     {
+      "path": "src/infrastructureLifecycle/backupSchedule.ts",
+      "sha": "b2140c68557356b9f61131532f3359b6bf05e509",
+      "mode": "100644",
+      "size": 4373
+    },
+    {
       "path": "src/infrastructureLifecycle/backupStore.ts",
       "sha": "9e65785e638c69f6699364efca9c11ba24bafee1",
       "mode": "100644",
@@ -4294,9 +4300,9 @@
     },
     {
       "path": "src/infrastructureLifecycle/service.ts",
-      "sha": "a1799ae0f0d51236621500346c402a9e91f74830",
+      "sha": "bdf580886131d6a0b64133c3b456041f00d67ded",
       "mode": "100644",
-      "size": 7961
+      "size": 8426
     },
     {
       "path": "src/liveState/collect.ts",
@@ -6303,6 +6309,12 @@
       "size": 6057
     },
     {
+      "path": "tests/infrastructureLifecycleBackupSchedule.test.ts",
+      "sha": "ca2dc4928beb8efddd363e04728ddcf8d0fa5976",
+      "mode": "100644",
+      "size": 4322
+    },
+    {
       "path": "tests/infrastructureLifecycleBackupStore.test.ts",
       "sha": "5d8eb066dd2d5a6604ecaecdc6160d19131c1118",
       "mode": "100644",
@@ -6400,9 +6412,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "bcd3593348cde2d78b7ac69613ab026429366322",
+      "sha": "1912eb9ff45eb908fe08a79369b6cc777736d4c1",
       "mode": "100644",
-      "size": 82530
+      "size": 83680
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",

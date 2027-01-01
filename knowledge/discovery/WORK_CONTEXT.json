@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "74739a1659586855e235ef110205042cd79c48d2",
+  "sourceCommit": "2bb9ce7e778eeb91870d5af110b9e6610531de3f",
   "pullRequests": [
     {
       "number": 85,
@@ -482,12 +482,12 @@
       "draft": true
     },
     {
-      "number": 709,
-      "title": "feat(ailm): lire la programmation des sauvegardes Plesk en lecture seule",
+      "number": 724,
+      "title": "docs(mcp): réconcilier l’état de production 9a7e00550913",
       "state": "open",
-      "head": "claude/ailm-backup-schedule-179883811130875",
-      "headSha": "e53203793fb8286ac53f0186559c5ba57b7b10f0",
-      "updatedAt": "2027-01-01T22:19:45Z",
+      "head": "mcp/docs-reconcile-9a7e00550913cc56f676a5031d52416e230238bf",
+      "headSha": "2e184d8407c4331a20124d441bf71646cf3df317",
+      "updatedAt": "2027-01-01T22:48:07Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2027-01-01T22:32:33Z"
+    "observedAt": "2027-01-01T22:50:24Z"
   }
 }
