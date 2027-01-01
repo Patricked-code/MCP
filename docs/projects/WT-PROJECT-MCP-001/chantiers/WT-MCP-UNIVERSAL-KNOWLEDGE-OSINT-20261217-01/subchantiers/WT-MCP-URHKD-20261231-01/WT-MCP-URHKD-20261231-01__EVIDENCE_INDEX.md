@@ -42,7 +42,7 @@ Bilan : 12 réussies, 1 partielle.
 
 Trois révisions relues depuis Git : 32b89cf5, 8f77ebec et b8762468. Le registre a la même empreinte que dans l’historique et le lecteur de chaque révision répond. Le contrôle d’intégrité n’existe que sur la plus récente.
 
-Interruption d'une publication : le code prépare les fichiers et le commit, puis déplace la branche en une seule opération, sans forçage et avec relecture. Un arrêt avant cette étape laisse l'ancienne version. Ce constat vient de la lecture de `scripts/knowledge-projection.mjs`, aucun arrêt réel n'a été provoqué.
+Interruption d'une publication : le code prépare les fichiers et le commit, puis déplace la branche en une seule opération, sans forçage et avec relecture. Un arrêt avant cette étape laisse l'ancienne version. Un test provoque maintenant la panne à chacune des quatre étapes finales : la branche ne bouge pas, et une nouvelle tentative aboutit. Il porte sur un dépôt simulé, pas sur la branche publiée.
 
 ## Les 339 références non résolues
 

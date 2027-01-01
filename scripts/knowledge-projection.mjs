@@ -599,6 +599,17 @@ export function mergeDiscoveryReadme(existing,generated){
   for(const s of gen_secs){if(!usedGen.has(s.title)&&!existing_secs.some(e=>e.title===s.title))result.push(s);}
   return result.map(s=>s.lines.join('\n')).join('\n');
 }
+// Objects are written first; readers only see them once the branch moves, in the
+// last and single non-forced update. An earlier failure leaves the branch as is.
+export async function commitProjection(request,{out,expected,prev,parentTree,recheck}){
+  const refPath='/git/ref/heads/'+BRANCH;
+  const t=await request('/git/trees','POST',{base_tree:parentTree,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
+  check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parentTree){console.log('PROJECTION_UNCHANGED');return;}
+  const c=await request('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
+  await recheck();check((await request(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
+  const updated=await request('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await request(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
+  console.log('PROJECTION_PUBLISHED '+c.sha);
+}
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
   const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=MAX_INDEX_BYTES,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
@@ -652,12 +663,7 @@ async function publish(output){
   Object.assign(out,renderCodeViews(out));
   // Recheck the ten indexed files after all optional enrichments and before upload.
   verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
-  const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
-  check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
-  const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
-  await main();check((await api(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
-  const updated=await api('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await api(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
-  console.log('PROJECTION_PUBLISHED '+c.sha);
+  await commitProjection(api,{out,expected,prev,parentTree:parent.tree.sha,recheck:main});
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [cmd,arg]=process.argv.slice(2);
