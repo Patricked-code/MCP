@@ -16,14 +16,27 @@ Demandées par [8245728961](https://github.com/Patricked-code/MCP/issues/529#iss
 | Cycle | 3 groupes cycliques conservés, de 2, 7 et 21 fichiers. La requête ciblée se termine | Réussi |
 | Document partagé | Un même fichier garde jusqu'à 4 sources distinctes, aucune relation en double sur 84 979 | Réussi |
 | Version remplacée | DEC-05 remplace DEC-04, les deux sont conservées | Réussi |
-| Source inaccessible | Les 339 cibles non résolues sont qualifiées, aucune n’est une source manquante du dépôt, voir plus bas. Dans le maillage, 23 PR gardent un ancien statut « non résolu » mais sont présentes dans l’index des travaux. Les sources privées ne sont pas testées | Partiel |
+| Source inaccessible | Les 339 cibles non résolues sont qualifiées, aucune n’est une source manquante du dépôt, voir plus bas. Dans le maillage, 23 PR gardent un ancien statut « non résolu » mais sont présentes dans l’index des travaux. Sources privées : voir plus bas | Réussi |
 | Contradiction | Le suivi annonçait 41 tables cohérentes, l’audit en trouvait 40. Cause établie et corrigée, voir plus bas | Réussi |
 | Reprise après interruption | Parcours du maillage interrompu deux fois puis repris, même résultat qu’en continu, voir plus bas | Réussi |
 | Delta sans duplication | Même état : 0 ajout, 0 changement. Entre `06ae85f4` et `ce00d145` : 171 ajouts, 27 changements, 8 absences | Réussi |
 | Communications historiques | CP-023 résolu. #313 et #552 ne sont pas des points d'entrée du chantier | Réussi |
 | Comparaison avec Rejoin | Documents identiques, checkpoints comparés un à un, écarts expliqués plus bas | Réussi |
 
-Bilan : 12 réussies, 1 partielle.
+Bilan : 13 réussies.
+
+### Source privée ou hors périmètre
+
+Essai sur la publication [a1c36c06](https://github.com/Patricked-code/MCP/commit/a1c36c06f45fcd15d97f28e73a1ada6d38d5edc8), avec des adresses inventées.
+
+| Demande | Réponse du lecteur |
+| --- | --- |
+| Dépôt privé, adresse complète | `REPOSITORY_NOT_INDEXED`, aucune permission, source autorisée à consulter |
+| Issue d'un dépôt privé, lien Google Drive | `INVALID_OR_UNSUPPORTED_GITHUB_URL`, refus |
+| Identifiant de chantier inconnu | `CONTINUITY_NOT_INDEXED` |
+| Liens Drive ou de conversation privée dans la publication | Aucun trouvé |
+
+Limite : un nom de dépôt écrit sans adresse complète est traité comme une recherche ordinaire. Le lecteur renvoie alors des candidats à vérifier, pas un refus.
 
 ### Contradiction trouvée dans le dictionnaire
 
