@@ -7,7 +7,8 @@
 - Candidat : quatre outils de lecture pour les Projects que le jeton peut voir, chez les trois propriétaires déclarés. Aucune écriture. `main` `a811fdc9` intégré, sans réécriture d'historique.
 - Corrigé à la reprise : un Project invisible pour le jeton n'est plus déclaré absent ; le fichier du jeton est contrôlé et lu par le même descripteur.
 - Corrigé après revue : les quatre outils sont classés et comptés en lecture ; seules six requêtes de lecture versionnées passent, comparées en entier ; le jeton Projects est choisi par le registre IAM des comptes, plus par un chemin fixe.
-- 01/01/2027, réserves de la revue de ChatGPT traitées (commentaire 8290019414) : une liste absente ou un compteur incohérent n'est plus un succès vide ; un changement de compte entre deux pages est refusé ; une référence déclarée au mauvais endroit bloque la lecture ; un Project privé n'est décrit, par tous les outils Projects, qu'à un appelant OAuth identifié.
+- 01/01/2027, réserves de la revue de ChatGPT traitées (commentaire 8290019414) : une liste absente ou un compteur incohérent n'est plus un succès vide ; un changement de compte entre deux pages est refusé ; une référence déclarée au mauvais endroit bloque la lecture ; un Project privé n'est décrit, par tous les outils Projects, qu'à un sujet OAuth autorisé.
+- Seconde revue (8290492901) : être identifié ne suffit plus. La politique IAM existante `.mcp/identity-policy.json` doit lier le sujet au propriétaire et au compte GitHub observé. Champs et vues portent un compteur et un indicateur de complétude.
 - **NEXT_ACTION** : relecture de ces corrections au SHA exact, puis accord du propriétaire, fusion et déploiement gouverné. Ensuite, jeton `read:project` déposé sur S1 et déclaré au registre IAM, et lecture réelle des Projects 4 et 5.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)

@@ -5,7 +5,8 @@
 - Ajoute `github_projects_discover`, `github_projects_inventory`, `github_project_inspect` et `github_projects_reconcile`. Aucune mutation.
 - Un jeton Projects séparé peut être déclaré au registre des comptes GitHub, sous `WT-CRED-GITHUB-S1-PROJECTS-READ`. Non déclaré, le jeton actuel reste utilisé ; déclaré mais inutilisable, la lecture est refusée.
 - Les outils Projects n'envoient que six requêtes de lecture versionnées. Toute requête modifiée ou composite est refusée avant l'envoi.
-- Un Project privé n'est décrit qu'à un appelant OAuth identifié. Avec le jeton MCP partagé, il est compté mais pas décrit, y compris par les outils du Project 4.
+- Un Project privé n'est décrit qu'à un sujet OAuth lié à son propriétaire par `.mcp/identity-policy.json`. Sinon, le résultat signale seulement que des Projects sont retenus, y compris pour les outils du Project 4.
+- `github_project_inspect` donne le nombre de champs et de vues, et dit si chaque liste est complète.
 - Une réponse GitHub incomplète ou incohérente (liste absente, compteur faux, changement de compte entre pages) est `UNVERIFIED`, jamais un succès vide.
 - Les quatre outils sont classés dans « issues-projects » et comptés en lecture dans la couverture et le cockpit.
 

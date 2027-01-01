@@ -1,8 +1,8 @@
 # DECISIONS_LOG.md
 
-## 2027-01-01 — GitHub Projects : un Project privé demande une identité individuelle (#450)
+## 2027-01-01 — GitHub Projects : un Project privé demande un sujet autorisé (#450)
 
-**Décision** : les outils Projects ne décrivent un Project privé qu'à un appelant `oauth_subject`, identité déjà établie par `src/auth.ts`. Le jeton MCP partagé porte aussi `mcp:read` sans identifier personne : il ne voit que les Projects publics et le nombre de Projects retenus. `readOnlyHint` n'est pas un contrôle d'accès. Limite : la règle ne distingue pas deux sujets OAuth entre eux.
+**Décision** : le serveur lit les Projects avec son propre jeton, donc une identité OAuth ne suffit pas pour en voir le contenu privé. Les outils réutilisent la liaison IAM existante `context.owner` de `.mcp/identity-policy.json` : le sujet doit être lié au propriétaire du Project, et le compte GitHub observé doit être celui de la liaison. Tout doute refuse. Aucun registre ni droit nouveau. `readOnlyHint` n'est pas un contrôle d'accès. Limite : une liaison couvre un propriétaire, pas un Project précis.
 
 ## 2026-12-31 — GitHub Projects : le jeton de lecture passe par le registre IAM (#450)
 

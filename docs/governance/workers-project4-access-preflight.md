@@ -263,12 +263,17 @@ aux comptes actifs du registre versionné.
 
 | Appelant | Project public | Project privé |
 |---|---|---|
-| OAuth identifié (`oauth_subject`) | Décrit | Décrit |
-| Jeton MCP partagé, ou identité absente | Décrit | Compté, non décrit : `PRIVATE_PROJECT_IDENTITY_REQUIRED` |
+| Sujet OAuth lié au propriétaire (`context.owner`) | Décrit | Décrit |
+| Autre sujet OAuth, jeton MCP partagé, identité absente | Décrit | `PRIVATE_PROJECT_NOT_AUTHORIZED` |
 
-La règle vaut pour les neuf outils Projects, dont ceux du Project 4 qui refusaient auparavant tout
-Project privé. Un inventaire qui retient un Project est `PARTIAL` et incomplet. Elle ne distingue pas
-deux sujets OAuth : restreindre un sujet précis relève de la politique IAM (#441).
+- La liaison vient de la politique IAM existante `.mcp/identity-policy.json`. Liaison absente, désactivée, ambiguë ou politique invalide : refus.
+- Le compte GitHub observé doit être celui de la liaison. Les Projects privés de `Wealthtechinnovations`
+  partagés avec `Patricked-code` restent donc retenus tant que la lecture passe par ce second compte.
+- Aujourd'hui, seul `oauth:wealthtech-mcp-admin` est lié ; `oauth:wealthtech-mcp-c26-agent` ne l'est pas.
+- La règle vaut pour les outils Projects qui lisent GitHub, dont ceux du Project 4. Une liste filtrée dit que des Projects
+  sont retenus, sans en donner le nombre ; elle est `PARTIAL`.
+- Une liaison couvre tous les Projects d'un propriétaire. Son effet déclaré est `IDENTITY_ONLY` : le responsable IAM (#441)
+  doit confirmer cet usage, ou prévoir une portée par Project.
 
-Recette à ajouter : vérifier avec le jeton partagé qu'aucun titre, identifiant, champ ou vue du
-Project 5 n'est renvoyé.
+Recette à ajouter : avec le jeton partagé puis un sujet non lié, vérifier qu'aucun titre,
+identifiant, champ ou vue du Project 5 n'est renvoyé.

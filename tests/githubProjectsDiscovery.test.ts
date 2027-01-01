@@ -211,10 +211,10 @@ test('a private Project other than #4 is inspected by exact number', async () =>
     const body=opts?.jsonBody as {query:string;variables:{owner:string;number:number}};
     assert.equal(body.query,INSPECT_QUERIES.user,'static user query');
     assert.deepEqual(body.variables,{owner:'Patricked-code',number:5});
-    const none={pageInfo:{hasNextPage:false},nodes:[]};
+    const none={totalCount:0,pageInfo:{hasNextPage:false},nodes:[]};
     return response({viewer:{login:'Patricked-code'},user:{login:'Patricked-code',
       projectV2:{...p5,viewerCanUpdate:true,fields:none,views:none,
-        workflows:{...none,totalCount:0},items:{totalCount:0}}}});
+        workflows:none,items:{totalCount:0}}}});
   });
   assert.equal(actual.status,'SUCCESS_READ_ONLY');
   assert.deepEqual('project' in actual ? actual.project : null,p5);
@@ -304,7 +304,7 @@ test('inventory refuses a change of authenticated account or a reused Project nu
 type Handler = (...args: unknown[]) => Promise<{content: {text: string}[]}>;
 async function projectTools(isPublic: boolean, policy: unknown = undefined, viewer = 'Patricked-code') {
   const {registerGithubProjectsDiscoveryReadTools} = await import('../src/tools/githubProjectsDiscovery.js');
-  const {registerWorkersProject4AccessReadTool, WORKERS_PROJECT4_QUERY} = await import('../src/tools/githubProjectAccess.js');
+  const {registerWorkersProject4AccessReadTool} = await import('../src/tools/githubProjectAccess.js');
   const {registerWorkersProjectWorkflowsReadTools} = await import('../src/tools/githubProjectWorkflows.js');
   const {createPrivateProjectsAdmission} = await import('../src/tools/githubProjectsPrivacy.js');
   const {parseGithubIdentityPolicy} = await import('../src/github/identityPolicy.js');
@@ -339,7 +339,6 @@ async function projectTools(isPublic: boolean, policy: unknown = undefined, view
   };
   const inspectOrganization = async (extra: unknown) => (await handlers.get('github_project_inspect')!(
     {owner: 'chainsolutions-wealthtech', number: 4}, extra)).content[0]!.text;
-  void WORKERS_PROJECT4_QUERY;
   return Object.assign(async (extra: unknown) => Object.fromEntries(await Promise.all(Object.entries(inputs).map(
     async ([name, input]) => [name, (await handlers.get(name)!(input, extra)).content[0]!.text]))) as Record<string, string>, {inspectOrganization});
 }
