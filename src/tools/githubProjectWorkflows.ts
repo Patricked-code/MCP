@@ -8,7 +8,7 @@ import {
 import { getCurrentToolCatalog } from '../currentState/toolCatalog.js';
 import { WORKERS_STRUCTURE_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
-import { privateProjectRefusal } from './githubProjectsPrivacy.js';
+import { admitPrivateProjects, privateProjectRefusal, type PrivateProjectsAdmission } from './githubProjectsPrivacy.js';
 import {
   inspectWorkersProject4Access,
   WORKERS_PROJECT4,
@@ -169,12 +169,16 @@ export async function runProjectWorkflowReadOnly(
 }
 
 export function registerWorkersProjectWorkflowsReadTools(
-  server: McpServer, request: Response = githubJsonRequestWithPersonalProjectsCredential
+  server: McpServer, request: Response = githubJsonRequestWithPersonalProjectsCredential,
+  admit: PrivateProjectsAdmission = admitPrivateProjects
 ): void {
+  // Both reads already require the authenticated account to be the Project owner.
+  const refuse = (visibility: boolean | undefined, extra: unknown) => privateProjectRefusal({
+    owner: WORKERS_PROJECT4.owner, public: visibility, authenticatedLogin: WORKERS_PROJECT4.owner }, extra, admit);
   const run = async (workflow: Workflow, extra: unknown): Promise<WorkflowResult> => {
     const result = await runProjectWorkflowReadOnly(workflow, request);
     // Two reads may observe a visibility change: either one being private withholds both.
-    const refusal = privateProjectRefusal(
+    const refusal = await refuse(
       result.access?.public === false || result.inventory?.public === false ? false : undefined, extra);
     return refusal ? { workflow, target: result.target, steps: [], ...refusal } : result;
   };
@@ -203,7 +207,7 @@ export function registerWorkersProjectWorkflowsReadTools(
     {},
     async (_input, extra) => {
       const result = await inspectProjectStructure(request);
-      return asText(JSON.stringify(privateProjectRefusal(result.public, extra) ?? result, null, 2));
+      return asText(JSON.stringify(await refuse(result.public, extra) ?? result, null, 2));
     }
   );
 

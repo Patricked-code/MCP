@@ -6,7 +6,7 @@ import {
 } from '../github/connection.js';
 import { WORKERS_PROJECT4_QUERY } from '../github/projectsReadCredential.js';
 import { asText } from './format.js';
-import { privateProjectRefusal } from './githubProjectsPrivacy.js';
+import { admitPrivateProjects, privateProjectRefusal, type PrivateProjectsAdmission } from './githubProjectsPrivacy.js';
 
 /**
  * WORKERS bootstrap P0: query exactly one personal-account ProjectV2.
@@ -116,7 +116,8 @@ export async function inspectWorkersProject4Access(
 }
 
 export function registerWorkersProject4AccessReadTool(
-  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential
+  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential,
+  admit: PrivateProjectsAdmission = admitPrivateProjects
 ): void {
   server.tool(
     'github_project_access_preflight',
@@ -124,7 +125,8 @@ export function registerWorkersProject4AccessReadTool(
     {},
     async (_input, extra) => {
       const result = await inspectWorkersProject4Access(request);
-      return asText(JSON.stringify(privateProjectRefusal(result.public, extra) ?? result, null, 2));
+      return asText(JSON.stringify(await privateProjectRefusal({ owner: WORKERS_PROJECT4.owner,
+        public: result.public, authenticatedLogin: result.authenticatedLogin }, extra, admit) ?? result, null, 2));
     }
   );
 }

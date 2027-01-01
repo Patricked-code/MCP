@@ -5,7 +5,10 @@ import {
   type GitHubJsonRequestOptions, type GitHubJsonResponse
 } from '../github/connection.js';
 import { DISCOVER_QUERIES, INSPECT_QUERIES } from '../github/projectsReadCredential.js';
-import { PRIVATE_PROJECT_IDENTITY_REQUIRED, privateProjectRefusal, withholdPrivateProjects } from './githubProjectsPrivacy.js';
+import {
+  admitPrivateProjects, PRIVATE_PROJECT_NOT_AUTHORIZED, privateProjectRefusal, withholdPrivateProjects,
+  type PrivateProjectsAdmission
+} from './githubProjectsPrivacy.js';
 import { asText } from './format.js';
 
 /** Additive read-only discovery. Existing GitRegistry remains the authority. */
@@ -112,34 +115,46 @@ export async function inventoryProjects(
   for (let i = 0; i < maxPages; i++) {
     const page = await discoverProjects(owner, 100, cursor, request);
     if (page.status !== 'SUCCESS_READ_ONLY' || !page.projects || page.totalCount === undefined) {
-      return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
+      return {...base, status: 'UNVERIFIED', authenticatedLogin: login, projects, discovered: projects.length,
         pagesRead: i, reasonCode: page.reasonCode ?? 'PROJECT_PAGE_FAILED'};
     }
     login ??= page.authenticatedLogin;
     if (!login || page.authenticatedLogin !== login) {
-      return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
+      return {...base, status: 'UNVERIFIED', authenticatedLogin: login, projects, discovered: projects.length,
         pagesRead: i + 1, reasonCode: 'PRINCIPAL_DRIFT'};
     }
     count ??= page.totalCount;
     if (count !== page.totalCount || page.projects.some(p => ids.has(p.id) || numbers.has(p.number))) {
-      return {...base, status: 'UNVERIFIED', projects, discovered: projects.length,
+      return {...base, status: 'UNVERIFIED', authenticatedLogin: login, projects, discovered: projects.length,
         pagesRead: i + 1, reasonCode: 'PAGINATION_DRIFT'};
     }
     for (const p of page.projects) { ids.add(p.id); numbers.add(p.number); projects.push(p); }
     if (!page.hasNextPage) {
-      if (projects.length !== count) return {...base, status: 'UNVERIFIED', projects,
+      if (projects.length !== count) return {...base, status: 'UNVERIFIED', authenticatedLogin: login, projects,
         discovered: projects.length, pagesRead: i + 1, reasonCode: 'PROJECT_TOTAL_MISMATCH'};
-      return {...base, status: 'SUCCESS_READ_ONLY', projects, discovered: projects.length,
+      return {...base, status: 'SUCCESS_READ_ONLY', authenticatedLogin: login, projects, discovered: projects.length,
         counted: count, pagesRead: i + 1, complete: true, nextCursor: null};
     }
-    if (!page.nextCursor || cursors.has(page.nextCursor)) return {...base, status: 'UNVERIFIED',
+    if (!page.nextCursor || cursors.has(page.nextCursor)) return {...base, status: 'UNVERIFIED', authenticatedLogin: login,
       projects, discovered: projects.length, pagesRead: i + 1, reasonCode: 'CURSOR_STALLED'};
     cursors.add(page.nextCursor);
     cursor = page.nextCursor;
   }
-  return {...base, status: 'PARTIAL', projects, discovered: projects.length,
+  return {...base, status: 'PARTIAL', authenticatedLogin: login, projects, discovered: projects.length,
     counted: count, pagesRead: maxPages, nextCursor: cursor};
 }
+
+/** One bounded page: unique IDs, and a count that agrees with the pagination. */
+const consistentList = (connection: Rec, items: ({id: string} | null)[], total: number): boolean => {
+  const page = obj(connection.pageInfo);
+  return new Set(items.map(x => x?.id)).size === items.length &&
+    (page?.hasNextPage === true ? items.length < total && str(page.endCursor) !== null : items.length === total);
+};
+const completeness = <K extends 'fields' | 'views'>(connection: Rec, key: K) => {
+  const more = obj(connection.pageInfo)?.hasNextPage === true;
+  return {[key + 'Complete']: !more, [key + 'NextCursor']: more ? str(obj(connection.pageInfo)?.endCursor) : null} as
+    Record<`${K}Complete`, boolean> & Record<`${K}NextCursor`, string | null>;
+};
 
 export async function inspectProject(
   owner: Owner, number: number,
@@ -156,9 +171,11 @@ export async function inspectProject(
   if (!project || project.number !== number) return {...base, status: 'BLOCKED',
     reasonCode: 'PROJECT_UNAVAILABLE_OR_IDENTITY_MISMATCH'};
   const fc = obj(p?.fields), vc = obj(p?.views), wc = obj(p?.workflows),
-    count = num(obj(p?.items)?.totalCount), workflowCount = num(wc?.totalCount);
+    count = num(obj(p?.items)?.totalCount), workflowCount = num(wc?.totalCount),
+    fieldCount = num(fc?.totalCount), viewCount = num(vc?.totalCount);
   if (!fc || !vc || !wc || !Array.isArray(fc.nodes) || !Array.isArray(vc.nodes) ||
       !Array.isArray(wc.nodes) || count === null || workflowCount === null ||
+      fieldCount === null || viewCount === null ||
       typeof obj(fc.pageInfo)?.hasNextPage !== 'boolean' ||
       typeof obj(vc.pageInfo)?.hasNextPage !== 'boolean' ||
       typeof obj(wc.pageInfo)?.hasNextPage !== 'boolean') {
@@ -182,6 +199,7 @@ export async function inspectProject(
   });
   if (fields.some(x => !x) || views.some(x => !x) || workflows.some(x => !x) ||
       new Set(workflows.map(x => x!.id)).size !== workflows.length ||
+      !consistentList(fc, fields, fieldCount) || !consistentList(vc, views, viewCount) ||
       (!obj(wc.pageInfo)?.hasNextPage && workflows.length !== workflowCount) ||
       (obj(wc.pageInfo)?.hasNextPage === true &&
         (workflows.length >= workflowCount || !str(obj(wc.pageInfo)?.endCursor)))) {
@@ -189,12 +207,12 @@ export async function inspectProject(
   }
   const partial = obj(fc.pageInfo)?.hasNextPage === true ||
     obj(vc.pageInfo)?.hasNextPage === true || obj(wc.pageInfo)?.hasNextPage === true;
-  return {...base, status: partial ? 'PARTIAL' : 'SUCCESS_READ_ONLY', project,
+  return {...base, status: partial ? 'PARTIAL' : 'SUCCESS_READ_ONLY', authenticatedLogin: result.viewer, project,
     itemCount: count, viewerCanUpdate: p?.viewerCanUpdate === true,
     workflowCount, workflows, workflowsComplete: obj(wc.pageInfo)?.hasNextPage === false,
     workflowsNextCursor: obj(wc.pageInfo)?.hasNextPage === true
       ? str(obj(wc.pageInfo)?.endCursor) : null,
-    fields, views};
+    fieldCount, fields, ...completeness(fc, 'fields'), viewCount, views, ...completeness(vc, 'views')};
 }
 
 export async function reconcileProjects(
@@ -205,7 +223,7 @@ export async function reconcileProjects(
 }
 
 function reconcileInventory(
-  owner: Owner, inventory: Awaited<ReturnType<typeof inventoryProjects>> & {privateProjectsWithheld?: number}
+  owner: Owner, inventory: Pick<Awaited<ReturnType<typeof inventoryProjects>>, 'projects' | 'complete' | 'completenessScope'> & {status: string} & {privateProjectsWithheld?: true}
 ) {
   const workersProject = owner === 'Patricked-code'
     ? inventory.projects.find(p => p.number === 4) ?? null : null;
@@ -221,12 +239,13 @@ function reconcileInventory(
     registrationApplied: false, requiresExistingGitRegistryJoin: true,
     requiresApproval: true, reasonCode: 'READ_ONLY_PREVIEW_NOT_PERSISTED',
     ...(inventory.privateProjectsWithheld === undefined ? {} : {
-      privateProjectsWithheld: inventory.privateProjectsWithheld, withheldReason: PRIVATE_PROJECT_IDENTITY_REQUIRED})};
+      privateProjectsWithheld: inventory.privateProjectsWithheld, withheldReason: PRIVATE_PROJECT_NOT_AUTHORIZED})};
 }
 
 const READ_ONLY_TOOL = { readOnlyHint: true, destructiveHint: false } as const;
 export function registerGithubProjectsDiscoveryReadTools(
-  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential
+  server: McpServer, request: Request = githubJsonRequestWithPersonalProjectsCredential,
+  admit: PrivateProjectsAdmission = admitPrivateProjects
 ): void {
   const pageSize = z.number().int().min(1).max(100).default(50);
   const maxPages = z.number().int().min(1).max(20).default(5);
@@ -235,23 +254,25 @@ export function registerGithubProjectsDiscoveryReadTools(
     'Découvre une page de Projects V2 accessibles à un compte configuré, sans écriture.',
     {owner: OwnerSchema, pageSize, after}, READ_ONLY_TOOL,
     async ({owner, pageSize, after}, extra) => asText(JSON.stringify(
-      withholdPrivateProjects(await discoverProjects(owner, pageSize, after ?? null, request), extra), null, 2)));
+      await withholdPrivateProjects(await discoverProjects(owner, pageSize, after ?? null, request), extra, admit), null, 2)));
   server.tool('github_projects_inventory',
     'Inventorie les Projects V2 par pages avec preuve de complétude.',
     {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
     async ({owner, maxPages}, extra) => asText(JSON.stringify(
-      withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra), null, 2)));
+      await withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra, admit), null, 2)));
   server.tool('github_project_inspect',
     'Inspecte un Project V2 sélectionné par propriétaire et numéro, en lecture seule.',
     {owner: OwnerSchema, number: z.number().int().min(1).max(1000000)}, READ_ONLY_TOOL,
     async ({owner, number}, extra) => {
       const result = await inspectProject(owner, number, request);
-      const refusal = privateProjectRefusal('project' in result ? result.project?.public : undefined, extra);
+      const refusal = await privateProjectRefusal({owner,
+        public: 'project' in result ? result.project?.public : undefined,
+        authenticatedLogin: 'authenticatedLogin' in result ? result.authenticatedLogin : null}, extra, admit);
       return asText(JSON.stringify(refusal ? {owner, number, ...refusal} : result, null, 2));
     });
   server.tool('github_projects_reconcile',
     'Prépare les jointures GitRegistry existantes sans rien créer ou modifier.',
     {owner: OwnerSchema, maxPages}, READ_ONLY_TOOL,
     async ({owner, maxPages}, extra) => asText(JSON.stringify(reconcileInventory(owner,
-      withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra)), null, 2)));
+      await withholdPrivateProjects(await inventoryProjects(owner, maxPages, request), extra, admit)), null, 2)));
 }
