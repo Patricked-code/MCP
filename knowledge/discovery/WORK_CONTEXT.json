@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "1a6c0eca2bddd77fe94d9ce47fa65acaf6bf7393",
+  "sourceCommit": "232e30530385218dcd2cf4c8d049f20bf68dfc37",
   "pullRequests": [
     {
       "number": 85,
@@ -490,26 +490,16 @@
       "updatedAt": "2027-01-01T21:18:40Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 717,
-      "title": "feat(osint): signaler les autorités citées qui ont changé",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "3d1a10a410b5ab42853d5920e9f254f030a0a957",
-      "updatedAt": "2027-01-01T22:09:03Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-01T22:07:55Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-01T22:11:26Z"
   }
 }

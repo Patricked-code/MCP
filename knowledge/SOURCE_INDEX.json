@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "1a6c0eca2bddd77fe94d9ce47fa65acaf6bf7393",
-  "sourceTree": "be2ea97666c191257968d913c9b10895f2503003",
+  "sourceCommit": "232e30530385218dcd2cf4c8d049f20bf68dfc37",
+  "sourceTree": "e9186faaf2ae263ab6407d565791072699c9c66a",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "d8b570ceaf9bb74379a0ef7e6f8f95f2e5ea6942",
+      "sha": "42b8a3f78fbcc7bcd24072167546a89fd73ff252",
       "mode": "100644",
-      "size": 163106
+      "size": 163227
     },
     {
       "path": "CLAUDE.md",
@@ -2728,9 +2728,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__EVIDENCE_INDEX.md",
-      "sha": "6b8f9627d1ce1b787ed4ee3c8eaa77fe48ace3f0",
+      "sha": "b2bca82687cf265083d4645b31a2ecb80173726a",
       "mode": "100644",
-      "size": 11848
+      "size": 11923
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__MANDATE.md",
@@ -2758,9 +2758,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__SUIVI.md",
-      "sha": "5a9050b7e7af29f6f66b1eaf7edbcff915d378f1",
+      "sha": "7faa4577a827183fb375bcb43978c6a6d17c82f2",
       "mode": "100644",
-      "size": 2081
+      "size": 2236
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__TASKS.md",
@@ -2770,9 +2770,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__TODO.md",
-      "sha": "9d7a24f9083e5042d4e880968d509e9b82698753",
+      "sha": "449a363aed73b5cd7110d942bad25880bfefa351",
       "mode": "100644",
-      "size": 1994
+      "size": 2025
     },
     {
       "path": "docs/reports/MCP_CODE_INVENTORY_20260708_175029.md",
@@ -3442,9 +3442,9 @@
     },
     {
       "path": "scripts/knowledge-osint-maintenance.mjs",
-      "sha": "55d24fb6c7e69d8bfb7be683ac26819dae858868",
+      "sha": "e6219bbc4437aa68ea7039e3119ed841818ac239",
       "mode": "100644",
-      "size": 23631
+      "size": 24153
     },
     {
       "path": "scripts/knowledge-osint-snapshot.mjs",
@@ -6400,9 +6400,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "71490f834f70309af8e4faa8147407ba7d825a83",
+      "sha": "72e3ea44259fc2be43d5a290b815e38de880dd69",
       "mode": "100644",
-      "size": 78523
+      "size": 79558
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",
