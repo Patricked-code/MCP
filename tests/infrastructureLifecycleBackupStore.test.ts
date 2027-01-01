@@ -43,20 +43,31 @@ test('Backup store separates site archives from Plesk housekeeping, including zs
   const result=parseBackupStore(run.stdout,now*1000);
   assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
   assert.deepEqual(result.categories,{
-    candidateArchives:{files:3,logicalBytes:175,newestModifiedAt:new Date((now-3*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-5*DAY)*1000).toISOString()},
-    pleskDatabaseDaily:{files:2,logicalBytes:30,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-2*DAY)*1000).toISOString()},
-    pleskDatabaseUpgrade:{files:2,logicalBytes:11,newestModifiedAt:new Date((now-8*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-9*DAY)*1000).toISOString()},
-    pleskSkeleton:{files:1,logicalBytes:7,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
-    metadata:{files:1,logicalBytes:3,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
-    other:{files:1,logicalBytes:0,newestModifiedAt:new Date(now*1000).toISOString(),oldestModifiedAt:new Date(now*1000).toISOString()}
+    candidateArchives:{files:3,distinctDays:3,logicalBytes:175,newestModifiedAt:new Date((now-3*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-5*DAY)*1000).toISOString()},
+    pleskDatabaseDaily:{files:2,distinctDays:2,logicalBytes:30,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-2*DAY)*1000).toISOString()},
+    pleskDatabaseUpgrade:{files:2,distinctDays:2,logicalBytes:11,newestModifiedAt:new Date((now-8*DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-9*DAY)*1000).toISOString()},
+    pleskSkeleton:{files:1,distinctDays:1,logicalBytes:7,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
+    metadata:{files:1,distinctDays:1,logicalBytes:3,newestModifiedAt:new Date((now-DAY)*1000).toISOString(),oldestModifiedAt:new Date((now-DAY)*1000).toISOString()},
+    other:{files:1,distinctDays:1,logicalBytes:0,newestModifiedAt:new Date(now*1000).toISOString(),oldestModifiedAt:new Date(now*1000).toISOString()}
   });
   assert.equal(result.restorable,'NOT_VERIFIED');assert.equal(result.deletionAllowed,false);
+});
+test('Many archives written in one night count as a single day',async()=>{
+  const day=20_000*DAY;
+  const days=async(files:[string,number,number][])=>{
+    const result=parseBackupStore((await runOn(files)).stdout,1);
+    assert.equal(result.status,'OBSERVED');
+    return result.status==='OBSERVED'?result.categories.candidateArchives.distinctDays:null;
+  };
+  assert.equal(await days([['a.tgz',1,day],['b.tgz',1,day+60],['c.tgz',1,day+DAY-1]]),1,'same UTC day');
+  assert.equal(await days([['a.tgz',1,day-1],['b.tgz',1,day]]),2,'either side of midnight UTC');
+  assert.equal(await days([['a.tgz',1,day],['b.tgz',1,day-6*DAY],['c.tgz',1,day-6*DAY+5]]),2,'a gap is not a covered day');
 });
 test('An empty store is an observation, not a failure and not a backup',async()=>{
   const run=await runOn([]);
   const result=parseBackupStore(run.stdout,1);
   assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
-  assert.deepEqual(result.categories.candidateArchives,{files:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null});
+  assert.deepEqual(result.categories.candidateArchives,{files:0,distinctDays:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null});
 });
 test('File names with tabs or line breaks cannot change the figures',async()=>{
   const now=20_000*DAY;
@@ -98,11 +109,12 @@ test('A folder setting that names a file, directly or through a link, is a faile
   }
 });
 test('Backup store refuses truncated, repeated, unknown or inconsistent rows',()=>{
-  const ok='candidateArchives\t1\t5\t10\t9\n',end='END\t0\t0\tPLESK_DEFAULT\n';
+  const ok='candidateArchives\t1\t5\t10\t9\t1\n',end='END\t0\t0\tPLESK_DEFAULT\n';
   assert.equal(parseBackupStore(ok+end,1).status,'OBSERVED');
-  for(const value of ['',ok,ok+ok+end,'surprise\t1\t5\t10\t9\n'+end,'candidateArchives\t1\t5\t9\t10\n'+end,
-    'candidateArchives\t0\t5\t10\t9\n'+end,'candidateArchives\t1\t-5\t10\t9\n'+end,ok+'END\t2\t0\tPLESK_DEFAULT\n',
-    ok+'END\t0\tx\tPLESK_DEFAULT\n',ok+'END\t0\t0\t/some/path\n',ok+end+'extra\n'])
+  for(const value of ['',ok,ok+ok+end,'surprise\t1\t5\t10\t9\t1\n'+end,'candidateArchives\t1\t5\t9\t10\t1\n'+end,
+    'candidateArchives\t0\t5\t10\t9\t1\n'+end,'candidateArchives\t1\t-5\t10\t9\t1\n'+end,ok+'END\t2\t0\tPLESK_DEFAULT\n',
+    ok+'END\t0\tx\tPLESK_DEFAULT\n',ok+'END\t0\t0\t/some/path\n',ok+end+'extra\n','candidateArchives\t1\t5\t10\t9\n'+end,'candidateArchives\t1\t5\t10\t9\t0\n'+end,
+    'candidateArchives\t1\t5\t10\t9\t2\n'+end,'candidateArchives\t2\t5\t10\t9\t2\n'+end,'candidateArchives\t2\t5\t90000\t9\t1\n'+end])
     assert.equal(parseBackupStore(value,1).status,'UNVERIFIED',JSON.stringify(value));
 });
 test('Backup store uses one fixed command accepted by the shared read-only policy',async()=>{

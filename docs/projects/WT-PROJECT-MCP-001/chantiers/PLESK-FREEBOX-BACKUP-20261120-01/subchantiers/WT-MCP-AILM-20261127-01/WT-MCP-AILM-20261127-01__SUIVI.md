@@ -100,11 +100,29 @@ Premier audit réel, 31/12/2026 à 06:38 UTC, dossier Plesk par défaut sur les 
 
 ## AILM-05, arguments et relecture du catalogue — 31/12/2026
 
-Candidat, non déployé ([#683](https://github.com/Patricked-code/MCP/pull/683)). `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
+Déployé le 01/01/2027 ([#683](https://github.com/Patricked-code/MCP/pull/683)), après relecture de ChatGPT sans réserve bloquante ([8289942061](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8289942061)) et selon D11. `main` `5d2ebf37`, conteneur sain à 20:18 UTC, 25 Go libres sur S1. `TASK-20261127-002` réclamée dans sa propre session gouvernée : une session ne peut réclamer que la tâche de son périmètre.
 
 - `bindScriptArguments` contrôle les valeurs fournies contre les types déclarés (D10). Rien n'est exécuté ni autorisé.
 - Relecture de ChatGPT traitée : catalogue revalidé à chaque appel, objets non ordinaires refusés.
 - `validateCatalog` applique désormais les règles de construction : il refuse un chemin sortant de `scripts/`, un argument en double et deux entrées pour la même révision d'un script.
 - Le catalogue n'est pas raccordé au plan : aucun script candidat n'est configuré sur S1, et son consommateur est l'exécuteur AILM-06, bloqué.
 
-NEXT_ACTION: AILM-05 — confirmation de ChatGPT sur la PR, puis fusion et déploiement selon D11 ; AILM-01 — mesurer la capacité Freebox dès que sa configuration privée est fournie.
+`TASK-20261127-002` est BLOCKED sur `SCRIPT_CANDIDATES_PRIVATE_CONFIGURATION_REQUIRED` : le code est livré, aucun script candidat n'existe pour l'éprouver. AILM-05 n'est pas déclaré terminé.
+
+## Sauvegardes de S1 : une seule nuit conservée — 01/01/2027
+
+Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut, aucune entrée ignorée :
+
+| Archives candidates | S1, 31/12 à 06:38 UTC | S1, 01/01 à 20:14 UTC | S2, 01/01 à 20:14 UTC |
+| --- | --- | --- | --- |
+| Fichiers | 1 554 | 222 | 1 841 |
+| Taille logique | 3,34 Go | 1,79 Go | 21,52 Go |
+| Plus ancienne (UTC) | 25/12/2026 | 01/01/2027 01:13 | 06/10/2026 |
+| Plus récente (UTC) | 31/12/2026 01:15 | 01/01/2027 01:17 | 01/01/2027 01:13 |
+
+- **Constat** : les archives du 25 au 31/12 ne sont plus dans le dossier de S1. Le jeu restant a été écrit en quatre minutes, la nuit du 1er janvier.
+- **Hypothèse, non vérifiée** : rotation Plesk, une sauvegarde complète hebdomadaire remplaçant la série précédente. Aucun outil AILM ne supprime ni ne planifie quoi que ce soit.
+- **Risque** : si ce jeu est incomplet ou illisible, ce dossier n'offre pas de repli antérieur. Une copie externe n'est pas attestée ici.
+- **Suite** : `distinctDays` (candidat) donne le nombre de jours UTC où des fichiers ont été modifiés ; un grand nombre de fichiers ne peut plus cacher une seule nuit. Réglage de rétention à confirmer dans Plesk par le propriétaire ; aucun changement sans son accord.
+
+NEXT_ACTION: AILM-01 — faire relire puis déployer `distinctDays`, puis mesurer la capacité Freebox dès que sa configuration privée est fournie ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

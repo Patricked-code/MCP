@@ -3,7 +3,9 @@ import type { Host, ReadOnlyTransport } from './capacityProbe.js';
 const CATEGORIES=['candidateArchives','pleskDatabaseDaily','pleskDatabaseUpgrade','pleskSkeleton','metadata','other'] as const;
 const FOLDERS=['PLESK_DEFAULT','PLESK_CUSTOM'] as const;
 export type BackupStoreCategory=typeof CATEGORIES[number];
-export type BackupStoreUsage={files:number;logicalBytes:number;newestModifiedAt:string|null;oldestModifiedAt:string|null};
+export type BackupStoreUsage={files:number;
+  /** UTC days on which at least one file was last modified: how far back the files reach, not how many restores work. */
+  distinctDays:number;logicalBytes:number;newestModifiedAt:string|null;oldestModifiedAt:string|null};
 export type BackupStoreObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;folder:typeof FOLDERS[number];categories:Record<BackupStoreCategory,BackupStoreUsage>;
@@ -24,8 +26,9 @@ NF!=3 || $2 !~ /^[0-9]+$/ {bad++; next}
 {c=$1; t=int($3)
 if (!(c in f) || n[c]<t) n[c]=t
 if (!(c in f) || t<o[c]) o[c]=t
+if (!((c,int(t/86400)) in q)) {q[c,int(t/86400)]; d[c]++}
 f[c]++; s[c]+=$2}
-END {for (c in f) printf "%s\t%d\t%.0f\t%.0f\t%.0f\n",c,f[c],s[c],n[c],o[c]; printf "END\t%d\t%d\t%s\n",bad,skip,k}'`;
+END {for (c in f) printf "%s\t%d\t%.0f\t%.0f\t%.0f\t%d\n",c,f[c],s[c],n[c],o[c],d[c]; printf "END\t%d\t%d\t%s\n",bad,skip,k}'`;
 const unknown=(reason:string):BackupStoreObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
 const isCategory=(x:string|undefined):x is BackupStoreCategory=>(CATEGORIES as readonly (string|undefined)[]).includes(x);
 
@@ -43,13 +46,14 @@ export function parseBackupStore(stdout:string,observedAtMs:number):BackupStoreO
   const seen=new Map<BackupStoreCategory,BackupStoreUsage>();
   for(const row of rows){
     const [name,...values]=row.split('\t');
-    if(!isCategory(name)||seen.has(name)||values.length!==4||!values.every(x=>/^\d{1,15}$/.test(x)))return invalid;
-    const [files,logicalBytes,newest,oldest]=values.map(Number) as [number,number,number,number];
-    if(files<1||oldest>newest||newest>=1e11)return invalid;
-    seen.set(name,{files,logicalBytes,newestModifiedAt:new Date(newest*1000).toISOString(),oldestModifiedAt:new Date(oldest*1000).toISOString()});
+    if(!isCategory(name)||seen.has(name)||values.length!==5||!values.every(x=>/^\d{1,15}$/.test(x)))return invalid;
+    const [files,logicalBytes,newest,oldest,distinctDays]=values.map(Number) as [number,number,number,number,number];
+    const span=Math.floor(newest/86_400)-Math.floor(oldest/86_400)+1;
+    if(files<1||oldest>newest||newest>=1e11||distinctDays<Math.min(span,2)||distinctDays>Math.min(span,files))return invalid;
+    seen.set(name,{files,distinctDays,logicalBytes,newestModifiedAt:new Date(newest*1000).toISOString(),oldestModifiedAt:new Date(oldest*1000).toISOString()});
   }
   const categories=Object.fromEntries(CATEGORIES.map(name=>
-    [name,seen.get(name)??{files:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null}])) as Record<BackupStoreCategory,BackupStoreUsage>;
+    [name,seen.get(name)??{files:0,distinctDays:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null}])) as Record<BackupStoreCategory,BackupStoreUsage>;
   return {status:'OBSERVED',observedAtMs,folder,categories,skippedEntries:Number(end[1]),classification:'BY_FILE_NAME_ONLY',restorable:'NOT_VERIFIED',deletionAllowed:false,writesPerformed:false};
 }
 export async function collectBackupStore(host:Host,read:ReadOnlyTransport,now:()=>number=Date.now):Promise<BackupStoreObservation>{
