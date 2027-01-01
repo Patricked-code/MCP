@@ -15,9 +15,9 @@ export type DataStoreObservation=
       /** `withHostPaths` counts containers that mount a server folder, which may hold data outside any volume. */
       containers:{total:number;running:number;withHostPaths:number};
       /** null when Plesk could not be read: unknown, never zero. */
-      pleskDatabases:{engine:string;databases:number;sites:number}[]|null;
+      pleskDatabases:{engine:string;databases:number;subscriptions:number}[]|null;
       backupCoverage:'NOT_ASSESSED';writesPerformed:false};
-const TIMEOUT_MS=15_000, MAX_BYTES=100_000, MAX_ROWS=500;
+const TIMEOUT_MS=15_000, MAX_BYTES=200_000, MAX_ROWS=1500;
 const LABEL='"com.docker.compose.project"';
 const VOLUMES=`docker volume ls --format '{{.Name}}\\t{{.Label ${LABEL}}}'`;
 /** `inspect`, not `ps`: it gives each mount's type and keeps the ports of a stopped container.
@@ -35,11 +35,13 @@ const STATES=['created','running','paused','restarting','removing','exited','dea
 const NAME=/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,254}$/;
 const PORT=/^(\d{1,5})(?:\/(?:tcp|udp|sctp))?$/, MOUNT=/^(?:volume:(.+)|bind|tmpfs|image|npipe|cluster)$/;
 const unknown=(reason:string):DataStoreObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
+/** `sortie plafonnée` is the mark that the SSH transport leaves on a cut output. */
+const tooLarge=(value:string)=>Buffer.byteLength(value,'utf8')>MAX_BYTES||value.includes('sortie plafonnée')||value.split('\n').length>MAX_ROWS+1;
 function lines(value:string):string[]|null{
-  if(typeof value!=='string'||Buffer.byteLength(value,'utf8')>MAX_BYTES)return null;
+  if(typeof value!=='string'||tooLarge(value))return null;
   if(value==='')return [];
   const rows=value.split('\n');
-  return rows.pop()===''&&rows.length<=MAX_ROWS?rows:null;
+  return rows.pop()===''?rows:null;
 }
 /** Lists end every item with a comma, so a cut list is refused. */
 const items=(value:string):string[]|null=>value===''?[]:value.endsWith(',')?value.slice(0,-1).split(','):null;
@@ -51,13 +53,13 @@ function engineOf(image:string,ports:string[]):{engine:DataEngine;byPort:boolean
 function parsePleskDatabases(value:string|null){
   const rows=value===null?null:lines(value),end=/^END\t(\d{1,9})$/.exec(rows?.pop()??'');
   if(!rows||!end)return null;
-  const result:{engine:string;databases:number;sites:number}[]=[];
+  const result:{engine:string;databases:number;subscriptions:number}[]=[];
   for(const row of rows){
     const match=/^(MYSQL|POSTGRESQL|OTHER)\t(\d{1,9})\t(\d{1,9})$/.exec(row);
     if(!match||result.some(x=>x.engine===match[1]))return null;
-    const databases=Number(match[2]),sites=Number(match[3]);
-    if(databases<1||sites>databases)return null;
-    result.push({engine:match[1]!,databases,sites});
+    const databases=Number(match[2]),subscriptions=Number(match[3]);
+    if(databases<1||subscriptions>databases)return null;
+    result.push({engine:match[1]!,databases,subscriptions});
   }
   return result.reduce((sum,x)=>sum+x.databases,0)===Number(end[1])?result:null;
 }
@@ -66,6 +68,7 @@ function parsePleskDatabases(value:string|null){
  * never means that a volume holds no database. Nothing here proves a backup. */
 export function parseDataStores(volumeOutput:string,containerOutput:string,databaseOutput:string|null,observedAtMs:number):DataStoreObservation{
   const invalid=unknown('DATA_STORES_UNVERIFIED');
+  if(tooLarge(volumeOutput)||tooLarge(containerOutput))return unknown('DATA_STORES_TOO_LARGE');
   const volumeRows=lines(volumeOutput),containerRows=lines(containerOutput);
   if(!volumeRows||!containerRows||!Number.isSafeInteger(observedAtMs)||observedAtMs<0)return invalid;
   const volumes=new Map<string,{project:string|null;mounted:boolean;projects:Set<string>;engines:Set<DataEngine>}>();

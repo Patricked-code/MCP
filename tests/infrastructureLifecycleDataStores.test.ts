@@ -20,7 +20,7 @@ test('Each volume is listed with its project and the database engine that uses i
     ],
     engines:[{engine:'POSTGRESQL',project:'shop',containers:1,running:1,recognisedByPortOnly:0,volumes:1}],
     containers:{total:3,running:2,withHostPaths:1},
-    pleskDatabases:[{engine:'MYSQL',databases:14,sites:9}],
+    pleskDatabases:[{engine:'MYSQL',databases:14,subscriptions:9}],
     backupCoverage:'NOT_ASSESSED',writesPerformed:false});
 });
 test('An engine is recognised by its image, or by its port when the image is renamed',()=>{
@@ -128,8 +128,17 @@ test('Truncated, repeated or malformed Docker rows are refused, without their co
   const refused={status:'UNVERIFIED',reason:'DATA_STORES_UNVERIFIED',writesPerformed:false};
   for(const [v,c] of [['a\tp',''],['a\tp\na\tp\n',''],['a b\tp\n',''],['a\n',''],['a\tp\tx\n',''],['a\tp/q\n',''],
     ['','p\tapp:1\trunning\t\t'],['','p\tapp:1\trunning\t\n'],['','p\t\trunning\t\t\n'],['','p\tapp:1\tunknown\t\t\n'],
-    ['','p\tapp 1\trunning\t\t\n'],['','p\tapp:1\trunning\t80/tcp\t\n'],['','p\tapp:1\trunning\t\t/srv/x,\n'],['','p\tapp:1\trunning\tx\t\n'],['a\tp\n[sortie plafonnée]\n','']])
+    ['','p\tapp 1\trunning\t\t\n'],['','p\tapp:1\trunning\t80/tcp\t\n'],['','p\tapp:1\trunning\t\t/srv/x,\n'],['','p\tapp:1\trunning\tx\t\n'],['a\tp\n[sortie\n','']])
     assert.deepEqual(parseDataStores(v!,c!,databases,1),refused,JSON.stringify([v,c]));
+});
+test('A host with many volumes is read, and one over the limit says so',()=>{
+  const rows=(count:number)=>Array.from({length:count},(_,i)=>`v${i}\t\n`).join('');
+  const many=parseDataStores(rows(1500),'',databases,1);
+  assert.equal(many.status==='OBSERVED'&&many.volumes.length,1500);
+  const tooLarge={status:'UNVERIFIED',reason:'DATA_STORES_TOO_LARGE',writesPerformed:false};
+  assert.deepEqual(parseDataStores(rows(1501),'',databases,1),tooLarge);
+  assert.deepEqual(parseDataStores('a\t\n\n[sortie plafonnée]','',databases,1),tooLarge);
+  assert.deepEqual(parseDataStores('','x'.repeat(200_001),databases,1),tooLarge);
 });
 test('A mounted volume missing from the volume list is refused, not silently dropped',()=>{
   assert.equal(parseDataStores('a\tp\n','p\tapp:1\trunning\t\tvolume:b,\n',databases,1).status,'UNVERIFIED');
