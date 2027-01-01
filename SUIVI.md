@@ -1,14 +1,20 @@
 # SUIVI.md
 
+## 2027-01-01 — AILM-01 : S1 ne conserve qu'une nuit de sauvegardes Plesk
+
+- Audit réel à 20:14 UTC : 222 archives candidates sur S1, toutes du 1er janvier, contre 1 554 la veille (depuis le 25/12). S2 garde les siennes depuis le 06/10. Rotation Plesk probable, non vérifiée ; aucune suppression par AILM.
+- `backupStore` ajoute `distinctDays` par catégorie, pour que ce cas soit visible (candidat, non déployé).
+- **NEXT_ACTION** : relecture de ChatGPT, puis fusion selon D11 d'AILM ; réglage de rétention à confirmer par le propriétaire.
+
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 
 - Méthode de découverte historique rattachée au chantier OSINT, 14 domaines rapprochés de l'existant. Aucune tâche runtime créée.
 - Écart du dictionnaire introduit par #677 trouvé et corrigé. **NEXT_ACTION** : [SUIVI URHKD](docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/subchantiers/WT-MCP-URHKD-20261231-01/WT-MCP-URHKD-20261231-01__SUIVI.md).
 
-## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (candidat, non déployé)
+## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (déployé le 01/01/2027 par #683)
 
 - Les valeurs d'arguments sont contrôlées contre le type déclaré ; un catalogue relu obéit aux mêmes règles que sa construction. Aucune exécution, module non raccordé.
-- `TASK-20261127-002` en cours. **NEXT_ACTION** : confirmation de ChatGPT, puis fusion selon l'autorisation permanente du propriétaire (D11 d'AILM).
+- `main` `5d2ebf37`, déployé et sain. `TASK-20261127-002` est BLOCKED : aucun script candidat n'est configuré sur S1.
 
 ## 2026-12-31 — AILM-01 : inventaire des sauvegardes Plesk (déployé par #669)
 
