@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {readFileSync} from 'node:fs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
@@ -971,7 +972,7 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
     // The declared dictionary must still describe what the publication contains, journal checkpoints included.
     for(const comments of [[journalComment(8246418221,'## CP-088 · suite'),...laterCheckpoints],[journalComment(9000000001,'## CP-900 — Simulated')]]){
-    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);linkLaterControls(exp);linkDecisionDates(exp);
+    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);linkLaterControls(exp);linkDecisionDates(exp);linkIncidents(exp,readFileSync(INCIDENT_SOURCE,'utf8'));
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
     const audit=await auditDirectory(join(dir,'knowledge'));
     assert.deepEqual(audit.results.filter(r=>!['CONSISTENT','EMPTY'].includes(r.verdict)),[]);
@@ -1036,7 +1037,6 @@ test('OSINT CP-073: evidence stays scoped to the reviewed input and never replac
 });
 
 test('OSINT cockpit table agrees with the dated CP-073 cohort in the publication',async()=>{
-  const {readFileSync}=await import('node:fs');
   const exp=currentExperience();
   applyCp073(exp,'8535c907134214a26f8c51a5f124ed766322ced1');
   const g=exp.framework.identityAndTracking.relationalModel;
@@ -1199,11 +1199,15 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     const js=extendReader(readDiscovery('query.mjs'));assert.equal(extendReader(js),js);
     writeFileSync(join(dir,'knowledge/discovery/query.mjs'),js);
     const q=await import(pathToFileURL(join(dir,'knowledge/discovery/query.mjs'))),exp=currentExperience();linkOwnerDecisions(exp,ownerActs);
+    linkIncidents(exp,readFileSync(INCIDENT_SOURCE,'utf8'));const incidents=exp.framework.identityAndTracking.relationalModel.meshContract.incidents;
     const wanted=exp.framework.identityAndTracking.relationalModel.decisions.flatMap(d=>d.goalIds.map(o=>d.id+'>'+o)).sort();
     const mesh=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{});
     assert.ok(wanted.length>=61);
     assert.deepEqual(mesh.edges.filter(e=>Object.values(e).includes('sert_objectif')).map(e=>e.from+'>'+e.to).sort(),wanted);
     assert.ok(!q.osintRelations(exp).edges.some(e=>e.relation==='sert_objectif'));
+    assert.equal(mesh.nodes.filter(x=>x.kind==='incident').length,incidents.length);
+    const fixes=mesh.edges.filter(e=>Object.values(e).includes('est_corrige_par')).map(e=>e.from+'>'+e.to);
+    assert.deepEqual(fixes.sort(),incidents.flatMap(i=>i.correctedByPrs.map(n=>i.id+'>PR-'+n)).sort(),'every correction reaches an indexed pull request');
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -1234,4 +1238,18 @@ test('OSINT #529: first decisions receive the date of their source comment, unda
   assert.ok(!of('10').recordedAt);assert.ok(!of('12').recordedAt);
   for(const d of before){const now=of(d.id.slice(-2));assert.equal(now.evidence,d.evidence);assert.equal(now.status,d.status);if(d.recordedAt)assert.equal(now.recordedAt,d.recordedAt);}
   linkDecisionDates(null);linkDecisionDates({});
+});
+
+test('OSINT #529: incidents are projected from their single authority',()=>{
+  const exp=currentExperience(),mesh=exp.framework.identityAndTracking.relationalModel.meshContract,text=readFileSync(INCIDENT_SOURCE,'utf8');
+  delete mesh.incidents;linkIncidents(exp,text);const once=JSON.stringify(exp);linkIncidents(exp,text);assert.equal(JSON.stringify(exp),once);
+  const of=n=>mesh.incidents.find(i=>i.id.endsWith('-INC-'+n));
+  assert.equal(mesh.incidents.length,[...text.matchAll(/^### INC-\d{3} — /gm)].length);assert.ok(mesh.incidents.length>=16);
+  assert.deepEqual(of('001').correctedByPrs,[655]);assert.deepEqual(of('012').correctedByPrs,[],'no correction is invented');
+  assert.match(of('015').status,/^Ouvert/);assert.ok(mesh.incidents.every(i=>i.title&&i.status));
+  linkIncidents(exp,null);linkIncidents(exp,'# no incident');assert.equal(JSON.stringify(exp),once);
+  const block=text.slice(text.indexOf('### INC-001'),text.indexOf('### INC-002'));
+  assert.throws(()=>linkIncidents(exp,block+block),/OSINT_INCIDENT_DUPLICATE/);
+  assert.throws(()=>linkIncidents(exp,block.replace('| État actuel','| Autre')),/OSINT_INCIDENT_INCOMPLETE/);
+  assert.equal(JSON.stringify(exp),once);linkIncidents(null,text);linkIncidents({},text);
 });

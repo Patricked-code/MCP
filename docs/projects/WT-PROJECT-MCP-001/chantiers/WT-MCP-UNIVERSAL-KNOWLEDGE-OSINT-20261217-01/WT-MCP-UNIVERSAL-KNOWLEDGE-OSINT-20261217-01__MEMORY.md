@@ -438,3 +438,28 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Mesures préventives | Contrôle par script des PR, fichiers et outils cités |
 | État actuel | Résolu |
 | Références | [#691](https://github.com/Patricked-code/MCP/pull/691), [#695](https://github.com/Patricked-code/MCP/pull/695) |
+
+### INC-017 — Test du registre en échec après une publication
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-017 |
+| Date de détection | 2027-01-01 |
+| Contexte | Contrôle `validate-knowledge` des PR, qui relit le registre publié sur `mcp/state/current` |
+| Opération concernée | Vérification de [#723](https://github.com/Patricked-code/MCP/pull/723) |
+| Symptôme | Un test vert avant la publication devient rouge après, sans changement du code testé |
+| Erreur constatée | Carte Mermaid refusée : `FAILED` au lieu de `OK` |
+| Source de preuve | Job `validate-knowledge` sur le commit 09a10ab4, [#723](https://github.com/Patricked-code/MCP/pull/723) |
+| Impact | Contrôle rouge pour toute PR testée entre la publication de [#721](https://github.com/Patricked-code/MCP/pull/721) et la fusion de [#723](https://github.com/Patricked-code/MCP/pull/723). Publication et production non touchées |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Le test retire les checkpoints du journal sans retirer les validations qui en dépendent. Ces validations existent dans le registre depuis #721 |
+| Tentatives de résolution | Reproduction locale après récupération de la publication courante |
+| Résultats des tentatives | Échec reproduit. Il ne l’était pas avec une publication plus ancienne |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Enchaîner dans le test les deux étapes que le publieur enchaîne toujours |
+| Correction effectuée | Commit 33796523, fusionné par [#723](https://github.com/Patricked-code/MCP/pull/723) |
+| Validation | 95 tests réussis avec la publication courante, puis CI réussie |
+| Conditions de réapparition | Un producteur ajoute au registre des lignes liées à un checkpoint, et un test ne rejoue qu’une partie du publieur |
+| Mesures préventives | Rejouer la suite après chaque publication, avec `mcp/state/current` à jour |
+| État actuel | Résolu |
+| Références | [#721](https://github.com/Patricked-code/MCP/pull/721), [#723](https://github.com/Patricked-code/MCP/pull/723) |
