@@ -21,9 +21,9 @@ Demandées par [8245728961](https://github.com/Patricked-code/MCP/issues/529#iss
 | Reprise après interruption | Parcours du maillage interrompu deux fois puis repris, même résultat qu’en continu, voir plus bas | Réussi |
 | Delta sans duplication | Même état : 0 ajout, 0 changement. Entre `06ae85f4` et `ce00d145` : 171 ajouts, 27 changements, 8 absences | Réussi |
 | Communications historiques | CP-023 résolu. #313 et #552 ne sont pas des points d'entrée du chantier | Réussi |
-| Comparaison avec Rejoin | Rejoin rend 15 documents et 88 checkpoints du parent. Le détail n'est pas comparé un à un | Partiel |
+| Comparaison avec Rejoin | Documents identiques, checkpoints comparés un à un, écarts expliqués plus bas | Réussi |
 
-Bilan : 11 réussies, 2 partielles.
+Bilan : 12 réussies, 1 partielle.
 
 ### Contradiction trouvée dans le dictionnaire
 
@@ -42,7 +42,7 @@ Bilan : 11 réussies, 2 partielles.
 
 Trois révisions relues depuis Git : 32b89cf5, 8f77ebec et b8762468. Le registre a la même empreinte que dans l’historique et le lecteur de chaque révision répond. Le contrôle d’intégrité n’existe que sur la plus récente.
 
-Interruption d'une publication : le code prépare les fichiers et le commit, puis déplace la branche en une seule opération, sans forçage et avec relecture. Un arrêt avant cette étape laisse l'ancienne version. Ce constat vient de la lecture de `scripts/knowledge-projection.mjs`, aucun arrêt réel n'a été provoqué.
+Interruption d'une publication : le code prépare les fichiers et le commit, puis déplace la branche en une seule opération, sans forçage et avec relecture. Un arrêt avant cette étape laisse l'ancienne version. Un test provoque maintenant la panne à chacune des quatre étapes finales : la branche ne bouge pas, et une nouvelle tentative aboutit. Il porte sur un dépôt simulé, pas sur la branche publiée.
 
 ## Les 339 références non résolues
 
@@ -94,6 +94,21 @@ Parcours à trois niveaux depuis le chantier parent, sur le maillage de la publi
 
 Un état de reprise contient la source, la file et les éléments déjà vus. Il ne sert que sur la même source.
 
+## Comparaison entre Rejoin et le registre
+
+Chantier parent, `main` cd6eba5b pour Rejoin et publication e74f3c1c pour le registre, avant CP-105.
+
+| Élément | Rejoin | Registre | Communs |
+| --- | --- | --- | --- |
+| Documents du dossier | 15 | 15 | 15 |
+| Checkpoints de #529 | 88 | 123 | 69 |
+
+- 54 checkpoints manquent à Rejoin. Il exige l'identifiant complet dans les 900 premiers caractères. Les 54 ont été relus : 48 ne le contiennent pas et 6 le citent plus loin.
+- 19 entrées manquent au registre, qui exige un titre `CP-nnn`. Ce sont des checkpoints sans numéro en titre, mais aussi des instructions, des témoins et des accusés de réception que Rejoin retient parce qu'ils citent un checkpoint.
+- Aucune des deux listes ne suffit seule. Leur réunion donne 142 commentaires.
+
+Pour être vu des deux côtés, un checkpoint porte un titre `CP-nnn`, l'identifiant complet et une ligne `NEXT_ACTION_CURRENT`. Les anciens commentaires ne sont pas réécrits.
+
 ## Inscription d'URHKD
 
 | Contrôle | Résultat |
@@ -105,3 +120,36 @@ Un état de reprise contient la source, la file et les éléments déjà vus. Il
 | Après inscription, Rejoin sur `main` 78902487 | 13 documents, parent et 3 documents hérités retrouvés. Statut `PARTIAL`, aucun checkpoint rattaché |
 | Après inscription, lecteur sur [e74f3c1c](https://github.com/Patricked-code/MCP/commit/e74f3c1caf8d08001bcc122747e3f3224cd121d2) | Identifiant et parent retrouvés, 3 documents de continuité indexés |
 | Maillage | Nœud de continuité présent. La filiation reste portée par le chemin, sans relation dédiée |
+
+## Chaîne de la découverte
+
+| Date | État à ce moment | Preuve | Ce qui a été corrigé ensuite |
+| --- | --- | --- | --- |
+| 17/12 | CP-003 au chantier d'origine | [7793686323](https://github.com/Patricked-code/MCP/issues/441#issuecomment-7793686323) | Autorité passée de #441 à #529 |
+| 17/12 | Identité du chantier, 18 champs | [49856af2](https://github.com/Patricked-code/MCP/commit/49856af23d5dcecb0f7aa4fb7c167678dc0b10ce) | 23 champs depuis le 19/12 |
+| 17/12 | 42 tables | [8f77ebec](https://github.com/Patricked-code/MCP/commit/8f77ebecaf52fe326076dee4e44513cdc6c40e51) | 190 champs le même jour |
+| 31/12 | Registre retrouvé sans Rejoin, arrêté à CP-004-E | [CP-088](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246418221) | Journal ajouté par #677 |
+| 31/12 | Registre qualifié de projection, sans base de données | [CP-088](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8246418221) | Aucune |
+| 01/01 | Journal ajouté, table CHECKPOINT en écart | [CP-105](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8290942563) | Corrigé par #704 |
+| 01/01 | URHKD inscrit, découverte dans le registre | [CP-106](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8291817682) | Aucune |
+
+Contrôle du delta, entre les publications de `78902487` et `784fd81c` : 189 entités ajoutées, 34 modifiées, 139 non observées, 79 099 inchangées. CP-105 apparaît dans les ajouts. La même publication comparée à elle-même ne donne aucune différence. « Non observée » ne veut pas dire supprimée.
+
+## Ce qui est stocké, ce qui ne l'est pas
+
+Relevé du 1er janvier 2027.
+
+| Connaissance | Où elle est | État | Action |
+| --- | --- | --- | --- |
+| Fichiers du dépôt | `SOURCE_INDEX`, 1 207 fichiers | Attesté, aucun écart avec `main` | Aucune |
+| Checkpoints titrés de #529 | Registre | Attesté pour les titres, contenu non vérifié | Aucune |
+| Checkpoints sans numéro en titre | #529 et Rejoin seulement | Partiel, 19 entrées | Lire les deux sources |
+| Décisions et instructions après le 17/12 | #529 et DECISIONS | Douze décisions et trois instructions publiées, relues sur [fd9aa136](https://github.com/Patricked-code/MCP/commit/fd9aa1368fb3646d67d3dd36ef5996bb198adb70) : 30 décisions, 41 tables cohérentes | Liste choisie à la main : les autres actes restent dans #529 |
+| Issues et PR | `GITHUB_WORK_INDEX`, 161 issues et 550 PR | Attesté. La table ISSUE en garde 142, figées | Lire l'index pour l'état courant |
+| Commentaires des autres issues | GitHub | Non publiés dans le registre | Découverte directe au besoin |
+| Inscription d'URHKD | Dossier, inventaire, index, Rejoin | Attesté | Aucune |
+| Accusés de réception | Commentaires de #529 | Hors registre quand ils n'ont pas de titre CP | Aucune |
+| Corpus du 25 décembre | Non fourni | Inconnu | Attendu du propriétaire |
+| Sources privées | Hors du dépôt public | Non publiées, par règle | Aucune |
+
+Publié ne veut pas dire inscrit : un fichier peut figurer dans l'index sans être déclaré dans l'inventaire, et Rejoin ne lit que l'inventaire.

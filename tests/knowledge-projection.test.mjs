@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
-import {TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -957,6 +957,7 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     }
     const out=name=>join(dir,'knowledge/discovery',name),exp=currentExperience();
     linkMaintenance(exp);
+    linkOwnerDecisions(exp,ownerActs);assert.equal(exp.framework.identityAndTracking.relationalModel.decisions.filter(d=>ownerActs.some(c=>d.evidence.endsWith('-'+c.id))).length,12);
     const map=renderOsintMermaid(JSON.stringify(exp));
     assert.equal(map.status,'OK');
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
@@ -968,11 +969,13 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     assert.equal(run.status,0,run.stdout.split('\n').filter(l=>/^not ok/.test(l)).join('\n')||run.stderr.slice(0,500));
     assert.match(run.stdout,/^# pass [1-9]/m,'the reader suite must really run');
     // The declared dictionary must still describe what the publication contains, journal checkpoints included.
-    linkJournalCheckpoints(exp,[journalComment(9000000001,'## CP-900 — Simulated')]);
+    for(const comments of [[journalComment(8246418221,'## CP-088 · suite')],[journalComment(9000000001,'## CP-900 — Simulated')]]){
+    linkJournalCheckpoints(exp,comments);linkDiscovery(exp);
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
     const audit=await auditDirectory(join(dir,'knowledge'));
     assert.deepEqual(audit.results.filter(r=>!['CONSISTENT','EMPTY'].includes(r.verdict)),[]);
     assert.deepEqual(audit.negativeControls.missed,[]);
+    }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -1116,4 +1119,72 @@ test('OSINT reader: an earlier entry-point function is upgraded in place, any ot
   assert.notEqual(earlier,js);
   assert.equal(extendReader(earlier),js);
   assert.throws(()=>extendReader(js.replace(' const entryPoint=resolveEntryPoint(query,f);',' const entryPoint=null;')),/READER_DRIFT/);
+});
+
+// Branch store: objects can pile up, only the ref decides what readers see.
+const projectionStore=(failAt,{moved=false}={})=>{
+  const store={ref:h,calls:[]},tree='1'.repeat(40),commit='2'.repeat(40);
+  const request=async(path,method='GET',body)=>{
+    const step=method+' '+path.split('/')[2];store.calls.push(step);
+    if(step===failAt)throw Error('INTERRUPTED');
+    if(step==='POST trees')return {sha:tree};
+    if(step==='POST commits'){assert.deepEqual(body.parents,[h]);if(moved)store.ref='3'.repeat(40);return {sha:commit};}
+    if(step==='PATCH refs'){assert.equal(body.force,false);store.ref=body.sha;return {object:{sha:body.sha}};}
+    return {object:{sha:store.ref}};
+  };
+  const run=(extra={})=>commitProjection(request,{out:{'a.json':'{}'},expected:h,prev:h,parentTree:'4'.repeat(40),recheck:async()=>{},...extra});
+  return {store,run,commit};
+};
+test('interrupted publication leaves the previous version readable, and a retry completes it',async()=>{
+  for(const step of ['POST trees','POST commits','GET ref','PATCH refs']){
+    const {store,run}=projectionStore(step);
+    await assert.rejects(run(),/INTERRUPTED/,step);assert.equal(store.ref,h,step);
+  }
+  const {store,run,commit}=projectionStore();await run();
+  assert.equal(store.ref,commit);assert.equal(store.calls.filter(c=>c==='PATCH refs').length,1);
+});
+test('publication refuses a moved source, a moved branch and an unchanged tree',async()=>{
+  let s=projectionStore();await assert.rejects(s.run({recheck:async()=>{throw Error('MAIN_MOVED');}}),/MAIN_MOVED/);assert.equal(s.store.ref,h);
+  s=projectionStore(null,{moved:true});await assert.rejects(s.run(),/PROJECTION_HEAD_MOVED/);assert.equal(s.store.calls.includes('PATCH refs'),false);
+  s=projectionStore();await s.run({parentTree:'1'.repeat(40)});assert.deepEqual(s.store.calls,['POST trees']);
+});
+test('OSINT #529: the registry records its own discovery once, and only with its checkpoint',()=>{
+  const exp=currentExperience(),mesh=exp.framework.identityAndTracking.relationalModel.meshContract;
+  const mine=()=>[...mesh.observations,...mesh.changes].filter(x=>/-(OBS-28|CHANGE-09)$/.test(x.id));
+  linkJournalCheckpoints(exp,[journalComment(8246418221,'## CP-088 · suite')]);
+  linkDiscovery(exp);const once=JSON.stringify(exp);linkDiscovery(exp);
+  assert.equal(JSON.stringify(exp),once);assert.equal(mine().length,2);
+  const linked=new Set(exp.framework.continuity.initialCheckpoints.map(c=>c.id));for(const x of mine())assert.ok(linked.has(x.checkpointId),x.id);
+  linkJournalCheckpoints(exp,[journalComment(1001,'## CP-017 — Kept')]);linkDiscovery(exp);
+  assert.equal(mine().length,0);linkDiscovery(null);linkDiscovery({});
+});
+
+const ownerActs=[7875147508,7875334647,7875982946,7935198272,7937038727,7942359195,8109562750,8228531789,8244948581,8244969468,8245894388,8245999726]
+  .map(id=>({...journalComment(id,'Décision'),created_at:'2026-12-31T00:00:00Z'}));
+test('OSINT #529: later owner decisions join the registry without touching earlier ones',()=>{
+  const exp=currentExperience(),g=exp.framework.identityAndTracking.relationalModel;
+  const late=x=>/-(DEC-(19|2\d|30)|REQ-(19|2[01]))$/.test(x.id),early=()=>JSON.stringify([g.decisions,g.instructions].map(l=>l.filter(x=>!late(x))));
+  const before=early();linkOwnerDecisions(exp,ownerActs);const once=JSON.stringify(exp);linkOwnerDecisions(exp,ownerActs);
+  assert.equal(JSON.stringify(exp),once);assert.equal(early(),before);
+  assert.equal(g.decisions.filter(late).length,12);assert.equal(g.instructions.filter(late).length,3);
+  const ids=l=>new Set(l.map(x=>x.id)),goals=ids(g.objectives),lots=ids(exp.framework.identityAndTracking.logicalLots),acts=ids(g.decisions);
+  for(const d of g.decisions.filter(late)){assert.ok(d.goalIds.every(x=>goals.has(x)),d.id);assert.ok(d.recordedAt);}
+  for(const r of g.instructions.filter(late))assert.ok(acts.has(r.decisionId)&&lots.has(r.lotId),r.id);
+  linkOwnerDecisions(exp,null);assert.equal(JSON.stringify(exp),once,'an unavailable journal keeps what is known');
+  linkOwnerDecisions(exp,ownerActs.filter(c=>c.id!==7937038727));
+  assert.ok(!g.decisions.some(d=>d.id.endsWith('-DEC-23'))&&!g.instructions.some(r=>r.id.endsWith('-REQ-19')),'a missing act is withdrawn with its instruction');
+  assert.equal(exp.permissionsGranted,false);linkOwnerDecisions({},ownerActs);linkOwnerDecisions(null,ownerActs);
+});
+
+test('OSINT #529: the reader flags the cited authorities that changed since they were cited',async()=>{
+  const js=extendReader(readDiscovery('query.mjs'));assert.equal(extendReader(js),js);
+  const dir=mkdtempSync(join(tmpdir(),'osint-authorities-'));
+  try{
+    writeFileSync(join(dir,'query.mjs'),js+'\nexport {frameworkContinuity as continuityForTest};');
+    const {continuityForTest}=await import(pathToFileURL(join(dir,'query.mjs')));
+    const exp=currentExperience(),cited=exp.framework.identityAndTracking.sourceAuthorities.slice(0,3),files=[{path:cited[0].path,sha:cited[0].blobSha},{path:cited[1].path,sha:'0'.repeat(40)}];
+    exp.framework.identityAndTracking.sourceAuthorities=cited;
+    const r=continuityForTest({'SOURCE_INDEX.json':{sourceCommit:exp.sourceCommit,files}},'issue 529',exp).sourceAuthorityStatus;
+    assert.deepEqual(r,cited.map((x,i)=>({path:x.path,citedBlobSha:x.blobSha,status:['UNCHANGED','CHANGED_SINCE_CITED','ABSENT_FROM_INDEX'][i]})));
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });

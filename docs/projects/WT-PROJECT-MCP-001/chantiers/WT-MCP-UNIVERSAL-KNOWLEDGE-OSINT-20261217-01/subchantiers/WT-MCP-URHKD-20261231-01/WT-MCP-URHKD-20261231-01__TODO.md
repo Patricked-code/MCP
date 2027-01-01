@@ -8,7 +8,15 @@
 - [x] D06 : consommateurs recherchés pour les 42 tables.
 - [x] D11 : rapprocher les champs demandés des tables OBSERVATION et CHANGE avant toute extension.
 - [x] D12 : relire le registre depuis trois révisions de l’historique Git.
-- [ ] D12 : provoquer une interruption de publication dans un test.
+- [x] D05 : classer les 23 champs et relire leur évolution.
+- [x] D03 : inscrire la découverte dans le registre et la relire.
+- [x] D06 : usage des 190 colonnes.
+- [x] D06 : finalité de chaque table.
+- [x] Registre : douze décisions et trois instructions du 19 au 31 décembre ajoutées au producteur.
+- [ ] Registre : demandes, risques et validations encore figés au 17 décembre.
+- [x] Lecteur : champ `sourceAuthorityStatus`, qui signale les autorités sources modifiées depuis leur citation.
+- [ ] Graphe : relier décisions et objectifs sans casser les contrôles de fidélité.
+- [x] D12 : provoquer une interruption de publication dans un test.
 - [x] Recette de reprise après interruption d’une découverte.
 - [x] Appliquer la méthode à un second chantier, en lecture, pour vérifier qu’elle ne dépend pas d’OSINT.
 - [x] Motif des 339 cibles non résolues de la découverte directe.

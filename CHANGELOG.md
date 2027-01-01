@@ -14,6 +14,10 @@
 - Ajoute le dossier documentaire du sous-chantier `WT-MCP-URHKD-20261231-01`.
 - Publication de la connaissance : `source_commit` et `branch_after` deviennent facultatifs pour les checkpoints, car ceux du journal ne déclarent aucun commit.
 - `scripts/osint-dictionary-audit.mjs` : le contre-exemple d'orphelin reste valable sur un échantillon. Les tests de publication passent cet audit.
+- `scripts/knowledge-projection.mjs` : l'écriture finale est isolée dans `commitProjection`, sans changement de comportement, pour tester une panne à chaque étape.
+- `linkDiscovery` inscrit dans le registre la découverte du 31 décembre : une observation et un changement, retirés si leur checkpoint manque.
+- `linkOwnerDecisions` inscrit douze décisions et trois instructions publiées dans #529 du 19 au 31 décembre, retirées si le commentaire d'origine manque.
+- Lecteur de connaissance : `sourceAuthorityStatus` signale les autorités citées qui ont changé depuis leur citation.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 

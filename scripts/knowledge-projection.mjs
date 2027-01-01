@@ -1,5 +1,5 @@
 // Global knowledge: public-source adapter of the existing Current State collector.
-import {extendReader,linkComponents,linkMaintenance,applyCp073} from './knowledge-osint-maintenance.mjs';
+import {extendReader,linkComponents,linkMaintenance,linkDiscovery,linkOwnerDecisions,applyCp073} from './knowledge-osint-maintenance.mjs';
 import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowledge-publication-integrity.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -599,6 +599,17 @@ export function mergeDiscoveryReadme(existing,generated){
   for(const s of gen_secs){if(!usedGen.has(s.title)&&!existing_secs.some(e=>e.title===s.title))result.push(s);}
   return result.map(s=>s.lines.join('\n')).join('\n');
 }
+// Objects are written first; readers only see them once the branch moves, in the
+// last and single non-forced update. An earlier failure leaves the branch as is.
+export async function commitProjection(request,{out,expected,prev,parentTree,recheck}){
+  const refPath='/git/ref/heads/'+BRANCH;
+  const t=await request('/git/trees','POST',{base_tree:parentTree,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
+  check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parentTree){console.log('PROJECTION_UNCHANGED');return;}
+  const c=await request('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
+  await recheck();check((await request(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
+  const updated=await request('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await request(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
+  console.log('PROJECTION_PUBLISHED '+c.sha);
+}
 async function publish(output){
   const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
   const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=MAX_INDEX_BYTES,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
@@ -624,7 +635,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);linkJournalCheckpoints(enriched,await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;}));linkDeliveries(enriched,await list('/pulls?state=closed&sort=created&direction=asc',p=>p.number).catch(e=>{console.error('OSINT_DELIVERIES_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);const journal=await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;});linkJournalCheckpoints(enriched,journal);linkDiscovery(enriched);linkOwnerDecisions(enriched,journal);linkDeliveries(enriched,await list('/pulls?state=closed&sort=created&direction=asc',p=>p.number).catch(e=>{console.error('OSINT_DELIVERIES_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
@@ -652,12 +663,7 @@ async function publish(output){
   Object.assign(out,renderCodeViews(out));
   // Recheck the ten indexed files after all optional enrichments and before upload.
   verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
-  const t=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
-  check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parent.tree.sha){console.log('PROJECTION_UNCHANGED');return;}
-  const c=await api('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
-  await main();check((await api(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
-  const updated=await api('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await api(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
-  console.log('PROJECTION_PUBLISHED '+c.sha);
+  await commitProjection(api,{out,expected,prev,parentTree:parent.tree.sha,recheck:main});
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [cmd,arg]=process.argv.slice(2);

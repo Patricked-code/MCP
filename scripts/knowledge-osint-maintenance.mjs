@@ -204,6 +204,9 @@ export function linkComponents(exp,sources,symbols){
 
 export function extendReader(js){
   js=extendHistoricalLookup(js);
+  // Authorities are cited at a fixed revision: say which ones moved, never move the citation.
+  const before=',references,checkpoints:f.continuity',status=',sourceAuthorityStatus:(f.identityAndTracking?.sourceAuthorities??[]).map(x=>({path:x.path,citedBlobSha:x.blobSha,status:!files.has(x.path)?"ABSENT_FROM_INDEX":files.get(x.path)===x.blobSha?"UNCHANGED":"CHANGED_SINCE_CITED"}))';
+  if(!js.includes('sourceAuthorityStatus')){check(js.split(before).length===2,'READER_DRIFT');js=js.replace(before,()=>status+before);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -257,6 +260,56 @@ function extendHistoricalLookup(js){
   check(js.split(early).length===2,'READER_DRIFT');
   check(!js.includes('lookupHistoricalId')&&js.split(anchor).length===2&&js.split(field).length===2,'READER_DRIFT');
   return js.replace(anchor,()=>fn+anchor).replace(field,()=>extra+field).replace(early,()=>fallback);
+}
+
+// The registry records how it was itself found again. Both rows follow their journal
+// checkpoint: without it they are withdrawn, so no reference is left dangling.
+export function linkDiscovery(exp){
+  const f=exp?.framework,mesh=f?.identityAndTracking?.relationalModel?.meshContract;
+  if(f?.authorityIssue!==529||!Array.isArray(mesh?.observations)||!Array.isArray(mesh.changes))return;
+  const evidence=issue+'8246418221',checkpointId=f.continuity?.initialCheckpoints?.find(c=>c.evidence===evidence)?.id;
+  const rows={
+    observations:{id:root+'-OBS-28',scope:"Registre d'identité et modèle de 42 tables retrouvés en lisant EXPERIENCE_PATHS.json, sans Rejoin. Projection, pas une autorité ni une base de données. Le registre s'arrêtait à CP-004-E",
+      status:'HISTORICAL_DISCOVERY_REPORTED',evidence,sourceRevision:'c7fb94b34569ac8d32102331ffd004287c4c5efc'},
+    changes:{id:root+'-CHANGE-09',operation:'EXTEND_CHECKPOINT_HISTORY',scope:'Checkpoints du journal #529 ajoutés au registre, titres non certifiés',
+      beforeRef:'CP-004-E',afterRef:'4c766e1adf2c466ba6350230a6c903c70f5f8c68',status:'HISTORICAL_CHANGE_REPORTED'}
+  };
+  for(const [name,row] of Object.entries(rows))
+    mesh[name]=[...mesh[name].filter(x=>x.id!==row.id),...(checkpointId?[{...row,checkpointId}]:[])];
+}
+
+// Owner decisions relayed on #529 after the original model. Titles are paraphrases and grant nothing.
+const ownerDecisions=[
+  ['19','7875147508','Traiter le défaut de Rejoin dans son propre chantier, pas dans #529',['04']],
+  ['20','7875334647','Accepter les améliorations additives du plan, sans régression ni doublon',['05','06']],
+  ['21','7875982946','Utiliser un identifiant de communication sans séparateur spécial',['04']],
+  ['22','7935198272','Prendre CP-004-E comme référence de conception et recentrer les échanges sur #529',['04','06']],
+  ['23','7937038727','Garder #529 ouverte en permanence, même après certification',['04']],
+  ['24','7942359195','Poursuivre jusqu\'à la terminaison, chaque fusion restant soumise aux protections en vigueur',['04','06']],
+  ['25','8109562750','Inscrire les découvertes dans le programme, pas seulement dans la documentation',['02','05']],
+  ['26','8228531789','Capitaliser en continu tout le patrimoine, principe PCCPP',['02','03','05']],
+  ['27','8244948581','Partir de l\'identité et de la constitution du chantier, sans Rejoin comme moteur de découverte',['01','03']],
+  ['28','8244969468','Regrouper les documents du chantier dans son dossier existant',['02','03']],
+  ['29','8245894388','Constituer URHKD comme sous-chantier méthodologique d\'OSINT',['02','03']],
+  ['30','8245999726','Matérialiser les quatorze domaines de conservation d\'URHKD',['02','05']]
+];
+const ownerInstructions=[
+  ['19','23','00','Ne fermer #529 dans aucune livraison et signaler toute fermeture automatique.','#529 est ouverte après chaque livraison'],
+  ['20','25','19','Rattacher chaque découverte à un lot existant avant de la déclarer terminée.','La découverte apparaît dans un travail ou une observation du registre'],
+  ['21','30','05','Produire et relire les quatorze livrables d\'URHKD dans son dossier.','TASKS donne un état et une preuve pour chaque domaine']
+];
+export function linkOwnerDecisions(exp,comments){
+  const g=exp?.framework?.identityAndTracking?.relationalModel;
+  if(exp?.framework?.authorityIssue!==529||g?.rootId!==root||!Array.isArray(g.decisions)||!Array.isArray(g.instructions)||!Array.isArray(comments)||!comments.length)return;
+  const at=new Map(comments.map(c=>[String(c.id),c.created_at]));
+  const decisions=ownerDecisions.filter(([,id])=>at.has(id)).map(([n,id,title,goals])=>({id:root+'-DEC-'+n,title,status:'ACTIVE',supersedes:null,
+    evidence:issue+id,goalIds:goals.map(o=>root+'-OBJ-'+o),provenance:'PUBLIC_GITHUB_TRACE',recordedAt:at.get(id)??null}));
+  const kept=new Set(decisions.map(d=>d.id));
+  const instructions=ownerInstructions.filter(([,d])=>kept.has(root+'-DEC-'+d)).map(([n,d,lot,title,acceptance])=>({id:root+'-REQ-'+n,title,
+    decisionId:root+'-DEC-'+d,lotId:root+'-LOT-'+lot,status:'REQUIRED',acceptance}));
+  const owned=new Set([...ownerDecisions.map(d=>root+'-DEC-'+d[0]),...ownerInstructions.map(r=>root+'-REQ-'+r[0])]);
+  g.decisions=[...g.decisions.filter(d=>!owned.has(d.id)),...decisions];
+  g.instructions=[...g.instructions.filter(r=>!owned.has(r.id)),...instructions];
 }
 
 // One historical reconciliation. Never infer that a later projection is certified.
