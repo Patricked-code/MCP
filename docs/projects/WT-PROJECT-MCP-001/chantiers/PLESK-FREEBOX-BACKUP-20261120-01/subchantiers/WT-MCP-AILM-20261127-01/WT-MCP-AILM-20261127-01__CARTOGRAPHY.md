@@ -14,6 +14,7 @@
 | `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts, répartition par mois | 01 |
 | `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
 | `src/infrastructureLifecycle/dataStores.ts` | Volumes Docker et moteurs de bases par projet, nombre de bases Plesk | 01 |
+| `src/infrastructureLifecycle/backupCoverage.ts` | Lien entre chaque volume ou base et le mécanisme qui le nomme, « inconnu » par défaut | 01 |
 | `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2 et issue de leur dernier passage | 07 |
 | `src/infrastructureLifecycle/privateReceiptObservation.ts`, `src/infrastructureLifecycle/backupReceipt.ts`, `src/infrastructureLifecycle/prc17Operation.ts` | Reçus privés et contrat PRC17 | 07, 08 |
 | `src/tools/cleanupPlan.ts`, `src/infrastructureLifecycle/maintenancePlan.ts` | Plans en lecture seule | 09 |
@@ -27,7 +28,7 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 
 | Besoin d'origine | Lot | Existant | Manque |
 | --- | --- | --- | --- |
-| Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie, volumes et moteurs de bases (`dataStores`) | Lien entre chaque base ou volume et le mécanisme qui le sauvegarde ; données hors volume nommé |
+| Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie, volumes et moteurs de bases (`dataStores`), lien avec un mécanisme (`backupCoverage`, candidat) | Preuve de copie et de restauration ; données hors volume nommé |
 | Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
 | Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé) | Reçus : preuve que les copies existent et se restaurent |

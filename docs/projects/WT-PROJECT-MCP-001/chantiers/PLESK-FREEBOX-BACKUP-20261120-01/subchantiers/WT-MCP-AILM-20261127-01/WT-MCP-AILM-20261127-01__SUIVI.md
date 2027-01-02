@@ -184,4 +184,14 @@ Demandé par le propriétaire dans la session Claude Code.
 
 Vérifiés, sans changement : les règles GitHub de `main` n'exigent aucune approbation humaine (CI `validate`, branche à jour, fils résolus) ; le parcours E2 et le Governed Deploy n'ajoutent aucune confirmation. La clôture documentaire globale (`documentary-closure`) reste `DOCUMENTARY_CLOSURE_BLOCKED` : elle dépend d'obligations de plusieurs chantiers, ne bloque ni fusion ni déploiement et n'est pas certifiée ici.
 
-NEXT_ACTION: AILM-01 — après déploiement, vérifier que le robot ferme #724 et fusionne sa correction à jour ; puis relier chaque base et volume à son mécanisme de sauvegarde, « inconnu » par défaut. En parallèle : qualifier la limite de conservation de S1 ; configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+**Observé** le 02/01/2027 après déploiement de [#730](https://github.com/Patricked-code/MCP/pull/730) (`c8eb84aa`) : le robot a fermé #724 seul à 03:21 UTC.
+
+## Lien entre les données et leurs sauvegardes — 02/01/2027
+
+- **Candidat** : `backupCoverage`, ajouté à l'audit de chaque hôte. Sur S2, il lit auprès de systemd le script de chaque sauvegarde automatique, puis y cherche le nom des volumes existants et des conteneurs de base. Le chemin du script n'est pas écrit dans ce dépôt.
+- **Résultat par volume** : `NAMED_IN_BACKUP_SCRIPT` avec le service concerné, sinon `UNKNOWN`. Les bases Plesk sont reliées à la programmation Plesk du serveur si elle est active.
+- **Confidentialité** : seuls des noms de volumes sortent du serveur ; ni chemin, ni ligne de script, ni nom de conteneur.
+- **Limites** : un nom présent dans un script est une piste à vérifier, pas une preuve de copie ; il peut aussi désigner une exclusion. Un nom construit par variable ou placé dans un autre fichier reste `UNKNOWN`. Un script illisible est déclaré.
+- **Éprouvé** sur un Docker réel isolé, avec systemd simulé, sous bash et dash : commentaires et noms voisins ignorés.
+
+NEXT_ACTION: AILM-01 — fusionner selon D11 et observer `backupCoverage` sur S1 et S2 ; puis préparer la preuve de copie (AILM-07) à partir des reçus privés existants. En parallèle : qualifier la limite de conservation de S1 ; configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

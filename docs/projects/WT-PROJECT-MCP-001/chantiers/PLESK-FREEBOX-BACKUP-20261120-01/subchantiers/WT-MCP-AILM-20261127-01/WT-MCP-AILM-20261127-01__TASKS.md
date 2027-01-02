@@ -7,7 +7,7 @@ La Governed Task Queue est la seule autorité. Ce tableau la recopie au 01/01/20
 
 | Tâche | Blueprint | État observé |
 | --- | --- | --- |
-| `TASK-20261127-001` | `TB-W3-AILM-01` | BLOCKED dans la file, sur la seule capacité Freebox (configuration privée). #657, #663, #669, #702, #709, #727, #728 et #729 déployées et observées. Reste une unité en lecture seule, non bloquée : lien entre bases, volumes et sauvegardes. AILM-01 n'est pas terminé sans elle |
+| `TASK-20261127-001` | `TB-W3-AILM-01` | BLOCKED dans la file, sur la seule capacité Freebox (configuration privée). #657, #663, #669, #702, #709, #727, #728 et #729 déployées et observées. Reste une unité en lecture seule, non bloquée : lien entre bases, volumes et sauvegardes (`backupCoverage`, candidat). AILM-01 n'est pas terminé sans elle |
 | `TASK-20261127-002` | `TB-W3-AILM-05` | BLOCKED : #683 déployée ; aucun script candidat configuré (configuration privée) |
 
 Les autres blueprints `TB-W3-AILM-*` n'ont pas de tâche runtime. Dépendances : [TASKS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__TASKS.md).
