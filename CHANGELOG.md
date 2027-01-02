@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : journaux des conteneurs (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : reçus laissés par les sauvegardes automatiques de S2 (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque sauvegarde automatique de S2 reçoit `copyReceipts`, le nombre et la date des reçus écrits par son script. Lecture seule, champ additif ; ne prouve ni la copie ni sa restauration.
+
+## 2027-01-02 — AILM-01 : journaux des conteneurs (#492, déployé par #735)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `containerLogs`, la place occupée par les journaux Docker et ceux qui n'ont aucune limite. Lecture seule, champ additif.
 

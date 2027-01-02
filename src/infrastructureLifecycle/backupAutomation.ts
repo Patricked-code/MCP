@@ -1,13 +1,19 @@
 import type { ReadOnlyTransport } from './capacityProbe.js';
+import { SERVICE_SCRIPTS } from './backupCoverage.js';
 const UNITS=['freebox-s2-offsite.timer','freebox-s2-volumes.timer'] as const;
 type Unit=typeof UNITS[number];
 /** How the service behind a timer last ended, as systemd reports it since the last boot.
  * EXITED_WITHOUT_ERROR is not a verified backup: a run may also end cleanly after postponing its work. */
 export type BackupRun={outcome:'EXITED_WITHOUT_ERROR'|'FAILED'|'RUNNING'|'NOT_RUN_SINCE_BOOT';exitStatus:number|null;finishedAt:string|null};
+/** Receipts that the backup script leaves on the server after its own checks. They are its claim:
+ * nothing here reads the copy again or restores it. */
+export type CopyReceipts={count:number;distinctDays:number;latestAt:string;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
 type TimerObservation={unit:Unit;loadState:string;activeState:string;unitFileState:string;
   lastTrigger:string|null;nextTrigger:string|null;
   /** null when it could not be read: unknown, never a success. */
-  lastRun:BackupRun|null;automaticBackupCertified:false};
+  lastRun:BackupRun|null;
+  /** null when none was found or readable: unknown, never zero. */
+  copyReceipts:CopyReceipts|null;automaticBackupCertified:false};
 export type BackupAutomationObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;timers:TimerObservation[];writesPerformed:false;automationModified:false};
@@ -61,7 +67,7 @@ export function parseBackupTimerOutput(stdout:string,observedAtMs:number):Backup
     if(!UNITS.includes(unit)||timers.some(x=>x.unit===unit)||!states.test(load)||!states.test(active)||!states.test(file))
       return fail('TIMER_OUTPUT_UNVERIFIED');
     timers.push({unit,loadState:load,activeState:active,unitFileState:file,lastTrigger:timestamp(map.get('LastTriggerUSec')),
-      nextTrigger:timestamp(map.get('NextElapseUSecRealtime')),lastRun:null,automaticBackupCertified:false});
+      nextTrigger:timestamp(map.get('NextElapseUSecRealtime')),lastRun:null,copyReceipts:null,automaticBackupCertified:false});
   }
   return {status:'OBSERVED',observedAtMs,timers,writesPerformed:false,automationModified:false};
 }
@@ -70,6 +76,33 @@ async function readRuns(read:ReadOnlyTransport){
   try{
     const result=await read('s2',show(RUN_KEYS,UNITS.map(x=>x.replace(/\.timer$/,'.service'))),15_000,12_000);
     return result.code===0&&result.stderr.trim()===''?parseBackupRuns(result.stdout):null;
+  }catch{return null;}
+}
+/** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
+ * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
+ * no file name, no content. R: unit, receipts, distinct days, latest (epoch seconds). */
+const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
+for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
+d="/var/lib/\${unit%.service}"
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts\\n'; fi; } | awk -v unit="$unit" '{n++;if(!seen[$1]++)d++;if($2>m)m=$2} END{printf "R\\t%s\\t%d\\t%d\\t%d\\n",unit,n,d,m}'
+done; printf 'END\\n'`;
+function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
+  const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();
+  if(rows.pop()!==''||rows.pop()!=='END'||rows.length!==UNITS.length)return null;
+  for(const row of rows){
+    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})$/.exec(row),timer=`${match?.[1]}.timer`;
+    if(!match||!(UNITS as readonly string[]).includes(timer)||receipts.has(timer))return null;
+    const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000;
+    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000)return null;
+    receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
+  }
+  return receipts;
+}
+/** Never throws, for the same reason as readRuns. */
+async function readReceipts(read:ReadOnlyTransport,observedAtMs:number){
+  try{
+    const result=await read('s2',RECEIPTS,15_000,12_000);
+    return result.code===0&&result.stderr.trim()===''?parseReceipts(result.stdout,observedAtMs):null;
   }catch{return null;}
 }
 export async function collectBackupAutomation(read:ReadOnlyTransport,now:()=>number=Date.now):Promise<BackupAutomationObservation>{
@@ -81,8 +114,8 @@ export async function collectBackupAutomation(read:ReadOnlyTransport,now:()=>num
       return fail('TIMER_PROBE_UNAVAILABLE');
     const observed=parseBackupTimerOutput(result.stdout,started);
     if(observed.status!=='OBSERVED')return observed;
-    const runs=await readRuns(read);
-    return {...observed,timers:observed.timers.map(x=>({...x,lastRun:runs?.get(x.unit)??null}))};
+    const runs=await readRuns(read),receipts=await readReceipts(read,now());
+    return {...observed,timers:observed.timers.map(x=>({...x,lastRun:runs?.get(x.unit)??null,copyReceipts:receipts?.get(x.unit)??null}))};
   }catch{return fail('TIMER_PROBE_UNAVAILABLE');}
 }
 export async function observeBackupAutomation():Promise<BackupAutomationObservation>{

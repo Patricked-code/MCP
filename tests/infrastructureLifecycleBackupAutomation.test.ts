@@ -6,7 +6,7 @@ const unit=(name:string)=>'Id='+name+'\nLoadState=loaded\nActiveState=active\nUn
 const output=unit('freebox-s2-offsite.timer')+'\n\n'+unit('freebox-s2-volumes.timer')+'\n';
 test('observes two existing producer timers without claiming backup success or changing schedules',async()=>{
   const result=await collectBackupAutomation(async(host,command,timeout,max)=>{
-    assert.equal(host,'s2');assert.match(command,/^LC_ALL=C systemctl show /);assert.equal(timeout,15000);assert.equal(max,12000);
+    assert.equal(host,'s2');if(!command.includes('.verified'))assert.match(command,/^LC_ALL=C systemctl show /);assert.equal(timeout,15000);assert.equal(max,12000);
     return {stdout:output,stderr:'',code:0};
   },()=>1);
   assert.equal(result.status,'OBSERVED');if(result.status==='OBSERVED'){
@@ -21,6 +21,7 @@ const run=(name:string)=>'Id='+name+'\nLoadState=loaded\nActiveState=inactive\nR
 async function lastRuns(services:string|Error,code=0){
   const result=await collectBackupAutomation(async(_host,command)=>{
     if(command.includes('.timer'))return {stdout:output,stderr:'',code:0};
+    if(command.includes('.verified'))return {stdout:'',stderr:'',code:1};
     assert.match(command,/^LC_ALL=C systemctl show /);
     if(services instanceof Error)throw services;
     return {stdout:services,stderr:'',code};
@@ -49,8 +50,37 @@ test('an unreadable run is unknown, never a success, and hides nothing of the ti
   assert.deepEqual(await lastRuns(good,1),[null,null]);
   assert.deepEqual(await lastRuns(Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_81')),[null,null]);
 });
-test('both probes are fixed commands accepted by the shared read-only policy',async()=>{
+test('the probes are fixed commands accepted by the shared read-only policy',async()=>{
   const seen:string[]=[];
   await collectBackupAutomation(async(_host,command)=>{seen.push(command);return {stdout:output,stderr:'',code:0};},()=>1);
-  assert.equal(seen.length,2);seen.forEach(assertReadOnlyCommand);
+  assert.equal(seen.length,3);seen.forEach(assertReadOnlyCommand);
+});
+
+const NOW=Date.parse('2026-11-27T12:00:00Z');
+async function receipts(value:string|Error,stderr='',code=0){
+  const result=await collectBackupAutomation(async(_host,command)=>{
+    if(command.includes('.timer'))return {stdout:output,stderr:'',code:0};
+    if(!command.includes('.verified'))return {stdout:services(x=>x),stderr:'',code:0};
+    if(value instanceof Error)throw value;
+    return {stdout:value,stderr,code};
+  },()=>NOW);
+  assert.ok(result.status==='OBSERVED');
+  assert.ok(result.timers.every(x=>x.lastRun?.outcome==='EXITED_WITHOUT_ERROR'),'the runs stay observed whatever the receipts say');
+  return result.timers.map(x=>x.copyReceipts);
+}
+const receipt=(unit:string,...fields:(string|number)[])=>['R',unit+'.service',...fields].join('\t')+'\n';
+const offsite=receipt('freebox-s2-offsite',40,38,1795758900),volumes=receipt('freebox-s2-volumes',9,3,1795680000);
+test('each timer reports the receipts its script left, as a claim of that script and not a proof',async()=>{
+  const claim={restoreVerified:false,writtenBy:'BACKUP_SCRIPT'};
+  assert.deepEqual(await receipts(offsite+volumes+'END\n'),[
+    {count:40,distinctDays:38,latestAt:'2026-11-27T05:55:00.000Z',...claim},{count:9,distinctDays:3,latestAt:'2026-11-26T08:00:00.000Z',...claim}]);
+  assert.deepEqual((await receipts(offsite+receipt('freebox-s2-volumes',0,0,0)+'END\n'))[1],null,'no receipt found proves nothing');
+});
+test('unreadable, cut or inconsistent receipts are unknown, never zero',async()=>{
+  for(const value of ['',offsite+volumes,offsite+'END\n',offsite+offsite+'END\n',offsite+receipt('other',1,1,1)+'END\n',
+    receipt('freebox-s2-offsite',1,2,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',3,1,1795999999)+volumes+'END\n',
+    receipt('freebox-s2-offsite','/var/lib/x',1,1)+volumes+'END\n',offsite+volumes+'END\nsortie plafonnée'])
+    assert.deepEqual(await receipts(value),[null,null],JSON.stringify(value));
+  assert.deepEqual(await receipts(offsite+volumes+'END\n','permission denied'),[null,null]);
+  assert.deepEqual(await receipts(Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_84')),[null,null]);
 });
