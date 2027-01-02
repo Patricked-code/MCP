@@ -6,11 +6,11 @@
   "domain": "https://mcp.wealthtechinnovations.com",
   "container": "wealthtech_mcp_ssh_bridge",
   "localPort": "127.0.0.1:8787",
-  "githubObservedAt": "2027-01-02T11:33:42.525Z",
-  "githubObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2384_20270102T113342Z",
-  "serverStateFreshness": "current_exact_sha_readonly_attested_20270102T113342Z",
-  "runtimeStateFreshness": "current_exact_sha_runtime_observed_20270102T113342Z",
-  "githubCommitFull": "c2cc9d074903905238d82f6851a48e0d56585c13",
+  "githubObservedAt": "2027-01-02T11:44:22.533Z",
+  "githubObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2390_20270102T114422Z",
+  "serverStateFreshness": "current_exact_sha_readonly_attested_20270102T114422Z",
+  "runtimeStateFreshness": "current_exact_sha_runtime_observed_20270102T114422Z",
+  "githubCommitFull": "4df485f284826ade71c0e34425560ae09899c1fe",
   "requiredRules": [
     "GitHub est la source versionnée.",
     "Le serveur MCP est la source exécutée.",
@@ -28,7 +28,7 @@
   },
   "githubState": {
     "currentMainVerified": true,
-    "currentMainCommit": "c2cc9d074903905238d82f6851a48e0d56585c13",
+    "currentMainCommit": "4df485f284826ade71c0e34425560ae09899c1fe",
     "pullRequest37Merged": true,
     "pullRequest38Merged": true,
     "pullRequest39Merged": true,
@@ -188,10 +188,10 @@
   },
   "serverGitState": {
     "branch": "main",
-    "lastDirectlyVerifiedCommitAbbrev": "c2cc9d0",
-    "lastDirectlyVerifiedCommitFull": "c2cc9d074903905238d82f6851a48e0d56585c13",
-    "originMain": "c2cc9d074903905238d82f6851a48e0d56585c13",
-    "lastDirectlyVerifiedAt": "2027-01-02T11:33:42.525Z",
+    "lastDirectlyVerifiedCommitAbbrev": "4df485f",
+    "lastDirectlyVerifiedCommitFull": "4df485f284826ade71c0e34425560ae09899c1fe",
+    "originMain": "4df485f284826ade71c0e34425560ae09899c1fe",
+    "lastDirectlyVerifiedAt": "2027-01-02T11:44:22.533Z",
     "lastKnownWorkingTreeClean": true,
     "diffEmpty": true,
     "currentAlignmentAttested": true,
@@ -201,19 +201,19 @@
     "fetchRemote": "git@github.com-mcp-patricked-ro:Patricked-code/MCP.git",
     "pushRemote": "disabled://mcp-s1-read-only",
     "originMainFreshness": "current_docs_only_reconciliation",
-    "originMainObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2384_20270102T113342Z"
+    "originMainObservationBasis": "G1_GOVERNED_DEPLOY_EXACT_SHA_LIVESTATE_V2390_20270102T114422Z"
   },
   "runtimeState": {
     "containerStatus": "running",
     "health": "healthy",
-    "imageId": "sha256:f4ed4ef3c411b71653d6cac63fd84bc201d7f3672971a0ff21ad79b4863b3e2f",
-    "currentRuntimeRevision": "c2cc9d074903905238d82f6851a48e0d56585c13",
+    "imageId": "sha256:e2ff80ef2fbfbd18fe0b9d3d3d040e546609338c09050360ce6f69176f642e48",
+    "currentRuntimeRevision": "4df485f284826ade71c0e34425560ae09899c1fe",
     "status": "FULLY_ALIGNED",
     "healthOk": true,
     "oauthOk": true,
     "mcpAuthOk": true,
     "rollbackStatus": "not_needed",
-    "imageIdFreshness": "current_live_state_observed_20270102T113342Z"
+    "imageIdFreshness": "current_live_state_observed_20270102T114422Z"
   },
   "liveState": {
     "stateVersion": 1971,
@@ -507,7 +507,7 @@
     "correctionReview": "zero_critical_important_minor",
     "pr49LateThreadsResolved": true
   },
-  "serverCommitFull": "c2cc9d074903905238d82f6851a48e0d56585c13",
+  "serverCommitFull": "4df485f284826ade71c0e34425560ae09899c1fe",
   "governedWorkflowPr95": {
     "pullRequest": 95,
     "candidateHead": "015dc3ebde69aa52aaa55514ef9494b83a76713a",
