@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c42c84ed5d04348746adbee14c85fbce6412742f",
+  "sourceCommit": "c2cc9d074903905238d82f6851a48e0d56585c13",
   "pullRequests": [
     {
       "number": 85,
@@ -506,40 +506,30 @@
       "title": "feat(ailm): mesurer les journaux hors conteneurs",
       "state": "open",
       "head": "claude/ailm-host-logs-179888827420504",
-      "headSha": "0c6966487e455a9c14a3f1f331a44f730cc871ca",
-      "updatedAt": "2027-01-02T11:18:32Z",
+      "headSha": "bddb21553a3efc678b3fab28f981a5d8ee222de1",
+      "updatedAt": "2027-01-02T11:29:18Z",
       "base": "main",
       "draft": true
     },
     {
       "number": 755,
-      "title": "docs(osint): corriger les entités §29 — reclassifier Correction et détailler 4 limitations",
+      "title": "docs(osint): §28 compteur, §29 entités, §31 motifs — lot CP-112",
       "state": "open",
       "head": "claude/great-ptolemy-evwq1b",
       "headSha": "d5fb7f6831436c01bceadf85715649ac2b624a95",
-      "updatedAt": "2027-01-02T11:27:44Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 757,
-      "title": "feat(osint): relier les phases d'architecture au maillage",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "4c8117d37d85a90d46e5c6ba545dc711e1786135",
-      "updatedAt": "2027-01-02T11:27:30Z",
+      "updatedAt": "2027-01-02T11:30:51Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 53,
+    "openPullRequests": 52,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 35,
-    "observedAt": "2027-01-02T11:26:57Z"
+    "draftCount": 34,
+    "observedAt": "2027-01-02T11:30:16Z"
   }
 }
