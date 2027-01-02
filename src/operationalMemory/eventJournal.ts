@@ -33,7 +33,11 @@ export type OperationalEventType =
   | 'reconcile.completed'
   | 'blocker.detected'
   | 'client.observed'
-  | 'client.tool_surface_attested';
+  | 'client.tool_surface_attested'
+  | 'bus.flow.created'
+  | 'bus.membership.changed'
+  | 'bus.message.accepted'
+  | 'bus.message.acked';
 
 export type OperationalEventMetadataValue = string | number | boolean | null;
 export type OperationalEventMetadata = Record<string, OperationalEventMetadataValue>;
@@ -108,8 +112,24 @@ const ALLOWED_METADATA_KEYS: Record<OperationalEventType, ReadonlySet<string>> =
   'reconcile.completed': new Set(['resultCode', 'previousStateVersion', 'stateVersion', 'globalAlignment']),
   'blocker.detected': new Set(['blockerCode', 'scope', 'stateVersion', 'sessionRevision']),
   'client.observed': new Set(['source', 'identityAssurance', 'principalDigest', 'throttleWindowSeconds']),
-  'client.tool_surface_attested': new Set(['attestationId', 'surface', 'capabilityCount', 'sessionRevision'])
+  'client.tool_surface_attested': new Set(['attestationId', 'surface', 'capabilityCount', 'sessionRevision']),
+  // MCP Agent Bus Live (#313) : références et empreintes uniquement, jamais de contenu.
+  'bus.flow.created': new Set(['flowId', 'authorityRef', 'scope', 'participantId']),
+  'bus.membership.changed': new Set(['flowId', 'participantId', 'change', 'actorParticipantId']),
+  'bus.message.accepted': new Set([
+    'flowId', 'flowSequence', 'messageId', 'messageType', 'senderParticipantId',
+    'recipientScope', 'payloadDigest', 'correlationId', 'causationId', 'hops', 'classification'
+  ]),
+  'bus.message.acked': new Set(['flowId', 'participantId', 'flowSequence', 'stage', 'ackedThrough'])
 };
+
+/**
+ * Runtime type guard backed by the journal writer's single canonical allowlist.
+ * The read-only BUS projection uses this rather than maintaining a second catalog.
+ */
+export function isOperationalEventType(value: unknown): value is OperationalEventType {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(ALLOWED_METADATA_KEYS, value);
+}
 
 const OPAQUE_METADATA_KEYS: Partial<Record<OperationalEventType, ReadonlySet<string>>> = {
   'session.opened': new Set(['taskScope', 'agentIdentity']),
@@ -122,6 +142,17 @@ const OPAQUE_METADATA_KEYS: Partial<Record<OperationalEventType, ReadonlySet<str
   'lock.expired': new Set(['scope']),
   'blocker.detected': new Set(['scope'])
 };
+
+/** Strictly validate read-side records using the writer's canonical per-type metadata policy. */
+export function isCanonicalOperationalEventMetadata(type: OperationalEventType, value: unknown): value is OperationalEventMetadata {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  try {
+    validateMetadata(type, value as OperationalEventMetadata);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function validateMetadata(type: OperationalEventType, metadata: OperationalEventMetadata): void {
   const entries = Object.entries(metadata);
