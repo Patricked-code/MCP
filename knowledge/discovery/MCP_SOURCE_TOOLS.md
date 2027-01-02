@@ -1,6 +1,6 @@
 # Cartographie des outils MCP dérivés du code
 
-Instantané public du SHA `79cae4039611bbd02e57d490bea75fbea3a86483`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
+Instantané public du SHA `2435564d312edf568560176bc9c8f20183cb067a`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
 
 Ces profils sont dérivés du code, pas une attestation du serveur. La comparaison réelle et le Mermaid live sont produits par la commande runtime sur inventaire autorisé.
 

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "79cae4039611bbd02e57d490bea75fbea3a86483",
+  "sourceCommit": "2435564d312edf568560176bc9c8f20183cb067a",
   "prs": [
     {
       "number": 1,
@@ -5232,11 +5232,11 @@
     },
     {
       "number": 745,
-      "state": "open",
+      "state": "closed",
       "draft": false,
-      "mergedAt": null,
-      "updatedAt": "2027-01-02T07:16:02Z",
-      "head": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
+      "mergedAt": "2027-01-02T11:04:33Z",
+      "updatedAt": "2027-01-02T11:04:33Z",
+      "head": "e7eea83cf78ded55f9c6a3a502dee3c12759076c",
       "url": "https://github.com/Patricked-code/MCP/pull/745"
     },
     {
@@ -6485,7 +6485,7 @@
     },
     {
       "name": "claude/ailm-deleted-files-179887335424855",
-      "sha": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
+      "sha": "e7eea83cf78ded55f9c6a3a502dee3c12759076c",
       "protected": false
     },
     {
@@ -6625,7 +6625,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "7212d83781fbe05ea9697114c035ac565502e937",
+      "sha": "1a088c86ac59a26527834d516d48d6d15ae98688",
       "protected": false
     },
     {
@@ -6830,7 +6830,7 @@
     },
     {
       "name": "main",
-      "sha": "79cae4039611bbd02e57d490bea75fbea3a86483",
+      "sha": "2435564d312edf568560176bc9c8f20183cb067a",
       "protected": true
     },
     {

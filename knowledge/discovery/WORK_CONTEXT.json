@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "79cae4039611bbd02e57d490bea75fbea3a86483",
+  "sourceCommit": "2435564d312edf568560176bc9c8f20183cb067a",
   "pullRequests": [
     {
       "number": 85,
@@ -500,26 +500,16 @@
       "updatedAt": "2027-01-02T06:37:53Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 745,
-      "title": "feat(ailm): mesurer les fichiers supprimés encore ouverts",
-      "state": "open",
-      "head": "claude/ailm-deleted-files-179887335424855",
-      "headSha": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
-      "updatedAt": "2027-01-02T07:16:02Z",
-      "base": "main",
-      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 32,
-    "observedAt": "2027-01-02T07:24:42Z"
+    "observedAt": "2027-01-02T11:04:32Z"
   }
 }

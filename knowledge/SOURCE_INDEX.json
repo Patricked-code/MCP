@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "79cae4039611bbd02e57d490bea75fbea3a86483",
-  "sourceTree": "4dbb3226e5a7fd55981848c972c42f16349233e8",
+  "sourceCommit": "2435564d312edf568560176bc9c8f20183cb067a",
+  "sourceTree": "c034508de6f79d306a3b28e6e3580b9dd8757fcc",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "fc66b65e292f8852f03663449fdb8203cb7056cd",
+      "sha": "eafe272290948ed6cb882bc606ff6622df05dc7f",
       "mode": "100644",
-      "size": 167036
+      "size": 167325
     },
     {
       "path": "CLAUDE.md",
@@ -580,9 +580,9 @@
     },
     {
       "path": "SUIVI.md",
-      "sha": "6ed1e9f2bf18994008967de3518e65fae5e7fe25",
+      "sha": "fab79eaa817e7b0cd5e15c40c4610dcb71a58158",
       "mode": "100644",
-      "size": 359749
+      "size": 359855
     },
     {
       "path": "TASKS.md",
@@ -2092,9 +2092,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md",
-      "sha": "d883238f3b98268d100c56c898b70e7cc22f69ef",
+      "sha": "0801c21e4ec15410bb3809c730ba126cd4ff76d1",
       "mode": "100644",
-      "size": 6576
+      "size": 6757
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CONTINUITY.md",
@@ -2110,9 +2110,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md",
-      "sha": "b0fa158d8d30367ae16f834d90206df0d653cabd",
+      "sha": "babf1737e7632d1f0b3405c87e4d7849e42912ec",
       "mode": "100644",
-      "size": 4297
+      "size": 4519
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__MANDATE.md",
@@ -2140,21 +2140,21 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__SUIVI.md",
-      "sha": "7c5fc7eafea1f79050df08ad5a593d70588bb0c8",
+      "sha": "828160d4d867c3747faf597e0a2a2c8594a8c56c",
       "mode": "100644",
-      "size": 24063
+      "size": 25138
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TASKS.md",
-      "sha": "9e8f217b6ecd84e1164af74159913c670dceb8e7",
+      "sha": "bfb912efaf475fa80cdf01f55126a1171940af03",
       "mode": "100644",
-      "size": 1052
+      "size": 1058
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__TODO.md",
-      "sha": "fa7d4277fd10c0e48d5629e55e2dc55aca3abe47",
+      "sha": "08140249f98b853b5f8e60ede2c6727355964ac5",
       "mode": "100644",
-      "size": 4228
+      "size": 4263
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
@@ -4263,6 +4263,12 @@
       "size": 9878
     },
     {
+      "path": "src/infrastructureLifecycle/deletedFiles.ts",
+      "sha": "14046e3a5581126d2bc55366f8a6965165128706",
+      "mode": "100644",
+      "size": 4529
+    },
+    {
       "path": "src/infrastructureLifecycle/dockerInventory.ts",
       "sha": "e66d156a23cb21f8dda51eb9b5cccb7ba1aa18f5",
       "mode": "100644",
@@ -4318,9 +4324,9 @@
     },
     {
       "path": "src/infrastructureLifecycle/service.ts",
-      "sha": "feab0eaafc6ca57678a28c77ca6ea79904334fe8",
+      "sha": "c07053fcf240d2a7424b61f9876124b7aecf5e40",
       "mode": "100644",
-      "size": 9728
+      "size": 10162
     },
     {
       "path": "src/liveState/collect.ts",
@@ -6363,6 +6369,12 @@
       "size": 12281
     },
     {
+      "path": "tests/infrastructureLifecycleDeletedFiles.test.ts",
+      "sha": "b77046bef2e266868724a3d4bdd73c8855f68c15",
+      "mode": "100644",
+      "size": 2967
+    },
+    {
       "path": "tests/infrastructureLifecycleDockerInventory.test.ts",
       "sha": "2c7684507c403213206e48395bbb1163b62a26ba",
       "mode": "100644",
@@ -6418,9 +6430,9 @@
     },
     {
       "path": "tests/infrastructureLifecycleService.test.ts",
-      "sha": "b9a681ab1ad7e63d873c4c0ab8e1f229077aa460",
+      "sha": "4f084d35dfbd8a18e8caebf5c90ca8b9c5b0d9a0",
       "mode": "100644",
-      "size": 5769
+      "size": 6467
     },
     {
       "path": "tests/infrastructureLifecycleSurfaces.test.ts",
