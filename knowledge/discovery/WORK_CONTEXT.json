@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a1dd6a01db751cef0d6d2eeee098e0fedc460418",
+  "sourceCommit": "1143a997e99f0e4442833be89946556ea835b860",
   "pullRequests": [
     {
       "number": 85,
@@ -502,16 +502,6 @@
       "draft": true
     },
     {
-      "number": 753,
-      "title": "feat(ailm): mesurer les journaux hors conteneurs",
-      "state": "open",
-      "head": "claude/ailm-host-logs-179888827420504",
-      "headSha": "846efacd01fe6ca91693a4501a5db92d5063364d",
-      "updatedAt": "2027-01-02T11:58:05Z",
-      "base": "main",
-      "draft": false
-    },
-    {
       "number": 761,
       "title": "feat(ailm): signaler une famille de sauvegardes qui s'arrête",
       "state": "open",
@@ -523,13 +513,13 @@
     }
   ],
   "coverage": {
-    "openPullRequests": 52,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 33,
-    "observedAt": "2027-01-02T11:58:00Z"
+    "observedAt": "2027-01-02T12:02:33Z"
   }
 }
