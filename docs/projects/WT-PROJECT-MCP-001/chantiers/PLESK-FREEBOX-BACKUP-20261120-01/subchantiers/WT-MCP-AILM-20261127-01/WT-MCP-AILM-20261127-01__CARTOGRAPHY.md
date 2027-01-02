@@ -13,6 +13,7 @@
 | `src/infrastructureLifecycle/scriptRevision.ts`, `scriptValidation.ts`, `scriptCatalog.ts` | Révision, syntaxe, catalogue | 05 |
 | `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts | 01 |
 | `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
+| `src/infrastructureLifecycle/dataStores.ts` | Volumes Docker et moteurs de bases par projet, nombre de bases Plesk | 01 |
 | `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2 | 07 |
 | `src/infrastructureLifecycle/privateReceiptObservation.ts`, `src/infrastructureLifecycle/backupReceipt.ts`, `src/infrastructureLifecycle/prc17Operation.ts` | Reçus privés et contrat PRC17 | 07, 08 |
 | `src/tools/cleanupPlan.ts`, `src/infrastructureLifecycle/maintenancePlan.ts` | Plans en lecture seule | 09 |
@@ -26,7 +27,7 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 
 | Besoin d'origine | Lot | Existant | Manque |
 | --- | --- | --- | --- |
-| Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie | Volumes et moteurs de bases par projet, avec le mécanisme qui les sauvegarde |
+| Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie, volumes et moteurs de bases (`dataStores`) | Lien entre chaque base ou volume et le mécanisme qui le sauvegarde ; données hors volume nommé |
 | Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
 | Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 | Résultat du dernier passage et reçus |

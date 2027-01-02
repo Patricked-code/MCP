@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-01 — AILM-01 : bases de données et volumes par projet (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `dataStores`, les volumes Docker avec leur projet et leur moteur de base, et le nombre de bases Plesk par moteur. Lecture seule, champ additif. Les noms de volumes et de projets Docker sont rendus tels quels aux clients authentifiés ; les bases Plesk sont seulement comptées.
+
 ## 2027-01-01 — AILM-01 : programmation des sauvegardes Plesk (#492, déployé par #709)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupSchedule`, la programmation Plesk regroupée par niveau, destination, période et limite de sauvegardes complètes. Lecture seule, champ additif, aucun nom de site.

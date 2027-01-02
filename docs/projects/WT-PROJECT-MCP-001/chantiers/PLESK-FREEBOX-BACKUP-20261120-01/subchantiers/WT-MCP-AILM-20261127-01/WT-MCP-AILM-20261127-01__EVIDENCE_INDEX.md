@@ -17,5 +17,6 @@
 | `tests/s1DeployImageIdentity.test.ts` | Identité des images et espace libre (D09) | Déployé le 31/12/2026 (#663) ; refus et retour arrière réels non observés |
 | `tests/infrastructureLifecycleBackupStore.test.ts` | Inventaire des sauvegardes par catégorie | Déployé et observé sur S1 et S2 le 31/12/2026 (#669) ; `distinctDays` déployé et observé le 01/01/2027 ([#702](https://github.com/Patricked-code/MCP/pull/702)) |
 | `tests/infrastructureLifecycleBackupSchedule.test.ts` | Programmation des sauvegardes Plesk | Déployé et observé sur S1 et S2 le 01/01/2027 ([#709](https://github.com/Patricked-code/MCP/pull/709)) |
+| `tests/infrastructureLifecycleDataStores.test.ts` | Volumes et moteurs de bases par projet | Testé, éprouvé sur un Docker isolé ; non déployé |
 
 Preuves antérieures : [EVIDENCE_INDEX parent](../../PLESK-FREEBOX-BACKUP-20261120-01__EVIDENCE_INDEX.md). Aucun gain d'espace, transfert ou restauration n'est attesté ici.

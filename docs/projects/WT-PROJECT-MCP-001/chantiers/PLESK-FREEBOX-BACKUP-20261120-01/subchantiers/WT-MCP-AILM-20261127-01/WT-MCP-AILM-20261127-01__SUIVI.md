@@ -152,4 +152,11 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 - **Cadence Plesk** : une décision antérieure du propriétaire existe dans ses documents privés. Elle a été vérifiée pour la recommandation ci-dessus ; la consulter avant tout autre changement.
 - **Écart principal** : aucun outil ne relie chaque base et chaque volume au mécanisme qui le sauvegarde. C'est l'unité suivante d'AILM-01, en lecture seule.
 
-NEXT_ACTION: AILM-01 — inventorier en lecture seule les volumes et moteurs de bases par projet, avec leur mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Bases de données et volumes par projet — 01/01/2027
+
+- **Candidat** : `dataStores`, ajouté à l'audit de chaque hôte. Trois commandes fixes en lecture seule : volumes, conteneurs, puis nombre de bases Plesk par moteur.
+- **Ce qu'il dit** : chaque volume Docker, son projet, s'il a été créé sans nom, et le moteur de base qui le monte. Un volume monté par un moteur peut contenir des données, des exports ou des réglages. Les noms de volumes et de projets Docker sont rendus tels quels, à un client authentifié. Aucun chemin de serveur ne sort ; les bases Plesk sont comptées, sans leur nom.
+- **Ce qu'il ne dit pas** : `backupCoverage` vaut `NOT_ASSESSED`. Un moteur est reconnu par le nom de son image, puis par le port qu'il déclare. Un moteur reconnu par son port seul est compté à part (`recognisedByPortOnly`) : ce peut être un relais ou un outil de sauvegarde ; `NO_ENGINE_DETECTED` ne prouve donc pas qu'un volume est sans base. Un conteneur ou volume supprimé pendant la lecture provoque une seule relecture. Les bases installées hors Docker et hors Plesk ne sont pas vues.
+- **Éprouvé** sur un vrai Docker isolé (volumes nommés, anonyme et inutilisé, montages de dossier, de mémoire et d'image, base arrêtée). La commande Plesk n'est pas encore éprouvée sur un vrai Plesk ; si elle échoue, le reste est rendu et `pleskDatabases` vaut `null`, jamais zéro.
+
+NEXT_ACTION: AILM-01 — fusionner `dataStores` selon D11, observer S1 et S2, puis relier chaque base et volume à son mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
