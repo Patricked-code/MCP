@@ -65,6 +65,7 @@
 - 02/01/2027 : les PR qui touchent le publieur OSINT jouent leurs tests sur une publication simulée avant la fusion.
 - 02/01/2027 : le maillage OSINT relie chaque incident à sa correction et le chantier à son action suivante.
 - 02/01/2027 : les huit phases d’architecture du framework OSINT sont reliées dans le maillage.
+- 02/01/2027 : chaque checkpoint OSINT est relié à la session IA qu’il déclare.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 

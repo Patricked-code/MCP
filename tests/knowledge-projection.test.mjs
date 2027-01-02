@@ -1229,6 +1229,9 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.deepEqual(flow('a_pour_correction'),corrected.map(i=>i.id+'>'+i.id.replace('-INC-','-FIX-')).sort());
     assert.deepEqual(flow('realisee_par'),corrected.flatMap(i=>i.correctedByPrs.filter(indexed).map(n=>i.id.replace('-INC-','-FIX-')+'>PR-'+n)).sort());
     assert.equal(mesh.nodes.filter(x=>x.kind==='next_action').length,1);assert.equal(flow('action_suivante').length,1);
+    const signed=exp.framework.continuity.initialCheckpoints.filter(x=>x.session);
+    assert.deepEqual(flow('redige_par'),signed.map(x=>x.id+'>PARTICIPANT:'+x.session).sort());
+    assert.equal(mesh.nodes.filter(x=>x.kind==='participant').length,new Set(signed.map(x=>x.session)).size);
     const phases=exp.framework.continuity.architecture;assert.equal(flow('evolution_architecture').length,phases.length);
     assert.equal(flow('phase_suivante').length,phases.length-1);assert.deepEqual(flow('premiere_phase').map(x=>x.replace(/.*-STATE/,'STATE').replace(/>.*-ARCH/,'>ARCH')),['STATE-02>ARCH-01']);
     const c=exp.framework.continuity,source=c.deliveries[0].mergeCommit;
@@ -1302,6 +1305,14 @@ test('OSINT #529: architecture phases are read whole from their dated table, or 
   const head='## Évolutions architecturales\n\n| Phase | Date | Architecture | Description | Preuve |\n|---|---|---|---|---|\n';
   for(const bad of ['# none',head,head+'| A | b | c | d |\n',head+'| A | b | c | d | e |\n| A | b | c | d | e |\n'])assert.throws(()=>linkArchitecture(exp,bad),/OSINT_ARCHITECTURE_TABLE_INVALID/);
   linkArchitecture(exp,null);linkArchitecture({},text);assert.equal(JSON.stringify(exp),once);
+});
+
+test('OSINT #529: a checkpoint keeps the session it declares, never one it only mentions',()=>{
+  const exp=currentExperience(),a='session_'+'A'.repeat(24),b='session_'+'B'.repeat(24);
+  const bodies=['**Session :** Claude `'+a+'`','**Agent:** Claude Code ('+a+')','Transmis à '+b,'Session : '+a+' et '+b,'Session : someone@example.test'];
+  linkJournalCheckpoints(exp,bodies.map((t,i)=>journalComment(9300000001+i,'## CP-9'+(10+i)+' · essai\n\n'+t)));
+  assert.deepEqual(exp.framework.continuity.initialCheckpoints.slice(-5).map(c=>c.session),[a,a,undefined,undefined,undefined]);
+  assert.doesNotMatch(JSON.stringify(exp),/someone@example/);
 });
 
 test('OSINT #529: every proposal and memory family has one stable identifier and names existing tables',()=>{

@@ -223,6 +223,9 @@ export function extendReader(js){
   if(!js.includes(repair)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>repair+last);}
   const phases=' {let previous=null;for(const x of experience.framework.continuity?.architecture??[]){const from="continuity.architecture",aid=add(root+"-ARCH-"+String(x.order).padStart(2,"0"),"architecture",x.title,{status:x.phase,date:x.date,proof:x.proof},from);put(root,aid,"evolution_architecture",from,"PARENT_OR_ASSOCIATION");if(previous)put(previous,aid,"phase_suivante",from,"HISTORICAL_EVIDENCE");else if(n.has(root+"-STATE-02"))put(root+"-STATE-02",aid,"premiere_phase",from,"PARENT_OR_ASSOCIATION");put(aid,fileRef(x.evidence,from),"document",from,"HISTORICAL_EVIDENCE");previous=aid;}}\n';
   if(!js.includes(phases)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>phases+last);}
+  // A participant is a declared AI session. People are never named: the repository is public.
+  const participants=' for(const x of experience.framework.continuity?.initialCheckpoints??[]){if(!x.session||!n.has(x.id))continue;const from="continuity.initialCheckpoints.session",sid=add("PARTICIPANT:"+x.session,"participant","Session "+x.session.slice(-8),{status:"DECLARED_BY_CHECKPOINT",role:"AI_SESSION"},from);put(root,sid,"intervenant",from,"PARENT_OR_ASSOCIATION");put(x.id,sid,"redige_par",from,"HISTORICAL_EVIDENCE");}\n';
+  if(!js.includes(participants)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>participants+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
