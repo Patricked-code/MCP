@@ -9,7 +9,7 @@ Rattaché au programme maître #235 **sans** en être une partie exécutable : a
 | SP | Objet | Lots | État |
 |---|---|---|---|
 | SP-P0 | Communication bidirectionnelle et réveil | P0-1 canal documentaire `[BUS-MSG]` ; P0-2 test réveil PR abonnée ; P0-3 relance planifiée de session ; P0-4 matrice capacités par client ; P0-5 contrat réutilisable N participants | P0-1 FAIT ; P0-2/P0-3 EN COURS |
-| SP-00 | BUS-00 Réconciliation / admission | 00-1 inventaire sources ; 00-2 #235 B1–B9 ; 00-3 collisions #305/#207/#89/#320 ; 00-4 responsable/claim ; 00-5 indexation chantier (dossier présent) | EN COURS |
+| SP-00 | BUS-00 Réconciliation / admission | 00-1 inventaire sources ; 00-2 #235 B1–B9 ; 00-3 collisions #305/#207/#89/#320 ; 00-4 responsable/claim ; 00-5 indexation chantier : dossier présent sur le LAB ; indexation = PR docs vers `main` (modèle #559), **approbation distincte requise** | EN COURS |
 | SP-01 | BUS-01 Contrats | 01-1 enveloppe message v1 ; 01-2 FLOW (CP16 minimal) ; 01-3 résolution hiérarchique ; 01-4 états/ACK/curseur ; 01-5 authz/redaction/rétention ; 01-6 transports | À FAIRE |
 | SP-AG | Agents réutilisables (contrat seul) | AG-1 modèle type/instance/affectation ; AG-2 rapprochement 80 fonctions / GRT / MCP | À FAIRE |
 | SP-TC | Transformation cumulative (contrat seul) | TC-1 fan-out/fan-in ; TC-2 idempotence/cycles/budgets | À FAIRE |

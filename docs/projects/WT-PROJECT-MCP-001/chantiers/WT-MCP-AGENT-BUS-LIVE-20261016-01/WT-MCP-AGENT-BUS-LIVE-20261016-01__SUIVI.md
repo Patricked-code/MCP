@@ -32,3 +32,9 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - #319 : aucune collision avec #320.
 - #321 : profil `MCP-AGENT-AUTO-INTAKE-BUS-001` déclaré sans droits ni binding, hors `main`.
 - NEXT_ACTION : inventaire paginé des issues et PR ; première ébauche de l'enveloppe message v1 (BL-T10).
+
+## 2027-01-02T04:00Z — Inventaire et dépendance #646/#647
+- Inventaire : 734 issues et PR recensées, 78 pertinentes par titre.
+- #647 porte déjà les transports multi-clients et les sessions autonomes → D-12, SP-03 dépend de #647.
+- #559 : l'indexation du chantier passe par une PR docs vers `main` (hors LOT 1).
+- NEXT_ACTION : lire #646 (issue), #213/#215 (présence), #395, #389 ; ébauche de l'enveloppe message v1.

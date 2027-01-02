@@ -16,3 +16,4 @@
 | D-09 | 2027-01-02 | Priorité : transmission explicite, durable et traçable des messages ; pas de surveillance active imposée | 8297584535 |
 | D-10 | 2027-01-02 | PR #320 conservée intacte comme patrimoine ; analyse seulement, ni réactivation ni merge | 8297906695 |
 | D-11 | 2027-01-02 | Liens vers le LAB publiés en permaliens SHA absolus | 8297906695 |
+| D-12 | 2027-01-02 | Le bus compose sur les transports et sessions de #646/#647 ; aucun adaptateur de transport propre | PR #647, `docs/governance/multi-client-transport-continuity-646.md` |
