@@ -68,3 +68,6 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Généalogie reconstituée dans `__MEMORY` ; AUTO-02 identifié sur `main` (reçus automatiques sur #313).
 - Décompte des 36 dimensions corrigé : 12/17/5/2.
 - `__CURRENT_STATE` : état par lot BUS-00..04, permissions manquantes, NEXT_ACTION unique (terminer BUS-01).
+
+## 2027-01-02T04:15Z — BUS-01 : propositions Q-E1..3
+- Faits F1–F4 relevés dans `eventJournal.ts` / `atomicStore.ts` ; propositions dans `__ARCHITECTURE`.

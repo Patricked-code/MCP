@@ -96,3 +96,18 @@ Les événements CI de la PR réveillent aussi la session (observé à 03:20Z).
 
 ### Tests à faire
 Session fermée puis rouverte ; PR fermée ; commentaire d'un auteur sans droit d'écriture ; rafale de signaux ; signal pendant un tour en cours.
+
+## BUS-01 — propositions pour Q-E1, Q-E2, Q-E3 (tirées du code de `main`, à valider)
+Faits observés dans `src/operationalMemory/eventJournal.ts` (`main`) :
+- F1 : `processSequence` est un compteur **en mémoire** qui repart de 0 à chaque démarrage du processus (l. 208, 247) : il n'ordonne pas les événements entre deux redémarrages.
+- F2 : un seul écrivain par processus, via une file `appendQueue` : l'ordre d'écriture dans le fichier est total **pour ce processus**.
+- F3 : rotation par taille avec au plus 10 archives, la plus ancienne est supprimée (l. 211–233) : la rétention du replay est **bornée et non garantie**.
+- F4 : `atomicStore.ts` fournit un store JSON à écriture atomique (fichier temporaire puis `rename`), déjà utilisé par les services existants.
+
+| Question | Proposition | Justification | Ce qui reste à trancher |
+|---|---|---|---|
+| **Q-E1** Où stocker le contenu des messages ? | Contenu hors journal, dans un store dédié fondé sur `createAtomicJsonStore` (un enregistrement par `messageId`), sous le même répertoire protégé (0700/0600). Le journal ne porte que `payloadRef` + `payloadDigest` (sha256). | Réemploi (pas de nouvelle technologie) ; respecte la limite de 16 clés scalaires et la redaction du journal ; le digest détecte toute altération. | Durée de rétention et purge (RGPD) ; taille maximale ; faut-il un contenu GitHub (`gh:313#id`) comme `payloadRef` pour le canal documentaire. |
+| **Q-E2** Comment ordonner globalement ? | Ordre **par FLOW** (pas global) : `flowSequence` monotone, persistant, attribué par le serveur au moment de `bus.message.accepted`, stocké dans l'état du flow (store atomique). Le curseur de replay d'un participant = dernier `flowSequence` acquitté. `eventId` reste l'identifiant unique. | F1 interdit d'utiliser `processSequence` ; un ordre global n'est pas requis par les scénarios (T-03, T-07, T-14) ; un ordre par flow suffit et reste simple avec un seul écrivain (F2). | Comportement après perte d'archives (F3) : replay impossible au-delà de la rétention → erreur explicite `REPLAY_WINDOW_EXCEEDED`, jamais de trou silencieux. |
+| **Q-E3** Qui attribue le FLOW_ID ? | Le **serveur MCP** (futur service du bus, BUS-03), à la création d'un flow par un participant authentifié ; format opaque (`FLOW-` + UUID) ; lié à une autorité de rattachement (`authorityRef`, p. ex. `github:Patricked-code/MCP#313`). Aucun client ne choisit son FLOW_ID. | R-03 et R-07 ; pas de registre concurrent : l'état des flows vit dans l'Operational Memory existante. | Faut-il un FLOW pour ce chantier avant BUS-03 ? Proposition : non, #313 reste le canal documentaire, son futur FLOW sera créé au premier déploiement et lié à #313 par `authorityRef`. |
+
+Conséquence sur l'enveloppe v1 : ajouter la clé `flowSequence` (entier) — reste sous 16 clés. À intégrer au schéma après validation.

@@ -8,7 +8,7 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 | Lot | Critère de fin | État | Dépendances | Permission manquante |
 |---|---|---|---|---|
 | BUS-00 Réconciliation | Sources lues, autorités réconciliées | EN COURS : #646, #213, #215, #395, #389 lus (titres et corps) ; reste la liste de `__EVIDENCE_INDEX` | — | aucune (LOT 1) |
-| BUS-01 Spécification | Enveloppe, FLOW, ACK, droits, replay spécifiés et relus | ÉBAUCHE : enveloppe v1 + schéma ; Q-E1..3 ouvertes | réponses de ChatGPT et du propriétaire | aucune (LOT 1) |
+| BUS-01 Spécification | Enveloppe, FLOW, ACK, droits, replay spécifiés et relus | ÉBAUCHE : enveloppe v1 + schéma ; Q-E1..3 PROPOSÉES (à valider) | réponses de ChatGPT et du propriétaire | aucune (LOT 1) |
 | BUS-02 Tests RED | T-01..T-15 écrits en échec | SPÉCIFIÉS dans `__TEST_PLAN`, non écrits | BUS-01 | écriture de tests (`tests/`) : hors LOT 1 |
 | BUS-03 Implémentation | Tests verts, additive, sans régression | BLOQUÉ | BUS-02 ; `STOP_WRITE` ; #647 ; #320 | levée de `STOP_WRITE`, branche de réalisation, code `src/` |
 | BUS-04 Certification | C-01/C-02 sur transport déployé | BLOQUÉ | BUS-03 ; Governed Deploy | merge, déploiement |
@@ -19,4 +19,4 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 - `STOP_WRITE` : non levé.
 
 ## NEXT_ACTION (unique)
-Terminer BUS-01 : proposer sur #313 les réponses à Q-E1 (stockage du contenu), Q-E2 (ordre global) et Q-E3 (autorité du FLOW_ID) à partir du code existant, puis préparer le dossier d'admission technique de BUS-02.
+Recevoir la validation ou les corrections de Q-E1..3 (propositions publiées dans `__ARCHITECTURE`) ; en parallèle, préparer le dossier d'admission technique de BUS-02.
