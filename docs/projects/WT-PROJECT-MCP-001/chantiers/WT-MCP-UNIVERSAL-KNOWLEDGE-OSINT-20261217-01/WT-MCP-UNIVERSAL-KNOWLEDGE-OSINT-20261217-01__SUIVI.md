@@ -21,8 +21,9 @@
 - [#747](https://github.com/Patricked-code/MCP/pull/747) fusionnée et déployée, commit 090f82d779e22f466b5904da571a8e875c6968a5. CP-110 relit les 36 familles : trois précisions reprises dans DECISIONS.
 - [#749](https://github.com/Patricked-code/MCP/pull/749) et [#750](https://github.com/Patricked-code/MCP/pull/750) fusionnées et déployées, commits 79cae4039611bbd02e57d490bea75fbea3a86483 et e77d9a810224587f6e491b2104706080b457fbc3. Checkpoint [CP-111](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8305515075). Section 29 ensuite complétée : corrections d’incident et action suivante.
 - [#754](https://github.com/Patricked-code/MCP/pull/754) fusionnée et déployée, commit 2f50df621e5a18f41f375d005bf57c62e1f18a73. Les phases d’architecture de la section 26 sont ensuite reliées. Relecture de [#755](https://github.com/Patricked-code/MCP/pull/755) : compte des incidents et champs absents repris.
+- [#757](https://github.com/Patricked-code/MCP/pull/757) fusionnée et déployée, commit c2cc9d074903905238d82f6851a48e0d56585c13. Les sessions déclarées par les checkpoints deviennent ensuite des intervenants.
 
-NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par les deux entités encore sans instance de la section 29 : activité et intervenant. Dans les prochains checkpoints, écrire le motif de chaque transition (section 31). Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
+NEXT_ACTION_CURRENT: Combler les écarts des sections partielles par lots distincts, en commençant par l’activité et la relation « complète » de la section 29. Dans les prochains checkpoints, écrire la session et le motif de chaque transition (section 31). Relever les réponses de #372, #514, #617, #441 et de la mission registre sur #430. Conserver les réserves 01, 03, 09, 15 et 19 et la recette du cockpit en production par le propriétaire.
 
 ## 2026-12-31 · Après [CP-091](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8247223621)
 
