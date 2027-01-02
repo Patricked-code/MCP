@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "labId": "WT-MCP-ORGANISM-20270102-01-LAB-01",
+  "continuityRef": "WT-MCP-ORGANISM-20270102-01",
+  "nativeContinuityAttested": false,
+  "authority": "https://github.com/Patricked-code/MCP/issues/736",
+  "parentMethodology": "https://github.com/Patricked-code/MCP/issues/621",
+  "phase": "EXPERIMENTAL",
+  "branch": "mcp/organism-session-lab-20270102",
+  "baseline": "686717e88a042e229bab3574317bfc96c45b1957",
+  "scope": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-ORGANISM-20270102-01/lab/",
+  "productionWrite": false,
+  "runtimeAdmission": false,
+  "syntheticDataOnly": true,
+  "files": [
+    "START_HERE.md",
+    "manifest.json",
+    "contracts.json",
+    "registries.json",
+    "organism.schema.json",
+    "program.json"
+  ],
+  "checkpoint": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300092495"
+}
