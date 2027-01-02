@@ -1051,6 +1051,8 @@ test('OSINT cockpit table agrees with the dated CP-073 cohort in the publication
 const osintPull=(number,title,sha,merged=true)=>({number,title,merge_commit_sha:sha,merged_at:merged?'2026-12-31T00:00:00Z':null,body:'never copied'});
 const entryExperience=()=>{
   const exp=currentExperience();linkMaintenance(exp);
+  // The published register already holds deliveries and their reviews: start from none.
+  delete exp.framework.continuity.deliveries;delete exp.framework.continuity.publications;
   linkJournalCheckpoints(exp,[journalComment(8246418221,'## CP-088 · suite')]);
   linkDeliveries(exp,[
     osintPull(678,'OSINT #529: resume','c7fb94b34569ac8d32102331ffd004287c4c5efc'),
