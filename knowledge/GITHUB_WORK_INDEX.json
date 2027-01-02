@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "df87687fe46d3d502329cbd50e44a88a1baeaa45",
+  "sourceCommit": "70aa38749eb37330406a84783404e8530c9e65cc",
   "prs": [
     {
       "number": 1,
@@ -5181,8 +5181,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T06:37:01Z",
-      "head": "57b3293c11e3c3220e1898256804d3d5c15c800c",
+      "updatedAt": "2027-01-02T06:37:53Z",
+      "head": "20f3a0ba5ba3e8ccdc6bfd686ad461ca6e27aace",
       "url": "https://github.com/Patricked-code/MCP/pull/739"
     },
     {
@@ -5193,6 +5193,15 @@
       "updatedAt": "2027-01-02T06:36:32Z",
       "head": "e3ad01dc6fb23059488ebb5391b050b33cdaccb8",
       "url": "https://github.com/Patricked-code/MCP/pull/740"
+    },
+    {
+      "number": 741,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T06:44:02Z",
+      "updatedAt": "2027-01-02T06:44:03Z",
+      "head": "790cad92dba7f9a87418a96af8669954af4ce4fa",
+      "url": "https://github.com/Patricked-code/MCP/pull/741"
     }
   ],
   "issues": [
@@ -5956,7 +5965,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T06:37:28Z",
+      "updatedAt": "2027-01-02T06:44:37Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6187,7 +6196,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T06:33:13Z",
+      "updatedAt": "2027-01-02T06:44:20Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6539,7 +6548,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "e3ad01dc6fb23059488ebb5391b050b33cdaccb8",
+      "sha": "df87687fe46d3d502329cbd50e44a88a1baeaa45",
       "protected": false
     },
     {
@@ -6744,7 +6753,7 @@
     },
     {
       "name": "main",
-      "sha": "df87687fe46d3d502329cbd50e44a88a1baeaa45",
+      "sha": "70aa38749eb37330406a84783404e8530c9e65cc",
       "protected": true
     },
     {
@@ -7548,6 +7557,11 @@
       "protected": false
     },
     {
+      "name": "mcp/docs-reconcile-df87687fe46d3d502329cbd50e44a88a1baeaa45",
+      "sha": "790cad92dba7f9a87418a96af8669954af4ce4fa",
+      "protected": false
+    },
+    {
       "name": "mcp/docs-reconcile-e27d79bcb550eb40c91cc8138cc6d5e1dfa05167",
       "sha": "f88dce065aabad866b45ab7447e58add24d597f0",
       "protected": false
@@ -8029,7 +8043,7 @@
     },
     {
       "name": "mcp/lab-agent-bus-live-313-impl",
-      "sha": "57b3293c11e3c3220e1898256804d3d5c15c800c",
+      "sha": "20f3a0ba5ba3e8ccdc6bfd686ad461ca6e27aace",
       "protected": false
     },
     {

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "df87687fe46d3d502329cbd50e44a88a1baeaa45",
+  "sourceCommit": "70aa38749eb37330406a84783404e8530c9e65cc",
   "pullRequests": [
     {
       "number": 85,
@@ -496,8 +496,8 @@
       "title": "[NO-MERGE][LAB] Bus Live — BUS-02/BUS-03 (#313)",
       "state": "open",
       "head": "mcp/lab-agent-bus-live-313-impl",
-      "headSha": "57b3293c11e3c3220e1898256804d3d5c15c800c",
-      "updatedAt": "2027-01-02T06:37:01Z",
+      "headSha": "20f3a0ba5ba3e8ccdc6bfd686ad461ca6e27aace",
+      "updatedAt": "2027-01-02T06:37:53Z",
       "base": "main",
       "draft": true
     }
@@ -510,6 +510,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 32,
-    "observedAt": "2027-01-02T06:36:32Z"
+    "observedAt": "2027-01-02T06:44:01Z"
   }
 }
