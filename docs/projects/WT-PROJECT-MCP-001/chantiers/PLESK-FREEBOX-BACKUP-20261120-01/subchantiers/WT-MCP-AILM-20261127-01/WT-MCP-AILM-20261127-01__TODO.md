@@ -15,7 +15,7 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [x] AILM-01 : séparer les anciennes séries des fichiers récents de S2 (`candidateArchivesByMonth`, #728, 02/01/2027).
 - [x] AILM-01 : lire l'issue du dernier passage des sauvegardes automatiques de S2 (`lastRun`, #729, 02/01/2027).
 - [x] AILM-01 : inventorier les volumes et moteurs de bases par projet (`dataStores`, #727, 02/01/2027).
-- [ ] AILM-01 : relier chaque base et volume à son mécanisme de sauvegarde.
+- [ ] AILM-01 : relier chaque base et volume à son mécanisme de sauvegarde (`backupCoverage`, candidat).
 - [ ] AILM-07 : comparer la programmation Plesk à la cadence voulue par le propriétaire, sans la modifier.
 - [ ] AILM-01 : mesurer la capacité Freebox (configuration privée attendue).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.

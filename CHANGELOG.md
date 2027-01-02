@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — Governed Deploy : le robot G1 ferme enfin ses corrections périmées (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : lien entre les données et leurs sauvegardes (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupCoverage`, qui relie volumes et bases au script ou à la programmation qui les nomme, `UNKNOWN` par défaut. Lecture seule, champ additif ; ne prouve aucune copie.
+
+## 2027-01-02 — Governed Deploy : le robot G1 ferme enfin ses corrections périmées (#492, déployé par #730)
 
 - `closeStaleG1Corrections` : cherchait par préfixe de branche, que GitHub n'accepte pas, et ne trouvait jamais rien. Liste désormais les PR ouvertes et ne ferme que celles du robot, de ce dépôt, pour un SHA dépassé.
 
