@@ -13,3 +13,11 @@
 | PR #88–#90 (stack GitHub) | Périmètre réservé | outils GitHub | Aucun changement |
 | Chantier REJOIN-CONTINUITY | Indexation | résolveur | Correction générique hors de ce chantier |
 | BUS-03 `STOP_WRITE` | Gate | tout code | Non levé |
+
+## Contrôle des collisions au HEAD (2027-01-02T06:45Z, lecture seule)
+`main` = `686717e88a042e229bab3574317bfc96c45b1957`. Parmi toutes les PR ouvertes, seules deux touchent les fichiers visés par BUS-02/BUS-03 :
+| PR | Fichiers en commun | Conséquence |
+|---|---|---|
+| #647 | `src/operationalMemory/config.ts`, `src/operationalMemory/types.ts` | ne pas modifier ces deux fichiers en BUS-03 ; placer la configuration et les types du bus dans `agentBus.ts` (ou un fichier dédié) tant que #647 n'est pas fusionnée |
+| #320 | `eventJournal.ts`, `eventJournalReader.ts` | reprendre le diff de #320 tel quel sur la branche technique (compatibilité C6), sans fusionner #320 |
+Aucune autre PR ouverte ne touche `atomicStore.ts`, `lockService.ts`, `tests/agentBusLive*`.

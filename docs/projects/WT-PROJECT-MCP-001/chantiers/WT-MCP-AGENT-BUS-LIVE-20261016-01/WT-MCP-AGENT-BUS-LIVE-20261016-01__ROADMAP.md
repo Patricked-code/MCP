@@ -63,7 +63,7 @@ Décrit ce qu'une approbation couvrirait. Ne vaut ni demande ni autorisation.
 | Prérequis | Q-E1..Q-E4 validées ; enveloppe v1 figée ; BUS-02 écrit en RED et admis ; `STOP_WRITE` levé par le propriétaire pour ce périmètre ; coordination avec le responsable de #646/#647 |
 | Étape 1 | Intégrer #320 (reader replay) : rebaser ou reprendre son diff tel quel (compatibilité vérifiée en C6), CI au SHA exact |
 | Fichiers ajoutés | `src/operationalMemory/agentBus.ts` (service : flows, acceptation, séquence, ACK, replay) ; store atomique des flows et du contenu via `createAtomicJsonStore` |
-| Fichiers modifiés (additif) | `eventJournal.ts` : nouveaux types `bus.*` et leurs clés allowlistées ; `config.ts` : paramètres de rétention ; enregistrement d'outils MCP lecture/écriture bornés (à définir avec la cartographie des fonctions) |
+| Fichiers modifiés (additif) | `eventJournal.ts` : nouveaux types `bus.*` et leurs clés allowlistées (après reprise du diff #320) ; configuration du bus dans `agentBus.ts` (pas `config.ts`, collision #647) ; enregistrement d'outils MCP lecture/écriture bornés (à définir avec la cartographie des fonctions) |
 | Fichiers interdits | `operationalAudit.ts` (collision #319/#647), OAuth (#207), transports de #647 avant leur fusion |
 | Branche | branche de réalisation distincte du LAB, déterminée après contrôle de collision ; PR brouillon ; pas de force-push |
 | Tests | T-01..T-15 passent de RED à GREEN ; tests existants inchangés et verts ; `tsc` 0 erreur |
