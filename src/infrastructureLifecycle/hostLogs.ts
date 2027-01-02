@@ -2,12 +2,14 @@ import type { Host, ReadOnlyTransport } from './capacityProbe.js';
 
 /** Where each family of logs lives. A file counts once, in the first family that reaches it. */
 const FOLDERS={
-  SYSTEM_JOURNAL:'/var/log/journal /run/log/journal',
+  // Before SYSTEM: only MySQL may purge its binary logs, a log rotation must never count them as its own.
+  MYSQL_BINLOG:'/var/lib/mysql /var/log/mysql',
+  // Not /run/log/journal: that one is held in memory.
+  SYSTEM_JOURNAL:'/var/log/journal',
   PLESK:'/var/log/plesk',
   SYSTEM:'/var/log',
   WEBSITES:'/var/www/vhosts/system/*/logs /var/www/vhosts/*/logs',
-  PM2:'/root/.pm2/logs /home/*/.pm2/logs /var/www/vhosts/*/.pm2/logs',
-  MYSQL_BINLOG:'/var/lib/mysql'
+  PM2:'/root/.pm2/logs /home/*/.pm2/logs /var/www/vhosts/*/.pm2/logs'
 } as const;
 export type HostLogFamily=keyof typeof FOLDERS;
 const FAMILIES=Object.keys(FOLDERS) as HostLogFamily[];
