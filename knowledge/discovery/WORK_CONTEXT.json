@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c2cc9d074903905238d82f6851a48e0d56585c13",
+  "sourceCommit": "f9efe9a51490136b3c25121cbfca3a206522b94d",
   "pullRequests": [
     {
       "number": 85,
@@ -516,20 +516,30 @@
       "title": "docs(osint): §28 compteur, §29 entités, §31 motifs — lot CP-112",
       "state": "open",
       "head": "claude/great-ptolemy-evwq1b",
-      "headSha": "d5fb7f6831436c01bceadf85715649ac2b624a95",
-      "updatedAt": "2027-01-02T11:30:51Z",
+      "headSha": "051dce6a28113376fe0d83f5748bcd4213cc9a77",
+      "updatedAt": "2027-01-02T11:31:25Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 759,
+      "title": "feat(osint): relier les checkpoints à la session qu'ils déclarent",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "931b600747b4eea36b96f3871954218ce2ef2a1a",
+      "updatedAt": "2027-01-02T11:38:10Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 52,
+    "openPullRequests": 53,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 34,
-    "observedAt": "2027-01-02T11:30:16Z"
+    "draftCount": 35,
+    "observedAt": "2027-01-02T11:38:04Z"
   }
 }
