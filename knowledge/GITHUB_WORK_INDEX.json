@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "090f82d779e22f466b5904da571a8e875c6968a5",
+  "sourceCommit": "d7cab2faa5d7fb54fd75900b912956523403733d",
   "prs": [
     {
       "number": 1,
@@ -5118,7 +5118,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T06:37:29Z",
+      "updatedAt": "2027-01-02T07:17:04Z",
       "head": "a2012b73ce4b546da66c2a9cb2befaa4b5c25f22",
       "url": "https://github.com/Patricked-code/MCP/pull/731"
     },
@@ -5256,6 +5256,24 @@
       "updatedAt": "2027-01-02T07:15:09Z",
       "head": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
       "url": "https://github.com/Patricked-code/MCP/pull/747"
+    },
+    {
+      "number": 748,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T07:22:30Z",
+      "updatedAt": "2027-01-02T07:22:30Z",
+      "head": "108255001f761841414088781627064bc961f0ba",
+      "url": "https://github.com/Patricked-code/MCP/pull/748"
+    },
+    {
+      "number": 749,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-02T07:22:40Z",
+      "head": "7212d83781fbe05ea9697114c035ac565502e937",
+      "url": "https://github.com/Patricked-code/MCP/pull/749"
     }
   ],
   "issues": [
@@ -6019,7 +6037,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T06:44:37Z",
+      "updatedAt": "2027-01-02T07:17:03Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6607,7 +6625,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
+      "sha": "7212d83781fbe05ea9697114c035ac565502e937",
       "protected": false
     },
     {
@@ -6812,7 +6830,7 @@
     },
     {
       "name": "main",
-      "sha": "090f82d779e22f466b5904da571a8e875c6968a5",
+      "sha": "d7cab2faa5d7fb54fd75900b912956523403733d",
       "protected": true
     },
     {
@@ -7198,6 +7216,11 @@
     {
       "name": "mcp/docs-reconcile-05d2b71bacb3660c4ac634720e220d2b18f1d60d",
       "sha": "e1176e3582bc1bda6fbc510d138a64d5d7dcd2c3",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-090f82d779e22f466b5904da571a8e875c6968a5",
+      "sha": "108255001f761841414088781627064bc961f0ba",
       "protected": false
     },
     {

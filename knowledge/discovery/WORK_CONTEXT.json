@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "090f82d779e22f466b5904da571a8e875c6968a5",
+  "sourceCommit": "d7cab2faa5d7fb54fd75900b912956523403733d",
   "pullRequests": [
     {
       "number": 85,
@@ -487,7 +487,7 @@
       "state": "open",
       "head": "mcp/lab-agent-bus-live-313",
       "headSha": "a2012b73ce4b546da66c2a9cb2befaa4b5c25f22",
-      "updatedAt": "2027-01-02T06:37:29Z",
+      "updatedAt": "2027-01-02T07:17:04Z",
       "base": "main",
       "draft": true
     },
@@ -510,16 +510,26 @@
       "updatedAt": "2027-01-02T07:16:02Z",
       "base": "main",
       "draft": false
+    },
+    {
+      "number": 749,
+      "title": "docs(osint): reprendre la relecture des familles de mémoire (CP-110)",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "7212d83781fbe05ea9697114c035ac565502e937",
+      "updatedAt": "2027-01-02T07:22:40Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 52,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-02T07:15:09Z"
+    "draftCount": 33,
+    "observedAt": "2027-01-02T07:22:29Z"
   }
 }
