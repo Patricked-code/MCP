@@ -132,3 +132,11 @@ Défaut proposé : paramètres dans `config.ts` existant (pas de nouveau fichier
 
 ### Résolution du FLOW_ID sans double vérité
 L'état des flows (ID, `authorityRef`, participants autorisés, `flowSequence`) vit dans **un seul** store de l'Operational Memory ; le journal ne fait que référencer `flowId`. Aucune copie dans GitHub ni dans ce dossier.
+
+## C6 — compatibilité de #320 avec `main` actuel (2027-01-02T04:25Z, vérification locale, #320 non modifiée)
+- Head #320 : `05db818aa8d785c57e968ebe39d3d9e44bf7959c` ; merge-base avec `main` : `67e17a08fb324033245f46334c814da0b5ec5425` ; `main` observé : `686717e88a042e229bab3574317bfc96c45b1957`.
+- `eventJournal.ts` et `types.ts` : **inchangés** sur `main` depuis la merge-base.
+- Diff de #320 : 3 fichiers, +629 lignes, aucune suppression (`eventJournal.ts` +19, `eventJournalReader.ts` nouveau, `tests/operationalEventJournalReplay.test.ts` nouveau).
+- `git merge-tree` : **aucun conflit**.
+- Diff appliqué sur `main` dans un worktree temporaire (supprimé ensuite) : `tsx --test` des tests replay + journal : **27/27 PASS** ; `tsc --noEmit` : **0 erreur**.
+- Limite : exécution locale dans la session Claude, pas une CI GitHub au SHA ; la CI de #320 doit être rejouée sur une base à jour lors de BUS-03.

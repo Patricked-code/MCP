@@ -79,3 +79,4 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 ## 2027-01-02T04:20Z — Plan de clôture (8298465361)
 - C1–C12 intégrées ; approfondissements BUS-01 ; patrimoine à conserver indexé dans `__MEMORY`.
 - Correction : AUTO-02 ne produit de reçu que pour `[PROGRAM INTAKE]`/`[PROGRAM MANDATE]` sur #235/#313.
+- C6 : #320 compatible avec `main` (aucun conflit, 27/27 PASS, tsc 0, local).

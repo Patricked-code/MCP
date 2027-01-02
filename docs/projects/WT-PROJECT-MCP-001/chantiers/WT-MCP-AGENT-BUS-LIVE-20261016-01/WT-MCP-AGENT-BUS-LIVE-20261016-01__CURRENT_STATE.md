@@ -19,7 +19,7 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 - `STOP_WRITE` : non levé.
 
 ## Plan de clôture
-12 étapes C1–C12 dans `__ROADMAP` : C1 presque fait ; C3, C4 en cours ; C5 dossier préparé ; C6 à faire (lecture, admissible) ; C2, C7–C12 bloqués par des gates.
+12 étapes C1–C12 dans `__ROADMAP` : C1 presque fait ; C3, C4 en cours ; C5 dossier préparé ; C6 fait (local) ; C2, C7–C12 bloqués par des gates.
 
 ## NEXT_ACTION (unique)
-C6 : comparer `eventJournal.ts` entre `main` et la merge-base de #320 pour établir la compatibilité, sans modifier #320.
+C1 : approfondir #346 (persistance OAuth) et #604 (rétention, hors `main`), puis C7 : préparer le dossier d'admission BUS-03.
