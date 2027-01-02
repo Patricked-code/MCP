@@ -496,8 +496,8 @@
       "title": "feat(ailm): relier chaque base et volume à son mécanisme de sauvegarde (#492)",
       "state": "open",
       "head": "claude/ailm-backup-coverage-179886006716860",
-      "headSha": "aa10012760439401b7a14e65344d036edcc2230d",
-      "updatedAt": "2027-01-02T03:23:45Z",
+      "headSha": "f232877922393d97e6f179e71fd384723a95f2e6",
+      "updatedAt": "2027-01-02T03:27:22Z",
       "base": "main",
       "draft": true
     }
