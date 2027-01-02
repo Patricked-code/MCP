@@ -468,3 +468,28 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Mesures préventives | Rejouer la suite après chaque publication, avec `mcp/state/current` à jour |
 | État actuel | Résolu |
 | Références | [#721](https://github.com/Patricked-code/MCP/pull/721), [#723](https://github.com/Patricked-code/MCP/pull/723) |
+
+### INC-018 — Second test du registre en échec après une publication
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-018 |
+| Date de détection | 2027-01-02 |
+| Contexte | Suite de tests relancée après la publication 759aa48e, qui suit [#742](https://github.com/Patricked-code/MCP/pull/742) |
+| Opération concernée | Contrôle `validate-knowledge` des PR |
+| Symptôme | Un test vert avant la publication devient rouge après, sans changement du code testé |
+| Erreur constatée | La livraison 678 porte un champ `reviews` que le test n’attendait pas |
+| Source de preuve | Exécution locale sur la publication 759aa48e, [#744](https://github.com/Patricked-code/MCP/pull/744) |
+| Impact | Contrôle rouge possible pour toute PR testée avant la correction. Aucune PR bloquée au moment de la détection. Publication et production non touchées |
+| Hypothèses documentées | Inconnu |
+| Cause établie | Le test part du registre publié. Depuis [#742](https://github.com/Patricked-code/MCP/pull/742), ce registre contient les revues, et le publieur les conserve |
+| Tentatives de résolution | Une seule |
+| Résultats des tentatives | Réussie |
+| Solutions inefficaces | La mesure d’INC-017, rejouer la suite après chaque publication : elle détecte le défaut trop tard |
+| Solution retenue | Retirer les livraisons et publications existantes avant de construire le cas de test |
+| Correction effectuée | Commit a4330637, [#744](https://github.com/Patricked-code/MCP/pull/744) |
+| Validation | 287 tests réussis avec la publication courante |
+| Conditions de réapparition | Un producteur enrichit une donnée qu’un test compare à une valeur fixe |
+| Mesures préventives | Avant la fusion, rejouer la suite sur une publication simulée avec les nouveaux champs. Procédure manuelle, non automatisée |
+| État actuel | Résolu |
+| Références | INC-017, [#742](https://github.com/Patricked-code/MCP/pull/742), [#744](https://github.com/Patricked-code/MCP/pull/744) |
