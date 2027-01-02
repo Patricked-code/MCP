@@ -63,3 +63,8 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Reconstruction à froid : voir `__EXPERIMENTS` (ajoutée après push).
 - Reconstruction à froid au SHA `64baca2` : 8/8 PASS, empreinte identique.
 - NEXT_ACTION : lire #646, #213/#215, #395, #389.
+
+## 2027-01-02T04:05Z — Recentrage BUS LIVE (8298243957)
+- Généalogie reconstituée dans `__MEMORY` ; AUTO-02 identifié sur `main` (reçus automatiques sur #313).
+- Décompte des 36 dimensions corrigé : 12/17/5/2.
+- `__CURRENT_STATE` : état par lot BUS-00..04, permissions manquantes, NEXT_ACTION unique (terminer BUS-01).

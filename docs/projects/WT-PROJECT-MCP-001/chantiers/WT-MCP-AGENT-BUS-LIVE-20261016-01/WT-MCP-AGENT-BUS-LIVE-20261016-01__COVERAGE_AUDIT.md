@@ -68,6 +68,8 @@ Grille candidate : ce sont des **axes de lecture**, pas 36 registres. Chaque dim
 | 35 | Interopérabilité | JSON Schema 2020-12 (standard) | PARTIEL |
 | 36 | Expérimentation | `__EXPERIMENTS` | COUVERT |
 
+Décompte (catégories exclusives, une par ligne) : **12 COUVERT, 17 PARTIEL, 5 HÉRITÉ, 2 MANQUANT = 36**. Corrige le décompte 14+16+6+2 publié dans 8298216000.
+
 ## Matrice multidimensionnelle — cas PR-signal
 | Objet | Famille | Format | Rôle | Autorité (par champ) | Producteur | Consommateur | Contrat | État | Dépendances | Preuve | Héritage | Résolution |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
