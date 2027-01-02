@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "686717e88a042e229bab3574317bfc96c45b1957",
+  "sourceCommit": "712a306b4af14cf78e76a7caf808223ab65621c8",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2027-01-02T02:14:37Z",
+      "updatedAt": "2027-01-02T06:15:48Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -4380,7 +4380,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2026-12-31T11:09:32Z",
+      "updatedAt": "2027-01-02T06:16:07Z",
       "head": "ecef5aa1dd1c524a3a64a882a839da59e227f725",
       "url": "https://github.com/Patricked-code/MCP/pull/647"
     },
@@ -5118,8 +5118,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T03:38:47Z",
-      "head": "d8442079385f6065b13dbba521f5ac134c8e1b7c",
+      "updatedAt": "2027-01-02T06:19:39Z",
+      "head": "877b3565c053bf252af216cef36aaa5902df1571",
       "url": "https://github.com/Patricked-code/MCP/pull/731"
     },
     {
@@ -5151,11 +5151,11 @@
     },
     {
       "number": 735,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-02T03:35:10Z",
-      "head": "aa6d31b3a6a3f060c3310063a48052eb935d9617",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T06:20:18Z",
+      "updatedAt": "2027-01-02T06:20:19Z",
+      "head": "7780835f2a54de9d9c12c06360ee65ac909e6188",
       "url": "https://github.com/Patricked-code/MCP/pull/735"
     }
   ],
@@ -5920,7 +5920,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T03:38:59Z",
+      "updatedAt": "2027-01-02T06:19:39Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6123,7 +6123,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T03:35:35Z",
+      "updatedAt": "2027-01-02T06:19:42Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -6151,7 +6151,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T23:08:36Z",
+      "updatedAt": "2027-01-02T04:05:11Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6228,14 +6228,14 @@
       "number": 619,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-29T03:27:25Z",
+      "updatedAt": "2027-01-02T06:16:09Z",
       "url": "https://github.com/Patricked-code/MCP/issues/619"
     },
     {
       "number": 621,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-30T17:13:13Z",
+      "updatedAt": "2027-01-02T05:37:01Z",
       "url": "https://github.com/Patricked-code/MCP/issues/621"
     },
     {
@@ -6270,7 +6270,7 @@
       "number": 646,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T11:12:33Z",
+      "updatedAt": "2027-01-02T06:16:04Z",
       "url": "https://github.com/Patricked-code/MCP/issues/646"
     },
     {
@@ -6286,6 +6286,13 @@
       "closedAt": null,
       "updatedAt": "2026-12-30T16:34:10Z",
       "url": "https://github.com/Patricked-code/MCP/issues/649"
+    },
+    {
+      "number": 736,
+      "state": "open",
+      "closedAt": null,
+      "updatedAt": "2027-01-02T05:54:22Z",
+      "url": "https://github.com/Patricked-code/MCP/issues/736"
     }
   ],
   "branches": [
@@ -6346,7 +6353,7 @@
     },
     {
       "name": "claude/ailm-coverage-observed-179886090523212",
-      "sha": "aa6d31b3a6a3f060c3310063a48052eb935d9617",
+      "sha": "7780835f2a54de9d9c12c06360ee65ac909e6188",
       "protected": false
     },
     {
@@ -6696,7 +6703,7 @@
     },
     {
       "name": "main",
-      "sha": "686717e88a042e229bab3574317bfc96c45b1957",
+      "sha": "712a306b4af14cf78e76a7caf808223ab65621c8",
       "protected": true
     },
     {
@@ -7971,7 +7978,7 @@
     },
     {
       "name": "mcp/lab-agent-bus-live-313",
-      "sha": "d8442079385f6065b13dbba521f5ac134c8e1b7c",
+      "sha": "877b3565c053bf252af216cef36aaa5902df1571",
       "protected": false
     },
     {
@@ -8022,6 +8029,11 @@
     {
       "name": "mcp/onboarding-engine-spec-20260708",
       "sha": "c4baaddf8da02bee2e8c5a8f4a58334b11658df3",
+      "protected": false
+    },
+    {
+      "name": "mcp/organism-session-lab-20270102",
+      "sha": "7bb8d4ac4c23ff2ea2ddf5cc78d86dc5c099caae",
       "protected": false
     },
     {

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "686717e88a042e229bab3574317bfc96c45b1957",
+  "sourceCommit": "712a306b4af14cf78e76a7caf808223ab65621c8",
   "pullRequests": [
     {
       "number": 85,
@@ -467,7 +467,7 @@
       "state": "open",
       "head": "mcp/wt-multi-client-transport-session-20261229-01",
       "headSha": "ecef5aa1dd1c524a3a64a882a839da59e227f725",
-      "updatedAt": "2026-12-31T11:09:32Z",
+      "updatedAt": "2027-01-02T06:16:07Z",
       "base": "main",
       "draft": true
     },
@@ -486,30 +486,20 @@
       "title": "[LAB][NO-MERGE] Bus Live #313 — dossier documentaire du chantier",
       "state": "open",
       "head": "mcp/lab-agent-bus-live-313",
-      "headSha": "d8442079385f6065b13dbba521f5ac134c8e1b7c",
-      "updatedAt": "2027-01-02T03:38:47Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 735,
-      "title": "docs(ailm): liens de sauvegarde observés et conservation de S1 qualifiée (#492)",
-      "state": "open",
-      "head": "claude/ailm-coverage-observed-179886090523212",
-      "headSha": "aa6d31b3a6a3f060c3310063a48052eb935d9617",
-      "updatedAt": "2027-01-02T03:35:10Z",
+      "headSha": "877b3565c053bf252af216cef36aaa5902df1571",
+      "updatedAt": "2027-01-02T06:19:39Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-02T03:37:44Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-02T06:20:18Z"
   }
 }
