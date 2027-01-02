@@ -621,7 +621,7 @@ Les 53 types de relations matérialisés dans le maillage (`OSINT_RELATIONS.mmd`
 
 ## Registre structuré des échecs et résolutions (§28)
 
-Le registre INC-001 à INC-018 est tenu dans [MEMORY](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md), pour garder ce document sous la limite de lecture du MCP (180 000 octets).
+Le registre INC-001 à INC-019 est tenu dans [MEMORY](./WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md), pour garder ce document sous la limite de lecture du MCP (180 000 octets).
 
 ---
 
