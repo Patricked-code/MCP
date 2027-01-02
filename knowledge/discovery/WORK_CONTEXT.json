@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "712a306b4af14cf78e76a7caf808223ab65621c8",
+  "sourceCommit": "e852ecb18f8c7197843b29b6a856ddea8c60044d",
   "pullRequests": [
     {
       "number": 85,
@@ -487,19 +487,29 @@
       "state": "open",
       "head": "mcp/lab-agent-bus-live-313",
       "headSha": "877b3565c053bf252af216cef36aaa5902df1571",
-      "updatedAt": "2027-01-02T06:19:39Z",
+      "updatedAt": "2027-01-02T06:24:45Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 738,
+      "title": "feat(ailm): compter les reçus laissés par les sauvegardes automatiques de S2 (#492)",
+      "state": "open",
+      "head": "claude/ailm-copy-receipts-179887105725010",
+      "headSha": "10688216da75425e7a731efbbeb93f1aa54de8be",
+      "updatedAt": "2027-01-02T06:26:57Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-02T06:20:18Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-02T06:28:07Z"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "712a306b4af14cf78e76a7caf808223ab65621c8",
+  "sourceCommit": "e852ecb18f8c7197843b29b6a856ddea8c60044d",
   "prs": [
     {
       "number": 1,
@@ -5118,7 +5118,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T06:19:39Z",
+      "updatedAt": "2027-01-02T06:24:45Z",
       "head": "877b3565c053bf252af216cef36aaa5902df1571",
       "url": "https://github.com/Patricked-code/MCP/pull/731"
     },
@@ -5157,6 +5157,24 @@
       "updatedAt": "2027-01-02T06:20:19Z",
       "head": "7780835f2a54de9d9c12c06360ee65ac909e6188",
       "url": "https://github.com/Patricked-code/MCP/pull/735"
+    },
+    {
+      "number": 737,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T06:28:08Z",
+      "updatedAt": "2027-01-02T06:28:08Z",
+      "head": "89149ca12970cc6f511961b35a7f577f738bbb0a",
+      "url": "https://github.com/Patricked-code/MCP/pull/737"
+    },
+    {
+      "number": 738,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-02T06:26:57Z",
+      "head": "10688216da75425e7a731efbbeb93f1aa54de8be",
+      "url": "https://github.com/Patricked-code/MCP/pull/738"
     }
   ],
   "issues": [
@@ -5920,7 +5938,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T06:19:39Z",
+      "updatedAt": "2027-01-02T06:25:08Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6151,7 +6169,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T04:05:11Z",
+      "updatedAt": "2027-01-02T06:24:28Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6349,6 +6367,11 @@
     {
       "name": "claude/ailm-backup-store-179868271322236",
       "sha": "a44014769886d092278c48bec2f3f46e0f3b7434",
+      "protected": false
+    },
+    {
+      "name": "claude/ailm-copy-receipts-179887105725010",
+      "sha": "0204323967367a65e337d5441f655dc70e8a3c7f",
       "protected": false
     },
     {
@@ -6703,7 +6726,7 @@
     },
     {
       "name": "main",
-      "sha": "712a306b4af14cf78e76a7caf808223ab65621c8",
+      "sha": "e852ecb18f8c7197843b29b6a856ddea8c60044d",
       "protected": true
     },
     {
@@ -7284,6 +7307,11 @@
     {
       "name": "mcp/docs-reconcile-6c0adc2deeed0c9965db788fee5cf3643f2da7a6",
       "sha": "489bec8525edb9bba0c7495731239ae66c9bb483",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-712a306b4af14cf78e76a7caf808223ab65621c8",
+      "sha": "89149ca12970cc6f511961b35a7f577f738bbb0a",
       "protected": false
     },
     {
