@@ -22,3 +22,6 @@
 
 ## Plan de clôture
 Les étapes C1–C12 de `__ROADMAP` remplacent la liste de suite ; BL-T01..T14 restent comme historique.
+
+- C5 étendu : dossier BUS-02 couvre T-01..T-25 et recettes R-01..R-03.
+- Écart à corriger après BUS-01 : `messageType` du schéma v1 (10 types → 20, R-18).

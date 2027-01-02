@@ -174,3 +174,10 @@ Idempotence : le client fournit une clé d'idempotence ; le serveur associe (par
 ### Q-E4 — #619 lue (2027-01-02T06:25Z)
 #619 (sous-chantier UEW `WT-UEW-IDENTITY-SESSION-20261227-01`, ouvert, investigation sans implémentation) a pour objet de **distinguer identité, transport, session gouvernée, continuité, agent, workspace, exécution et bus** ; elle cite #313 et doit réconcilier l'IAM `WT-IAM-20261205-01`, PR #518, OAuth #207, #430, CUG/GRT, #606. Inventaire rapporté par #619 : 41 sessions (30 CLOSED, 11 EXPIRED, 0 ACTIVE).
 Conséquence : **#619 est l'autorité candidate pour Q-E4**. Le bus ne définit pas sa propre identité : il consomme le principal stable que #619 établira et y ajoute seulement la liaison participant ↔ session. Coordination à demander sur #619 par son responsable ; aucune écriture de ce chantier sur #619.
+
+## Principes de l'exigence centrale (8300555257)
+- Le bus **relie** des fonctions et leurs autorités ; il transporte des références vers des sorties, il ne les produit pas et ne planifie rien.
+- Routage = abonnements gouvernés (participant, flow/topic, types de messages) + politique d'accès ; évalué côté serveur avant diffusion et replay.
+- Coordinateur = participant ordinaire doté d'un rôle déclaré ; les permissions viennent des autorités existantes, jamais du rôle.
+- Anti-cycles : chaque message porte un compteur de sauts dérivé de sa chaîne causale ; au-delà d'un budget configuré, refus ; déduplication par (`causationId`, destinataire).
+- Socle, intégrations et extensions : voir `__REQUIREMENTS`.

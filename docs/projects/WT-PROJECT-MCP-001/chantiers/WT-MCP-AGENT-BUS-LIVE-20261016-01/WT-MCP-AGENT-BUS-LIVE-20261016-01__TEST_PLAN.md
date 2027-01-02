@@ -47,3 +47,20 @@ Ce dossier décrit précisément ce qu'une approbation couvrirait. Il **n'est pa
 | Réversibilité | suppression du fichier de test ; aucun effet runtime |
 | Preuves attendues | SHA exact, run CI avec échecs limités aux T-*, liste des assertions |
 | Non-régression | aucun test existant modifié ; `npm test` identique hors `agentBusLive` |
+
+## Scénarios ajoutés par l'exigence centrale (8300555257)
+| ID | Scénario | Type |
+|---|---|---|
+| T-16 | Trois participants indépendants, deux types de clients, un même flow | T |
+| T-17 | Une session liée à plusieurs participants et un participant à plusieurs sessions ; révocation d'une liaison sans effet sur les autres | T |
+| T-18 | Plusieurs flux simultanés : aucune fuite entre flows, channels, topics | T |
+| T-19 | Fanout 1→N et fanin N→1 au-delà des limites : refus explicite | T |
+| T-20 | Plusieurs coordinateurs sur un flow : aucun ne gagne de droit du seul fait de son rôle | T |
+| T-21 | Message inter-chantier autorisé accepté ; inter-périmètre non autorisé refusé | T |
+| T-22 | Chacun des 20 types de message accepté ; type inconnu refusé | T |
+| T-23 | Chaîne causale reconstructible par `correlationId`/`causationId` | T |
+| T-24 | Routage automatique : un événement publié atteint les seuls abonnés autorisés | T |
+| T-25 | Boucle A→B→A et tempête d'événements : arrêt par budget de sauts et déduplication | T |
+| R-02 | Recette de bout en bout : découverte → mémoire → architecture → planification → construction → validation → capitalisation, avec références et ACK à chaque étape, par au moins 3 participants synthétiques et 2 clients | R |
+| R-03 | Recette de résilience : redémarrage, reconnexion, replay, révocation, doublons | R |
+Ces scénarios complètent T-01..T-15 ; le dossier d'admission BUS-02 les couvre tous (T-01..T-25).

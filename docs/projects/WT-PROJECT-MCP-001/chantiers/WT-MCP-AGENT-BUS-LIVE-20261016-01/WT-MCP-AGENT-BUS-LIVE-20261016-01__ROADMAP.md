@@ -70,3 +70,6 @@ Décrit ce qu'une approbation couvrirait. Ne vaut ni demande ni autorisation.
 | Sécurité | identité participant selon Q-E4 ; filtrage des droits avant diffusion et replay ; contenu jamais dans le journal |
 | Réversibilité | fonctionnalité additive, désactivable par configuration ; aucune migration destructive |
 | Sortie | revue indépendante ; merge selon la gouvernance ; déploiement gouverné ; puis C9..C12 |
+
+## Portée de la clôture (8300555257)
+BUS-04 certifie le **SOCLE** (`__REQUIREMENTS`). Les intégrations (#647, #619, CCKM, OSINT, UNIMAP, UEW, 80 fonctions) sont vérifiées séparément ; les extensions (fédération, coordinateurs concrets, agents) ne bloquent pas la clôture.
