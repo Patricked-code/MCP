@@ -4,7 +4,7 @@ import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
 import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,linkNextAction,NEXT_ACTION_SOURCE,linkArchitecture,ARCHITECTURE_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {readFileSync} from 'node:fs';
-import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkReviews,linkPublications,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkReviews,linkPublications,linkComplements,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -1208,6 +1208,7 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     const q=await import(pathToFileURL(join(dir,'knowledge/discovery/query.mjs'))),exp=currentExperience();linkOwnerDecisions(exp,ownerActs);
     linkIncidents(exp,readFileSync(INCIDENT_SOURCE,'utf8'));const incidents=exp.framework.identityAndTracking.relationalModel.meshContract.incidents;
     linkNextAction(exp,readFileSync(NEXT_ACTION_SOURCE,'utf8'));
+    linkComplements(exp,[journalComment(9300000001,'x'),journalComment(9300000002,'Complément à 9300000001.')]);
     linkArchitecture(exp,readFileSync(ARCHITECTURE_SOURCE,'utf8'));
     const wanted=exp.framework.identityAndTracking.relationalModel.decisions.flatMap(d=>d.goalIds.map(o=>d.id+'>'+o)).sort();
     const mesh=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{});
@@ -1232,6 +1233,8 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     const signed=exp.framework.continuity.initialCheckpoints.filter(x=>x.session);
     assert.deepEqual(flow('redige_par'),signed.map(x=>x.id+'>PARTICIPANT:'+x.session).sort());
     assert.equal(mesh.nodes.filter(x=>x.kind==='participant').length,new Set(signed.map(x=>x.session)).size);
+    const made=exp.framework.continuity.complements;assert.equal(flow('complete').length,made.length);
+    assert.ok(mesh.nodes.filter(x=>x.kind==='journal_message').length>=1);
     const phases=exp.framework.continuity.architecture;assert.equal(flow('evolution_architecture').length,phases.length);
     assert.equal(flow('phase_suivante').length,phases.length-1);assert.deepEqual(flow('premiere_phase').map(x=>x.replace(/.*-STATE/,'STATE').replace(/>.*-ARCH/,'>ARCH')),['STATE-02>ARCH-01']);
     const c=exp.framework.continuity,source=c.deliveries[0].mergeCommit;
@@ -1313,6 +1316,15 @@ test('OSINT #529: a checkpoint keeps the session it declares, never one it only 
   linkJournalCheckpoints(exp,bodies.map((t,i)=>journalComment(9300000001+i,'## CP-9'+(10+i)+' · essai\n\n'+t)));
   assert.deepEqual(exp.framework.continuity.initialCheckpoints.slice(-5).map(c=>c.session),[a,a,undefined,undefined,undefined]);
   assert.doesNotMatch(JSON.stringify(exp),/someone@example/);
+});
+
+test('OSINT #529: a message completes another one only when it says so and names it',()=>{
+  const exp=currentExperience(),c=exp.framework.continuity,id=9300000000,at=(n,body,extra)=>journalComment(id+n,body,extra);delete c.complements;
+  linkComplements(exp,[at(1,'Base'),at(2,'complément au message 9300000001 (lien)'),at(3,'Complément de correction aux messages 9300000001 et 9300000002.'),
+    at(4,'Ce message complète 9300000003, sans autre effet'),at(5,'Le complément est prêt. Voir 9300000001'),at(6,'Complément à 9300000009'),at(7,'Complément à 9399999999'),
+    at(8,'Complément à 9300000001',{author_association:'NONE'}),at(9,'Lecture complète 9300000001 ; supplément à 9300000001')]);
+  assert.deepEqual(c.complements.map(x=>[x.from,x.to].map(u=>Number(u.slice(-1)))),[[2,1],[3,1],[3,2],[4,3]]);
+  const once=JSON.stringify(exp);linkComplements(exp,null);linkComplements(exp,[]);linkComplements({},[]);assert.equal(JSON.stringify(exp),once);
 });
 
 test('OSINT #529: every proposal and memory family has one stable identifier and names existing tables',()=>{
