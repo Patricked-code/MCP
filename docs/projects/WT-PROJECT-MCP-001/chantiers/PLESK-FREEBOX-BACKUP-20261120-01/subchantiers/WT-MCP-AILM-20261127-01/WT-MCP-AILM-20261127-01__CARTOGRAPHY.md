@@ -30,7 +30,7 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 | Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie, volumes et moteurs de bases (`dataStores`) | Lien entre chaque base ou volume et le mécanisme qui le sauvegarde ; données hors volume nommé |
 | Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
-| Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, candidat) | Reçus : preuve que les copies existent et se restaurent |
+| Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé) | Reçus : preuve que les copies existent et se restaurent |
 | PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07 | Aucun module AILM | Observation, raccordement aux mécanismes existants, restauration |
 | Images Docker et retour arrière | 01, 03, 04 | `dockerInventory`, `dockerStorage`, contrôle d'espace libre (D09) | Classement image par image, politique de conservation |
 | Capacité et conservation sur la Freebox | 10 | `freeboxCapacity`, prêt, non configuré | Configuration privée ; lecture du catalogue distant ; conservation |

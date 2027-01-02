@@ -52,30 +52,35 @@ const G1_RECONCILE_BRANCH_PREFIX = 'mcp/docs-reconcile-';
 
 // Close stale documentary reconciliation PRs whose branch targets a SHA
 // that is no longer the deployed HEAD, so they cannot block the creation
-// of a new correction PR for the current SHA.
+// of a new correction PR for the current SHA. GitHub's `head` filter only
+// matches a complete branch name, so the open PRs are listed and filtered here.
+// Only the robot's own PRs are closed; any other one still blocks for review.
 export async function closeStaleG1Corrections(
   get: (path: string) => Promise<unknown>,
   patch: (path: string, body: unknown) => Promise<unknown>,
   currentSha: string
 ): Promise<number[]> {
-  if (!/^[0-9a-f]{40}$/.test(currentSha)) throw Error('g1_invalid_current_sha');
-  const closed: number[] = [];
+  if (!SHA.test(currentSha)) throw Error('g1_invalid_current_sha');
   const root = '/repos/' + G1_REPOSITORY + '/pulls';
-  const prs = await get(root + '?state=open&base=main&head=' + encodeURIComponent(G1_REPOSITORY.split('/')[0] + ':' + G1_RECONCILE_BRANCH_PREFIX) + '&per_page=100');
-  if (!Array.isArray(prs)) return closed;
-  for (const pr of prs) {
-    const number = pr?.number;
-    const headRef = pr?.head?.ref;
-    if (!Number.isSafeInteger(number) || number < 1 || typeof headRef !== 'string') continue;
-    if (!headRef.startsWith(G1_RECONCILE_BRANCH_PREFIX)) continue;
-    const branchSha = headRef.slice(G1_RECONCILE_BRANCH_PREFIX.length);
-    if (branchSha === currentSha) continue;
-    await patch(root + '/' + number, { state: 'closed', body: (typeof pr.body === 'string' ? pr.body + '\n\n' : '')
+  const stale: Array<{ number: number; branchSha: string; body: string }> = [];
+  for (let page = 1; page <= 5; page++) {
+    const prs = await get(root + '?state=open&base=main&sort=created&direction=asc&per_page=100&page=' + page);
+    if (!Array.isArray(prs) || prs.length > 100) throw Error('g1_invalid_pr_list');
+    for (const pr of prs) {
+      const number = pr?.number, headRef = pr?.head?.ref;
+      if (!Number.isSafeInteger(number) || number < 1 || typeof headRef !== 'string' || !headRef.startsWith(G1_RECONCILE_BRANCH_PREFIX)
+        || pr.head.repo?.full_name !== G1_REPOSITORY || pr.user?.type !== 'Bot') continue;
+      const branchSha = headRef.slice(G1_RECONCILE_BRANCH_PREFIX.length);
+      if (SHA.test(branchSha) && branchSha !== currentSha) stale.push({ number, branchSha, body: typeof pr.body === 'string' ? pr.body + '\n\n' : '' });
+    }
+    if (prs.length < 100) break;
+  }
+  for (const { number, branchSha, body } of stale) {
+    await patch(root + '/' + number, { state: 'closed', body: body
       + 'Closed automatically: stale documentary reconciliation for ' + branchSha.slice(0, 12)
       + ', superseded by deployed SHA ' + currentSha.slice(0, 12) + '.' });
-    closed.push(number);
   }
-  return closed;
+  return stale.map(pr => pr.number);
 }
 
 // Use the base repository's file list so manually named and fork PRs are visible.

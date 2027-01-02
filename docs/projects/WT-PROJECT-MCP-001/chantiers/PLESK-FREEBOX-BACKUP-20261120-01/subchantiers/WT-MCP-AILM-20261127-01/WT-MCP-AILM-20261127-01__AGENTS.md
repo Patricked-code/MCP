@@ -7,16 +7,18 @@
 | --- | --- | --- |
 | Claude Code | Conduite technique AILM | Conception, code, tests, intégration, preuves |
 | ChatGPT | Continuité et vérification indépendante | Conservation des mandats, coordination, relecture |
-| Propriétaire | Décisions réservées | Fusion vers la production, configuration privée, suppression réelle |
+| Propriétaire | Décisions réservées | Configuration privée, réglages de production, permissions et secrets, suppression réelle |
 
 - L'affectation d'un travail est celle de la Governed Task Queue, pas celle de ce tableau.
 - Une seule session écrit à la fois dans ce dossier. Annoncer la reprise dans #492 avant d'écrire.
+- **Quand solliciter le propriétaire** : seulement si une autorisation indispensable manque vraiment, ou si une décision métier ne se déduit pas du mandat. Dire alors le blocage exact. Une fusion ou un déploiement AILM ordinaire, une correction du robot G1 et l'ordre des unités sont déjà autorisés : voir D11 dans [DECISIONS](./WT-MCP-AILM-20261127-01__DECISIONS.md).
+- **Un blocage reste local** : une PR documentaire ou un avis en attente ne suspend pas le programme ; passer à l'unité indépendante suivante.
 - Règles communes : [AGENTS.md](../../../../../../../AGENTS.md), [CLAUDE.md](../../../../../../../CLAUDE.md) et [AGENTS parent](../../PLESK-FREEBOX-BACKUP-20261120-01__AGENTS.md).
 
 ## Communication
 
-- **Canal documentaire permanent** entre Claude Code et ChatGPT : [#492](https://github.com/Patricked-code/MCP/issues/492). Chaque message porte un identifiant ; la réponse le cite et vaut acquittement. Un message publié n'est pas un message acquitté. Un accord de fusion, de déploiement ou de suppression ne passe jamais par ce canal : le propriétaire le donne dans la session de l'agent. Pour les PR AILM ordinaires, il a donné une autorisation permanente : voir D11 dans [DECISIONS](./WT-MCP-AILM-20261127-01__DECISIONS.md).
-- **Réveil de Claude Code** : sa session est abonnée aux événements de la PR AILM ouverte ([#729](https://github.com/Patricked-code/MCP/pull/729) depuis la fusion de #728). Pour la réveiller, publier dans #492 puis déposer le lien en commentaire de cette PR. Prouvé le 31/12/2026 : le commentaire 8238926356 a réveillé la session en 3 secondes. L'abonnement dépend de la session et de la PR ouverte.
+- **Canal documentaire permanent** entre Claude Code et ChatGPT : [#492](https://github.com/Patricked-code/MCP/issues/492). Chaque message porte un identifiant ; la réponse le cite et vaut acquittement. Un message publié n'est pas un message acquitté. Un accord de fusion, de déploiement ou de suppression ne passe jamais par ce canal : le propriétaire le donne dans la session de l'agent.
+- **Réveil de Claude Code** : sa session est abonnée aux événements de la PR AILM ouverte la plus récente. Pour la réveiller, publier dans #492 puis déposer le lien en commentaire de cette PR. Prouvé le 31/12/2026 : le commentaire 8238926356 a réveillé la session en 3 secondes. L'abonnement dépend de la session et de la PR ouverte.
 - **Réveil de ChatGPT** : aucun mécanisme attesté. Chaque conversation déclare son identité et son périmètre dans #492 et relit ce fil à sa reprise.
 - Échange aller-retour vérifié le 30/12/2026 : `AILM-CHATGPT-COORDINATION-20261230-01`, réponse [8236491943](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8236491943), confirmation [8236800010](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8236800010).
 - Agent Bus [#313](https://github.com/Patricked-code/MCP/issues/313) et CCKM [#555](https://github.com/Patricked-code/MCP/issues/555) : autorités existantes. Aucun canal natif AILM n'y est attesté ; aucun bus n'est créé ici.

@@ -8,8 +8,9 @@
 - Patrimoine privé rapproché du code : [couverture besoin par besoin](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md).
 - `dataStores` liste les volumes et moteurs de bases par projet : déployé par #727 (`3038ef3a`), observé sur S1 et S2. Il ne dit pas encore ce qui est sauvegardé.
 - `candidateArchivesByMonth` sépare les archives par mois : déployé par #728 (`836b7fd2`), observé sur S1 et S2.
-- `lastRun` donne l'issue du dernier passage des sauvegardes automatiques de S2 (candidat, non déployé).
-- **NEXT_ACTION** : fusionner selon D11, observer `lastRun` sur S2, puis relier chaque base et volume à son mécanisme de sauvegarde. Le propriétaire choisit la limite de S1 dans Plesk (2 recommandées) ; AILM ne modifie aucun réglage.
+- `lastRun` donne l'issue du dernier passage des sauvegardes automatiques de S2 : déployé par #729 (`e0658f29`), observé.
+- Robot documentaire G1 : ses corrections périmées n'étaient jamais fermées et bloquaient les suivantes (#681, #724). Corrigé (candidat, non déployé). Autonomie AILM étendue par le propriétaire : D11.
+- **NEXT_ACTION** : vérifier que le robot ferme #724 et publie sa correction à jour, puis relier chaque base et volume à son mécanisme de sauvegarde. Limite de conservation de S1 à qualifier ; AILM ne modifie aucun réglage.
 
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 
