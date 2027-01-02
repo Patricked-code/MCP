@@ -454,7 +454,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Symptôme | Un test vert avant la publication devient rouge après, sans changement du code testé |
 | Erreur constatée | Carte Mermaid refusée : `FAILED` au lieu de `OK` |
 | Source de preuve | Job `validate-knowledge` sur le commit 09a10ab4, [#723](https://github.com/Patricked-code/MCP/pull/723) |
-| Impact | Contrôle rouge pour toute PR testée entre la publication de [#721](https://github.com/Patricked-code/MCP/pull/721) et la fusion de [#723](https://github.com/Patricked-code/MCP/pull/723). Publication et production non touchées |
+| Impact | Contrôle rouge pour toute PR testée entre la publication de [#721](https://github.com/Patricked-code/MCP/pull/721) et la fusion de [#723](https://github.com/Patricked-code/MCP/pull/723). Deux publications sautées sur `main` : [53210789300](https://github.com/Patricked-code/MCP/actions/runs/53210789300), [53211199345](https://github.com/Patricked-code/MCP/actions/runs/53211199345). Production non touchée. Rectifié le 2 janvier 2027 |
 | Élément bloqué | [#723](https://github.com/Patricked-code/MCP/pull/723), contrôle `validate-knowledge` |
 | Hypothèses documentées | Inconnu |
 | Cause établie | Le test retire les checkpoints du journal sans retirer les validations qui en dépendent. Ces validations existent dans le registre depuis #721 |
@@ -480,7 +480,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Symptôme | Un test vert avant la publication devient rouge après, sans changement du code testé |
 | Erreur constatée | La livraison 678 porte un champ `reviews` que le test n’attendait pas |
 | Source de preuve | Exécution locale sur la publication 759aa48e, [#744](https://github.com/Patricked-code/MCP/pull/744) |
-| Impact | Contrôle rouge possible pour toute PR testée avant la correction. Aucune PR bloquée au moment de la détection. Publication et production non touchées |
+| Impact | Contrôle rouge possible pour toute PR testée avant la correction. Aucune PR bloquée au moment de la détection. Une publication sautée sur `main` : [53263198036](https://github.com/Patricked-code/MCP/actions/runs/53263198036). Production non touchée |
 | Hypothèses documentées | Inconnu |
 | Cause établie | Le test part du registre publié. Depuis [#742](https://github.com/Patricked-code/MCP/pull/742), ce registre contient les revues, et le publieur les conserve |
 | Tentatives de résolution | Une seule |
@@ -493,3 +493,28 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Mesures préventives | Avant la fusion, rejouer la suite sur une publication simulée avec les nouveaux champs. Procédure manuelle, non automatisée |
 | État actuel | Résolu |
 | Références | INC-017, [#742](https://github.com/Patricked-code/MCP/pull/742), [#744](https://github.com/Patricked-code/MCP/pull/744) |
+
+### INC-019 — Publication réussie signalée en échec
+
+| Champ | Valeur |
+| --- | --- |
+| Identifiant | INC-019 |
+| Date de détection | 2027-01-02 |
+| Contexte | Publication qui suit [#744](https://github.com/Patricked-code/MCP/pull/744) |
+| Opération concernée | Job `publish` de `mcp-knowledge-publication.yml` |
+| Symptôme | Workflow en échec alors que la publication 022a0d33 est présente et cohérente |
+| Erreur constatée | `PUBLICATION_READBACK_FAILED` |
+| Source de preuve | [53263803102](https://github.com/Patricked-code/MCP/actions/runs/53263803102) |
+| Impact | Échec signalé à tort. Publication complète, vérifiée ensuite : 41 tables cohérentes, 40 tests du lecteur réussis |
+| Hypothèses documentées | Déduit : GitHub a servi un instant l’ancienne référence. La réponse reçue n’est pas journalisée |
+| Cause établie | Une seule relecture, moins d’une seconde après l’écriture, sans nouvel essai |
+| Tentatives de résolution | Une seule |
+| Résultats des tentatives | Réussie sur un cas simulé. Le cas réel n’est pas reproductible à la demande |
+| Solutions inefficaces | Inconnu |
+| Solution retenue | Relire jusqu’à cinq fois, sans jamais réécrire. Échec maintenu si le commit n’apparaît pas |
+| Correction effectuée | Commit 1192c974, [#747](https://github.com/Patricked-code/MCP/pull/747) |
+| Validation | Test en échec avant la correction, réussi après. 288 tests réussis |
+| Conditions de réapparition | Référence encore ancienne après environ huit secondes |
+| Mesures préventives | Refus d’écriture et relecture tardive portent désormais deux codes distincts |
+| État actuel | Résolu |
+| Références | [#744](https://github.com/Patricked-code/MCP/pull/744), [#747](https://github.com/Patricked-code/MCP/pull/747) |

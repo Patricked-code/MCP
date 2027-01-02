@@ -1125,7 +1125,7 @@ test('OSINT reader: an earlier entry-point function is upgraded in place, any ot
 });
 
 // Branch store: objects can pile up, only the ref decides what readers see.
-const projectionStore=(failAt,{moved=false}={})=>{
+const projectionStore=(failAt,{moved=false,stale=0}={})=>{
   const store={ref:h,calls:[]},tree='1'.repeat(40),commit='2'.repeat(40);
   const request=async(path,method='GET',body)=>{
     const step=method+' '+path.split('/')[2];store.calls.push(step);
@@ -1133,9 +1133,10 @@ const projectionStore=(failAt,{moved=false}={})=>{
     if(step==='POST trees')return {sha:tree};
     if(step==='POST commits'){assert.deepEqual(body.parents,[h]);if(moved)store.ref='3'.repeat(40);return {sha:commit};}
     if(step==='PATCH refs'){assert.equal(body.force,false);store.ref=body.sha;return {object:{sha:body.sha}};}
+    if(store.ref===commit&&stale-->0)return {object:{sha:h}};
     return {object:{sha:store.ref}};
   };
-  const run=(extra={})=>commitProjection(request,{out:{'a.json':'{}'},expected:h,prev:h,parentTree:'4'.repeat(40),recheck:async()=>{},...extra});
+  const run=(extra={})=>commitProjection(request,{out:{'a.json':'{}'},expected:h,prev:h,parentTree:'4'.repeat(40),recheck:async()=>{},readbackDelay:0,...extra});
   return {store,run,commit};
 };
 test('interrupted publication leaves the previous version readable, and a retry completes it',async()=>{
@@ -1145,6 +1146,10 @@ test('interrupted publication leaves the previous version readable, and a retry 
   }
   const {store,run,commit}=projectionStore();await run();
   assert.equal(store.ref,commit);assert.equal(store.calls.filter(c=>c==='PATCH refs').length,1);
+});
+test('publication waits for a late readback, and still fails when the branch never shows the commit',async()=>{
+  let s=projectionStore(null,{stale:2});await s.run();assert.equal(s.store.calls.filter(c=>c==='PATCH refs').length,1,'written once');
+  s=projectionStore(null,{stale:99});await assert.rejects(s.run(),/PUBLICATION_READBACK_FAILED/);assert.equal(s.store.calls.filter(c=>c==='PATCH refs').length,1);
 });
 test('publication refuses a moved source, a moved branch and an unchanged tree',async()=>{
   let s=projectionStore();await assert.rejects(s.run({recheck:async()=>{throw Error('MAIN_MOVED');}}),/MAIN_MOVED/);assert.equal(s.store.ref,h);
