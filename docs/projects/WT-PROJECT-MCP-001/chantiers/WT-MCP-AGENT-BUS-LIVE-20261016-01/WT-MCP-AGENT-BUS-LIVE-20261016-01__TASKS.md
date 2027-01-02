@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | BL-T01 | P0-1 | ACK documentaire initial | FAIT | #313/8296899071 |
 | BL-T02 | SP-00 | Constituer le dossier chantier dans le LAB | FAIT | commit LAB |
-| BL-T03 | P0-2 | PR brouillon LAB + abonnement session | EN COURS | — |
+| BL-T03 | P0-2 | PR brouillon LAB + abonnement session | FAIT | PR #731 ; aller-retour 8297907156 |
 | BL-T04 | P0-3 | Relance planifiée de la session Claude | EN COURS | — |
 | BL-T05 | 00-1 | Inventaire paginé issues/PR | À FAIRE | — |
 | BL-T06 | 00-2 | Lire #235 B1–B9 | FAIT | #235/6219204801 |
@@ -16,3 +16,5 @@
 | BL-T08 | P0-4 | Matrice capacités de communication par client | EN COURS | `__ARCHITECTURE.md` |
 | BL-T09 | PE-1 | Matrice 40 familles | EN COURS | `__CARTOGRAPHY.md` |
 | BL-T10 | 01-1 | Enveloppe message v1 | À FAIRE | — |
+| BL-T12 | 00-5 | FLOW_ID : rechercher l'autorité d'attribution native | EN COURS | `__SOURCE_OF_TRUTH` |
+| BL-T13 | 00-3 | Diff de #320 et CI au SHA exact | À FAIRE | — |

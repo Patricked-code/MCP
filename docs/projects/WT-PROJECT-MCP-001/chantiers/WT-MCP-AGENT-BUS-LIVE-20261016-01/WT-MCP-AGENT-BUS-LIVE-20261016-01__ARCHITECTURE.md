@@ -10,7 +10,8 @@
 | Capacité | Claude Code (session cloud) | ChatGPT | MCP WealthTech |
 |---|---|---|---|
 | Lire/écrire #313 | Oui (`gh api`) | Oui (connecteur GitHub) | Outils GitHub du bridge |
-| Réveil sur événement | Oui, abonnement PR (AILM, 3 s) — lié à la session | Non attesté | Non (aucune primitive bus) |
+| Réveil sur événement | **Prouvé** sur #731 (8297907156) — lié à la session | Non attesté | Non (aucune primitive bus) |
+| Commenter une PR | Oui | Oui (prouvé : 8297907156) | Outils GitHub du bridge |
 | Reprise planifiée | Oui, relance de session planifiée — liée à la session | Tentative échouée (8296941985) | Non |
 | Livraison live MCP (notifications/SSE) | Non testé | Non attesté | Non exposé |
 

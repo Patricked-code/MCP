@@ -12,3 +12,7 @@
 | D-05 | 2027-01-02 | Approbation limitée au LOT 1 préparatoire ; développement runtime, workflows, main/merge/deploy hors périmètre | Propriétaire ; 8297408258 |
 | D-06 | 2027-01-02 | Grille 40 familles = matrice de rapprochement, pas création de dossiers | 8297212323 |
 | D-07 | 2027-01-02 | Branche `mcp/bus-existing-event-journal-replay-20261016` : patrimoine à réévaluer, pas base de travail | 8296327230 |
+| D-08 | 2027-01-02 | Instruction persistante [8297492137](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8297492137), conservée par référence et relue à chaque reprise : poursuivre le LOT 1 sans nouvelle approbation générale ; isoler tout blocage nécessitant une permission nouvelle | 8297492137 |
+| D-09 | 2027-01-02 | Priorité : transmission explicite, durable et traçable des messages ; pas de surveillance active imposée | 8297584535 |
+| D-10 | 2027-01-02 | PR #320 conservée intacte comme patrimoine ; analyse seulement, ni réactivation ni merge | 8297906695 |
+| D-11 | 2027-01-02 | Liens vers le LAB publiés en permaliens SHA absolus | 8297906695 |

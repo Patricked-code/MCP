@@ -13,4 +13,11 @@
 | Coordination agents existante | `src/governedContext/agentCoordination.ts` |
 | Sessions / Task Queue / locks | Services MCP existants (`src/operationalMemory/*`) |
 
+## Identifiants
+| Identifiant | État observé |
+|---|---|
+| CONTINUITY_ID `WT-MCP-AGENT-BUS-LIVE-20261016-01` | Historique (CP16). Non indexé : le résolveur lit `main` seulement (`src/tools/missionContinuity.ts` l.202) et ce dossier n'est que sur le LAB |
+| FLOW_ID | `NOT_ASSIGNED` : aucune autorité native d'attribution trouvée (CP16 est un contrat candidat, aucun registre FLOW dans `src/`, `.mcp/` ou `data/`) |
+| BUS_ID, CHANNEL_ID, PARTICIPANT_ID | `NOT_ASSIGNED` |
+
 Un fait n'a qu'une source ; les autres fichiers y renvoient.

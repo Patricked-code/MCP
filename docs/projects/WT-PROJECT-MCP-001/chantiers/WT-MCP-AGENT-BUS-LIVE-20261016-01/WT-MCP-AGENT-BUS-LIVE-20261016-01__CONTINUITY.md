@@ -13,3 +13,17 @@
 - Canal durable : #313 (indépendant de toute conversation).
 - Adaptateurs de réveil (non durables, liés à une session) : PR brouillon LAB abonnée ; relance planifiée de session.
 - Cible : capacité native du bus (SP-01), pas de dépendance structurelle à Claude ou ChatGPT.
+
+## À chaque reprise
+- Relire [D-08 / 8297492137](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8297492137).
+
+## Réveil de la session Claude (prouvé le 2027-01-02)
+Publier le message sur #313, puis commenter la PR #731 avec son lien. Aller-retour prouvé : 8297907156. Ce réveil dépend de la session Claude et de la PR ouverte.
+
+## Localisation
+| Élément | Valeur |
+|---|---|
+| Environnement permanent | #313 (canal) + ce dossier (autorité documentaire) ; aucun environnement runtime attesté |
+| Branche LAB | `mcp/lab-agent-bus-live-313` |
+| Branche technique Claude | identique au LAB (pas de branche propre) |
+| Support d'événements | PR brouillon #731 NO-MERGE |

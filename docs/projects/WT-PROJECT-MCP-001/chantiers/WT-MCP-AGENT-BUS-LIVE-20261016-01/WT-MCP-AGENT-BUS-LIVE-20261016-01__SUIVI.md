@@ -19,3 +19,10 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Lu #235 B1–B9 (6219204801) : confirme l'absence de reader/curseur, de SSE, de messages/ACK ; design minimal additif proposé à l'époque (`agent_bus_publish/subscribe/fetch_since/ack` sous OAuth/WRITE gate), non implémenté.
 - Correction : branche historique du bus = PR #320 ouverte (pas #312). Voir `__MEMORY`.
 - NEXT_ACTION : lire #320 (diff), #319, #321 ; inventaire complet paginé.
+
+## 2027-01-02T03:40Z — Preuve P0 et intégration de 4 messages
+- Lus : 8297492137 (instruction persistante → D-08), 8297584535 (priorité à la traçabilité → D-09), 8297671934 (identités, FLOW_ID), 8297906695 (ACK de ChatGPT, #320 conservée → D-10).
+- P0-2 prouvé : le commentaire 8297907156 sur #731 a réveillé la session Claude (événement 03:33:15Z).
+- E3 confirmé dans le code : le résolveur lit `main` seulement.
+- FLOW_ID : `NOT_ASSIGNED`, aucune autorité d'attribution native.
+- NEXT_ACTION : diff de #320 et CI au SHA exact, puis #319 et #321.

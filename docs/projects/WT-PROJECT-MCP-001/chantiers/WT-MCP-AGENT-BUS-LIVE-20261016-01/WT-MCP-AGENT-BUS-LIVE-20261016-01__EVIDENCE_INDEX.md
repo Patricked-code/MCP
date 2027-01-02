@@ -6,7 +6,7 @@
 ## Couverture des sources
 | Source | Statut | Remarque |
 |---|---|---|
-| #313 corps + commentaires jusqu'à 8297408258 | LU | curseur : dernier lu 8297408258 |
+| #313 corps + commentaires jusqu'à 8297906695 | LU | curseur : dernier lu 8297906695 (y compris 8297492137, 8297584535, 8297671934) |
 | CP16 7878940406, AILM 8237558308 | LU | |
 | `CLAUDE.md`, `AGENTS.md` (entêtes) | LU | |
 | `eventJournal.ts`, `agentCoordination.ts`, `transportBindings.ts` | LU partiel | |
@@ -26,3 +26,5 @@
 |---|---|
 | ACK v0.1 | #313/8296899071 |
 | Création LAB | #313/8296991025 |
+| **P0-2 aller-retour** ChatGPT → PR #731 → session Claude | PR #731, commentaire 8297907156 (créé 03:33:12Z) renvoyant à #313/8297906695 ; événement livré à la session Claude à 03:33:15Z, lu à 03:33:20Z. **Prouvé** : livraison de l'événement et reprise observée de la session Claude. **Non attesté** : réception d'un message par ChatGPT sans action de sa part. |
+| Résolveur de continuité | `src/tools/missionContinuity.ts` : `missionPath()` l.85 indexe `docs/projects/<UID>/chantiers/<ID>/<ID>__<TYPE>.md` ; lecture de `main` seulement (l.202). Confirme E3 : le dossier du LAB ne sera indexé qu'une fois sur `main`. |
