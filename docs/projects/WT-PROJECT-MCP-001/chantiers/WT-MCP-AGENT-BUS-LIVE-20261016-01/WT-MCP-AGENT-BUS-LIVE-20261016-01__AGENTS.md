@@ -9,5 +9,5 @@
 | Conversation ChatGPT | Non (UNKNOWN) | Aucun attesté | Contributions via #313, création LAB |
 | Agent historique `MCP-AGENT-AUTO-INTAKE-BUS-001` | Historique | — | Aucun titulaire actuel (8296941985 E2) |
 
-## Protocole `[BUS-MSG]` sur #313
-En-tête : émetteur → destinataire, MESSAGE_REF (ID GitHub), IN_REPLY_TO, PREVIOUS, CORRELATION `WT-MCP-AGENT-BUS-LIVE-20261016-01`, date UTC, nature (publication / lecture / compréhension / validation / exécution — jamais confondues). Pour réveiller la session Claude : publier sur #313 puis commenter la PR LAB avec le lien.
+## Protocole
+Voir `__COMMUNICATION_PROTOCOL` (source normative).

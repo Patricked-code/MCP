@@ -47,3 +47,8 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Adaptateur PR-signal documenté dans `__ARCHITECTURE` ; essai 2 prouvé ; plan v0.3.
 - Publication vers CCKM/OSINT/UNIMAP/UEW : à proposer dans leurs canaux (pas d'écriture dans leurs dossiers).
 - NEXT_ACTION : lire #646, #213/#215, #395, #389.
+
+## 2027-01-02T04:25Z — Enrichissement matériel (8298019244)
+- Ajoutés (11) : `__MANDATE`, `__START_HERE`, `__COVERAGE_AUDIT` (suffixes natifs) ; `__COMMUNICATION_PROTOCOL`, `__IDENTIFIERS`, `__ENVIRONMENT`, `__REQUIREMENTS`, `__DEPENDENCIES`, `__TEST_PLAN`, `__RISKS` ; `__MESSAGE_ENVELOPE_V1.schema.json` (documentaire).
+- Modifiés : `__AGENTS` et `__CONTINUITY` (contenus déplacés, remplacés par renvois), `__DOCUMENT_AUTHORITIES`, `__SOURCE_OF_TRUTH`, `__CARTOGRAPHY`.
+- NEXT_ACTION : lire #646, #213/#215, #395, #389.

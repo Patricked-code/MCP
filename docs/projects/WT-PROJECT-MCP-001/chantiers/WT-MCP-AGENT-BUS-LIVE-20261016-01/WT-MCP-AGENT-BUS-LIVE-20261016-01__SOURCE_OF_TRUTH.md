@@ -14,6 +14,8 @@
 | Sessions / Task Queue / locks | Services MCP existants (`src/operationalMemory/*`) |
 
 ## Identifiants
+Détail et contrats candidats : `__IDENTIFIERS`.
+
 | Identifiant | État observé |
 |---|---|
 | CONTINUITY_ID `WT-MCP-AGENT-BUS-LIVE-20261016-01` | Historique (CP16). Non indexé : le résolveur lit `main` seulement (`src/tools/missionContinuity.ts` l.202) et ce dossier n'est que sur le LAB |
