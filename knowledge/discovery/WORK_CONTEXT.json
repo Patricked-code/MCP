@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "2f50df621e5a18f41f375d005bf57c62e1f18a73",
+  "sourceCommit": "c42c84ed5d04348746adbee14c85fbce6412742f",
   "pullRequests": [
     {
       "number": 85,
@@ -510,16 +510,36 @@
       "updatedAt": "2027-01-02T11:18:32Z",
       "base": "main",
       "draft": true
+    },
+    {
+      "number": 755,
+      "title": "docs(osint): corriger les entités §29 — reclassifier Correction et détailler 4 limitations",
+      "state": "open",
+      "head": "claude/great-ptolemy-evwq1b",
+      "headSha": "d5fb7f6831436c01bceadf85715649ac2b624a95",
+      "updatedAt": "2027-01-02T11:27:44Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 757,
+      "title": "feat(osint): relier les phases d'architecture au maillage",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "4c8117d37d85a90d46e5c6ba545dc711e1786135",
+      "updatedAt": "2027-01-02T11:27:30Z",
+      "base": "main",
+      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 53,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 33,
-    "observedAt": "2027-01-02T11:19:58Z"
+    "draftCount": 35,
+    "observedAt": "2027-01-02T11:26:57Z"
   }
 }
