@@ -170,3 +170,7 @@ Idempotence : le client fournit une clé d'idempotence ; le serveur associe (par
 | Session gouvernée | `sessionService.ts`, `agentIdentity` (déclaré) | une session de travail ; n'est pas un agent ; un agent peut en ouvrir plusieurs |
 | Participant du bus | attribué par le serveur | identité de messagerie, liée à une session par une liaison **explicite et révocable** (#399) ; peut survivre à la session |
 `client_id` ≠ participant unique ; session ≠ agent. Sources à réconcilier : #619 (UEW identités/sessions), #646/#647 (sessions autonomes ; #647 modifie `types.ts` et `sessionService.ts`). Q-E4 reste ouverte.
+
+### Q-E4 — #619 lue (2027-01-02T06:25Z)
+#619 (sous-chantier UEW `WT-UEW-IDENTITY-SESSION-20261227-01`, ouvert, investigation sans implémentation) a pour objet de **distinguer identité, transport, session gouvernée, continuité, agent, workspace, exécution et bus** ; elle cite #313 et doit réconcilier l'IAM `WT-IAM-20261205-01`, PR #518, OAuth #207, #430, CUG/GRT, #606. Inventaire rapporté par #619 : 41 sessions (30 CLOSED, 11 EXPIRED, 0 ACTIVE).
+Conséquence : **#619 est l'autorité candidate pour Q-E4**. Le bus ne définit pas sa propre identité : il consomme le principal stable que #619 établira et y ajoute seulement la liaison participant ↔ session. Coordination à demander sur #619 par son responsable ; aucune écriture de ce chantier sur #619.

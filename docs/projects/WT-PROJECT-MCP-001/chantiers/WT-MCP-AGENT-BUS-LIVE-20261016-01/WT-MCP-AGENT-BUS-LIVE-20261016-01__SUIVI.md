@@ -85,3 +85,4 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 
 ## 2027-01-02T06:20Z — Autorité DISCOVERY (8300498888)
 - `__DISCOVERIES` créé (13 fiches BL-DISC) ; liens ajoutés ; tableau décisionnel dans `__CURRENT_STATE` ; option A et identité précisées.
+- #619 lue : autorité candidate de Q-E4.
