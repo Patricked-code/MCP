@@ -51,6 +51,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | `assert.ok(expr)` sans message dans un mock dont l'erreur était capturée : Node 20 bloque dans `findColumn` / `parseExpressionAt` à 100 % CPU |
 | Source de preuve | PR [#655](https://github.com/Patricked-code/MCP/pull/655), CI run figée, mémoire `node20-assert-ok-hang-in-ci` |
 | Impact | Deux passages de CI annulés le 30 décembre 2026 après environ 15 minutes chacun ([52839685109](https://github.com/Patricked-code/MCP/actions/runs/52839685109), [52840942875](https://github.com/Patricked-code/MCP/actions/runs/52840942875)) |
+| Élément bloqué | [#655](https://github.com/Patricked-code/MCP/pull/655), deux passages de CI annulés |
 | Hypothèses documentées | Inconnu |
 | Cause établie | Le lecteur simulé du test refusait le nouveau document INTENTIONS. L’assertion sans message échouait, et Node 20 tournait sans fin en construisant le message |
 | Tentatives de résolution | Reproduction locale en Node 20 |
@@ -276,6 +277,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | `INDEX_DIGEST_INVALID` |
 | Source de preuve | [8085803635](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8085803635), [8102838851](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8102838851) |
 | Impact | Connaissance publiée en retard de 42 commits sur `main` |
+| Élément bloqué | `.github/workflows/mcp-knowledge-publication.yml`, étape `generate` |
 | Hypothèses documentées | Inconnu |
 | Cause établie | La condition confondait la limite de 8 Mio et l’empreinte |
 | Tentatives de résolution | Test en échec d’abord, puis compaction sans perte |
@@ -326,6 +328,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | curl 60 : certificat expiré |
 | Source de preuve | [8165500266](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8165500266) |
 | Impact | Production de #636 non prouvée ce jour-là, connexions MCP refusées |
+| Élément bloqué | [#636](https://github.com/Patricked-code/MCP/pull/636), déploiement arrêté puis réussi |
 | Hypothèses documentées | Déduit : renouvellement non automatique. Les deux expirations sont séparées de 90 jours, durée courante d’un certificat. À vérifier par l’administration |
 | Cause établie | Certificat expiré. Raison du non-renouvellement inconnue |
 | Tentatives de résolution | Inconnu |
@@ -401,6 +404,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | `DOCUMENTARY_CLOSURE_BLOCKED` |
 | Source de preuve | [8132053515](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8132053515), [8237596653](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8237596653), [53027146143](https://github.com/Patricked-code/MCP/actions/runs/53027146143) |
 | Impact | Clôture automatique indisponible |
+| Élément bloqué | `.github/workflows/mcp-deploy.yml`, job `documentary-closure` seulement |
 | Hypothèses documentées | Inconnu |
 | Cause établie | 20 obligations de trois autres chantiers, aucune OSINT. Le workflow exige aussi un état ATTESTED que le script ne produit pas |
 | Tentatives de résolution | Lecture du rapport |
@@ -451,6 +455,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Erreur constatée | Carte Mermaid refusée : `FAILED` au lieu de `OK` |
 | Source de preuve | Job `validate-knowledge` sur le commit 09a10ab4, [#723](https://github.com/Patricked-code/MCP/pull/723) |
 | Impact | Contrôle rouge pour toute PR testée entre la publication de [#721](https://github.com/Patricked-code/MCP/pull/721) et la fusion de [#723](https://github.com/Patricked-code/MCP/pull/723). Publication et production non touchées |
+| Élément bloqué | [#723](https://github.com/Patricked-code/MCP/pull/723), contrôle `validate-knowledge` |
 | Hypothèses documentées | Inconnu |
 | Cause établie | Le test retire les checkpoints du journal sans retirer les validations qui en dépendent. Ces validations existent dans le registre depuis #721 |
 | Tentatives de résolution | Reproduction locale après récupération de la publication courante |

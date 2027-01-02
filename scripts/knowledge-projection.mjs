@@ -271,7 +271,22 @@ export function linkDeliveries(exp,prs){
   const deliveries=prs.filter(p=>Number.isSafeInteger(p?.number)&&p.merged_at&&SHA.test(p.merge_commit_sha)&&typeof p.title==='string'&&
     (/#529(?!\d)|\bosint\b/i.test(p.title)||p.title.includes(root))).sort((x,y)=>x.number-y.number)
     .map(p=>({pr:p.number,mergeCommit:p.merge_commit_sha,url:'https://github.com/'+REPO+'/pull/'+p.number,basis:'MERGED_TITLE_REFERENCE'}));
+  const known=new Map((continuity.deliveries??[]).map(d=>[d.pr,d.reviews]));
+  for(const d of deliveries)if(known.get(d.pr))d.reviews=known.get(d.pr);
   if(deliveries.length)continuity.deliveries=deliveries;
+}
+// Reviews are read once per merged pull request: a review added later is not seen. No login, no text.
+export async function linkReviews(exp,fetchReviews){
+  const c=exp?.framework?.continuity;if(!c||exp.framework.authorityIssue!==529)return;
+  for(const d of c.deliveries??[])if(!d.reviews)d.reviews=(await fetchReviews(d.pr)).filter(r=>Number.isSafeInteger(r?.id)&&/^[A-Z_]+$/.test(r.state)&&r.state!=='PENDING')
+    .map(r=>({id:r.id,state:r.state,authorType:r.user?.type==='Bot'?'Bot':'User',submittedAt:r.submitted_at,commit:SHA.test(r.commit_id)?r.commit_id:null}));
+}
+// Earlier publications only: the one being written has no commit yet and appears at the next run.
+export function linkPublications(exp,commits){
+  const c=exp?.framework?.continuity;if(!c||exp.framework.authorityIssue!==529||!Array.isArray(commits))return;
+  const publications=commits.flatMap(x=>{const source=/^docs\(knowledge\): refresh verified source ([a-f0-9]{40})$/.exec(x?.commit?.message??'')?.[1];
+    return source&&SHA.test(x.sha)?[{commit:x.sha,sourceCommit:source,publishedAt:x.commit.committer?.date??null}]:[];}).reverse();
+  if(publications.length)c.publications=publications;
 }
 export const TECHNICAL_SNAPSHOT_NOTICE='> Relevé du 17 décembre 2026, commit `63b4dcbcda83471a1e1a0d036734194dc72acb13`, non actualisé. Valeurs courantes : `node knowledge/discovery/query.mjs mesh --summary`.\n\n';
 // Refresh the register views inside the guide. Written text stays; a missing section leaves the guide untouched.
@@ -635,7 +650,7 @@ async function publish(output){
   const readmeBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/README.md');
   // Enrich EXPERIENCE_PATHS if present in the existing tree
   const expBlob=prevTree.tree?.find(e=>e.path==='knowledge/discovery/EXPERIENCE_PATHS.json');
-  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);const journal=await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;});linkJournalCheckpoints(enriched,journal);linkDiscovery(enriched);linkOwnerDecisions(enriched,journal);linkLaterControls(enriched);linkDecisionDates(enriched);try{linkIncidents(enriched,git(['show',expected+':'+INCIDENT_SOURCE]));}catch(e){console.error('INCIDENTS_NOT_REFRESHED',e.message);}linkDeliveries(enriched,await list('/pulls?state=closed&sort=created&direction=asc',p=>p.number).catch(e=>{console.error('OSINT_DELIVERIES_UNAVAILABLE',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
+  if(expBlob&&SHA.test(expBlob.sha)){try{const raw=await api('/git/blobs/'+expBlob.sha);if(raw.content){const decoded=Buffer.from(raw.content,'base64').toString('utf8');const parsed=JSON.parse(decoded);const enriched=enrichExperienceLots(parsed);linkMaintenance(enriched);applyCp073(enriched,expBlob.sha);const journal=await list('/issues/529/comments',c=>c.id).catch(e=>{console.error('OSINT_JOURNAL_UNAVAILABLE',e.message);return null;});linkJournalCheckpoints(enriched,journal);linkDiscovery(enriched);linkOwnerDecisions(enriched,journal);linkLaterControls(enriched);linkDecisionDates(enriched);try{linkIncidents(enriched,git(['show',expected+':'+INCIDENT_SOURCE]));}catch(e){console.error('INCIDENTS_NOT_REFRESHED',e.message);}linkDeliveries(enriched,await list('/pulls?state=closed&sort=created&direction=asc',p=>p.number).catch(e=>{console.error('OSINT_DELIVERIES_UNAVAILABLE',e.message);return null;}));await linkReviews(enriched,n=>list('/pulls/'+n+'/reviews',r=>r.id)).catch(e=>console.error('REVIEWS_NOT_REFRESHED',e.message));linkPublications(enriched,await list('/commits?sha='+BRANCH+'&path=knowledge/CURRENT_STATE.json',c=>c.sha).catch(e=>{console.error('PUBLICATIONS_NOT_REFRESHED',e.message);return null;}));const si=out['SOURCE_INDEX.json']?JSON.parse(out['SOURCE_INDEX.json']):null;if(si)enrichMethodPaths(enriched,si);if(enriched.framework?.identityAndTracking?.lotEnrichmentPerformed||enriched.methodPathEnrichmentPerformed){enriched.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(enriched,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(enriched);}else if(parsed.sourceCommit!==manifest.sourceCommit){parsed.sourceCommit=manifest.sourceCommit;rewriteSourceUrls(parsed,manifest.sourceCommit);out['discovery/EXPERIENCE_PATHS.json']=json(parsed);}}}catch(e){if(e.message?.startsWith('OSINT_'))throw e;console.error('EXPERIENCE_ENRICHMENT_FAILED',e.message||'UNKNOWN');}}
   else{console.error('EXPERIENCE_BLOB_ABSENT_OR_INVALID sha='+(expBlob?.sha??'none'));}
   const mermaidResult=renderOsintMermaid(out['discovery/EXPERIENCE_PATHS.json']);
   if(mermaidResult.status==='OK')out['discovery/OSINT_RELATIONS.mmd']=mermaidResult.mermaid;
