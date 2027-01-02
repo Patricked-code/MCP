@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "WT-MCP-AGENT-BUS-LIVE-20261016-01/experiment-record-v1",
+  "title": "Fiche d'expérimentation documentaire (candidat, LOT 1)",
+  "description": "Objet structuré décrivant une capacité expérimentale. Le Markdown référencé reste la source normative ; ce JSON est un contrat de données validable. Il n'accorde aucune permission et n'est pas un registre runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "recordId", "recordVersion", "chantierId", "title", "status", "certification", "grantsPermission", "normativeSource", "evidence", "limits", "nextAction"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "recordId": {"type": "string", "pattern": "^BL-EXP-[0-9]{3}$"},
+    "recordVersion": {"type": "integer", "minimum": 1},
+    "supersedes": {"type": ["integer", "null"]},
+    "chantierId": {"const": "WT-MCP-AGENT-BUS-LIVE-20261016-01"},
+    "title": {"type": "string", "maxLength": 200},
+    "status": {"enum": ["PROPOSED", "EXPERIMENTAL", "PROVEN_EXPERIMENTAL", "ABANDONED"]},
+    "certification": {"const": "NOT_CERTIFIED"},
+    "grantsPermission": {"const": false},
+    "normativeSource": {
+      "type": "object", "additionalProperties": false, "required": ["path", "heading"],
+      "properties": {"path": {"type": "string", "pattern": "^WT-MCP-AGENT-BUS-LIVE-20261016-01__[A-Z0-9_]+\\.md$"}, "heading": {"type": "string"}}
+    },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "ref", "observedAt"],
+        "properties": {
+          "kind": {"enum": ["github_issue_comment", "github_pr_comment", "session_event", "commit"]},
+          "ref": {"type": "string"},
+          "observedAt": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "limits": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "nextAction": {"type": "string", "maxLength": 300}
+  }
+}

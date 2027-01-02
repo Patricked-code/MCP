@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "WT-MCP-AGENT-BUS-LIVE-20261016-01/message-envelope-v1",
+  "title": "Bus Live — métadonnées d'événement journalisé, enveloppe v1 (DOCUMENTAIRE, CANDIDAT)",
+  "description": "Candidat BUS-01, non implémenté et non validé. Respecte la contrainte du journal existant : au plus 16 clés scalaires. Le contenu n'est jamais inclus, seulement référencé. Ce fichier n'est pas un registre runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "maxProperties": 16,
+  "required": ["envelopeVersion", "messageId", "flowId", "messageType", "senderParticipantId", "recipientScope", "correlationId", "payloadRef", "payloadDigest", "classification"],
+  "properties": {
+    "envelopeVersion": {"const": 1},
+    "messageId": {"type": "string", "format": "uuid", "description": "Attribué par le serveur"},
+    "flowId": {"type": "string", "maxLength": 128, "description": "Attribué nativement ; jamais imposé par le client"},
+    "messageType": {"enum": ["instruction", "question", "answer", "decision", "proposal", "checkpoint", "evidence", "incident", "handoff", "event"]},
+    "senderParticipantId": {"type": "string", "maxLength": 128, "description": "Déduit de l'identité authentifiée"},
+    "recipientScope": {"enum": ["participant", "flow", "role"]},
+    "recipientRef": {"type": "string", "maxLength": 128},
+    "correlationId": {"type": "string", "maxLength": 128},
+    "causationId": {"type": ["string", "null"], "format": "uuid"},
+    "payloadRef": {"type": "string", "maxLength": 512},
+    "payloadDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "classification": {"enum": ["public", "internal", "confidential"]},
+    "ackStage": {"enum": ["received", "read", "processed", "verified"]}
+  }
+}
