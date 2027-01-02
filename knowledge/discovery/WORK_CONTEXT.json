@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "f9efe9a51490136b3c25121cbfca3a206522b94d",
+  "sourceCommit": "4df485f284826ade71c0e34425560ae09899c1fe",
   "pullRequests": [
     {
       "number": 85,
@@ -506,10 +506,10 @@
       "title": "feat(ailm): mesurer les journaux hors conteneurs",
       "state": "open",
       "head": "claude/ailm-host-logs-179888827420504",
-      "headSha": "bddb21553a3efc678b3fab28f981a5d8ee222de1",
-      "updatedAt": "2027-01-02T11:29:18Z",
+      "headSha": "7686892f612db9ec2e5c957dcb3889aa3918627c",
+      "updatedAt": "2027-01-02T11:39:13Z",
       "base": "main",
-      "draft": true
+      "draft": false
     },
     {
       "number": 755,
@@ -520,26 +520,16 @@
       "updatedAt": "2027-01-02T11:31:25Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 759,
-      "title": "feat(osint): relier les checkpoints à la session qu'ils déclarent",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "931b600747b4eea36b96f3871954218ce2ef2a1a",
-      "updatedAt": "2027-01-02T11:38:10Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 53,
+    "openPullRequests": 52,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 35,
-    "observedAt": "2027-01-02T11:38:04Z"
+    "draftCount": 33,
+    "observedAt": "2027-01-02T11:41:17Z"
   }
 }
