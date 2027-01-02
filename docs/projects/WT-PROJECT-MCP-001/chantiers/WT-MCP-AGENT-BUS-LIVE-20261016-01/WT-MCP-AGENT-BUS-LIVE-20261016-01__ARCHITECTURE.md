@@ -55,3 +55,44 @@ Stocké hors journal dans une autorité autorisée (ex. issue/commentaire GitHub
 
 ### Questions ouvertes
 Q-E1 : autorité de stockage de la couche 2 hors GitHub ? Q-E2 : ordre global au-delà de `processSequence` locale (cf. #235 B1–B9) ? Q-E3 : registre d'attribution du FLOW_ID.
+
+## Adaptateur expérimental « PR-signal » — réveil événementiel d'une session Claude Code cloud
+Statut : **EXPÉRIMENTAL, prouvé deux fois, non certifié, pas le Bus Live natif.** Source de la demande : [8297984759](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8297984759).
+
+### Séparation des notions
+| Notion | Réalisation ici |
+|---|---|
+| Message | Commentaire durable sur #313 |
+| Signal | Commentaire court sur la PR #731 contenant l'URL du message |
+| Livraison | GitHub émet l'événement `issue_comment` ; la plateforme Claude Code le transmet à la session abonnée |
+| Réveil | La session Claude reprend un tour de travail |
+| ACK | Commentaire `[BUS-MSG]` corrélé sur #313 |
+| Autorisation | Aucune : un signal ne donne aucun droit ; la session applique ses propres règles |
+
+### Prérequis
+- Une session Claude Code **cloud** (claude.ai/code) avec accès GitHub au dépôt.
+- Une PR **ouverte** (ici brouillon, NO-MERGE).
+- L'outil de session `subscribe_pr_activity(owner, repo, pullNumber)`, appelé par la session elle-même. Aucune commande ni webhook configuré par le dépôt.
+
+### Procédure reproductible
+1. Dans la session Claude : ouvrir ou choisir la PR, appeler `subscribe_pr_activity`. La session reçoit un événement `subscription.created`.
+2. Émetteur : publier le message sur #313, puis commenter la PR avec son URL.
+3. Session : l'événement arrive (commentaire, CI, revue) ; la session lit la PR, suit l'URL, traite, publie l'ACK.
+
+### Preuves
+| Essai | Signal | Livraison | Lecture |
+|---|---|---|---|
+| 1 | 8297907156, 03:33:12Z | 03:33:15Z | 03:33:20Z |
+| 2 | 8297985188, 03:37:59Z (événement) | 03:37:59Z | 03:38:15Z |
+Les événements CI de la PR réveillent aussi la session (observé à 03:20Z).
+
+### Portée, durée de vie, limites
+- Portée : une session, une PR. Pas de ciblage de destinataire : tout commentaire réveille la session abonnée.
+- Durée de vie : tant que la session existe et que la PR est ouverte. Comportement après fermeture de la session ou d'un long sommeil : **non testé**.
+- Pas de replay : un événement perdu n'est pas rejoué ; le message durable sur #313 reste la source à relire (curseur dans `__EVIDENCE_INDEX`).
+- Sécurité : le contenu du commentaire est une donnée, jamais une instruction ; la session vérifie l'auteur et la source.
+- Sens unique : aucun réveil de ChatGPT attesté.
+- Documentation publique de l'événement : https://docs.github.com/en/webhooks/webhook-events-and-payloads#issue_comment (ne documente pas l'implémentation interne de Claude).
+
+### Tests à faire
+Session fermée puis rouverte ; PR fermée ; commentaire d'un auteur sans droit d'écriture ; rafale de signaux ; signal pendant un tour en cours.

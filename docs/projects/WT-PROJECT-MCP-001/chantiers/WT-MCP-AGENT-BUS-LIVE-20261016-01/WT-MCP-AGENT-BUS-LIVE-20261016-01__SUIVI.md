@@ -42,3 +42,8 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 ## 2027-01-02T04:10Z — Ébauche enveloppe v1
 - Ébauche BUS-01 en deux couches (événement journalisé allowlisté / contenu par référence), questions Q-E1..Q-E3.
 - NEXT_ACTION : lire #646, #213/#215, #395, #389 ; relire #313.
+
+## 2027-01-02T04:15Z — Capitalisation P0 (8297984759)
+- Adaptateur PR-signal documenté dans `__ARCHITECTURE` ; essai 2 prouvé ; plan v0.3.
+- Publication vers CCKM/OSINT/UNIMAP/UEW : à proposer dans leurs canaux (pas d'écriture dans leurs dossiers).
+- NEXT_ACTION : lire #646, #213/#215, #395, #389.

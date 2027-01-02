@@ -37,3 +37,4 @@
 
 ## Sources pertinentes par titre restant à lire (extrait)
 #44, #49, #59, #154, #213, #215, #222, #231, #329, #346, #373, #381, #385, #389, #395, #399, #413, #445, #513, #580, #604, #619, #684.
+| P0-2 essai 2 | Signal 8297985188 → livraison 03:37:59Z → lecture 03:38:15Z. Procédure dans `__ARCHITECTURE` (adaptateur PR-signal). |

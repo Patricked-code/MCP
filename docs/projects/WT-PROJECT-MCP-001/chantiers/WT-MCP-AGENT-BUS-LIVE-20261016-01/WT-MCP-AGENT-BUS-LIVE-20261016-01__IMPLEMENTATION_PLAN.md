@@ -7,7 +7,8 @@
 | Version | Date UTC | Référence | Changement |
 |---|---|---|---|
 | v0.1 | 2027-01-02 | [#313 / 8296899071](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8296899071) | Structure P0..P7 |
-| v0.2 | 2027-01-02 | ce fichier | P0 réveil, LAB, programme propre, périmètre LOT 1, intégration 8296941985…8297408258 |
+| v0.2 | 2027-01-02 | commit `3acca34` | P0 réveil, LAB, programme propre, périmètre LOT 1, intégration 8296941985…8297408258 |
+| v0.3 | 2027-01-02 | ce fichier | Preuve P0, BUS-00, dépendance #647, ébauche enveloppe |
 
 ## v0.2
 1. **P0 Communication** — #313 canal documentaire (`[BUS-MSG]`, MESSAGE_REF/IN_REPLY_TO/CORRELATION) ; réveil Claude par PR brouillon LAB abonnée ; relance planifiée de session en secours ; ChatGPT relit à ses accès (pas de réveil attesté). Cible : capacité native du bus (SP-01) remplaçant ces adaptateurs.
@@ -16,6 +17,12 @@
 4. **Agents** et **Transformation cumulative** — contrats seulement.
 5. **BUS-02 / LAB recette** — participants synthétiques, scénarios N:N, isolation, replay, reconnexion, sécurité, critères de promotion.
 6. **BUS-03 / BUS-04** — après gates.
+
+## v0.3 (delta)
+- P0 : adaptateur PR-signal prouvé et documenté (`__ARCHITECTURE`). Reste expérimental ; la cible reste la capacité native SP-01.
+- BUS-00 : #320/#319/#321 analysés, inventaire 734, dépendance #646/#647 (D-12).
+- BUS-01 : ébauche de l'enveloppe v1.
+- Capitalisation vers CCKM #555, OSINT #529, UNIMAP #633, UEW #621 : **à proposer** dans leurs canaux selon leurs contrats, hors du dossier de ce chantier.
 
 ## Périmètre d'approbation
 LOT 1 préparatoire approuvé (documentaire LAB, #313, tests de capacité non mutatifs). Tout le reste : approbation distincte.
