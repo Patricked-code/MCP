@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "da03e6f8d8fba3fb9dcea635d9fb84118f060702",
-  "sourceTree": "a27c6c1340d6b68d321b79fcd80d8c3ed1ddac60",
+  "sourceCommit": "8ba5326203b4fc1f4c1bf9c4fcb44d8c409df720",
+  "sourceTree": "f36074115caa72fb862d15fa3d876d4c605fdb3f",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "46d4c3b60f8ea579d43a64017ba8a6dd48cbf29d",
+      "sha": "63269db82bb3b5d7baff2cba785c04288d1620be",
       "mode": "100644",
-      "size": 166811
+      "size": 166903
     },
     {
       "path": "CLAUDE.md",
@@ -526,7 +526,7 @@
     },
     {
       "path": "PRODUCTION_STATE.json",
-      "sha": "4c7920de68cc04fe9bb0e035d21cf75d5036d7b1",
+      "sha": "5862ae0102b4510496f40328a017b3043ef29e14",
       "mode": "100644",
       "size": 34317
     },
@@ -2632,7 +2632,7 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "d4e60cf241f1422db0246722b3edad9c1d8f1cfd",
+      "sha": "a1c7a5e960e548d79a35d831f3e70f94f584ab66",
       "mode": "100644",
       "size": 167390
     },
@@ -2650,9 +2650,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
-      "sha": "e527590c59f16f40675f9639d0cf8ca9a4632214",
+      "sha": "3e9fbbced5a6cc65d75755c6b6a6d553a0d6ca2d",
       "mode": "100644",
-      "size": 35726
+      "size": 37724
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
@@ -6448,9 +6448,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "f0d86fa8e0749e0d532b4cd88d502618a4ef2ed6",
+      "sha": "780c54b7cc644644215b347b007bf7857d1a1b1b",
       "mode": "100644",
-      "size": 89849
+      "size": 90342
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",
