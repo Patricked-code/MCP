@@ -81,6 +81,16 @@ test('AILM reports deleted files still open per host for audit and survives thei
   assert.ok(!JSON.stringify(x).includes('AILM_FIXTURE_CONFIDENTIAL_ERROR_86'));
 });
 
+test('AILM reports host logs per host for audit and survives their failure',async()=>{
+  const run=createInfrastructureLifecycleService(observed,async()=>null,()=>1000,...Array<undefined>(12),async host=>{
+    if(host==='s2')throw Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_88');
+    return {status:'OBSERVED',observedAtMs:1,families:[],notFound:[],allocatedBytes:0,rotationModified:false,deletionAllowed:false,writesPerformed:false};
+  });
+  const x=await run('all','audit');
+  assert.deepEqual(x.observations.map(o=>[o.host,o.hostLogs?.status]),[['s1','OBSERVED'],['s2','UNVERIFIED']]);
+  assert.ok(!JSON.stringify(x).includes('AILM_FIXTURE_CONFIDENTIAL_ERROR_88'));
+});
+
 test('AILM reports Docker storage per host for audit and survives its failure',async()=>{
   const seen:string[]=[];
   const run=createInfrastructureLifecycleService(observed,async()=>null,()=>1000,undefined,undefined,undefined,undefined,undefined,async host=>{

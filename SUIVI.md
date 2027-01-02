@@ -13,7 +13,8 @@
 - `backupCoverage` relie chaque volume et base au mécanisme qui le nomme, « inconnu » par défaut : déployé par #733 (`80832909`), observé sur S1 et S2.
 - `containerLogs` mesure les journaux des conteneurs et signale ceux sans limite : déployé par #735 (`712a306b`), observé sur S1 et S2.
 - `copyReceipts` compte les reçus écrits par les sauvegardes automatiques de S2 : déployé par #738 (`20050915`), observé.
-- `deletedFiles` mesure les fichiers supprimés encore ouverts : candidat, éprouvé sur de vrais fichiers, non déployé.
+- `deletedFiles` mesure les fichiers supprimés encore ouverts : déployé par #745 (`2435564d`), observé sur S1 et S2.
+- `hostLogs` mesure les journaux hors conteneurs, par famille : candidat, éprouvé en environnement isolé, non déployé.
 - Conservation de S1 qualifiée : deux sauvegardes complètes tiennent dans l'espace libre ; décision du propriétaire, réglage inchangé.
 - **NEXT_ACTION** : contrôler les passages automatiques de S2 du 02/01/2027 ; capacité Freebox et scripts candidats attendent leur configuration privée.
 

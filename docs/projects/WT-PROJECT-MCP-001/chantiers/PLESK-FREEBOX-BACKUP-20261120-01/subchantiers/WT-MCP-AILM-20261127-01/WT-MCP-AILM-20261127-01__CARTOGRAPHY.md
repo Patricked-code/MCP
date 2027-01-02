@@ -14,6 +14,7 @@
 | `src/infrastructureLifecycle/scriptRevision.ts`, `scriptValidation.ts`, `scriptCatalog.ts` | Révision, syntaxe, catalogue | 05 |
 | `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts, répartition par mois | 01 |
 | `src/infrastructureLifecycle/deletedFiles.ts` | Fichiers supprimés encore ouverts, par processus | 01 |
+| `src/infrastructureLifecycle/hostLogs.ts` | Journaux du système, de Plesk, des sites, de PM2 et de MySQL | 01 |
 | `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
 | `src/infrastructureLifecycle/dataStores.ts` | Volumes Docker et moteurs de bases par projet, nombre de bases Plesk | 01 |
 | `src/infrastructureLifecycle/backupCoverage.ts` | Lien entre chaque volume ou base et le mécanisme qui le nomme, « inconnu » par défaut | 01 |
@@ -35,8 +36,8 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
 | Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé), reçus écrits par leurs scripts (`copyReceipts`, observé) | Relecture indépendante des copies et restauration |
 | PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07, 08 | Aucun module AILM ; scripts préparés hors dépôt, non admis | Observation, raccordement aux mécanismes existants, restauration |
-| Journaux : mesurer leur croissance, poser une rotation sans perdre d'incident | 01, 04, 09 | `containerLogs` : conteneurs Docker, limite comprise (observé) | Journaux du système, des applications et des bases ; politique de rotation validée par le propriétaire |
-| Fichiers supprimés encore ouverts, qui occupent le disque sans apparaître | 01, 03 | `deletedFiles` (candidat) | Fichiers seulement projetés en mémoire ; libération par redémarrage gouverné |
+| Journaux : mesurer leur croissance, poser une rotation sans perdre d'incident | 01, 04, 09 | `containerLogs` : conteneurs Docker, limite comprise (observé) ; `hostLogs` : système, Plesk, sites, PM2 et MySQL (candidat) | Journaux PostgreSQL ; politique de rotation validée par le propriétaire |
+| Fichiers supprimés encore ouverts, qui occupent le disque sans apparaître | 01, 03 | `deletedFiles` (observé) | Fichiers seulement projetés en mémoire ; libération par redémarrage gouverné |
 | Objectifs de perte et de délai de reprise, par ressource critique | 04, 08 | Rien | Décision du propriétaire, puis contrôle |
 | Récupération des clés de chiffrement sans dépendre des serveurs | 07, 08 | Rien | Procédure privée, à éprouver |
 | Simulation de capacité avant une migration ou un gros transfert | 02, 07 | Contrôle d'espace libre du déploiement (D09) | Budget par opération : source, relais, destination |

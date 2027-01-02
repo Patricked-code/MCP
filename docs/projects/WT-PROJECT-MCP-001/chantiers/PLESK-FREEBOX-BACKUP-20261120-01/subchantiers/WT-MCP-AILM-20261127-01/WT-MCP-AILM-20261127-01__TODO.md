@@ -18,7 +18,8 @@ Liste de travail ordonnée ; elle ne remplace pas la file de tâches.
 - [x] AILM-01 : relier chaque base et volume à son mécanisme de sauvegarde (`backupCoverage`, #733, 02/01/2027).
 - [x] AILM-01 : mesurer les journaux des conteneurs et signaler ceux sans limite (`containerLogs`, #735, 02/01/2027).
 - [x] AILM-01 : compter les reçus laissés par les sauvegardes automatiques de S2 (`copyReceipts`, #738, 02/01/2027).
-- [ ] AILM-01 : repérer les fichiers supprimés encore ouverts, en lecture seule (`deletedFiles`, candidat) ; à déployer et observer.
+- [x] AILM-01 : repérer les fichiers supprimés encore ouverts, en lecture seule (`deletedFiles`, #745, 02/01/2027).
+- [ ] AILM-01 : mesurer les journaux du système, de Plesk, des sites, de PM2 et de MySQL (`hostLogs`, candidat) ; à déployer et observer.
 - [ ] AILM-07 : comparer la programmation Plesk à la cadence voulue par le propriétaire, sans la modifier.
 - [ ] AILM-01 : mesurer la capacité Freebox (configuration privée attendue).
 - [ ] AILM-04 : plan de rétention des images de déploiement, refus par défaut, sans suppression.

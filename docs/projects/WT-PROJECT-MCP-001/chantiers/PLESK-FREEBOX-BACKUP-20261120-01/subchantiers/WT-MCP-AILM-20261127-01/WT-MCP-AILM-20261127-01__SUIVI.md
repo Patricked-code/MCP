@@ -226,9 +226,17 @@ Analyse en lecture seule ; aucun réglage modifié.
 ## Fichiers supprimés encore ouverts — 02/01/2027
 
 - **Besoin** : un fichier supprimé garde sa place sur le disque tant qu'un processus le tient ouvert. Aucune liste de dossier ne le montre.
-- **Candidat** : `deletedFiles`, ajouté à l'audit de chaque hôte. Il donne par processus le nombre de fichiers et la place occupée.
+- **Déployé** par [#745](https://github.com/Patricked-code/MCP/pull/745) (`2435564d`), observé sur S1 et S2 le 02/01/2027 à 11:07 UTC : `deletedFiles`, ajouté à l'audit de chaque hôte. Il donne par processus le nombre de fichiers et la place occupée.
 - **Limites** : un fichier est compté une fois, au premier processus trouvé. Les fichiers en mémoire sont écartés ; un système de fichiers inconnu est compté à part. Un fichier projeté en mémoire sans descripteur ouvert n'est pas vu. Un seul accès refusé rend la réponse `UNVERIFIED`, pour ne jamais afficher un faux zéro.
 - **Confidentialité** : ni chemin, ni nom de fichier, ni contenu ne sort du serveur ; d'un processus, seul le premier mot du nom est donné. Aucun processus n'est arrêté ni redémarré.
 - **Éprouvé** avec de vrais fichiers supprimés, sous bash et dash, avec et sans droits complets.
 
-NEXT_ACTION: AILM-01 — déployer et observer `deletedFiles`, contrôler le passage de la sauvegarde des volumes de S2 du 02/01/2027, puis mesurer la capacité Freebox quand sa configuration privée existe : AILM-02, 03 et 07 en dépendent. En parallèle : AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Journaux hors conteneurs — 02/01/2027
+
+- **Besoin** : `containerLogs` ne voit que Docker. Les journaux du système, de Plesk, des sites, de PM2 et de MySQL grossissent aussi.
+- **Candidat** : `hostLogs`, ajouté à l'audit de chaque hôte. Il donne par famille le nombre de fichiers, la place occupée et la taille du plus gros.
+- **Limites** : seuls les dossiers habituels de chaque famille sont lus ; `notFound` liste les familles sans dossier. Un fichier est compté une fois. Un dossier du système déplacé par un lien est lu ; un dossier de site ou de PM2 lié est ignoré. Un journal système gardé en mémoire n'est pas compté. Les journaux PostgreSQL ne sont pas mesurés. Une erreur ou un délai dépassé rend la réponse `UNVERIFIED`.
+- **Confidentialité** : ni chemin, ni nom de site, ni contenu ne sort du serveur. Aucune rotation n'est modifiée.
+- **Éprouvé** sur une arborescence isolée, sous bash et dash, avec et sans droits complets.
+
+NEXT_ACTION: AILM-01 — déployer et observer `hostLogs`, puis mesurer la capacité Freebox quand sa configuration privée existe : AILM-02, 03 et 07 en dépendent. En parallèle : AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
