@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,linkNextAction,NEXT_ACTION_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {readFileSync} from 'node:fs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkReviews,linkPublications,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
@@ -1207,6 +1207,7 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     writeFileSync(join(dir,'knowledge/discovery/query.mjs'),js);
     const q=await import(pathToFileURL(join(dir,'knowledge/discovery/query.mjs'))),exp=currentExperience();linkOwnerDecisions(exp,ownerActs);
     linkIncidents(exp,readFileSync(INCIDENT_SOURCE,'utf8'));const incidents=exp.framework.identityAndTracking.relationalModel.meshContract.incidents;
+    linkNextAction(exp,readFileSync(NEXT_ACTION_SOURCE,'utf8'));
     const wanted=exp.framework.identityAndTracking.relationalModel.decisions.flatMap(d=>d.goalIds.map(o=>d.id+'>'+o)).sort();
     const mesh=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{});
     assert.ok(wanted.length>=61);
@@ -1222,6 +1223,11 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.ok(flow('debloque').includes('PR-613>SOURCE:.github/workflows/mcp-knowledge-publication.yml'));
     assert.ok(flow('debloque').every(e=>e.split('>')[0]!==e.split('>')[1]),'a pull request never unblocks itself');
     assert.ok(mesh.nodes.filter(x=>x.id.startsWith('SOURCE:.github/workflows/')).every(x=>x.status==='EXACT_GIT_TREE_PATH'));
+    const corrected=incidents.filter(i=>i.correction);assert.ok(corrected.length>=15);
+    assert.equal(mesh.nodes.filter(x=>x.kind==='correction').length,corrected.length);
+    assert.deepEqual(flow('a_pour_correction'),corrected.map(i=>i.id+'>'+i.id.replace('-INC-','-FIX-')).sort());
+    assert.deepEqual(flow('realisee_par'),corrected.flatMap(i=>i.correctedByPrs.filter(indexed).map(n=>i.id.replace('-INC-','-FIX-')+'>PR-'+n)).sort());
+    assert.equal(mesh.nodes.filter(x=>x.kind==='next_action').length,1);assert.equal(flow('action_suivante').length,1);
     const c=exp.framework.continuity,source=c.deliveries[0].mergeCommit;
     c.deliveries[0].reviews=[{id:7,state:'APPROVED',authorType:'User',submittedAt:null,commit:source}];
     c.publications=[{commit:'d'.repeat(40),sourceCommit:source,publishedAt:null}];
@@ -1268,11 +1274,22 @@ test('OSINT #529: incidents are projected from their single authority',()=>{
   assert.equal(mesh.incidents.length,[...text.matchAll(/^### INC-\d{3} — /gm)].length);assert.ok(mesh.incidents.length>=16);
   assert.deepEqual(of('001').correctedByPrs,[655]);assert.deepEqual(of('012').correctedByPrs,[],'no correction is invented');
   assert.match(of('015').status,/^Ouvert/);assert.ok(mesh.incidents.every(i=>i.title&&i.status));
+  assert.match(of('001').correction.summary,/#655/);assert.doesNotMatch(JSON.stringify(mesh.incidents.map(i=>i.correction)),/\]\(|"Inconnu"/);
+  for(const n of ['012','015'])assert.equal(of(n).correction,undefined,'an unknown correction stays absent');
   linkIncidents(exp,null);linkIncidents(exp,'# no incident');assert.equal(JSON.stringify(exp),once);
   const block=text.slice(text.indexOf('### INC-001'),text.indexOf('### INC-002'));
   assert.throws(()=>linkIncidents(exp,block+block),/OSINT_INCIDENT_DUPLICATE/);
   assert.throws(()=>linkIncidents(exp,block.replace('| État actuel','| Autre')),/OSINT_INCIDENT_INCOMPLETE/);
   assert.equal(JSON.stringify(exp),once);linkIncidents(null,text);linkIncidents({},text);
+});
+
+test('OSINT #529: the next action is read from its single current line, never from an archived one',()=>{
+  const exp=currentExperience(),c=exp.framework.continuity,line='NEXT_ACTION_CURRENT: ';
+  linkNextAction(exp,'> Ancienne consigne archivée '+line+'old\n'+line+'Do [#1](https://x.test/1) now.\n');
+  assert.deepEqual(c.nextAction,{text:'Do #1 now.',evidence:NEXT_ACTION_SOURCE});const once=JSON.stringify(exp);
+  for(const text of ['nothing',line+'a\n'+line+'b\n'])assert.throws(()=>linkNextAction(exp,text),/OSINT_NEXT_ACTION_NOT_UNIQUE/);
+  linkNextAction(exp,null);linkNextAction({},line+'x');assert.equal(JSON.stringify(exp),once);
+  linkNextAction(exp,readFileSync(NEXT_ACTION_SOURCE,'utf8'));assert.ok(c.nextAction.text.length>20);
 });
 
 test('OSINT #529: every proposal and memory family has one stable identifier and names existing tables',()=>{
