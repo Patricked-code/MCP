@@ -296,12 +296,15 @@ const ownerDecisions=[
   ['27','8244948581','Partir de l\'identité et de la constitution du chantier, sans Rejoin comme moteur de découverte',['01','03']],
   ['28','8244969468','Regrouper les documents du chantier dans son dossier existant',['02','03']],
   ['29','8245894388','Constituer URHKD comme sous-chantier méthodologique d\'OSINT',['02','03']],
-  ['30','8245999726','Matérialiser les quatorze domaines de conservation d\'URHKD',['02','05']]
+  ['30','8245999726','Matérialiser les quatorze domaines de conservation d\'URHKD',['02','05']],
+  ['31','8298396349','Conserver les six propositions du 2 janvier comme complément, sans les tenir pour validées',['02','04']],
+  ['32','8298427150','Donner un identifiant canonique à chaque proposition, décision et famille de mémoire',['02','04']]
 ];
 const ownerInstructions=[
   ['19','23','00','Ne fermer #529 dans aucune livraison et signaler toute fermeture automatique.','#529 est ouverte après chaque livraison'],
   ['20','25','19','Rattacher chaque découverte à un lot existant avant de la déclarer terminée.','La découverte apparaît dans un travail ou une observation du registre'],
-  ['21','30','05','Produire et relire les quatorze livrables d\'URHKD dans son dossier.','TASKS donne un état et une preuve pour chaque domaine']
+  ['21','30','05','Produire et relire les quatorze livrables d\'URHKD dans son dossier.','TASKS donne un état et une preuve pour chaque domaine'],
+  ['22','32','16','Attribuer les identifiants selon la règle du registre, sans registre concurrent ni renumérotation.','DECISIONS donne un identifiant, un statut et une autorité à chaque proposition et famille']
 ];
 export function linkOwnerDecisions(exp,comments){
   const g=exp?.framework?.identityAndTracking?.relationalModel;

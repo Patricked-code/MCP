@@ -959,7 +959,7 @@ test('OSINT #529: the published reader suite passes on the next simulated public
     }
     const out=name=>join(dir,'knowledge/discovery',name),exp=currentExperience();
     linkMaintenance(exp);
-    linkOwnerDecisions(exp,ownerActs);assert.equal(exp.framework.identityAndTracking.relationalModel.decisions.filter(d=>ownerActs.some(c=>d.evidence.endsWith('-'+c.id))).length,12);
+    linkOwnerDecisions(exp,ownerActs);assert.equal(exp.framework.identityAndTracking.relationalModel.decisions.filter(d=>ownerActs.some(c=>d.evidence.endsWith('-'+c.id))).length,14);
     const map=renderOsintMermaid(JSON.stringify(exp));
     assert.equal(map.status,'OK');
     writeFileSync(out('EXPERIENCE_PATHS.json'),JSON.stringify(exp));
@@ -1160,14 +1160,14 @@ test('OSINT #529: the registry records its own discovery once, and only with its
   assert.equal(mine().length,0);linkDiscovery(null);linkDiscovery({});
 });
 
-const ownerActs=[7875147508,7875334647,7875982946,7935198272,7937038727,7942359195,8109562750,8228531789,8244948581,8244969468,8245894388,8245999726]
+const ownerActs=[7875147508,7875334647,7875982946,7935198272,7937038727,7942359195,8109562750,8228531789,8244948581,8244969468,8245894388,8245999726,8298396349,8298427150]
   .map(id=>({...journalComment(id,'Décision'),created_at:'2026-12-31T00:00:00Z'}));
 test('OSINT #529: later owner decisions join the registry without touching earlier ones',()=>{
   const exp=currentExperience(),g=exp.framework.identityAndTracking.relationalModel;
-  const late=x=>/-(DEC-(19|2\d|30)|REQ-(19|2[01]))$/.test(x.id),early=()=>JSON.stringify([g.decisions,g.instructions].map(l=>l.filter(x=>!late(x))));
+  const late=x=>/-(DEC-(19|2\d|3[0-2])|REQ-(19|2[0-2]))$/.test(x.id),early=()=>JSON.stringify([g.decisions,g.instructions].map(l=>l.filter(x=>!late(x))));
   const before=early();linkOwnerDecisions(exp,ownerActs);const once=JSON.stringify(exp);linkOwnerDecisions(exp,ownerActs);
   assert.equal(JSON.stringify(exp),once);assert.equal(early(),before);
-  assert.equal(g.decisions.filter(late).length,12);assert.equal(g.instructions.filter(late).length,3);
+  assert.equal(g.decisions.filter(late).length,14);assert.equal(g.instructions.filter(late).length,4);
   const ids=l=>new Set(l.map(x=>x.id)),goals=ids(g.objectives),lots=ids(exp.framework.identityAndTracking.logicalLots),acts=ids(g.decisions);
   for(const d of g.decisions.filter(late)){assert.ok(d.goalIds.every(x=>goals.has(x)),d.id);assert.ok(d.recordedAt);}
   for(const r of g.instructions.filter(late))assert.ok(acts.has(r.decisionId)&&lots.has(r.lotId),r.id);
@@ -1252,4 +1252,14 @@ test('OSINT #529: incidents are projected from their single authority',()=>{
   assert.throws(()=>linkIncidents(exp,block+block),/OSINT_INCIDENT_DUPLICATE/);
   assert.throws(()=>linkIncidents(exp,block.replace('| État actuel','| Autre')),/OSINT_INCIDENT_INCOMPLETE/);
   assert.equal(JSON.stringify(exp),once);linkIncidents(null,text);linkIncidents({},text);
+});
+
+test('OSINT #529: every proposal and memory family has one stable identifier and names existing tables',()=>{
+  const text=readFileSync(INCIDENT_SOURCE.replace('__MEMORY.md','__DECISIONS.md'),'utf8');
+  const rows=type=>[...text.matchAll(new RegExp('^\\| ('+type+'-\\d{2}) \\| (.+) \\|$','gm'))].map(m=>[m[1],...m[2].split(' | ')]);
+  const ids=(type,n)=>Array.from({length:n},(_,i)=>type+'-'+String(i+1).padStart(2,'0'));
+  assert.deepEqual(rows('PROP').map(r=>r[0]),ids('PROP',6));assert.deepEqual(rows('MEM').map(r=>r[0]),ids('MEM',36));
+  const tables=new Set(currentExperience().framework.identityAndTracking.relationalModel.tables.map(t=>t.name)),states={Existant:0,Partiel:0,Absent:0};
+  for(const [id,,support,state] of rows('MEM')){for(const [name] of support.matchAll(/\b[A-Z]{4,}(?:_[A-Z]+)*\b(?!\.md)/g))assert.ok(tables.has(name),id+' '+name);states[state]++;}
+  assert.ok(text.includes(`Bilan : ${states.Existant} existantes, ${states.Partiel} partielles, ${states.Absent} absente.`));
 });
