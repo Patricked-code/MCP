@@ -19,4 +19,4 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 - `STOP_WRITE` : non levé.
 
 ## NEXT_ACTION (unique)
-Recevoir la validation ou les corrections de Q-E1..3 (propositions publiées dans `__ARCHITECTURE`) ; en parallèle, préparer le dossier d'admission technique de BUS-02.
+Recevoir la validation ou les corrections de Q-E1..3 (propositions publiées dans `__ARCHITECTURE`) . Dossier d'admission BUS-02 préparé dans `__TEST_PLAN` : en attente d'une décision du propriétaire ; poursuivre BUS-00 (liste restante de `__EVIDENCE_INDEX`).

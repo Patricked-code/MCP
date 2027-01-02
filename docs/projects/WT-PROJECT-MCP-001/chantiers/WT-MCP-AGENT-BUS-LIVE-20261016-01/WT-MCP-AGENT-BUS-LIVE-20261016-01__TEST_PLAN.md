@@ -30,3 +30,20 @@ Session fermée puis rouverte ; PR fermée ; auteur sans droit d'écriture ; raf
 
 ## Critères de promotion
 Tous les T-* verts en CI au SHA exact ; R-01 réussi avec preuves ; revue indépendante ; déploiement gouverné ; puis seulement C-*. `BUS_LIVE_OPERATIONAL` exige C-01 et C-02 sur le transport déployé.
+
+## Dossier d'admission technique — BUS-02 (tests RED) — PRÉPARÉ, NON DEMANDÉ
+Ce dossier décrit précisément ce qu'une approbation couvrirait. Il **n'est pas** une demande d'autorisation et ne présume d'aucune décision.
+
+| Élément | Contenu proposé |
+|---|---|
+| Objet | Écrire les tests T-01..T-15 en échec (RED) contre une interface de bus **non implémentée** |
+| Fichier ajouté | `tests/agentBusLive.test.ts` (nouveau, additif) ; format aligné sur `tests/operationalEventJournal.test.ts` (runner `tsx --test`) |
+| Fichiers modifiés | aucun fichier `src/` ; éventuellement `package.json` pour un script `test:bus` (à confirmer) |
+| Fichiers interdits | `src/operationalMemory/*` (BUS-03), `operationalAudit.ts` (collision #319/#647), workflows |
+| Branche | à déterminer après contrôle de collision : le LAB (`mcp/lab-agent-bus-live-313`) ou une branche de réalisation distincte ; pas de force-push |
+| Attendu CI | le job de tests **échoue** sur ces tests uniquement (RED attendu) ; le reste de la CI reste vert ; `docs:check` vert. Conséquence : la PR #731 affichera une CI rouge tant que BUS-03 n'est pas fait, d'où la préférence pour une branche distincte |
+| Prérequis | validation des propositions Q-E1..3 (`__ARCHITECTURE`) ; enveloppe v1 figée |
+| Gates à lever | écriture de code de test hors LOT 1 ; `STOP_WRITE` de BUS-03 **non** concerné (aucune écriture `src/`) |
+| Réversibilité | suppression du fichier de test ; aucun effet runtime |
+| Preuves attendues | SHA exact, run CI avec échecs limités aux T-*, liste des assertions |
+| Non-régression | aucun test existant modifié ; `npm test` identique hors `agentBusLive` |

@@ -71,3 +71,4 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 
 ## 2027-01-02T04:15Z — BUS-01 : propositions Q-E1..3
 - Faits F1–F4 relevés dans `eventJournal.ts` / `atomicStore.ts` ; propositions dans `__ARCHITECTURE`.
+- Dossier d'admission BUS-02 préparé (`__TEST_PLAN`), non demandé.
