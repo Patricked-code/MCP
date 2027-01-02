@@ -63,6 +63,7 @@
 - 02/01/2027 : test du registre corrigé après la publication des revues, INC-018 ajouté.
 - 02/01/2027 : la publication OSINT relit sa branche plusieurs fois avant de signaler un échec, INC-019 ajouté. INC-017 rectifié.
 - 02/01/2027 : les PR qui touchent le publieur OSINT jouent leurs tests sur une publication simulée avant la fusion.
+- 02/01/2027 : le maillage OSINT relie chaque incident à sa correction et le chantier à son action suivante.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 

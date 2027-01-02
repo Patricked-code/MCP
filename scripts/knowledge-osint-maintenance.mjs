@@ -217,6 +217,10 @@ export function extendReader(js){
     +' for(const x of experience.framework.continuity?.deliveries??[]){if(!n.has(pr(x.pr)))continue;const from="continuity.deliveries",iid=add("INTEGRATION:PR-"+x.pr,"integration","Fusion de la PR #"+x.pr,{status:"MERGED_NOT_DEPLOYMENT_PROOF"},from),c=commitRef(x.mergeCommit,from);put(root,iid,"integration",from,"PARENT_OR_ASSOCIATION");put(pr(x.pr),iid,"integree_par",from,"HISTORICAL_EVIDENCE");put(iid,c,"commit_integration",from,"HISTORICAL_EVIDENCE");for(const r of x.reviews??[]){const rid=add("REVIEW:"+r.id,"review","Revue "+r.state,{status:r.state,authorType:r.authorType,submittedAt:r.submittedAt},from);put(pr(x.pr),rid,"revue",from,"HISTORICAL_EVIDENCE");const head=commitRef(r.commit,from);if(head)put(rid,head,"commit_relu",from,"HISTORICAL_EVIDENCE");}}\n'
     +' for(const x of experience.framework.continuity?.publications??[]){const from="continuity.publications",pid=add("PUBLICATION:"+x.commit,"publication","Publication "+x.commit.slice(0,8),{status:"PUBLISHED_SNAPSHOT",publishedAt:x.publishedAt},from);put(root,pid,"publication",from,"PARENT_OR_ASSOCIATION");put(pid,commitRef(x.sourceCommit,from),"source_publiee",from,"HISTORICAL_EVIDENCE");}\n';
   if(!js.includes(flow)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>flow+last);}
+  // A correction is what was done about an incident; its status stays the one of the incident.
+  const repair=' for(const x of contract?.incidents??[]){if(!x.correction)continue;const from="meshContract.incidents",fid=add(x.id.replace("-INC-","-FIX-"),"correction",x.correction.summary,{status:x.status,validation:x.correction.validation},from);put(x.id,fid,"a_pour_correction",from,"HISTORICAL_EVIDENCE");for(const number of x.correctedByPrs??[])if(n.has(pr(number)))put(fid,pr(number),"realisee_par",from,"HISTORICAL_EVIDENCE");}\n'
+    +' const nextAction=experience.framework.continuity?.nextAction;if(nextAction){const from="continuity.nextAction",aid=add(root+"-NEXT-ACTION","next_action",nextAction.text,{status:"CURRENT"},from);put(root,aid,"action_suivante",from,"PARENT_OR_ASSOCIATION");put(aid,fileRef(nextAction.evidence,from),"document",from,"HISTORICAL_EVIDENCE");}\n';
+  if(!js.includes(repair)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>repair+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -374,6 +378,7 @@ export function linkDecisionDates(exp){
 
 // Incidents stay written once, in the MEMORY authority of the chantier: this only projects them for the mesh.
 export const INCIDENT_SOURCE='docs/projects/WT-PROJECT-MCP-001/chantiers/'+root+'/'+root+'__MEMORY.md';
+const plainText=v=>(v??'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/`/g,'').trim();
 export function linkIncidents(exp,markdown){
   const f=exp?.framework,mesh=f?.identityAndTracking?.relationalModel?.meshContract;
   if(f?.authorityIssue!==529||f.continuityId!==root||!mesh||typeof markdown!=='string')return;
@@ -386,10 +391,19 @@ export function linkIncidents(exp,markdown){
     const blocked=cell('Élément bloqué')??'',blocks=[...new Set([...blocked.matchAll(/\/Patricked-code\/MCP\/pull\/(\d+)/g)].map(m=>Number(m[1]))),
       ...new Set([...blocked.matchAll(/`([\w./-]+\/[\w.-]+)`/g)].map(m=>m[1]))];
     check(!blocked||blocks.length,'OSINT_INCIDENT_BLOCK_UNRESOLVED');
-    return {id:root+'-'+id,title,status,evidence:INCIDENT_SOURCE,...(blocks.length?{blocks}:{}),
+    const plain=name=>{const v=plainText(cell(name));return v&&v!=='Inconnu'?v:undefined;},summary=plain('Correction effectuée'),validation=plain('Validation');
+    return {id:root+'-'+id,title,status,evidence:INCIDENT_SOURCE,...(summary?{correction:{summary,...(validation?{validation}:{})}}:{}),...(blocks.length?{blocks}:{}),
       correctedByPrs:[...new Set([...(cell('Correction effectuée')??'').matchAll(/\/Patricked-code\/MCP\/pull\/(\d+)/g)].map(m=>Number(m[1])))]};
   });
   if(incidents.length)mesh.incidents=incidents;
+}
+
+// The single current line of the follow-up document. Archived lines are quoted and never match.
+export const NEXT_ACTION_SOURCE=INCIDENT_SOURCE.replace('__MEMORY.md','__SUIVI.md');
+export function linkNextAction(exp,markdown){
+  const f=exp?.framework;if(f?.authorityIssue!==529||f.continuityId!==root||!f.continuity||typeof markdown!=='string')return;
+  const lines=[...markdown.matchAll(/^NEXT_ACTION_CURRENT: (.+)$/gm)];check(lines.length===1,'OSINT_NEXT_ACTION_NOT_UNIQUE');
+  f.continuity.nextAction={text:plainText(lines[0][1]),evidence:NEXT_ACTION_SOURCE};
 }
 
 // One historical reconciliation. Never infer that a later projection is certified.
