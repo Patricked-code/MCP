@@ -51,8 +51,8 @@ Décisions liées : `DEC-31` conserve les six propositions, `DEC-32` impose un i
 | MEM-13 | Activités | WORK | Partiel | Aucun type activité |
 | MEM-14 | Programmes | PLAN, LOT | Existant | 20 lots et leurs plans |
 | MEM-15 | Méthodes | METHOD | Existant | 19 méthodes, aucune certifiée |
-| MEM-16 | Constructions | CHANGE, CHECKPOINT | Partiel | Historique par checkpoint, 8 changements décrits |
-| MEM-17 | Modifications | CHANGE | Partiel | 8 changements |
+| MEM-16 | Constructions | CHANGE, CHECKPOINT | Partiel | Historique par checkpoint, 9 changements décrits |
+| MEM-17 | Modifications | CHANGE | Partiel | 9 changements |
 | MEM-18 | Code | SOURCE, MESH_ENTITY | Existant | Fichiers, symboles et imports du maillage |
 | MEM-19 | GitHub | ISSUE, PULL_REQUEST, COMMIT | Existant | État courant dans `GITHUB_WORK_INDEX.json` |
 | MEM-20 | Architectures | SOURCE, MESH_ENTITY | Partiel | `__SOURCE_OF_TRUTH.md` et index d’architecture. Aucune instance dédiée |
@@ -64,7 +64,7 @@ Décisions liées : `DEC-31` conserve les six propositions, `DEC-32` impose un i
 | MEM-26 | Tests | MESH_ENTITY | Partiel | Fichiers de test du maillage. Résultats dans la CI |
 | MEM-27 | Validations | VALIDATION | Existant | Identifiants VAL |
 | MEM-28 | Incidents | Maillage, sans table | Existant | Identifiants INC, tenus dans `__MEMORY.md` |
-| MEM-29 | Corrections | Relation `est_corrige_par` | Partiel | Lien incident vers PR, aucune entité correction |
+| MEM-29 | Corrections | Relation `est_corrige_par` | Partiel | Lien incident vers PR, construit par le lecteur et non listé dans `relationTypes`. Aucune entité correction |
 | MEM-30 | Blocages | RISK, relation `bloque` | Partiel | 5 incidents reliés à ce qu’ils bloquent. Les réserves des lots ne le sont pas |
 | MEM-31 | Permissions | INSTRUCTION | Partiel | Aucun droit déduit. Autorités IAM et OAuth, hors registre |
 | MEM-32 | Publications | Maillage, sans table | Existant | Nœuds `PUBLICATION`, reliés au commit source |
@@ -73,7 +73,7 @@ Décisions liées : `DEC-31` conserve les six propositions, `DEC-32` impose un i
 | MEM-35 | Filiations | CHANTIER, MESH_RELATION | Existant | Parent, origine et sous-chantiers |
 | MEM-36 | États | STATE | Existant | 24 états |
 
-Bilan : 19 existantes, 16 partielles, 1 absente. Les quatre décisions du 30 décembre ci-dessous reçoivent les repères D04 à D07, dans leur ordre. Leur texte ne change pas.
+Bilan : 19 existantes, 16 partielles, 1 absente. Les quatre décisions du 30 décembre ci-dessous reçoivent les repères D04 à D07, dans leur ordre. Leur texte ne change pas. Relecture indépendante des 36 lignes : [CP-110](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8301556429).
 
 ## 2026-12-30 · Décisions de mise en œuvre
 
