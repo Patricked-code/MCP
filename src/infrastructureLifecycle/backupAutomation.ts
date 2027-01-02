@@ -89,7 +89,7 @@ async function readRuns(read:ReadOnlyTransport){
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
-{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts %f\\n'; fi; } | awk -v unit="$unit" '{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;if(NF!=3||$3!~/^[A-Za-z0-9_.-]+$/){bad=1;next};k=$3;sub(/[._-]?[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*$/,"",k);if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t} END{for(k in last)if(!o||last[k]<o)o=last[k];if(bad)c=o=0;printf "R\\t%s\\t%d\\t%d\\t%d\\t%d\\t%d\\n",unit,n,d,m,c,o}'
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts %f\\n'; fi; } | awk -v unit="$unit" '{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;if(NF!=3||$3!~/^[A-Za-z0-9_.-]+$/){bad=1;next};k=$3;sub(/[._-]?[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].*$/,"",k);sub(/[._-]?[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*$/,"",k);if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t} END{for(k in last)if(!o||last[k]<o)o=last[k];if(bad)c=o=0;printf "R\\t%s\\t%d\\t%d\\t%d\\t%d\\t%d\\n",unit,n,d,m,c,o}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
   const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();

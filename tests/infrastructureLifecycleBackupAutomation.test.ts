@@ -103,6 +103,7 @@ test('the real command shows a family that stopped while the others go on',async
       write('freebox-s2-offsite',`alpha-${sha(i)}.verified`,last-i*day);
       if(i>=3)write('freebox-s2-offsite',`beta-db-${sha(i)}.verified`,last-i*day);
       write('freebox-s2-volumes',`2026112${7-i}.verified`,last-i*day);
+      write('freebox-s2-volumes',`files-2026-11-2${7-i}.verified`,last-i*day);
     }
     write('freebox-s2-offsite','last-success',last);
     let command='';
@@ -113,7 +114,7 @@ test('the real command shows a family that stopped while the others go on',async
     assert.equal(first.stderr,'');
     const [main,volume]=await receipts(first.stdout);
     assert.deepEqual([main?.count,main?.distinctDays,main?.latestAt,main?.families],[7,5,'2026-11-27T05:55:00.000Z',{count:2,leastRecentAt:'2026-11-24T05:55:00.000Z'}]);
-    assert.deepEqual(volume?.families,{count:1,leastRecentAt:'2026-11-27T05:55:00.000Z'},'dated receipts form one family');
+    assert.deepEqual(volume?.families,{count:2,leastRecentAt:'2026-11-27T05:55:00.000Z'},'a date, with or without hyphens, is not part of the family');
     assert.ok(!/alpha|beta/.test(first.stdout),'no receipt name leaves the server');
     write('freebox-s2-offsite','strange name.verified',last);
     const [odd,same]=await receipts(run().stdout);
