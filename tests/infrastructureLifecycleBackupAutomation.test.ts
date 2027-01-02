@@ -115,11 +115,11 @@ test('the real command gives one date per family, and no family when a name is a
     assert.deepEqual(await observe([...daily('alpha'),...daily('beta-db',2),['last-success',0]]),[6,5,[iso(0),iso(2)]]);
     assert.deepEqual(await observe([...daily('alpha'),[`old-${sha(9)}.verified`,90],[`beta-${sha(9)}.verified`,4]]),
       [5,5,[iso(0),iso(4),iso(90)]],'a retired family does not hide another one that stops');
-    assert.deepEqual(await observe([...daily('my_app'),...daily('my-app',30),...daily('b'.repeat(64),40)]),[9,9,[iso(0),iso(30),iso(40)]],'close names stay apart');
+    assert.deepEqual(await observe([...daily('my_app'),...daily('my-app',30),...daily('pg16-b2',40)]),[9,9,[iso(0),iso(30),iso(40)]],'close names stay apart');
     assert.deepEqual(await observe([...daily('alpha'),[`beta-${sha(9)}.verified`,1795758900/86_400+1]]),[4,4,[iso(0),new Date(0).toISOString()]],'a date before 1970 hides nothing');
     for(const odd of [`${sha(7)}.verified`,`-${sha(7)}.verified`,'20261127.verified','beta.verified','beta-abcdef1.verified',`beta-${sha(7).slice(1)}.verified`,`beta-${sha(7).toUpperCase()}.verified`,
       `${sha(7)}-beta.verified`,'beta-2026-11-27.verified','beta-20261127-055500.verified',`beta-20261127-${sha(7)}.verified`,`beta-2026-11-27-${sha(7)}.verified`,
-      `beta-1795758900-${sha(7)}.verified`,`strange name-${sha(7)}.verified`,`a\nb-${sha(7)}.verified`])
+      `beta-1795758900-${sha(7)}.verified`,`beta-26-11-27-${sha(7)}.verified`,`beta-27nov26-${sha(7)}.verified`,`strange name-${sha(7)}.verified`,`a\nb-${sha(7)}.verified`])
       assert.deepEqual(await observe([...daily('alpha'),[odd,0]]),[4,3,null],JSON.stringify(odd));
   }finally{rmSync(root,{recursive:true,force:true});}
 });

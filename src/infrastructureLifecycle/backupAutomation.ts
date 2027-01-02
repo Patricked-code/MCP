@@ -90,8 +90,8 @@ const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
 { if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' '(' -name '*[!A-Za-z0-9_.-]*' -printf '%TY-%Tm-%Td %Ts ?\\n' -o -printf '%TY-%Tm-%Td %Ts %f\\n' ')'; fi; } | awk -v unit="$unit" '
-function family(name, size,kind){size=length(name)-74;kind=substr(name,1,size)
-return size>0&&substr(name,size+1)~/^-[0-9a-f]+[.]verified$/&&kind!~/[0-9][0-9][0-9][0-9]/?kind:""}
+function family(name, size,kind,rest){size=length(name)-74;rest=kind=substr(name,1,size)
+return size>0&&substr(name,size+1)~/^-[0-9a-f]+[.]verified$/&&gsub(/[0-9]/,"",rest)<4?kind:""}
 {n++;t=int($2);if(t<0)t=0;if(!seen[$1]++)d++;if(t>m)m=t;k=$3=="?"?"":family($3);if(k=="")bad=1;else if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t}
 END{if(!bad&&c<=20)for(k in last)list=list (list==""?"":",") last[k];printf "R\\t%s\\t%d\\t%d\\t%d\\t%s\\n",unit,n,d,m,list==""?"-":list}'
 done; printf 'END\\n'`;
