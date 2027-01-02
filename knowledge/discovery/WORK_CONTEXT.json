@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "35b82f1073f67f55f193f3b93b47c2aeabc2d09c",
+  "sourceCommit": "a1dd6a01db751cef0d6d2eeee098e0fedc460418",
   "pullRequests": [
     {
       "number": 85,
@@ -506,8 +506,8 @@
       "title": "feat(ailm): mesurer les journaux hors conteneurs",
       "state": "open",
       "head": "claude/ailm-host-logs-179888827420504",
-      "headSha": "fbf5d75cc38d9d7482dfa6227a1093b84dc81f04",
-      "updatedAt": "2027-01-02T11:48:42Z",
+      "headSha": "846efacd01fe6ca91693a4501a5db92d5063364d",
+      "updatedAt": "2027-01-02T11:58:05Z",
       "base": "main",
       "draft": false
     },
@@ -516,8 +516,8 @@
       "title": "feat(ailm): signaler une famille de sauvegardes qui s'arrête",
       "state": "open",
       "head": "claude/ailm-receipt-families-17988902495132",
-      "headSha": "f627a620a1967bea15503e4fd18728651c5f70ad",
-      "updatedAt": "2027-01-02T11:51:14Z",
+      "headSha": "2934c2fc412696cb0a518df51ce6bb45e3e0d2ac",
+      "updatedAt": "2027-01-02T11:58:01Z",
       "base": "main",
       "draft": true
     }
@@ -530,6 +530,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 33,
-    "observedAt": "2027-01-02T11:51:20Z"
+    "observedAt": "2027-01-02T11:58:00Z"
   }
 }
