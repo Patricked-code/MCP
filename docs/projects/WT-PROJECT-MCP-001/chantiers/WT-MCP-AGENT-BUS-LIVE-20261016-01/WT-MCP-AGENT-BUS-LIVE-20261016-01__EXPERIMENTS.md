@@ -61,6 +61,9 @@ Limites :
 Prochaine action : Tester la session fermée puis rouverte et un signal émis pendant un tour en cours (TEST_PLAN)
 Empreinte SHA-256 de la projection : `c567ecdbda3501c17ba6d215041e50e4e8c54ab0842c6e7724bd2c5c887fab8d`
 
+## Reconstruction à froid
+Clone neuf `git clone --depth 1 --branch mcp/lab-agent-bus-live-313` au SHA `64baca21c9c13717bc2400dd58c221e8a7f74ce2`, banc relancé : **8/8 PASS**, empreinte de projection identique (`c567ecdb…fab8d`). Reproductible.
+
 ## Écarts et limites
 - Le banc n'est **pas** commité comme code : ajouter un validateur au dépôt (`scripts/` ou `npm run`) est une proposition distincte, soumise aux gates (hors LOT 1).
 - Aucun validateur existant du dépôt ne couvre les JSON de dossiers de chantier : `docs:check` ne contrôle que l'inventaire Markdown.

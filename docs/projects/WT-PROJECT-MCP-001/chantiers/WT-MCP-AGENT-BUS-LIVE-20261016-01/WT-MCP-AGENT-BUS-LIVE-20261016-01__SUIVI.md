@@ -61,3 +61,5 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 ## 2027-01-02T04:50Z — Expérimentation MD/JSON/schéma (8298103359)
 - Fiche BL-EXP-001 + schéma + banc ajv : 8/8 cas PASS ; schéma d'enveloppe v1 compilé en strict.
 - Reconstruction à froid : voir `__EXPERIMENTS` (ajoutée après push).
+- Reconstruction à froid au SHA `64baca2` : 8/8 PASS, empreinte identique.
+- NEXT_ACTION : lire #646, #213/#215, #395, #389.
