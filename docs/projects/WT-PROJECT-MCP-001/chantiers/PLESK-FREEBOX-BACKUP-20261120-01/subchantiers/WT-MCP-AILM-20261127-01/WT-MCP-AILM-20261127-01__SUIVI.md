@@ -235,7 +235,7 @@ Analyse en lecture seule ; aucun réglage modifié.
 
 - **Besoin** : `containerLogs` ne voit que Docker. Les journaux du système, de Plesk, des sites, de PM2 et de MySQL grossissent aussi.
 - **Candidat** : `hostLogs`, ajouté à l'audit de chaque hôte. Il donne par famille le nombre de fichiers, la place occupée et la taille du plus gros.
-- **Limites** : seuls les dossiers habituels de chaque famille sont lus ; `notFound` liste les familles sans dossier. Un fichier est compté une fois et un dossier lié est ignoré. Un journal système gardé en mémoire n'est pas compté. Les journaux PostgreSQL ne sont pas mesurés. Une erreur ou un délai dépassé rend la réponse `UNVERIFIED`.
+- **Limites** : seuls les dossiers habituels de chaque famille sont lus ; `notFound` liste les familles sans dossier. Un fichier est compté une fois. Un dossier du système déplacé par un lien est lu ; un dossier de site ou de PM2 lié est ignoré. Un journal système gardé en mémoire n'est pas compté. Les journaux PostgreSQL ne sont pas mesurés. Une erreur ou un délai dépassé rend la réponse `UNVERIFIED`.
 - **Confidentialité** : ni chemin, ni nom de site, ni contenu ne sort du serveur. Aucune rotation n'est modifiée.
 - **Éprouvé** sur une arborescence isolée, sous bash et dash, avec et sans droits complets.
 

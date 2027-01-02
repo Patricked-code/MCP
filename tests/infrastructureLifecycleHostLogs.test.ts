@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync,mkdtempSync,rmSync,symlinkSync,writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname,join } from 'node:path';
 import { parseHostLogs,collectHostLogs } from '../src/infrastructureLifecycle/hostLogs.js';
 const row=(...fields:(string|number)[])=>fields.join('\t')+'\n';
 const end=(finished=1,errors=0)=>row('END',finished,errors);
@@ -35,4 +39,24 @@ test('binary logs are claimed before the system logs, and a journal held in memo
   assert.ok(order.indexOf('MYSQL_BINLOG')>=0&&order.indexOf('MYSQL_BINLOG')<order.indexOf('SYSTEM'));
   assert.deepEqual(new Map(scans).get('MYSQL_BINLOG'),['/var/lib/mysql','/var/log/mysql']);
   assert.ok(!sent.includes('/run/'));
+});
+test('the real command follows a moved system folder but never a link placed by a site',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'ailm-host-logs-'));
+  const file=(path:string)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),Buffer.alloc(4096,1));};
+  try{
+    file('/data/mysql/binlog.000001');file('/data/mysql/ibdata1');file('/var/log/mysql/error.log');file('/var/log/syslog');
+    file('/var/www/vhosts/a/logs/access_log');file('/data/other/private');
+    mkdirSync(join(root,'/var/lib'));symlinkSync(join(root,'/data/mysql'),join(root,'/var/lib/mysql'));
+    mkdirSync(join(root,'/var/www/vhosts/b'));symlinkSync(join(root,'/data/other'),join(root,'/var/www/vhosts/b/logs'));
+    const result=await collectHostLogs('s2',async(_host,command)=>{
+      // Same command, moved under a temporary root and without its root-user check.
+      const local=command.replace('[ "$(id -u)" = 0 ] || exit 3','').replaceAll(' /var/',` ${root}/var/`).replaceAll(' /root/',` ${root}/root/`).replaceAll(' /home/',` ${root}/home/`);
+      const run=spawnSync('bash',['-c',local],{encoding:'utf8'});
+      return {stdout:run.stdout,stderr:run.stderr,code:run.status};
+    },()=>1);
+    assert.equal(result.status,'OBSERVED');
+    assert.ok(result.status==='OBSERVED');
+    assert.deepEqual(Object.fromEntries(result.families.map(x=>[x.family,x.files])),{MYSQL_BINLOG:1,SYSTEM:2,WEBSITES:1});
+    assert.deepEqual(result.notFound,['SYSTEM_JOURNAL','PLESK','PM2']);
+  }finally{rmSync(root,{recursive:true,force:true});}
 });

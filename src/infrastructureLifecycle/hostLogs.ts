@@ -22,13 +22,15 @@ export type HostLogObservation=
       /** Families with none of their usual folders on this host: their logs may live elsewhere. */
       notFound:HostLogFamily[];allocatedBytes:number;rotationModified:false;deletionAllowed:false;writesPerformed:false};
 const TIMEOUT_MS=30_000, MAX_BYTES=10_000;
-/** Needs root, or other users' logs would be missing. Linked folders are skipped: a site could point one
- * anywhere. A file rotated away during the scan is normal; any other message or a timeout is counted, and
+/** Needs root, or other users' logs would be missing. A linked system folder is followed: it was moved to another
+ * disk. A linked site or PM2 folder is skipped: its user could point it anywhere. A file rotated away during the scan is normal; any other message or a timeout is counted, and
  * the answer is then refused. Only families, counts and sizes leave the host: no path, site name or content.
  * END: scan finished, errors. */
 const COMMAND=`export LC_ALL=C; [ "$(id -u)" = 0 ] || exit 3
-scan() { family=$1; shift; for d in "$@"; do if [ -d "$d" ] && [ ! -L "$d" ]; then printf '%s\\n' "$family" >&3; names='*'; [ "$family" = MYSQL_BINLOG ] && names='*bin*.[0-9]*'
-timeout 10 find "$d" -xdev -type f -name "$names" -printf "$family\\t%D:%i\\t%b\\n" >&3 || [ "$?" = 1 ] || printf 'timeout\\n'; fi; done; }
+scan() { family=$1; shift; for d in "$@"; do [ -d "$d" ] || continue
+case $family in WEBSITES|PM2) [ -L "$d" ] && continue;; esac
+printf '%s\\n' "$family" >&3; names='*'; [ "$family" = MYSQL_BINLOG ] && names='*bin*.[0-9]*'
+timeout 10 find -H "$d" -xdev -type f -name "$names" -printf "$family\\t%D:%i\\t%b\\n" >&3 || [ "$?" = 1 ] || printf 'timeout\\n'; done; }
 { { ${FAMILIES.map(x=>`scan ${x} ${FOLDERS[x]}`).join('; ')}; printf 'done\\n'; } 2>&1 | awk '
 $0=="done"{done=1;next}
 /No such file or directory$/{next}
