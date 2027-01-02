@@ -17,13 +17,15 @@ export type BackupCoverageObservation=
       pleskDatabases:{engine:string;databases:number;mechanism:'PLESK_SERVER_SCHEDULE'|'UNKNOWN'}[]|null;
       copyVerified:false;restoreVerified:false;writesPerformed:false};
 const TIMEOUT_MS=15_000, MAX_BYTES=200_000;
+/** Shell: lists in $files the scripts behind the service $unit, and counts them in $n. Needs `set -f`. */
+export const SERVICE_SCRIPTS=`files=''; n=0
+for f in $(systemctl show --no-pager --property=ExecStart "$unit" | sed -n 's/.*argv\\[\\]=\\([^;]*\\) ;.*/\\1/p'); do case "$f" in /*) ;; *) continue ;; esac
+if [ -f "$f" ] && [ -r "$f" ] && head -c 2 "$f" | grep -q '^#!'; then files="$files $f"; n=$((n+1)); fi; done`;
 /** Each script path comes from systemd on the host. Only the names of existing volumes leave it: no path,
  * no script line, no container name. Comments are dropped and a name must match a whole word.
  * S: scripts read for a service; V: volume named; D: volume mounted by a named container. */
 const command=(units:readonly string[])=>`set -f; export LC_ALL=C; vols=$(docker volume ls -q) && names=$(docker ps --all --format '{{.Names}}') || exit 3
-for unit in ${units.join(' ')}; do files=''; n=0
-for f in $(systemctl show --no-pager --property=ExecStart "$unit" | sed -n 's/.*argv\\[\\]=\\([^;]*\\) ;.*/\\1/p'); do case "$f" in /*) ;; *) continue ;; esac
-if [ -f "$f" ] && [ -r "$f" ] && head -c 2 "$f" | grep -q '^#!'; then files="$files $f"; n=$((n+1)); fi; done
+for unit in ${units.join(' ')}; do ${SERVICE_SCRIPTS}
 printf 'S\\t%s\\t%s\\n' "$unit" "$n"; [ "$n" -gt 0 ] || continue
 found=$({ printf 'V %s\\n' $vols; printf 'C %s\\n' $names; } | awk 'NR==FNR{if($2!="")kind[$2]=kind[$2] $1;next} {sub(/(^|[ \\t])#.*/,"");gsub(/[^A-Za-z0-9_.-]+/," ");n=split($0,w," ");for(i=1;i<=n;i++)if((w[i] in kind)&&!seen[w[i]]++)print kind[w[i]],w[i]}' - $files) || exit 4
 printf '%s\\n' "$found" | while read -r kind name; do case "$kind" in *V*) printf 'V\\t%s\\t%s\\n' "$unit" "$name" ;; esac
