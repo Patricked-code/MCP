@@ -18,6 +18,17 @@ Rattaché au programme maître #235 **sans** en être une partie exécutable : a
 | SP-04 | BUS-04 E2E déployée et transfert | après SP-03 | BLOQUÉ |
 | SP-PE | Patrimoine d'ingénierie (40 familles, Open Engineering) | PE-1 matrice ; PE-2 écarts et extensions additives proposées | EN COURS |
 
+## Dictionnaire WBS (lots → livrables → documents)
+| Lot | Livrable | Document | Critère de fin |
+|---|---|---|---|
+| P0-1 | Canal documentaire | COMMUNICATION_PROTOCOL | format appliqué sur #313 |
+| P0-2 | Adaptateur PR-signal | ARCHITECTURE | 2 essais prouvés (FAIT) |
+| P0-4 | Matrice capacités | ARCHITECTURE | par client, sourcée |
+| 00-1 | Inventaire des sources | EVIDENCE_INDEX | 78 sources pertinentes lues ou écartées |
+| 01-1 | Enveloppe v1 | ARCHITECTURE, schéma | relue par ChatGPT, questions Q-E1..3 tranchées |
+| 01-2 | Contrat FLOW | IDENTIFIERS | autorité d'attribution choisie |
+| 02-1 | Scénarios | TEST_PLAN | T-01..T-15 écrits en RED (SP-03) |
+
 ## Critères
 - **Admission d'un lot** : dépendances satisfaites, collision domain libre, autorité identifiée, périmètre d'approbation couvrant.
 - **Validation** : preuve relisible (commit, commentaire, test) référencée dans `__EVIDENCE_INDEX.md`.

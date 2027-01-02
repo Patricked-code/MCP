@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 393,
+  "trackedCount": 394,
   "categories": {
     "canonical": 7,
-    "documentation": 242,
+    "documentation": 243,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -496,6 +496,10 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__COVERAGE_AUDIT.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__CURRENT_STATE.md",
       "category": "documentation"
     },
     {

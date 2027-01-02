@@ -52,3 +52,8 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Ajoutés (11) : `__MANDATE`, `__START_HERE`, `__COVERAGE_AUDIT` (suffixes natifs) ; `__COMMUNICATION_PROTOCOL`, `__IDENTIFIERS`, `__ENVIRONMENT`, `__REQUIREMENTS`, `__DEPENDENCIES`, `__TEST_PLAN`, `__RISKS` ; `__MESSAGE_ENVELOPE_V1.schema.json` (documentaire).
 - Modifiés : `__AGENTS` et `__CONTINUITY` (contenus déplacés, remplacés par renvois), `__DOCUMENT_AUTHORITIES`, `__SOURCE_OF_TRUTH`, `__CARTOGRAPHY`.
 - NEXT_ACTION : lire #646, #213/#215, #395, #389.
+
+## 2027-01-02T04:35Z — Architecture documentaire (8298058894)
+- `__CURRENT_STATE` ajouté ; `__DOCUMENT_AUTHORITIES` étendu (inventaire réel 28 fichiers, rangement logique en 9 groupes, fiche par document, graphe de production, filiation GRT/MCP/UEW) ; dictionnaire WBS dans `__ROADMAP`.
+- GRT inaccessible à cette session (403) : filiation GRT marquée non vérifiée.
+- Pas de sous-dossiers : le résolveur n'indexerait pas un sous-dossier.
