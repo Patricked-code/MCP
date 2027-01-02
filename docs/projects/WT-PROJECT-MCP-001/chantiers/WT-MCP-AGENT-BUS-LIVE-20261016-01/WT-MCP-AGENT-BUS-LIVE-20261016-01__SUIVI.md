@@ -13,3 +13,9 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Constat : réveil de session Claude par commentaire de PR abonnée prouvé par AILM ; aucun réveil ChatGPT attesté.
 - Constat : PR #320 ouverte sur la branche historique du bus.
 - Actions : dossier chantier créé (ce commit). NEXT_ACTION : PR brouillon LAB + abonnement, ACK #313, inventaire BUS-00.
+
+## 2027-01-02T03:30Z — Itération BUS-00 n°1
+- Publiés : ACK corrélé #313/8297689014 ; PR brouillon [NO-MERGE] #731 (abonnement de la session Claude) ; relance planifiée 04:20Z.
+- Lu #235 B1–B9 (6219204801) : confirme l'absence de reader/curseur, de SSE, de messages/ACK ; design minimal additif proposé à l'époque (`agent_bus_publish/subscribe/fetch_since/ack` sous OAuth/WRITE gate), non implémenté.
+- Correction : branche historique du bus = PR #320 ouverte (pas #312). Voir `__MEMORY`.
+- NEXT_ACTION : lire #320 (diff), #319, #321 ; inventaire complet paginé.

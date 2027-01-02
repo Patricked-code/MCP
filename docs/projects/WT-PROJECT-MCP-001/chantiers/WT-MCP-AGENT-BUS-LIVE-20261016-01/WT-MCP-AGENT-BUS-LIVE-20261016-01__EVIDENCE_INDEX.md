@@ -11,11 +11,15 @@
 | `CLAUDE.md`, `AGENTS.md` (entêtes) | LU | |
 | `eventJournal.ts`, `agentCoordination.ts`, `transportBindings.ts` | LU partiel | |
 | Dossiers GITHUB-CONTROL-ORG-FIX, AUTONOMY-24X7, AILM | LU partiel | modèles |
-| PR #312, comparaison branche historique | LU | +14 / −1007 |
-| PR #320 | RECENSÉ | ouverte, à lire |
-| #235 B1–B9 | À LIRE | |
+| PR #312 | LU | **docs** (checkpoint A+B), branche `claude/zealous-volta-jm7jj6`, fermée — **pas** la branche du bus |
+| PR #320 | LU (corps) | **ouverte**, BUS-03 reader replay `eventJournalReader.ts` + tests, head `05db818`, branche `mcp/bus-existing-event-journal-replay-20261016` (+14/−1007), état `behind` |
+| PR #319 | RECENSÉ | ouverte, opmem checkpoint window (G10 R45/R46) |
+| PR #321 | RECENSÉ | ouverte, ancre AUDIT_SUPERVISOR et AUTO-INTAKE/BUS |
+| PR #381 | RECENSÉ | fermée, C26/C27 autonomie |
+| PR #49, #154, #213, #231 | RECENSÉ | bootstrap, heartbeat, présence, dispatch |
+| #235 B1–B9 (6219204801) | LU | écarts B1–B9 : pas de reader/curseur, pas de SSE, pas de message/ACK, taxonomie à étendre |
 | GRT #115/#266/#269/#270/#288/#289/#291/#292 | À LIRE | autre dépôt |
-| Issues/PR MCP (toutes) | À INVENTORIER | curseur page=1 |
+| Issues/PR MCP (toutes) | EN COURS | recherche titres bus/journal/replay/agent faite ; inventaire complet : curseur page=1 |
 
 ## Preuves
 | Preuve | Référence |
