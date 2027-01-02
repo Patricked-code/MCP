@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "e0658f296afec3928ddd5647bd7784c0156358e0",
+  "sourceCommit": "c8eb84aa1ed27516408266669cc820eca7914427",
   "pullRequests": [
     {
       "number": 85,
@@ -487,7 +487,7 @@
       "state": "open",
       "head": "mcp/docs-reconcile-9a7e00550913cc56f676a5031d52416e230238bf",
       "headSha": "2e184d8407c4331a20124d441bf71646cf3df317",
-      "updatedAt": "2027-01-01T22:48:07Z",
+      "updatedAt": "2027-01-02T02:07:33Z",
       "base": "main",
       "draft": true
     }
@@ -500,6 +500,6 @@
       "mcp/github-admin-repository-create-20260915"
     ],
     "draftCount": 31,
-    "observedAt": "2027-01-02T01:01:14Z"
+    "observedAt": "2027-01-02T03:17:57Z"
   }
 }

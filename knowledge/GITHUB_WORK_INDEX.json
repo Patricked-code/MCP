@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "e0658f296afec3928ddd5647bd7784c0156358e0",
+  "sourceCommit": "c8eb84aa1ed27516408266669cc820eca7914427",
   "prs": [
     {
       "number": 1,
@@ -2643,7 +2643,7 @@
       "state": "closed",
       "draft": false,
       "mergedAt": "2026-11-21T21:56:10Z",
-      "updatedAt": "2027-01-01T23:14:23Z",
+      "updatedAt": "2027-01-02T02:14:37Z",
       "head": "ebf142b58f7e65663e4609acacd7ba9068bdc3d0",
       "url": "https://github.com/Patricked-code/MCP/pull/430"
     },
@@ -5055,7 +5055,7 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-01T22:48:07Z",
+      "updatedAt": "2027-01-02T02:07:33Z",
       "head": "2e184d8407c4331a20124d441bf71646cf3df317",
       "url": "https://github.com/Patricked-code/MCP/pull/724"
     },
@@ -5103,6 +5103,15 @@
       "updatedAt": "2027-01-02T01:01:15Z",
       "head": "5e383f0faca8bdd91b9367f4751cbb2592bb7d39",
       "url": "https://github.com/Patricked-code/MCP/pull/729"
+    },
+    {
+      "number": 730,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T03:17:58Z",
+      "updatedAt": "2027-01-02T03:17:58Z",
+      "head": "45ef75a3e86491e9d89fbeea1b66f56302c8afbb",
+      "url": "https://github.com/Patricked-code/MCP/pull/730"
     }
   ],
   "issues": [
@@ -5866,7 +5875,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2026-12-31T07:29:43Z",
+      "updatedAt": "2027-01-02T03:18:55Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6069,7 +6078,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-01T23:13:25Z",
+      "updatedAt": "2027-01-02T02:20:49Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -6293,6 +6302,11 @@
     {
       "name": "claude/ailm-deploy-image-identity-179867718111567",
       "sha": "919b209133c4c462deb6c4dfdb4d2b8aca68f014",
+      "protected": false
+    },
+    {
+      "name": "claude/ailm-g1-stale-correction-17988595539302",
+      "sha": "45ef75a3e86491e9d89fbeea1b66f56302c8afbb",
       "protected": false
     },
     {
@@ -6627,7 +6641,7 @@
     },
     {
       "name": "main",
-      "sha": "e0658f296afec3928ddd5647bd7784c0156358e0",
+      "sha": "c8eb84aa1ed27516408266669cc820eca7914427",
       "protected": true
     },
     {
@@ -7888,6 +7902,11 @@
     {
       "name": "mcp/knowledge-publication-ruleset-readback-20261217",
       "sha": "460707c09378b21814add2df046b2a5dfd8eea37",
+      "protected": false
+    },
+    {
+      "name": "mcp/lab-agent-bus-live-313",
+      "sha": "3acca34f1c269062c40844f414bf09f4ce4eb9c3",
       "protected": false
     },
     {
