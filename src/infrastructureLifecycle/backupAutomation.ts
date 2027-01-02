@@ -6,8 +6,11 @@ type Unit=typeof UNITS[number];
  * EXITED_WITHOUT_ERROR is not a verified backup: a run may also end cleanly after postponing its work. */
 export type BackupRun={outcome:'EXITED_WITHOUT_ERROR'|'FAILED'|'RUNNING'|'NOT_RUN_SINCE_BOOT';exitStatus:number|null;finishedAt:string|null};
 /** Receipts that the backup script leaves on the server after its own checks. They are its claim:
- * nothing here reads the copy again or restores it. */
-export type CopyReceipts={count:number;distinctDays:number;latestAt:string;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
+ * nothing here reads the copy again or restores it.
+ * `families` groups them by kind of data. `leastRecentAt` is the latest receipt of the family that is furthest
+ * behind: it may have stopped while the others go on, been retired, or had nothing new to copy.
+ * null when the names could not be grouped. */
+export type CopyReceipts={count:number;distinctDays:number;latestAt:string;families:{count:number;leastRecentAt:string}|null;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
 type TimerObservation={unit:Unit;loadState:string;activeState:string;unitFileState:string;
   lastTrigger:string|null;nextTrigger:string|null;
   /** null when it could not be read: unknown, never a success. */
@@ -80,21 +83,25 @@ async function readRuns(read:ReadOnlyTransport){
 }
 /** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
  * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
- * no file name, no content. R: unit, receipts, distinct days, latest (epoch seconds). */
+ * no file name, no content. A family is the part of the name before its date or digest;
+ * with an unexpected name the families are unknown (0), the counts stay.
+ * R: unit, receipts, distinct days, latest, families, latest of the family furthest behind (epoch seconds). */
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
-{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts\\n'; fi; } | awk -v unit="$unit" '{n++;if(!seen[$1]++)d++;if($2>m)m=$2} END{printf "R\\t%s\\t%d\\t%d\\t%d\\n",unit,n,d,m}'
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts %f\\n'; fi; } | awk -v unit="$unit" '{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;if(NF!=3||$3!~/^[A-Za-z0-9_.-]+$/){bad=1;next};k=$3;sub(/[._-]?[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*$/,"",k);if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t} END{for(k in last)if(!o||last[k]<o)o=last[k];if(bad)c=o=0;printf "R\\t%s\\t%d\\t%d\\t%d\\t%d\\t%d\\n",unit,n,d,m,c,o}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
   const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();
   if(rows.pop()!==''||rows.pop()!=='END'||rows.length!==UNITS.length)return null;
   for(const row of rows){
-    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})$/.exec(row),timer=`${match?.[1]}.timer`;
+    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})\t(\d{1,7})\t(\d{1,10})$/.exec(row),timer=`${match?.[1]}.timer`;
     if(!match||!(UNITS as readonly string[]).includes(timer)||receipts.has(timer))return null;
-    const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000;
-    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000)return null;
-    receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
+    const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000,families=Number(match[5]),behind=Number(match[6])*1000;
+    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000||
+      families>count||(families>0)!==(behind>0)||(count===0&&families>0)||behind>latest)return null;
+    receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),
+      families:families?{count:families,leastRecentAt:new Date(behind).toISOString()}:null,writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
   }
   return receipts;
 }

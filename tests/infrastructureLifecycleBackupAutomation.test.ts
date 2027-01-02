@@ -1,4 +1,8 @@
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync,mkdtempSync,rmSync,utimesSync,writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { collectBackupAutomation,parseBackupTimerOutput } from '../src/infrastructureLifecycle/backupAutomation.js';
 import { assertReadOnlyCommand } from '../src/ssh/safety.js';
@@ -69,18 +73,51 @@ async function receipts(value:string|Error,stderr='',code=0){
   return result.timers.map(x=>x.copyReceipts);
 }
 const receipt=(unit:string,...fields:(string|number)[])=>['R',unit+'.service',...fields].join('\t')+'\n';
-const offsite=receipt('freebox-s2-offsite',40,38,1795758900),volumes=receipt('freebox-s2-volumes',9,3,1795680000);
+const offsite=receipt('freebox-s2-offsite',40,38,1795758900,2,1795672500),volumes=receipt('freebox-s2-volumes',9,3,1795680000,3,1795680000);
 test('each timer reports the receipts its script left, as a claim of that script and not a proof',async()=>{
   const claim={restoreVerified:false,writtenBy:'BACKUP_SCRIPT'};
   assert.deepEqual(await receipts(offsite+volumes+'END\n'),[
-    {count:40,distinctDays:38,latestAt:'2026-11-27T05:55:00.000Z',...claim},{count:9,distinctDays:3,latestAt:'2026-11-26T08:00:00.000Z',...claim}]);
-  assert.deepEqual((await receipts(offsite+receipt('freebox-s2-volumes',0,0,0)+'END\n'))[1],null,'no receipt found proves nothing');
+    {count:40,distinctDays:38,latestAt:'2026-11-27T05:55:00.000Z',families:{count:2,leastRecentAt:'2026-11-26T05:55:00.000Z'},...claim},{count:9,distinctDays:3,latestAt:'2026-11-26T08:00:00.000Z',families:{count:3,leastRecentAt:'2026-11-26T08:00:00.000Z'},...claim}]);
+  assert.deepEqual((await receipts(offsite+receipt('freebox-s2-volumes',0,0,0,0,0)+'END\n'))[1],null,'no receipt found proves nothing');
 });
 test('unreadable, cut or inconsistent receipts are unknown, never zero',async()=>{
-  for(const value of ['',offsite+volumes,offsite+'END\n',offsite+offsite+'END\n',offsite+receipt('other',1,1,1)+'END\n',
-    receipt('freebox-s2-offsite',1,2,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',3,1,1795999999)+volumes+'END\n',
-    receipt('freebox-s2-offsite','/var/lib/x',1,1)+volumes+'END\n',offsite+volumes+'END\nsortie plafonnée'])
+  for(const value of ['',offsite+volumes,offsite+'END\n',offsite+offsite+'END\n',offsite+receipt('other',1,1,1,1,1)+'END\n',
+    receipt('freebox-s2-offsite',1,2,1795758900,1,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',3,1,1795999999,1,1795999999)+volumes+'END\n',
+    receipt('freebox-s2-offsite','/var/lib/x',1,1,1,1)+volumes+'END\n',offsite+volumes+'END\nsortie plafonnée',
+    receipt('freebox-s2-offsite',2,1,1795758900,3,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',2,1,1795672500,1,1795758900)+volumes+'END\n',
+    receipt('freebox-s2-offsite',2,1,1795758900,0,9)+volumes+'END\n',receipt('freebox-s2-offsite',0,0,0,1,0)+volumes+'END\n',receipt('freebox-s2-offsite',2,1,1795758900)+volumes+'END\n'])
     assert.deepEqual(await receipts(value),[null,null],JSON.stringify(value));
   assert.deepEqual(await receipts(offsite+volumes+'END\n','permission denied'),[null,null]);
   assert.deepEqual(await receipts(Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_84')),[null,null]);
+});
+test('the real command shows a family that stopped while the others go on',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'ailm-receipts-')),script=join(root,'backup.sh'),bin=join(root,'bin');
+  try{
+    const sha=(n:number)=>n.toString(16).padStart(64,'a'),day=86_400,last=1795758900;
+    const write=(unit:string,name:string,at:number)=>{const file=join(root,unit,name);writeFileSync(file,'x');utimesSync(file,at,at);};
+    for(const unit of ['freebox-s2-offsite','freebox-s2-volumes'])mkdirSync(join(root,unit),{recursive:true});
+    mkdirSync(bin);
+    writeFileSync(script,`#!/bin/bash\n# ${root}/freebox-s2-offsite ${root}/freebox-s2-volumes\n`);
+    writeFileSync(join(bin,'systemctl'),`#!/bin/sh\necho 'ExecStart={ path=${script} ; argv[]=${script} ; ignore_errors=no }'\n`,{mode:0o755});
+    for(let i=0;i<5;i++){
+      write('freebox-s2-offsite',`alpha-${sha(i)}.verified`,last-i*day);
+      if(i>=3)write('freebox-s2-offsite',`beta-db-${sha(i)}.verified`,last-i*day);
+      write('freebox-s2-volumes',`2026112${7-i}.verified`,last-i*day);
+    }
+    write('freebox-s2-offsite','last-success',last);
+    let command='';
+    await collectBackupAutomation(async(_host,value)=>{if(value.includes('.verified'))command=value;return {stdout:value.includes('.timer')?output:'',stderr:'',code:0};},()=>1);
+    const local=command.replaceAll('/var/lib/',root+'/');
+    const run=()=>spawnSync('bash',['-c',local],{encoding:'utf8',env:{...process.env,PATH:`${bin}:${process.env.PATH}`}});
+    const first=run();
+    assert.equal(first.stderr,'');
+    const [main,volume]=await receipts(first.stdout);
+    assert.deepEqual([main?.count,main?.distinctDays,main?.latestAt,main?.families],[7,5,'2026-11-27T05:55:00.000Z',{count:2,leastRecentAt:'2026-11-24T05:55:00.000Z'}]);
+    assert.deepEqual(volume?.families,{count:1,leastRecentAt:'2026-11-27T05:55:00.000Z'},'dated receipts form one family');
+    assert.ok(!/alpha|beta/.test(first.stdout),'no receipt name leaves the server');
+    write('freebox-s2-offsite','strange name.verified',last);
+    const [odd,same]=await receipts(run().stdout);
+    assert.deepEqual([odd?.count,odd?.families],[8,null],'with an unexpected name the families are unknown, the count stays');
+    assert.deepEqual(same,volume);
+  }finally{rmSync(root,{recursive:true,force:true});}
 });
