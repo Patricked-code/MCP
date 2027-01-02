@@ -209,8 +209,18 @@ Analyse en lecture seule ; aucun réglage modifié.
 ## Journaux des conteneurs — 02/01/2027
 
 - **Besoin** : le patrimoine historique demande de surveiller les journaux qui grossissent sans fin. `docker system df` ne les compte pas.
-- **Candidat** : `containerLogs`, ajouté à l'audit de chaque hôte. Par conteneur : projet, service, place occupée (fichiers tournés compris) et rotation `LIMITED`, `UNLIMITED` ou `NOT_ASSESSED`.
+- **Déployé** par [#735](https://github.com/Patricked-code/MCP/pull/735) (`712a306b`) : `containerLogs`, ajouté à l'audit de chaque hôte. Par conteneur : projet, service, place occupée (fichiers tournés compris) et rotation `LIMITED`, `UNLIMITED` ou `NOT_ASSESSED`.
 - **Limites** : seul le format `json-file` est mesuré ; une taille inconnue est comptée à part, jamais comme zéro. Une limite ou une étiquette illisible reste inconnue pour son conteneur, sans masquer les autres. Aucun chemin ni ligne de journal ne sort du serveur ; aucune rotation n'est modifiée.
 - **Éprouvé** sur un Docker réel isolé, sous bash et dash : tailles identiques aux blocs occupés sur le disque ; démon arrêté, réponse `UNVERIFIED`.
+- **Observé** le 02/01/2027 à 06:25 UTC : lecture complète sur S1 et S2. Le détail par conteneur est remis au propriétaire, pas publié ici.
 
-NEXT_ACTION: AILM-01 — déployer et observer `containerLogs`, contrôler le passage de la sauvegarde des volumes de S2 du 02/01/2027, puis mesurer la capacité Freebox quand sa configuration privée existe : AILM-02, 03 et 07 en dépendent. En parallèle : AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Reçus des sauvegardes automatiques — 02/01/2027
+
+- **Besoin** : `lastRun` dit qu'un passage s'est terminé sans erreur, pas qu'une copie existe. Les scripts de S2 laissent un reçu après leurs propres contrôles.
+- **Candidat** : `copyReceipts`, ajouté à chaque sauvegarde automatique de S2. Il donne le nombre de reçus, les jours distincts et la date du dernier.
+- **Limites** : un reçu est une déclaration du script. Seul le dossier qui porte le nom du service est compté, pour ne pas lui attribuer les reçus d'une autre sauvegarde. AILM ne relit pas la copie distante et ne la restaure pas ; `restoreVerified` reste faux. Aucun reçu trouvé donne « inconnu », jamais zéro.
+- **Confidentialité** : ni chemin, ni nom de fichier, ni contenu ne sort du serveur.
+- **Éprouvé** en environnement isolé, sous bash et dash, avec systemd simulé.
+- **Passage instantané des volumes** : normal d'après le patrimoine privé. Ce service a un second créneau quotidien de rattrapage, sans effet quand la copie du jour est faite.
+
+NEXT_ACTION: AILM-01 — déployer et observer `copyReceipts`, contrôler le passage de la sauvegarde des volumes de S2 du 02/01/2027, puis mesurer la capacité Freebox quand sa configuration privée existe : AILM-02, 03 et 07 en dépendent. En parallèle : AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

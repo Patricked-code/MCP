@@ -16,7 +16,7 @@
 | `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
 | `src/infrastructureLifecycle/dataStores.ts` | Volumes Docker et moteurs de bases par projet, nombre de bases Plesk | 01 |
 | `src/infrastructureLifecycle/backupCoverage.ts` | Lien entre chaque volume ou base et le mécanisme qui le nomme, « inconnu » par défaut | 01 |
-| `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2 et issue de leur dernier passage | 07 |
+| `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2, issue de leur dernier passage et reçus laissés par leurs scripts | 07 |
 | `src/infrastructureLifecycle/privateReceiptObservation.ts`, `src/infrastructureLifecycle/backupReceipt.ts`, `src/infrastructureLifecycle/prc17Operation.ts` | Reçus privés et contrat PRC17 | 07, 08 |
 | `src/tools/cleanupPlan.ts`, `src/infrastructureLifecycle/maintenancePlan.ts` | Plans en lecture seule | 09 |
 | `src/infrastructureLifecycle/freeboxCapacity.ts` | Capacité Freebox | 10 |
@@ -32,9 +32,9 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 | Registre par serveur, projet, application, base, volume, dossier | 01 | Capacités, images et stockage Docker, archives Plesk par catégorie, volumes et moteurs de bases (`dataStores`), lien avec un mécanisme (`backupCoverage`, observé) | Preuve de copie et de restauration ; données hors volume nommé |
 | Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
-| Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé) | Reçus : preuve que les copies existent et se restaurent |
+| Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé), reçus écrits par leurs scripts (`copyReceipts`, candidat) | Relecture indépendante des copies et restauration |
 | PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07, 08 | Aucun module AILM ; scripts préparés hors dépôt, non admis | Observation, raccordement aux mécanismes existants, restauration |
-| Journaux : mesurer leur croissance, poser une rotation sans perdre d'incident | 01, 04, 09 | `containerLogs` : conteneurs Docker, limite comprise (candidat) | Journaux du système, des applications et des bases ; politique de rotation validée par le propriétaire |
+| Journaux : mesurer leur croissance, poser une rotation sans perdre d'incident | 01, 04, 09 | `containerLogs` : conteneurs Docker, limite comprise (observé) | Journaux du système, des applications et des bases ; politique de rotation validée par le propriétaire |
 | Fichiers supprimés encore ouverts, qui occupent le disque sans apparaître | 01, 03 | Rien | Observation en lecture seule |
 | Objectifs de perte et de délai de reprise, par ressource critique | 04, 08 | Rien | Décision du propriétaire, puis contrôle |
 | Récupération des clés de chiffrement sans dépendre des serveurs | 07, 08 | Rien | Procédure privée, à éprouver |
