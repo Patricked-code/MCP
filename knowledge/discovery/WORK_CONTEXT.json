@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "e852ecb18f8c7197843b29b6a856ddea8c60044d",
+  "sourceCommit": "200509159ee4ab77326eaa9cd3d6e876466c7159",
   "pullRequests": [
     {
       "number": 85,
@@ -490,26 +490,16 @@
       "updatedAt": "2027-01-02T06:24:45Z",
       "base": "main",
       "draft": true
-    },
-    {
-      "number": 738,
-      "title": "feat(ailm): compter les reçus laissés par les sauvegardes automatiques de S2 (#492)",
-      "state": "open",
-      "head": "claude/ailm-copy-receipts-179887105725010",
-      "headSha": "10688216da75425e7a731efbbeb93f1aa54de8be",
-      "updatedAt": "2027-01-02T06:26:57Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 50,
+    "openPullRequests": 49,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 32,
-    "observedAt": "2027-01-02T06:28:07Z"
+    "draftCount": 31,
+    "observedAt": "2027-01-02T06:32:27Z"
   }
 }
