@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "80832909240e1b4f0990ae62ffd8e7aacc92547f",
+  "sourceCommit": "686717e88a042e229bab3574317bfc96c45b1957",
   "prs": [
     {
       "number": 1,
@@ -5118,8 +5118,8 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T03:21:55Z",
-      "head": "6b358e7ee559cd31ca9323dce3300588e6a8ca7e",
+      "updatedAt": "2027-01-02T03:38:47Z",
+      "head": "d8442079385f6065b13dbba521f5ac134c8e1b7c",
       "url": "https://github.com/Patricked-code/MCP/pull/731"
     },
     {
@@ -5139,6 +5139,24 @@
       "updatedAt": "2027-01-02T03:29:41Z",
       "head": "f232877922393d97e6f179e71fd384723a95f2e6",
       "url": "https://github.com/Patricked-code/MCP/pull/733"
+    },
+    {
+      "number": 734,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T03:37:45Z",
+      "updatedAt": "2027-01-02T03:37:45Z",
+      "head": "c3f8c2b29d2144dd4930f6a262125b17f3cecabd",
+      "url": "https://github.com/Patricked-code/MCP/pull/734"
+    },
+    {
+      "number": 735,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-02T03:35:10Z",
+      "head": "aa6d31b3a6a3f060c3310063a48052eb935d9617",
+      "url": "https://github.com/Patricked-code/MCP/pull/735"
     }
   ],
   "issues": [
@@ -5902,7 +5920,7 @@
       "number": 313,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T03:20:43Z",
+      "updatedAt": "2027-01-02T03:38:59Z",
       "url": "https://github.com/Patricked-code/MCP/issues/313"
     },
     {
@@ -6105,7 +6123,7 @@
       "number": 492,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T02:20:49Z",
+      "updatedAt": "2027-01-02T03:35:35Z",
       "url": "https://github.com/Patricked-code/MCP/issues/492"
     },
     {
@@ -6324,6 +6342,11 @@
     {
       "name": "claude/ailm-backup-store-179868271322236",
       "sha": "a44014769886d092278c48bec2f3f46e0f3b7434",
+      "protected": false
+    },
+    {
+      "name": "claude/ailm-coverage-observed-179886090523212",
+      "sha": "aa6d31b3a6a3f060c3310063a48052eb935d9617",
       "protected": false
     },
     {
@@ -6673,7 +6696,7 @@
     },
     {
       "name": "main",
-      "sha": "80832909240e1b4f0990ae62ffd8e7aacc92547f",
+      "sha": "686717e88a042e229bab3574317bfc96c45b1957",
       "protected": true
     },
     {
@@ -7274,6 +7297,11 @@
     {
       "name": "mcp/docs-reconcile-79c82c5790bacf5cd1d48152c6facdf47d0a4591",
       "sha": "a8973497331f2e9878882560bdd90c85c9ca15bb",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-80832909240e1b4f0990ae62ffd8e7aacc92547f",
+      "sha": "c3f8c2b29d2144dd4930f6a262125b17f3cecabd",
       "protected": false
     },
     {
@@ -7943,7 +7971,7 @@
     },
     {
       "name": "mcp/lab-agent-bus-live-313",
-      "sha": "6b358e7ee559cd31ca9323dce3300588e6a8ca7e",
+      "sha": "d8442079385f6065b13dbba521f5ac134c8e1b7c",
       "protected": false
     },
     {
