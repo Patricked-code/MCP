@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : fichiers supprimés encore ouverts (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : journaux hors conteneurs (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `hostLogs`, la place occupée par les journaux du système, de Plesk, des sites, de PM2 et de MySQL. Lecture seule, champ additif.
+
+## 2027-01-02 — AILM-01 : fichiers supprimés encore ouverts (#492, déployé par #745)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `deletedFiles`, la place que gardent sur le disque les fichiers supprimés mais encore ouverts, par processus. Lecture seule, champ additif.
 
