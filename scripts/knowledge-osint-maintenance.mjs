@@ -226,6 +226,8 @@ export function extendReader(js){
   // A participant is a declared AI session. People are never named: the repository is public.
   const participants=' for(const x of experience.framework.continuity?.initialCheckpoints??[]){if(!x.session||!n.has(x.id))continue;const from="continuity.initialCheckpoints.session",sid=add("PARTICIPANT:"+x.session,"participant","Session "+x.session.slice(-8),{status:"DECLARED_BY_CHECKPOINT",role:"AI_SESSION"},from);put(root,sid,"intervenant",from,"PARENT_OR_ASSOCIATION");put(x.id,sid,"redige_par",from,"HISTORICAL_EVIDENCE");}\n';
   if(!js.includes(participants)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>participants+last);}
+  const complements=' {const known=new Map((experience.framework.continuity?.initialCheckpoints??[]).filter(x=>n.has(x.id)).map(x=>[x.evidence,x.id])),from="continuity.complements",message=u=>known.get(u)??add("JOURNAL:"+u.split("-").pop(),"journal_message","Message "+u.split("-").pop(),{status:"PUBLIC_JOURNAL_ENTRY",url:u},from);for(const x of experience.framework.continuity?.complements??[]){const a=message(x.from),b=message(x.to);for(const id of [a,b])if(id.startsWith("JOURNAL:"))put(root,id,"message_journal",from,"PARENT_OR_ASSOCIATION");put(a,b,"complete",from,"EXPLICIT_REFERENCE");}}\n';
+  if(!js.includes(complements)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>complements+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
