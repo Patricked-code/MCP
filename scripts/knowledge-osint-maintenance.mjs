@@ -212,6 +212,11 @@ export function extendReader(js){
   if(!js.includes(goals)){check(js.split(loop).length===2,'READER_DRIFT');js=js.replace(loop,()=>goals+loop);}
   const last=' const unresolved=[...n.values()].filter(',incidents=' for(const x of contract?.incidents??[]){const iid=add(x.id,"incident",x.title,{status:x.status},"meshContract.incidents");put(root,iid,"incident","meshContract.incidents","PARENT_OR_ASSOCIATION");put(iid,fileRef(x.evidence,"meshContract.incidents"),"incident_document","meshContract.incidents","HISTORICAL_EVIDENCE");for(const number of x.correctedByPrs??[])if(n.has(pr(number)))put(iid,pr(number),"est_corrige_par","meshContract.incidents","HISTORICAL_EVIDENCE");}\n';
   if(!js.includes(incidents)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>incidents+last);}
+  // Integration means merged, never deployed. A reader copy may meet a register without these fields.
+  const flow=' for(const x of contract?.incidents??[])for(const target of x.blocks??[]){const id=typeof target==="number"?pr(target):fileRef(target,"meshContract.incidents");if(!n.has(id))continue;put(x.id,id,"bloque","meshContract.incidents","HISTORICAL_EVIDENCE");for(const number of x.correctedByPrs??[])if(n.has(pr(number))&&pr(number)!==id)put(pr(number),id,"debloque","meshContract.incidents","HISTORICAL_EVIDENCE");}\n'
+    +' for(const x of experience.framework.continuity?.deliveries??[]){if(!n.has(pr(x.pr)))continue;const from="continuity.deliveries",iid=add("INTEGRATION:PR-"+x.pr,"integration","Fusion de la PR #"+x.pr,{status:"MERGED_NOT_DEPLOYMENT_PROOF"},from),c=commitRef(x.mergeCommit,from);put(root,iid,"integration",from,"PARENT_OR_ASSOCIATION");put(pr(x.pr),iid,"integree_par",from,"HISTORICAL_EVIDENCE");put(iid,c,"commit_integration",from,"HISTORICAL_EVIDENCE");for(const r of x.reviews??[]){const rid=add("REVIEW:"+r.id,"review","Revue "+r.state,{status:r.state,authorType:r.authorType,submittedAt:r.submittedAt},from);put(pr(x.pr),rid,"revue",from,"HISTORICAL_EVIDENCE");const head=commitRef(r.commit,from);if(head)put(rid,head,"commit_relu",from,"HISTORICAL_EVIDENCE");}}\n'
+    +' for(const x of experience.framework.continuity?.publications??[]){const from="continuity.publications",pid=add("PUBLICATION:"+x.commit,"publication","Publication "+x.commit.slice(0,8),{status:"PUBLISHED_SNAPSHOT",publishedAt:x.publishedAt},from);put(root,pid,"publication",from,"PARENT_OR_ASSOCIATION");put(pid,commitRef(x.sourceCommit,from),"source_publiee",from,"HISTORICAL_EVIDENCE");}\n';
+  if(!js.includes(flow)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>flow+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -377,7 +382,11 @@ export function linkIncidents(exp,markdown){
     const [,id,title]=/^(INC-\d{3}) — (.+)$/m.exec(text);check(!seen.has(id),'OSINT_INCIDENT_DUPLICATE');seen.add(id);
     const cell=name=>text.split('\n').find(l=>l.startsWith('| '+name+' | '))?.slice(name.length+5).replace(/ \|$/,'').trim();
     const status=cell('État actuel');check(status,'OSINT_INCIDENT_INCOMPLETE');
-    return {id:root+'-'+id,title,status,evidence:INCIDENT_SOURCE,
+    // A pull request link or a repository path between backquotes. Nothing else names a blocked item.
+    const blocked=cell('Élément bloqué')??'',blocks=[...new Set([...blocked.matchAll(/\/Patricked-code\/MCP\/pull\/(\d+)/g)].map(m=>Number(m[1]))),
+      ...new Set([...blocked.matchAll(/`([\w./-]+\/[\w.-]+)`/g)].map(m=>m[1]))];
+    check(!blocked||blocks.length,'OSINT_INCIDENT_BLOCK_UNRESOLVED');
+    return {id:root+'-'+id,title,status,evidence:INCIDENT_SOURCE,...(blocks.length?{blocks}:{}),
       correctedByPrs:[...new Set([...(cell('Correction effectuée')??'').matchAll(/\/Patricked-code\/MCP\/pull\/(\d+)/g)].map(m=>Number(m[1])))]};
   });
   if(incidents.length)mesh.incidents=incidents;

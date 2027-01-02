@@ -24,8 +24,8 @@ Préfixe commun : `WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01-`.
 | PROP-01 | Autorité LAB | Proposée, rapprochée | `__START_HERE.md`, `__DOCUMENT_AUTHORITIES.md` | Aucun LAB OSINT trouvé parmi les branches ni dans les commentaires de #529 antérieurs au 2 janvier. L’environnement permanent existe déjà : dossier sur `main`, publication sur `mcp/state/current`, journal #529 | Aucun LAB à créer sans besoin démontré. `mcp/lab-agent-bus-live-313` appartient au bus |
 | PROP-02 | Autorité de communication | Proposée, rapprochée | #529 et son FLOW_ID, #313 pour le bus | Le FLOW_ID du chantier est en service. Aucun BUS_ID ni CHANNEL_ID attesté pour OSINT | Raccordement à décider par #313. Une publication ne prouve pas une livraison |
 | PROP-03 | Autorité des propositions et décisions | Proposée, appliquée ici en partie | Ce document, tables DECISION et INSTRUCTION, #555 pour les conversations | 18 décisions d’origine, 12 ajoutées le 1er janvier. Identifiants et sources présents | Alternatives et motif de rejet sans champ. Les propositions ne sont pas encore lues par le registre |
-| PROP-04 | Familles de mémoire canonique | Proposée, rapprochée | Dictionnaire des 42 tables | 18 familles existantes, 17 partielles, 1 absente | Compléter les familles partielles, sans 36 tables |
-| PROP-05 | Capitalisation des interventions et constructions | Proposée, partielle | WORK, CHANGE, CHECKPOINT, `linkDeliveries`, §27 et §28 | PR, commits et incidents reliés automatiquement | Acteurs, revues et résultats de tests non reliés un à un |
+| PROP-04 | Familles de mémoire canonique | Proposée, rapprochée | Dictionnaire des 42 tables | 19 familles existantes, 16 partielles, 1 absente | Compléter les familles partielles, sans 36 tables |
+| PROP-05 | Capitalisation des interventions et constructions | Proposée, partielle | WORK, CHANGE, CHECKPOINT, `linkDeliveries`, §27 et §28 | PR, commits et incidents reliés automatiquement | Acteurs et résultats de tests non reliés un à un |
 | PROP-06 | Alimentation de l’architecture et des cartographies | Proposée, partielle | `__SOURCE_OF_TRUTH.md`, `osintMesh`, `osintMeshDelta` | Carte, maillage et comparaison entre deux publications disponibles | Vue cible non distinguée de la vue actuelle |
 
 Décisions liées : `DEC-31` conserve les six propositions, `DEC-32` impose un identifiant à chacune. Instruction liée : `REQ-22`. Aucune décision ne valide encore la réalisation d’une proposition.
@@ -65,15 +65,15 @@ Décisions liées : `DEC-31` conserve les six propositions, `DEC-32` impose un i
 | MEM-27 | Validations | VALIDATION | Existant | Identifiants VAL |
 | MEM-28 | Incidents | Maillage, sans table | Existant | Identifiants INC, tenus dans `__MEMORY.md` |
 | MEM-29 | Corrections | Relation `est_corrige_par` | Partiel | Lien incident vers PR, aucune entité correction |
-| MEM-30 | Blocages | RISK | Partiel | Aucune relation bloque ou débloque |
+| MEM-30 | Blocages | RISK, relation `bloque` | Partiel | 5 incidents reliés à ce qu’ils bloquent. Les réserves des lots ne le sont pas |
 | MEM-31 | Permissions | INSTRUCTION | Partiel | Aucun droit déduit. Autorités IAM et OAuth, hors registre |
-| MEM-32 | Publications | SOURCE | Partiel | Commits de `mcp/state/current`, aucune entité |
+| MEM-32 | Publications | Maillage, sans table | Existant | Nœuds `PUBLICATION`, reliés au commit source |
 | MEM-33 | Déploiements | DELIVERABLE, EVIDENCE | Partiel | `PRODUCTION_STATE.json` et Governed Deploy, aucune entité |
 | MEM-34 | Checkpoints | CHECKPOINT | Existant | Identifiants CP |
 | MEM-35 | Filiations | CHANTIER, MESH_RELATION | Existant | Parent, origine et sous-chantiers |
 | MEM-36 | États | STATE | Existant | 24 états |
 
-Bilan : 18 existantes, 17 partielles, 1 absente. Les quatre décisions du 30 décembre ci-dessous reçoivent les repères D04 à D07, dans leur ordre. Leur texte ne change pas.
+Bilan : 19 existantes, 16 partielles, 1 absente. Les quatre décisions du 30 décembre ci-dessous reçoivent les repères D04 à D07, dans leur ordre. Leur texte ne change pas.
 
 ## 2026-12-30 · Décisions de mise en œuvre
 

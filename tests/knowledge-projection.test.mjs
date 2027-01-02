@@ -4,7 +4,7 @@ import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
 import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {readFileSync} from 'node:fs';
-import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
+import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkReviews,linkPublications,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
 const fixture=()=>({head:h,treeSha:h,tree:['src/a.ts','src/b.ts','tests/a.test.ts','AGENTS.md'].map(blob),evidence:{evidenceHead:h,sourceDigest:d,contradictions:[],architecture:{modules:['src/a.ts','src/b.ts'],imports:[{from:'src/b.ts',to:'src/a.ts'}],routes:[]}},standalone:{catalogueDigest:d,registeredToolCount:1,resourceCount:1,tools:[{name:'ping',contractDigest:d}]},http:null,history:[h]});
 test('determinism and exact source',()=>{const f=fixture(),a=buildBundle(f);f.tree.reverse();assert.deepEqual(a,buildBundle(f));assert.equal(verifyBundle(a).sourceCommit,h);});
@@ -1208,6 +1208,18 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.equal(mesh.nodes.filter(x=>x.kind==='incident').length,incidents.length);
     const fixes=mesh.edges.filter(e=>Object.values(e).includes('est_corrige_par')).map(e=>e.from+'>'+e.to);
     assert.deepEqual(fixes.sort(),incidents.flatMap(i=>i.correctedByPrs.map(n=>i.id+'>PR-'+n)).sort(),'every correction reaches an indexed pull request');
+    const flow=r=>mesh.edges.filter(e=>e.relation===r).map(e=>e.from+'>'+e.to).sort();
+    assert.deepEqual(flow('bloque'),incidents.flatMap(i=>(i.blocks??[]).map(t=>i.id+'>'+(typeof t==='number'?'PR-'+t:'SOURCE:'+t))).sort());
+    assert.ok(flow('debloque').includes('PR-613>SOURCE:.github/workflows/mcp-knowledge-publication.yml'));
+    assert.ok(flow('debloque').every(e=>e.split('>')[0]!==e.split('>')[1]),'a pull request never unblocks itself');
+    assert.ok(mesh.nodes.filter(x=>x.id.startsWith('SOURCE:.github/workflows/')).every(x=>x.status==='EXACT_GIT_TREE_PATH'));
+    const c=exp.framework.continuity,source=c.deliveries[0].mergeCommit;
+    c.deliveries[0].reviews=[{id:7,state:'APPROVED',authorType:'User',submittedAt:null,commit:source}];
+    c.publications=[{commit:'d'.repeat(40),sourceCommit:source,publishedAt:null}];
+    const full=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{}),has=(f,r,t)=>full.edges.some(e=>e.from===f&&e.relation===r&&e.to===t),first=c.deliveries[0].pr;
+    assert.equal(full.nodes.filter(x=>x.kind==='integration').length,c.deliveries.length);
+    assert.ok(has('PR-'+first,'integree_par','INTEGRATION:PR-'+first)&&has('INTEGRATION:PR-'+first,'commit_integration','COMMIT:'+source));
+    assert.ok(has('PR-'+first,'revue','REVIEW:7')&&has('PUBLICATION:'+'d'.repeat(40),'source_publiee','COMMIT:'+source));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -1262,4 +1274,21 @@ test('OSINT #529: every proposal and memory family has one stable identifier and
   const tables=new Set(currentExperience().framework.identityAndTracking.relationalModel.tables.map(t=>t.name)),states={Existant:0,Partiel:0,Absent:0};
   for(const [id,,support,state] of rows('MEM')){for(const [name] of support.matchAll(/\b[A-Z]{4,}(?:_[A-Z]+)*\b(?!\.md)/g))assert.ok(tables.has(name),id+' '+name);states[state]++;}
   assert.ok(text.includes(`Bilan : ${states.Existant} existantes, ${states.Partiel} partielles, ${states.Absent} absente.`));
+});
+
+test('OSINT #529: reviews are read once without identity, publications keep only verified refreshes',async()=>{
+  const exp=entryExperience(),c=exp.framework.continuity;for(const d of c.deliveries)delete d.reviews;
+  const asked=[],fetchReviews=async n=>{asked.push(n);return n===655?[{id:1,state:'APPROVED',user:{login:'someone',type:'User'},body:'private words',submitted_at:'2026-12-30T00:00:00Z',commit_id:'a'.repeat(40)},{id:2,state:'PENDING'}]:[];};
+  await linkReviews(exp,fetchReviews);await linkReviews(exp,fetchReviews);assert.deepEqual(asked,[655,678]);
+  assert.deepEqual(c.deliveries[0].reviews,[{id:1,state:'APPROVED',authorType:'User',submittedAt:'2026-12-30T00:00:00Z',commit:'a'.repeat(40)}]);
+  linkDeliveries(exp,[osintPull(655,'feat(osint): show the principle','4150827a6dcaf3524e6f27fc85bf3972ef2a4675')]);assert.equal(c.deliveries[0].reviews.length,1);
+  assert.doesNotMatch(JSON.stringify(c.deliveries),/someone|private words/);
+  const made=(sha,message)=>({sha:sha.repeat(40),commit:{message,committer:{date:'2026-12-31T00:00:00Z'}}}),ok='docs(knowledge): refresh verified source ';
+  linkPublications(exp,[made('b',ok+'c'.repeat(40)),made('d','Merge #615'),made('e',ok+'f'.repeat(40))]);
+  assert.deepEqual(c.publications.map(p=>[p.commit[0],p.sourceCommit[0]]),[['e','f'],['b','c']]);
+  const once=JSON.stringify(exp);linkPublications(exp,null);linkPublications(exp,[]);assert.equal(JSON.stringify(exp),once);
+  await linkReviews(null);await linkReviews({});linkPublications({},[]);
+  const mesh=exp.framework.identityAndTracking.relationalModel.meshContract,text=readFileSync(INCIDENT_SOURCE,'utf8');linkIncidents(exp,text);
+  assert.deepEqual(mesh.incidents.filter(i=>i.blocks).map(i=>i.id.slice(-3)),['001','010','012','015','017']);
+  assert.throws(()=>linkIncidents(exp,text.replace(/\| Élément bloqué \| .*/,'| Élément bloqué | la CI |')),/OSINT_INCIDENT_BLOCK_UNRESOLVED/);
 });
