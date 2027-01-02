@@ -81,3 +81,4 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - Correction : AUTO-02 ne produit de reçu que pour `[PROGRAM INTAKE]`/`[PROGRAM MANDATE]` sur #235/#313.
 - C6 : #320 compatible avec `main` (aucun conflit, 27/27 PASS, tsc 0, local).
 - C1 fait : sujets OAuth fixes (Q-E4 ouverte) ; #604 orpheline.
+- C7 : dossier d'admission BUS-03 préparé (`__ROADMAP`). LOT 1 : plus d'étape indépendante admissible ; en attente de décisions.

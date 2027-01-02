@@ -46,7 +46,7 @@ Priorité exclusive : terminer BUS LIVE. Généralisation méthodologique diffé
 | C4 | Capacités natives réutilisables (AUTO-02 : reçu serveur ≠ ACK destinataire) | BUS-01 | C1 | matrice réemploi | `__ARCHITECTURE` | EN COURS (conditions AUTO-02 vérifiées) | LOT 1 | compléter la matrice |
 | C5 | BUS-02 critères et dossier RED T-01..T-15 (N participants, isolation, reprise, révocation, concurrence, non-régression) | BUS-02 | C3 | dossier complet | `__TEST_PLAN` | DOSSIER PRÉPARÉ | écriture des tests : approbation distincte | étendre le dossier aux scénarios ajoutés |
 | C6 | Réconcilier #320 au SHA exact, compatibilité avec `main` actuel, préservée intacte | BUS-03 prép. | C1 | rapport de compatibilité | diff et CI | FAIT (local) : aucun conflit, 27/27 PASS, tsc 0 | LOT 1 (lecture) | CI GitHub à rejouer en BUS-03 |
-| C7 | Régulariser l'admission technique de BUS-03, `STOP_WRITE`, autorités effectives | BUS-03 | C3, C5 | décision du propriétaire tracée | `__MANDATE` | À FAIRE | propriétaire | préparer le dossier d'admission BUS-03 |
+| C7 | Régulariser l'admission technique de BUS-03, `STOP_WRITE`, autorités effectives | BUS-03 | C3, C5 | décision du propriétaire tracée | `__MANDATE` | DOSSIER PRÉPARÉ (ci-dessous) | propriétaire | décision du propriétaire |
 | C8 | Implémenter additivement dans le périmètre admis | BUS-03 | C7 | tests T-* verts | CI au SHA | BLOQUÉ | gate | — |
 | C9 | Vérifier le transport réel (publication, réception) | BUS-03 | C8, #647 | preuve de bout en bout | journaux | BLOQUÉ | gate | — |
 | C10 | N participants, flux isolés, ACK individuels | BUS-03 | C8 | T-03, T-05, T-06 verts | CI | BLOQUÉ | gate | — |
@@ -54,3 +54,19 @@ Priorité exclusive : terminer BUS LIVE. Généralisation méthodologique diffé
 | C12 | BUS-04 recette réelle, preuves au SHA, transfert, certification | BUS-04 | C9..C11 | R-01, C-01, C-02 | preuves | BLOQUÉ | deploy gouverné | — |
 
 `BUS_LIVE_OPERATIONAL` n'est jamais déclaré sur la seule base d'un échange GitHub.
+
+## Dossier d'admission technique — BUS-03 (implémentation) — PRÉPARÉ, NON DEMANDÉ
+Décrit ce qu'une approbation couvrirait. Ne vaut ni demande ni autorisation.
+
+| Élément | Contenu proposé |
+|---|---|
+| Prérequis | Q-E1..Q-E4 validées ; enveloppe v1 figée ; BUS-02 écrit en RED et admis ; `STOP_WRITE` levé par le propriétaire pour ce périmètre ; coordination avec le responsable de #646/#647 |
+| Étape 1 | Intégrer #320 (reader replay) : rebaser ou reprendre son diff tel quel (compatibilité vérifiée en C6), CI au SHA exact |
+| Fichiers ajoutés | `src/operationalMemory/agentBus.ts` (service : flows, acceptation, séquence, ACK, replay) ; store atomique des flows et du contenu via `createAtomicJsonStore` |
+| Fichiers modifiés (additif) | `eventJournal.ts` : nouveaux types `bus.*` et leurs clés allowlistées ; `config.ts` : paramètres de rétention ; enregistrement d'outils MCP lecture/écriture bornés (à définir avec la cartographie des fonctions) |
+| Fichiers interdits | `operationalAudit.ts` (collision #319/#647), OAuth (#207), transports de #647 avant leur fusion |
+| Branche | branche de réalisation distincte du LAB, déterminée après contrôle de collision ; PR brouillon ; pas de force-push |
+| Tests | T-01..T-15 passent de RED à GREEN ; tests existants inchangés et verts ; `tsc` 0 erreur |
+| Sécurité | identité participant selon Q-E4 ; filtrage des droits avant diffusion et replay ; contenu jamais dans le journal |
+| Réversibilité | fonctionnalité additive, désactivable par configuration ; aucune migration destructive |
+| Sortie | revue indépendante ; merge selon la gouvernance ; déploiement gouverné ; puis C9..C12 |

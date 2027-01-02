@@ -22,4 +22,4 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 12 étapes C1–C12 dans `__ROADMAP` : C1 fait ; C3, C4 en cours ; C5 dossier préparé ; C6 fait (local) ; C2, C7–C12 bloqués par des gates.
 
 ## NEXT_ACTION (unique)
-C7 : préparer le dossier d'admission BUS-03 (périmètre, fichiers, gates, prérequis Q-E1..4).
+Attendre les réponses à Q-E1..Q-E4 et les décisions du propriétaire sur les dossiers BUS-02 et BUS-03 ; entre-temps, à chaque réveil, lire #313 et intégrer. Aucune autre étape admissible en LOT 1 ne reste sans dépendance.
