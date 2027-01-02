@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
+  "sourceCommit": "3038ef3a638466a05313b08506f430e033b26efd",
   "coverage": "STATIC_LITERAL_OCCURRENCES_AND_ONE_CONSTANT_REFERENCE_NOT_RUNTIME_HANDLER_PROOF",
   "detectionMethod": "STATIC_LITERAL_REGEX_ONLY",
-  "scannedFiles": 276,
+  "scannedFiles": 277,
   "unreadableFiles": [],
   "additionalResolvedConstantFiles": [
     "src/infrastructureLifecycle/service.ts"

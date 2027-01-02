@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
+  "sourceCommit": "3038ef3a638466a05313b08506f430e033b26efd",
   "prs": [
     {
       "number": 1,
@@ -5079,11 +5079,11 @@
     },
     {
       "number": 727,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-01T23:23:36Z",
-      "head": "d7b1310f3f65c2a5d8567852573316996c3cba3d",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T00:42:41Z",
+      "updatedAt": "2027-01-02T00:42:41Z",
+      "head": "512c0278e8a5a96b0921a0eb7d959c091b5c1f51",
       "url": "https://github.com/Patricked-code/MCP/pull/727"
     }
   ],
@@ -6259,7 +6259,7 @@
     },
     {
       "name": "claude/ailm-data-stores-179884563032154",
-      "sha": "d7b1310f3f65c2a5d8567852573316996c3cba3d",
+      "sha": "512c0278e8a5a96b0921a0eb7d959c091b5c1f51",
       "protected": false
     },
     {
@@ -6599,7 +6599,7 @@
     },
     {
       "name": "main",
-      "sha": "bda2a051d7ebc6d8b6a45a0f88bf780ee84aff57",
+      "sha": "3038ef3a638466a05313b08506f430e033b26efd",
       "protected": true
     },
     {
