@@ -67,3 +67,13 @@ Curseur #313 : 8298288797.
 
 
 Voir aussi `__DISCOVERIES` (fiches BL-DISC-001 à 013).
+
+## BUS-02 / BUS-03 — LAB technique (2027-01-02)
+| Preuve | Référence | Nature |
+|---|---|---|
+| Admission | confirmation du propriétaire dans la session Claude Code, 06:53Z ; décision #313/8300587948 ; ACK #313/8300870102 | autorisation LAB seulement |
+| Branche technique | `mcp/lab-agent-bus-live-313-impl`, PR brouillon NO-MERGE [#739](https://github.com/Patricked-code/MCP/pull/739), base `main` `686717e` | — |
+| Reprise #320 | commit [`bf992ce`](https://github.com/Patricked-code/MCP/commit/bf992ce2) (diff inchangé), 18/18 en local | #320 non fusionnée |
+| RED | commit [`7052270`](https://github.com/Patricked-code/MCP/commit/70522700d0fd1d36d6ad4467cf1f2ad36ab83d52) : 0/23 | local |
+| GREEN | commit [`57b3293`](https://github.com/Patricked-code/MCP/commit/57b3293c11e3c3220e1898256804d3d5c15c800c) : 23/23 (Node 22 et 20), suite complète 2588/2588, tsc 0, docs:check, secrets | local ; CI exact SHA à observer |
+| Relais OSINT | `send_message` → `session_01USXbAW9GudxYVVtdRb9fLz`, `session_01USXbAXAXbhVYRdXxSZHcnh` : `delivered` | livraison, pas lecture |

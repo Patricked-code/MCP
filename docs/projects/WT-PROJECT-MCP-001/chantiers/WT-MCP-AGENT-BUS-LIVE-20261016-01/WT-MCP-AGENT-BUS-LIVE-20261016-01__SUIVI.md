@@ -91,3 +91,4 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - R-13..R-24, matrice de traçabilité, socle/intégrations/extensions ; T-16..T-25, R-02, R-03 ; principes dans `__ARCHITECTURE`. Écart : 10 types de message sur 20.
 - M-04 reçu (décision annoncée BUS-02/03 en LAB), non appliquée : confirmation du propriétaire demandée dans la session Claude.\n
 - Contrôle des collisions au HEAD `686717e` : #647 (config.ts, types.ts), #320 (journal).
+- 2027-01-02 : BUS-02 RED (7052270) puis BUS-03 GREEN (57b3293) sur PR #739 ; relais OSINT livré. Reste : CI exact SHA, recette R-01/R-03, T-08 crash entre chaque écriture, rétention configurée.
