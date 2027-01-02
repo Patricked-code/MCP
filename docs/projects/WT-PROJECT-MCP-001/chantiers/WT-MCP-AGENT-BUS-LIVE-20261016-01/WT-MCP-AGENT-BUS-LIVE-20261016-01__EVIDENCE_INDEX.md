@@ -19,7 +19,7 @@
 | PR #49, #154, #213, #231 | RECENSÉ | bootstrap, heartbeat, présence, dispatch |
 | #235 B1–B9 (6219204801) | LU | écarts B1–B9 : pas de reader/curseur, pas de SSE, pas de message/ACK, taxonomie à étendre |
 | GRT #115/#266/#269/#270/#288/#289/#291/#292 | À LIRE | autre dépôt |
-| Issues/PR MCP (toutes) | EN COURS | recherche titres bus/journal/replay/agent faite ; inventaire complet : curseur page=1 |
+| Issues/PR MCP (toutes) | RECENSÉ | 734 éléments (#1 à #731, tri par création, 8 pages) ; 78 pertinents par titre. Lus : #312, #320, #319, #321, #559, #622, #647. Curseur de lecture approfondie : #646 |
 
 ## Preuves
 | Preuve | Référence |
@@ -31,3 +31,9 @@
 | PR #320 — diff et CI | Fichiers : `eventJournal.ts` +19 (deux gardes de type exportées, sans changement de politique), `eventJournalReader.ts` +307 (replay borné par `eventId`, lecture seule, échec fermé si l'ancre manque), `tests/operationalEventJournalReplay.test.ts` +303. CI `validate` verte au head `05db818` (2026-10-19). `eventJournal.ts` est **inchangé sur `main`** depuis le merge-base `67e17a0` : l'apport s'applique sans conflit sur ce fichier, mais la CI doit être rejouée sur un main actuel. |
 | PR #319 | Ouverte, `operationalAudit.ts` + 3 tests. Aucun fichier commun avec #320 : pas de collision. |
 | PR #321 | Ouverte, `.mcp/agents.json` : déclare `MCP-AGENT-AUTO-INTAKE-BUS-001` (rôle `auto_intake_bus_integrator`, `clientBinding: UNATTESTED_RESOLVE_PER_REQUEST`, aucun droit d'écriture, `busCanonicalRootBinding: NOT_YET_IMPLEMENTED`, `authorityClaimed: false`). Ce profil n'est **pas** sur `main`. Identité d'agent à rapprocher de SP-AG. |
+| PR #647 / issue #646 (`WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01`) | Ouverte, non fusionnée, 80 commits. Construit adaptateurs de transport (HTTP, STDIO, SSE, IPC ; WS/gRPC en adaptateurs seuls), registres durables, hiérarchie de sessions autonomes, historique des transports. Touche `sessionService.ts`, `operationalAudit.ts`, `types.ts`, `config.ts`. **Dépendance et collision domain majeurs** pour le bus. |
+| PR #559 | Fusionnée : l'indexation d'un chantier se fait par une PR docs qui ajoute son dossier sur `main`, avec `markdown-inventory.json`. |
+| PR #622 | Ouverte, branche `lab/uew-methodology-621` : autre exemple de LAB documentaire avec dossier natif. |
+
+## Sources pertinentes par titre restant à lire (extrait)
+#44, #49, #59, #154, #213, #215, #222, #231, #329, #346, #373, #381, #385, #389, #395, #399, #413, #445, #513, #580, #604, #619, #684.

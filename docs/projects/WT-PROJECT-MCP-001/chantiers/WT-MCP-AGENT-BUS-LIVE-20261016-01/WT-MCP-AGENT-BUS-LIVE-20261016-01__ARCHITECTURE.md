@@ -9,6 +9,9 @@
 ## Composant de replay candidat
 PR #320 (ouverte, non fusionnée) : `eventJournalReader.ts`, replay borné par `eventId` pour une session gouvernée, lecture seule, sans ACK ni livraison. Il ne fait aucune autorisation : l'appelant doit revalider OAuth, la session, le dépôt et le destinataire. Candidat de réemploi pour le curseur du BUS-01, sous réserve d'une CI rejouée sur `main` actuel et d'une admission BUS-03.
 
+## Dépendance transport : #646 / PR #647
+Le chantier `WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01` (#646, PR #647, non fusionnée) porte déjà les transports multi-clients, les registres durables et la hiérarchie de sessions autonomes. Règle : le bus **compose** sur ces transports et sessions, il n'en crée pas de nouveaux. Collision domain commun : `sessionService.ts`, `operationalAudit.ts` (aussi touché par #319), `types.ts`, `config.ts`. Toute PR technique du bus attend la résolution de #647 ou une coordination explicite avec son responsable.
+
 ## Matrice des capacités de communication (observées)
 | Capacité | Claude Code (session cloud) | ChatGPT | MCP WealthTech |
 |---|---|---|---|

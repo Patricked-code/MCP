@@ -14,7 +14,7 @@ Rattaché au programme maître #235 **sans** en être une partie exécutable : a
 | SP-AG | Agents réutilisables (contrat seul) | AG-1 modèle type/instance/affectation ; AG-2 rapprochement 80 fonctions / GRT / MCP | À FAIRE |
 | SP-TC | Transformation cumulative (contrat seul) | TC-1 fan-out/fan-in ; TC-2 idempotence/cycles/budgets | À FAIRE |
 | SP-02 | BUS-02 Tests RED + LAB de recette | 02-1 scénarios ; 02-2 participants synthétiques ≥3 ; 02-3 critères de promotion | À FAIRE |
-| SP-03 | BUS-03 Implémentation additive | après admission gouvernée et levée STOP_WRITE | BLOQUÉ (gate) |
+| SP-03 | BUS-03 Implémentation additive | après admission gouvernée, levée STOP_WRITE et résolution de la dépendance #647 (transports/sessions) | BLOQUÉ (gate) |
 | SP-04 | BUS-04 E2E déployée et transfert | après SP-03 | BLOQUÉ |
 | SP-PE | Patrimoine d'ingénierie (40 familles, Open Engineering) | PE-1 matrice ; PE-2 écarts et extensions additives proposées | EN COURS |
 
