@@ -7,10 +7,10 @@ type Unit=typeof UNITS[number];
 export type BackupRun={outcome:'EXITED_WITHOUT_ERROR'|'FAILED'|'RUNNING'|'NOT_RUN_SINCE_BOOT';exitStatus:number|null;finishedAt:string|null};
 /** Receipts that the backup script leaves on the server after its own checks. They are its claim:
  * nothing here reads the copy again or restores it.
- * `families` groups them by kind of data. `leastRecentAt` is the latest receipt of the family that is furthest
- * behind: it may have stopped while the others go on, been retired, or had nothing new to copy.
- * null when the names could not be grouped. */
-export type CopyReceipts={count:number;distinctDays:number;latestAt:string;families:{count:number;leastRecentAt:string}|null;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
+ * `familyLatestAt` gives the latest receipt of each kind of data, without naming it, most recent first. A date that
+ * lags behind may mean that this copy stopped, that it was retired, or that it had nothing new to copy.
+ * null when the receipt names do not separate the kinds of data. */
+export type CopyReceipts={count:number;distinctDays:number;latestAt:string;familyLatestAt:string[]|null;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
 type TimerObservation={unit:Unit;loadState:string;activeState:string;unitFileState:string;
   lastTrigger:string|null;nextTrigger:string|null;
   /** null when it could not be read: unknown, never a success. */
@@ -83,25 +83,31 @@ async function readRuns(read:ReadOnlyTransport){
 }
 /** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
  * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
- * no file name, no content. A family is the part of the name before its date or digest;
- * with an unexpected name the families are unknown (0), the counts stay.
- * R: unit, receipts, distinct days, latest, families, latest of the family furthest behind (epoch seconds). */
+ * no file name, no content. A family is what remains of a name without its dates and its last digest; the
+ * families are unknown (-) as soon as one name has neither, has nothing else, or holds unexpected characters.
+ * R: unit, receipts, distinct days, latest, latest of each family (epoch seconds). */
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
-{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts %f\\n'; fi; } | awk -v unit="$unit" '{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;if(NF!=3||$3!~/^[A-Za-z0-9_.-]+$/){bad=1;next};k=$3;sub(/[._-]?[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].*$/,"",k);sub(/[._-]?[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*$/,"",k);if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t} END{for(k in last)if(!o||last[k]<o)o=last[k];if(bad)c=o=0;printf "R\\t%s\\t%d\\t%d\\t%d\\t%d\\t%d\\n",unit,n,d,m,c,o}'
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' '(' -name '*[!A-Za-z0-9_.-]*' -printf '%TY-%Tm-%Td %Ts ?\\n' -o -printf '%TY-%Tm-%Td %Ts %f\\n' ')'; fi; } | awk -v unit="$unit" '
+function family(name, w,c,i,cut,key){sub(/[.]verified$/,"",name);c=split(name,w,/[._-]+/);cut=0
+for(i=c;i>0;i--)if(length(w[i])>11&&w[i]~/^[0-9A-Fa-f]+$/){w[i]="";cut=1;break}
+for(i=1;i<=c;i++)if(w[i]~/^20[0-9][0-9][01][0-9][0-3][0-9](T[0-9]+Z?)?$/){w[i]="";cut=1}else if(i+1<c&&w[i]~/^20[0-9][0-9]$/&&w[i+1]~/^[01][0-9]$/&&w[i+2]~/^[0-3][0-9](T[0-9]+Z?)?$/){w[i]=w[i+1]=w[i+2]="";cut=1}
+key="";for(i=1;i<=c;i++)if(w[i]!="")key=key "-" w[i];return cut?key:""}
+{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;k=$3=="?"?"":family($3);if(k=="")bad=1;else if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t}
+END{if(!bad&&c<=20)for(k in last)list=list (list==""?"":",") last[k];printf "R\\t%s\\t%d\\t%d\\t%d\\t%s\\n",unit,n,d,m,list==""?"-":list}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
   const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();
   if(rows.pop()!==''||rows.pop()!=='END'||rows.length!==UNITS.length)return null;
   for(const row of rows){
-    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})\t(\d{1,7})\t(\d{1,10})$/.exec(row),timer=`${match?.[1]}.timer`;
+    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})\t(-|\d{1,10}(?:,\d{1,10}){0,19})$/.exec(row),timer=`${match?.[1]}.timer`;
     if(!match||!(UNITS as readonly string[]).includes(timer)||receipts.has(timer))return null;
-    const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000,families=Number(match[5]),behind=Number(match[6])*1000;
-    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000||
-      families>count||(families>0)!==(behind>0)||(count===0&&families>0)||behind>latest)return null;
+    const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000;
+    const families=match[5]==='-'?null:match[5]!.split(',').map(x=>Number(x)*1000).sort((a,b)=>b-a);
+    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000||(families&&(families.length>count||families[0]!==latest)))return null;
     receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),
-      families:families?{count:families,leastRecentAt:new Date(behind).toISOString()}:null,writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
+      familyLatestAt:families?.map(x=>new Date(x).toISOString())??null,writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
   }
   return receipts;
 }

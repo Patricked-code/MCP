@@ -73,52 +73,55 @@ async function receipts(value:string|Error,stderr='',code=0){
   return result.timers.map(x=>x.copyReceipts);
 }
 const receipt=(unit:string,...fields:(string|number)[])=>['R',unit+'.service',...fields].join('\t')+'\n';
-const offsite=receipt('freebox-s2-offsite',40,38,1795758900,2,1795672500),volumes=receipt('freebox-s2-volumes',9,3,1795680000,3,1795680000);
+const offsite=receipt('freebox-s2-offsite',40,38,1795758900,'1795672500,1795758900'),volumes=receipt('freebox-s2-volumes',9,3,1795680000,'-');
 test('each timer reports the receipts its script left, as a claim of that script and not a proof',async()=>{
   const claim={restoreVerified:false,writtenBy:'BACKUP_SCRIPT'};
   assert.deepEqual(await receipts(offsite+volumes+'END\n'),[
-    {count:40,distinctDays:38,latestAt:'2026-11-27T05:55:00.000Z',families:{count:2,leastRecentAt:'2026-11-26T05:55:00.000Z'},...claim},{count:9,distinctDays:3,latestAt:'2026-11-26T08:00:00.000Z',families:{count:3,leastRecentAt:'2026-11-26T08:00:00.000Z'},...claim}]);
-  assert.deepEqual((await receipts(offsite+receipt('freebox-s2-volumes',0,0,0,0,0)+'END\n'))[1],null,'no receipt found proves nothing');
+    {count:40,distinctDays:38,latestAt:'2026-11-27T05:55:00.000Z',familyLatestAt:['2026-11-27T05:55:00.000Z','2026-11-26T05:55:00.000Z'],...claim},
+    {count:9,distinctDays:3,latestAt:'2026-11-26T08:00:00.000Z',familyLatestAt:null,...claim}]);
+  assert.deepEqual((await receipts(offsite+receipt('freebox-s2-volumes',0,0,0,'-')+'END\n'))[1],null,'no receipt found proves nothing');
+  assert.deepEqual((await receipts(receipt('freebox-s2-offsite',1,1,0,'0')+volumes+'END\n'))[0]?.familyLatestAt,['1970-01-01T00:00:00.000Z'],'an odd date hides neither timer');
 });
 test('unreadable, cut or inconsistent receipts are unknown, never zero',async()=>{
-  for(const value of ['',offsite+volumes,offsite+'END\n',offsite+offsite+'END\n',offsite+receipt('other',1,1,1,1,1)+'END\n',
-    receipt('freebox-s2-offsite',1,2,1795758900,1,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',3,1,1795999999,1,1795999999)+volumes+'END\n',
-    receipt('freebox-s2-offsite','/var/lib/x',1,1,1,1)+volumes+'END\n',offsite+volumes+'END\nsortie plafonnée',
-    receipt('freebox-s2-offsite',2,1,1795758900,3,1795758900)+volumes+'END\n',receipt('freebox-s2-offsite',2,1,1795672500,1,1795758900)+volumes+'END\n',
-    receipt('freebox-s2-offsite',2,1,1795758900,0,9)+volumes+'END\n',receipt('freebox-s2-offsite',0,0,0,1,0)+volumes+'END\n',receipt('freebox-s2-offsite',2,1,1795758900)+volumes+'END\n'])
+  const main=(...fields:(string|number)[])=>receipt('freebox-s2-offsite',...fields)+volumes+'END\n',last=1795758900;
+  for(const value of ['',offsite+volumes,offsite+'END\n',offsite+offsite+'END\n',offsite+receipt('other',1,1,1,'1')+'END\n',offsite+volumes+'END\nsortie plafonnée',
+    main(1,2,last,last),main(3,1,1795999999,1795999999),main('/var/lib/x',1,1,1),main(2,1,last),main(2,1,last,'alpha'),
+    main(2,1,last,`${last},${last},${last}`),main(2,1,1795672500,last),main(2,1,last,1795672500),main(0,0,0,'0')])
     assert.deepEqual(await receipts(value),[null,null],JSON.stringify(value));
   assert.deepEqual(await receipts(offsite+volumes+'END\n','permission denied'),[null,null]);
   assert.deepEqual(await receipts(Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_84')),[null,null]);
 });
-test('the real command shows a family that stopped while the others go on',async()=>{
+test('the real command gives one date per family, and no family when a name is ambiguous',async()=>{
   const root=mkdtempSync(join(tmpdir(),'ailm-receipts-')),script=join(root,'backup.sh'),bin=join(root,'bin');
   try{
-    const sha=(n:number)=>n.toString(16).padStart(64,'a'),day=86_400,last=1795758900;
-    const write=(unit:string,name:string,at:number)=>{const file=join(root,unit,name);writeFileSync(file,'x');utimesSync(file,at,at);};
-    for(const unit of ['freebox-s2-offsite','freebox-s2-volumes'])mkdirSync(join(root,unit),{recursive:true});
-    mkdirSync(bin);
-    writeFileSync(script,`#!/bin/bash\n# ${root}/freebox-s2-offsite ${root}/freebox-s2-volumes\n`);
+    const last=1795758900,sha=(n:number)=>n.toString(16).padStart(64,'a'),iso=(age:number)=>new Date((last-age*86_400)*1000).toISOString();
+    const dir=join(root,'freebox-s2-offsite');
+    mkdirSync(bin);mkdirSync(join(root,'freebox-s2-volumes'));
+    writeFileSync(script,`#!/bin/bash\n# ${dir} ${root}/freebox-s2-volumes\n`);
     writeFileSync(join(bin,'systemctl'),`#!/bin/sh\necho 'ExecStart={ path=${script} ; argv[]=${script} ; ignore_errors=no }'\n`,{mode:0o755});
-    for(let i=0;i<5;i++){
-      write('freebox-s2-offsite',`alpha-${sha(i)}.verified`,last-i*day);
-      if(i>=3)write('freebox-s2-offsite',`beta-db-${sha(i)}.verified`,last-i*day);
-      write('freebox-s2-volumes',`2026112${7-i}.verified`,last-i*day);
-      write('freebox-s2-volumes',`files-2026-11-2${7-i}.verified`,last-i*day);
-    }
-    write('freebox-s2-offsite','last-success',last);
     let command='';
     await collectBackupAutomation(async(_host,value)=>{if(value.includes('.verified'))command=value;return {stdout:value.includes('.timer')?output:'',stderr:'',code:0};},()=>1);
     const local=command.replaceAll('/var/lib/',root+'/');
-    const run=()=>spawnSync('bash',['-c',local],{encoding:'utf8',env:{...process.env,PATH:`${bin}:${process.env.PATH}`}});
-    const first=run();
-    assert.equal(first.stderr,'');
-    const [main,volume]=await receipts(first.stdout);
-    assert.deepEqual([main?.count,main?.distinctDays,main?.latestAt,main?.families],[7,5,'2026-11-27T05:55:00.000Z',{count:2,leastRecentAt:'2026-11-24T05:55:00.000Z'}]);
-    assert.deepEqual(volume?.families,{count:2,leastRecentAt:'2026-11-27T05:55:00.000Z'},'a date, with or without hyphens, is not part of the family');
-    assert.ok(!/alpha|beta/.test(first.stdout),'no receipt name leaves the server');
-    write('freebox-s2-offsite','strange name.verified',last);
-    const [odd,same]=await receipts(run().stdout);
-    assert.deepEqual([odd?.count,odd?.families],[8,null],'with an unexpected name the families are unknown, the count stays');
-    assert.deepEqual(same,volume);
+    /** Each file is [name, age in days]. */
+    const observe=async(files:[string,number][])=>{
+      rmSync(dir,{recursive:true,force:true});mkdirSync(dir);
+      for(const [name,age] of files){const file=join(dir,name);writeFileSync(file,'x');utimesSync(file,last-age*86_400,last-age*86_400);}
+      const run=spawnSync('bash',['-c',local],{encoding:'utf8',env:{...process.env,PATH:`${bin}:${process.env.PATH}`}});
+      assert.equal(run.stderr,'');assert.ok(!/alpha|beta/.test(run.stdout),'no receipt name leaves the server');
+      const [main,other]=await receipts(run.stdout);assert.equal(other,null);
+      return [main?.count,main?.distinctDays,main?.familyLatestAt];
+    };
+    const ages=[0,1,2],daily=(name:(i:number)=>string,from=0)=>ages.map(i=>[name(i)+'.verified',i+from] as [string,number]);
+    const day=(i:number)=>new Date((last-i*86_400)*1000).toISOString().slice(0,10),compact=(i:number)=>day(i).replaceAll('-','');
+    const two=[6,5,[iso(0),iso(2)]];
+    for(const name of [(k:string,i:number)=>`${k}-${sha(i)}`,(k:string,i:number)=>`${sha(i)}-${k}`,(k:string,i:number)=>`${k}-${day(i)}`,(k:string,i:number)=>`${day(i)}_${k}`,
+      (k:string,i:number)=>`${k}.${compact(i)}`,(k:string,i:number)=>`${k}-${compact(i)}T055500Z-${sha(i).slice(-12)}`,(k:string,i:number)=>`${k}-${sha(i).toUpperCase()}`])
+      assert.deepEqual(await observe([...daily(i=>name('alpha',i)),...daily(i=>name('beta-db',i+2),2)]),two,name('alpha',0));
+    const volume=(k:string,i:number)=>`${k.repeat(64)}-${sha(i)}`;
+    assert.deepEqual(await observe([...daily(i=>volume('b',i)),...daily(i=>volume('c',i+2),2)]),two,'volumes named by an identifier stay apart');
+    assert.deepEqual(await observe([...daily(i=>`alpha-${sha(i)}`),['last-success',0],[`old-${sha(9)}.verified`,90],[`beta-${sha(9)}.verified`,4]]),
+      [5,5,[iso(0),iso(4),iso(90)]],'a retired family does not hide another one that stops');
+    for(const odd of [sha(7)+'.verified',compact(0)+'.verified','alpha-abcdef1.verified','alpha-2026-11.verified','strange name.verified','a\nb.verified'])
+      assert.deepEqual(await observe([...daily(i=>`alpha-${sha(i)}`),[odd,0]]),[4,3,null],JSON.stringify(odd));
   }finally{rmSync(root,{recursive:true,force:true});}
 });
