@@ -19,3 +19,6 @@
 | BL-T12 | 00-5 | FLOW_ID : rechercher l'autorité d'attribution native | EN COURS | `__SOURCE_OF_TRUTH` |
 | BL-T13 | 00-3 | Diff de #320 et CI au SHA exact | FAIT | `__EVIDENCE_INDEX` |
 | BL-T14 | 01-4 | Intégrer le reader #320 comme composant candidat du replay par curseur (contrat BUS-01) | À FAIRE | — |
+
+## Plan de clôture
+Les étapes C1–C12 de `__ROADMAP` remplacent la liste de suite ; BL-T01..T14 restent comme historique.

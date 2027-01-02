@@ -111,3 +111,24 @@ Faits observés dans `src/operationalMemory/eventJournal.ts` (`main`) :
 | **Q-E3** Qui attribue le FLOW_ID ? | Le **serveur MCP** (futur service du bus, BUS-03), à la création d'un flow par un participant authentifié ; format opaque (`FLOW-` + UUID) ; lié à une autorité de rattachement (`authorityRef`, p. ex. `github:Patricked-code/MCP#313`). Aucun client ne choisit son FLOW_ID. | R-03 et R-07 ; pas de registre concurrent : l'état des flows vit dans l'Operational Memory existante. | Faut-il un FLOW pour ce chantier avant BUS-03 ? Proposition : non, #313 reste le canal documentaire, son futur FLOW sera créé au premier déploiement et lié à #313 par `authorityRef`. |
 
 Conséquence sur l'enveloppe v1 : ajouter la clé `flowSequence` (entier) — reste sous 16 clés. À intégrer au schéma après validation.
+
+## Approfondissements BUS-01 (demande 8298465361)
+### AUTO-02 — conditions exactes (lues dans `scripts/mcp-auto-intake-discovery.mjs` sur `main`)
+Un reçu n'est publié que si **toutes** ces conditions sont réunies : événement `issue_comment` `created` sur **#235 ou #313** (`SUPERVISION_ISSUES`) ; auteur du commentaire = acteur de l'événement ; corps commençant par **`[PROGRAM INTAKE]` ou `[PROGRAM MANDATE]`** ; taille sous `MAX_BODY_BYTES` ; permission GitHub `write`, `maintain` ou `admin`. Sinon : `IGNORE` (`NOT_ALLOWLISTED_EVENT` ou `NOT_GITHUB_SUBMITTER_AUTHORIZED`). Les messages `[BUS-MSG]` **ne sont pas éligibles**. Correction : mon message 8298265966 laissait entendre que tout commentaire sur #313 produit un reçu ; c'est faux. AUTO-02 est un **reçu serveur d'intake**, pas un ACK de destinataire.
+
+### Atomicité séquence / contenu / journal
+Problème : trois écritures (contenu, `flowSequence` dans l'état du flow, événement `bus.message.accepted`) ne sont pas atomiques ensemble.
+| Option | Principe | Avantage | Limite |
+|---|---|---|---|
+| A (**recommandée**) | Ordre : 1) contenu (store atomique, idempotent par `messageId`) ; 2) état du flow avec `flowSequence` incrémenté (store atomique) ; 3) événement journal. Au démarrage, réconcilier : un `flowSequence` sans événement journal est republié. | Réemploi pur de `createAtomicJsonStore` et du journal ; aucun nouveau mécanisme | Réconciliation au démarrage à écrire et tester (T-08) |
+| B | Le journal devient la seule vérité ; `flowSequence` recalculé en relisant le journal au démarrage | Pas de double vérité | F3 : la rotation supprime des archives, donc le recalcul est impossible après rotation |
+| C | Un seul store atomique portant contenu + séquence | Une écriture | Fichier unique qui grossit ; contraire à la séparation contenu/état |
+
+### ACK contigus ou avec trous
+Défaut proposé : **curseur contigu** par participant et par flow (`ackedThrough = n` signifie que 1..n sont acquittés) ; un ACK hors ordre est accepté mais ne fait pas avancer le curseur tant que le trou subsiste ; le replay renvoie tout ce qui suit `ackedThrough`. Simple, idempotent (#381), compatible avec T-06/T-07.
+
+### Rétention et purge configurables
+Défaut proposé : paramètres dans `config.ts` existant (pas de nouveau fichier de configuration) : durée de rétention du contenu, taille maximale. La politique à 5 classes de #604 est un candidat, mais elle n'est pas sur `main`. Au-delà de la rétention : `REPLAY_WINDOW_EXCEEDED`.
+
+### Résolution du FLOW_ID sans double vérité
+L'état des flows (ID, `authorityRef`, participants autorisés, `flowSequence`) vit dans **un seul** store de l'Operational Memory ; le journal ne fait que référencer `flowId`. Aucune copie dans GitHub ni dans ce dossier.

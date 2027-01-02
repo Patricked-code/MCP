@@ -18,5 +18,8 @@ Observé le 2027-01-02T04:05Z. Priorité du propriétaire ([8298243957](https://
 - #320 : composant candidat intact (D-10), CI verte à `05db818`, à rejouer sur `main` actuel lors de BUS-03.
 - `STOP_WRITE` : non levé.
 
+## Plan de clôture
+12 étapes C1–C12 dans `__ROADMAP` : C1 presque fait ; C3, C4 en cours ; C5 dossier préparé ; C6 à faire (lecture, admissible) ; C2, C7–C12 bloqués par des gates.
+
 ## NEXT_ACTION (unique)
-Recevoir la validation ou les corrections de Q-E1..3 (propositions publiées dans `__ARCHITECTURE`) . Dossier d'admission BUS-02 préparé dans `__TEST_PLAN` : en attente d'une décision du propriétaire ; approfondir #346 et #604.
+C6 : comparer `eventJournal.ts` entre `main` et la merge-base de #320 pour établir la compatibilité, sans modifier #320.

@@ -75,3 +75,7 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 
 ## 2027-01-02T04:10Z — BUS-00 : lot de 19 sources
 - 13 lues, 4 écartées, 2 à approfondir (#346, #604). #604 fusionnée hors `main`.
+
+## 2027-01-02T04:20Z — Plan de clôture (8298465361)
+- C1–C12 intégrées ; approfondissements BUS-01 ; patrimoine à conserver indexé dans `__MEMORY`.
+- Correction : AUTO-02 ne produit de reçu que pour `[PROGRAM INTAKE]`/`[PROGRAM MANDATE]` sur #235/#313.

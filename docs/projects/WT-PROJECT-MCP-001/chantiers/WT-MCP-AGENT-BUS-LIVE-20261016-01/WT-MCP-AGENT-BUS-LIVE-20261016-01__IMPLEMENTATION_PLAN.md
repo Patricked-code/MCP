@@ -26,3 +26,6 @@
 
 ## Périmètre d'approbation
 LOT 1 préparatoire approuvé (documentaire LAB, #313, tests de capacité non mutatifs). Tout le reste : approbation distincte.
+
+## v0.4 (2027-01-02)
+Intégration du plan de clôture C1–C12 (`__ROADMAP`) ; approfondissements BUS-01 (`__ARCHITECTURE`) ; correction de la portée d'AUTO-02.

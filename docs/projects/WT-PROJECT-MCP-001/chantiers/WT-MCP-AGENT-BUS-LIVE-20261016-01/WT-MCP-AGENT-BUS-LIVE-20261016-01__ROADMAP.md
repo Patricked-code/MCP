@@ -34,3 +34,23 @@ Rattaché au programme maître #235 **sans** en être une partie exécutable : a
 - **Validation** : preuve relisible (commit, commentaire, test) référencée dans `__EVIDENCE_INDEX.md`.
 - **Recette (BUS-04)** : ≥3 participants indépendants, replay, ACK individuels, reconnexion, refus d'accès, isolation, non-régression.
 - **Certification** : E2E déployée exact-SHA, aucune déclaration `BUS_LIVE_OPERATIONAL` sans elle.
+
+## Plan de clôture BUS LIVE (intégré le 2027-01-02, source [8298465361](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8298465361))
+Priorité exclusive : terminer BUS LIVE. Généralisation méthodologique différée. Les étapes indépendantes admissibles avancent sans attendre une décision.
+
+| # | Étape | Lot | Dépendances | Critère de fin | Preuves | Statut | Autorité | Prochaine action |
+|---|---|---|---|---|---|---|---|---|
+| C1 | BUS-00 inventaire et réconciliation (#235, #646/#647, #320, collisions, gates) | BUS-00 | — | liste épuisée, dépendances et collisions documentées | `__EVIDENCE_INDEX`, `__DEPENDENCIES` | PRESQUE FAIT (reste #346, #604) | LOT 1 | approfondir #346, #604 |
+| C2 | Régulariser continuité et résolution canonique, sans rejoin | SP-00 | indexation sur `main` | dossier résolu par `missionContinuity.ts` | résultat de résolution au SHA | BLOQUÉ | PR docs vers `main` : approbation distincte | préparer le dossier d'indexation |
+| C3 | Finaliser BUS-01 (bus/flow/channel, participants, sessions autonomes, enveloppe, contenu, séquence, curseurs, ACK, rétention, sécurité, transport) | BUS-01 | C1 | spécification relue et validée | `__ARCHITECTURE`, schéma | EN COURS (Q-E1..3 proposées ; options d'atomicité publiées) | LOT 1 | réponses de ChatGPT et du propriétaire |
+| C4 | Capacités natives réutilisables (AUTO-02 : reçu serveur ≠ ACK destinataire) | BUS-01 | C1 | matrice réemploi | `__ARCHITECTURE` | EN COURS (conditions AUTO-02 vérifiées) | LOT 1 | compléter la matrice |
+| C5 | BUS-02 critères et dossier RED T-01..T-15 (N participants, isolation, reprise, révocation, concurrence, non-régression) | BUS-02 | C3 | dossier complet | `__TEST_PLAN` | DOSSIER PRÉPARÉ | écriture des tests : approbation distincte | étendre le dossier aux scénarios ajoutés |
+| C6 | Réconcilier #320 au SHA exact, compatibilité avec `main` actuel, préservée intacte | BUS-03 prép. | C1 | rapport de compatibilité | diff et CI | À FAIRE | LOT 1 (lecture) | comparer `eventJournal.ts` de `main` et de la merge-base |
+| C7 | Régulariser l'admission technique de BUS-03, `STOP_WRITE`, autorités effectives | BUS-03 | C3, C5 | décision du propriétaire tracée | `__MANDATE` | À FAIRE | propriétaire | préparer le dossier d'admission BUS-03 |
+| C8 | Implémenter additivement dans le périmètre admis | BUS-03 | C7 | tests T-* verts | CI au SHA | BLOQUÉ | gate | — |
+| C9 | Vérifier le transport réel (publication, réception) | BUS-03 | C8, #647 | preuve de bout en bout | journaux | BLOQUÉ | gate | — |
+| C10 | N participants, flux isolés, ACK individuels | BUS-03 | C8 | T-03, T-05, T-06 verts | CI | BLOQUÉ | gate | — |
+| C11 | Reconnexion, replay, redémarrage, limites de rétention | BUS-03 | C8 | T-07, T-08 verts | CI | BLOQUÉ | gate | — |
+| C12 | BUS-04 recette réelle, preuves au SHA, transfert, certification | BUS-04 | C9..C11 | R-01, C-01, C-02 | preuves | BLOQUÉ | deploy gouverné | — |
+
+`BUS_LIVE_OPERATIONAL` n'est jamais déclaré sur la seule base d'un échange GitHub.

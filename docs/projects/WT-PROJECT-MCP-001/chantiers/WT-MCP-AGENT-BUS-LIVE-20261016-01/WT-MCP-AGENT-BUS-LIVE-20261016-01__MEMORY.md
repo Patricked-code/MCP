@@ -30,3 +30,21 @@ Aucun événement GENESIS distinct n'existe : l'acte de naissance est la créati
 
 ### Fait à capitaliser : AUTO-02 existe sur `main`
 `.github/workflows/mcp-auto-intake-discovery.yml` (déclencheurs `issues` et `issue_comment`, permissions `contents: read`, `issues: write`) et `scripts/mcp-auto-intake-discovery.mjs` : un commentaire sur #313 déclenche déjà un workflow GitHub qui publie un reçu, sans créer de Task ni démarrer d'agent. C'est un mécanisme natif d'**accusé de réception côté serveur**, indépendant de toute session. Il ne réveille ni Claude ni ChatGPT. À rapprocher de P0 (BL-T15).
+
+## Patrimoine à conserver pour le futur travail méthodologique (non lancé)
+Demande [8298465361](https://github.com/Patricked-code/MCP/issues/313#issuecomment-8298465361). Index de renvoi ; **A** acquis matérialisé ici · **C** candidat · **R** rapporté par ChatGPT, non matérialisé dans ce dossier.
+| Élément | Où | Statut |
+|---|---|---|
+| Généalogie (origine amont lacunaire ; #313 = première matérialisation retrouvée, ce n'est pas une preuve d'absence de GENESIS) | section Généalogie ci-dessus | A |
+| B1–B9 (#235) | `__EVIDENCE_INDEX` | A |
+| Contrat BUS-01 (enveloppe v1, Q-E1..3, atomicité, ACK) | `__ARCHITECTURE`, schéma | C |
+| Intake, checkpoints, AUTO-02, #320, CP16, reprise | Généalogie | A |
+| Paramètres hérités, découverts, attribués ; identifiants | `__IDENTIFIERS` | A |
+| Environnement, LAB, #731, participants, messages et ACK | `__ENVIRONMENT`, `__COMMUNICATION_PROTOCOL` | A |
+| 16 fichiers initiaux et extensions (31 fichiers) | `__DOCUMENT_AUTHORITIES` | A |
+| 40 familles | `__CARTOGRAPHY` | A |
+| 36 dimensions corrigées (12/17/5/2) | `__COVERAGE_AUDIT` | A |
+| Graphe MD/JSON/moteurs, expérimentation BL-EXP-001 (8/8, reconstruction à froid) | `__EXPERIMENTS` | A |
+| 24 catégories UEW, 22 catégories de fichiers, 10 couches, 33 paramètres documentaires, 48 dimensions UEW | messages de ChatGPT sur #313 | R |
+| 14 étapes reconstruites (pas un workflow historique attesté) | message de ChatGPT | R |
+| Erreurs et corrections (PR #312 vs #320 ; décompte 38→36 ; portée d'AUTO-02) | `__SUIVI`, `__ARCHITECTURE` | A |
