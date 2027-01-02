@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6f1f3e9c7fdf01655cd878e443b40d45dddb6f88",
+  "sourceCommit": "090f82d779e22f466b5904da571a8e875c6968a5",
   "prs": [
     {
       "number": 1,
@@ -5233,10 +5233,10 @@
     {
       "number": 745,
       "state": "open",
-      "draft": true,
+      "draft": false,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T07:11:38Z",
-      "head": "aaf616e1aa4a4137b33ff2ae72bf7df010a6016e",
+      "updatedAt": "2027-01-02T07:16:02Z",
+      "head": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
       "url": "https://github.com/Patricked-code/MCP/pull/745"
     },
     {
@@ -5250,10 +5250,10 @@
     },
     {
       "number": 747,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-02T07:12:28Z",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T07:15:09Z",
+      "updatedAt": "2027-01-02T07:15:09Z",
       "head": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
       "url": "https://github.com/Patricked-code/MCP/pull/747"
     }
@@ -6250,7 +6250,7 @@
       "number": 529,
       "state": "open",
       "closedAt": null,
-      "updatedAt": "2027-01-02T06:44:20Z",
+      "updatedAt": "2027-01-02T07:14:23Z",
       "url": "https://github.com/Patricked-code/MCP/issues/529"
     },
     {
@@ -6467,7 +6467,7 @@
     },
     {
       "name": "claude/ailm-deleted-files-179887335424855",
-      "sha": "aaf616e1aa4a4137b33ff2ae72bf7df010a6016e",
+      "sha": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
       "protected": false
     },
     {
@@ -6812,7 +6812,7 @@
     },
     {
       "name": "main",
-      "sha": "6f1f3e9c7fdf01655cd878e443b40d45dddb6f88",
+      "sha": "090f82d779e22f466b5904da571a8e875c6968a5",
       "protected": true
     },
     {

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6f1f3e9c7fdf01655cd878e443b40d45dddb6f88",
+  "sourceCommit": "090f82d779e22f466b5904da571a8e875c6968a5",
   "pullRequests": [
     {
       "number": 85,
@@ -506,30 +506,20 @@
       "title": "feat(ailm): mesurer les fichiers supprimés encore ouverts",
       "state": "open",
       "head": "claude/ailm-deleted-files-179887335424855",
-      "headSha": "aaf616e1aa4a4137b33ff2ae72bf7df010a6016e",
-      "updatedAt": "2027-01-02T07:11:38Z",
+      "headSha": "bbadaf3cbcf8da1c6076edbb5e5f1da339e4bc26",
+      "updatedAt": "2027-01-02T07:16:02Z",
       "base": "main",
-      "draft": true
-    },
-    {
-      "number": 747,
-      "title": "fix(osint): relire la branche publiée plusieurs fois avant de conclure à un échec",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
-      "updatedAt": "2027-01-02T07:12:28Z",
-      "base": "main",
-      "draft": true
+      "draft": false
     }
   ],
   "coverage": {
-    "openPullRequests": 52,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 34,
-    "observedAt": "2027-01-02T07:12:21Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-02T07:15:09Z"
   }
 }
