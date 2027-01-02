@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {auditDirectory} from '../scripts/osint-dictionary-audit.mjs';
-import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,linkNextAction,NEXT_ACTION_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
+import {linkComponents,linkDiscovery,linkOwnerDecisions,linkLaterControls,linkDecisionDates,linkIncidents,INCIDENT_SOURCE,linkNextAction,NEXT_ACTION_SOURCE,linkArchitecture,ARCHITECTURE_SOURCE,resolveEntryPoint} from '../scripts/knowledge-osint-maintenance.mjs';
 import {readFileSync} from 'node:fs';
 import {commitProjection,TECHNICAL_SNAPSHOT_NOTICE,linkDeliveries,linkReviews,linkPublications,linkJournalCheckpoints,mergeOsintRelations,renderCodeViews,buildBundle,verifyBundle,parseTree,safePath,indexSyntax,protectionVerified,impactCandidates,collectPages,enrichExperienceLots,enrichMethodPaths,rewriteSourceUrls,renderOsintMermaid,extractToolLinks,renderDiscoveryReadme,mergeToolSourceLinks,mergeDiscoveryReadme} from '../scripts/knowledge-projection.mjs';
 const h='a'.repeat(40),d='b'.repeat(64),blob=path=>({path,mode:'100644',type:'blob',sha:h,size:10});
@@ -1208,6 +1208,7 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     const q=await import(pathToFileURL(join(dir,'knowledge/discovery/query.mjs'))),exp=currentExperience();linkOwnerDecisions(exp,ownerActs);
     linkIncidents(exp,readFileSync(INCIDENT_SOURCE,'utf8'));const incidents=exp.framework.identityAndTracking.relationalModel.meshContract.incidents;
     linkNextAction(exp,readFileSync(NEXT_ACTION_SOURCE,'utf8'));
+    linkArchitecture(exp,readFileSync(ARCHITECTURE_SOURCE,'utf8'));
     const wanted=exp.framework.identityAndTracking.relationalModel.decisions.flatMap(d=>d.goalIds.map(o=>d.id+'>'+o)).sort();
     const mesh=q.osintMesh(exp,q.loadBundle(join(dir,'knowledge')),null,null,{});
     assert.ok(wanted.length>=61);
@@ -1228,6 +1229,8 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.deepEqual(flow('a_pour_correction'),corrected.map(i=>i.id+'>'+i.id.replace('-INC-','-FIX-')).sort());
     assert.deepEqual(flow('realisee_par'),corrected.flatMap(i=>i.correctedByPrs.filter(indexed).map(n=>i.id.replace('-INC-','-FIX-')+'>PR-'+n)).sort());
     assert.equal(mesh.nodes.filter(x=>x.kind==='next_action').length,1);assert.equal(flow('action_suivante').length,1);
+    const phases=exp.framework.continuity.architecture;assert.equal(flow('evolution_architecture').length,phases.length);
+    assert.equal(flow('phase_suivante').length,phases.length-1);assert.deepEqual(flow('premiere_phase').map(x=>x.replace(/.*-STATE/,'STATE').replace(/>.*-ARCH/,'>ARCH')),['STATE-02>ARCH-01']);
     const c=exp.framework.continuity,source=c.deliveries[0].mergeCommit;
     c.deliveries[0].reviews=[{id:7,state:'APPROVED',authorType:'User',submittedAt:null,commit:source}];
     c.publications=[{commit:'d'.repeat(40),sourceCommit:source,publishedAt:null}];
@@ -1290,6 +1293,15 @@ test('OSINT #529: the next action is read from its single current line, never fr
   for(const text of ['nothing',line+'a\n'+line+'b\n'])assert.throws(()=>linkNextAction(exp,text),/OSINT_NEXT_ACTION_NOT_UNIQUE/);
   linkNextAction(exp,null);linkNextAction({},line+'x');assert.equal(JSON.stringify(exp),once);
   linkNextAction(exp,readFileSync(NEXT_ACTION_SOURCE,'utf8'));assert.ok(c.nextAction.text.length>20);
+});
+
+test('OSINT #529: architecture phases are read whole from their dated table, or not at all',()=>{
+  const exp=currentExperience(),c=exp.framework.continuity,text=readFileSync(ARCHITECTURE_SOURCE,'utf8');linkArchitecture(exp,text);
+  assert.equal(c.architecture[0].phase,'Envisagée');assert.equal(c.architecture.at(-1).date,'En cours','an open phase is never dated');
+  assert.ok(c.architecture.length>=8&&c.architecture.every((p,i)=>p.order===i+1));const once=JSON.stringify(exp);
+  const head='## Évolutions architecturales\n\n| Phase | Date | Architecture | Description | Preuve |\n|---|---|---|---|---|\n';
+  for(const bad of ['# none',head,head+'| A | b | c | d |\n',head+'| A | b | c | d | e |\n| A | b | c | d | e |\n'])assert.throws(()=>linkArchitecture(exp,bad),/OSINT_ARCHITECTURE_TABLE_INVALID/);
+  linkArchitecture(exp,null);linkArchitecture({},text);assert.equal(JSON.stringify(exp),once);
 });
 
 test('OSINT #529: every proposal and memory family has one stable identifier and names existing tables',()=>{

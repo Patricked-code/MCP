@@ -221,6 +221,8 @@ export function extendReader(js){
   const repair=' for(const x of contract?.incidents??[]){if(!x.correction)continue;const from="meshContract.incidents",fid=add(x.id.replace("-INC-","-FIX-"),"correction",x.correction.summary,{status:x.status,validation:x.correction.validation},from);put(x.id,fid,"a_pour_correction",from,"HISTORICAL_EVIDENCE");for(const number of x.correctedByPrs??[])if(n.has(pr(number)))put(fid,pr(number),"realisee_par",from,"HISTORICAL_EVIDENCE");}\n'
     +' const nextAction=experience.framework.continuity?.nextAction;if(nextAction){const from="continuity.nextAction",aid=add(root+"-NEXT-ACTION","next_action",nextAction.text,{status:"CURRENT"},from);put(root,aid,"action_suivante",from,"PARENT_OR_ASSOCIATION");put(aid,fileRef(nextAction.evidence,from),"document",from,"HISTORICAL_EVIDENCE");}\n';
   if(!js.includes(repair)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>repair+last);}
+  const phases=' {let previous=null;for(const x of experience.framework.continuity?.architecture??[]){const from="continuity.architecture",aid=add(root+"-ARCH-"+String(x.order).padStart(2,"0"),"architecture",x.title,{status:x.phase,date:x.date,proof:x.proof},from);put(root,aid,"evolution_architecture",from,"PARENT_OR_ASSOCIATION");if(previous)put(previous,aid,"phase_suivante",from,"HISTORICAL_EVIDENCE");else if(n.has(root+"-STATE-02"))put(root+"-STATE-02",aid,"premiere_phase",from,"PARENT_OR_ASSOCIATION");put(aid,fileRef(x.evidence,from),"document",from,"HISTORICAL_EVIDENCE");previous=aid;}}\n';
+  if(!js.includes(phases)){check(js.split(last).length===2,'READER_DRIFT');js=js.replace(last,()=>phases+last);}
   const anchor=lookupHistoricalId.toString()+'\nfunction frameworkContinuity(b,query,experience){';
   const fn=resolveEntryPoint.toString()+'\n';
   // Generated copy from an earlier publication: refresh it before the drift checks.
@@ -404,6 +406,16 @@ export function linkNextAction(exp,markdown){
   const f=exp?.framework;if(f?.authorityIssue!==529||f.continuityId!==root||!f.continuity||typeof markdown!=='string')return;
   const lines=[...markdown.matchAll(/^NEXT_ACTION_CURRENT: (.+)$/gm)];check(lines.length===1,'OSINT_NEXT_ACTION_NOT_UNIQUE');
   f.continuity.nextAction={text:plainText(lines[0][1]),evidence:NEXT_ACTION_SOURCE};
+}
+
+// The dated phases of section 26. A phase label is the document's own word, not a certification.
+export const ARCHITECTURE_SOURCE=INCIDENT_SOURCE.replace('__MEMORY.md','__EVIDENCE_INDEX.md');
+export function linkArchitecture(exp,markdown){
+  const f=exp?.framework;if(f?.authorityIssue!==529||f.continuityId!==root||!f.continuity||typeof markdown!=='string')return;
+  const section=markdown.split(/^## Évolutions architecturales/m)[1]?.split(/^## /m)[0]??'';
+  const phases=section.split('\n').filter(l=>/^\| (?!Phase |-)/.test(l)).map(l=>l.slice(2,-2).split(' | ').map(plainText));
+  check(phases.length&&phases.every(p=>p.length===5&&p.every(Boolean))&&new Set(phases.map(p=>p[0])).size===phases.length,'OSINT_ARCHITECTURE_TABLE_INVALID');
+  f.continuity.architecture=phases.map(([phase,date,title,description,proof],i)=>({order:i+1,phase,date,title,description,proof,evidence:ARCHITECTURE_SOURCE}));
 }
 
 // One historical reconciliation. Never infer that a later projection is certified.
