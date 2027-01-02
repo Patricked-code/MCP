@@ -616,13 +616,16 @@ export function mergeDiscoveryReadme(existing,generated){
 }
 // Objects are written first; readers only see them once the branch moves, in the
 // last and single non-forced update. An earlier failure leaves the branch as is.
-export async function commitProjection(request,{out,expected,prev,parentTree,recheck}){
+export async function commitProjection(request,{out,expected,prev,parentTree,recheck,readbackDelay=2000}){
   const refPath='/git/ref/heads/'+BRANCH;
   const t=await request('/git/trees','POST',{base_tree:parentTree,tree:Object.entries(out).sort((a,b)=>cmp(a[0],b[0])).map(([k,content])=>({path:'knowledge/'+k,mode:'100644',type:'blob',content}))});
   check(SHA.test(t.sha),'NEW_TREE_INVALID');if(t.sha===parentTree){console.log('PROJECTION_UNCHANGED');return;}
   const c=await request('/git/commits','POST',{message:'docs(knowledge): refresh verified source '+expected,tree:t.sha,parents:[prev]});check(SHA.test(c.sha),'COMMIT_INVALID');
   await recheck();check((await request(refPath)).object?.sha===prev,'PROJECTION_HEAD_MOVED');
-  const updated=await request('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha&&(await request(refPath)).object?.sha===c.sha,'PUBLICATION_READBACK_FAILED');
+  const updated=await request('/git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha,force:false});check(updated.object?.sha===c.sha,'PUBLICATION_UPDATE_REFUSED');
+  // The write is confirmed above. GitHub may serve the earlier ref for a moment: read again, never write again.
+  let seen;for(let n=0;n<5;n++){if(n)await new Promise(r=>setTimeout(r,readbackDelay));seen=(await request(refPath)).object?.sha;if(seen===c.sha)break;}
+  check(seen===c.sha,'PUBLICATION_READBACK_FAILED');
   console.log('PROJECTION_PUBLISHED '+c.sha);
 }
 async function publish(output){
