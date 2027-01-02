@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "4fb826d8f0ef11666c78dc6702bcb9862e8b472e",
+  "sourceCommit": "35b82f1073f67f55f193f3b93b47c2aeabc2d09c",
   "prs": [
     {
       "number": 1,
@@ -5379,16 +5379,16 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T11:46:28Z",
-      "head": "8f0bb072091fcab5cfd2fa9e9b84dbe56b214b05",
+      "updatedAt": "2027-01-02T11:51:14Z",
+      "head": "f627a620a1967bea15503e4fd18728651c5f70ad",
       "url": "https://github.com/Patricked-code/MCP/pull/761"
     },
     {
       "number": 762,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-02T11:48:43Z",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T11:51:21Z",
+      "updatedAt": "2027-01-02T11:51:21Z",
       "head": "d798700900c388bdeb4a535577cbb8a617050dac",
       "url": "https://github.com/Patricked-code/MCP/pull/762"
     }
@@ -6622,7 +6622,7 @@
     },
     {
       "name": "claude/ailm-receipt-families-17988902495132",
-      "sha": "8f0bb072091fcab5cfd2fa9e9b84dbe56b214b05",
+      "sha": "f627a620a1967bea15503e4fd18728651c5f70ad",
       "protected": false
     },
     {
@@ -6957,7 +6957,7 @@
     },
     {
       "name": "main",
-      "sha": "4fb826d8f0ef11666c78dc6702bcb9862e8b472e",
+      "sha": "35b82f1073f67f55f193f3b93b47c2aeabc2d09c",
       "protected": true
     },
     {

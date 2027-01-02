@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "4fb826d8f0ef11666c78dc6702bcb9862e8b472e",
+  "sourceCommit": "35b82f1073f67f55f193f3b93b47c2aeabc2d09c",
   "pullRequests": [
     {
       "number": 85,
@@ -516,30 +516,20 @@
       "title": "feat(ailm): signaler une famille de sauvegardes qui s'arrête",
       "state": "open",
       "head": "claude/ailm-receipt-families-17988902495132",
-      "headSha": "8f0bb072091fcab5cfd2fa9e9b84dbe56b214b05",
-      "updatedAt": "2027-01-02T11:46:28Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 762,
-      "title": "feat(osint): relier les messages du journal à ceux qu'ils complètent",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "d798700900c388bdeb4a535577cbb8a617050dac",
-      "updatedAt": "2027-01-02T11:48:43Z",
+      "headSha": "f627a620a1967bea15503e4fd18728651c5f70ad",
+      "updatedAt": "2027-01-02T11:51:14Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 53,
+    "openPullRequests": 52,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 34,
-    "observedAt": "2027-01-02T11:48:31Z"
+    "draftCount": 33,
+    "observedAt": "2027-01-02T11:51:20Z"
   }
 }
