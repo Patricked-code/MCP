@@ -210,7 +210,7 @@ Analyse en lecture seule ; aucun réglage modifié.
 
 - **Besoin** : le patrimoine historique demande de surveiller les journaux qui grossissent sans fin. `docker system df` ne les compte pas.
 - **Candidat** : `containerLogs`, ajouté à l'audit de chaque hôte. Par conteneur : projet, service, place occupée (fichiers tournés compris) et rotation `LIMITED`, `UNLIMITED` ou `NOT_ASSESSED`.
-- **Limites** : seul le format `json-file` est mesuré ; une taille inconnue est comptée à part, jamais comme zéro. Aucun chemin ni ligne de journal ne sort du serveur ; aucune rotation n'est modifiée.
+- **Limites** : seul le format `json-file` est mesuré ; une taille inconnue est comptée à part, jamais comme zéro. Une limite ou une étiquette illisible reste inconnue pour son conteneur, sans masquer les autres. Aucun chemin ni ligne de journal ne sort du serveur ; aucune rotation n'est modifiée.
 - **Éprouvé** sur un Docker réel isolé, sous bash et dash : tailles identiques aux blocs occupés sur le disque ; démon arrêté, réponse `UNVERIFIED`.
 
 NEXT_ACTION: AILM-01 — déployer et observer `containerLogs`, contrôler le passage de la sauvegarde des volumes de S2 du 02/01/2027, puis mesurer la capacité Freebox quand sa configuration privée existe : AILM-02, 03 et 07 en dépendent. En parallèle : AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
