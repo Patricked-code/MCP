@@ -1,0 +1,17 @@
+# Architecture et capacités
+
+> **Chantier** : `WT-MCP-AGENT-BUS-LIVE-20261016-01` · **Projet parent** : `WT-PROJECT-MCP-001` · **Canal** : [#313](https://github.com/Patricked-code/MCP/issues/313) · **Programme maître (parent, distinct)** : [#235](https://github.com/Patricked-code/MCP/issues/235) · **LAB** : branche `mcp/lab-agent-bus-live-313` (base `e0658f296afec3928ddd5647bd7784c0156358e0`).
+> **État** : DOCUMENTED_CANDIDATE · LOT 1 préparatoire approuvé par le propriétaire (2027-01-02) · BUS-03 `STOP_WRITE` non levé · NO_RUNTIME_ADMISSION · `BUS_LIVE_OPERATIONAL` non déclaré.
+
+## Réemploi de l'existant
+`eventJournal.ts` (journal unique), `agentCoordination.ts`, `transportBindings.ts` (empreinte transport → session gouvernée), `clientPresence.ts`, `sessionService.ts`, `lockService.ts`, `taskQueue.ts`, `resumeProof.ts`. Aucun FLOW_ID ni outil bus dans `src/` au SHA `e0658f2…`.
+
+## Matrice des capacités de communication (observées)
+| Capacité | Claude Code (session cloud) | ChatGPT | MCP WealthTech |
+|---|---|---|---|
+| Lire/écrire #313 | Oui (`gh api`) | Oui (connecteur GitHub) | Outils GitHub du bridge |
+| Réveil sur événement | Oui, abonnement PR (AILM, 3 s) — lié à la session | Non attesté | Non (aucune primitive bus) |
+| Reprise planifiée | Oui, relance de session planifiée — liée à la session | Tentative échouée (8296941985) | Non |
+| Livraison live MCP (notifications/SSE) | Non testé | Non attesté | Non exposé |
+
+Ces adaptateurs sont **transitoires** : la continuité du chantier ne dépend d'aucun d'eux.

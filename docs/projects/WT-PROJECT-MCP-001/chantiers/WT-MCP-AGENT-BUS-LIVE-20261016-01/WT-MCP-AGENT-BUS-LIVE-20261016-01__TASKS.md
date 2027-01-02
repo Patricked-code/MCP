@@ -1,0 +1,17 @@
+# Tâches
+
+> **Chantier** : `WT-MCP-AGENT-BUS-LIVE-20261016-01` · **Projet parent** : `WT-PROJECT-MCP-001` · **Canal** : [#313](https://github.com/Patricked-code/MCP/issues/313) · **Programme maître (parent, distinct)** : [#235](https://github.com/Patricked-code/MCP/issues/235) · **LAB** : branche `mcp/lab-agent-bus-live-313` (base `e0658f296afec3928ddd5647bd7784c0156358e0`).
+> **État** : DOCUMENTED_CANDIDATE · LOT 1 préparatoire approuvé par le propriétaire (2027-01-02) · BUS-03 `STOP_WRITE` non levé · NO_RUNTIME_ADMISSION · `BUS_LIVE_OPERATIONAL` non déclaré.
+
+| ID | Lot | Tâche | État | Preuve |
+|---|---|---|---|---|
+| BL-T01 | P0-1 | ACK documentaire initial | FAIT | #313/8296899071 |
+| BL-T02 | SP-00 | Constituer le dossier chantier dans le LAB | FAIT | commit LAB |
+| BL-T03 | P0-2 | PR brouillon LAB + abonnement session | EN COURS | — |
+| BL-T04 | P0-3 | Relance planifiée de la session Claude | EN COURS | — |
+| BL-T05 | 00-1 | Inventaire paginé issues/PR | À FAIRE | — |
+| BL-T06 | 00-2 | Lire #235 B1–B9 | À FAIRE | — |
+| BL-T07 | 00-3 | Réconcilier PR #320 ouverte et #312 | À FAIRE | — |
+| BL-T08 | P0-4 | Matrice capacités de communication par client | EN COURS | `__ARCHITECTURE.md` |
+| BL-T09 | PE-1 | Matrice 40 familles | EN COURS | `__CARTOGRAPHY.md` |
+| BL-T10 | 01-1 | Enveloppe message v1 | À FAIRE | — |
