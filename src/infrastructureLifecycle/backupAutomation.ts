@@ -83,18 +83,16 @@ async function readRuns(read:ReadOnlyTransport){
 }
 /** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
  * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
- * no file name, no content. A family is what remains of a name without its dates and its last digest; the
- * families are unknown (-) as soon as one name has neither, has nothing else, or holds unexpected characters.
+ * no file name, no content. Only the attested form KIND-SHA256.verified separates the
+ * families: they are unknown (-) as soon as one name has another form, or a kind that looks dated (four digits).
  * R: unit, receipts, distinct days, latest, latest of each family (epoch seconds). */
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
 { if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' '(' -name '*[!A-Za-z0-9_.-]*' -printf '%TY-%Tm-%Td %Ts ?\\n' -o -printf '%TY-%Tm-%Td %Ts %f\\n' ')'; fi; } | awk -v unit="$unit" '
-function family(name, w,c,i,cut,key){sub(/[.]verified$/,"",name);c=split(name,w,/[._-]+/);cut=0
-for(i=c;i>0;i--)if(length(w[i])>11&&w[i]~/^[0-9A-Fa-f]+$/){w[i]="";cut=1;break}
-for(i=1;i<=c;i++)if(w[i]~/^20[0-9][0-9][01][0-9][0-3][0-9](T[0-9]+Z?)?$/){w[i]="";cut=1}else if(i+1<c&&w[i]~/^20[0-9][0-9]$/&&w[i+1]~/^[01][0-9]$/&&w[i+2]~/^[0-3][0-9](T[0-9]+Z?)?$/){w[i]=w[i+1]=w[i+2]="";cut=1}
-key="";for(i=1;i<=c;i++)if(w[i]!="")key=key "-" w[i];return cut?key:""}
-{n++;t=int($2);if(!seen[$1]++)d++;if(t>m)m=t;k=$3=="?"?"":family($3);if(k=="")bad=1;else if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t}
+function family(name, size,kind){size=length(name)-74;kind=substr(name,1,size)
+return size>0&&substr(name,size+1)~/^-[0-9a-f]+[.]verified$/&&kind!~/[0-9][0-9][0-9][0-9]/?kind:""}
+{n++;t=int($2);if(t<0)t=0;if(!seen[$1]++)d++;if(t>m)m=t;k=$3=="?"?"":family($3);if(k=="")bad=1;else if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t}
 END{if(!bad&&c<=20)for(k in last)list=list (list==""?"":",") last[k];printf "R\\t%s\\t%d\\t%d\\t%d\\t%s\\n",unit,n,d,m,list==""?"-":list}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
