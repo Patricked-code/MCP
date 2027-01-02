@@ -321,7 +321,7 @@ test('T-25 boucles et tempêtes : budget de sauts', async () => {
 });
 
 test('R-02 chaîne d\'ingénierie : découverte → mémoire → architecture → planification → construction → validation → capitalisation', async () => {
-  const { bus } = await harness();
+  const { bus } = await harness({ ...LIMITS, maxHops: 16 });
   const [a, b, c] = await three(bus);
   const flow = await flowWith(bus, a, [b, c]);
   const steps = ['discovery', 'knowledge', 'proposal', 'decision', 'result', 'validation', 'checkpoint'] as const;
@@ -331,11 +331,13 @@ test('R-02 chaîne d\'ingénierie : découverte → mémoire → architecture �
     const sent = await bus.publish(msg(flow.flowId, senders[i], { messageType: steps[i], correlationId: 'ENG-1', causationId: cause, payload: `ref:${steps[i]}` }));
     cause = sent.messageId;
   }
-  const limited = await harness({ ...LIMITS, maxHops: 16 });
-  void limited;
   for (const p of [a, b, c]) {
     const got = await bus.fetch(flow.flowId, p.participantId);
     assert.deepEqual(got.map((m) => m.messageType), [...steps]);
-    assert.equal((await bus.ack(flow.flowId, p.participantId, 7, 'verified')).ackedThrough, 0);
+    let through = 0;
+    for (let sequence = 1; sequence <= steps.length; sequence += 1) {
+      through = (await bus.ack(flow.flowId, p.participantId, sequence, 'verified')).ackedThrough;
+    }
+    assert.equal(through, steps.length);
   }
 });

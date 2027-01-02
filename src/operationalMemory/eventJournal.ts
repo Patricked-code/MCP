@@ -33,7 +33,11 @@ export type OperationalEventType =
   | 'reconcile.completed'
   | 'blocker.detected'
   | 'client.observed'
-  | 'client.tool_surface_attested';
+  | 'client.tool_surface_attested'
+  | 'bus.flow.created'
+  | 'bus.membership.changed'
+  | 'bus.message.accepted'
+  | 'bus.message.acked';
 
 export type OperationalEventMetadataValue = string | number | boolean | null;
 export type OperationalEventMetadata = Record<string, OperationalEventMetadataValue>;
@@ -108,7 +112,15 @@ const ALLOWED_METADATA_KEYS: Record<OperationalEventType, ReadonlySet<string>> =
   'reconcile.completed': new Set(['resultCode', 'previousStateVersion', 'stateVersion', 'globalAlignment']),
   'blocker.detected': new Set(['blockerCode', 'scope', 'stateVersion', 'sessionRevision']),
   'client.observed': new Set(['source', 'identityAssurance', 'principalDigest', 'throttleWindowSeconds']),
-  'client.tool_surface_attested': new Set(['attestationId', 'surface', 'capabilityCount', 'sessionRevision'])
+  'client.tool_surface_attested': new Set(['attestationId', 'surface', 'capabilityCount', 'sessionRevision']),
+  // MCP Agent Bus Live (#313) : références et empreintes uniquement, jamais de contenu.
+  'bus.flow.created': new Set(['flowId', 'authorityRef', 'scope', 'participantId']),
+  'bus.membership.changed': new Set(['flowId', 'participantId', 'change', 'actorParticipantId']),
+  'bus.message.accepted': new Set([
+    'flowId', 'flowSequence', 'messageId', 'messageType', 'senderParticipantId',
+    'recipientScope', 'payloadDigest', 'correlationId', 'causationId', 'hops', 'classification'
+  ]),
+  'bus.message.acked': new Set(['flowId', 'participantId', 'flowSequence', 'stage', 'ackedThrough'])
 };
 
 /**
