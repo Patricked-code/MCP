@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "8ba5326203b4fc1f4c1bf9c4fcb44d8c409df720",
+  "sourceCommit": "6f1f3e9c7fdf01655cd878e443b40d45dddb6f88",
   "prs": [
     {
       "number": 1,
@@ -5229,6 +5229,33 @@
       "updatedAt": "2027-01-02T07:03:59Z",
       "head": "6b3ccc87b8e825097439e7dd9359f8b43f2267de",
       "url": "https://github.com/Patricked-code/MCP/pull/744"
+    },
+    {
+      "number": 745,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-02T07:11:38Z",
+      "head": "aaf616e1aa4a4137b33ff2ae72bf7df010a6016e",
+      "url": "https://github.com/Patricked-code/MCP/pull/745"
+    },
+    {
+      "number": 746,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T07:12:22Z",
+      "updatedAt": "2027-01-02T07:12:22Z",
+      "head": "18ed64cec31d27750e589500212a8b4a7cec61b2",
+      "url": "https://github.com/Patricked-code/MCP/pull/746"
+    },
+    {
+      "number": 747,
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "updatedAt": "2027-01-02T07:12:28Z",
+      "head": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
+      "url": "https://github.com/Patricked-code/MCP/pull/747"
     }
   ],
   "issues": [
@@ -6439,6 +6466,11 @@
       "protected": false
     },
     {
+      "name": "claude/ailm-deleted-files-179887335424855",
+      "sha": "aaf616e1aa4a4137b33ff2ae72bf7df010a6016e",
+      "protected": false
+    },
+    {
       "name": "claude/ailm-deploy-image-identity-179867718111567",
       "sha": "919b209133c4c462deb6c4dfdb4d2b8aca68f014",
       "protected": false
@@ -6575,7 +6607,7 @@
     },
     {
       "name": "claude/serene-goldberg-11pm9z",
-      "sha": "6b3ccc87b8e825097439e7dd9359f8b43f2267de",
+      "sha": "17e9a35efbccf8f306a3d750a1235ce424fe92e4",
       "protected": false
     },
     {
@@ -6780,7 +6812,7 @@
     },
     {
       "name": "main",
-      "sha": "8ba5326203b4fc1f4c1bf9c4fcb44d8c409df720",
+      "sha": "6f1f3e9c7fdf01655cd878e443b40d45dddb6f88",
       "protected": true
     },
     {
@@ -7416,6 +7448,11 @@
     {
       "name": "mcp/docs-reconcile-8aa0a7af724e84df6a09747672b8ec21c3d49405",
       "sha": "84cc64b1b25164431ca1cc9a658915e1e0c8c8ab",
+      "protected": false
+    },
+    {
+      "name": "mcp/docs-reconcile-8ba5326203b4fc1f4c1bf9c4fcb44d8c409df720",
+      "sha": "18ed64cec31d27750e589500212a8b4a7cec61b2",
       "protected": false
     },
     {
