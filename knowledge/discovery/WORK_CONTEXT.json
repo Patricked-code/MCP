@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "d7cab2faa5d7fb54fd75900b912956523403733d",
+  "sourceCommit": "79cae4039611bbd02e57d490bea75fbea3a86483",
   "pullRequests": [
     {
       "number": 85,
@@ -510,26 +510,16 @@
       "updatedAt": "2027-01-02T07:16:02Z",
       "base": "main",
       "draft": false
-    },
-    {
-      "number": 749,
-      "title": "docs(osint): reprendre la relecture des familles de mémoire (CP-110)",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "7212d83781fbe05ea9697114c035ac565502e937",
-      "updatedAt": "2027-01-02T07:22:40Z",
-      "base": "main",
-      "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 52,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 33,
-    "observedAt": "2027-01-02T07:22:29Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-02T07:24:42Z"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "d7cab2faa5d7fb54fd75900b912956523403733d",
-  "sourceTree": "f027a7ad61a7fdb63708babacb1af99fa09ff653",
+  "sourceCommit": "79cae4039611bbd02e57d490bea75fbea3a86483",
+  "sourceTree": "4dbb3226e5a7fd55981848c972c42f16349233e8",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -2620,9 +2620,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DECISIONS.md",
-      "sha": "6cee07191ef86f3485ae9b8a019a6380fbd8f2d6",
+      "sha": "9dea7683489b834fc14474122d08022f44815baa",
       "mode": "100644",
-      "size": 9913
+      "size": 10098
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__DOCUMENT_AUTHORITIES.md",
@@ -2632,9 +2632,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__EVIDENCE_INDEX.md",
-      "sha": "5a9e057e7fff8ebd70f0cc1234cf1ce6da8ac8b3",
+      "sha": "f74d6d28460969978479a305da7ed45d4a438c6f",
       "mode": "100644",
-      "size": 167390
+      "size": 167667
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__IMPLEMENTATION_PLAN.md",
@@ -2680,9 +2680,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "b1aa950df1ced387c4ec2cdecd8a9eaa011acad3",
+      "sha": "b068c34bd88a69a02a1a60f1029fc05516a81ab6",
       "mode": "100644",
-      "size": 26191
+      "size": 26397
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
