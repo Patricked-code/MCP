@@ -38,3 +38,7 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - #647 porte déjà les transports multi-clients et les sessions autonomes → D-12, SP-03 dépend de #647.
 - #559 : l'indexation du chantier passe par une PR docs vers `main` (hors LOT 1).
 - NEXT_ACTION : lire #646 (issue), #213/#215 (présence), #395, #389 ; ébauche de l'enveloppe message v1.
+
+## 2027-01-02T04:10Z — Ébauche enveloppe v1
+- Ébauche BUS-01 en deux couches (événement journalisé allowlisté / contenu par référence), questions Q-E1..Q-E3.
+- NEXT_ACTION : lire #646, #213/#215, #395, #389 ; relire #313.

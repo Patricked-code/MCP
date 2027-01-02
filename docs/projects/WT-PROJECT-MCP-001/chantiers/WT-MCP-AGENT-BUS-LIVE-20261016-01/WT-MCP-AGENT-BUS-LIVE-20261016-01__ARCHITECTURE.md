@@ -22,3 +22,36 @@ Le chantier `WT-MCP-MULTI-CLIENT-TRANSPORT-SESSION-20261229-01` (#646, PR #647, 
 | Livraison live MCP (notifications/SSE) | Non testé | Non attesté | Non exposé |
 
 Ces adaptateurs sont **transitoires** : la continuité du chantier ne dépend d'aucun d'eux.
+
+## Ébauche BUS-01 — enveloppe message v1 (DRAFT, non validée)
+Contrainte : le journal existant (`OperationalEvent` : `schemaVersion`, `eventId`, `processSequence`, `occurredAt`, `type`, `governedSessionId`, `metadata` ≤16 clés scalaires, allowlist par type, redaction) **n'accepte aucun contenu libre**. L'enveloppe est donc séparée en deux couches.
+
+### Couche 1 — événement journalisé (dans `eventJournal.ts`, types additifs)
+Types candidats : `bus.message.accepted`, `bus.message.delivered`, `bus.message.acked`, `bus.subscription.changed`. Métadonnées candidates (≤16, scalaires, allowlistées) :
+| Clé | Sens |
+|---|---|
+| `messageId` | UUID attribué par le serveur |
+| `flowId` | FLOW_ID attribué nativement (jamais par le client) |
+| `messageType` | valeur d'un catalogue fermé versionné (question, réponse, décision, checkpoint, preuve, incident, handoff, instruction…) |
+| `senderParticipantId` | participant authentifié (jamais déclaré par le client) |
+| `recipientScope` | `participant` / `flow` / `role` |
+| `recipientRef` | identifiant de la cible selon `recipientScope` |
+| `correlationId` | fil de conversation |
+| `causationId` | `messageId` parent |
+| `payloadRef` | référence vers le contenu (jamais le contenu) |
+| `payloadDigest` | SHA-256 du contenu |
+| `classification` | niveau de confidentialité |
+| `ackStage` | pour `bus.message.acked` : received / read / processed / verified |
+| `envelopeVersion` | `1` |
+
+### Couche 2 — contenu
+Stocké hors journal dans une autorité autorisée (ex. issue/commentaire GitHub pour le canal documentaire, ou stockage existant à identifier), référencé par `payloadRef` + `payloadDigest`. Aucun stockage nouveau n'est créé sans autorité identifiée.
+
+### Règles
+- Le serveur attribue `messageId`, `flowId` et `senderParticipantId` ; un client ne peut pas les imposer (anti-usurpation).
+- Replay : reader #320 par `eventId`, filtré côté serveur par droits du destinataire avant toute diffusion.
+- Un message ne crée jamais de Task, claim ou lock ; `messageType=instruction` reste une information.
+- États distincts : accepted (journalisé) → delivered (transport) → acked par destinataire et par étape.
+
+### Questions ouvertes
+Q-E1 : autorité de stockage de la couche 2 hors GitHub ? Q-E2 : ordre global au-delà de `processSequence` locale (cf. #235 B1–B9) ? Q-E3 : registre d'attribution du FLOW_ID.
