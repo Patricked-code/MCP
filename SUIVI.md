@@ -12,7 +12,8 @@
 - Robot documentaire G1 : ses corrections périmées n'étaient jamais fermées et bloquaient les suivantes (#681, #724). Corrigé par #730 (`c8eb84aa`) : le robot a fermé #724 puis fusionné #732 seul. Autonomie AILM étendue par le propriétaire : D11.
 - `backupCoverage` relie chaque volume et base au mécanisme qui le nomme, « inconnu » par défaut : déployé par #733 (`80832909`), observé sur S1 et S2.
 - `containerLogs` mesure les journaux des conteneurs et signale ceux sans limite : déployé par #735 (`712a306b`), observé sur S1 et S2.
-- `copyReceipts` compte les reçus écrits par les sauvegardes automatiques de S2 : candidat, éprouvé en environnement isolé, non déployé.
+- `copyReceipts` compte les reçus écrits par les sauvegardes automatiques de S2 : déployé par #738 (`20050915`), observé.
+- `deletedFiles` mesure les fichiers supprimés encore ouverts : candidat, éprouvé sur de vrais fichiers, non déployé.
 - Conservation de S1 qualifiée : deux sauvegardes complètes tiennent dans l'espace libre ; décision du propriétaire, réglage inchangé.
 - **NEXT_ACTION** : contrôler les passages automatiques de S2 du 02/01/2027 ; capacité Freebox et scripts candidats attendent leur configuration privée.
 
