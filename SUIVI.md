@@ -6,8 +6,9 @@
 - `backupStore` ajoute `distinctDays` par catégorie, pour que ce cas soit visible : déployé par #702 (`bb9699ec`), 1 jour observé sur S1 et 21 sur S2.
 - `backupSchedule` lit la programmation Plesk, sans la modifier : déployé par #709 (`9a7e0055`). Cause établie : S1 ne garde qu'une sauvegarde complète, S2 en garde deux.
 - Patrimoine privé rapproché du code : [couverture besoin par besoin](docs/projects/WT-PROJECT-MCP-001/chantiers/PLESK-FREEBOX-BACKUP-20261120-01/subchantiers/WT-MCP-AILM-20261127-01/WT-MCP-AILM-20261127-01__CARTOGRAPHY.md).
-- `dataStores` liste les volumes et moteurs de bases par projet (candidat, non déployé). Il ne dit pas encore ce qui est sauvegardé.
-- **NEXT_ACTION** : fusionner `dataStores` selon D11, l'observer sur S1 et S2, puis relier chaque base et volume à son mécanisme de sauvegarde. Le propriétaire choisit la limite de S1 dans Plesk (2 recommandées) ; AILM ne modifie aucun réglage.
+- `dataStores` liste les volumes et moteurs de bases par projet : déployé par #727 (`3038ef3a`), observé sur S1 et S2. Il ne dit pas encore ce qui est sauvegardé.
+- `candidateArchivesByMonth` sépare les archives par mois (candidat, non déployé).
+- **NEXT_ACTION** : fusionner selon D11, observer les archives de S2, puis relier chaque base et volume à son mécanisme de sauvegarde. Le propriétaire choisit la limite de S1 dans Plesk (2 recommandées) ; AILM ne modifie aucun réglage.
 
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 

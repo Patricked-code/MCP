@@ -63,10 +63,37 @@ test('Many archives written in one night count as a single day',async()=>{
   assert.equal(await days([['a.tgz',1,day-1],['b.tgz',1,day]]),2,'either side of midnight UTC');
   assert.equal(await days([['a.tgz',1,day],['b.tgz',1,day-6*DAY],['c.tgz',1,day-6*DAY+5]]),2,'a gap is not a covered day');
 });
+test('Site archives are split by UTC month, so an old series is not mixed with recent files',async()=>{
+  const at=(value:string)=>Date.parse(value)/1000;
+  const run=await runOn([
+    ['old-1.tgz',100,at('2026-10-06T00:11:58Z')],['old-2.tgz',50,at('2026-10-31T23:59:59Z')],['old-3.tzst',7,at('2026-11-01T00:00:00Z')],
+    ['new-1.tgz',3,at('2027-01-01T01:13:41Z')],['new-2.tgz',2,at('2027-01-01T01:13:42Z')],['mysql.daily.dump.0.gz',9,at('2026-12-31T06:00:00Z')]
+  ]);
+  const result=parseBackupStore(run.stdout,1);
+  assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
+  assert.deepEqual(result.candidateArchivesByMonth,[
+    {month:'2026-10',files:2,distinctDays:2,logicalBytes:150},
+    {month:'2026-11',files:1,distinctDays:1,logicalBytes:7},
+    {month:'2027-01',files:2,distinctDays:1,logicalBytes:5}
+  ]);
+});
+test('Three years of daily archives fit in one reading',async()=>{
+  const now=20_000*DAY;
+  const result=parseBackupStore((await runOn(Array.from({length:1100},(_,i)=>[`${i}.tgz`,1,now-i*DAY]))).stdout,1);
+  assert.equal(result.status==='OBSERVED'&&result.categories.candidateArchives.distinctDays,1100);
+});
+test('Days that disagree with the archive totals are refused',()=>{
+  const ok='candidateArchives\t3\t5\t90000\t9\t2\n',end='END\t0\t0\tPLESK_DEFAULT\n';
+  assert.equal(parseBackupStore(ok+'DAY\t1\t1\t2\nDAY\t0\t2\t3\n'+end,1).status,'OBSERVED');
+  for(const days of ['','DAY\t0\t3\t5\n','DAY\t0\t2\t3\nDAY\t0\t1\t2\n','DAY\t0\t1\t3\nDAY\t1\t1\t2\n','DAY\t0\t2\t3\nDAY\t1\t1\t3\n',
+    'DAY\t0\t2\t3\nDAY\t2\t1\t2\n','DAY\t0\t3\t5\nDAY\t1\t0\t0\n','DAY\tx\t2\t3\nDAY\t1\t1\t2\n','DAY\t0\t2\nDAY\t1\t1\t2\n'])
+    assert.equal(parseBackupStore(ok+days+end,1).status,'UNVERIFIED',JSON.stringify(days));
+});
 test('An empty store is an observation, not a failure and not a backup',async()=>{
   const run=await runOn([]);
   const result=parseBackupStore(run.stdout,1);
   assert.equal(result.status,'OBSERVED');if(result.status!=='OBSERVED')return;
+  assert.deepEqual(result.candidateArchivesByMonth,[]);
   assert.deepEqual(result.categories.candidateArchives,{files:0,distinctDays:0,logicalBytes:0,newestModifiedAt:null,oldestModifiedAt:null});
 });
 test('File names with tabs or line breaks cannot change the figures',async()=>{
@@ -109,7 +136,7 @@ test('A folder setting that names a file, directly or through a link, is a faile
   }
 });
 test('Backup store refuses truncated, repeated, unknown or inconsistent rows',()=>{
-  const ok='candidateArchives\t1\t5\t10\t9\t1\n',end='END\t0\t0\tPLESK_DEFAULT\n';
+  const ok='candidateArchives\t1\t5\t10\t9\t1\nDAY\t0\t1\t5\n',end='END\t0\t0\tPLESK_DEFAULT\n';
   assert.equal(parseBackupStore(ok+end,1).status,'OBSERVED');
   for(const value of ['',ok,ok+ok+end,'surprise\t1\t5\t10\t9\t1\n'+end,'candidateArchives\t1\t5\t9\t10\t1\n'+end,
     'candidateArchives\t0\t5\t10\t9\t1\n'+end,'candidateArchives\t1\t-5\t10\t9\t1\n'+end,ok+'END\t2\t0\tPLESK_DEFAULT\n',

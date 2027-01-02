@@ -11,7 +11,7 @@
 | `src/tools/observability.ts`, `src/web/cockpitObservability.ts` | Pression et prévision | 02 |
 | `src/governance/resourceClassification.ts`, `src/infrastructure/resourceClassification.ts` | Classification, doublon à réconcilier | 03 |
 | `src/infrastructureLifecycle/scriptRevision.ts`, `scriptValidation.ts`, `scriptCatalog.ts` | Révision, syntaxe, catalogue | 05 |
-| `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts | 01 |
+| `src/infrastructureLifecycle/backupStore.ts` | Sauvegardes Plesk par catégorie : nombre, taille, dates, jours distincts, répartition par mois | 01 |
 | `src/infrastructureLifecycle/backupSchedule.ts` | Programmation Plesk : période, destination, limite de conservation | 01 |
 | `src/infrastructureLifecycle/dataStores.ts` | Volumes Docker et moteurs de bases par projet, nombre de bases Plesk | 01 |
 | `src/infrastructureLifecycle/backupAutomation.ts` | Timers de sauvegarde S2 | 07 |
