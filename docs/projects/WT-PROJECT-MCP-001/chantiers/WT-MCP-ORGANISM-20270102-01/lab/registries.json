@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "LAB_ONLY",
+  "status": "EXPERIMENTAL_EMPTY",
+  "families": {
+    "construction": [
+      "AUTHORITY",
+      "MEMORY",
+      "EVENT",
+      "DECISION",
+      "REQUIREMENT",
+      "GAP",
+      "PROGRAM",
+      "WORK",
+      "CONTRACT",
+      "SCHEMA",
+      "LAB",
+      "TEST",
+      "EVIDENCE",
+      "CHECKPOINT",
+      "RELATION",
+      "CONTINUITY"
+    ],
+    "organism": [
+      "ORGANISM",
+      "SESSION",
+      "CONTINUITY",
+      "CONNECTION",
+      "TOOL",
+      "CLIENT",
+      "PLUGIN",
+      "INFRASTRUCTURE",
+      "PARAMETER",
+      "CONFIGURATION",
+      "PATRIMONY",
+      "CARTOGRAPHY",
+      "PATHWAY",
+      "PROJECT"
+    ]
+  },
+  "organisms": [],
+  "sessions": [],
+  "experiments": [],
+  "events": [],
+  "results": [],
+  "evidence": [],
+  "checkpoints": [],
+  "note": "Logical families; empty fixture, not runtime registries. Reuse existing production mechanisms after validation."
+}
