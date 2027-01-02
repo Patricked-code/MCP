@@ -4,7 +4,7 @@ Autorité [#529](https://github.com/Patricked-code/MCP/issues/529) · ID `WT-MCP
 
 ## Deux niveaux complémentaires, un même patrimoine
 
-- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **1021 nœuds, 1953 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
+- [OSINT_RELATIONS.mmd](OSINT_RELATIONS.mmd) : graphe de pilotage et d'expérience, **1026 nœuds, 1957 relations**. Ce fichier est la projection du registre, pas une autorité indépendante.
 - `query.mjs mesh` : maillage technique intégral dérivé sur demande du même registre et des six index canoniques, enrichi des suppléments source et travaux. **62200 nœuds, 66600 relations, 128802 lignes Mermaid** au snapshot source `63b4dcbcda83471a1e1a0d036734194dc72acb13`. Le Mermaid technique complet est générable, mais volontairement non dupliqué dans GitHub: il dépasse largement une taille de rendu pratique. Les vues ciblées restent bornées et signalent la troncature.
 
 Toutes les arêtes du maillage portent provenance, type et révision. Les symboles et appels restent des occurrences statiques, les références GitHub des observations non atomiques, les méthodes des rapprochements qualifiés selon leur preuve. Aucun accès, autorisation ou causalité n'est déduit. Les anciennes traces sont préservées. Les demandes de cadrage sont des paraphrases sans transcription privée ni horodatage inventé. La recette native précédente 26/26 est attestée sur #531 ; la présente révision, la couverture sémantique complète et le rendu navigateur restent à vérifier.
@@ -419,7 +419,7 @@ Les relations répétées de même provenance et identité sont dédupliquées. 
 
 ## Mandat, objectifs, orientations, décisions et instructions
 
-110 nœuds · 185 relations
+113 nœuds · 187 relations
 
 ```mermaid
 flowchart TD
@@ -493,46 +493,49 @@ flowchart TD
   N68["DEC-28 - Regrouper les documents du chantier dans son dossier existant / ACTIVE"]
   N69["DEC-29 - Constituer URHKD comme sous-chantier méthodologique d'OSINT / ACTIVE"]
   N70["DEC-30 - Matérialiser les quatorze domaines de conservation d'URHKD / ACTIVE"]
-  N71["DIR-01 - Observer et rapprocher l'ensemble du système / ACTIVE_DIRECTION"]
-  N72["DIR-02 - Capitaliser les parcours réels / ACTIVE_DIRECTION"]
-  N73["DIR-03 - Préparer par réutilisation et delta / ACTIVE_DIRECTION"]
-  N74["DIR-04 - Organiser identité et suivi autonome / ACTIVE_DIRECTION"]
-  N75["DIR-05 - Maintenir la connaissance sans concurrence / ACTIVE_DIRECTION"]
-  N76["DIR-06 - Vérifier couverture, preuves et non-régression / ACTIVE_DIRECTION"]
-  N77["REQ-01 - Lire dernier checkpoint #529 et vérifier SHA/HEAD avant mutation / REQUIRED"]
-  N78["REQ-02 - Mobiliser connaissances déjà acquises, ne pas refaire les découvertes / REQUIRED"]
-  N79["REQ-03 - Collecter delta depuis sources autorisées, archiver provenance et inconnues / REQUIRED"]
-  N80["REQ-04 - Garder branche non déployable et ne pas modifier main sans parcours gouverné / REQUIRED"]
-  N81["REQ-05 - Rattacher lot, résultat, décision et preuve à un ID stable / REQUIRED"]
-  N82["REQ-06 - Enregistrer checkpoint append-only avec UTC, parent et NEXT_ACTION / REQUIRED"]
-  N83["REQ-07 - Réutiliser publisher et maintenance existants; aucune duplication / REQUIRED"]
-  N84["REQ-08 - Ne pas inférer permission, tâche, lock, session ou admission / REQUIRED"]
-  N85["REQ-09 - Prouver tests et livraison, ne pas déclarer une exécution non observée / REQUIRED"]
-  N86["REQ-10 - Rendre le graphe profond, relations de tables et statuts visibles / REQUIRED"]
-  N87["REQ-11 - Exposer prompt permanent et reprendre sans demander les éléments déjà disponibles / REQUIRED"]
-  N88["REQ-12 - Réutiliser MCPWork lorsque pertinent, et autres parcours selon le besoin / REQUIRED"]
-  N89["REQ-13 - Relier les nouveaux éléments à des identités stables et des sources vérifiables; distinguer relations attestées, statiques, candidates et inconnues / REQUIRED"]
-  N90["REQ-14 - Résoudre tout mandat, checkpoint et prochaine action depuis #529; préserver les preuves historiques. / REQUIRED"]
-  N91["REQ-15 - Documenter les actions positives et négatives, preuves et inconnues sans inventer ni exporter de contenu privé. / REQUIRED"]
-  N92["REQ-16 - Réutiliser les mécanismes antérieurs seulement sur preuve; conserver la provenance paraphrasée et les inconnues. / REQUIRED"]
-  N93["REQ-17 - Synchroniser EXPERIENCE_PATHS.json puis régénérer les projections et tester leurs relations; ne pas assimiler un commentaire à une intégration. / REQUIRED"]
-  N94["REQ-18 - Appliquer le candidat exact avec lease, préserver les protections et les propriétaires; certifier séparément Node, CI, résolveur et publisher. / REQUIRED"]
-  N95["REQ-19 - Ne fermer #529 dans aucune livraison et signaler toute fermeture automatique. / REQUIRED"]
-  N96["REQ-20 - Rattacher chaque découverte à un lot existant avant de la déclarer terminée. / REQUIRED"]
-  N97["REQ-21 - Produire et relire les quatorze livrables d'URHKD dans son dossier. / REQUIRED"]
-  N98["MSG-01 - Demande de connaissance permanente de tout le MCP, méthodes et parcours / RELATED_PUBLIC_CHECKPOINT"]
-  N99["MSG-02 - Demande de capitaliser les expériences au-delà de #235 et #441 / RELATED_PUBLIC_CHECKPOINT"]
-  N100["MSG-03 - Demande de créer un identifiant et des checkpoints permanents / RELATED_PUBLIC_CHECKPOINT"]
-  N101["MSG-04 - Demande de rattachement hiérarchique initial / RELATED_PUBLIC_CHECKPOINT"]
-  N102["MSG-05 - Correction : chantier technique autonome, issue propre / RELATED_PUBLIC_CHECKPOINT"]
-  N103["MSG-06 - Demande de fiche et registre complets jusqu'au prompt de continuation / RELATED_PUBLIC_CHECKPOINT"]
-  N104["MSG-07 - Demande actuelle : hiérarchie profonde, Mermaid continu, registres relationnels, objectifs/décisions/messages/travaux/statuts / RELATED_PUBLIC_CHECKPOINT"]
-  N105["MSG-08 - Approfondir et étendre continuellement le maillage OSINT, relier chaque connaissance à l'ensemble et enrichir sans limite prédéfinie. / RELATED_PUBLIC_CHECKPOINT"]
-  N106["MSG-09 - Réaffirmer #529 comme seule autorité active; #441 uniquement historique. / RELATED_PUBLIC_CHECKPOINT"]
-  N107["MSG-10 - Conserver demandes, décisions, méthodes, interventions, preuves, points d’arrêt et suites dans les structures existantes. / RELATED_PUBLIC_CHECKPOINT"]
-  N108["MSG-11 - Rendre retrouvable l'histoire de construction de la branche permanente et qualifier les références GRT/GSCC; source conversationnelle exacte non attestée. / RELATED_PUBLIC_CHECKPOINT"]
-  N109["MSG-12 - Raccorder les résidus historiques #441 et les preuves #529 dans la branche permanente, sans registre concurrent. / RELATED_PUBLIC_CHECKPOINT"]
-  N110["MSG-13 - Autoriser la reprise E2 du candidat existant de 72 opérations et les raccordements admissibles sans nouvelle branche permanente ni reprise des tâches tierces. / RELATED_PUBLIC_CHECKPOINT"]
+  N71["DEC-31 - Conserver les six propositions du 2 janvier comme complément, sans les tenir pour validées / ACTIVE"]
+  N72["DEC-32 - Donner un identifiant canonique à chaque proposition, décision et famille de mémoire / ACTIVE"]
+  N73["DIR-01 - Observer et rapprocher l'ensemble du système / ACTIVE_DIRECTION"]
+  N74["DIR-02 - Capitaliser les parcours réels / ACTIVE_DIRECTION"]
+  N75["DIR-03 - Préparer par réutilisation et delta / ACTIVE_DIRECTION"]
+  N76["DIR-04 - Organiser identité et suivi autonome / ACTIVE_DIRECTION"]
+  N77["DIR-05 - Maintenir la connaissance sans concurrence / ACTIVE_DIRECTION"]
+  N78["DIR-06 - Vérifier couverture, preuves et non-régression / ACTIVE_DIRECTION"]
+  N79["REQ-01 - Lire dernier checkpoint #529 et vérifier SHA/HEAD avant mutation / REQUIRED"]
+  N80["REQ-02 - Mobiliser connaissances déjà acquises, ne pas refaire les découvertes / REQUIRED"]
+  N81["REQ-03 - Collecter delta depuis sources autorisées, archiver provenance et inconnues / REQUIRED"]
+  N82["REQ-04 - Garder branche non déployable et ne pas modifier main sans parcours gouverné / REQUIRED"]
+  N83["REQ-05 - Rattacher lot, résultat, décision et preuve à un ID stable / REQUIRED"]
+  N84["REQ-06 - Enregistrer checkpoint append-only avec UTC, parent et NEXT_ACTION / REQUIRED"]
+  N85["REQ-07 - Réutiliser publisher et maintenance existants; aucune duplication / REQUIRED"]
+  N86["REQ-08 - Ne pas inférer permission, tâche, lock, session ou admission / REQUIRED"]
+  N87["REQ-09 - Prouver tests et livraison, ne pas déclarer une exécution non observée / REQUIRED"]
+  N88["REQ-10 - Rendre le graphe profond, relations de tables et statuts visibles / REQUIRED"]
+  N89["REQ-11 - Exposer prompt permanent et reprendre sans demander les éléments déjà disponibles / REQUIRED"]
+  N90["REQ-12 - Réutiliser MCPWork lorsque pertinent, et autres parcours selon le besoin / REQUIRED"]
+  N91["REQ-13 - Relier les nouveaux éléments à des identités stables et des sources vérifiables; distinguer relations attestées, statiques, candidates et inconnues / REQUIRED"]
+  N92["REQ-14 - Résoudre tout mandat, checkpoint et prochaine action depuis #529; préserver les preuves historiques. / REQUIRED"]
+  N93["REQ-15 - Documenter les actions positives et négatives, preuves et inconnues sans inventer ni exporter de contenu privé. / REQUIRED"]
+  N94["REQ-16 - Réutiliser les mécanismes antérieurs seulement sur preuve; conserver la provenance paraphrasée et les inconnues. / REQUIRED"]
+  N95["REQ-17 - Synchroniser EXPERIENCE_PATHS.json puis régénérer les projections et tester leurs relations; ne pas assimiler un commentaire à une intégration. / REQUIRED"]
+  N96["REQ-18 - Appliquer le candidat exact avec lease, préserver les protections et les propriétaires; certifier séparément Node, CI, résolveur et publisher. / REQUIRED"]
+  N97["REQ-19 - Ne fermer #529 dans aucune livraison et signaler toute fermeture automatique. / REQUIRED"]
+  N98["REQ-20 - Rattacher chaque découverte à un lot existant avant de la déclarer terminée. / REQUIRED"]
+  N99["REQ-21 - Produire et relire les quatorze livrables d'URHKD dans son dossier. / REQUIRED"]
+  N100["REQ-22 - Attribuer les identifiants selon la règle du registre, sans registre concurrent ni renumérotation. / REQUIRED"]
+  N101["MSG-01 - Demande de connaissance permanente de tout le MCP, méthodes et parcours / RELATED_PUBLIC_CHECKPOINT"]
+  N102["MSG-02 - Demande de capitaliser les expériences au-delà de #235 et #441 / RELATED_PUBLIC_CHECKPOINT"]
+  N103["MSG-03 - Demande de créer un identifiant et des checkpoints permanents / RELATED_PUBLIC_CHECKPOINT"]
+  N104["MSG-04 - Demande de rattachement hiérarchique initial / RELATED_PUBLIC_CHECKPOINT"]
+  N105["MSG-05 - Correction : chantier technique autonome, issue propre / RELATED_PUBLIC_CHECKPOINT"]
+  N106["MSG-06 - Demande de fiche et registre complets jusqu'au prompt de continuation / RELATED_PUBLIC_CHECKPOINT"]
+  N107["MSG-07 - Demande actuelle : hiérarchie profonde, Mermaid continu, registres relationnels, objectifs/décisions/messages/travaux/statuts / RELATED_PUBLIC_CHECKPOINT"]
+  N108["MSG-08 - Approfondir et étendre continuellement le maillage OSINT, relier chaque connaissance à l'ensemble et enrichir sans limite prédéfinie. / RELATED_PUBLIC_CHECKPOINT"]
+  N109["MSG-09 - Réaffirmer #529 comme seule autorité active; #441 uniquement historique. / RELATED_PUBLIC_CHECKPOINT"]
+  N110["MSG-10 - Conserver demandes, décisions, méthodes, interventions, preuves, points d’arrêt et suites dans les structures existantes. / RELATED_PUBLIC_CHECKPOINT"]
+  N111["MSG-11 - Rendre retrouvable l'histoire de construction de la branche permanente et qualifier les références GRT/GSCC; source conversationnelle exacte non attestée. / RELATED_PUBLIC_CHECKPOINT"]
+  N112["MSG-12 - Raccorder les résidus historiques #441 et les preuves #529 dans la branche permanente, sans registre concurrent. / RELATED_PUBLIC_CHECKPOINT"]
+  N113["MSG-13 - Autoriser la reprise E2 du candidat existant de 72 opérations et les raccordements admissibles sans nouvelle branche permanente ni reprise des tâches tierces. / RELATED_PUBLIC_CHECKPOINT"]
   N1 -->|parent_direct| N2
   N2 -->|axe| N3
   N2 -->|axe| N4
@@ -592,132 +595,134 @@ flowchart TD
   N39 -->|mobilise| N34
   N2 -->|objectif| N40
   N40 -->|mobilise| N33
-  N35 -->|orientation| N71
-  N71 -->|decision| N41
-  N71 -->|decision| N42
-  N71 -->|decision| N47
-  N71 -->|decision| N53
-  N36 -->|orientation| N72
-  N72 -->|decision| N41
-  N72 -->|decision| N43
-  N72 -->|decision| N47
-  N72 -->|decision| N48
-  N72 -->|decision| N53
-  N72 -->|decision| N56
-  N37 -->|orientation| N73
+  N35 -->|orientation| N73
   N73 -->|decision| N41
-  N73 -->|decision| N43
+  N73 -->|decision| N42
   N73 -->|decision| N47
-  N73 -->|decision| N48
-  N38 -->|orientation| N74
-  N74 -->|decision| N44
-  N74 -->|decision| N45
-  N74 -->|decision| N46
-  N74 -->|decision| N49
-  N74 -->|decision| N50
-  N74 -->|decision| N51
+  N73 -->|decision| N53
+  N36 -->|orientation| N74
+  N74 -->|decision| N41
+  N74 -->|decision| N43
+  N74 -->|decision| N47
+  N74 -->|decision| N48
   N74 -->|decision| N53
-  N74 -->|decision| N54
-  N74 -->|decision| N55
   N74 -->|decision| N56
-  N74 -->|decision| N57
-  N39 -->|orientation| N75
-  N75 -->|decision| N42
+  N37 -->|orientation| N75
+  N75 -->|decision| N41
+  N75 -->|decision| N43
   N75 -->|decision| N47
-  N75 -->|decision| N52
-  N75 -->|decision| N53
-  N75 -->|decision| N54
-  N75 -->|decision| N57
-  N40 -->|orientation| N76
-  N76 -->|decision| N47
+  N75 -->|decision| N48
+  N38 -->|orientation| N76
+  N76 -->|decision| N44
+  N76 -->|decision| N45
+  N76 -->|decision| N46
   N76 -->|decision| N49
   N76 -->|decision| N50
   N76 -->|decision| N51
-  N76 -->|decision| N52
   N76 -->|decision| N53
+  N76 -->|decision| N54
   N76 -->|decision| N55
+  N76 -->|decision| N56
   N76 -->|decision| N57
+  N39 -->|orientation| N77
+  N77 -->|decision| N42
+  N77 -->|decision| N47
+  N77 -->|decision| N52
+  N77 -->|decision| N53
+  N77 -->|decision| N54
+  N77 -->|decision| N57
+  N40 -->|orientation| N78
+  N78 -->|decision| N47
+  N78 -->|decision| N49
+  N78 -->|decision| N50
+  N78 -->|decision| N51
+  N78 -->|decision| N52
+  N78 -->|decision| N53
+  N78 -->|decision| N55
+  N78 -->|decision| N57
   N45 -->|remplace_sans_effacer| N44
-  N45 -->|instruction| N77
-  N77 -->|applique_au_lot| N15
-  N47 -->|instruction| N78
-  N78 -->|applique_au_lot| N22
-  N47 -->|instruction| N79
-  N79 -->|applique_au_lot| N20
-  N42 -->|instruction| N80
-  N80 -->|applique_au_lot| N28
-  N46 -->|instruction| N81
-  N81 -->|applique_au_lot| N31
-  N46 -->|instruction| N82
-  N82 -->|applique_au_lot| N31
-  N47 -->|instruction| N83
-  N83 -->|applique_au_lot| N32
-  N52 -->|instruction| N84
-  N84 -->|applique_au_lot| N18
-  N50 -->|instruction| N85
-  N85 -->|applique_au_lot| N33
-  N49 -->|instruction| N86
-  N86 -->|applique_au_lot| N31
-  N46 -->|instruction| N87
-  N87 -->|applique_au_lot| N29
-  N48 -->|instruction| N88
-  N88 -->|applique_au_lot| N23
-  N53 -->|instruction| N89
-  N89 -->|applique_au_lot| N31
-  N54 -->|instruction| N90
-  N90 -->|applique_au_lot| N31
-  N55 -->|instruction| N91
+  N45 -->|instruction| N79
+  N79 -->|applique_au_lot| N15
+  N47 -->|instruction| N80
+  N80 -->|applique_au_lot| N22
+  N47 -->|instruction| N81
+  N81 -->|applique_au_lot| N20
+  N42 -->|instruction| N82
+  N82 -->|applique_au_lot| N28
+  N46 -->|instruction| N83
+  N83 -->|applique_au_lot| N31
+  N46 -->|instruction| N84
+  N84 -->|applique_au_lot| N31
+  N47 -->|instruction| N85
+  N85 -->|applique_au_lot| N32
+  N52 -->|instruction| N86
+  N86 -->|applique_au_lot| N18
+  N50 -->|instruction| N87
+  N87 -->|applique_au_lot| N33
+  N49 -->|instruction| N88
+  N88 -->|applique_au_lot| N31
+  N46 -->|instruction| N89
+  N89 -->|applique_au_lot| N29
+  N48 -->|instruction| N90
+  N90 -->|applique_au_lot| N23
+  N53 -->|instruction| N91
   N91 -->|applique_au_lot| N31
-  N56 -->|instruction| N92
+  N54 -->|instruction| N92
   N92 -->|applique_au_lot| N31
-  N57 -->|instruction| N93
+  N55 -->|instruction| N93
   N93 -->|applique_au_lot| N31
-  N58 -->|instruction| N94
+  N56 -->|instruction| N94
   N94 -->|applique_au_lot| N31
-  N63 -->|instruction| N95
-  N95 -->|applique_au_lot| N15
-  N65 -->|instruction| N96
-  N96 -->|applique_au_lot| N34
-  N70 -->|instruction| N97
-  N97 -->|applique_au_lot| N20
-  N2 -->|demande_paraphrasee| N98
-  N98 -->|cadrage| N41
-  N2 -->|demande_paraphrasee| N99
-  N98 -->|chronologie| N99
-  N99 -->|cadrage| N43
-  N2 -->|demande_paraphrasee| N100
-  N99 -->|chronologie| N100
-  N100 -->|cadrage| N46
+  N57 -->|instruction| N95
+  N95 -->|applique_au_lot| N31
+  N58 -->|instruction| N96
+  N96 -->|applique_au_lot| N31
+  N63 -->|instruction| N97
+  N97 -->|applique_au_lot| N15
+  N65 -->|instruction| N98
+  N98 -->|applique_au_lot| N34
+  N70 -->|instruction| N99
+  N99 -->|applique_au_lot| N20
+  N72 -->|instruction| N100
+  N100 -->|applique_au_lot| N31
   N2 -->|demande_paraphrasee| N101
-  N100 -->|chronologie| N101
-  N101 -->|cadrage| N44
+  N101 -->|cadrage| N41
   N2 -->|demande_paraphrasee| N102
   N101 -->|chronologie| N102
-  N102 -->|cadrage| N45
+  N102 -->|cadrage| N43
   N2 -->|demande_paraphrasee| N103
   N102 -->|chronologie| N103
   N103 -->|cadrage| N46
   N2 -->|demande_paraphrasee| N104
   N103 -->|chronologie| N104
-  N104 -->|cadrage| N49
+  N104 -->|cadrage| N44
   N2 -->|demande_paraphrasee| N105
   N104 -->|chronologie| N105
-  N105 -->|cadrage| N53
+  N105 -->|cadrage| N45
   N2 -->|demande_paraphrasee| N106
   N105 -->|chronologie| N106
-  N106 -->|cadrage| N54
+  N106 -->|cadrage| N46
   N2 -->|demande_paraphrasee| N107
   N106 -->|chronologie| N107
-  N107 -->|cadrage| N55
+  N107 -->|cadrage| N49
   N2 -->|demande_paraphrasee| N108
   N107 -->|chronologie| N108
-  N108 -->|cadrage| N56
+  N108 -->|cadrage| N53
   N2 -->|demande_paraphrasee| N109
   N108 -->|chronologie| N109
-  N109 -->|cadrage| N57
+  N109 -->|cadrage| N54
   N2 -->|demande_paraphrasee| N110
   N109 -->|chronologie| N110
-  N110 -->|cadrage| N58
+  N110 -->|cadrage| N55
+  N2 -->|demande_paraphrasee| N111
+  N110 -->|chronologie| N111
+  N111 -->|cadrage| N56
+  N2 -->|demande_paraphrasee| N112
+  N111 -->|chronologie| N112
+  N112 -->|cadrage| N57
+  N2 -->|demande_paraphrasee| N113
+  N112 -->|chronologie| N113
+  N113 -->|cadrage| N58
 ```
 
 ## Plans, travaux, livrables, risques et validations

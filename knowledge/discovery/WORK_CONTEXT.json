@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "200509159ee4ab77326eaa9cd3d6e876466c7159",
+  "sourceCommit": "df87687fe46d3d502329cbd50e44a88a1baeaa45",
   "pullRequests": [
     {
       "number": 85,
@@ -486,20 +486,30 @@
       "title": "[LAB][NO-MERGE] Bus Live #313 — dossier documentaire du chantier",
       "state": "open",
       "head": "mcp/lab-agent-bus-live-313",
-      "headSha": "877b3565c053bf252af216cef36aaa5902df1571",
-      "updatedAt": "2027-01-02T06:24:45Z",
+      "headSha": "a2012b73ce4b546da66c2a9cb2befaa4b5c25f22",
+      "updatedAt": "2027-01-02T06:37:29Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 739,
+      "title": "[NO-MERGE][LAB] Bus Live — BUS-02/BUS-03 (#313)",
+      "state": "open",
+      "head": "mcp/lab-agent-bus-live-313-impl",
+      "headSha": "57b3293c11e3c3220e1898256804d3d5c15c800c",
+      "updatedAt": "2027-01-02T06:37:01Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-02T06:32:27Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-02T06:36:32Z"
   }
 }
