@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE",
+  "contracts": [
+    {
+      "id": "CTR-001",
+      "title": "identité organisme",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-002",
+      "title": "registre initial",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-003",
+      "title": "identité session",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-004",
+      "title": "continuité",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-005",
+      "title": "token",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-006",
+      "title": "JOIN",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-007",
+      "title": "CREATE",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-008",
+      "title": "cascade",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-009",
+      "title": "mémoire",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-010",
+      "title": "trace",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-011",
+      "title": "index",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-012",
+      "title": "checkpoints",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-013",
+      "title": "autorités",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-014",
+      "title": "relations",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-015",
+      "title": "paramètres",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-016",
+      "title": "lacunes",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-017",
+      "title": "programmation",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-018",
+      "title": "LAB",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-019",
+      "title": "tests",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-020",
+      "title": "validation",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-021",
+      "title": "persistance",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-022",
+      "title": "reprise",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-023",
+      "title": "outils",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-024",
+      "title": "patrimoines",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    },
+    {
+      "id": "CTR-025",
+      "title": "intégration",
+      "status": "TO_DETAIL",
+      "authority": "WT-MCP-ORGANISM-20270102-01-AUTH-LAB",
+      "source": "https://github.com/Patricked-code/MCP/issues/736#issuecomment-8300070659"
+    }
+  ],
+  "invariants": [
+    "JOIN resolves existing IDs",
+    "CREATE checks duplicate name before registration",
+    "initial registry precedes session activation",
+    "permanent session does not expire automatically",
+    "credentials separate from permanence",
+    "token semantics undecided"
+  ]
+}
