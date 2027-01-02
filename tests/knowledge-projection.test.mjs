@@ -1301,3 +1301,13 @@ test('OSINT #529: reviews are read once without identity, publications keep only
   assert.deepEqual(mesh.incidents.filter(i=>i.blocks).map(i=>i.id.slice(-3)),['001','010','012','015','017']);
   assert.throws(()=>linkIncidents(exp,text.replace(/\| Élément bloqué \| .*/,'| Élément bloqué | la CI |')),/OSINT_INCIDENT_BLOCK_UNRESOLVED/);
 });
+
+test('pull requests replay the register tests on the publication they would produce, without writing it',()=>{
+  const flow=readFileSync('.github/workflows/mcp-knowledge-publication.yml','utf8'),job=flow.slice(flow.indexOf('  validate-knowledge:'),flow.indexOf('  generate:'));
+  const steps=['knowledge-projection.mjs preview','knowledge-projection.mjs simulate','knowledge-replay-simulated.sh'].map(s=>job.indexOf(s));
+  assert.ok(steps.every((at,i)=>at>0&&(i===0||at>steps[i-1])),'preview, then simulate, then replay');
+  assert.doesNotMatch(job,/: write/);
+  const script=readFileSync('scripts/knowledge-projection.mjs','utf8'),simulate=script.slice(script.indexOf('async function simulate('),script.indexOf('\n}\n',script.indexOf('async function simulate(')));
+  assert.match(simulate,/trustedPreview\(\)/);assert.match(simulate,/await assemble\(/);assert.doesNotMatch(simulate,/commitProjection|'(?:POST|PATCH|PUT|DELETE)'/);
+  const replay=readFileSync('scripts/knowledge-replay-simulated.sh','utf8');assert.doesNotMatch(replay,/git push/);assert.match(replay,/trap 'git update-ref "\$ref" "\$published"/);
+});
