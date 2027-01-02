@@ -1208,10 +1208,12 @@ test('OSINT #529: in the mesh every decision reaches its objectives, the histori
     assert.deepEqual(mesh.edges.filter(e=>Object.values(e).includes('sert_objectif')).map(e=>e.from+'>'+e.to).sort(),wanted);
     assert.ok(!q.osintRelations(exp).edges.some(e=>e.relation==='sert_objectif'));
     assert.equal(mesh.nodes.filter(x=>x.kind==='incident').length,incidents.length);
+    // The published index is older than the pull request under test: only a number above it may be missing.
+    const newest=Math.max(...JSON.parse(readFileSync(join(dir,'knowledge/GITHUB_WORK_INDEX.json'),'utf8')).prs.map(p=>p.number)),indexed=n=>typeof n!=='number'||n<=newest;
     const fixes=mesh.edges.filter(e=>Object.values(e).includes('est_corrige_par')).map(e=>e.from+'>'+e.to);
-    assert.deepEqual(fixes.sort(),incidents.flatMap(i=>i.correctedByPrs.map(n=>i.id+'>PR-'+n)).sort(),'every correction reaches an indexed pull request');
+    assert.deepEqual(fixes.sort(),incidents.flatMap(i=>i.correctedByPrs.filter(indexed).map(n=>i.id+'>PR-'+n)).sort(),'every correction reaches an indexed pull request');
     const flow=r=>mesh.edges.filter(e=>e.relation===r).map(e=>e.from+'>'+e.to).sort();
-    assert.deepEqual(flow('bloque'),incidents.flatMap(i=>(i.blocks??[]).map(t=>i.id+'>'+(typeof t==='number'?'PR-'+t:'SOURCE:'+t))).sort());
+    assert.deepEqual(flow('bloque'),incidents.flatMap(i=>(i.blocks??[]).filter(indexed).map(t=>i.id+'>'+(typeof t==='number'?'PR-'+t:'SOURCE:'+t))).sort());
     assert.ok(flow('debloque').includes('PR-613>SOURCE:.github/workflows/mcp-knowledge-publication.yml'));
     assert.ok(flow('debloque').every(e=>e.split('>')[0]!==e.split('>')[1]),'a pull request never unblocks itself');
     assert.ok(mesh.nodes.filter(x=>x.id.startsWith('SOURCE:.github/workflows/')).every(x=>x.status==='EXACT_GIT_TREE_PATH'));
