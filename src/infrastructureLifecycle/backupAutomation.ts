@@ -1,47 +1,88 @@
 import type { ReadOnlyTransport } from './capacityProbe.js';
 const UNITS=['freebox-s2-offsite.timer','freebox-s2-volumes.timer'] as const;
 type Unit=typeof UNITS[number];
+/** How the service behind a timer last ended, as systemd reports it since the last boot.
+ * EXITED_WITHOUT_ERROR is not a verified backup: a run may also end cleanly after postponing its work. */
+export type BackupRun={outcome:'EXITED_WITHOUT_ERROR'|'FAILED'|'RUNNING'|'NOT_RUN_SINCE_BOOT';exitStatus:number|null;finishedAt:string|null};
 type TimerObservation={unit:Unit;loadState:string;activeState:string;unitFileState:string;
-  lastTrigger:string|null;nextTrigger:string|null;automaticBackupCertified:false};
+  lastTrigger:string|null;nextTrigger:string|null;
+  /** null when it could not be read: unknown, never a success. */
+  lastRun:BackupRun|null;automaticBackupCertified:false};
 export type BackupAutomationObservation=
   | {status:'UNVERIFIED';reason:string;writesPerformed:false}
   | {status:'OBSERVED';observedAtMs:number;timers:TimerObservation[];writesPerformed:false;automationModified:false};
 const fail=(reason:string):BackupAutomationObservation=>({status:'UNVERIFIED',reason,writesPerformed:false});
-const allowed=new Set(['Id','LoadState','ActiveState','UnitFileState','LastTriggerUSec','NextElapseUSecRealtime']);
+const TIMER_KEYS=['Id','LoadState','ActiveState','UnitFileState','LastTriggerUSec','NextElapseUSecRealtime'];
+const RUN_KEYS=['Id','LoadState','ActiveState','Result','ExecMainStatus','ExecMainExitTimestamp'];
+const show=(keys:string[],units:string[])=>`LC_ALL=C systemctl show --no-pager --property=${keys.join(',')} ${units.join(' ')}`;
 const states=/^[a-z][a-z-]{0,39}$/;
 function timestamp(value:string|undefined):string|null {
   return value&&value!=='n/a'&&value.length<=80&&/^[A-Za-z0-9 :+.-]+$/.test(value)?value:null;
 }
-/** Observes the existing producer timers only; enabled/active is not proof of
- * a successful backup and missing timer output never becomes a new schedule. */
-export function parseBackupTimerOutput(stdout:string,observedAtMs:number):BackupAutomationObservation {
-  if(typeof stdout!=='string'||stdout.length>12000||stdout.includes('sortie plafonnée')||stdout.includes('\0')||
-    !Number.isSafeInteger(observedAtMs)||observedAtMs<0)return fail('TIMER_OUTPUT_UNVERIFIED');
-  const blocks=stdout.trim().split(/\r?\n\s*\r?\n/),timers:TimerObservation[]=[];
-  if(blocks.length!==UNITS.length)return fail('TIMER_OUTPUT_UNVERIFIED');
+/** One `Key=value` block per unit; an unknown or repeated key refuses the whole output. */
+function parseBlocks(stdout:string,keys:string[]):Map<string,string>[]|null {
+  if(typeof stdout!=='string'||stdout.length>12000||stdout.includes('sortie plafonnée')||stdout.includes('\0'))return null;
+  const blocks=stdout.trim().split(/\r?\n\s*\r?\n/),maps:Map<string,string>[]=[];
+  if(blocks.length!==UNITS.length)return null;
   for(const block of blocks){
     const map=new Map<string,string>();
     for(const line of block.split(/\r?\n/)){
       const i=line.indexOf('='),key=line.slice(0,i);
-      if(i<1||!allowed.has(key)||map.has(key))return fail('TIMER_OUTPUT_UNVERIFIED');
+      if(i<1||!keys.includes(key)||map.has(key))return null;
       map.set(key,line.slice(i+1));
     }
+    maps.push(map);
+  }
+  return maps;
+}
+/** Last run of each service, by timer. null when the output cannot be trusted as a whole. */
+function parseBackupRuns(stdout:string):Map<string,BackupRun|null>|null {
+  const blocks=parseBlocks(stdout,RUN_KEYS),runs=new Map<string,BackupRun|null>();
+  if(!blocks)return null;
+  for(const map of blocks){
+    const timer=(map.get('Id')??'').replace(/\.service$/,'.timer');
+    const load=map.get('LoadState')??'',active=map.get('ActiveState')??'',result=map.get('Result')??'',status=map.get('ExecMainStatus')??'';
+    const ended=map.get('ExecMainExitTimestamp'),finishedAt=timestamp(ended);
+    if(!map.get('Id')?.endsWith('.service')||!(UNITS as readonly string[]).includes(timer)||runs.has(timer)||
+      ![load,active,result].every(x=>states.test(x))||!/^\d{1,3}$/.test(status)||ended===undefined||(finishedAt===null&&ended!==''&&ended!=='n/a'))return null;
+    const exitStatus=finishedAt===null?null:Number(status);
+    const outcome=result!=='success'?'FAILED':finishedAt!==null?'EXITED_WITHOUT_ERROR':active==='inactive'?'NOT_RUN_SINCE_BOOT':'RUNNING';
+    runs.set(timer,load==='loaded'?{outcome,exitStatus,finishedAt}:null);
+  }
+  return runs;
+}
+/** Observes the existing producer timers only; enabled/active is not proof of
+ * a successful backup and missing timer output never becomes a new schedule. */
+export function parseBackupTimerOutput(stdout:string,observedAtMs:number):BackupAutomationObservation {
+  const blocks=parseBlocks(stdout,TIMER_KEYS),timers:TimerObservation[]=[];
+  if(!blocks||!Number.isSafeInteger(observedAtMs)||observedAtMs<0)return fail('TIMER_OUTPUT_UNVERIFIED');
+  for(const map of blocks){
     const unit=map.get('Id') as Unit,load=map.get('LoadState')??'',active=map.get('ActiveState')??'',file=map.get('UnitFileState')??'';
     if(!UNITS.includes(unit)||timers.some(x=>x.unit===unit)||!states.test(load)||!states.test(active)||!states.test(file))
       return fail('TIMER_OUTPUT_UNVERIFIED');
     timers.push({unit,loadState:load,activeState:active,unitFileState:file,lastTrigger:timestamp(map.get('LastTriggerUSec')),
-      nextTrigger:timestamp(map.get('NextElapseUSecRealtime')),automaticBackupCertified:false});
+      nextTrigger:timestamp(map.get('NextElapseUSecRealtime')),lastRun:null,automaticBackupCertified:false});
   }
   return {status:'OBSERVED',observedAtMs,timers,writesPerformed:false,automationModified:false};
+}
+/** Never throws: an unreadable run must not hide the timers already observed. */
+async function readRuns(read:ReadOnlyTransport){
+  try{
+    const result=await read('s2',show(RUN_KEYS,UNITS.map(x=>x.replace(/\.timer$/,'.service'))),15_000,12_000);
+    return result.code===0&&result.stderr.trim()===''?parseBackupRuns(result.stdout):null;
+  }catch{return null;}
 }
 export async function collectBackupAutomation(read:ReadOnlyTransport,now:()=>number=Date.now):Promise<BackupAutomationObservation>{
   try{
     const started=now();
-    const result=await read('s2','LC_ALL=C systemctl show --no-pager --property=Id,LoadState,ActiveState,UnitFileState,LastTriggerUSec,NextElapseUSecRealtime '+UNITS.join(' '),15_000,12_000);
+    const result=await read('s2',show(TIMER_KEYS,[...UNITS]),15_000,12_000);
     const ended=now();
     if(result.code!==0||result.stderr.trim()!==''||!Number.isSafeInteger(ended)||ended<started||ended-started>15_000)
       return fail('TIMER_PROBE_UNAVAILABLE');
-    return parseBackupTimerOutput(result.stdout,started);
+    const observed=parseBackupTimerOutput(result.stdout,started);
+    if(observed.status!=='OBSERVED')return observed;
+    const runs=await readRuns(read);
+    return {...observed,timers:observed.timers.map(x=>({...x,lastRun:runs?.get(x.unit)??null}))};
   }catch{return fail('TIMER_PROBE_UNAVAILABLE');}
 }
 export async function observeBackupAutomation():Promise<BackupAutomationObservation>{
