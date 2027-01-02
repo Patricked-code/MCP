@@ -52,6 +52,7 @@
 - `linkIncidents` projette dans le maillage les incidents tenus dans `__MEMORY.md`, reliés aux PR qui les corrigent. INC-017 ajouté.
 - 02/01/2027 : six propositions (`PROP`) et 36 familles de mémoire (`MEM`) identifiées dans `__DECISIONS.md`. Deux décisions et une instruction ajoutées au registre.
 - 02/01/2027 : maillage OSINT complété par les fusions, les publications, les revues et les blocages, à partir de GitHub et du registre des incidents.
+- 02/01/2027 : test du registre corrigé après la publication des revues, INC-018 ajouté.
 
 ## 2026-12-31 — AILM-05 : arguments typés et relecture du catalogue de scripts (#492, déployé le 01/01/2027 par #683)
 
