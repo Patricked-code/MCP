@@ -78,13 +78,13 @@ async function readRuns(read:ReadOnlyTransport){
     return result.code===0&&result.stderr.trim()===''?parseBackupRuns(result.stdout):null;
   }catch{return null;}
 }
-/** The receipt folders are the ones that each script names, or only its own when it also names another's. Only counts and dates leave the server:
- * no path, no file name, no content. R: unit, receipts, distinct days, latest (epoch seconds). */
+/** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
+ * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
+ * no file name, no content. R: unit, receipts, distinct days, latest (epoch seconds). */
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
-dirs=''; [ "$n" -gt 0 ] && for d in $(grep -hoE '/var/lib/[A-Za-z0-9_.-]+' $files | sort -u); do if [ -d "$d" ] && [ ! -L "$d" ]; then dirs="$dirs $d"; fi; done
-own="/var/lib/\${unit%.service}"; case "$dirs " in *" $own "*) dirs=$own ;; esac
-{ [ -z "$dirs" ] || find $dirs -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts\\n'; } | awk -v unit="$unit" '{n++;if(!seen[$1]++)d++;if($2>m)m=$2} END{printf "R\\t%s\\t%d\\t%d\\t%d\\n",unit,n,d,m}'
+d="/var/lib/\${unit%.service}"
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts\\n'; fi; } | awk -v unit="$unit" '{n++;if(!seen[$1]++)d++;if($2>m)m=$2} END{printf "R\\t%s\\t%d\\t%d\\t%d\\n",unit,n,d,m}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
   const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();

@@ -218,7 +218,7 @@ Analyse en lecture seule ; aucun réglage modifié.
 
 - **Besoin** : `lastRun` dit qu'un passage s'est terminé sans erreur, pas qu'une copie existe. Les scripts de S2 laissent un reçu après leurs propres contrôles.
 - **Candidat** : `copyReceipts`, ajouté à chaque sauvegarde automatique de S2. Il donne le nombre de reçus, les jours distincts et la date du dernier.
-- **Limites** : un reçu est une déclaration du script. AILM ne relit pas la copie distante et ne la restaure pas ; `restoreVerified` reste faux. Aucun reçu trouvé donne « inconnu », jamais zéro.
+- **Limites** : un reçu est une déclaration du script. Seul le dossier qui porte le nom du service est compté, pour ne pas lui attribuer les reçus d'une autre sauvegarde. AILM ne relit pas la copie distante et ne la restaure pas ; `restoreVerified` reste faux. Aucun reçu trouvé donne « inconnu », jamais zéro.
 - **Confidentialité** : ni chemin, ni nom de fichier, ni contenu ne sort du serveur.
 - **Éprouvé** en environnement isolé, sous bash et dash, avec systemd simulé.
 - **Passage instantané des volumes** : normal d'après le patrimoine privé. Ce service a un second créneau quotidien de rattrapage, sans effet quand la copie du jour est faite.
