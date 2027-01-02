@@ -168,8 +168,20 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 
 ## Dernier passage des sauvegardes automatiques de S2 — 02/01/2027
 
-- **Candidat** : `lastRun`, ajouté à chaque minuteur de `existingBackupAutomation` : issue, code de sortie et date de fin, lus auprès de systemd.
+- **Déployé** par [#729](https://github.com/Patricked-code/MCP/pull/729) (`e0658f29`) et **observé** le 02/01/2027 à 01:05 UTC sur S2 : `lastRun`, ajouté à chaque minuteur de `existingBackupAutomation` : issue, code de sortie et date de fin, lus auprès de systemd.
 - **Issues** : `EXITED_WITHOUT_ERROR`, `FAILED`, `RUNNING`, `NOT_RUN_SINCE_BOOT`. Une lecture impossible donne `null`, jamais un succès, et laisse visibles les minuteurs.
 - **Limite** : un passage terminé sans erreur a pu reporter son travail. Ce n'est ni un reçu, ni une preuve de copie ou de restauration. systemd oublie ces valeurs au redémarrage du serveur.
 
-NEXT_ACTION: AILM-01 — fusionner selon D11, observer `lastRun` sur S2, puis relier chaque base et volume à son mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Demandes de confirmation répétées : causes et corrections — 02/01/2027
+
+Demandé par le propriétaire dans la session Claude Code.
+
+| Cause | Constat | Correction |
+| --- | --- | --- |
+| Robot G1 | Il cherchait ses anciennes corrections avec un préfixe de branche, alors que GitHub exige le nom complet : aucune n'était trouvée. Une fusion voisine pendant la finalisation laissait donc une PR ouverte, qui bloquait les suivantes (#681, puis #724) | `closeStaleG1Corrections` liste les PR ouvertes et ferme seulement celles du robot, de ce dépôt, pour un autre SHA. Essai à blanc sur l'API réelle : #724 seule |
+| D11 | Obligeait chaque nouvelle session à redemander, et chaque PR à attendre ChatGPT | D11 étendue par le propriétaire |
+| AGENTS | Réservait encore au propriétaire toute fusion vers la production | Ligne corrigée ; règle « quand solliciter le propriétaire » ajoutée |
+
+Vérifiés, sans changement : les règles GitHub de `main` n'exigent aucune approbation humaine (CI `validate`, branche à jour, fils résolus) ; le parcours E2 et le Governed Deploy n'ajoutent aucune confirmation. La clôture documentaire globale (`documentary-closure`) reste `DOCUMENTARY_CLOSURE_BLOCKED` : elle dépend d'obligations de plusieurs chantiers, ne bloque ni fusion ni déploiement et n'est pas certifiée ici.
+
+NEXT_ACTION: AILM-01 — après déploiement, vérifier que le robot ferme #724 et fusionne sa correction à jour ; puis relier chaque base et volume à son mécanisme de sauvegarde, « inconnu » par défaut. En parallèle : qualifier la limite de conservation de S1 ; configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : résultat du dernier passage des sauvegardes automatiques de S2 (#492, candidat non déployé)
+## 2027-01-02 — Governed Deploy : le robot G1 ferme enfin ses corrections périmées (#492, candidat non déployé)
+
+- `closeStaleG1Corrections` : cherchait par préfixe de branche, que GitHub n'accepte pas, et ne trouvait jamais rien. Liste désormais les PR ouvertes et ne ferme que celles du robot, de ce dépôt, pour un SHA dépassé.
+
+## 2027-01-02 — AILM-01 : résultat du dernier passage des sauvegardes automatiques de S2 (#492, déployé par #729)
 
 - `mcp_infrastructure_lifecycle` : chaque minuteur de sauvegarde reçoit `lastRun` (issue, code de sortie, date de fin), ou `null` si la lecture échoue. Lecture seule, champ additif.
 

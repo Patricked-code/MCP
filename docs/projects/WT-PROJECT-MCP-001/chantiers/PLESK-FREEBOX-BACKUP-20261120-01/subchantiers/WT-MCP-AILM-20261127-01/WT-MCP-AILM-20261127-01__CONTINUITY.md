@@ -6,6 +6,7 @@
 - **Reprise** : appeler `mcp_rejoin_continuity` avec `WT-MCP-AILM-20261127-01`. En cas de panne de Rejoin, lire ce dossier puis [#492](https://github.com/Patricked-code/MCP/issues/492).
 - **Parent** : `PLESK-FREEBOX-BACKUP-20261120-01`, [CONTINUITY parent](../../PLESK-FREEBOX-BACKUP-20261120-01__CONTINUITY.md).
 - **Ordre de lecture** : [SUIVI](./WT-MCP-AILM-20261127-01__SUIVI.md), [TASKS](./WT-MCP-AILM-20261127-01__TASKS.md), [DECISIONS](./WT-MCP-AILM-20261127-01__DECISIONS.md), [EVIDENCE_INDEX](./WT-MCP-AILM-20261127-01__EVIDENCE_INDEX.md), puis [MANDATE](./WT-MCP-AILM-20261127-01__MANDATE.md) si nécessaire.
+- **Contrôle d'autonomie à chaque reprise** : lire D11 dans [DECISIONS](./WT-MCP-AILM-20261127-01__DECISIONS.md) et l'appliquer. Avant toute question au propriétaire, vérifier qu'elle porte sur une exclusion de D11 ou sur une décision métier non déductible ; sinon agir et laisser les preuves.
 - **Avant d'écrire** : relire `main`, les PR ouvertes, la file de tâches, les sessions et les verrous. Si le HEAD a bougé : arrêter, réobserver, réconcilier, vérifier, puis écrire.
 - **Checkpoints** : publiés en commentaires de #492, avec l'identifiant AILM, le mot « checkpoint » au début et une ligne `NEXT_ACTION_CURRENT:`. Le marqueur ci-dessous déclare ce journal. Rejoin ignore encore ce marqueur pour un sous-chantier ; l'évolution est demandée au chantier Rejoin (#430).
 

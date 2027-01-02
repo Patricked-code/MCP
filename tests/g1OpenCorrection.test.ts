@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { closeStaleG1Corrections, findG1OpenCorrection, G1_MANIFEST } from '../src/deploy/g1Documentation.js';
+import { closeStaleG1Corrections, findG1OpenCorrection, G1_MANIFEST, G1_REPOSITORY } from '../src/deploy/g1Documentation.js';
 
 test('G1 detects a manually named PR from a fork, including a renamed manifest on a later file page', async () => {
   const inspected: string[] = [];
@@ -48,23 +48,54 @@ test('G1 excludes only the already verified candidate and still detects a compet
   await assert.rejects(findG1OpenCorrection(api,0),/g1_invalid_excluded_pr/);
 });
 
-test('closeStaleG1Corrections closes PRs for old SHAs and keeps current', async () => {
-  const currentSha = 'a'.repeat(40);
-  const staleSha = 'b'.repeat(40);
-  const patches: Array<{ path: string; body: unknown }> = [];
-  const closed = await closeStaleG1Corrections(
-    async () => [
-      { number: 100, head: { ref: 'mcp/docs-reconcile-' + staleSha }, body: 'old correction' },
-      { number: 101, head: { ref: 'mcp/docs-reconcile-' + currentSha }, body: 'current correction' },
-      { number: 102, head: { ref: 'feature/unrelated' }, body: 'not a reconciliation' }
-    ],
-    async (path, body) => { patches.push({ path, body }); },
-    currentSha
-  );
+const CURRENT = 'a'.repeat(40), STALE = 'b'.repeat(40);
+const robotPr = (number: number, sha: string, change: Record<string, unknown> = {}) => ({ number, body: 'correction ' + number,
+  user: { type: 'Bot' }, head: { ref: 'mcp/docs-reconcile-' + sha, repo: { full_name: G1_REPOSITORY } }, ...change });
+// Like the real GitHub API: `head` only matches a complete "owner:branch", never a prefix.
+function githubPulls(open: Array<{ number: number; head: { ref: string } }>) {
+  return async (path: string) => {
+    const query = new URL('https://api.github.com' + path).searchParams;
+    const head = query.get('head'), size = Number(query.get('per_page')), page = Number(query.get('page') ?? 1);
+    return open.filter(pr => head === null || head === G1_REPOSITORY.split('/')[0] + ':' + pr.head.ref)
+      .slice((page - 1) * size, page * size);
+  };
+}
+async function closeStale(open: Parameters<typeof githubPulls>[0]) {
+  const patches: Array<{ path: string; body: any }> = [];
+  const closed = await closeStaleG1Corrections(githubPulls(open), async (path, body) => { patches.push({ path, body }); }, CURRENT);
+  return { closed, patches };
+}
+
+test('closeStaleG1Corrections closes the robot corrections of old SHAs and keeps the current one', async () => {
+  const { closed, patches } = await closeStale([robotPr(100, STALE), robotPr(101, CURRENT),
+    { number: 102, head: { ref: 'feature/unrelated' } }]);
   assert.deepEqual(closed, [100]);
   assert.equal(patches.length, 1);
-  assert.ok(patches[0].path.includes('/100'));
-  assert.equal((patches[0].body as { state: string }).state, 'closed');
+  assert.ok(patches[0].path.endsWith('/pulls/100'));
+  assert.equal(patches[0].body.state, 'closed');
+  assert.match(patches[0].body.body, /^correction 100\n\n/);
+});
+
+test('closeStaleG1Corrections finds a stale correction behind a full page of other PRs', async () => {
+  const others = Array.from({ length: 100 }, (_, i) => ({ number: i + 1, head: { ref: 'feature/' + i } }));
+  assert.deepEqual((await closeStale([...others, robotPr(200, STALE)])).closed, [200]);
+});
+
+test('closeStaleG1Corrections never closes a PR that the robot did not open from this repository', async () => {
+  const { closed, patches } = await closeStale([
+    robotPr(1, STALE, { user: { type: 'User' } }),
+    robotPr(2, STALE, { head: { ref: 'mcp/docs-reconcile-' + STALE, repo: { full_name: 'contributor/fork' } } }),
+    robotPr(3, STALE, { head: { ref: 'mcp/docs-reconcile-' + STALE, repo: null } }),
+    robotPr(4, STALE + '-manual')
+  ]);
+  assert.deepEqual(closed, []);
+  assert.deepEqual(patches, []);
+});
+
+test('closeStaleG1Corrections closes nothing when the PR list cannot be trusted', async () => {
+  for (const list of [null, { message: 'error' }]) {
+    await assert.rejects(closeStaleG1Corrections(async () => list, async () => assert.fail('no write'), CURRENT), /g1_invalid_pr_list/);
+  }
 });
 
 test('closeStaleG1Corrections rejects invalid SHA', async () => {

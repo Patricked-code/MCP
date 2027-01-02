@@ -16,7 +16,7 @@
 | `tests/missionContinuityTool.test.ts` | Résolution par le seul identifiant AILM | Observé en direct le 31/12/2026, `PARTIAL` |
 | `tests/s1DeployImageIdentity.test.ts` | Identité des images et espace libre (D09) | Déployé le 31/12/2026 (#663) ; refus et retour arrière réels non observés |
 | `tests/infrastructureLifecycleBackupStore.test.ts` | Inventaire des sauvegardes par catégorie | Déployé et observé sur S1 et S2 le 31/12/2026 (#669) ; `distinctDays` déployé et observé le 01/01/2027 ([#702](https://github.com/Patricked-code/MCP/pull/702)) ; répartition par mois déployée et observée le 02/01/2027 ([#728](https://github.com/Patricked-code/MCP/pull/728)) |
-| `tests/infrastructureLifecycleBackupAutomation.test.ts` | Minuteurs de sauvegarde de S2 et issue de leur dernier passage | Minuteurs observés ; `lastRun` testé, non déployé |
+| `tests/infrastructureLifecycleBackupAutomation.test.ts` | Minuteurs de sauvegarde de S2 et issue de leur dernier passage | Déployé et observé sur S2 le 02/01/2027 ([#729](https://github.com/Patricked-code/MCP/pull/729)) |
 | `tests/infrastructureLifecycleBackupSchedule.test.ts` | Programmation des sauvegardes Plesk | Déployé et observé sur S1 et S2 le 01/01/2027 ([#709](https://github.com/Patricked-code/MCP/pull/709)) |
 | `tests/infrastructureLifecycleDataStores.test.ts` | Volumes et moteurs de bases par projet | Déployé et observé sur S1 et S2 le 02/01/2027 ([#727](https://github.com/Patricked-code/MCP/pull/727)) |
 
