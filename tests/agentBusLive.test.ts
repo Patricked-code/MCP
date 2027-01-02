@@ -341,3 +341,33 @@ test('R-02 chaîne d\'ingénierie : découverte → mémoire → architecture �
     assert.equal(through, steps.length);
   }
 });
+
+test('C-01 crash après commit d\'état : aucun événement perdu, reprise idempotente', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'mcp-agent-bus-crash-'));
+  const journalFile = join(directory, 'events.jsonl');
+  const journal = createOperationalEventJournal({ filePath: journalFile, maxBytes: 1_000_000, archives: 2 });
+  const down: OperationalEventJournal = { append: async () => { throw new Error('journal indisponible'); } };
+  const seed = createAgentBus({ directory: join(directory, 'bus'), journal, limits: LIMITS });
+  const [a, b] = await three(seed);
+  const crashed = createAgentBus({ directory: join(directory, 'bus'), journal: down, limits: LIMITS });
+  await assert.rejects(crashed.createFlow({ creatorParticipantId: a.participantId, authorityRef: 'github:Patricked-code/MCP#313', scope: 's' }));
+  const restarted = createAgentBus({ directory: join(directory, 'bus'), journal, limits: LIMITS });
+  assert.equal((await restarted.recover()).republished, 1, 'flow.created rejoué');
+  const created = (await journalLines(journalFile)).find((e) => e.type === 'bus.flow.created');
+  assert.ok(created, 'bus.flow.created présent après reprise');
+  const flowId = String(created.metadata.flowId);
+  const crashed2 = createAgentBus({ directory: join(directory, 'bus'), journal: down, limits: LIMITS });
+  await assert.rejects(crashed2.join(flowId, b.participantId, a.participantId));
+  const input = msg(flowId, a);
+  await assert.rejects(crashed2.publish(input));
+  await assert.rejects(crashed2.ack(flowId, a.participantId, 1, 'received'));
+  const again = createAgentBus({ directory: join(directory, 'bus'), journal, limits: LIMITS });
+  assert.equal((await again.recover()).republished, 3, 'membership, message et ack rejoués');
+  assert.equal((await again.recover()).republished, 0, 'outbox vide après reprise');
+  const retry = await again.publish(input);
+  assert.equal(retry.duplicate, true, 'la reprise client avec la même clé ne crée pas de doublon');
+  assert.equal(retry.flowSequence, 1, 'même séquence que le message déjà accepté');
+  const types = (await journalLines(journalFile)).map((e) => e.type);
+  assert.deepEqual(types.filter((t) => t.startsWith('bus.')).sort(), ['bus.flow.created', 'bus.membership.changed', 'bus.message.accepted', 'bus.message.acked'].sort());
+  assert.equal((await again.fetch(flowId, b.participantId)).length, 1, 'le message reste lisible');
+});
