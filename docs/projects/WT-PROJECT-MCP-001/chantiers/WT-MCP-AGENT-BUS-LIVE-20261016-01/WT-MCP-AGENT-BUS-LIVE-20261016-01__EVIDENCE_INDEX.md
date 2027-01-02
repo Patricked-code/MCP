@@ -38,3 +38,29 @@
 ## Sources pertinentes par titre restant à lire (extrait)
 #44, #49, #59, #154, #213, #215, #222, #231, #329, #346, #373, #381, #385, #389, #395, #399, #413, #445, #513, #580, #604, #619, #684.
 | P0-2 essai 2 | Signal 8297985188 → livraison 03:37:59Z → lecture 03:38:15Z. Procédure dans `__ARCHITECTURE` (adaptateur PR-signal). |
+
+## BUS-00 — lot de lecture 2027-01-02T04:10Z (19 sources ; titre, état, corps lus)
+| Source | État | Verdict | Apport au bus |
+|---|---|---|---|
+| #44 | PR fusionnée | LUE | Governed Session Continuity / Operational Memory V1 : socle du journal et des sessions |
+| #49 | PR fusionnée | LUE | Bootstrap d'agent obligatoire : pas de source de vérité parallèle |
+| #59 | PR fermée | ÉCARTÉE | Liaison automatique session/conversation non fusionnée ; pas de base |
+| #154 | PR fusionnée | LUE | Heartbeat et observabilité des claims généralisés : présence d'agent |
+| #222 | issue fermée | LUE | Intake de la boucle de dispatch autonome |
+| #231 | PR fusionnée | LUE | DISPATCH-03 : projection du prochain travail par agent connecté ; ne pas confondre message et dispatch (R-09) |
+| #329 | PR fusionnée | LUE | Claim par ID exact ; hors bus |
+| #346 | issue ouverte | À APPROFONDIR | Codes OAuth en mémoire : l'identité du participant (R-07) dépend de la persistance OAuth |
+| #373 | PR ouverte | ÉCARTÉE | Arbre de discussion documentaire ; hors runtime |
+| #381 | PR fusionnée | LUE | C26/C27 : continuation idempotente d'agent existant ; modèle d'idempotence |
+| #385 | PR fusionnée | LUE | Claim exige une session gouvernée liée au transport OAuth |
+| #399 | PR fusionnée | LUE | Transport MCP authentifié sans attachement implicite de session : le bus ne doit pas lier participant et session implicitement |
+| #413 | PR ouverte | ÉCARTÉE | Dossier de continuité CUG ; modèle documentaire déjà couvert |
+| #445 | PR fusionnée | LUE | Projection de continuité par mission en lecture seule (résolveur, D-01) |
+| #513 | PR ouverte | ÉCARTÉE | Catalogue de capacités ; hors bus |
+| #580 | PR fusionnée | LUE | Explorateurs Cockpit sessions/tâches/locks : futur point de supervision du bus (PB-K) |
+| #604 | PR fusionnée **dans `claude/unblocked-blueprints-603`, pas dans `main`** | À APPROFONDIR | Politique de rétention à 5 classes et trace du journal d'événements : réponse possible à Q-E1 ; absente de `main` (vérifié : aucun `retentionPolicy`) |
+| #619 | issue ouverte | LUE | Sous-chantier UEW identités/sessions : à coordonner pour PARTICIPANT_ID |
+| #684 | PR ouverte | LUE | Correctif rejoin (`NOT_FOUND` Project5) : même famille de cause que D-01 |
+
+Liste restante de BUS-00 : **vide**. À approfondir : #346, #604.
+Curseur #313 : 8298288797.
