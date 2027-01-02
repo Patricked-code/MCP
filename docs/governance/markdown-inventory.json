@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 367,
+  "trackedCount": 383,
   "categories": {
     "canonical": 7,
-    "documentation": 216,
+    "documentation": 232,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -472,6 +472,70 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-IAM-20261205-01/WT-IAM-20261205-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__AGENTS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__ARCHITECTURE.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__CARTOGRAPHY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__CONTINUITY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__DECISIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__DOCUMENT_AUTHORITIES.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__EVIDENCE_INDEX.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__IMPLEMENTATION_PLAN.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__INTENTIONS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__MEMORY.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__MISSION.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__ROADMAP.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__SOURCE_OF_TRUTH.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__SUIVI.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__TASKS.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__TODO.md",
       "category": "documentation"
     },
     {
