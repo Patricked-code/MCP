@@ -553,7 +553,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 8 | Lot | Renseigné | `LOT` (ER, 5 champs) | 20 nœuds `LOT-*` | — |
 | 9 | Tâche | Renseigné | `WORK` (ER, sous-type task) | 32 nœuds `WORK-*` | Pas de champ `scope`/`claim` dans ER |
 | 10 | Activité | Modèle seulement | `WORK` (ER, sous-type activity) | 0 nœuds dédiés activité | Pas de champ `activityType` dans ER |
-| 11 | Opération | Renseigné | `CHANGE` (ER, 7 champs) | 8 nœuds `change` dans le maillage technique (`query.mjs mesh`), champ `operation` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
+| 11 | Opération | Renseigné | `CHANGE` (ER, 7 champs) | 9 nœuds `change` dans le maillage technique (`query.mjs mesh`), champ `operation` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 12 | Événement | Renseigné | `MESSAGE` (ER, 11 champs) | 13 nœuds `MSG-*` | — |
 | 13 | Objectif | Renseigné | `OBJECTIVE` (ER) | 6 nœuds `OBJ-*` | — |
 | 14 | Demande | Renseigné | `MESSAGE` (ER) | 13 nœuds `MSG-*` | Pas de champ `type=demande` dans ER |
@@ -568,7 +568,7 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 23 | Module | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Pas de champ `symbolCount` dans ER |
 | 24 | Fichier | Renseigné | `SOURCE` (ER) | 87 nœuds `SOURCE:*` | Maillage technique indexe 1194 fichiers |
 | 25 | Fonction | Renseigné | `MESH_ENTITY` (ER) + maillage technique | 0 nœuds ER, 20 125 dans maillage | Maillage technique, pas pilotage |
-| 26 | Modification | Renseigné | `CHANGE` (ER) | Mêmes 8 nœuds, avec `beforeRef` et `afterRef` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
+| 26 | Modification | Renseigné | `CHANGE` (ER) | Mêmes 9 nœuds, avec `beforeRef` et `afterRef` | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 27 | Branche | Renseigné | Attribut `branch` sur `CHANTIER` | Maillage technique : 431 branches | Attribut, pas d'entité dédiée |
 | 28 | Commit | Renseigné | `COMMIT` (ER, 3 champs : sha, checkpoint_id, url) | 46 nœuds `COMMIT-*` | Pas de champ `author`/`message` dans ER |
 | 29 | Pull Request | Renseigné | `PULL_REQUEST` (ER, 3 champs) | 60 nœuds `PR-*` | — |
@@ -576,10 +576,10 @@ Trois états : **Renseigné** = table ER définie + nœuds réels peuplés dans 
 | 31 | Test | Renseigné | Maillage technique | 0 nœuds ER, maillage : 319 tests | Maillage technique, pas pilotage |
 | 32 | Résultat | Renseigné | `STATE` (ER, 3 champs) | 24 nœuds `STATE-*` | — |
 | 33 | Incident | Renseigné | `meshContract.incidents`, sans table ER | 17 nœuds `INC-*` du maillage technique, lus dans `__MEMORY.md` à chaque publication | Absents du graphe `.mmd`. Le registre documentaire reste la seule source |
-| 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instance : aucun des 8 CHANGE ne décrit une correction de défaut. Thèmes voisins : FAMILY-06, LOT-11 | Pas de nœud de correction peuplé |
+| 34 | Correction | Modèle seulement | `CHANGE` (ER) | Absent comme instance : aucun des 9 CHANGE ne décrit une correction de défaut. Thèmes voisins : FAMILY-06, LOT-11 | Pas de nœud de correction peuplé |
 | 35 | Intégration | Renseigné | `continuity.deliveries`, sans table ER | 51 nœuds `INTEGRATION:PR-*`, reliés à la PR et au commit de fusion | Prouve la fusion, pas le déploiement |
 | 36 | Publication | Renseigné | `continuity.publications`, sans table ER | 167 nœuds `PUBLICATION:*`, reliés au commit source publié | La publication en cours apparaît à la suivante |
-| 37 | Observation | Renseigné | `OBSERVATION` (ER, 6 champs) | 27 nœuds `observation` dans le maillage technique | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
+| 37 | Observation | Renseigné | `OBSERVATION` (ER, 6 champs) | 28 nœuds `observation` dans le maillage technique | Reliées au chantier et à leur checkpoint. Absentes du graphe `.mmd`, comme les fonctions et les tests |
 | 38 | Preuve | Renseigné | `EVIDENCE` (ER, 3 champs) | 233 nœuds `EVIDENCE:*` | — |
 | 39 | Checkpoint | Renseigné | `CHECKPOINT` (ER, 8 champs : checkpoint_id, chantier_id, previous, source_commit, branch_after, evidence, recorded_at, event) | 113 nœuds `CP-*` | Champs nommés `source_commit`/`event`, pas `head_sha`/`next_action` |
 | 40 | Travail restant | Renseigné | `WORK` (ER, status filtré) | 32 nœuds `WORK-*` | — |
@@ -715,6 +715,8 @@ Les quatre décisions de mise en œuvre du 30/12/2026 n'ont pas d'identifiant pr
 | 20 | Instruction de correction | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée | Aucune retrouvée |
 | 21 | Décision applicable | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur | En vigueur |
 | 22 | Historique | Commit 3d7cd74c | Commit 5ce34e55 | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd | Commit b4db02cd |
+
+Les quatre décisions du 30 décembre portent les repères D04 à D07. Leurs dix cases « Inconnu » des éléments 9, 13 et 17 ont été recherchées une seconde fois, sans source trouvée : [CP-110](https://github.com/Patricked-code/MCP/issues/529#issuecomment-8301556429).
 
 **Résultat :** les 22 éléments sont confrontés pour les sept décisions. Éléments inconnus : 1 pour D01, 2 pour D02, 2 pour D03, 5, 4, 5 et 4 pour les décisions a à d. Aucune des sept n'a de validation propriétaire explicite retrouvée. Les 18 décisions du graphe publié suivent. Section partielle.
 
