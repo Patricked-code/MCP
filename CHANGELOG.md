@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : reçus laissés par les sauvegardes automatiques de S2 (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : fichiers supprimés encore ouverts (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `deletedFiles`, la place que gardent sur le disque les fichiers supprimés mais encore ouverts, par processus. Lecture seule, champ additif.
+
+## 2027-01-02 — AILM-01 : reçus laissés par les sauvegardes automatiques de S2 (#492, déployé par #738)
 
 - `mcp_infrastructure_lifecycle` : chaque sauvegarde automatique de S2 reçoit `copyReceipts`, le nombre et la date des reçus écrits par son script. Lecture seule, champ additif ; ne prouve ni la copie ni sa restauration.
 

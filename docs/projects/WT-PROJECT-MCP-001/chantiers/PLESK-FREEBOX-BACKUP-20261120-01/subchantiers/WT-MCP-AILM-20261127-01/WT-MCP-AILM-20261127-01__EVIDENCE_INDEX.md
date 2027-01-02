@@ -19,7 +19,8 @@
 | `tests/infrastructureLifecycleBackupAutomation.test.ts` | Minuteurs de sauvegarde de S2 et issue de leur dernier passage | Déployé et observé sur S2 le 02/01/2027 ([#729](https://github.com/Patricked-code/MCP/pull/729)) |
 | `tests/infrastructureLifecycleBackupSchedule.test.ts` | Programmation des sauvegardes Plesk | Déployé et observé sur S1 et S2 le 01/01/2027 ([#709](https://github.com/Patricked-code/MCP/pull/709)) |
 | `tests/infrastructureLifecycleContainerLogs.test.ts` | Place et limite des journaux de conteneurs | Déployé et observé sur S1 et S2 le 02/01/2027 ([#735](https://github.com/Patricked-code/MCP/pull/735)) |
-| `tests/infrastructureLifecycleBackupAutomation.test.ts` | Passages et reçus des sauvegardes automatiques de S2 | Passages observés (#729) ; reçus éprouvés en LAB, non déployés |
+| `tests/infrastructureLifecycleBackupAutomation.test.ts` | Passages et reçus des sauvegardes automatiques de S2 | Passages observés (#729) ; reçus déployés et observés sur S2 le 02/01/2027 ([#738](https://github.com/Patricked-code/MCP/pull/738)) |
+| `tests/infrastructureLifecycleDeletedFiles.test.ts` | Fichiers supprimés encore ouverts | Tests et vrais fichiers en LAB, 02/01/2027 ; non déployé |
 | `tests/infrastructureLifecycleBackupCoverage.test.ts` | Lien entre volumes, bases et mécanismes de sauvegarde | Déployé et observé sur S1 et S2 le 02/01/2027 ([#733](https://github.com/Patricked-code/MCP/pull/733)) |
 | `tests/g1OpenCorrection.test.ts` | Fermeture des corrections G1 périmées | Déployé (#730) ; fermeture de #724 (03:21 UTC) puis fusion de #732 (03:25 UTC) par le robot observées le 02/01/2027 |
 | `tests/infrastructureLifecycleDataStores.test.ts` | Volumes et moteurs de bases par projet | Déployé et observé sur S1 et S2 le 02/01/2027 ([#727](https://github.com/Patricked-code/MCP/pull/727)) |
