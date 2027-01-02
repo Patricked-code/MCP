@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : archives de sauvegarde par mois (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : résultat du dernier passage des sauvegardes automatiques de S2 (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque minuteur de sauvegarde reçoit `lastRun` (issue, code de sortie, date de fin), ou `null` si la lecture échoue. Lecture seule, champ additif.
+
+## 2027-01-02 — AILM-01 : archives de sauvegarde par mois (#492, déployé par #728)
 
 - `mcp_infrastructure_lifecycle` : `backupStore` ajoute `candidateArchivesByMonth`, le nombre de fichiers, de jours et la taille des archives par mois UTC. Champ additif ; les autres valeurs ne changent pas.
 

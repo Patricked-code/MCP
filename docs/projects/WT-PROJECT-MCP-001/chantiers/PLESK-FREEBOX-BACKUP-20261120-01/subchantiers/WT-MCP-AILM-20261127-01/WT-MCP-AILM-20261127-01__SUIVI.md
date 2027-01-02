@@ -162,8 +162,14 @@ Audits `mcp_infrastructure_lifecycle` comparés, même dossier Plesk par défaut
 
 ## Archives par mois — 02/01/2027
 
-- **Candidat** : `candidateArchivesByMonth`, ajouté à `backupStore`. Il répartit les archives par mois UTC de dernière modification, pour séparer les anciennes séries des fichiers récents.
+- **Déployé** par [#728](https://github.com/Patricked-code/MCP/pull/728) (`836b7fd2`) et **observé** le 02/01/2027 à 00:56 UTC sur S1 et S2 : `candidateArchivesByMonth`, ajouté à `backupStore`. Il répartit les archives par mois UTC de dernière modification, pour séparer les anciennes séries des fichiers récents.
 - **Contrôle** : la somme des jours doit redonner exactement le nombre de fichiers, la taille, le nombre de jours et les dates extrêmes de la catégorie ; sinon la mesure est refusée.
 - **Limite** : la date de modification n'identifie pas la tâche qui a créé le fichier. Aucune suppression.
 
-NEXT_ACTION: AILM-01 — fusionner selon D11, observer les archives de S2, puis relier chaque base et volume à son mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.
+## Dernier passage des sauvegardes automatiques de S2 — 02/01/2027
+
+- **Candidat** : `lastRun`, ajouté à chaque minuteur de `existingBackupAutomation` : issue, code de sortie et date de fin, lus auprès de systemd.
+- **Issues** : `EXITED_WITHOUT_ERROR`, `FAILED`, `RUNNING`, `NOT_RUN_SINCE_BOOT`. Une lecture impossible donne `null`, jamais un succès, et laisse visibles les minuteurs.
+- **Limite** : un passage terminé sans erreur a pu reporter son travail. Ce n'est ni un reçu, ni une preuve de copie ou de restauration. systemd oublie ces valeurs au redémarrage du serveur.
+
+NEXT_ACTION: AILM-01 — fusionner selon D11, observer `lastRun` sur S2, puis relier chaque base et volume à son mécanisme de sauvegarde ; en parallèle, décision du propriétaire sur la limite de S1 et configuration privée de la Freebox ; AILM-05 — raccorder le catalogue quand des scripts candidats sont configurés.

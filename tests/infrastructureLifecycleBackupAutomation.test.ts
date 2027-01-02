@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectBackupAutomation,parseBackupTimerOutput } from '../src/infrastructureLifecycle/backupAutomation.js';
+import { assertReadOnlyCommand } from '../src/ssh/safety.js';
 const unit=(name:string)=>'Id='+name+'\nLoadState=loaded\nActiveState=active\nUnitFileState=enabled\nLastTriggerUSec=Fri 2026-11-27 05:44:00 UTC\nNextElapseUSecRealtime=Sat 2026-11-28 05:44:00 UTC';
 const output=unit('freebox-s2-offsite.timer')+'\n\n'+unit('freebox-s2-volumes.timer')+'\n';
 test('observes two existing producer timers without claiming backup success or changing schedules',async()=>{
@@ -15,4 +16,41 @@ test('observes two existing producer timers without claiming backup success or c
 test('timer projection refuses incomplete, duplicate, foreign or truncated records',()=>{
   for(const x of [unit('freebox-s2-offsite.timer'),unit('freebox-s2-offsite.timer')+'\n\n'+unit('freebox-s2-offsite.timer'),output.replace('freebox-s2-volumes.timer','unknown.timer'),output+'sortie plafonnée'])
     assert.equal(parseBackupTimerOutput(x,1).status,'UNVERIFIED');
+});
+const run=(name:string)=>'Id='+name+'\nLoadState=loaded\nActiveState=inactive\nResult=success\nExecMainStatus=0\nExecMainExitTimestamp=Fri 2026-11-27 05:59:00 UTC\n';
+async function lastRuns(services:string|Error,code=0){
+  const result=await collectBackupAutomation(async(_host,command)=>{
+    if(command.includes('.timer'))return {stdout:output,stderr:'',code:0};
+    assert.match(command,/^LC_ALL=C systemctl show /);
+    if(services instanceof Error)throw services;
+    return {stdout:services,stderr:'',code};
+  },()=>1);
+  assert.equal(result.status,'OBSERVED','the timers stay observed whatever the runs say');
+  return result.status==='OBSERVED'?result.timers.map(x=>x.lastRun):[];
+}
+const services=(change:(value:string)=>string)=>change(run('freebox-s2-offsite.service'))+'\n'+run('freebox-s2-volumes.service');
+test('each timer reports how its last run ended, without calling it a verified backup',async()=>{
+  const ended={outcome:'EXITED_WITHOUT_ERROR',exitStatus:0,finishedAt:'Fri 2026-11-27 05:59:00 UTC'};
+  assert.deepEqual(await lastRuns(services(x=>x)),[ended,ended]);
+  const outcome=async(change:(value:string)=>string)=>(await lastRuns(services(change)))[0];
+  assert.deepEqual(await outcome(x=>x.replace('inactive','failed').replace('Result=success','Result=exit-code').replace('Status=0','Status=75')),
+    {outcome:'FAILED',exitStatus:75,finishedAt:'Fri 2026-11-27 05:59:00 UTC'});
+  assert.equal((await outcome(x=>x.replace('inactive','failed').replace('Result=success','Result=resources').replace(/Timestamp=.*/,'Timestamp=')))?.outcome,'FAILED');
+  assert.deepEqual(await outcome(x=>x.replace('inactive','activating').replace(/Timestamp=.*/,'Timestamp=')),{outcome:'RUNNING',exitStatus:null,finishedAt:null});
+  assert.deepEqual(await outcome(x=>x.replace(/Timestamp=.*/,'Timestamp=')),{outcome:'NOT_RUN_SINCE_BOOT',exitStatus:null,finishedAt:null});
+  assert.equal(await outcome(x=>x.replace('LoadState=loaded','LoadState=not-found')),null,'an absent service proves nothing');
+});
+test('an unreadable run is unknown, never a success, and hides nothing of the timers',async()=>{
+  const good=services(x=>x);
+  for(const value of ['',run('freebox-s2-offsite.service'),good.replace('freebox-s2-volumes.service','other.service'),good+'sortie plafonnée',
+    good.replace('ExecMainStatus=0','ExecMainStatus=zero'),good.replace('Result=success\n',''),good.replace('Result=success','Result=Odd value'),
+    good.replace('Fri 2026-11-27 05:59:00 UTC','$(x)'),good.replace('ExecMainStatus=0','Environment=SECRET')])
+    assert.deepEqual(await lastRuns(value),[null,null],JSON.stringify(value));
+  assert.deepEqual(await lastRuns(good,1),[null,null]);
+  assert.deepEqual(await lastRuns(Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_81')),[null,null]);
+});
+test('both probes are fixed commands accepted by the shared read-only policy',async()=>{
+  const seen:string[]=[];
+  await collectBackupAutomation(async(_host,command)=>{seen.push(command);return {stdout:output,stderr:'',code:0};},()=>1);
+  assert.equal(seen.length,2);seen.forEach(assertReadOnlyCommand);
 });
