@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "c8eb84aa1ed27516408266669cc820eca7914427",
+  "sourceCommit": "b09cf82ec0d123e1aa551db1b0fa322efddddcdb",
   "pullRequests": [
     {
       "number": 85,
@@ -482,24 +482,34 @@
       "draft": true
     },
     {
-      "number": 724,
-      "title": "docs(mcp): réconcilier l’état de production 9a7e00550913",
+      "number": 731,
+      "title": "[LAB][NO-MERGE] Bus Live #313 — dossier documentaire du chantier",
       "state": "open",
-      "head": "mcp/docs-reconcile-9a7e00550913cc56f676a5031d52416e230238bf",
-      "headSha": "2e184d8407c4331a20124d441bf71646cf3df317",
-      "updatedAt": "2027-01-02T02:07:33Z",
+      "head": "mcp/lab-agent-bus-live-313",
+      "headSha": "6b358e7ee559cd31ca9323dce3300588e6a8ca7e",
+      "updatedAt": "2027-01-02T03:21:55Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 733,
+      "title": "feat(ailm): relier chaque base et volume à son mécanisme de sauvegarde (#492)",
+      "state": "open",
+      "head": "claude/ailm-backup-coverage-179886006716860",
+      "headSha": "aa10012760439401b7a14e65344d036edcc2230d",
+      "updatedAt": "2027-01-02T03:23:45Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 49,
+    "openPullRequests": 50,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 31,
-    "observedAt": "2027-01-02T03:17:57Z"
+    "draftCount": 32,
+    "observedAt": "2027-01-02T03:24:59Z"
   }
 }
