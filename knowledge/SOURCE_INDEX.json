@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "2435564d312edf568560176bc9c8f20183cb067a",
-  "sourceTree": "c034508de6f79d306a3b28e6e3580b9dd8757fcc",
+  "sourceCommit": "e77d9a810224587f6e491b2104706080b457fbc3",
+  "sourceTree": "3562772db7b3ecb0db8b4460133b2506301c4c90",
   "files": [
     {
       "path": ".devcontainer/devcontainer.json",
@@ -40,9 +40,9 @@
     },
     {
       "path": ".github/workflows/mcp-knowledge-publication.yml",
-      "sha": "b94a7554778e7255493c44f75fd993e5c4de9825",
+      "sha": "de46a14550b8ce057772f98af9fa2cbd98f0d725",
       "mode": "100644",
-      "size": 3650
+      "size": 4272
     },
     {
       "path": ".github/workflows/mcp-readonly-evidence.yml",
@@ -238,9 +238,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha": "eafe272290948ed6cb882bc606ff6622df05dc7f",
+      "sha": "7457cf7488c1c2fe3d75be4cd6bdb48f9eda69f9",
       "mode": "100644",
-      "size": 167325
+      "size": 167443
     },
     {
       "path": "CLAUDE.md",
@@ -2650,9 +2650,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MEMORY.md",
-      "sha": "88bde0940ba6fc6cce0406a4d1c861636c46a0c0",
+      "sha": "96455c23de49429e519de911c137ee3564518849",
       "mode": "100644",
-      "size": 39843
+      "size": 39977
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__MISSION.md",
@@ -2680,9 +2680,9 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__SUIVI.md",
-      "sha": "b068c34bd88a69a02a1a60f1029fc05516a81ab6",
+      "sha": "04076c0d6d7a5247a0325ccad278a656083e76a7",
       "mode": "100644",
-      "size": 26397
+      "size": 26420
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01/WT-MCP-UNIVERSAL-KNOWLEDGE-OSINT-20261217-01__TASKS.md",
@@ -3454,15 +3454,21 @@
     },
     {
       "path": "scripts/knowledge-projection.mjs",
-      "sha": "c7234a8bb2653473b2ba86f0d8da538c455c7819",
+      "sha": "83ad2aa6df869e2bc3968e8e5d8fab2596cca05e",
       "mode": "100644",
-      "size": 74841
+      "size": 76091
     },
     {
       "path": "scripts/knowledge-publication-integrity.mjs",
       "sha": "d3f106bed2a96276240b8adbf26aef3ecc372df0",
       "mode": "100644",
       "size": 3238
+    },
+    {
+      "path": "scripts/knowledge-replay-simulated.sh",
+      "sha": "0cd8c998dfa8a65e8207e9109fef27467bd53d22",
+      "mode": "100644",
+      "size": 1279
     },
     {
       "path": "scripts/mcp-auto-intake-discovery.mjs",
@@ -6460,9 +6466,9 @@
     },
     {
       "path": "tests/knowledge-projection.test.mjs",
-      "sha": "26929855c91f731d425385e9372a2d26b60a6d04",
+      "sha": "04ec7ea10ff7a0546e8682e2edc767500da5950a",
       "mode": "100644",
-      "size": 90842
+      "size": 91961
     },
     {
       "path": "tests/knowledge-publication-integrity.test.mjs",
