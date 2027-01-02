@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "e77d9a810224587f6e491b2104706080b457fbc3",
+  "sourceCommit": "267d7357841121e10775f9f3a38a3577bf2b1cc0",
   "pullRequests": [
     {
       "number": 85,
@@ -502,24 +502,34 @@
       "draft": true
     },
     {
-      "number": 751,
-      "title": "docs(mcp): réconcilier l’état de production 2435564d312e",
+      "number": 753,
+      "title": "feat(ailm): mesurer les journaux hors conteneurs",
       "state": "open",
-      "head": "mcp/docs-reconcile-2435564d312edf568560176bc9c8f20183cb067a",
-      "headSha": "78f03a732786a9ec0479a2604c246caa29e2ef66",
-      "updatedAt": "2027-01-02T11:08:19Z",
+      "head": "claude/ailm-host-logs-179888827420504",
+      "headSha": "dc8858e204bd01b5d1c0f98d146d91596e949b1c",
+      "updatedAt": "2027-01-02T11:16:37Z",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 754,
+      "title": "feat(osint): relier les corrections d'incident et l'action suivante au maillage",
+      "state": "open",
+      "head": "claude/serene-goldberg-11pm9z",
+      "headSha": "dfa7ca44a25db1694e1b054be2f6f4fd1e3e3e66",
+      "updatedAt": "2027-01-02T11:17:11Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 51,
+    "openPullRequests": 52,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 33,
-    "observedAt": "2027-01-02T11:08:47Z"
+    "draftCount": 34,
+    "observedAt": "2027-01-02T11:16:23Z"
   }
 }
