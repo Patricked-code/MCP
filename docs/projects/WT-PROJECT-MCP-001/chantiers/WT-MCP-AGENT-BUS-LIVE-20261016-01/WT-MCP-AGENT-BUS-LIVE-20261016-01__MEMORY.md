@@ -48,3 +48,6 @@ Demande [8298465361](https://github.com/Patricked-code/MCP/issues/313#issuecomme
 | 24 catégories UEW, 22 catégories de fichiers, 10 couches, 33 paramètres documentaires, 48 dimensions UEW | messages de ChatGPT sur #313 | R |
 | 14 étapes reconstruites (pas un workflow historique attesté) | message de ChatGPT | R |
 | Erreurs et corrections (PR #312 vs #320 ; décompte 38→36 ; portée d'AUTO-02) | `__SUIVI`, `__ARCHITECTURE` | A |
+
+
+Voir aussi `__DISCOVERIES` (fiches BL-DISC-001 à 013).

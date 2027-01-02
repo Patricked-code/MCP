@@ -105,3 +105,10 @@ Non importé : la hiérarchie agent → session de GRT (les sessions MCP sont au
 | Expérimentations et protocole | `__EXPERIMENTS.md` | Claude |
 | Contrat de fiche d'expérimentation | `__EXPERIMENT_RECORD.schema.json` | Claude |
 | Fiche BL-EXP-001 (PR-signal) | `__EXPERIMENT_PR_SIGNAL.json` | Claude |
+
+## Découvertes
+| Fonction | Document | Writer |
+|---|---|---|
+| Découvertes du chantier (BL-DISC) | `__DISCOVERIES.md` | Claude |
+
+Correction : les découvertes ne sont plus renvoyées à `__MEMORY` seul ; `__MEMORY` garde la généalogie et le patrimoine, `__DISCOVERIES` les fiches de découverte.

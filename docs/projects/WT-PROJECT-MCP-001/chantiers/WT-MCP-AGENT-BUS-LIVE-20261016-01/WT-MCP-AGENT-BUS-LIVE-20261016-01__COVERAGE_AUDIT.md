@@ -12,7 +12,7 @@ Réponse à [8298019244](https://github.com/Patricked-code/MCP/issues/313#issuec
 | ENVIRONMENT / BINDINGS | A | `__ENVIRONMENT` |
 | FLOW / CHANNEL / PARTICIPANT et attribution | A | `__IDENTIFIERS` |
 | COMMUNICATION_PROTOCOL | A | `__COMMUNICATION_PROTOCOL` |
-| KNOWLEDGE / DISCOVERIES | S | `__MEMORY` (faits), `__ARCHITECTURE` (découvertes techniques) |
+| KNOWLEDGE / DISCOVERIES | A | `__DISCOVERIES` (fiches), `__ARCHITECTURE` (connaissance) |
 | OPEN_ENGINEERING (recettes reproductibles) | S | `__ARCHITECTURE` (adaptateur PR-signal), `__COMMUNICATION_PROTOCOL` |
 | REQUIREMENTS / TRACEABILITY | A | `__REQUIREMENTS` |
 | Programme propre | S (suffisant) | `__ROADMAP` |
@@ -83,3 +83,6 @@ Décompte (catégories exclusives, une par ligne) : **12 COUVERT, 17 PARTIEL, 5 
 ## Écarts
 - Dimensions 12 (paramètres) et 34 (récursivité) : aucun support ici ; à rapprocher des métamodèles UEW (dimensions et récursivité PBS/FBS/WBS) dès que les permaliens sont disponibles.
 - Métamodèle GRT non comparé directement (dépôt inaccessible).
+
+
+Voir aussi `__DISCOVERIES` (fiches BL-DISC-001 à 013).

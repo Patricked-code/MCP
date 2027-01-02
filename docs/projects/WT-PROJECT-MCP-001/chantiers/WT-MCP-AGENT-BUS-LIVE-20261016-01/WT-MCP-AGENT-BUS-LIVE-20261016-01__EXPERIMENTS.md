@@ -131,3 +131,6 @@ console.log(`PROJECTION_SHA256 ${digest}`); console.log(fail ? `RESULT FAIL ${fa
 if (process.argv.includes('--print')) console.log('\n' + proj);
 process.exit(fail ? 1 : 0);
 ```
+
+
+Voir aussi `__DISCOVERIES` (fiches BL-DISC-001 à 013).

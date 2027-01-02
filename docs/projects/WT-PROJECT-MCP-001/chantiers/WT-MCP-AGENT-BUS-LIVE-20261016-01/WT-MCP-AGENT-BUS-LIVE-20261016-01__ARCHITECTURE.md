@@ -151,3 +151,22 @@ L'état des flows (ID, `authorityRef`, participants autorisés, `flowSequence`) 
 ### #604 — politique de rétention : orpheline
 - #603 a été fusionnée dans `main` le 2026-12-25T17:54:18Z ; #604, dont la base était la branche de #603 (`claude/unblocked-blueprints-603`), a été fusionnée **après**, à 18:02:22Z, dans cette branche. Son contenu (`retentionPolicy.ts`, `eventJournalTraceIntegration.ts`, …) **n'a jamais atteint `main`** (vérifié).
 - Conséquence pour Q-E1 : aucune politique de rétention native n'est disponible sur `main`. Le défaut proposé reste des paramètres dans `config.ts`. Récupérer #604 serait une décision distincte (hors de ce chantier), à signaler à l'autorité de #235.
+
+## Précisions demandées par 8300498888
+### Option A — outbox durable, pannes, idempotence, concurrence
+Écritures, dans l'ordre : (1) contenu dans le store de contenu, clé `messageId` ; (2) état du flow : `flowSequence += 1` **et** ajout de l'événement dans `pendingEvents` (outbox), dans la même écriture atomique ; (3) append au journal ; (4) retrait de l'événement de `pendingEvents`.
+| Panne après | État | Au redémarrage |
+|---|---|---|
+| (1) | contenu orphelin, aucune séquence | contenu non référencé : purgé par la rétention ; le client rejoue avec la même clé d'idempotence |
+| (2) | séquence attribuée, événement en outbox | l'outbox est rejouée vers le journal (étape 3) |
+| (3) | événement journalisé, encore en outbox | rejeu : l'`eventId` existe déjà dans le journal → retiré sans doublon (le reader de #320 permet la recherche par `eventId`) |
+| (4) | cohérent | rien |
+Idempotence : le client fournit une clé d'idempotence ; le serveur associe (participant, clé) → `messageId` et renvoie le même `messageId` et le même `flowSequence` en cas de rejeu. Concurrence : un seul écrivain par processus (file d'attente existante, F2) ; **plusieurs instances ne sont pas supportées** sans verrou par flow ; candidat : le Governed Lock Service existant (`src/operationalMemory/lockService.ts`). À défaut, le bus refuse de démarrer en multi-instance.
+
+### Identité : trois niveaux, à ne pas confondre
+| Niveau | Source | Nature |
+|---|---|---|
+| Client OAuth | `client_id` enregistré (`src/oauth.ts`) | un logiciel client ; plusieurs participants peuvent l'utiliser |
+| Session gouvernée | `sessionService.ts`, `agentIdentity` (déclaré) | une session de travail ; n'est pas un agent ; un agent peut en ouvrir plusieurs |
+| Participant du bus | attribué par le serveur | identité de messagerie, liée à une session par une liaison **explicite et révocable** (#399) ; peut survivre à la session |
+`client_id` ≠ participant unique ; session ≠ agent. Sources à réconcilier : #619 (UEW identités/sessions), #646/#647 (sessions autonomes ; #647 modifie `types.ts` et `sessionService.ts`). Q-E4 reste ouverte.

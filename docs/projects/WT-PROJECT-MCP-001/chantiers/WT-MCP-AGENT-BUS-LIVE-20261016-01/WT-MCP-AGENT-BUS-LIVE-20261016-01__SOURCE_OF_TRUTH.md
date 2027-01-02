@@ -13,6 +13,8 @@
 | Coordination agents existante | `src/governedContext/agentCoordination.ts` |
 | Sessions / Task Queue / locks | Services MCP existants (`src/operationalMemory/*`) |
 
+Découvertes : `__DISCOVERIES`.
+
 ## Identifiants
 Détail et contrats candidats : `__IDENTIFIERS`.
 

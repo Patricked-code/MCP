@@ -64,3 +64,6 @@
 
 Liste restante de BUS-00 : **vide**. À approfondir : #346, #604.
 Curseur #313 : 8298288797.
+
+
+Voir aussi `__DISCOVERIES` (fiches BL-DISC-001 à 013).
