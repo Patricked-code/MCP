@@ -8,6 +8,7 @@
 | `src/infrastructureLifecycle/capacityProbe.ts` | Octets et inodes, alias de systèmes de fichiers | 01 |
 | `src/infrastructureLifecycle/dockerInventory.ts` | Références d'images, étiquettes de déploiement | 01 |
 | `src/infrastructureLifecycle/dockerStorage.ts` | Stockage physique mesuré par Docker | 01 |
+| `src/infrastructureLifecycle/containerLogs.ts` | Journaux des conteneurs : place occupée, limite ou absence de limite | 01 |
 | `src/tools/observability.ts`, `src/web/cockpitObservability.ts` | Pression et prévision | 02 |
 | `src/governance/resourceClassification.ts`, `src/infrastructure/resourceClassification.ts` | Classification, doublon à réconcilier | 03 |
 | `src/infrastructureLifecycle/scriptRevision.ts`, `scriptValidation.ts`, `scriptCatalog.ts` | Révision, syntaxe, catalogue | 05 |
@@ -22,7 +23,7 @@
 | `src/web/infrastructureLifecycle.ts`, `src/web/cockpitInfra.ts` | Cockpit | 12 |
 | `src/deploy/s1Deploy.ts` | Crée les images de déploiement ; appartient au Governed Deploy | Dépendance |
 
-## Couverture des besoins historiques — 01/01/2027
+## Couverture des besoins historiques — 02/01/2027
 
 Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8293156639). Les besoins viennent du patrimoine documentaire privé du propriétaire, lu en lecture seule. Ce tableau ne donne que des besoins et l'état du code ; les constats propres aux serveurs restent dans les sources privées. « Existant » décrit le code de `main` ; aucune ligne ne vaut certification.
 
@@ -32,7 +33,12 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 | Alerte sur une ressource nouvelle ou non protégée | 11 | Rien | Comparaison entre deux inventaires ; dépend du registre ci-dessus |
 | Programmation Plesk | 01, 07 | `backupSchedule`, observé sur S1 et S2 | Comparaison à la cadence voulue par le propriétaire |
 | Sauvegardes automatiques existantes | 07 | `backupAutomation` : état des deux timers de S2 et issue de leur dernier passage (`lastRun`, observé) | Reçus : preuve que les copies existent et se restaurent |
-| PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07 | Aucun module AILM | Observation, raccordement aux mécanismes existants, restauration |
+| PostgreSQL et Redis par sauvegarde native, jamais par copie à chaud | 07, 08 | Aucun module AILM ; scripts préparés hors dépôt, non admis | Observation, raccordement aux mécanismes existants, restauration |
+| Journaux : mesurer leur croissance, poser une rotation sans perdre d'incident | 01, 04, 09 | `containerLogs` : conteneurs Docker, limite comprise (candidat) | Journaux du système, des applications et des bases ; politique de rotation validée par le propriétaire |
+| Fichiers supprimés encore ouverts, qui occupent le disque sans apparaître | 01, 03 | Rien | Observation en lecture seule |
+| Objectifs de perte et de délai de reprise, par ressource critique | 04, 08 | Rien | Décision du propriétaire, puis contrôle |
+| Récupération des clés de chiffrement sans dépendre des serveurs | 07, 08 | Rien | Procédure privée, à éprouver |
+| Simulation de capacité avant une migration ou un gros transfert | 02, 07 | Contrôle d'espace libre du déploiement (D09) | Budget par opération : source, relais, destination |
 | Images Docker et retour arrière | 01, 03, 04 | `dockerInventory`, `dockerStorage`, contrôle d'espace libre (D09) | Classement image par image, politique de conservation |
 | Capacité et conservation sur la Freebox | 10 | `freeboxCapacity`, prêt, non configuré | Configuration privée ; lecture du catalogue distant ; conservation |
 | Transferts vérifiés | 07 | `backupReceipt`, `privateReceiptObservation`, `prc17Operation` | Raccordement aux reçus privés |
@@ -44,4 +50,4 @@ Rapprochement demandé par [8293156639](https://github.com/Patricked-code/MCP/is
 | Cockpit : état, politiques, programmation, par projet | 12 | Vue AILM en lecture seule | Pages par projet et par politique |
 | Certification : panne réseau, disque, arrêt, concurrence | 13 | Tests unitaires | Recettes isolées |
 
-**Lecture** : partielle. Étendue exacte dans le [reçu publié dans #492](https://github.com/Patricked-code/MCP/issues/492#issuecomment-8293236005).
+**Lecture** : étendue le 02/01/2027 au plan d'origine, au plan détaillé et aux scripts préparés. Elle reste partielle : les journaux privés les plus longs ont été parcourus par recherche, pas lus en entier.
