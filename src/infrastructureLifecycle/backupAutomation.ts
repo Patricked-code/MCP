@@ -6,8 +6,11 @@ type Unit=typeof UNITS[number];
  * EXITED_WITHOUT_ERROR is not a verified backup: a run may also end cleanly after postponing its work. */
 export type BackupRun={outcome:'EXITED_WITHOUT_ERROR'|'FAILED'|'RUNNING'|'NOT_RUN_SINCE_BOOT';exitStatus:number|null;finishedAt:string|null};
 /** Receipts that the backup script leaves on the server after its own checks. They are its claim:
- * nothing here reads the copy again or restores it. */
-export type CopyReceipts={count:number;distinctDays:number;latestAt:string;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
+ * nothing here reads the copy again or restores it.
+ * `familyLatestAt` gives the latest receipt of each kind of data, without naming it, most recent first. A date that
+ * lags behind may mean that this copy stopped, that it was retired, or that it had nothing new to copy.
+ * null when the receipt names do not separate the kinds of data. */
+export type CopyReceipts={count:number;distinctDays:number;latestAt:string;familyLatestAt:string[]|null;writtenBy:'BACKUP_SCRIPT';restoreVerified:false};
 type TimerObservation={unit:Unit;loadState:string;activeState:string;unitFileState:string;
   lastTrigger:string|null;nextTrigger:string|null;
   /** null when it could not be read: unknown, never a success. */
@@ -80,21 +83,29 @@ async function readRuns(read:ReadOnlyTransport){
 }
 /** Receipts are counted only in the folder that bears the service's name, and only if its script names it:
  * another folder may hold the receipts of another backup. Only counts and dates leave the server: no path,
- * no file name, no content. R: unit, receipts, distinct days, latest (epoch seconds). */
+ * no file name, no content. Only the attested form KIND-SHA256.verified separates the
+ * families: they are unknown (-) as soon as one name has another form, or a kind that looks dated (four digits).
+ * R: unit, receipts, distinct days, latest, latest of each family (epoch seconds). */
 const RECEIPTS=`set -f; export LC_ALL=C TZ=UTC
 for unit in ${UNITS.map(x=>x.replace(/\.timer$/,'.service')).join(' ')}; do ${SERVICE_SCRIPTS}
 d="/var/lib/\${unit%.service}"
-{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' -printf '%TY-%Tm-%Td %Ts\\n'; fi; } | awk -v unit="$unit" '{n++;if(!seen[$1]++)d++;if($2>m)m=$2} END{printf "R\\t%s\\t%d\\t%d\\t%d\\n",unit,n,d,m}'
+{ if [ "$n" -gt 0 ] && grep -qE "$d([^A-Za-z0-9_.-]|$)" $files && [ -d "$d" ] && [ ! -L "$d" ]; then find "$d" -maxdepth 1 -type f -name '*.verified' '(' -name '*[!A-Za-z0-9_.-]*' -printf '%TY-%Tm-%Td %Ts ?\\n' -o -printf '%TY-%Tm-%Td %Ts %f\\n' ')'; fi; } | awk -v unit="$unit" '
+function family(name, size,kind,rest){size=length(name)-74;rest=kind=substr(name,1,size)
+return size>0&&substr(name,size+1)~/^-[0-9a-f]+[.]verified$/&&gsub(/[0-9]/,"",rest)<4?kind:""}
+{n++;t=int($2);if(t<0)t=0;if(!seen[$1]++)d++;if(t>m)m=t;k=$3=="?"?"":family($3);if(k=="")bad=1;else if(!(k in last)){last[k]=t;c++}else if(t>last[k])last[k]=t}
+END{if(!bad&&c<=20)for(k in last)list=list (list==""?"":",") last[k];printf "R\\t%s\\t%d\\t%d\\t%d\\t%s\\n",unit,n,d,m,list==""?"-":list}'
 done; printf 'END\\n'`;
 function parseReceipts(stdout:string,observedAtMs:number):Map<string,CopyReceipts|null>|null{
   const rows=typeof stdout==='string'?stdout.split('\n'):[],receipts=new Map<string,CopyReceipts|null>();
   if(rows.pop()!==''||rows.pop()!=='END'||rows.length!==UNITS.length)return null;
   for(const row of rows){
-    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})$/.exec(row),timer=`${match?.[1]}.timer`;
+    const match=/^R\t([a-z0-9-]+)\.service\t(\d{1,7})\t(\d{1,7})\t(\d{1,10})\t(-|\d{1,10}(?:,\d{1,10}){0,19})$/.exec(row),timer=`${match?.[1]}.timer`;
     if(!match||!(UNITS as readonly string[]).includes(timer)||receipts.has(timer))return null;
     const count=Number(match[2]),distinctDays=Number(match[3]),latest=Number(match[4])*1000;
-    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000)return null;
-    receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
+    const families=match[5]==='-'?null:match[5]!.split(',').map(x=>Number(x)*1000).sort((a,b)=>b-a);
+    if(distinctDays>count||(count>0)!==(distinctDays>0)||latest>observedAtMs+300_000||(families&&(families.length>count||families[0]!==latest)))return null;
+    receipts.set(timer,count?{count,distinctDays,latestAt:new Date(latest).toISOString(),
+      familyLatestAt:families?.map(x=>new Date(x).toISOString())??null,writtenBy:'BACKUP_SCRIPT',restoreVerified:false}:null);
   }
   return receipts;
 }
