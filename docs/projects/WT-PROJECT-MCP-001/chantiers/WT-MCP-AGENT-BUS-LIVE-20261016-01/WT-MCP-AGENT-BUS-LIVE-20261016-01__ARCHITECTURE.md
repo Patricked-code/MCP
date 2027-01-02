@@ -140,3 +140,14 @@ L'état des flows (ID, `authorityRef`, participants autorisés, `flowSequence`) 
 - `git merge-tree` : **aucun conflit**.
 - Diff appliqué sur `main` dans un worktree temporaire (supprimé ensuite) : `tsx --test` des tests replay + journal : **27/27 PASS** ; `tsc --noEmit` : **0 erreur**.
 - Limite : exécution locale dans la session Claude, pas une CI GitHub au SHA ; la CI de #320 doit être rejouée sur une base à jour lors de BUS-03.
+
+## C1 — approfondissement de #346 et #604 (2027-01-02T04:30Z)
+### #346 / `src/oauth.ts` (`main`) — conséquence sur PARTICIPANT_ID
+- Le sujet authentifié n'accepte que **deux valeurs fixes** : `wealthtech-mcp-admin` et `wealthtech-mcp-c26-agent` (l. 691–692). Plusieurs clients (ChatGPT, Claude, un humain) peuvent donc partager le même sujet.
+- **Conséquence** : `senderParticipantId` ne peut pas être dérivé du seul sujet OAuth. R-07 (anti-usurpation) exige une identité plus fine : proposition, dériver le participant du couple (`client_id` OAuth enregistré, session gouvernée liée explicitement au transport, #399) ; à défaut, la distinction entre participants reste **déclarative** et doit être marquée comme telle.
+- #346 (codes d'autorisation en mémoire, pas de refresh_token sans rotation) concerne la persistance de la connexion, pas l'identité ; elle reste une dépendance de C9 (transport réel après redémarrage). Propriétaire de la continuité : #207 (réservée à son détenteur).
+- Question ouverte **Q-E4** : quelle autorité attribue une identité de participant distincte par client ? Candidats : enregistrement de client OAuth, chantier UEW identités/sessions (#619).
+
+### #604 — politique de rétention : orpheline
+- #603 a été fusionnée dans `main` le 2026-12-25T17:54:18Z ; #604, dont la base était la branche de #603 (`claude/unblocked-blueprints-603`), a été fusionnée **après**, à 18:02:22Z, dans cette branche. Son contenu (`retentionPolicy.ts`, `eventJournalTraceIntegration.ts`, …) **n'a jamais atteint `main`** (vérifié).
+- Conséquence pour Q-E1 : aucune politique de rétention native n'est disponible sur `main`. Le défaut proposé reste des paramètres dans `config.ts`. Récupérer #604 serait une décision distincte (hors de ce chantier), à signaler à l'autorité de #235.
