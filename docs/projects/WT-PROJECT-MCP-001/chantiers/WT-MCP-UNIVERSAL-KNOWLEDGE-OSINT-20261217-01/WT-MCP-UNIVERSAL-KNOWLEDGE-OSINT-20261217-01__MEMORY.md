@@ -490,7 +490,7 @@ Registre conforme aux 20 champs du mandat §28. Chaque difficulté est identifi�
 | Correction effectuée | Commit a4330637, [#744](https://github.com/Patricked-code/MCP/pull/744) |
 | Validation | 287 tests réussis avec la publication courante |
 | Conditions de réapparition | Un producteur enrichit une donnée qu’un test compare à une valeur fixe |
-| Mesures préventives | Avant la fusion, rejouer la suite sur une publication simulée avec les nouveaux champs. Procédure manuelle, non automatisée |
+| Mesures préventives | Avant la fusion, rejouer la suite sur une publication simulée avec les nouveaux champs. Automatisé depuis le 2 janvier 2027 dans `validate-knowledge` (`scripts/knowledge-replay-simulated.sh`). Rejoué sur le cas réel : le contrôle échoue sur le même test |
 | État actuel | Résolu |
 | Références | INC-017, [#742](https://github.com/Patricked-code/MCP/pull/742), [#744](https://github.com/Patricked-code/MCP/pull/744) |
 

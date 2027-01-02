@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/knowledge-projection.mjs'
       - 'scripts/knowledge-osint-*.mjs'
+      - 'scripts/knowledge-replay-simulated.sh'
       - 'tests/knowledge-projection.test.mjs'
       - '.github/workflows/mcp-knowledge-publication.yml'
       - '.mcp/branch-governance.json'
@@ -59,6 +60,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/knowledge-projection.mjs preview "$RUNNER_TEMP/knowledge-preview"
+      - name: Simulate the publication that would follow this pull request
+        if: github.event_name == 'pull_request' && github.repository == 'Patricked-code/MCP'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/knowledge-projection.mjs simulate "$RUNNER_TEMP/knowledge-preview"
+      - name: Replay the register tests on the simulated publication
+        if: github.event_name == 'pull_request' && github.repository == 'Patricked-code/MCP'
+        run: bash scripts/knowledge-replay-simulated.sh "$RUNNER_TEMP/knowledge-preview-next"
   generate:
     if: github.repository == 'Patricked-code/MCP' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate-knowledge

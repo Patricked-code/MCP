@@ -4,7 +4,7 @@ import {finalizeToolSourceLinks,observationTime,previousToolLinks} from './knowl
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,realpathSync} from 'node:fs';
-import {resolve,posix} from 'node:path';
+import {resolve,posix,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const REPO='Patricked-code/MCP',BRANCH='mcp/state/current';
 const SHA=/^[a-f0-9]{40}$/,DIGEST=/^[a-f0-9]{64}$/;
@@ -628,10 +628,14 @@ export async function commitProjection(request,{out,expected,prev,parentTree,rec
   check(seen===c.sha,'PUBLICATION_READBACK_FAILED');
   console.log('PROJECTION_PUBLISHED '+c.sha);
 }
-async function publish(output){
-  const expected=trustedMain(),out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
+function readBundle(output){
+  const out={};check(realpathSync(output)===output,'OUTPUT_SYMLINK');
   const readOutputFiles=(dir,prefix='')=>{for(const k of readdirSync(dir)){const rel=prefix?prefix+'/'+k:k,p=resolve(dir,k),s=lstatSync(p);if(s.isDirectory()){readOutputFiles(p,rel);continue;}check([...INDEX,'CURRENT_STATE.json'].includes(rel),'UNEXPECTED_ARTIFACT');check(s.isFile()&&s.size<=MAX_INDEX_BYTES,'ARTIFACT_INVALID');out[rel]=readFileSync(p,'utf8');}};
   readOutputFiles(output);
+  return out;
+}
+async function publish(output){
+  const expected=trustedMain(),out=readBundle(output);
   const manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
   const main=async()=>{const r=await api('/git/ref/heads/main');check(r.object?.sha===expected&&r.object.type==='commit','MAIN_MOVED');};
   await main();
@@ -641,8 +645,13 @@ async function publish(output){
   const refPath='/git/ref/heads/'+BRANCH,ref=await api(refPath),prev=ref.object?.sha;
   check(ref.ref==='refs/heads/'+BRANCH&&ref.object.type==='commit'&&SHA.test(prev),'PROJECTION_REF_INVALID');
   const parent=await api('/git/commits/'+prev);check(SHA.test(parent.tree?.sha),'PARENT_TREE_INVALID');
+  await assemble(out,manifest,await api('/git/trees/'+parent.tree.sha+'?recursive=true'),git);
+  await commitProjection(api,{out,expected,prev,parentTree:parent.tree.sha,recheck:main});
+}
+// Everything the published branch receives, built from the generated bundle and the previous publication. Reads only.
+async function assemble(out,manifest,prevTree,git){
+  const expected=manifest.sourceCommit;
   // Merge TOOL_SOURCE_LINKS with existing published version to preserve tools not detected by regex
-  const prevTree=await api('/git/trees/'+parent.tree.sha+'?recursive=true');
   const previousSha=previousToolLinks(prevTree);
   if(previousSha){
     const raw=await api('/git/blobs/'+previousSha);
@@ -681,9 +690,16 @@ async function publish(output){
   Object.assign(out,renderCodeViews(out));
   // Recheck the ten indexed files after all optional enrichments and before upload.
   verifyBundle(Object.fromEntries([...INDEX,'CURRENT_STATE.json'].map(k=>[k,out[k]])));
-  await commitProjection(api,{out,expected,prev,parentTree:parent.tree.sha,recheck:main});
+}
+// What the next publication would contain if this pull request were merged now. Files only: no API write, no branch.
+async function simulate(input){
+  const expected=trustedPreview(),out=readBundle(input),manifest=verifyBundle(out);check(manifest.sourceCommit===expected,'WORKFLOW_SOURCE_MISMATCH');
+  const ref=await api('/git/ref/heads/'+BRANCH),parent=await api('/git/commits/'+ref.object.sha);
+  await assemble(out,manifest,await api('/git/trees/'+parent.tree.sha+'?recursive=true'),args=>execFileSync('git',args,{encoding:'utf8',env:{...process.env,GIT_NO_REPLACE_OBJECTS:'1'},maxBuffer:1024*1024}));
+  const target=input+'-next/knowledge';for(const [k,content] of Object.entries(out)){mkdirSync(dirname(resolve(target,k)),{recursive:true});writeFileSync(resolve(target,k),content);}
+  console.log('NEXT_PUBLICATION_SIMULATED '+Object.keys(out).length+' FILES ON '+ref.object.sha);
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [cmd,arg]=process.argv.slice(2);
-  Promise.resolve().then(()=>{check(arg,'OUTPUT_REQUIRED');const output=resolve(arg);if(cmd==='generate')return generate(realpathSync(process.cwd()),output);if(cmd==='preview')return generate(realpathSync(process.cwd()),output,true);if(cmd==='publish')return publish(output);throw Error('COMMAND_INVALID');}).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'KNOWLEDGE_OPERATION_FAILED');process.exitCode=1;});
+  Promise.resolve().then(()=>{check(arg,'OUTPUT_REQUIRED');const output=resolve(arg);if(cmd==='generate')return generate(realpathSync(process.cwd()),output);if(cmd==='preview')return generate(realpathSync(process.cwd()),output,true);if(cmd==='publish')return publish(output);if(cmd==='simulate')return simulate(output);throw Error('COMMAND_INVALID');}).catch(e=>{console.error(/^[A-Z0-9_]+$/.test(e.message)?e.message:'KNOWLEDGE_OPERATION_FAILED');process.exitCode=1;});
 }
