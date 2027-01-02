@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "267d7357841121e10775f9f3a38a3577bf2b1cc0",
+  "sourceCommit": "2f50df621e5a18f41f375d005bf57c62e1f18a73",
   "prs": [
     {
       "number": 1,
@@ -5307,16 +5307,16 @@
       "state": "open",
       "draft": true,
       "mergedAt": null,
-      "updatedAt": "2027-01-02T11:16:37Z",
-      "head": "dc8858e204bd01b5d1c0f98d146d91596e949b1c",
+      "updatedAt": "2027-01-02T11:18:32Z",
+      "head": "0c6966487e455a9c14a3f1f331a44f730cc871ca",
       "url": "https://github.com/Patricked-code/MCP/pull/753"
     },
     {
       "number": 754,
-      "state": "open",
-      "draft": true,
-      "mergedAt": null,
-      "updatedAt": "2027-01-02T11:17:11Z",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T11:19:59Z",
+      "updatedAt": "2027-01-02T11:19:59Z",
       "head": "dfa7ca44a25db1694e1b054be2f6f4fd1e3e3e66",
       "url": "https://github.com/Patricked-code/MCP/pull/754"
     }
@@ -6545,7 +6545,7 @@
     },
     {
       "name": "claude/ailm-host-logs-179888827420504",
-      "sha": "dc8858e204bd01b5d1c0f98d146d91596e949b1c",
+      "sha": "0c6966487e455a9c14a3f1f331a44f730cc871ca",
       "protected": false
     },
     {
@@ -6880,7 +6880,7 @@
     },
     {
       "name": "main",
-      "sha": "267d7357841121e10775f9f3a38a3577bf2b1cc0",
+      "sha": "2f50df621e5a18f41f375d005bf57c62e1f18a73",
       "protected": true
     },
     {

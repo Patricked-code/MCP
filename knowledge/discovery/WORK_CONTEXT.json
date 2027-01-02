@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "267d7357841121e10775f9f3a38a3577bf2b1cc0",
+  "sourceCommit": "2f50df621e5a18f41f375d005bf57c62e1f18a73",
   "pullRequests": [
     {
       "number": 85,
@@ -506,30 +506,20 @@
       "title": "feat(ailm): mesurer les journaux hors conteneurs",
       "state": "open",
       "head": "claude/ailm-host-logs-179888827420504",
-      "headSha": "dc8858e204bd01b5d1c0f98d146d91596e949b1c",
-      "updatedAt": "2027-01-02T11:16:37Z",
-      "base": "main",
-      "draft": true
-    },
-    {
-      "number": 754,
-      "title": "feat(osint): relier les corrections d'incident et l'action suivante au maillage",
-      "state": "open",
-      "head": "claude/serene-goldberg-11pm9z",
-      "headSha": "dfa7ca44a25db1694e1b054be2f6f4fd1e3e3e66",
-      "updatedAt": "2027-01-02T11:17:11Z",
+      "headSha": "0c6966487e455a9c14a3f1f331a44f730cc871ca",
+      "updatedAt": "2027-01-02T11:18:32Z",
       "base": "main",
       "draft": true
     }
   ],
   "coverage": {
-    "openPullRequests": 52,
+    "openPullRequests": 51,
     "targetBranches": [
       "main",
       "mcp/git-github-control-plane-foundation-20260915",
       "mcp/github-admin-repository-create-20260915"
     ],
-    "draftCount": 34,
-    "observedAt": "2027-01-02T11:16:23Z"
+    "draftCount": 33,
+    "observedAt": "2027-01-02T11:19:58Z"
   }
 }
