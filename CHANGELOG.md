@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : lien entre les données et leurs sauvegardes (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : journaux des conteneurs (#492, candidat non déployé)
+
+- `mcp_infrastructure_lifecycle` : chaque hôte reçoit `containerLogs`, la place occupée par les journaux Docker et ceux qui n'ont aucune limite. Lecture seule, champ additif.
+
+## 2027-01-02 — AILM-01 : lien entre les données et leurs sauvegardes (#492, déployé par #733)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupCoverage`, qui relie volumes et bases au script ou à la programmation qui les nomme, `UNKNOWN` par défaut. Lecture seule, champ additif ; ne prouve aucune copie.
 

@@ -61,6 +61,16 @@ test('AILM scopes destination capacity observation and never derives effect perm
   assert.equal(result.prc17.nextStep,'WAIT');assert.equal(result.effectAuthorized,false);
 });
 
+test('AILM reports container logs per host for audit and survives their failure',async()=>{
+  const run=createInfrastructureLifecycleService(observed,async()=>null,()=>1000,...Array<undefined>(10),async host=>{
+    if(host==='s2')throw Error('AILM_FIXTURE_CONFIDENTIAL_ERROR_83');
+    return {status:'OBSERVED',observedAtMs:1,containers:[],unlimited:0,measuredBytes:0,notMeasured:0,rotationModified:false,deletionAllowed:false,writesPerformed:false};
+  });
+  const x=await run('all','audit');
+  assert.deepEqual(x.observations.map(o=>[o.host,o.containerLogs?.status]),[['s1','OBSERVED'],['s2','UNVERIFIED']]);
+  assert.ok(!JSON.stringify(x).includes('AILM_FIXTURE_CONFIDENTIAL_ERROR_83'));
+});
+
 test('AILM reports Docker storage per host for audit and survives its failure',async()=>{
   const seen:string[]=[];
   const run=createInfrastructureLifecycleService(observed,async()=>null,()=>1000,undefined,undefined,undefined,undefined,undefined,async host=>{

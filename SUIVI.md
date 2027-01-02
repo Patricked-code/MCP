@@ -9,9 +9,11 @@
 - `dataStores` liste les volumes et moteurs de bases par projet : déployé par #727 (`3038ef3a`), observé sur S1 et S2. Il ne dit pas encore ce qui est sauvegardé.
 - `candidateArchivesByMonth` sépare les archives par mois : déployé par #728 (`836b7fd2`), observé sur S1 et S2.
 - `lastRun` donne l'issue du dernier passage des sauvegardes automatiques de S2 : déployé par #729 (`e0658f29`), observé.
-- Robot documentaire G1 : ses corrections périmées n'étaient jamais fermées et bloquaient les suivantes (#681, #724). Corrigé par #730 (`c8eb84aa`) : le robot a fermé #724 seul. Autonomie AILM étendue par le propriétaire : D11.
-- `backupCoverage` relie chaque volume et base au mécanisme qui le nomme, « inconnu » par défaut (candidat, non déployé).
-- **NEXT_ACTION** : fusionner selon D11, observer `backupCoverage` sur S1 et S2, puis préparer la preuve de copie. Limite de conservation de S1 à qualifier ; AILM ne modifie aucun réglage.
+- Robot documentaire G1 : ses corrections périmées n'étaient jamais fermées et bloquaient les suivantes (#681, #724). Corrigé par #730 (`c8eb84aa`) : le robot a fermé #724 puis fusionné #732 seul. Autonomie AILM étendue par le propriétaire : D11.
+- `backupCoverage` relie chaque volume et base au mécanisme qui le nomme, « inconnu » par défaut : déployé par #733 (`80832909`), observé sur S1 et S2.
+- `containerLogs` mesure les journaux des conteneurs et signale ceux sans limite : candidat (#735), éprouvé sur un Docker isolé, non déployé.
+- Conservation de S1 qualifiée : deux sauvegardes complètes tiennent dans l'espace libre ; décision du propriétaire, réglage inchangé.
+- **NEXT_ACTION** : contrôler les passages automatiques de S2 du 02/01/2027 ; capacité Freebox et scripts candidats attendent leur configuration privée.
 
 ## 2027-01-01 — OSINT : sous-chantier URHKD inscrit (#529)
 
