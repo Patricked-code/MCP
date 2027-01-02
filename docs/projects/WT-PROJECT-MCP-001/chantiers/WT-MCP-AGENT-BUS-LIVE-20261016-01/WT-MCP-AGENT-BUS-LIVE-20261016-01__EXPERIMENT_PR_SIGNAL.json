@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "recordId": "BL-EXP-001",
+  "recordVersion": 1,
+  "supersedes": null,
+  "chantierId": "WT-MCP-AGENT-BUS-LIVE-20261016-01",
+  "title": "Adaptateur PR-signal : réveil événementiel d'une session Claude Code cloud",
+  "status": "PROVEN_EXPERIMENTAL",
+  "certification": "NOT_CERTIFIED",
+  "grantsPermission": false,
+  "normativeSource": {
+    "path": "WT-MCP-AGENT-BUS-LIVE-20261016-01__ARCHITECTURE.md",
+    "heading": "## Adaptateur expérimental « PR-signal » — réveil événementiel d'une session Claude Code cloud"
+  },
+  "evidence": [
+    {
+      "kind": "github_issue_comment",
+      "ref": "8297906695",
+      "observedAt": "2027-01-02T03:33:10Z"
+    },
+    {
+      "kind": "github_pr_comment",
+      "ref": "8297907156",
+      "observedAt": "2027-01-02T03:33:12Z"
+    },
+    {
+      "kind": "session_event",
+      "ref": "issue_comment.created PR#731 8297907156",
+      "observedAt": "2027-01-02T03:33:15Z"
+    },
+    {
+      "kind": "github_pr_comment",
+      "ref": "8297985188",
+      "observedAt": "2027-01-02T03:37:59Z"
+    }
+  ],
+  "limits": [
+    "Lié à une session Claude Code et à une PR ouverte",
+    "Aucun réveil de ChatGPT attesté",
+    "Pas de replay des événements perdus",
+    "Comportement après fermeture de session non testé"
+  ],
+  "nextAction": "Tester la session fermée puis rouverte et un signal émis pendant un tour en cours (TEST_PLAN)"
+}

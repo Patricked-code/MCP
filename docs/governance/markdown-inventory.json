@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "generatedBy": "git ls-files '*.md'",
-  "trackedCount": 394,
+  "trackedCount": 395,
   "categories": {
     "canonical": 7,
-    "documentation": 243,
+    "documentation": 244,
     "engineering-plan": 8,
     "engineering-spec": 10,
     "history": 1,
@@ -520,6 +520,10 @@
     },
     {
       "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__EVIDENCE_INDEX.md",
+      "category": "documentation"
+    },
+    {
+      "path": "docs/projects/WT-PROJECT-MCP-001/chantiers/WT-MCP-AGENT-BUS-LIVE-20261016-01/WT-MCP-AGENT-BUS-LIVE-20261016-01__EXPERIMENTS.md",
       "category": "documentation"
     },
     {

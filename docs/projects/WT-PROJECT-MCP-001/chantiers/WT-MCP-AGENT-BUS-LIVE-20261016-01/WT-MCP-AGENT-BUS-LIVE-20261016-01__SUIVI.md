@@ -57,3 +57,7 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - `__CURRENT_STATE` ajouté ; `__DOCUMENT_AUTHORITIES` étendu (inventaire réel 28 fichiers, rangement logique en 9 groupes, fiche par document, graphe de production, filiation GRT/MCP/UEW) ; dictionnaire WBS dans `__ROADMAP`.
 - GRT inaccessible à cette session (403) : filiation GRT marquée non vérifiée.
 - Pas de sous-dossiers : le résolveur n'indexerait pas un sous-dossier.
+
+## 2027-01-02T04:50Z — Expérimentation MD/JSON/schéma (8298103359)
+- Fiche BL-EXP-001 + schéma + banc ajv : 8/8 cas PASS ; schéma d'enveloppe v1 compilé en strict.
+- Reconstruction à froid : voir `__EXPERIMENTS` (ajoutée après push).

@@ -98,3 +98,10 @@ Boucles : toute découverte revient à MEMORY et peut modifier REQUIREMENTS ou R
 | Registre de travaux | `NAMESPACE_WORK_REGISTRY` | Governed Task Queue (runtime) | — | aucun (pas de registre concurrent) |
 | Continuités | `gacr-continuities` | `__CONTINUITY`, résolveur | CONTINUITY | CONTINUITY |
 Non importé : la hiérarchie agent → session de GRT (les sessions MCP sont autonomes).
+
+## Ajouts (expérimentation MD/JSON, 8298103359)
+| Fonction | Document | Writer |
+|---|---|---|
+| Expérimentations et protocole | `__EXPERIMENTS.md` | Claude |
+| Contrat de fiche d'expérimentation | `__EXPERIMENT_RECORD.schema.json` | Claude |
+| Fiche BL-EXP-001 (PR-signal) | `__EXPERIMENT_PR_SIGNAL.json` | Claude |
