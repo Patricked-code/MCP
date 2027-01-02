@@ -6,6 +6,9 @@
 ## Réemploi de l'existant
 `eventJournal.ts` (journal unique), `agentCoordination.ts`, `transportBindings.ts` (empreinte transport → session gouvernée), `clientPresence.ts`, `sessionService.ts`, `lockService.ts`, `taskQueue.ts`, `resumeProof.ts`. Aucun FLOW_ID ni outil bus dans `src/` au SHA `e0658f2…`.
 
+## Composant de replay candidat
+PR #320 (ouverte, non fusionnée) : `eventJournalReader.ts`, replay borné par `eventId` pour une session gouvernée, lecture seule, sans ACK ni livraison. Il ne fait aucune autorisation : l'appelant doit revalider OAuth, la session, le dépôt et le destinataire. Candidat de réemploi pour le curseur du BUS-01, sous réserve d'une CI rejouée sur `main` actuel et d'une admission BUS-03.
+
 ## Matrice des capacités de communication (observées)
 | Capacité | Claude Code (session cloud) | ChatGPT | MCP WealthTech |
 |---|---|---|---|

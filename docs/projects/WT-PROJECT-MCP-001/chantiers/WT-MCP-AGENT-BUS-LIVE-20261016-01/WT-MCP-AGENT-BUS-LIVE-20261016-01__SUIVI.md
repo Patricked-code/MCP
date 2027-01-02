@@ -26,3 +26,9 @@ Découverte directe ; ACK [8296899071](https://github.com/Patricked-code/MCP/iss
 - E3 confirmé dans le code : le résolveur lit `main` seulement.
 - FLOW_ID : `NOT_ASSIGNED`, aucune autorité d'attribution native.
 - NEXT_ACTION : diff de #320 et CI au SHA exact, puis #319 et #321.
+
+## 2027-01-02T03:50Z — BUS-00 : #320, #319, #321
+- #320 : reader de replay borné, CI verte au head ; `eventJournal.ts` inchangé sur `main` depuis le merge-base. Candidat pour le curseur BUS-01 (BL-T14).
+- #319 : aucune collision avec #320.
+- #321 : profil `MCP-AGENT-AUTO-INTAKE-BUS-001` déclaré sans droits ni binding, hors `main`.
+- NEXT_ACTION : inventaire paginé des issues et PR ; première ébauche de l'enveloppe message v1 (BL-T10).

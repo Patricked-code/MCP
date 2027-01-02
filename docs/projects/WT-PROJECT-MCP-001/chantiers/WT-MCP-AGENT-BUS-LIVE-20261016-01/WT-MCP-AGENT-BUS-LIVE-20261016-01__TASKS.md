@@ -11,10 +11,11 @@
 | BL-T04 | P0-3 | Relance planifiée de la session Claude | EN COURS | — |
 | BL-T05 | 00-1 | Inventaire paginé issues/PR | À FAIRE | — |
 | BL-T06 | 00-2 | Lire #235 B1–B9 | FAIT | #235/6219204801 |
-| BL-T07 | 00-3 | Réconcilier PR #320 (ouverte) : statut, propriétaire, réemploi | EN COURS | `__MEMORY` |
-| BL-T11 | 00-3 | Lire PR #319 et #321 (collisions potentielles) | À FAIRE | — |
+| BL-T07 | 00-3 | Réconcilier PR #320 (ouverte) : statut, propriétaire, réemploi | FAIT (analyse) | `__EVIDENCE_INDEX` ; D-10 |
+| BL-T11 | 00-3 | Lire PR #319 et #321 (collisions potentielles) | FAIT | `__EVIDENCE_INDEX` |
 | BL-T08 | P0-4 | Matrice capacités de communication par client | EN COURS | `__ARCHITECTURE.md` |
 | BL-T09 | PE-1 | Matrice 40 familles | EN COURS | `__CARTOGRAPHY.md` |
 | BL-T10 | 01-1 | Enveloppe message v1 | À FAIRE | — |
 | BL-T12 | 00-5 | FLOW_ID : rechercher l'autorité d'attribution native | EN COURS | `__SOURCE_OF_TRUTH` |
-| BL-T13 | 00-3 | Diff de #320 et CI au SHA exact | À FAIRE | — |
+| BL-T13 | 00-3 | Diff de #320 et CI au SHA exact | FAIT | `__EVIDENCE_INDEX` |
+| BL-T14 | 01-4 | Intégrer le reader #320 comme composant candidat du replay par curseur (contrat BUS-01) | À FAIRE | — |
