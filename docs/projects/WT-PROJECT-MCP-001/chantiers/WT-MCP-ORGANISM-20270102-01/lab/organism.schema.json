@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental organism registry entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "organism_name",
+    "session_id",
+    "continuity_id",
+    "permanent",
+    "expires_at"
+  ],
+  "properties": {
+    "organism_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "continuity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permanent": {
+      "const": true
+    },
+    "expires_at": {
+      "type": "null"
+    },
+    "token_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$comment": "Candidate schema; uniqueness and transaction invariants require separate tests. No real token values."
+}
