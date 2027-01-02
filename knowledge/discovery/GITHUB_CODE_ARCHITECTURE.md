@@ -1,6 +1,6 @@
 # Architecture GitHub — découverte du code
 
-Instantané public du SHA `3038ef3a638466a05313b08506f430e033b26efd`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
+Instantané public du SHA `836b7fd26a71361d4951956a6905b46ba8817a6d`. Vérifier [CURRENT_STATE.json](../CURRENT_STATE.json) avant utilisation. Si le SHA a changé, régénérer les vues avec `node knowledge/discovery/query.mjs views` ; ne pas assimiler cet instantané à l’état live.
 
 [Navigation](README.md) · [Index architectural](../ARCHITECTURE_INDEX.json) · [Inventaire complet des fichiers](../SOURCE_INDEX.json)
 
@@ -162,15 +162,15 @@ n8 --> n4
 n8 --> n6
 ```
 
-- [src/auth.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/auth.ts)
-- [src/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/index.ts)
-- [src/logger.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/logger.ts)
-- [src/mcpTransportSession.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/mcpTransportSession.ts)
-- [src/oauth.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/oauth.ts)
-- [src/oauthAuthorizationCodes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/oauthAuthorizationCodes.ts)
-- [src/oauthC26WebIdentity.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/oauthC26WebIdentity.ts)
-- [src/oauthRefreshTokens.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/oauthRefreshTokens.ts)
-- [src/server.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/server.ts)
+- [src/auth.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/auth.ts)
+- [src/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/index.ts)
+- [src/logger.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/logger.ts)
+- [src/mcpTransportSession.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/mcpTransportSession.ts)
+- [src/oauth.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/oauth.ts)
+- [src/oauthAuthorizationCodes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/oauthAuthorizationCodes.ts)
+- [src/oauthC26WebIdentity.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/oauthC26WebIdentity.ts)
+- [src/oauthRefreshTokens.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/oauthRefreshTokens.ts)
+- [src/server.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/server.ts)
 
 ## src/config
 
@@ -182,8 +182,8 @@ root --> n1["src/config/servers.ts"]
 n1 --> n0
 ```
 
-- [src/config/env.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/config/env.ts)
-- [src/config/servers.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/config/servers.ts)
+- [src/config/env.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/config/env.ts)
+- [src/config/servers.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/config/servers.ts)
 
 ## src/cug
 
@@ -236,23 +236,23 @@ n9 --> n0
 n9 --> n2
 ```
 
-- [src/cug/admission.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/admission.ts)
-- [src/cug/cockpit.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/cockpit.ts)
-- [src/cug/discoveryRegister.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/discoveryRegister.ts)
-- [src/cug/grgsDocumentPolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/grgsDocumentPolicy.ts)
-- [src/cug/grgsInventoryProjection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/grgsInventoryProjection.ts)
-- [src/cug/grtResumeTool.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/grtResumeTool.ts)
-- [src/cug/journeyGuide.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/journeyGuide.ts)
-- [src/cug/page.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/page.ts)
-- [src/cug/pilotCredentials.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/pilotCredentials.ts)
-- [src/cug/pilotInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/pilotInventory.ts)
-- [src/cug/questionnaire.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/questionnaire.ts)
-- [src/cug/receiptConsumer.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/receiptConsumer.ts)
-- [src/cug/receiptConsumerWiring.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/receiptConsumerWiring.ts)
-- [src/cug/runPilotInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/runPilotInventory.ts)
-- [src/cug/runScopedInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/runScopedInventory.ts)
-- [src/cug/webhook.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/webhook.ts)
-- [src/cug/wiring.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/cug/wiring.ts)
+- [src/cug/admission.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/admission.ts)
+- [src/cug/cockpit.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/cockpit.ts)
+- [src/cug/discoveryRegister.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/discoveryRegister.ts)
+- [src/cug/grgsDocumentPolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/grgsDocumentPolicy.ts)
+- [src/cug/grgsInventoryProjection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/grgsInventoryProjection.ts)
+- [src/cug/grtResumeTool.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/grtResumeTool.ts)
+- [src/cug/journeyGuide.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/journeyGuide.ts)
+- [src/cug/page.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/page.ts)
+- [src/cug/pilotCredentials.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/pilotCredentials.ts)
+- [src/cug/pilotInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/pilotInventory.ts)
+- [src/cug/questionnaire.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/questionnaire.ts)
+- [src/cug/receiptConsumer.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/receiptConsumer.ts)
+- [src/cug/receiptConsumerWiring.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/receiptConsumerWiring.ts)
+- [src/cug/runPilotInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/runPilotInventory.ts)
+- [src/cug/runScopedInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/runScopedInventory.ts)
+- [src/cug/webhook.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/webhook.ts)
+- [src/cug/wiring.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/cug/wiring.ts)
 
 ## src/currentState
 
@@ -271,11 +271,11 @@ n2 --> n3
 n2 --> n4
 ```
 
-- [src/currentState/capabilityDiscovery.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/currentState/capabilityDiscovery.ts)
-- [src/currentState/capabilityGroups.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/currentState/capabilityGroups.ts)
-- [src/currentState/service.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/currentState/service.ts)
-- [src/currentState/toolCatalog.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/currentState/toolCatalog.ts)
-- [src/currentState/traceEvidenceInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/currentState/traceEvidenceInventory.ts)
+- [src/currentState/capabilityDiscovery.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/currentState/capabilityDiscovery.ts)
+- [src/currentState/capabilityGroups.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/currentState/capabilityGroups.ts)
+- [src/currentState/service.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/currentState/service.ts)
+- [src/currentState/toolCatalog.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/currentState/toolCatalog.ts)
+- [src/currentState/traceEvidenceInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/currentState/traceEvidenceInventory.ts)
 
 ## src/deploy
 
@@ -299,13 +299,13 @@ n5 --> n4
 n5 --> n6
 ```
 
-- [src/deploy/documentaryRuntimeEvidence.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/documentaryRuntimeEvidence.ts)
-- [src/deploy/g1Documentation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/g1Documentation.ts)
-- [src/deploy/g1MergeAdmission.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/g1MergeAdmission.ts)
-- [src/deploy/g1ProofDiagnostics.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/g1ProofDiagnostics.ts)
-- [src/deploy/githubOidc.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/githubOidc.ts)
-- [src/deploy/routes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/routes.ts)
-- [src/deploy/s1Deploy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/deploy/s1Deploy.ts)
+- [src/deploy/documentaryRuntimeEvidence.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/documentaryRuntimeEvidence.ts)
+- [src/deploy/g1Documentation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/g1Documentation.ts)
+- [src/deploy/g1MergeAdmission.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/g1MergeAdmission.ts)
+- [src/deploy/g1ProofDiagnostics.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/g1ProofDiagnostics.ts)
+- [src/deploy/githubOidc.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/githubOidc.ts)
+- [src/deploy/routes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/routes.ts)
+- [src/deploy/s1Deploy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/deploy/s1Deploy.ts)
 
 ## src/evidence
 
@@ -320,10 +320,10 @@ n1 --> n2
 n3 --> n2
 ```
 
-- [src/evidence/gitRegistryReadinessProbe.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/evidence/gitRegistryReadinessProbe.ts)
-- [src/evidence/githubReadonlyRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/evidence/githubReadonlyRoutes.ts)
-- [src/evidence/s2CredentialRouteProbe.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/evidence/s2CredentialRouteProbe.ts)
-- [src/evidence/s2GithubCliEvidence.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/evidence/s2GithubCliEvidence.ts)
+- [src/evidence/gitRegistryReadinessProbe.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/evidence/gitRegistryReadinessProbe.ts)
+- [src/evidence/githubReadonlyRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/evidence/githubReadonlyRoutes.ts)
+- [src/evidence/s2CredentialRouteProbe.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/evidence/s2CredentialRouteProbe.ts)
+- [src/evidence/s2GithubCliEvidence.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/evidence/s2GithubCliEvidence.ts)
 
 ## src/github
 
@@ -389,30 +389,30 @@ n8 --> n18
 n8 --> n19
 ```
 
-- [src/github/appInstallationToken.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/appInstallationToken.ts)
-- [src/github/authorizationDiagnostics.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/authorizationDiagnostics.ts)
-- [src/github/connectConsent.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/connectConsent.ts)
-- [src/github/connection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/connection.ts)
-- [src/github/controlOwner.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/controlOwner.ts)
-- [src/github/credentialAccessProjection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/credentialAccessProjection.ts)
-- [src/github/credentialCompletion.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/credentialCompletion.ts)
-- [src/github/delegatedRepositoryPermissions.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/delegatedRepositoryPermissions.ts)
-- [src/github/domainResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/domainResolution.ts)
-- [src/github/e2JournalCredential.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/e2JournalCredential.ts)
-- [src/github/governPilotArchiveSource.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/governPilotArchiveSource.ts)
-- [src/github/identityPolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/identityPolicy.ts)
-- [src/github/identityResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/identityResolution.ts)
-- [src/github/installationCapabilityReadiness.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/installationCapabilityReadiness.ts)
-- [src/github/installationLiveReadiness.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/installationLiveReadiness.ts)
-- [src/github/inventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/inventory.ts)
-- [src/github/observeGithubReviewAndCi.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/observeGithubReviewAndCi.ts)
-- [src/github/projectReality.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/projectReality.ts)
-- [src/github/projectResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/projectResolution.ts)
-- [src/github/registry.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/registry.ts)
-- [src/github/registryV2.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/registryV2.ts)
-- [src/github/repositoryResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/repositoryResolution.ts)
-- [src/github/runtimeResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/runtimeResolution.ts)
-- [src/github/serverResolution.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/github/serverResolution.ts)
+- [src/github/appInstallationToken.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/appInstallationToken.ts)
+- [src/github/authorizationDiagnostics.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/authorizationDiagnostics.ts)
+- [src/github/connectConsent.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/connectConsent.ts)
+- [src/github/connection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/connection.ts)
+- [src/github/controlOwner.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/controlOwner.ts)
+- [src/github/credentialAccessProjection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/credentialAccessProjection.ts)
+- [src/github/credentialCompletion.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/credentialCompletion.ts)
+- [src/github/delegatedRepositoryPermissions.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/delegatedRepositoryPermissions.ts)
+- [src/github/domainResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/domainResolution.ts)
+- [src/github/e2JournalCredential.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/e2JournalCredential.ts)
+- [src/github/governPilotArchiveSource.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/governPilotArchiveSource.ts)
+- [src/github/identityPolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/identityPolicy.ts)
+- [src/github/identityResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/identityResolution.ts)
+- [src/github/installationCapabilityReadiness.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/installationCapabilityReadiness.ts)
+- [src/github/installationLiveReadiness.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/installationLiveReadiness.ts)
+- [src/github/inventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/inventory.ts)
+- [src/github/observeGithubReviewAndCi.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/observeGithubReviewAndCi.ts)
+- [src/github/projectReality.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/projectReality.ts)
+- [src/github/projectResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/projectResolution.ts)
+- [src/github/registry.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/registry.ts)
+- [src/github/registryV2.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/registryV2.ts)
+- [src/github/repositoryResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/repositoryResolution.ts)
+- [src/github/runtimeResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/runtimeResolution.ts)
+- [src/github/serverResolution.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/github/serverResolution.ts)
 
 ## src/governance
 
@@ -453,27 +453,27 @@ n7 --> n6
 n9 --> n10
 ```
 
-- [src/governance/boundedTraceContext.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/boundedTraceContext.ts)
-- [src/governance/branchGovernance.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/branchGovernance.ts)
-- [src/governance/e2AutoActivation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2AutoActivation.ts)
-- [src/governance/e2EntryFlow.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2EntryFlow.ts)
-- [src/governance/e2EntryJournal.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2EntryJournal.ts)
-- [src/governance/e2GitHubEvidence.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2GitHubEvidence.ts)
-- [src/governance/e2LivePreflight.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2LivePreflight.ts)
-- [src/governance/e2OwnerLifecycle.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2OwnerLifecycle.ts)
-- [src/governance/e2S1GithubProposal.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/e2S1GithubProposal.ts)
-- [src/governance/mcpS1ReconciliationCycle.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/mcpS1ReconciliationCycle.ts)
-- [src/governance/mcpS1ToMainPolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/mcpS1ToMainPolicy.ts)
-- [src/governance/nextWorkProjection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/nextWorkProjection.ts)
-- [src/governance/oauthWriteScopeEnforcement.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/oauthWriteScopeEnforcement.ts)
-- [src/governance/operationalDecision.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/operationalDecision.ts)
-- [src/governance/programBlueprintMaterialization.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/programBlueprintMaterialization.ts)
-- [src/governance/provisioningContracts.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/provisioningContracts.ts)
-- [src/governance/resourceClassification.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/resourceClassification.ts)
-- [src/governance/scopedWriteGate.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/scopedWriteGate.ts)
-- [src/governance/toolSurfaceAttestation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/toolSurfaceAttestation.ts)
-- [src/governance/workEntryContinuityIndex.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/workEntryContinuityIndex.ts)
-- [src/governance/workEntryTrace.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governance/workEntryTrace.ts)
+- [src/governance/boundedTraceContext.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/boundedTraceContext.ts)
+- [src/governance/branchGovernance.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/branchGovernance.ts)
+- [src/governance/e2AutoActivation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2AutoActivation.ts)
+- [src/governance/e2EntryFlow.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2EntryFlow.ts)
+- [src/governance/e2EntryJournal.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2EntryJournal.ts)
+- [src/governance/e2GitHubEvidence.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2GitHubEvidence.ts)
+- [src/governance/e2LivePreflight.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2LivePreflight.ts)
+- [src/governance/e2OwnerLifecycle.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2OwnerLifecycle.ts)
+- [src/governance/e2S1GithubProposal.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/e2S1GithubProposal.ts)
+- [src/governance/mcpS1ReconciliationCycle.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/mcpS1ReconciliationCycle.ts)
+- [src/governance/mcpS1ToMainPolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/mcpS1ToMainPolicy.ts)
+- [src/governance/nextWorkProjection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/nextWorkProjection.ts)
+- [src/governance/oauthWriteScopeEnforcement.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/oauthWriteScopeEnforcement.ts)
+- [src/governance/operationalDecision.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/operationalDecision.ts)
+- [src/governance/programBlueprintMaterialization.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/programBlueprintMaterialization.ts)
+- [src/governance/provisioningContracts.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/provisioningContracts.ts)
+- [src/governance/resourceClassification.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/resourceClassification.ts)
+- [src/governance/scopedWriteGate.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/scopedWriteGate.ts)
+- [src/governance/toolSurfaceAttestation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/toolSurfaceAttestation.ts)
+- [src/governance/workEntryContinuityIndex.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/workEntryContinuityIndex.ts)
+- [src/governance/workEntryTrace.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governance/workEntryTrace.ts)
 
 ## src/governedContext
 
@@ -504,16 +504,16 @@ n9 --> n2
 n9 --> n6
 ```
 
-- [src/governedContext/agentCoordination.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/agentCoordination.ts)
-- [src/governedContext/candidateContinuity.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/candidateContinuity.ts)
-- [src/governedContext/contextCompletion.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/contextCompletion.ts)
-- [src/governedContext/dashboard.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/dashboard.ts)
-- [src/governedContext/github.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/github.ts)
-- [src/governedContext/githubFirstOperationalContinuity.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/githubFirstOperationalContinuity.ts)
-- [src/governedContext/missingContext.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/missingContext.ts)
-- [src/governedContext/receiptReferences.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/receiptReferences.ts)
-- [src/governedContext/service.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/service.ts)
-- [src/governedContext/types.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedContext/types.ts)
+- [src/governedContext/agentCoordination.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/agentCoordination.ts)
+- [src/governedContext/candidateContinuity.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/candidateContinuity.ts)
+- [src/governedContext/contextCompletion.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/contextCompletion.ts)
+- [src/governedContext/dashboard.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/dashboard.ts)
+- [src/governedContext/github.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/github.ts)
+- [src/governedContext/githubFirstOperationalContinuity.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/githubFirstOperationalContinuity.ts)
+- [src/governedContext/missingContext.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/missingContext.ts)
+- [src/governedContext/receiptReferences.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/receiptReferences.ts)
+- [src/governedContext/service.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/service.ts)
+- [src/governedContext/types.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedContext/types.ts)
 
 ## src/governedWorkflow
 
@@ -556,23 +556,23 @@ n7 --> n3
 n8 --> n9
 ```
 
-- [src/governedWorkflow/adapters/session.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/adapters/session.ts)
-- [src/governedWorkflow/adapters/task.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/adapters/task.ts)
-- [src/governedWorkflow/authority/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/authority/index.ts)
-- [src/governedWorkflow/contractSubstrate.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/contractSubstrate.ts)
-- [src/governedWorkflow/deploy/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/deploy/index.ts)
-- [src/governedWorkflow/development/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/development/index.ts)
-- [src/governedWorkflow/executionEngine.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/executionEngine.ts)
-- [src/governedWorkflow/governance/effectiveCapabilities.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/governance/effectiveCapabilities.ts)
-- [src/governedWorkflow/governance/projectCapabilities.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/governance/projectCapabilities.ts)
-- [src/governedWorkflow/governance/projectInheritance.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/governance/projectInheritance.ts)
-- [src/governedWorkflow/intentCapture.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/intentCapture.ts)
-- [src/governedWorkflow/resolvers/domain.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/resolvers/domain.ts)
-- [src/governedWorkflow/resolvers/githubResolvers.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/resolvers/githubResolvers.ts)
-- [src/governedWorkflow/resolvers/runtime.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/resolvers/runtime.ts)
-- [src/governedWorkflow/resolvers/server.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/resolvers/server.ts)
-- [src/governedWorkflow/review/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/review/index.ts)
-- [src/governedWorkflow/terminal/index.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/governedWorkflow/terminal/index.ts)
+- [src/governedWorkflow/adapters/session.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/adapters/session.ts)
+- [src/governedWorkflow/adapters/task.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/adapters/task.ts)
+- [src/governedWorkflow/authority/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/authority/index.ts)
+- [src/governedWorkflow/contractSubstrate.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/contractSubstrate.ts)
+- [src/governedWorkflow/deploy/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/deploy/index.ts)
+- [src/governedWorkflow/development/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/development/index.ts)
+- [src/governedWorkflow/executionEngine.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/executionEngine.ts)
+- [src/governedWorkflow/governance/effectiveCapabilities.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/governance/effectiveCapabilities.ts)
+- [src/governedWorkflow/governance/projectCapabilities.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/governance/projectCapabilities.ts)
+- [src/governedWorkflow/governance/projectInheritance.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/governance/projectInheritance.ts)
+- [src/governedWorkflow/intentCapture.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/intentCapture.ts)
+- [src/governedWorkflow/resolvers/domain.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/resolvers/domain.ts)
+- [src/governedWorkflow/resolvers/githubResolvers.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/resolvers/githubResolvers.ts)
+- [src/governedWorkflow/resolvers/runtime.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/resolvers/runtime.ts)
+- [src/governedWorkflow/resolvers/server.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/resolvers/server.ts)
+- [src/governedWorkflow/review/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/review/index.ts)
+- [src/governedWorkflow/terminal/index.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/governedWorkflow/terminal/index.ts)
 
 ## src/infrastructure
 
@@ -582,7 +582,7 @@ root["src/infrastructure"]
 root --> n0["src/infrastructure/resourceClassification.ts"]
 ```
 
-- [src/infrastructure/resourceClassification.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructure/resourceClassification.ts)
+- [src/infrastructure/resourceClassification.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructure/resourceClassification.ts)
 
 ## src/infrastructureLifecycle
 
@@ -634,22 +634,22 @@ n7 --> n4
 n8 --> n4
 ```
 
-- [src/infrastructureLifecycle/backupAutomation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/backupAutomation.ts)
-- [src/infrastructureLifecycle/backupReceipt.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/backupReceipt.ts)
-- [src/infrastructureLifecycle/backupSchedule.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/backupSchedule.ts)
-- [src/infrastructureLifecycle/backupStore.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/backupStore.ts)
-- [src/infrastructureLifecycle/capacityProbe.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/capacityProbe.ts)
-- [src/infrastructureLifecycle/dataStores.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/dataStores.ts)
-- [src/infrastructureLifecycle/dockerInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/dockerInventory.ts)
-- [src/infrastructureLifecycle/dockerStorage.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/dockerStorage.ts)
-- [src/infrastructureLifecycle/freeboxCapacity.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/freeboxCapacity.ts)
-- [src/infrastructureLifecycle/maintenancePlan.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/maintenancePlan.ts)
-- [src/infrastructureLifecycle/prc17Operation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/prc17Operation.ts)
-- [src/infrastructureLifecycle/privateReceiptObservation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/privateReceiptObservation.ts)
-- [src/infrastructureLifecycle/scriptCatalog.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/scriptCatalog.ts)
-- [src/infrastructureLifecycle/scriptRevision.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/scriptRevision.ts)
-- [src/infrastructureLifecycle/scriptValidation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/scriptValidation.ts)
-- [src/infrastructureLifecycle/service.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/infrastructureLifecycle/service.ts)
+- [src/infrastructureLifecycle/backupAutomation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/backupAutomation.ts)
+- [src/infrastructureLifecycle/backupReceipt.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/backupReceipt.ts)
+- [src/infrastructureLifecycle/backupSchedule.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/backupSchedule.ts)
+- [src/infrastructureLifecycle/backupStore.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/backupStore.ts)
+- [src/infrastructureLifecycle/capacityProbe.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/capacityProbe.ts)
+- [src/infrastructureLifecycle/dataStores.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/dataStores.ts)
+- [src/infrastructureLifecycle/dockerInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/dockerInventory.ts)
+- [src/infrastructureLifecycle/dockerStorage.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/dockerStorage.ts)
+- [src/infrastructureLifecycle/freeboxCapacity.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/freeboxCapacity.ts)
+- [src/infrastructureLifecycle/maintenancePlan.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/maintenancePlan.ts)
+- [src/infrastructureLifecycle/prc17Operation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/prc17Operation.ts)
+- [src/infrastructureLifecycle/privateReceiptObservation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/privateReceiptObservation.ts)
+- [src/infrastructureLifecycle/scriptCatalog.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/scriptCatalog.ts)
+- [src/infrastructureLifecycle/scriptRevision.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/scriptRevision.ts)
+- [src/infrastructureLifecycle/scriptValidation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/scriptValidation.ts)
+- [src/infrastructureLifecycle/service.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/infrastructureLifecycle/service.ts)
 
 ## src/liveState
 
@@ -684,15 +684,15 @@ n7 --> n8
 n8 --> n5
 ```
 
-- [src/liveState/collect.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/collect.ts)
-- [src/liveState/engine.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/engine.ts)
-- [src/liveState/provisionedRuntime.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/provisionedRuntime.ts)
-- [src/liveState/reconcile.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/reconcile.ts)
-- [src/liveState/runtimeObservation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/runtimeObservation.ts)
-- [src/liveState/servedDomains.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/servedDomains.ts)
-- [src/liveState/store.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/store.ts)
-- [src/liveState/targetProject.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/targetProject.ts)
-- [src/liveState/types.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/liveState/types.ts)
+- [src/liveState/collect.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/collect.ts)
+- [src/liveState/engine.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/engine.ts)
+- [src/liveState/provisionedRuntime.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/provisionedRuntime.ts)
+- [src/liveState/reconcile.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/reconcile.ts)
+- [src/liveState/runtimeObservation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/runtimeObservation.ts)
+- [src/liveState/servedDomains.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/servedDomains.ts)
+- [src/liveState/store.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/store.ts)
+- [src/liveState/targetProject.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/targetProject.ts)
+- [src/liveState/types.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/liveState/types.ts)
 
 ## src/operationalMemory
 
@@ -742,21 +742,21 @@ n9 --> n7
 n9 --> n8
 ```
 
-- [src/operationalMemory/atomicStore.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/atomicStore.ts)
-- [src/operationalMemory/clientPresence.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/clientPresence.ts)
-- [src/operationalMemory/config.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/config.ts)
-- [src/operationalMemory/connectionContext.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/connectionContext.ts)
-- [src/operationalMemory/eventJournal.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/eventJournal.ts)
-- [src/operationalMemory/lockService.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/lockService.ts)
-- [src/operationalMemory/maintenance.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/maintenance.ts)
-- [src/operationalMemory/operationalAudit.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/operationalAudit.ts)
-- [src/operationalMemory/resumeProof.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/resumeProof.ts)
-- [src/operationalMemory/sessionService.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/sessionService.ts)
-- [src/operationalMemory/targetScope.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/targetScope.ts)
-- [src/operationalMemory/taskLifecycleCoordinator.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/taskLifecycleCoordinator.ts)
-- [src/operationalMemory/taskQueue.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/taskQueue.ts)
-- [src/operationalMemory/transportBindings.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/transportBindings.ts)
-- [src/operationalMemory/types.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/operationalMemory/types.ts)
+- [src/operationalMemory/atomicStore.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/atomicStore.ts)
+- [src/operationalMemory/clientPresence.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/clientPresence.ts)
+- [src/operationalMemory/config.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/config.ts)
+- [src/operationalMemory/connectionContext.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/connectionContext.ts)
+- [src/operationalMemory/eventJournal.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/eventJournal.ts)
+- [src/operationalMemory/lockService.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/lockService.ts)
+- [src/operationalMemory/maintenance.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/maintenance.ts)
+- [src/operationalMemory/operationalAudit.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/operationalAudit.ts)
+- [src/operationalMemory/resumeProof.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/resumeProof.ts)
+- [src/operationalMemory/sessionService.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/sessionService.ts)
+- [src/operationalMemory/targetScope.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/targetScope.ts)
+- [src/operationalMemory/taskLifecycleCoordinator.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/taskLifecycleCoordinator.ts)
+- [src/operationalMemory/taskQueue.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/taskQueue.ts)
+- [src/operationalMemory/transportBindings.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/transportBindings.ts)
+- [src/operationalMemory/types.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/operationalMemory/types.ts)
 
 ## src/provisioning
 
@@ -853,43 +853,43 @@ n7 --> n8
 n9 --> n16
 ```
 
-- [src/provisioning/composePolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/composePolicy.ts)
-- [src/provisioning/consent.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/consent.ts)
-- [src/provisioning/dockerfilePolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/dockerfilePolicy.ts)
-- [src/provisioning/existingPleskAuthorityReader.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/existingPleskAuthorityReader.ts)
-- [src/provisioning/governPilot.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/governPilot.ts)
-- [src/provisioning/governPilotRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/governPilotRoutes.ts)
-- [src/provisioning/governedPleskSubdomainExecutor.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/governedPleskSubdomainExecutor.ts)
-- [src/provisioning/pleskE3GovernedConsumption.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskE3GovernedConsumption.ts)
-- [src/provisioning/pleskE3SingleUse.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskE3SingleUse.ts)
-- [src/provisioning/pleskExecute.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskExecute.ts)
-- [src/provisioning/pleskFoundationCompletionGate.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskFoundationCompletionGate.ts)
-- [src/provisioning/pleskGovernedReleaseGate.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskGovernedReleaseGate.ts)
-- [src/provisioning/pleskGovernedWebExecutionBridge.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskGovernedWebExecutionBridge.ts)
-- [src/provisioning/pleskHttpToMcpAdmission.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskHttpToMcpAdmission.ts)
-- [src/provisioning/pleskMcpPairingTool.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskMcpPairingTool.ts)
-- [src/provisioning/pleskOwnedWebSession.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskOwnedWebSession.ts)
-- [src/provisioning/pleskSite.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskSite.ts)
-- [src/provisioning/pleskSshAdapter.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskSshAdapter.ts)
-- [src/provisioning/pleskSubscriptionReadProbe.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskSubscriptionReadProbe.ts)
-- [src/provisioning/pleskWebOauthBridge.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskWebOauthBridge.ts)
-- [src/provisioning/pleskWebRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskWebRoutes.ts)
-- [src/provisioning/pleskWebTransportLink.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskWebTransportLink.ts)
-- [src/provisioning/pleskWebTransportPairing.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/pleskWebTransportPairing.ts)
-- [src/provisioning/projectRuntime.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/projectRuntime.ts)
-- [src/provisioning/repositoryPleskHostingRoute.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/repositoryPleskHostingRoute.ts)
-- [src/provisioning/revisionAdmission.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/revisionAdmission.ts)
-- [src/provisioning/routes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/routes.ts)
-- [src/provisioning/runtimeExecutor.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/runtimeExecutor.ts)
-- [src/provisioning/sourceArchive.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/sourceArchive.ts)
-- [src/provisioning/universalAdminCapabilityCatalog.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalAdminCapabilityCatalog.ts)
-- [src/provisioning/universalAdminLiveProbe.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalAdminLiveProbe.ts)
-- [src/provisioning/universalAutonomyAdvice.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalAutonomyAdvice.ts)
-- [src/provisioning/universalCapabilityDiscovery.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalCapabilityDiscovery.ts)
-- [src/provisioning/universalDeploymentBlueprint.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalDeploymentBlueprint.ts)
-- [src/provisioning/universalExecutableBindings.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalExecutableBindings.ts)
-- [src/provisioning/universalResumeAdvice.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/universalResumeAdvice.ts)
-- [src/provisioning/wiring.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/provisioning/wiring.ts)
+- [src/provisioning/composePolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/composePolicy.ts)
+- [src/provisioning/consent.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/consent.ts)
+- [src/provisioning/dockerfilePolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/dockerfilePolicy.ts)
+- [src/provisioning/existingPleskAuthorityReader.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/existingPleskAuthorityReader.ts)
+- [src/provisioning/governPilot.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/governPilot.ts)
+- [src/provisioning/governPilotRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/governPilotRoutes.ts)
+- [src/provisioning/governedPleskSubdomainExecutor.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/governedPleskSubdomainExecutor.ts)
+- [src/provisioning/pleskE3GovernedConsumption.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskE3GovernedConsumption.ts)
+- [src/provisioning/pleskE3SingleUse.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskE3SingleUse.ts)
+- [src/provisioning/pleskExecute.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskExecute.ts)
+- [src/provisioning/pleskFoundationCompletionGate.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskFoundationCompletionGate.ts)
+- [src/provisioning/pleskGovernedReleaseGate.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskGovernedReleaseGate.ts)
+- [src/provisioning/pleskGovernedWebExecutionBridge.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskGovernedWebExecutionBridge.ts)
+- [src/provisioning/pleskHttpToMcpAdmission.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskHttpToMcpAdmission.ts)
+- [src/provisioning/pleskMcpPairingTool.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskMcpPairingTool.ts)
+- [src/provisioning/pleskOwnedWebSession.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskOwnedWebSession.ts)
+- [src/provisioning/pleskSite.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskSite.ts)
+- [src/provisioning/pleskSshAdapter.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskSshAdapter.ts)
+- [src/provisioning/pleskSubscriptionReadProbe.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskSubscriptionReadProbe.ts)
+- [src/provisioning/pleskWebOauthBridge.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskWebOauthBridge.ts)
+- [src/provisioning/pleskWebRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskWebRoutes.ts)
+- [src/provisioning/pleskWebTransportLink.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskWebTransportLink.ts)
+- [src/provisioning/pleskWebTransportPairing.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/pleskWebTransportPairing.ts)
+- [src/provisioning/projectRuntime.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/projectRuntime.ts)
+- [src/provisioning/repositoryPleskHostingRoute.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/repositoryPleskHostingRoute.ts)
+- [src/provisioning/revisionAdmission.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/revisionAdmission.ts)
+- [src/provisioning/routes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/routes.ts)
+- [src/provisioning/runtimeExecutor.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/runtimeExecutor.ts)
+- [src/provisioning/sourceArchive.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/sourceArchive.ts)
+- [src/provisioning/universalAdminCapabilityCatalog.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalAdminCapabilityCatalog.ts)
+- [src/provisioning/universalAdminLiveProbe.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalAdminLiveProbe.ts)
+- [src/provisioning/universalAutonomyAdvice.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalAutonomyAdvice.ts)
+- [src/provisioning/universalCapabilityDiscovery.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalCapabilityDiscovery.ts)
+- [src/provisioning/universalDeploymentBlueprint.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalDeploymentBlueprint.ts)
+- [src/provisioning/universalExecutableBindings.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalExecutableBindings.ts)
+- [src/provisioning/universalResumeAdvice.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/universalResumeAdvice.ts)
+- [src/provisioning/wiring.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/provisioning/wiring.ts)
 
 ## src/registryFederation
 
@@ -905,10 +905,10 @@ n1 --> n2
 n1 --> n3
 ```
 
-- [src/registryFederation/fromAuthorities.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/registryFederation/fromAuthorities.ts)
-- [src/registryFederation/missionContinuityReadProjection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/registryFederation/missionContinuityReadProjection.ts)
-- [src/registryFederation/missionIdentityCrosswalk.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/registryFederation/missionIdentityCrosswalk.ts)
-- [src/registryFederation/projection.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/registryFederation/projection.ts)
+- [src/registryFederation/fromAuthorities.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/registryFederation/fromAuthorities.ts)
+- [src/registryFederation/missionContinuityReadProjection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/registryFederation/missionContinuityReadProjection.ts)
+- [src/registryFederation/missionIdentityCrosswalk.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/registryFederation/missionIdentityCrosswalk.ts)
+- [src/registryFederation/projection.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/registryFederation/projection.ts)
 
 ## src/ssh
 
@@ -937,16 +937,16 @@ n6 --> n4
 n7 --> n6
 ```
 
-- [src/ssh/client.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/client.ts)
-- [src/ssh/githubRepositoryAccessRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/githubRepositoryAccessRoutes.ts)
-- [src/ssh/githubRepositoryCaBootstrapRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/githubRepositoryCaBootstrapRoutes.ts)
-- [src/ssh/hostKeyPin.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/hostKeyPin.ts)
-- [src/ssh/repositoryAccess.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/repositoryAccess.ts)
-- [src/ssh/repositoryCertificate.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/repositoryCertificate.ts)
-- [src/ssh/repositoryGateway.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/repositoryGateway.ts)
-- [src/ssh/repositoryGatewayCli.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/repositoryGatewayCli.ts)
-- [src/ssh/safety.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/safety.ts)
-- [src/ssh/writeSafety.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/ssh/writeSafety.ts)
+- [src/ssh/client.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/client.ts)
+- [src/ssh/githubRepositoryAccessRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/githubRepositoryAccessRoutes.ts)
+- [src/ssh/githubRepositoryCaBootstrapRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/githubRepositoryCaBootstrapRoutes.ts)
+- [src/ssh/hostKeyPin.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/hostKeyPin.ts)
+- [src/ssh/repositoryAccess.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/repositoryAccess.ts)
+- [src/ssh/repositoryCertificate.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/repositoryCertificate.ts)
+- [src/ssh/repositoryGateway.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/repositoryGateway.ts)
+- [src/ssh/repositoryGatewayCli.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/repositoryGatewayCli.ts)
+- [src/ssh/safety.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/safety.ts)
+- [src/ssh/writeSafety.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/ssh/writeSafety.ts)
 
 ## src/stablecoin
 
@@ -956,7 +956,7 @@ root["src/stablecoin"]
 root --> n0["src/stablecoin/githubFastForward.ts"]
 ```
 
-- [src/stablecoin/githubFastForward.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/stablecoin/githubFastForward.ts)
+- [src/stablecoin/githubFastForward.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/stablecoin/githubFastForward.ts)
 
 ## src/tools
 
@@ -1110,54 +1110,54 @@ n7 --> n9
 n8 --> n9
 ```
 
-- [src/tools/amfRegistry.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/amfRegistry.ts)
-- [src/tools/boundedTrace.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/boundedTrace.ts)
-- [src/tools/cleanupCacheFunds.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/cleanupCacheFunds.ts)
-- [src/tools/cleanupPlan.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/cleanupPlan.ts)
-- [src/tools/currentState.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/currentState.ts)
-- [src/tools/durableAccounts.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/durableAccounts.ts)
-- [src/tools/e2Activation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/e2Activation.ts)
-- [src/tools/e2Entry.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/e2Entry.ts)
-- [src/tools/e2OwnerTools.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/e2OwnerTools.ts)
-- [src/tools/format.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/format.ts)
-- [src/tools/ggccCoverage.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/ggccCoverage.ts)
-- [src/tools/gitBranchCommitCapability.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/gitBranchCommitCapability.ts)
-- [src/tools/gitReadCapability.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/gitReadCapability.ts)
-- [src/tools/gitSyncCapability.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/gitSyncCapability.ts)
-- [src/tools/githubAuthorization.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubAuthorization.ts)
-- [src/tools/githubControlPlaneRead.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubControlPlaneRead.ts)
-- [src/tools/githubInventory.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubInventory.ts)
-- [src/tools/githubLifecycle.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubLifecycle.ts)
-- [src/tools/githubProjectAccess.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubProjectAccess.ts)
-- [src/tools/githubProjectWorkflows.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubProjectWorkflows.ts)
-- [src/tools/githubRegistryV2.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/githubRegistryV2.ts)
-- [src/tools/governedContext.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/governedContext.ts)
-- [src/tools/governedSessions.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/governedSessions.ts)
-- [src/tools/governedTasks.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/governedTasks.ts)
-- [src/tools/iamCapabilities.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/iamCapabilities.ts)
-- [src/tools/infrastructureLifecycle.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/infrastructureLifecycle.ts)
-- [src/tools/legacyFundsScoped.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/legacyFundsScoped.ts)
-- [src/tools/legacyVhostsScoped.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/legacyVhostsScoped.ts)
-- [src/tools/liveState.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/liveState.ts)
-- [src/tools/mcpGitSync.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/mcpGitSync.ts)
-- [src/tools/mcpReconcileS1ToMain.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/mcpReconcileS1ToMain.ts)
-- [src/tools/mcpRuntimeDeploy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/mcpRuntimeDeploy.ts)
-- [src/tools/mcpS1ExactContentReconcile.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/mcpS1ExactContentReconcile.ts)
-- [src/tools/missionContinuity.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/missionContinuity.ts)
-- [src/tools/nigeriaScoped.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/nigeriaScoped.ts)
-- [src/tools/oauthCorrelation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/oauthCorrelation.ts)
-- [src/tools/oauthWriteScope.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/oauthWriteScope.ts)
-- [src/tools/observability.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/observability.ts)
-- [src/tools/pleskProvisioning.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/pleskProvisioning.ts)
-- [src/tools/readOnly.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/readOnly.ts)
-- [src/tools/registrationPolicy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/registrationPolicy.ts)
-- [src/tools/resourceClassificationTools.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/resourceClassificationTools.ts)
-- [src/tools/runtimeAttestation.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/runtimeAttestation.ts)
-- [src/tools/s2LeafCleanup.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/s2LeafCleanup.ts)
-- [src/tools/sadiaafDeploy.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/sadiaafDeploy.ts)
-- [src/tools/sadiaafScoped.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/sadiaafScoped.ts)
-- [src/tools/selfManagement.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/selfManagement.ts)
-- [src/tools/writeScoped.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tools/writeScoped.ts)
+- [src/tools/amfRegistry.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/amfRegistry.ts)
+- [src/tools/boundedTrace.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/boundedTrace.ts)
+- [src/tools/cleanupCacheFunds.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/cleanupCacheFunds.ts)
+- [src/tools/cleanupPlan.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/cleanupPlan.ts)
+- [src/tools/currentState.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/currentState.ts)
+- [src/tools/durableAccounts.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/durableAccounts.ts)
+- [src/tools/e2Activation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/e2Activation.ts)
+- [src/tools/e2Entry.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/e2Entry.ts)
+- [src/tools/e2OwnerTools.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/e2OwnerTools.ts)
+- [src/tools/format.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/format.ts)
+- [src/tools/ggccCoverage.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/ggccCoverage.ts)
+- [src/tools/gitBranchCommitCapability.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/gitBranchCommitCapability.ts)
+- [src/tools/gitReadCapability.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/gitReadCapability.ts)
+- [src/tools/gitSyncCapability.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/gitSyncCapability.ts)
+- [src/tools/githubAuthorization.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubAuthorization.ts)
+- [src/tools/githubControlPlaneRead.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubControlPlaneRead.ts)
+- [src/tools/githubInventory.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubInventory.ts)
+- [src/tools/githubLifecycle.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubLifecycle.ts)
+- [src/tools/githubProjectAccess.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubProjectAccess.ts)
+- [src/tools/githubProjectWorkflows.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubProjectWorkflows.ts)
+- [src/tools/githubRegistryV2.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/githubRegistryV2.ts)
+- [src/tools/governedContext.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/governedContext.ts)
+- [src/tools/governedSessions.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/governedSessions.ts)
+- [src/tools/governedTasks.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/governedTasks.ts)
+- [src/tools/iamCapabilities.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/iamCapabilities.ts)
+- [src/tools/infrastructureLifecycle.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/infrastructureLifecycle.ts)
+- [src/tools/legacyFundsScoped.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/legacyFundsScoped.ts)
+- [src/tools/legacyVhostsScoped.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/legacyVhostsScoped.ts)
+- [src/tools/liveState.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/liveState.ts)
+- [src/tools/mcpGitSync.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/mcpGitSync.ts)
+- [src/tools/mcpReconcileS1ToMain.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/mcpReconcileS1ToMain.ts)
+- [src/tools/mcpRuntimeDeploy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/mcpRuntimeDeploy.ts)
+- [src/tools/mcpS1ExactContentReconcile.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/mcpS1ExactContentReconcile.ts)
+- [src/tools/missionContinuity.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/missionContinuity.ts)
+- [src/tools/nigeriaScoped.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/nigeriaScoped.ts)
+- [src/tools/oauthCorrelation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/oauthCorrelation.ts)
+- [src/tools/oauthWriteScope.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/oauthWriteScope.ts)
+- [src/tools/observability.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/observability.ts)
+- [src/tools/pleskProvisioning.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/pleskProvisioning.ts)
+- [src/tools/readOnly.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/readOnly.ts)
+- [src/tools/registrationPolicy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/registrationPolicy.ts)
+- [src/tools/resourceClassificationTools.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/resourceClassificationTools.ts)
+- [src/tools/runtimeAttestation.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/runtimeAttestation.ts)
+- [src/tools/s2LeafCleanup.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/s2LeafCleanup.ts)
+- [src/tools/sadiaafDeploy.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/sadiaafDeploy.ts)
+- [src/tools/sadiaafScoped.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/sadiaafScoped.ts)
+- [src/tools/selfManagement.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/selfManagement.ts)
+- [src/tools/writeScoped.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tools/writeScoped.ts)
 
 ## src/tracing
 
@@ -1167,7 +1167,7 @@ root["src/tracing"]
 root --> n0["src/tracing/boundedTraceContext.ts"]
 ```
 
-- [src/tracing/boundedTraceContext.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/tracing/boundedTraceContext.ts)
+- [src/tracing/boundedTraceContext.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/tracing/boundedTraceContext.ts)
 
 ## src/web
 
@@ -1229,22 +1229,22 @@ n8 --> n15
 n9 --> n15
 ```
 
-- [src/web/admissionCatalogue.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/admissionCatalogue.ts)
-- [src/web/admissions.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/admissions.ts)
-- [src/web/cockpitDeployments.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitDeployments.ts)
-- [src/web/cockpitExplorers.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitExplorers.ts)
-- [src/web/cockpitIam.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitIam.ts)
-- [src/web/cockpitInfra.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitInfra.ts)
-- [src/web/cockpitObservability.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitObservability.ts)
-- [src/web/cockpitOsint.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitOsint.ts)
-- [src/web/cockpitPrCi.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitPrCi.ts)
-- [src/web/cockpitProgram.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitProgram.ts)
-- [src/web/cockpitProjectReality.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitProjectReality.ts)
-- [src/web/cockpitRoutes.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitRoutes.ts)
-- [src/web/cockpitShell.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitShell.ts)
-- [src/web/cockpitToolInspector.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/cockpitToolInspector.ts)
-- [src/web/consoleUi.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/consoleUi.ts)
-- [src/web/escapeHtml.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/escapeHtml.ts)
-- [src/web/iamCredentialRegistry.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/iamCredentialRegistry.ts)
-- [src/web/infrastructureLifecycle.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/infrastructureLifecycle.ts)
-- [src/web/requestRateLimit.ts](https://github.com/Patricked-code/MCP/blob/3038ef3a638466a05313b08506f430e033b26efd/src/web/requestRateLimit.ts)
+- [src/web/admissionCatalogue.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/admissionCatalogue.ts)
+- [src/web/admissions.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/admissions.ts)
+- [src/web/cockpitDeployments.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitDeployments.ts)
+- [src/web/cockpitExplorers.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitExplorers.ts)
+- [src/web/cockpitIam.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitIam.ts)
+- [src/web/cockpitInfra.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitInfra.ts)
+- [src/web/cockpitObservability.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitObservability.ts)
+- [src/web/cockpitOsint.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitOsint.ts)
+- [src/web/cockpitPrCi.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitPrCi.ts)
+- [src/web/cockpitProgram.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitProgram.ts)
+- [src/web/cockpitProjectReality.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitProjectReality.ts)
+- [src/web/cockpitRoutes.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitRoutes.ts)
+- [src/web/cockpitShell.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitShell.ts)
+- [src/web/cockpitToolInspector.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/cockpitToolInspector.ts)
+- [src/web/consoleUi.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/consoleUi.ts)
+- [src/web/escapeHtml.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/escapeHtml.ts)
+- [src/web/iamCredentialRegistry.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/iamCredentialRegistry.ts)
+- [src/web/infrastructureLifecycle.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/infrastructureLifecycle.ts)
+- [src/web/requestRateLimit.ts](https://github.com/Patricked-code/MCP/blob/836b7fd26a71361d4951956a6905b46ba8817a6d/src/web/requestRateLimit.ts)

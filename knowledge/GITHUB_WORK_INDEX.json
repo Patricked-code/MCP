@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "3038ef3a638466a05313b08506f430e033b26efd",
+  "sourceCommit": "836b7fd26a71361d4951956a6905b46ba8817a6d",
   "prs": [
     {
       "number": 1,
@@ -5085,6 +5085,15 @@
       "updatedAt": "2027-01-02T00:42:41Z",
       "head": "512c0278e8a5a96b0921a0eb7d959c091b5c1f51",
       "url": "https://github.com/Patricked-code/MCP/pull/727"
+    },
+    {
+      "number": 728,
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2027-01-02T00:52:54Z",
+      "updatedAt": "2027-01-02T00:52:54Z",
+      "head": "bae9adebb7480b9a9e0ca9df4b123f9c059d92d9",
+      "url": "https://github.com/Patricked-code/MCP/pull/728"
     }
   ],
   "issues": [
@@ -6243,6 +6252,11 @@
       "protected": false
     },
     {
+      "name": "claude/ailm-archive-months-17988508967045",
+      "sha": "bae9adebb7480b9a9e0ca9df4b123f9c059d92d9",
+      "protected": false
+    },
+    {
       "name": "claude/ailm-backup-days-179883452429256",
       "sha": "62ed831bba568cca975569edab652815cbea0745",
       "protected": false
@@ -6599,7 +6613,7 @@
     },
     {
       "name": "main",
-      "sha": "3038ef3a638466a05313b08506f430e033b26efd",
+      "sha": "836b7fd26a71361d4951956a6905b46ba8817a6d",
       "protected": true
     },
     {
