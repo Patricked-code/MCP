@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "authority": "https://github.com/Patricked-code/MCP/issues/736",
+  "runtimeTasks": false,
+  "work": [
+    {
+      "id": "W01",
+      "title": "identity/admission",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W02",
+      "title": "memory/index",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W03",
+      "title": "atomic schema/registry",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W04",
+      "title": "JOIN/CREATE",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W05",
+      "title": "permanence",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W06",
+      "title": "token/continuity",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W07",
+      "title": "isolated LAB",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "W08",
+      "title": "tests",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W09",
+      "title": "WealthTech registration",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W10",
+      "title": "connections",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W11",
+      "title": "maps/pathways",
+      "status": "PLANNED"
+    },
+    {
+      "id": "W12",
+      "title": "integration",
+      "status": "PLANNED"
+    }
+  ],
+  "nextAction": "Implement synthetic JOIN/CREATE experiment after re-reading fixtures; no production writes."
+}
