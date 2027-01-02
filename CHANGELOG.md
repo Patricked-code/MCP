@@ -1,6 +1,6 @@
 # CHANGELOG.md
 
-## 2027-01-02 — AILM-01 : lien entre les données et leurs sauvegardes (#492, candidat non déployé)
+## 2027-01-02 — AILM-01 : lien entre les données et leurs sauvegardes (#492, déployé par #733)
 
 - `mcp_infrastructure_lifecycle` : chaque hôte reçoit `backupCoverage`, qui relie volumes et bases au script ou à la programmation qui les nomme, `UNKNOWN` par défaut. Lecture seule, champ additif ; ne prouve aucune copie.
 
